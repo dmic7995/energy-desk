@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-11-29 — Tabula Mercatuum export
+- Exported the Tabula Mercatuum artifact byte for byte (134 files, checksums verified): viewer to `site/src/tabula/`, engine to `pipeline/mercatus.py`, price database to `data/`, co-editor list to `data/lists/tradify247.json`. Intraday files excluded (rebuilt nightly).
+
 ## 2026-11-29 — Initial Repository Bootstrap
 - Created modular `energy-desk` private repository via GitHub MCP.
 - Added `TASKS.md`, `CONTRACTS.md`, `GEMINI.md`, `CLAUDE.md`, Git LFS rules, `.gitignore`, and JSON schemas.

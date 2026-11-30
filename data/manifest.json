@@ -1,0 +1,3777 @@
+{
+ "updated_at": "2026-11-27T22:40:28Z",
+ "series": [
+  {
+   "key": "WTI",
+   "symbol": "CL=F",
+   "name": "WTI crude",
+   "group": "Energy",
+   "unit": "USD/bbl",
+   "decimals": 2,
+   "rows": 9923,
+   "first": "1986-01-02",
+   "last": "2026-11-27",
+   "fetched_rows": 6594,
+   "error": null,
+   "segments": [
+    {
+     "from": "1986-01-02",
+     "to": "2000-08-22",
+     "rows": 3328,
+     "quality": "daily close only",
+     "source": "EIA daily spot price (via datahub core/oil-prices)"
+    },
+    {
+     "from": "2000-08-23",
+     "to": "2026-11-27",
+     "rows": 6595,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance CL=F"
+    }
+   ],
+   "intraday": {
+    "60m": 13607,
+    "30m": 2266
+   }
+  },
+  {
+   "key": "BRENT",
+   "symbol": "BZ=F",
+   "name": "Brent crude",
+   "group": "Energy",
+   "unit": "USD/bbl",
+   "decimals": 2,
+   "rows": 9064,
+   "first": "1987-05-20",
+   "last": "2026-11-27",
+   "fetched_rows": 4813,
+   "error": null,
+   "segments": [
+    {
+     "from": "1987-05-20",
+     "to": "2007-07-27",
+     "rows": 4250,
+     "quality": "daily close only",
+     "source": "EIA daily spot price (via datahub core/oil-prices)"
+    },
+    {
+     "from": "2007-07-30",
+     "to": "2026-11-27",
+     "rows": 4814,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance BZ=F"
+    }
+   ],
+   "intraday": {
+    "60m": 13722,
+    "30m": 2260
+   }
+  },
+  {
+   "key": "WCS",
+   "symbol": null,
+   "name": "Western Canadian Select",
+   "group": "Energy",
+   "unit": "USD/bbl",
+   "decimals": 2,
+   "rows": 0,
+   "first": null,
+   "last": null,
+   "fetched_rows": 0,
+   "error": "no OILPRICEAPI_KEY set",
+   "segments": []
+  },
+  {
+   "key": "GOLD",
+   "symbol": "GC=F",
+   "name": "Gold",
+   "group": "Metals",
+   "unit": "USD/oz",
+   "decimals": 1,
+   "rows": 7435,
+   "first": "1930-01-15",
+   "last": "2026-11-27",
+   "fetched_rows": 6587,
+   "error": null,
+   "segments": [
+    {
+     "from": "1930-01-15",
+     "to": "1959-12-15",
+     "rows": 360,
+     "quality": "annual average",
+     "source": "Timothy Green annual average (via datahub core/gold-prices)"
+    },
+    {
+     "from": "1960-01-15",
+     "to": "2000-07-15",
+     "rows": 487,
+     "quality": "monthly average",
+     "source": "World Bank Pink Sheet monthly average (via datahub core/gold-prices)"
+    },
+    {
+     "from": "2000-08-30",
+     "to": "2007-09-26",
+     "rows": 1764,
+     "quality": "daily close only",
+     "source": "Yahoo Finance GC=F"
+    },
+    {
+     "from": "2007-09-27",
+     "to": "2026-11-27",
+     "rows": 4824,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance GC=F"
+    }
+   ],
+   "intraday": {
+    "60m": 13768,
+    "30m": 2267
+   }
+  },
+  {
+   "key": "SILVER",
+   "symbol": "SI=F",
+   "name": "Silver",
+   "group": "Metals",
+   "unit": "USD/oz",
+   "decimals": 3,
+   "rows": 6589,
+   "first": "2000-08-30",
+   "last": "2026-11-27",
+   "fetched_rows": 6588,
+   "error": null,
+   "segments": [
+    {
+     "from": "2000-08-30",
+     "to": "2026-11-27",
+     "rows": 6589,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance SI=F"
+    }
+   ],
+   "intraday": {
+    "60m": 13763,
+    "30m": 2263
+   }
+  },
+  {
+   "key": "PALLADIUM",
+   "symbol": "PA=F",
+   "name": "Palladium",
+   "group": "Metals",
+   "unit": "USD/oz",
+   "decimals": 1,
+   "rows": 6626,
+   "first": "1998-09-28",
+   "last": "2026-11-27",
+   "fetched_rows": 6625,
+   "error": null,
+   "segments": [
+    {
+     "from": "1998-09-28",
+     "to": "2012-04-05",
+     "rows": 2946,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance PA=F"
+    },
+    {
+     "from": "2012-04-09",
+     "to": "2026-11-27",
+     "rows": 3680,
+     "quality": "daily close only",
+     "source": "Yahoo Finance PA=F"
+    }
+   ],
+   "intraday": {
+    "60m": 13735,
+    "30m": 2262
+   }
+  },
+  {
+   "key": "SPX",
+   "symbol": "^GSPC",
+   "name": "S&P 500",
+   "group": "Indices",
+   "unit": "points",
+   "decimals": 2,
+   "rows": 24345,
+   "first": "1930-01-02",
+   "last": "2026-11-27",
+   "fetched_rows": 24345,
+   "error": null,
+   "segments": [
+    {
+     "from": "1930-01-02",
+     "to": "1961-12-29",
+     "rows": 8009,
+     "quality": "daily close only",
+     "source": "Yahoo Finance ^GSPC"
+    },
+    {
+     "from": "1962-01-02",
+     "to": "2026-11-27",
+     "rows": 16336,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance ^GSPC"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "DJI",
+   "symbol": "^DJI",
+   "name": "Dow Jones Industrial Average",
+   "group": "Indices",
+   "unit": "points",
+   "decimals": 2,
+   "rows": 25359,
+   "first": "1930-01-02",
+   "last": "2026-11-27",
+   "fetched_rows": 8789,
+   "error": null,
+   "segments": [
+    {
+     "from": "1930-01-02",
+     "to": "1991-12-31",
+     "rows": 16570,
+     "quality": "daily OHLC",
+     "source": "Stooq DJIA history (via GitHub jingerzz/historical-index-api)"
+    },
+    {
+     "from": "1992-01-02",
+     "to": "2026-11-27",
+     "rows": 8789,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance ^DJI"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "RUT",
+   "symbol": "^RUT",
+   "name": "Russell 2000",
+   "group": "Indices",
+   "unit": "points",
+   "decimals": 2,
+   "rows": 9879,
+   "first": "1987-09-10",
+   "last": "2026-11-27",
+   "fetched_rows": 9879,
+   "error": null,
+   "segments": [
+    {
+     "from": "1987-09-10",
+     "to": "2026-11-27",
+     "rows": 9879,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance ^RUT"
+    }
+   ],
+   "intraday": {
+    "60m": 5079,
+    "30m": 772
+   }
+  },
+  {
+   "key": "DXY",
+   "symbol": "DX-Y.NYB",
+   "name": "US Dollar Index",
+   "group": "FX",
+   "unit": "index",
+   "decimals": 3,
+   "rows": 14196,
+   "first": "1971-01-04",
+   "last": "2026-11-27",
+   "fetched_rows": 14195,
+   "error": null,
+   "segments": [
+    {
+     "from": "1971-01-04",
+     "to": "1985-11-19",
+     "rows": 3718,
+     "quality": "daily close only",
+     "source": "Yahoo Finance DX-Y.NYB"
+    },
+    {
+     "from": "1985-11-20",
+     "to": "2026-11-27",
+     "rows": 10478,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance DX-Y.NYB"
+    }
+   ],
+   "intraday": {
+    "60m": 14325,
+    "30m": 2252
+   }
+  },
+  {
+   "key": "EURUSD",
+   "symbol": "EURUSD=X",
+   "name": "EUR/USD",
+   "group": "FX",
+   "unit": "USD per EUR",
+   "decimals": 5,
+   "rows": 7200,
+   "first": "1999-01-04",
+   "last": "2026-11-27",
+   "fetched_rows": 5966,
+   "error": null,
+   "segments": [
+    {
+     "from": "1999-01-04",
+     "to": "2003-11-28",
+     "rows": 1234,
+     "quality": "daily close only",
+     "source": "Federal Reserve H.10 daily rates (via datahub core/exchange-rates)"
+    },
+    {
+     "from": "2003-12-01",
+     "to": "2026-11-27",
+     "rows": 5966,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance EURUSD=X"
+    }
+   ],
+   "intraday": {
+    "60m": 17265,
+    "30m": 2843
+   }
+  },
+  {
+   "key": "USDJPY",
+   "symbol": "JPY=X",
+   "name": "USD/JPY",
+   "group": "FX",
+   "unit": "JPY per USD",
+   "decimals": 3,
+   "rows": 14270,
+   "first": "1971-01-04",
+   "last": "2026-11-27",
+   "fetched_rows": 7800,
+   "error": null,
+   "segments": [
+    {
+     "from": "1971-01-04",
+     "to": "1996-10-29",
+     "rows": 6470,
+     "quality": "daily close only",
+     "source": "Federal Reserve H.10 daily rates (via datahub core/exchange-rates)"
+    },
+    {
+     "from": "1996-10-30",
+     "to": "2026-11-27",
+     "rows": 7800,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance JPY=X"
+    }
+   ],
+   "intraday": {
+    "60m": 17170,
+    "30m": 2836
+   }
+  },
+  {
+   "key": "GBPUSD",
+   "symbol": "GBPUSD=X",
+   "name": "GBP/USD",
+   "group": "FX",
+   "unit": "USD per GBP",
+   "decimals": 5,
+   "rows": 14233,
+   "first": "1971-01-04",
+   "last": "2026-11-27",
+   "fetched_rows": 5978,
+   "error": null,
+   "segments": [
+    {
+     "from": "1971-01-04",
+     "to": "2003-11-28",
+     "rows": 8255,
+     "quality": "daily close only",
+     "source": "Federal Reserve H.10 daily rates (via datahub core/exchange-rates)"
+    },
+    {
+     "from": "2003-12-01",
+     "to": "2026-11-27",
+     "rows": 5978,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance GBPUSD=X"
+    }
+   ],
+   "intraday": {
+    "60m": 17268,
+    "30m": 2844
+   }
+  },
+  {
+   "key": "USDCAD",
+   "symbol": "CAD=X",
+   "name": "USD/CAD",
+   "group": "FX",
+   "unit": "CAD per USD",
+   "decimals": 5,
+   "rows": 14246,
+   "first": "1971-01-04",
+   "last": "2026-11-27",
+   "fetched_rows": 6034,
+   "error": null,
+   "segments": [
+    {
+     "from": "1971-01-04",
+     "to": "2003-09-16",
+     "rows": 8211,
+     "quality": "daily close only",
+     "source": "Federal Reserve H.10 daily rates (via datahub core/exchange-rates)"
+    },
+    {
+     "from": "2003-09-17",
+     "to": "2026-11-27",
+     "rows": 6035,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance CAD=X"
+    }
+   ],
+   "intraday": {
+    "60m": 17337,
+    "30m": 2848
+   }
+  },
+  {
+   "key": "S_VLO",
+   "symbol": "VLO",
+   "name": "Valero Energy",
+   "group": "Coverage",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "VLO",
+   "stock": true,
+   "list": "stocks",
+   "rows": 11317,
+   "first": "1982-01-04",
+   "last": "2026-11-27",
+   "fetched_rows": 11317,
+   "error": null,
+   "segments": [
+    {
+     "from": "1982-01-04",
+     "to": "2026-11-27",
+     "rows": 11317,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance VLO"
+    }
+   ],
+   "intraday": {
+    "60m": 5080,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_HOS",
+   "symbol": "HOS",
+   "name": "Hornbeck Offshore",
+   "group": "Coverage",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "HOS",
+   "stock": true,
+   "list": "stocks",
+   "rows": 7399,
+   "first": "1997-07-01",
+   "last": "2026-11-27",
+   "fetched_rows": 7399,
+   "error": null,
+   "segments": [
+    {
+     "from": "1997-07-01",
+     "to": "2026-11-27",
+     "rows": 7399,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance HOS"
+    }
+   ],
+   "intraday": {
+    "60m": 425,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_PARR",
+   "symbol": "PARR",
+   "name": "Par Pacific",
+   "group": "Coverage",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "PARR",
+   "stock": true,
+   "list": "stocks",
+   "rows": 3578,
+   "first": "2012-09-05",
+   "last": "2026-11-27",
+   "fetched_rows": 3578,
+   "error": null,
+   "segments": [
+    {
+     "from": "2012-09-05",
+     "to": "2013-07-29",
+     "rows": 224,
+     "quality": "daily close only",
+     "source": "Yahoo Finance PARR"
+    },
+    {
+     "from": "2013-07-30",
+     "to": "2026-11-27",
+     "rows": 3354,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance PARR"
+    }
+   ],
+   "intraday": {
+    "60m": 5080,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_PSX",
+   "symbol": "PSX",
+   "name": "Phillips 66",
+   "group": "Coverage",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "PSX",
+   "stock": true,
+   "list": "stocks",
+   "rows": 3679,
+   "first": "2012-04-12",
+   "last": "2026-11-27",
+   "fetched_rows": 3679,
+   "error": null,
+   "segments": [
+    {
+     "from": "2012-04-12",
+     "to": "2026-11-27",
+     "rows": 3679,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance PSX"
+    }
+   ],
+   "intraday": {
+    "60m": 5080,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_RRC",
+   "symbol": "RRC",
+   "name": "Range Resources",
+   "group": "Coverage",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "RRC",
+   "stock": true,
+   "list": "stocks",
+   "rows": 11705,
+   "first": "1980-06-19",
+   "last": "2026-11-27",
+   "fetched_rows": 11705,
+   "error": null,
+   "segments": [
+    {
+     "from": "1980-06-19",
+     "to": "1987-06-04",
+     "rows": 1759,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance RRC"
+    },
+    {
+     "from": "1987-06-05",
+     "to": "1990-07-30",
+     "rows": 797,
+     "quality": "daily close only",
+     "source": "Yahoo Finance RRC"
+    },
+    {
+     "from": "1990-07-31",
+     "to": "2026-11-27",
+     "rows": 9149,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance RRC"
+    }
+   ],
+   "intraday": {
+    "60m": 5080,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_FRO",
+   "symbol": "FRO",
+   "name": "Frontline",
+   "group": "Coverage",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "FRO",
+   "stock": true,
+   "list": "stocks",
+   "rows": 6366,
+   "first": "2001-08-06",
+   "last": "2026-11-27",
+   "fetched_rows": 6366,
+   "error": null,
+   "segments": [
+    {
+     "from": "2001-08-06",
+     "to": "2026-11-27",
+     "rows": 6366,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance FRO"
+    }
+   ],
+   "intraday": {
+    "60m": 5080,
+    "30m": 772
+   }
+  },
+  {
+   "key": "S_ALVOF",
+   "symbol": "ALVOF",
+   "name": "Alvopetro Energy",
+   "group": "Coverage",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "ALVOF",
+   "stock": true,
+   "list": "stocks",
+   "rows": 3243,
+   "first": "2014-01-07",
+   "last": "2026-11-27",
+   "fetched_rows": 3243,
+   "error": null,
+   "segments": [
+    {
+     "from": "2014-01-07",
+     "to": "2020-10-20",
+     "rows": 1710,
+     "quality": "daily close only",
+     "source": "Yahoo Finance ALVOF"
+    },
+    {
+     "from": "2020-10-21",
+     "to": "2026-11-27",
+     "rows": 1533,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance ALVOF"
+    }
+   ],
+   "intraday": {
+    "60m": 2526,
+    "30m": 475
+   }
+  },
+  {
+   "key": "S_NESR",
+   "symbol": "NESR",
+   "name": "National Energy Services Reunited",
+   "group": "Coverage",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "NESR",
+   "stock": true,
+   "list": "stocks",
+   "rows": 601,
+   "first": "2024-07-09",
+   "last": "2026-11-27",
+   "fetched_rows": 601,
+   "error": null,
+   "segments": [
+    {
+     "from": "2024-07-09",
+     "to": "2026-11-27",
+     "rows": 601,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance NESR"
+    }
+   ],
+   "intraday": {
+    "60m": 0,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_AR",
+   "symbol": "AR",
+   "name": "Antero Resources",
+   "group": "Coverage",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "AR",
+   "stock": true,
+   "list": "stocks",
+   "rows": 3303,
+   "first": "2013-10-10",
+   "last": "2026-11-27",
+   "fetched_rows": 3303,
+   "error": null,
+   "segments": [
+    {
+     "from": "2013-10-10",
+     "to": "2026-11-27",
+     "rows": 3303,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance AR"
+    }
+   ],
+   "intraday": {
+    "60m": 5080,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_TTE",
+   "symbol": "TTE",
+   "name": "TotalEnergies",
+   "group": "Coverage",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "TTE",
+   "stock": true,
+   "list": "stocks",
+   "rows": 8835,
+   "first": "1991-10-25",
+   "last": "2026-11-27",
+   "fetched_rows": 8835,
+   "error": null,
+   "segments": [
+    {
+     "from": "1991-10-25",
+     "to": "2026-11-27",
+     "rows": 8835,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance TTE"
+    }
+   ],
+   "intraday": {
+    "60m": 5080,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_LNG",
+   "symbol": "LNG",
+   "name": "Cheniere Energy",
+   "group": "Coverage",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "LNG",
+   "stock": true,
+   "list": "stocks",
+   "rows": 8219,
+   "first": "1994-04-04",
+   "last": "2026-11-27",
+   "fetched_rows": 8219,
+   "error": null,
+   "segments": [
+    {
+     "from": "1994-04-04",
+     "to": "1996-11-22",
+     "rows": 670,
+     "quality": "daily close only",
+     "source": "Yahoo Finance LNG"
+    },
+    {
+     "from": "1996-11-25",
+     "to": "2026-11-27",
+     "rows": 7549,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance LNG"
+    }
+   ],
+   "intraday": {
+    "60m": 5080,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_WMB",
+   "symbol": "WMB",
+   "name": "Williams Companies",
+   "group": "Coverage",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "WMB",
+   "stock": true,
+   "list": "stocks",
+   "rows": 11318,
+   "first": "1981-12-31",
+   "last": "2026-11-27",
+   "fetched_rows": 11318,
+   "error": null,
+   "segments": [
+    {
+     "from": "1981-12-31",
+     "to": "2026-11-27",
+     "rows": 11318,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance WMB"
+    }
+   ],
+   "intraday": {
+    "60m": 5080,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_AMPY",
+   "symbol": "AMPY",
+   "name": "Amplify Energy",
+   "group": "Coverage",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "AMPY",
+   "stock": true,
+   "list": "stocks",
+   "rows": 3673,
+   "first": "2012-04-20",
+   "last": "2026-11-27",
+   "fetched_rows": 3673,
+   "error": null,
+   "segments": [
+    {
+     "from": "2012-04-20",
+     "to": "2026-11-27",
+     "rows": 3673,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance AMPY"
+    }
+   ],
+   "intraday": {
+    "60m": 5079,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_APA",
+   "symbol": "APA",
+   "name": "APA Corporation",
+   "group": "Coverage",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "APA",
+   "stock": true,
+   "list": "stocks",
+   "rows": 11983,
+   "first": "1979-05-15",
+   "last": "2026-11-27",
+   "fetched_rows": 11983,
+   "error": null,
+   "segments": [
+    {
+     "from": "1979-05-15",
+     "to": "2026-11-27",
+     "rows": 11983,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance APA"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_MPLX",
+   "symbol": "MPLX",
+   "name": "MPLX LP",
+   "group": "Coverage",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "MPLX",
+   "stock": true,
+   "list": "stocks",
+   "rows": 3541,
+   "first": "2012-10-26",
+   "last": "2026-11-27",
+   "fetched_rows": 3541,
+   "error": null,
+   "segments": [
+    {
+     "from": "2012-10-26",
+     "to": "2026-11-27",
+     "rows": 3541,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance MPLX"
+    }
+   ],
+   "intraday": {
+    "60m": 5080,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_LBRT",
+   "symbol": "LBRT",
+   "name": "Liberty Energy",
+   "group": "Queue",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "LBRT",
+   "stock": true,
+   "list": "stocks",
+   "rows": 2232,
+   "first": "2018-01-11",
+   "last": "2026-11-27",
+   "fetched_rows": 2232,
+   "error": null,
+   "segments": [
+    {
+     "from": "2018-01-11",
+     "to": "2018-01-11",
+     "rows": 1,
+     "quality": "daily close only",
+     "source": "Yahoo Finance LBRT"
+    },
+    {
+     "from": "2018-01-12",
+     "to": "2026-11-27",
+     "rows": 2231,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance LBRT"
+    }
+   ],
+   "intraday": {
+    "60m": 5080,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_NUCL",
+   "symbol": "NUCL",
+   "name": "Eagle Nuclear Energy Corp.",
+   "group": "Queue",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "NUCL",
+   "stock": true,
+   "list": "stocks",
+   "rows": 192,
+   "first": "2026-02-25",
+   "last": "2026-11-27",
+   "fetched_rows": 192,
+   "error": null,
+   "segments": [
+    {
+     "from": "2026-02-25",
+     "to": "2026-11-27",
+     "rows": 192,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance NUCL"
+    }
+   ],
+   "intraday": {
+    "60m": 1342,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_EROK",
+   "symbol": "EROK",
+   "name": "EagleRock Land LLC",
+   "group": "Queue",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "EROK",
+   "stock": true,
+   "list": "stocks",
+   "rows": 137,
+   "first": "2026-05-14",
+   "last": "2026-11-27",
+   "fetched_rows": 137,
+   "error": null,
+   "segments": [
+    {
+     "from": "2026-05-14",
+     "to": "2026-11-27",
+     "rows": 137,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance EROK"
+    }
+   ],
+   "intraday": {
+    "60m": 955,
+    "30m": 768
+   }
+  },
+  {
+   "key": "S_BDCO",
+   "symbol": "BDCO",
+   "name": "Blue Dolphin Energy Company",
+   "group": "Queue",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "BDCO",
+   "stock": true,
+   "list": "stocks",
+   "rows": 9226,
+   "first": "1990-04-10",
+   "last": "2026-11-27",
+   "fetched_rows": 9226,
+   "error": null,
+   "segments": [
+    {
+     "from": "1990-04-10",
+     "to": "1990-04-10",
+     "rows": 1,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance BDCO"
+    },
+    {
+     "from": "1990-04-11",
+     "to": "1997-09-26",
+     "rows": 1888,
+     "quality": "daily close only",
+     "source": "Yahoo Finance BDCO"
+    },
+    {
+     "from": "1997-09-29",
+     "to": "2001-12-31",
+     "rows": 1070,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance BDCO"
+    },
+    {
+     "from": "2002-01-02",
+     "to": "2003-08-22",
+     "rows": 414,
+     "quality": "daily close only",
+     "source": "Yahoo Finance BDCO"
+    },
+    {
+     "from": "2003-08-25",
+     "to": "2016-05-17",
+     "rows": 3205,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance BDCO"
+    },
+    {
+     "from": "2016-05-18",
+     "to": "2020-11-17",
+     "rows": 1135,
+     "quality": "daily close only",
+     "source": "Yahoo Finance BDCO"
+    },
+    {
+     "from": "2020-11-18",
+     "to": "2026-11-27",
+     "rows": 1513,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance BDCO"
+    }
+   ],
+   "intraday": {
+    "60m": 2020,
+    "30m": 576
+   }
+  },
+  {
+   "key": "S_TVK_CA",
+   "symbol": "TVK.TO",
+   "name": "TerraVest Industries Inc.",
+   "group": "Queue",
+   "unit": "CAD per share",
+   "decimals": 2,
+   "ticker": "TVK:CA",
+   "stock": true,
+   "list": "stocks",
+   "rows": 3215,
+   "first": "2014-02-06",
+   "last": "2026-11-27",
+   "fetched_rows": 3215,
+   "error": null,
+   "segments": [
+    {
+     "from": "2014-02-06",
+     "to": "2026-11-27",
+     "rows": 3215,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance TVK.TO"
+    }
+   ],
+   "intraday": {
+    "60m": 5041,
+    "30m": 771
+   }
+  },
+  {
+   "key": "S_CPK",
+   "symbol": "CPK",
+   "name": "Chesapeake Utilities Corporation",
+   "group": "Queue",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "CPK",
+   "stock": true,
+   "list": "stocks",
+   "rows": 11771,
+   "first": "1980-03-17",
+   "last": "2026-11-27",
+   "fetched_rows": 11771,
+   "error": null,
+   "segments": [
+    {
+     "from": "1980-03-17",
+     "to": "2026-11-27",
+     "rows": 11771,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance CPK"
+    }
+   ],
+   "intraday": {
+    "60m": 5086,
+    "30m": 774
+   }
+  },
+  {
+   "key": "S_KLXE",
+   "symbol": "KLXE",
+   "name": "KLX Energy Services Holdings, Inc.",
+   "group": "Queue",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "KLXE",
+   "stock": true,
+   "list": "stocks",
+   "rows": 2073,
+   "first": "2018-08-29",
+   "last": "2026-11-27",
+   "fetched_rows": 2073,
+   "error": null,
+   "segments": [
+    {
+     "from": "2018-08-29",
+     "to": "2026-11-27",
+     "rows": 2073,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance KLXE"
+    }
+   ],
+   "intraday": {
+    "60m": 5078,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_NC",
+   "symbol": "NC",
+   "name": "NACCO Industries, Inc.",
+   "group": "Queue",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "NC",
+   "stock": true,
+   "list": "stocks",
+   "rows": 12464,
+   "first": "1977-06-17",
+   "last": "2026-11-27",
+   "fetched_rows": 12464,
+   "error": null,
+   "segments": [
+    {
+     "from": "1977-06-17",
+     "to": "2026-11-27",
+     "rows": 12464,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance NC"
+    }
+   ],
+   "intraday": {
+    "60m": 4041,
+    "30m": 591
+   }
+  },
+  {
+   "key": "S_BTCUSD",
+   "symbol": "BTC-USD",
+   "name": "Bitcoin",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "BTCUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 4455,
+   "first": "2014-09-17",
+   "last": "2026-11-27",
+   "fetched_rows": 4455,
+   "error": null,
+   "segments": [
+    {
+     "from": "2014-09-17",
+     "to": "2026-11-27",
+     "rows": 4455,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance BTC-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17487,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_NQ1_",
+   "symbol": "NQ=F",
+   "name": "Nasdaq 100 futures",
+   "group": "Futures",
+   "unit": "USD (futures)",
+   "decimals": 2,
+   "ticker": "NQ1!",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 6615,
+   "first": "2000-09-18",
+   "last": "2026-11-27",
+   "fetched_rows": 6614,
+   "error": null,
+   "segments": [
+    {
+     "from": "2000-09-18",
+     "to": "2026-11-27",
+     "rows": 6615,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance NQ=F"
+    }
+   ],
+   "intraday": {
+    "60m": 13734,
+    "30m": 2266
+   }
+  },
+  {
+   "key": "S_ES1_",
+   "symbol": "ES=F",
+   "name": "S&P 500 futures",
+   "group": "Futures",
+   "unit": "USD (futures)",
+   "decimals": 2,
+   "ticker": "ES1!",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 6615,
+   "first": "2000-09-18",
+   "last": "2026-11-27",
+   "fetched_rows": 6614,
+   "error": null,
+   "segments": [
+    {
+     "from": "2000-09-18",
+     "to": "2026-11-27",
+     "rows": 6615,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance ES=F"
+    }
+   ],
+   "intraday": {
+    "60m": 13738,
+    "30m": 2268
+   }
+  },
+  {
+   "key": "S_PAXGUSD",
+   "symbol": "PAXG-USD",
+   "name": "PAX Gold",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "PAXGUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 2620,
+   "first": "2019-09-26",
+   "last": "2026-11-27",
+   "fetched_rows": 2620,
+   "error": null,
+   "segments": [
+    {
+     "from": "2019-09-26",
+     "to": "2026-11-27",
+     "rows": 2620,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance PAXG-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17487,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_ETHUSD",
+   "symbol": "ETH-USD",
+   "name": "Ethereum",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "ETHUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 3306,
+   "first": "2017-11-09",
+   "last": "2026-11-27",
+   "fetched_rows": 3306,
+   "error": null,
+   "segments": [
+    {
+     "from": "2017-11-09",
+     "to": "2026-11-27",
+     "rows": 3306,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance ETH-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17484,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_YFIUSD",
+   "symbol": "YFI-USD",
+   "name": "yearn.finance",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "YFIUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 2322,
+   "first": "2020-07-20",
+   "last": "2026-11-27",
+   "fetched_rows": 2322,
+   "error": null,
+   "segments": [
+    {
+     "from": "2020-07-20",
+     "to": "2026-11-27",
+     "rows": 2322,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance YFI-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17328,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_LLY",
+   "symbol": "LLY",
+   "name": "Eli Lilly and Company",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "LLY",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 13737,
+   "first": "1972-06-01",
+   "last": "2026-11-27",
+   "fetched_rows": 13737,
+   "error": null,
+   "segments": [
+    {
+     "from": "1972-06-01",
+     "to": "2026-11-27",
+     "rows": 13737,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance LLY"
+    }
+   ],
+   "intraday": {
+    "60m": 5080,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_SNDK",
+   "symbol": "SNDK",
+   "name": "Sandisk Corporation",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "SNDK",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 448,
+   "first": "2025-02-13",
+   "last": "2026-11-27",
+   "fetched_rows": 446,
+   "error": null,
+   "segments": [
+    {
+     "from": "2025-02-13",
+     "to": "2026-11-27",
+     "rows": 448,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance SNDK"
+    }
+   ],
+   "intraday": {
+    "60m": 3088,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_ZECUSD",
+   "symbol": "ZEC-USD",
+   "name": "Zcash",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "ZECUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 3306,
+   "first": "2017-11-09",
+   "last": "2026-11-27",
+   "fetched_rows": 3306,
+   "error": null,
+   "segments": [
+    {
+     "from": "2017-11-09",
+     "to": "2026-11-27",
+     "rows": 3306,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance ZEC-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17486,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_MU",
+   "symbol": "MU",
+   "name": "Micron Technology",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "MU",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 10706,
+   "first": "1984-06-01",
+   "last": "2026-11-27",
+   "fetched_rows": 10706,
+   "error": null,
+   "segments": [
+    {
+     "from": "1984-06-01",
+     "to": "2026-11-27",
+     "rows": 10706,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance MU"
+    }
+   ],
+   "intraday": {
+    "60m": 5089,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_META",
+   "symbol": "META",
+   "name": "Meta Platforms",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "META",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 3653,
+   "first": "2012-05-18",
+   "last": "2026-11-27",
+   "fetched_rows": 3653,
+   "error": null,
+   "segments": [
+    {
+     "from": "2012-05-18",
+     "to": "2026-11-27",
+     "rows": 3653,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance META"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_LITE",
+   "symbol": "LITE",
+   "name": "Lumentum Holdings",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "LITE",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 2855,
+   "first": "2015-07-23",
+   "last": "2026-11-27",
+   "fetched_rows": 2855,
+   "error": null,
+   "segments": [
+    {
+     "from": "2015-07-23",
+     "to": "2026-11-27",
+     "rows": 2855,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance LITE"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_BNBUSD",
+   "symbol": "BNB-USD",
+   "name": "BNB",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "BNBUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 3306,
+   "first": "2017-11-09",
+   "last": "2026-11-27",
+   "fetched_rows": 3306,
+   "error": null,
+   "segments": [
+    {
+     "from": "2017-11-09",
+     "to": "2026-11-27",
+     "rows": 3306,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance BNB-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17487,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_AMD",
+   "symbol": "AMD",
+   "name": "Advanced Micro Devices",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "AMD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 11771,
+   "first": "1980-03-17",
+   "last": "2026-11-27",
+   "fetched_rows": 11771,
+   "error": null,
+   "segments": [
+    {
+     "from": "1980-03-17",
+     "to": "2026-11-27",
+     "rows": 11771,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance AMD"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_MSFT",
+   "symbol": "MSFT",
+   "name": "Microsoft Corp.",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "MSFT",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 10257,
+   "first": "1986-03-13",
+   "last": "2026-11-27",
+   "fetched_rows": 10257,
+   "error": null,
+   "segments": [
+    {
+     "from": "1986-03-13",
+     "to": "2026-11-27",
+     "rows": 10257,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance MSFT"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_XMRUSD",
+   "symbol": "XMR-USD",
+   "name": "Monero",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "XMRUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 3306,
+   "first": "2017-11-09",
+   "last": "2026-11-27",
+   "fetched_rows": 3306,
+   "error": null,
+   "segments": [
+    {
+     "from": "2017-11-09",
+     "to": "2026-11-27",
+     "rows": 3306,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance XMR-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17485,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_TSM",
+   "symbol": "TSM",
+   "name": "Taiwan Semiconductor",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "TSM",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 7329,
+   "first": "1997-10-09",
+   "last": "2026-11-27",
+   "fetched_rows": 7329,
+   "error": null,
+   "segments": [
+    {
+     "from": "1997-10-09",
+     "to": "2026-11-27",
+     "rows": 7329,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance TSM"
+    }
+   ],
+   "intraday": {
+    "60m": 5080,
+    "30m": 772
+   }
+  },
+  {
+   "key": "S_TSLA",
+   "symbol": "TSLA",
+   "name": "Tesla, Inc.",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "TSLA",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 4130,
+   "first": "2010-06-29",
+   "last": "2026-11-27",
+   "fetched_rows": 4130,
+   "error": null,
+   "segments": [
+    {
+     "from": "2010-06-29",
+     "to": "2026-11-27",
+     "rows": 4130,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance TSLA"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_AMAT",
+   "symbol": "AMAT",
+   "name": "Applied Materials",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "AMAT",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 11771,
+   "first": "1980-03-17",
+   "last": "2026-11-27",
+   "fetched_rows": 11771,
+   "error": null,
+   "segments": [
+    {
+     "from": "1980-03-17",
+     "to": "2026-11-27",
+     "rows": 11771,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance AMAT"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_AAPL",
+   "symbol": "AAPL",
+   "name": "Apple Inc",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "AAPL",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 11583,
+   "first": "1980-12-12",
+   "last": "2026-11-27",
+   "fetched_rows": 11583,
+   "error": null,
+   "segments": [
+    {
+     "from": "1980-12-12",
+     "to": "2026-11-27",
+     "rows": 11583,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance AAPL"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_AVGO",
+   "symbol": "AVGO",
+   "name": "Broadcom Inc.",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "AVGO",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 4355,
+   "first": "2009-08-06",
+   "last": "2026-11-27",
+   "fetched_rows": 4355,
+   "error": null,
+   "segments": [
+    {
+     "from": "2009-08-06",
+     "to": "2026-11-27",
+     "rows": 4355,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance AVGO"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_DELL",
+   "symbol": "DELL",
+   "name": "Dell Technologies",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "DELL",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 2585,
+   "first": "2016-08-17",
+   "last": "2026-11-27",
+   "fetched_rows": 2585,
+   "error": null,
+   "segments": [
+    {
+     "from": "2016-08-17",
+     "to": "2026-11-27",
+     "rows": 2585,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance DELL"
+    }
+   ],
+   "intraday": {
+    "60m": 5080,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_WDC",
+   "symbol": "WDC",
+   "name": "Western Digital",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "WDC",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 12118,
+   "first": "1978-10-31",
+   "last": "2026-11-27",
+   "fetched_rows": 12118,
+   "error": null,
+   "segments": [
+    {
+     "from": "1978-10-31",
+     "to": "2026-11-27",
+     "rows": 12118,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance WDC"
+    }
+   ],
+   "intraday": {
+    "60m": 5089,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_GOOG",
+   "symbol": "GOOG",
+   "name": "Alphabet Inc.",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "GOOG",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 5605,
+   "first": "2004-08-19",
+   "last": "2026-11-27",
+   "fetched_rows": 5605,
+   "error": null,
+   "segments": [
+    {
+     "from": "2004-08-19",
+     "to": "2026-11-27",
+     "rows": 5605,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance GOOG"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_AMZN",
+   "symbol": "AMZN",
+   "name": "Amazon.com",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "AMZN",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 7431,
+   "first": "1997-05-15",
+   "last": "2026-11-27",
+   "fetched_rows": 7431,
+   "error": null,
+   "segments": [
+    {
+     "from": "1997-05-15",
+     "to": "2026-11-27",
+     "rows": 7431,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance AMZN"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_IBM",
+   "symbol": "IBM",
+   "name": "International Business Machines",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "IBM",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 16336,
+   "first": "1962-01-02",
+   "last": "2026-11-27",
+   "fetched_rows": 16336,
+   "error": null,
+   "segments": [
+    {
+     "from": "1962-01-02",
+     "to": "2026-11-27",
+     "rows": 16336,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance IBM"
+    }
+   ],
+   "intraday": {
+    "60m": 5080,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_BCHUSD",
+   "symbol": "BCH-USD",
+   "name": "Bitcoin Cash",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "BCHUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 3306,
+   "first": "2017-11-09",
+   "last": "2026-11-27",
+   "fetched_rows": 3306,
+   "error": null,
+   "segments": [
+    {
+     "from": "2017-11-09",
+     "to": "2026-11-27",
+     "rows": 3306,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance BCH-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17487,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_ARM",
+   "symbol": "ARM",
+   "name": "Arm Holdings",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "ARM",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 805,
+   "first": "2023-09-14",
+   "last": "2026-11-27",
+   "fetched_rows": 805,
+   "error": null,
+   "segments": [
+    {
+     "from": "2023-09-14",
+     "to": "2026-11-27",
+     "rows": 805,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance ARM"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_TAOUSD",
+   "symbol": "TAO22974-USD",
+   "name": "Bittensor",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "TAOUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 1364,
+   "first": "2023-03-05",
+   "last": "2026-11-27",
+   "fetched_rows": 1364,
+   "error": null,
+   "segments": [
+    {
+     "from": "2023-03-05",
+     "to": "2026-11-27",
+     "rows": 1364,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance TAO22974-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17485,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_QCOM",
+   "symbol": "QCOM",
+   "name": "QUALCOMM",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "QCOM",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 8801,
+   "first": "1991-12-13",
+   "last": "2026-11-27",
+   "fetched_rows": 8801,
+   "error": null,
+   "segments": [
+    {
+     "from": "1991-12-13",
+     "to": "2026-11-27",
+     "rows": 8801,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance QCOM"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_PLTR",
+   "symbol": "PLTR",
+   "name": "Palantir Technologies",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "PLTR",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 1548,
+   "first": "2020-09-30",
+   "last": "2026-11-27",
+   "fetched_rows": 1548,
+   "error": null,
+   "segments": [
+    {
+     "from": "2020-09-30",
+     "to": "2026-11-27",
+     "rows": 1548,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance PLTR"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_NVDA",
+   "symbol": "NVDA",
+   "name": "NVIDIA Corporation",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "NVDA",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 7006,
+   "first": "1999-01-22",
+   "last": "2026-11-27",
+   "fetched_rows": 7006,
+   "error": null,
+   "segments": [
+    {
+     "from": "1999-01-22",
+     "to": "2026-11-27",
+     "rows": 7006,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance NVDA"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_MRVL",
+   "symbol": "MRVL",
+   "name": "Marvell Technology",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "MRVL",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 6642,
+   "first": "2000-06-30",
+   "last": "2026-11-27",
+   "fetched_rows": 6642,
+   "error": null,
+   "segments": [
+    {
+     "from": "2000-06-30",
+     "to": "2026-11-27",
+     "rows": 6642,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance MRVL"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_SPCX",
+   "symbol": "SPCX",
+   "name": "SPCX",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "SPCX",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 117,
+   "first": "2026-06-12",
+   "last": "2026-11-27",
+   "fetched_rows": 117,
+   "error": null,
+   "segments": [
+    {
+     "from": "2026-06-12",
+     "to": "2026-11-27",
+     "rows": 117,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance SPCX"
+    }
+   ],
+   "intraday": {
+    "60m": 815,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_COIN",
+   "symbol": "COIN",
+   "name": "Coinbase Global",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "COIN",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 1414,
+   "first": "2021-04-14",
+   "last": "2026-11-27",
+   "fetched_rows": 1414,
+   "error": null,
+   "segments": [
+    {
+     "from": "2021-04-14",
+     "to": "2026-11-27",
+     "rows": 1414,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance COIN"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_ORCL",
+   "symbol": "ORCL",
+   "name": "Oracle Corporation",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "ORCL",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 10258,
+   "first": "1986-03-12",
+   "last": "2026-11-27",
+   "fetched_rows": 10258,
+   "error": null,
+   "segments": [
+    {
+     "from": "1986-03-12",
+     "to": "2026-11-27",
+     "rows": 10258,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance ORCL"
+    }
+   ],
+   "intraday": {
+    "60m": 5080,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_NBIS",
+   "symbol": "NBIS",
+   "name": "Nebius Group",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "NBIS",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 528,
+   "first": "2024-10-21",
+   "last": "2026-11-27",
+   "fetched_rows": 528,
+   "error": null,
+   "segments": [
+    {
+     "from": "2024-10-21",
+     "to": "2026-11-27",
+     "rows": 528,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance NBIS"
+    }
+   ],
+   "intraday": {
+    "60m": 0,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_MSTR",
+   "symbol": "MSTR",
+   "name": "Strategy Inc",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "MSTR",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 7161,
+   "first": "1998-06-11",
+   "last": "2026-11-27",
+   "fetched_rows": 7161,
+   "error": null,
+   "segments": [
+    {
+     "from": "1998-06-11",
+     "to": "2026-11-27",
+     "rows": 7161,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance MSTR"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_CBRS",
+   "symbol": "CBRS",
+   "name": "Cerebras Systems",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "CBRS",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 137,
+   "first": "2026-05-14",
+   "last": "2026-11-27",
+   "fetched_rows": 137,
+   "error": null,
+   "segments": [
+    {
+     "from": "2026-05-14",
+     "to": "2026-11-27",
+     "rows": 137,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance CBRS"
+    }
+   ],
+   "intraday": {
+    "60m": 955,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_AAVEUSD",
+   "symbol": "AAVE-USD",
+   "name": "Aave",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "AAVEUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 2248,
+   "first": "2020-10-02",
+   "last": "2026-11-27",
+   "fetched_rows": 2248,
+   "error": null,
+   "segments": [
+    {
+     "from": "2020-10-02",
+     "to": "2020-10-02",
+     "rows": 1,
+     "quality": "daily close only",
+     "source": "Yahoo Finance AAVE-USD"
+    },
+    {
+     "from": "2020-10-03",
+     "to": "2026-11-27",
+     "rows": 2247,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance AAVE-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17485,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_BABA",
+   "symbol": "BABA",
+   "name": "Alibaba Group",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "BABA",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 3066,
+   "first": "2014-09-19",
+   "last": "2026-11-27",
+   "fetched_rows": 3066,
+   "error": null,
+   "segments": [
+    {
+     "from": "2014-09-19",
+     "to": "2026-11-27",
+     "rows": 3066,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance BABA"
+    }
+   ],
+   "intraday": {
+    "60m": 5080,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_OKBUSD",
+   "symbol": "OKB-USD",
+   "name": "OKB",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "OKBUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 2769,
+   "first": "2019-04-30",
+   "last": "2026-11-27",
+   "fetched_rows": 2769,
+   "error": null,
+   "segments": [
+    {
+     "from": "2019-04-30",
+     "to": "2026-11-27",
+     "rows": 2769,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance OKB-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17382,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_HOOD",
+   "symbol": "HOOD",
+   "name": "Robinhood Markets",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "HOOD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 1340,
+   "first": "2021-07-29",
+   "last": "2026-11-27",
+   "fetched_rows": 1340,
+   "error": null,
+   "segments": [
+    {
+     "from": "2021-07-29",
+     "to": "2026-11-27",
+     "rows": 1340,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance HOOD"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_SOLUSD",
+   "symbol": "SOL-USD",
+   "name": "Solana",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "SOLUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 2423,
+   "first": "2020-04-10",
+   "last": "2026-11-27",
+   "fetched_rows": 2423,
+   "error": null,
+   "segments": [
+    {
+     "from": "2020-04-10",
+     "to": "2026-11-27",
+     "rows": 2423,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance SOL-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17486,
+    "30m": 2875
+   }
+  },
+  {
+   "key": "S_HYPEUSD",
+   "symbol": "HYPE32196-USD",
+   "name": "Hyperliquid",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "HYPEUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 728,
+   "first": "2024-11-29",
+   "last": "2026-11-27",
+   "fetched_rows": 728,
+   "error": null,
+   "segments": [
+    {
+     "from": "2024-11-29",
+     "to": "2026-11-27",
+     "rows": 728,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance HYPE32196-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17448,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_CRCL",
+   "symbol": "CRCL",
+   "name": "Circle Internet Group",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "CRCL",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 373,
+   "first": "2025-06-05",
+   "last": "2026-11-27",
+   "fetched_rows": 373,
+   "error": null,
+   "segments": [
+    {
+     "from": "2025-06-05",
+     "to": "2026-11-27",
+     "rows": 373,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance CRCL"
+    }
+   ],
+   "intraday": {
+    "60m": 2588,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_NFLX",
+   "symbol": "NFLX",
+   "name": "Netflix, Inc.",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "NFLX",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 6169,
+   "first": "2002-05-23",
+   "last": "2026-11-27",
+   "fetched_rows": 6169,
+   "error": null,
+   "segments": [
+    {
+     "from": "2002-05-23",
+     "to": "2026-11-27",
+     "rows": 6169,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance NFLX"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_RKLB",
+   "symbol": "RKLB",
+   "name": "Rocket Lab",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "RKLB",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 1509,
+   "first": "2020-11-24",
+   "last": "2026-11-27",
+   "fetched_rows": 1509,
+   "error": null,
+   "segments": [
+    {
+     "from": "2020-11-24",
+     "to": "2026-11-27",
+     "rows": 1509,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance RKLB"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_INTC",
+   "symbol": "INTC",
+   "name": "Intel Corporation",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "INTC",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 11771,
+   "first": "1980-03-17",
+   "last": "2026-11-27",
+   "fetched_rows": 11771,
+   "error": null,
+   "segments": [
+    {
+     "from": "1980-03-17",
+     "to": "2026-11-27",
+     "rows": 11771,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance INTC"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_CRWV",
+   "symbol": "CRWV",
+   "name": "CoreWeave, Inc.",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "CRWV",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 420,
+   "first": "2025-03-28",
+   "last": "2026-11-27",
+   "fetched_rows": 420,
+   "error": null,
+   "segments": [
+    {
+     "from": "2025-03-28",
+     "to": "2026-11-27",
+     "rows": 420,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance CRWV"
+    }
+   ],
+   "intraday": {
+    "60m": 2917,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_ASML",
+   "symbol": "ASML",
+   "name": "ASML Holding",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "ASML",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 7980,
+   "first": "1995-03-15",
+   "last": "2026-11-27",
+   "fetched_rows": 7980,
+   "error": null,
+   "segments": [
+    {
+     "from": "1995-03-15",
+     "to": "2026-11-27",
+     "rows": 7980,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance ASML"
+    }
+   ],
+   "intraday": {
+    "60m": 5081,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_LTCUSD",
+   "symbol": "LTC-USD",
+   "name": "Litecoin",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "LTCUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 4455,
+   "first": "2014-09-17",
+   "last": "2026-11-27",
+   "fetched_rows": 4455,
+   "error": null,
+   "segments": [
+    {
+     "from": "2014-09-17",
+     "to": "2026-11-27",
+     "rows": 4455,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance LTC-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17486,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_GME",
+   "symbol": "GME",
+   "name": "GameStop Corp.",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "GME",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 6238,
+   "first": "2002-02-13",
+   "last": "2026-11-27",
+   "fetched_rows": 6238,
+   "error": null,
+   "segments": [
+    {
+     "from": "2002-02-13",
+     "to": "2026-11-27",
+     "rows": 6238,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance GME"
+    }
+   ],
+   "intraday": {
+    "60m": 5080,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_HIMS",
+   "symbol": "HIMS",
+   "name": "Hims & Hers Health",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "HIMS",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 1812,
+   "first": "2019-09-13",
+   "last": "2026-11-27",
+   "fetched_rows": 1812,
+   "error": null,
+   "segments": [
+    {
+     "from": "2019-09-13",
+     "to": "2026-11-27",
+     "rows": 1812,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance HIMS"
+    }
+   ],
+   "intraday": {
+    "60m": 5089,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_COMPUSD",
+   "symbol": "COMP5692-USD",
+   "name": "Compound",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "COMPUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 2355,
+   "first": "2020-06-17",
+   "last": "2026-11-27",
+   "fetched_rows": 2355,
+   "error": null,
+   "segments": [
+    {
+     "from": "2020-06-17",
+     "to": "2026-11-27",
+     "rows": 2355,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance COMP5692-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17486,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_BB",
+   "symbol": "BB",
+   "name": "BlackBerry Limited",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "BB",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 6997,
+   "first": "1999-02-04",
+   "last": "2026-11-27",
+   "fetched_rows": 6997,
+   "error": null,
+   "segments": [
+    {
+     "from": "1999-02-04",
+     "to": "2026-11-27",
+     "rows": 6997,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance BB"
+    }
+   ],
+   "intraday": {
+    "60m": 5080,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_LINKUSD",
+   "symbol": "LINK-USD",
+   "name": "Chainlink",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "LINKUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 3306,
+   "first": "2017-11-09",
+   "last": "2026-11-27",
+   "fetched_rows": 3306,
+   "error": null,
+   "segments": [
+    {
+     "from": "2017-11-09",
+     "to": "2026-11-27",
+     "rows": 3306,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance LINK-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17484,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_USAR",
+   "symbol": "USAR",
+   "name": "USA Rare Earth",
+   "group": "Stocks",
+   "unit": "USD per share",
+   "decimals": 2,
+   "ticker": "USAR",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 847,
+   "first": "2023-07-17",
+   "last": "2026-11-27",
+   "fetched_rows": 847,
+   "error": null,
+   "segments": [
+    {
+     "from": "2023-07-17",
+     "to": "2026-11-27",
+     "rows": 847,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance USAR"
+    }
+   ],
+   "intraday": {
+    "60m": 2990,
+    "30m": 775
+   }
+  },
+  {
+   "key": "S_AVAXUSD",
+   "symbol": "AVAX-USD",
+   "name": "Avalanche",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "AVAXUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 2260,
+   "first": "2020-07-13",
+   "last": "2026-11-27",
+   "fetched_rows": 2260,
+   "error": null,
+   "segments": [
+    {
+     "from": "2020-07-13",
+     "to": "2026-11-27",
+     "rows": 2260,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance AVAX-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17484,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_GMXUSD",
+   "symbol": "GMX11857-USD",
+   "name": "GMX",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "GMXUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 1901,
+   "first": "2021-09-14",
+   "last": "2026-11-27",
+   "fetched_rows": 1901,
+   "error": null,
+   "segments": [
+    {
+     "from": "2021-09-14",
+     "to": "2026-11-27",
+     "rows": 1901,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance GMX11857-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17382,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_INJUSD",
+   "symbol": "INJ-USD",
+   "name": "Injective",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "INJUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 2229,
+   "first": "2020-10-21",
+   "last": "2026-11-27",
+   "fetched_rows": 2229,
+   "error": null,
+   "segments": [
+    {
+     "from": "2020-10-21",
+     "to": "2026-11-27",
+     "rows": 2229,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance INJ-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17486,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_ETCUSD",
+   "symbol": "ETC-USD",
+   "name": "Ethereum Classic",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "ETCUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 3306,
+   "first": "2017-11-09",
+   "last": "2026-11-27",
+   "fetched_rows": 3306,
+   "error": null,
+   "segments": [
+    {
+     "from": "2017-11-09",
+     "to": "2026-11-27",
+     "rows": 3306,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance ETC-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17484,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_UNIUSD",
+   "symbol": "UNI7083-USD",
+   "name": "Uniswap",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "UNIUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 2262,
+   "first": "2020-09-18",
+   "last": "2026-11-27",
+   "fetched_rows": 2262,
+   "error": null,
+   "segments": [
+    {
+     "from": "2020-09-18",
+     "to": "2026-11-27",
+     "rows": 2262,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance UNI7083-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17485,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_NEARUSD",
+   "symbol": "NEAR-USD",
+   "name": "NEAR Protocol",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "NEARUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 2236,
+   "first": "2020-10-14",
+   "last": "2026-11-27",
+   "fetched_rows": 2236,
+   "error": null,
+   "segments": [
+    {
+     "from": "2020-10-14",
+     "to": "2026-11-27",
+     "rows": 2236,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance NEAR-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17486,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_ORDIUSD",
+   "symbol": "ORDI-USD",
+   "name": "ORDI",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "ORDIUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 1297,
+   "first": "2023-05-08",
+   "last": "2026-11-27",
+   "fetched_rows": 1297,
+   "error": null,
+   "segments": [
+    {
+     "from": "2023-05-08",
+     "to": "2026-11-27",
+     "rows": 1297,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance ORDI-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17380,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_EGLDUSD",
+   "symbol": "EGLD-USD",
+   "name": "MultiversX",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "EGLDUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 2276,
+   "first": "2020-09-04",
+   "last": "2026-11-27",
+   "fetched_rows": 2276,
+   "error": null,
+   "segments": [
+    {
+     "from": "2020-09-04",
+     "to": "2026-11-27",
+     "rows": 2276,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance EGLD-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17483,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_ICPUSD",
+   "symbol": "ICP-USD",
+   "name": "Internet Computer",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "ICPUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 2028,
+   "first": "2021-05-10",
+   "last": "2026-11-27",
+   "fetched_rows": 2028,
+   "error": null,
+   "segments": [
+    {
+     "from": "2021-05-10",
+     "to": "2021-05-10",
+     "rows": 1,
+     "quality": "daily close only",
+     "source": "Yahoo Finance ICP-USD"
+    },
+    {
+     "from": "2021-05-11",
+     "to": "2026-11-27",
+     "rows": 2027,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance ICP-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17487,
+    "30m": 2875
+   }
+  },
+  {
+   "key": "S_CAKEUSD",
+   "symbol": "CAKE-USD",
+   "name": "PancakeSwap",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "CAKEUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 2251,
+   "first": "2020-09-29",
+   "last": "2026-11-27",
+   "fetched_rows": 2251,
+   "error": null,
+   "segments": [
+    {
+     "from": "2020-09-29",
+     "to": "2026-11-27",
+     "rows": 2251,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance CAKE-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17486,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_PENDLEUSD",
+   "symbol": "PENDLE-USD",
+   "name": "Pendle",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 4,
+   "ticker": "PENDLEUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 2039,
+   "first": "2021-04-29",
+   "last": "2026-11-27",
+   "fetched_rows": 2039,
+   "error": null,
+   "segments": [
+    {
+     "from": "2021-04-29",
+     "to": "2026-11-27",
+     "rows": 2039,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance PENDLE-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17487,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_RENDERUSD",
+   "symbol": "RENDER-USD",
+   "name": "Render",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "RENDERUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 2360,
+   "first": "2020-06-11",
+   "last": "2026-11-27",
+   "fetched_rows": 2360,
+   "error": null,
+   "segments": [
+    {
+     "from": "2020-06-11",
+     "to": "2026-11-27",
+     "rows": 2360,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance RENDER-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17321,
+    "30m": 2875
+   }
+  },
+  {
+   "key": "S_RAYUSD",
+   "symbol": "RAY-USD",
+   "name": "Raydium",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "RAYUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 2106,
+   "first": "2021-02-21",
+   "last": "2026-11-27",
+   "fetched_rows": 2106,
+   "error": null,
+   "segments": [
+    {
+     "from": "2021-02-21",
+     "to": "2026-11-27",
+     "rows": 2106,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance RAY-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17446,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_ATOMUSD",
+   "symbol": "ATOM-USD",
+   "name": "Cosmos",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "ATOMUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 2816,
+   "first": "2019-03-14",
+   "last": "2026-11-27",
+   "fetched_rows": 2816,
+   "error": null,
+   "segments": [
+    {
+     "from": "2019-03-14",
+     "to": "2026-11-27",
+     "rows": 2816,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance ATOM-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17485,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "S_RPLUSD",
+   "symbol": "RPL-USD",
+   "name": "Rocket Pool",
+   "group": "Crypto",
+   "unit": "USD",
+   "decimals": 2,
+   "ticker": "RPLUSD",
+   "stock": true,
+   "list": "tradify247",
+   "rows": 3009,
+   "first": "2018-07-18",
+   "last": "2026-11-27",
+   "fetched_rows": 3009,
+   "error": null,
+   "segments": [
+    {
+     "from": "2018-07-18",
+     "to": "2026-11-27",
+     "rows": 3009,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance RPL-USD"
+    }
+   ],
+   "intraday": {
+    "60m": 17476,
+    "30m": 2879
+   }
+  },
+  {
+   "key": "US3M",
+   "symbol": "^IRX",
+   "name": "US Treasury 3-month bill",
+   "group": "US Treasuries",
+   "unit": "% yield",
+   "decimals": 3,
+   "rate": true,
+   "rows": 16705,
+   "first": "1960-01-04",
+   "last": "2026-11-27",
+   "fetched_rows": 16705,
+   "error": null,
+   "segments": [
+    {
+     "from": "1960-01-04",
+     "to": "1993-10-22",
+     "rows": 8402,
+     "quality": "daily close only",
+     "source": "Yahoo Finance ^IRX"
+    },
+    {
+     "from": "1993-10-25",
+     "to": "2026-11-27",
+     "rows": 8303,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance ^IRX"
+    }
+   ],
+   "intraday": {
+    "60m": 4190,
+    "30m": 708
+   }
+  },
+  {
+   "key": "US2Y",
+   "symbol": null,
+   "name": "US Treasury 2-year",
+   "group": "US Treasuries",
+   "unit": "% yield",
+   "decimals": 3,
+   "rate": true,
+   "rows": 9232,
+   "first": "1990-01-02",
+   "last": "2026-11-27",
+   "fetched_rows": 227,
+   "error": null,
+   "segments": [
+    {
+     "from": "1990-01-02",
+     "to": "2026-11-27",
+     "rows": 9232,
+     "quality": "daily close only",
+     "source": "US Treasury daily par yield curve (home.treasury.gov)"
+    }
+   ]
+  },
+  {
+   "key": "US5Y",
+   "symbol": "^FVX",
+   "name": "US Treasury 5-year",
+   "group": "US Treasuries",
+   "unit": "% yield",
+   "decimals": 3,
+   "rate": true,
+   "rows": 16215,
+   "first": "1962-01-02",
+   "last": "2026-11-27",
+   "fetched_rows": 16215,
+   "error": null,
+   "segments": [
+    {
+     "from": "1962-01-02",
+     "to": "1993-11-01",
+     "rows": 7911,
+     "quality": "daily close only",
+     "source": "Yahoo Finance ^FVX"
+    },
+    {
+     "from": "1993-11-02",
+     "to": "2026-11-27",
+     "rows": 8304,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance ^FVX"
+    }
+   ],
+   "intraday": {
+    "60m": 4190,
+    "30m": 706
+   }
+  },
+  {
+   "key": "US10Y",
+   "symbol": "^TNX",
+   "name": "US Treasury 10-year",
+   "group": "US Treasuries",
+   "unit": "% yield",
+   "decimals": 3,
+   "rate": true,
+   "rows": 16599,
+   "first": "1930-01-15",
+   "last": "2026-11-27",
+   "fetched_rows": 16215,
+   "error": null,
+   "segments": [
+    {
+     "from": "1930-01-15",
+     "to": "1953-03-15",
+     "rows": 279,
+     "quality": "monthly average",
+     "source": "Shiller long government bond yield, monthly (via datahub core/s-and-p-500)"
+    },
+    {
+     "from": "1953-04-15",
+     "to": "1961-12-15",
+     "rows": 105,
+     "quality": "monthly average",
+     "source": "FRED GS10 monthly average (via datahub core/bond-yields-us-10y)"
+    },
+    {
+     "from": "1962-01-02",
+     "to": "1993-11-01",
+     "rows": 7911,
+     "quality": "daily close only",
+     "source": "Yahoo Finance ^TNX"
+    },
+    {
+     "from": "1993-11-02",
+     "to": "2026-11-27",
+     "rows": 8304,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance ^TNX"
+    }
+   ],
+   "intraday": {
+    "60m": 4190,
+    "30m": 708
+   }
+  },
+  {
+   "key": "US30Y",
+   "symbol": "^TYX",
+   "name": "US Treasury 30-year",
+   "group": "US Treasuries",
+   "unit": "% yield",
+   "decimals": 3,
+   "rate": true,
+   "rows": 12473,
+   "first": "1977-02-15",
+   "last": "2026-11-27",
+   "fetched_rows": 12473,
+   "error": null,
+   "segments": [
+    {
+     "from": "1977-02-15",
+     "to": "1993-11-01",
+     "rows": 4169,
+     "quality": "daily close only",
+     "source": "Yahoo Finance ^TYX"
+    },
+    {
+     "from": "1993-11-02",
+     "to": "2026-11-27",
+     "rows": 8304,
+     "quality": "daily OHLC",
+     "source": "Yahoo Finance ^TYX"
+    }
+   ],
+   "intraday": {
+    "60m": 4190,
+    "30m": 708
+   }
+  },
+  {
+   "key": "UK5Y",
+   "symbol": null,
+   "name": "UK gilt 5-year (zero coupon)",
+   "group": "UK gilts",
+   "unit": "% yield",
+   "decimals": 3,
+   "rate": true,
+   "rows": 11349,
+   "first": "1982-01-04",
+   "last": "2026-11-25",
+   "fetched_rows": 18,
+   "error": null,
+   "segments": [
+    {
+     "from": "1982-01-04",
+     "to": "2026-11-25",
+     "rows": 11349,
+     "quality": "daily close only",
+     "source": "Bank of England nominal zero-coupon yield"
+    }
+   ]
+  },
+  {
+   "key": "UK10Y",
+   "symbol": null,
+   "name": "UK gilt 10-year (zero coupon)",
+   "group": "UK gilts",
+   "unit": "% yield",
+   "decimals": 3,
+   "rate": true,
+   "rows": 11349,
+   "first": "1982-01-04",
+   "last": "2026-11-25",
+   "fetched_rows": 18,
+   "error": null,
+   "segments": [
+    {
+     "from": "1982-01-04",
+     "to": "2026-11-25",
+     "rows": 11349,
+     "quality": "daily close only",
+     "source": "Bank of England nominal zero-coupon yield"
+    }
+   ]
+  },
+  {
+   "key": "UK20Y",
+   "symbol": null,
+   "name": "UK gilt 20-year (zero coupon)",
+   "group": "UK gilts",
+   "unit": "% yield",
+   "decimals": 3,
+   "rate": true,
+   "rows": 8793,
+   "first": "1992-02-11",
+   "last": "2026-11-25",
+   "fetched_rows": 18,
+   "error": null,
+   "segments": [
+    {
+     "from": "1992-02-11",
+     "to": "2026-11-25",
+     "rows": 8793,
+     "quality": "daily close only",
+     "source": "Bank of England nominal zero-coupon yield"
+    }
+   ]
+  },
+  {
+   "key": "JP2Y",
+   "symbol": null,
+   "name": "JGB 2-year",
+   "group": "JGBs",
+   "unit": "% yield",
+   "decimals": 3,
+   "rate": true,
+   "rows": 12986,
+   "first": "1974-09-24",
+   "last": "2026-11-26",
+   "fetched_rows": 17,
+   "error": null,
+   "segments": [
+    {
+     "from": "1974-09-24",
+     "to": "2026-11-26",
+     "rows": 12986,
+     "quality": "daily close only",
+     "source": "Japan Ministry of Finance JGB interest rates"
+    }
+   ]
+  },
+  {
+   "key": "JP5Y",
+   "symbol": null,
+   "name": "JGB 5-year",
+   "group": "JGBs",
+   "unit": "% yield",
+   "decimals": 3,
+   "rate": true,
+   "rows": 13347,
+   "first": "1974-09-24",
+   "last": "2026-11-26",
+   "fetched_rows": 17,
+   "error": null,
+   "segments": [
+    {
+     "from": "1974-09-24",
+     "to": "2026-11-26",
+     "rows": 13347,
+     "quality": "daily close only",
+     "source": "Japan Ministry of Finance JGB interest rates"
+    }
+   ]
+  },
+  {
+   "key": "JP10Y",
+   "symbol": null,
+   "name": "JGB 10-year",
+   "group": "JGBs",
+   "unit": "% yield",
+   "decimals": 3,
+   "rate": true,
+   "rows": 9986,
+   "first": "1986-07-05",
+   "last": "2026-11-26",
+   "fetched_rows": 17,
+   "error": null,
+   "segments": [
+    {
+     "from": "1986-07-05",
+     "to": "2026-11-26",
+     "rows": 9986,
+     "quality": "daily close only",
+     "source": "Japan Ministry of Finance JGB interest rates"
+    }
+   ]
+  },
+  {
+   "key": "JP30Y",
+   "symbol": null,
+   "name": "JGB 30-year",
+   "group": "JGBs",
+   "unit": "% yield",
+   "decimals": 3,
+   "rate": true,
+   "rows": 6670,
+   "first": "1999-09-02",
+   "last": "2026-11-26",
+   "fetched_rows": 17,
+   "error": null,
+   "segments": [
+    {
+     "from": "1999-09-02",
+     "to": "2026-11-26",
+     "rows": 6670,
+     "quality": "daily close only",
+     "source": "Japan Ministry of Finance JGB interest rates"
+    }
+   ]
+  },
+  {
+   "key": "EA2Y",
+   "symbol": null,
+   "name": "Euro area 2-year (ECB AAA curve)",
+   "group": "Euro area (ECB)",
+   "unit": "% yield",
+   "decimals": 3,
+   "rate": true,
+   "rows": 5683,
+   "first": "2004-09-06",
+   "last": "2026-11-26",
+   "fetched_rows": 19,
+   "error": null,
+   "segments": [
+    {
+     "from": "2004-09-06",
+     "to": "2026-11-26",
+     "rows": 5683,
+     "quality": "daily close only",
+     "source": "ECB euro area AAA government spot curve"
+    }
+   ]
+  },
+  {
+   "key": "EA5Y",
+   "symbol": null,
+   "name": "Euro area 5-year (ECB AAA curve)",
+   "group": "Euro area (ECB)",
+   "unit": "% yield",
+   "decimals": 3,
+   "rate": true,
+   "rows": 5683,
+   "first": "2004-09-06",
+   "last": "2026-11-26",
+   "fetched_rows": 19,
+   "error": null,
+   "segments": [
+    {
+     "from": "2004-09-06",
+     "to": "2026-11-26",
+     "rows": 5683,
+     "quality": "daily close only",
+     "source": "ECB euro area AAA government spot curve"
+    }
+   ]
+  },
+  {
+   "key": "EA10Y",
+   "symbol": null,
+   "name": "Euro area 10-year (ECB AAA curve)",
+   "group": "Euro area (ECB)",
+   "unit": "% yield",
+   "decimals": 3,
+   "rate": true,
+   "rows": 5848,
+   "first": "1990-12-15",
+   "last": "2026-11-26",
+   "fetched_rows": 19,
+   "error": null,
+   "segments": [
+    {
+     "from": "1990-12-15",
+     "to": "2004-08-15",
+     "rows": 165,
+     "quality": "monthly average",
+     "source": "ECB euro area 10-year long-term interest rate, monthly (IRS)"
+    },
+    {
+     "from": "2004-09-06",
+     "to": "2026-11-26",
+     "rows": 5683,
+     "quality": "daily close only",
+     "source": "ECB euro area AAA government spot curve"
+    }
+   ]
+  },
+  {
+   "key": "EA30Y",
+   "symbol": null,
+   "name": "Euro area 30-year (ECB AAA curve)",
+   "group": "Euro area (ECB)",
+   "unit": "% yield",
+   "decimals": 3,
+   "rate": true,
+   "rows": 5683,
+   "first": "2004-09-06",
+   "last": "2026-11-26",
+   "fetched_rows": 19,
+   "error": null,
+   "segments": [
+    {
+     "from": "2004-09-06",
+     "to": "2026-11-26",
+     "rows": 5683,
+     "quality": "daily close only",
+     "source": "ECB euro area AAA government spot curve"
+    }
+   ]
+  }
+ ],
+ "stocks_source": {
+  "stocks.json": {
+   "tracker": "97ac8676-a99e-4ca2-9542-41cd95972608",
+   "coverage_url": "/_blob/9332b81787b171f980e5038539ff632d",
+   "queue_version": 7,
+   "read_at": "2026-11-13"
+  },
+  "tradify247.json": {
+   "list": "tradify247",
+   "note": "group auto = Stocks / Crypto / Futures by instrument type",
+   "added": "2026-11-14"
+  }
+ },
+ "cpi": "US CPI-U all items, BLS (via datahub core/cpi-us)"
+}
