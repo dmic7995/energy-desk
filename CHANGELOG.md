@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-11-29 — Tracker page code export
+- Exported the Energy coverage tracker's page code verbatim (`index.html`, `lib.js`, `brief.js`) to `site/src/tracker/legacy/` with `MANIFEST.json` checksums, as the reference source for the §2.11 standalone port.
+
 ## 2026-11-29 — Tabula Mercatuum export
 - Exported the Tabula Mercatuum artifact byte for byte (134 files, checksums verified): viewer to `site/src/tabula/`, engine to `pipeline/mercatus.py`, price database to `data/`, co-editor list to `data/lists/tradify247.json`. Intraday files excluded (rebuilt nightly).
 
