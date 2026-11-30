@@ -1,0 +1,16 @@
+name: Request Write-Up
+description: Queue up to 5 tickers for full write-up using filings, inbox facts, and Petroleum library (C6)
+title: "Write-up: "
+labels: ["writeup-request"]
+body:
+  - type: input
+    id: tickers
+    attributes:
+      label: Tickers (max 5, comma-separated)
+      placeholder: "RRC, LBRT"
+    validations:
+      required: true
+  - type: textarea
+    id: angle
+    attributes:
+      label: Thesis angle / questions to answer

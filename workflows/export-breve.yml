@@ -1,0 +1,24 @@
+name: W12 Export Breve
+on:
+  schedule:
+    - cron: '55 10,11 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Export for Breve Matutinum
+        run: python pipeline/export_breve.py
+      - name: Commit
+        run: |
+          git config user.name "energy-desk-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add exports/breve/ data/_ready/breve-export/
+          git diff --cached --quiet || (git commit -m "data(breve): daily export" && git push)

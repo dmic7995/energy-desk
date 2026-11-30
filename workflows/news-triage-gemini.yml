@@ -1,0 +1,23 @@
+name: W5 News Triage (Gemini)
+on:
+  workflow_run:
+    workflows: ['W4 RSS Feeds Pull']
+    types: [completed]
+  push:
+    branches: ['inbox/mac-news']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Gemini Triage
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: echo "Wire Gemini CLI action with runbooks/gemini/triage.md once GEMINI_API_KEY is set."

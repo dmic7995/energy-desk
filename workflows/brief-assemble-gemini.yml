@@ -1,0 +1,22 @@
+name: W8 Brief Assemble (Gemini)
+on:
+  workflow_dispatch:
+    inputs:
+      ticker:
+        description: 'Ticker to draft'
+        required: true
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Assemble First Draft
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: echo "Run Gemini brief draft using runbooks/gemini/brief_draft.md"

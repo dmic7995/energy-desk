@@ -1,0 +1,31 @@
+name: W1 Prices Live
+on:
+  schedule:
+    - cron: '*/30 11-22 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Timezone gate (07:00-17:30 ET)
+        run: python pipeline/tz_gate.py --between 07:00-17:30 --tz America/New_York
+      - name: Fetch live quotes
+        run: |
+          if [ -f pipeline/mercatus.py ]; then
+            python pipeline/mercatus.py live --stocks data/stocks.json data/lists/*.json --json data/live/quotes.json
+          else
+            echo "Awaiting pipeline/mercatus.py export from Tabula Mercatuum"
+          fi
+      - name: Commit if changed
+        run: |
+          git config user.name "energy-desk-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/live/quotes.json || true
+          git diff --cached --quiet || (git commit -m "data(live): quotes [skip ci]" && git push) || true

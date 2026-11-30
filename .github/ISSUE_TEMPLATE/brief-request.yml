@@ -1,0 +1,17 @@
+name: Request Research Brief
+description: Queue one or more tickers for SEC/FRED prep and brief assembly (replaces Task Launcher)
+title: "Brief: "
+labels: ["brief-request"]
+body:
+  - type: input
+    id: tickers
+    attributes:
+      label: Tickers (comma-separated)
+      placeholder: "PSX, VLO, KLXE"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Focus or special notes
+      placeholder: "Optional catalyst or deflator notes"

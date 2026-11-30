@@ -1,0 +1,21 @@
+name: W4 RSS Feeds Pull
+on:
+  schedule:
+    - cron: '0 11,12,16,17,21,22 * * 1-5'
+    - cron: '0 13,14,19,20,0,1 * * 0,6'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install feedparser
+      - name: Pull RSS
+        run: python pipeline/feeds.py

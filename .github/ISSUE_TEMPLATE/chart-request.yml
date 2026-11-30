@@ -1,0 +1,26 @@
+name: Request TradingView Charts
+description: Queue TradingView chart snapshots for Mac fetcher (C5) and Claude chart reader (C3)
+title: "Charts: "
+labels: ["chart-request"]
+body:
+  - type: input
+    id: ticker
+    attributes:
+      label: Ticker
+      placeholder: "APA"
+    validations:
+      required: true
+  - type: checkboxes
+    id: timeframes
+    attributes:
+      label: Timeframes
+      options:
+        - label: Daily (D)
+        - label: Weekly (W)
+        - label: Monthly (M)
+        - label: Yearly (Y)
+  - type: input
+    id: ratios
+    attributes:
+      label: Ratio denominators (optional, comma-separated)
+      placeholder: "GOLD, SILVER, XLE"

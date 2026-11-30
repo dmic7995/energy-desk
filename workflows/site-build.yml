@@ -1,0 +1,23 @@
+name: W10 Site Build
+on:
+  workflow_run:
+    workflows: ['W2 Prices Evening', 'W5 News Triage (Gemini)']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build allowlisted site
+        run: python site/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: energy-desk-site
+          path: site/dist/
