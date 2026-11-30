@@ -16,13 +16,30 @@
     live: null,
   };
 
-  // ---------------- Theme ----------------
+  // ---------------- Theme (Mensura & Marian-Blue Nocturne) ----------------
   const THEME_KEY = 'energy_desk_theme';
+  const EPIGRAPHS = {
+    mensura: {
+      quote: 'Sed omnia in mensura, et numero, et pondere disposuisti.',
+      ref: 'Sap. xi. 21',
+    },
+    nocturne: {
+      quote: 'Signum magnum apparuit in caelo: mulier amicta sole, et luna sub pedibus eius.',
+      ref: 'Apoc. xii. 1',
+    },
+  };
+
   function applyTheme(theme) {
-    document.documentElement.dataset.theme = theme;
-    $('#theme-toggle').textContent = 'Theme: ' + (theme === 'nocturne' ? 'Nocturne' : 'Mensura');
-    try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+    const mode = theme === 'nocturne' ? 'nocturne' : 'mensura';
+    document.documentElement.dataset.theme = mode;
+    $('#theme-toggle').textContent = 'Theme: ' + (mode === 'nocturne' ? 'Nocturne' : 'Mensura');
+    const ep = EPIGRAPHS[mode];
+    const eq = $('#epigraph-text'), er = $('#epigraph-ref');
+    if (eq) eq.textContent = ep.quote;
+    if (er) er.textContent = ep.ref;
+    try { localStorage.setItem(THEME_KEY, mode); } catch (_) {}
   }
+
   applyTheme((() => { try { return localStorage.getItem(THEME_KEY) || 'mensura'; } catch (_) { return 'mensura'; } })());
   $('#theme-toggle').addEventListener('click', () => {
     applyTheme(document.documentElement.dataset.theme === 'nocturne' ? 'mensura' : 'nocturne');
@@ -188,7 +205,6 @@
     tb.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
     tb.querySelectorAll('[data-open-gold]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openGold, true)));
 
-    // Mini Briefs
     const bl = $('#ov-briefs-list');
     if (briefFiles.length) {
       bl.innerHTML = briefFiles.slice(0, 6).map((f) => `
@@ -200,7 +216,6 @@
       bl.innerHTML = `<p class="muted">No compiled PDFs in <code>data/briefs/pdf/</code> yet. Once Claude exports briefs or W6/T11 builds them, direct download links appear here automatically.</p>`;
     }
 
-    // Mini Setups
     const sl = $('#ov-setups-list');
     sl.innerHTML = setupItems.slice(0, 6).map((x) => `
       <div class="mini-row">
@@ -219,7 +234,6 @@
     const cat = $('#board-cat').value;
     const q = ($('#board-search').value || '').trim().toLowerCase();
 
-    // Populate datalist once
     const dl = $('#all-series-list');
     if (!dl.children.length) {
       dl.innerHTML = Object.keys(S).map((k) => `<option value="${esc(k.replace(/^S_/, ''))}">${esc(S[k].name || k)}</option>`).join('');

@@ -4,16 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Energy Desk — Coverage, Tabula Mercatuum &amp; Briefs</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IM+FELL+English+SC&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IM+FELL+English+SC&family=UnifrakturMaguntia&display=swap">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="shell">
+  <div class="shell page-frame">
+    <i class="corner c1" aria-hidden="true"></i>
+    <i class="corner c2" aria-hidden="true"></i>
+    <i class="corner c3" aria-hidden="true"></i>
+    <i class="corner c4" aria-hidden="true"></i>
+
     <header class="topbar">
       <div class="brand">
-        <span class="cross" aria-hidden="true">✠</span>
+        <svg class="fleuron" width="54" height="22" viewBox="0 0 130 34" aria-hidden="true">
+          <path d="M65 4v26M58 10l7-6 7 6M60 26l5 4 5-4"/>
+          <path d="M62 17c-8-10-20-10-26-2 4 6 12 6 16 1-3-4-8-3-9 0M68 17c8-10 20-10 26-2-4 6-12 6-16 1 3-4 8-3 9 0"/>
+          <path d="M36 15c-8 0-14 2-22 2M94 15c8 0 14 2 22 2"/>
+          <circle cx="65" cy="17" r="2.6" class="fdot"/>
+          <circle cx="10" cy="17" r="1.8" class="fdot"/>
+          <circle cx="120" cy="17" r="1.8" class="fdot"/>
+        </svg>
         <div>
-          <h1>Energy Desk</h1>
+          <h1><span class="ini">E</span>nergy <span class="ini">D</span>esk</h1>
           <p class="subtitle">Coverage Tracker · Tabula Mercatuum · Briefs &amp; Operations</p>
         </div>
       </div>
@@ -28,9 +40,14 @@
 
       <div class="top-actions">
         <span id="asof-badge" class="badge">Loading…</span>
-        <button type="button" id="theme-toggle" class="btn-ghost" title="Switch between Mensura and Nocturne themes">Theme: Mensura</button>
+        <button type="button" id="theme-toggle" class="btn-ghost" title="Toggle between Mensura (parchment) and Nocturne (Marian blue)">Theme: Mensura</button>
       </div>
     </header>
+
+    <div class="epigraph-bar" aria-label="Epigraph">
+      <span id="epigraph-text" class="epi-quote">Sed omnia in mensura, et numero, et pondere disposuisti.</span>
+      <span id="epigraph-ref" class="epi-ref">Sap. xi. 21</span>
+    </div>
 
     <div class="ticker-strip" id="ticker-strip" aria-label="Key Market Benchmarks"></div>
 
@@ -42,7 +59,7 @@
         <div class="two-col">
           <article class="card">
             <div class="card-head">
-              <h2>Covered Portfolio &amp; Queue</h2>
+              <h2>✠ Covered Portfolio &amp; Queue</h2>
               <button type="button" class="btn-link" data-jump="coverage">Open Coverage →</button>
             </div>
             <p class="muted">Active energy names from <code>data/stocks.json</code> paired with latest closes from <code>data/summary.json</code>. Click any ticker to chart it in Tabula.</p>
@@ -57,7 +74,7 @@
           <div class="stack">
             <article class="card">
               <div class="card-head">
-                <h2>Prepared Briefs &amp; Workbooks</h2>
+                <h2>✠ Prepared Briefs &amp; Workbooks</h2>
                 <button type="button" class="btn-link" data-jump="briefs">All Downloads →</button>
               </div>
               <div id="ov-briefs-list" class="brief-mini-list"></div>
@@ -65,7 +82,7 @@
 
             <article class="card">
               <div class="card-head">
-                <h2>Top Swing Setups</h2>
+                <h2>✠ Top Swing Setups</h2>
                 <button type="button" class="btn-link" data-jump="markets" data-sub="setups">Full Screener →</button>
               </div>
               <div id="ov-setups-list" class="setup-mini-list"></div>
@@ -182,11 +199,11 @@
           </div>
           <div class="two-col">
             <article class="card">
-              <h2>Ticker News Wire</h2>
+              <h2>✠ Ticker News Wire</h2>
               <div id="wire-list" class="feed-list"></div>
             </article>
             <article class="card">
-              <h2>Thesis Developments Log</h2>
+              <h2>✠ Thesis Developments Log</h2>
               <div id="dev-list" class="feed-list"></div>
             </article>
           </div>
@@ -195,7 +212,7 @@
         <div class="subpanel" id="sub-coverage-undercovered" hidden>
           <article class="card">
             <div class="card-head">
-              <h2>Seeking Alpha Undercovered Shortlist</h2>
+              <h2>✠ Seeking Alpha Undercovered Shortlist</h2>
               <a class="btn-ghost" href="https://github.com/dmic7995/energy-desk/actions/workflows/undercovered-screen.yml" target="_blank" rel="noopener">Run Screener ↗</a>
             </div>
             <p class="muted">Populated automatically when Seeking Alpha CSVs are pushed to <code>data/undercovered/raw/</code> (filtered against <code>data/exclusions.json</code>).</p>
@@ -218,7 +235,7 @@
         <div class="two-col">
           <article class="card">
             <div class="card-head">
-              <h2>Prepared Briefs (PDF) &amp; Workbooks (.xlsx)</h2>
+              <h2>✠ Prepared Briefs (PDF) &amp; Workbooks (.xlsx)</h2>
               <span class="badge" id="briefs-count">0 files</span>
             </div>
             <p class="muted">Direct download links for every compiled research brief PDF in <code>data/briefs/pdf/</code> and reconciliation workbook in <code>data/workbooks/xlsx/</code>.</p>
@@ -232,7 +249,7 @@
 
           <article class="card">
             <div class="card-head">
-              <h2>Active Brief Queue</h2>
+              <h2>✠ Active Brief Queue</h2>
               <a class="btn-ghost" href="https://github.com/dmic7995/energy-desk/actions/workflows/sec-fred-pipeline.yml" target="_blank" rel="noopener">Run SEC/FRED ↗</a>
             </div>
             <p class="muted">Tickers queued for data preparation, chart readings, and PDF assembly.</p>
@@ -265,7 +282,7 @@
         <div class="subpanel" id="sub-ops-status" hidden>
           <article class="card">
             <div class="card-head">
-              <h2>Recent Task Runs</h2>
+              <h2>✠ Recent Task Runs</h2>
               <a class="btn-ghost" href="./status/" target="_blank" rel="noopener">Standalone Status ↗</a>
             </div>
             <div class="table-wrap">
@@ -278,6 +295,12 @@
         </div>
       </section>
     </main>
+
+    <footer class="colophon">
+      <span>Energy Desk · Anno Domini MMXXVI</span>
+      <span class="col-cross" aria-hidden="true">✠</span>
+      <span>Mensura &amp; Nocturne (Marian Blue)</span>
+    </footer>
   </div>
 
   <script src="./app.js"></script>
