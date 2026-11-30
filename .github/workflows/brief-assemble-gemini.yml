@@ -5,6 +5,10 @@ on:
       ticker:
         description: 'Ticker to draft'
         required: true
+      use_pattern_charts:
+        description: 'Synthesize color-coded pattern charts from Mercatuum bars instead of new captures (true/false)'
+        required: false
+        default: 'true'
 permissions:
   contents: write
 jobs:
@@ -16,7 +20,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Synthesize color-coded Mercatuum pattern charts for brief
+        run: |
+          python pipeline/pattern_charts.py --tickers "${{ github.event.inputs.ticker }}"
       - name: Assemble First Draft
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: echo "Run Gemini brief draft using runbooks/gemini/brief_draft.md"
+        run: echo "Run Gemini brief draft using runbooks/gemini/brief_draft.md and runbooks/gemini/pattern_charts.md"
+      - name: Commit pattern charts and manifest
+        run: |
+          git config user.name "energy-desk-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/briefs/charts/ data/briefs/pattern_charts.json
+          git diff --cached --quiet || (git commit -m "data(briefs): add color-coded Mercatuum pattern chart for ${{ github.event.inputs.ticker }}" && git push)
