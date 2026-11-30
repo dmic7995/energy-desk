@@ -22,7 +22,7 @@ def main():
         shutil.rmtree(dist)
     os.makedirs(dist, exist_ok=True)
 
-    for src in ("site/src/tracker", "site/src/tabula", "site/src/status"):
+    for src in ("site/src/tracker", "site/src/tabula", "site/src/launcher", "site/src/status"):
         if os.path.exists(src):
             shutil.copytree(src, os.path.join(dist, os.path.basename(src)))
 
