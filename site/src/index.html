@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Energy Desk — Hub</title>
+  <style>
+    :root{--bg:#f3f5f4;--panel:#ffffff;--fg:#17201d;--muted:#5b6964;--line:#d5ddd9;--accent:#0f6b52}
+    @media (prefers-color-scheme:dark){:root{--bg:#111614;--panel:#18201d;--fg:#e4ebe8;--muted:#98a6a0;--line:#2b3632;--accent:#4fc59c}}
+    body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,sans-serif}
+    .wrap{max-width:48rem;margin:2.5rem auto;padding:0 1rem;display:grid;gap:1.25rem}
+    h1{margin:0;font-size:1.75rem}
+    .muted{margin:0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+    a.card{display:grid;gap:.35rem;padding:1rem 1.15rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit}
+    a.card:hover{border-color:var(--accent)}
+    a.card b{color:var(--accent);font-size:1.05rem}
+    a.card span{font-size:.9rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div>
+      <h1>Energy Desk</h1>
+      <p class="muted">Unified finance, energy coverage, Seeking Alpha research, and Tabula Mercatuum.</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="./tracker/"><b>Coverage Tracker</b><span>10-tab portfolio tracker, PPI/EPS reconciliation, undercovered lists, and brief builder.</span></a>
+      <a class="card" href="./tabula/"><b>Tabula Mercatuum</b><span>Daily OHLC bars, yields, FX, ratios, and swing setups viewer.</span></a>
+      <a class="card" href="./launcher/"><b>Task Launcher</b><span>Dispatch GitHub Actions workflows and open brief, chart, or write-up requests.</span></a>
+      <a class="card" href="./status/"><b>System Status</b><span>Latest task runs, durations, and staleness healthchecks.</span></a>
+    </div>
+  </div>
+</body>
+</html>

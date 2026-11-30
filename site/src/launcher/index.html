@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Energy Desk — Task Launcher</title>
+  <title>Tracker Task Launcher — Energy Desk</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap">
   <style>
     :root{
-      color-scheme:light;
+      color-scheme:light;box-sizing:border-box;
       --bg:#f3f5f4;--panel:#ffffff;--fg:#17201d;--muted:#5b6964;--line:#d5ddd9;--track:#e3e9e6;
       --accent:#0f6b52;--accent-fg:#ffffff;--ok:#1b7a4a;--bad:#b3382c;
       --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
@@ -21,161 +22,141 @@
     }
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--body)}
-    .wrap{
-      max-width:42rem;margin:0 auto;
-      padding-block:28px 40px;
-      padding-left:max(16px,env(safe-area-inset-left,0px));
-      padding-right:max(16px,env(safe-area-inset-right,0px));
-      display:grid;gap:18px;
-    }
+    .wrap{max-width:44rem;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px));display:grid;gap:18px}
     h1{font:600 1.7rem/1.15 var(--display);letter-spacing:.01em;margin:0;text-wrap:balance}
-    .lede{margin:0;color:var(--muted);max-width:62ch}
+    .lede{margin:0;color:var(--muted);max-width:64ch}
     .tasks{display:grid;gap:12px}
-    .task{
-      background:var(--panel);border:1px solid var(--line);border-radius:10px;
-      padding:14px 16px;display:grid;grid-template-columns:1fr auto;
-      gap:6px 16px;align-items:center;
-    }
-    .task h2{font:600 1.05rem/1.3 var(--display);margin:0}
+    .task{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center}
+    .task h2{font:600 1.05rem/1.3 var(--display);margin:0;display:flex;align-items:center;gap:8px}
+    .tag{font:400 .72rem/1 var(--mono);padding:2px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
     .task p{margin:0;color:var(--muted);font-size:.9rem;min-width:0}
-    .actions{grid-row:1 / span 2;grid-column:2;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
-    .btn{
-      display:inline-block;text-decoration:none;font:600 .88rem var(--body);
-      background:var(--accent);color:var(--accent-fg);border:0;border-radius:8px;
-      padding:.52rem .95rem;cursor:pointer;white-space:nowrap;text-align:center;
-    }
-    .btn.secondary{
-      background:transparent;color:var(--accent);border:1px solid var(--line);
-      font-weight:500;padding:.38rem .75rem;font-size:.82rem;
-    }
-    .btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+    .task a.btn{grid-row:1 / span 2;grid-column:2;font:600 .9rem var(--body);background:var(--accent);color:var(--accent-fg);border:0;border-radius:8px;padding:.55rem 1rem;text-decoration:none;white-space:nowrap;text-align:center}
+    .task a.btn:hover{filter:brightness(1.06)}
+    .task a.btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
     .prog{grid-column:1 / -1;display:grid;gap:4px;margin-top:4px}
-    .row{display:flex;justify-content:space-between;gap:12px;font:.82rem/1.4 var(--mono);color:var(--muted)}
+    .row{display:flex;justify-content:space-between;gap:12px;font:.8rem/1.4 var(--mono);color:var(--muted)}
     .row b{font-weight:400;color:var(--fg);font-variant-numeric:tabular-nums}
-    .bar{height:8px;border-radius:4px;background:var(--track);overflow:hidden}
+    .bar{height:7px;border-radius:4px;background:var(--track);overflow:hidden}
     .bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .5s ease}
-    .bar.done span{background:var(--ok)}.bar.fail span{background:var(--bad)}
-    .status{grid-column:1 / -1;font:.82rem/1.4 var(--mono);color:var(--muted);min-height:1.1em}
+    .bar.done span{background:var(--ok);width:100%}
+    .bar.fail span{background:var(--bad);width:100%}
+    .status{grid-column:1 / -1;font:.8rem/1.4 var(--mono);color:var(--muted)}
     .status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
-    .foot{font-size:.85rem;color:var(--muted);margin:0;display:flex;flex-wrap:wrap;gap:8px 16px}
+    .foot{font-size:.85rem;color:var(--muted);margin:0;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     .foot a{color:var(--accent)}
-    @media (max-width:520px){
-      .task{grid-template-columns:1fr}
-      .actions{grid-row:auto;grid-column:1;flex-direction:row;align-items:center}
-    }
+    @media (max-width:520px){.task{grid-template-columns:1fr}.task a.btn{grid-row:auto;grid-column:1;justify-self:start}}
   </style>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap">
 </head>
 <body>
-<div class="wrap">
-  <h1>Energy Desk Task Launcher</h1>
-  <p class="lede">Dispatches GitHub Actions workflows and opens structured GitHub Issue Forms for your Energy Desk pipeline—replacing the old Claude-only launcher with zero API keys required.</p>
+  <div class="wrap">
+    <h1>Tracker task launcher</h1>
+    <p class="lede">Dispatches Energy Desk workflows and Mac/Claude tasks via GitHub Actions and Issue Forms—zero API keys required. Last recorded run states load automatically from <code>data/runs/task-runs.jsonl</code>.</p>
 
-  <div class="tasks">
-    <section class="task" id="reader" data-task="T13">
-      <h2>Read queued charts (T13)</h2>
-      <p>Queues Claude (L3) to read every unread chart up to <code>chart_cap</code> into <code>data/charts/readings/</code>.</p>
-      <div class="actions">
-        <a class="btn" href="https://github.com/dmic7995/energy-desk/issues/new?template=chart-request.yml" target="_blank" rel="noopener">Request chart read</a>
-      </div>
-      <div class="prog"><div class="row"><span class="lb">Last run: checking…</span><b class="pc">—</b></div><div class="bar"><span></span></div></div>
-      <div class="status" role="status"></div>
-    </section>
+    <div class="tasks">
+      <section class="task" id="reader" data-task="T13">
+        <h2>Read queued charts <span class="tag">L3 Claude · T13</span></h2>
+        <p>Reads every unread chart up to <code>chart_cap</code> into <code>data/charts/readings/</code> so briefs include current technical targets.</p>
+        <a class="btn" href="https://github.com/dmic7995/energy-desk/issues/new?template=chart-request.yml" target="_blank" rel="noopener">Open chart request</a>
+        <div class="prog"><div class="row"><span class="lb">No runs logged yet</span><b class="pc">—</b></div><div class="bar"><span></span></div></div>
+        <div class="status"></div>
+      </section>
 
-    <section class="task" id="tvfetch" data-task="T12">
-      <h2>Fetch charts from TradingView (T12)</h2>
-      <p>Opens a chart-request issue for the Mac fetcher (C5, layout <code>4GCFMIdR</code>, max 10/run and 30/day, 25–40 s apart).</p>
-      <div class="actions">
+      <section class="task" id="tvfetch" data-task="T12">
+        <h2>Fetch charts from TradingView <span class="tag">L4 Mac · T12</span></h2>
+        <p>Snapshots queued charts from layout <code>4GCFMIdR</code> (max 10/run, 30/day, 25–40 s apart). Requires Mac awake with Claude open and TradingView signed in.</p>
         <a class="btn" href="https://github.com/dmic7995/energy-desk/issues/new?template=chart-request.yml" target="_blank" rel="noopener">Queue TV fetch</a>
-      </div>
-      <div class="prog"><div class="row"><span class="lb">Last run: checking…</span><b class="pc">—</b></div><div class="bar"><span></span></div></div>
-      <div class="status" role="status"></div>
-    </section>
+        <div class="prog"><div class="row"><span class="lb">No runs logged yet</span><b class="pc">—</b></div><div class="bar"><span></span></div></div>
+        <div class="status"></div>
+      </section>
 
-    <section class="task" id="prep" data-task="T08">
-      <h2>Prepare queued briefs (T08 / T09)</h2>
-      <p>Runs the SEC EDGAR + FRED + Yahoo pipeline (<code>W6</code>) and reconciliation datasets (<code>W7</code>), or queues specific tickers via an issue.</p>
-      <div class="actions">
-        <a class="btn" href="https://github.com/dmic7995/energy-desk/actions/workflows/sec-fred-pipeline.yml" target="_blank" rel="noopener">Run W6 Action</a>
-        <a class="btn secondary" href="https://github.com/dmic7995/energy-desk/issues/new?template=brief-request.yml" target="_blank" rel="noopener">Brief issue form</a>
-      </div>
-      <div class="prog"><div class="row"><span class="lb">Last run: checking…</span><b class="pc">—</b></div><div class="bar"><span></span></div></div>
-      <div class="status" role="status"></div>
-    </section>
+      <section class="task" id="prep" data-task="T08">
+        <h2>Prepare queued briefs <span class="tag">L1 Actions · T08</span></h2>
+        <p>Runs <code>prep.py</code> for SEC EDGAR filings, FRED deflators, ratings, prices, and reconciliation workbooks for every queued ticker.</p>
+        <a class="btn" href="https://github.com/dmic7995/energy-desk/actions/workflows/sec-fred-pipeline.yml" target="_blank" rel="noopener">Run SEC/FRED</a>
+        <div class="prog"><div class="row"><span class="lb">No runs logged yet</span><b class="pc">—</b></div><div class="bar"><span></span></div></div>
+        <div class="status"></div>
+      </section>
 
-    <section class="task" id="feed" data-task="T04">
-      <h2>Refresh headlines &amp; live prices (T01 / T04)</h2>
-      <p>Dispatches the RSS pull (<code>W4</code>) or live market quotes (<code>W1</code>) directly on GitHub Actions.</p>
-      <div class="actions">
+      <section class="task" id="briefreq" data-task="T10">
+        <h2>Request a new ticker brief <span class="tag">Issue Form · T08/T10</span></h2>
+        <p>Opens the structured <code>brief-request</code> issue form to queue one or more tickers for pipeline prep and brief assembly.</p>
+        <a class="btn" href="https://github.com/dmic7995/energy-desk/issues/new?template=brief-request.yml" target="_blank" rel="noopener">Request brief</a>
+        <div class="prog"><div class="row"><span class="lb">No runs logged yet</span><b class="pc">—</b></div><div class="bar"><span></span></div></div>
+        <div class="status"></div>
+      </section>
+
+      <section class="task" id="feed" data-task="T04">
+        <h2>Refresh energy headlines <span class="tag">L1 Actions · T04</span></h2>
+        <p>Dispatches the RSS pull (EIA, OilPrice, Rigzone, gCaptain). Mac news pages (Reuters, S&amp;P Global, Argus) run via C4 on your Mac.</p>
         <a class="btn" href="https://github.com/dmic7995/energy-desk/actions/workflows/feeds-rss.yml" target="_blank" rel="noopener">Run RSS pull</a>
-        <a class="btn secondary" href="https://github.com/dmic7995/energy-desk/actions/workflows/prices-live.yml" target="_blank" rel="noopener">Run live quotes</a>
-      </div>
-      <div class="prog"><div class="row"><span class="lb">Last run: checking…</span><b class="pc">—</b></div><div class="bar"><span></span></div></div>
-      <div class="status" role="status"></div>
-    </section>
+        <div class="prog"><div class="row"><span class="lb">No runs logged yet</span><b class="pc">—</b></div><div class="bar"><span></span></div></div>
+        <div class="status"></div>
+      </section>
 
-    <section class="task" id="writeup" data-task="T15">
-      <h2>Request full write-up (T15)</h2>
-      <p>Queues up to 5 tickers for Claude Mac (C6) using SEC filings, private inbox facts, and the read-only Petroleum library.</p>
-      <div class="actions">
-        <a class="btn" href="https://github.com/dmic7995/energy-desk/issues/new?template=writeup-request.yml" target="_blank" rel="noopener">Open write-up form</a>
-      </div>
-      <div class="prog"><div class="row"><span class="lb">Last run: checking…</span><b class="pc">—</b></div><div class="bar"><span></span></div></div>
-      <div class="status" role="status"></div>
-    </section>
+      <section class="task" id="prices" data-task="T02">
+        <h2>Update market bars &amp; setups <span class="tag">L1 Actions · T02</span></h2>
+        <p>Runs <code>mercatus.py update</code> to refresh daily OHLC bars, yields, FX, CPI, and swing setups across Daniel's list and Tradify247.</p>
+        <a class="btn" href="https://github.com/dmic7995/energy-desk/actions/workflows/prices-evening.yml" target="_blank" rel="noopener">Run evening bars</a>
+        <div class="prog"><div class="row"><span class="lb">No runs logged yet</span><b class="pc">—</b></div><div class="bar"><span></span></div></div>
+        <div class="status"></div>
+      </section>
+
+      <section class="task" id="writeup" data-task="T15">
+        <h2>Request full write-up <span class="tag">L4 Mac · T15</span></h2>
+        <p>Opens the <code>writeup-request</code> issue form (max 5 tickers) combining SEC filings, inbox facts, and the read-only Petroleum library.</p>
+        <a class="btn" href="https://github.com/dmic7995/energy-desk/issues/new?template=writeup-request.yml" target="_blank" rel="noopener">Request write-up</a>
+        <div class="prog"><div class="row"><span class="lb">No runs logged yet</span><b class="pc">—</b></div><div class="bar"><span></span></div></div>
+        <div class="status"></div>
+      </section>
+    </div>
+
+    <p class="foot">
+      <span>
+        <a href="../tracker/">Coverage Tracker</a> ·
+        <a href="../tabula/">Tabula Mercatuum</a> ·
+        <a href="../status/">System Status</a>
+      </span>
+      <a href="https://github.com/dmic7995/energy-desk/actions" target="_blank" rel="noopener">All GitHub Actions ↗</a>
+    </p>
   </div>
 
-  <p class="foot">
-    <a href="../tracker/">Open Coverage Tracker</a>
-    <a href="../tabula/">Open Tabula Mercatuum</a>
-    <a href="../status/">View Full Run Status</a>
-    <a href="https://github.com/dmic7995/energy-desk/actions" target="_blank" rel="noopener">GitHub Actions</a>
-  </p>
-</div>
-
-<script>
-(function () {
-  function fmtTime(iso) {
-    if (!iso) return '—';
-    var d = new Date(iso);
-    return isNaN(d) ? iso : d.toLocaleString([], {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'});
-  }
-  fetch('../data/runs/task-runs.jsonl', {cache: 'no-cache'})
-    .then(function (r) { return r.ok ? r.text() : ''; })
-    .then(function (txt) {
-      var latest = {};
-      txt.trim().split(/\r?\n/).filter(Boolean).forEach(function (line) {
+  <script>
+    (function () {
+      function fmtTime(iso) {
+        if (!iso) return '—';
         try {
-          var rec = JSON.parse(line);
-          if (rec && rec.task) latest[rec.task] = rec;
-        } catch (e) {}
-      });
-      document.querySelectorAll('.task[data-task]').forEach(function (sec) {
-        var id = sec.getAttribute('data-task');
-        var rec = latest[id];
-        var lb = sec.querySelector('.lb');
-        var pc = sec.querySelector('.pc');
-        var bar = sec.querySelector('.bar');
-        var st = sec.querySelector('.status');
-        if (!rec) {
-          lb.textContent = 'No runs recorded yet';
-          pc.textContent = '0%';
-          return;
+          return new Date(iso).toLocaleString([], {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'});
+        } catch (_) { return iso; }
+      }
+      fetch('../data/runs/task-runs.jsonl', {cache: 'no-cache'})
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (txt) {
+          var latest = new Map();
+          txt.trim().split(/\r?\n/).filter(Boolean).forEach(function (line) {
+            try { var rec = JSON.parse(line); if (rec.task) latest.set(rec.task, rec); } catch (_) {}
+          });
+          document.querySelectorAll('.task[data-task]').forEach(function (sec) {
+            var rec = latest.get(sec.dataset.task);
+            if (!rec) return;
+            var lb = sec.querySelector('.lb'), pc = sec.querySelector('.pc'), br = sec.querySelector('.bar'), st = sec.querySelector('.status');
+            lb.textContent = 'Last run: ' + fmtTime(rec.finished_at) + ' (' + rec.owner + ')';
+            pc.textContent = rec.minutes != null ? rec.minutes + ' min' : rec.status;
+            br.className = 'bar ' + (rec.status === 'ok' ? 'done' : rec.status === 'failed' ? 'fail' : '');
+            st.className = 'status ' + (rec.status === 'ok' ? 'ok' : rec.status === 'failed' ? 'bad' : '');
+            st.textContent = rec.notes || (rec.status === 'ok' ? 'Succeeded.' : 'Ended with status: ' + rec.status);
+          });
+        })
+        .catch(function () {});
+
+      var h = (location.hash || '').slice(1);
+      if (h) {
+        var target = document.getElementById(h);
+        if (target) {
+          target.style.outline = '2px solid var(--accent)';
+          target.scrollIntoView({behavior: 'smooth', block: 'center'});
         }
-        var ok = rec.status === 'ok';
-        var fail = rec.status === 'failed';
-        lb.textContent = (ok ? 'Finished ' : fail ? 'Failed ' : 'Skipped ') + fmtTime(rec.finished_at);
-        pc.textContent = ok ? '100%' : fail ? 'ERR' : 'SKIP';
-        bar.className = 'bar' + (ok ? ' done' : fail ? ' fail' : '');
-        bar.firstElementChild.style.width = ok || fail ? '100%' : '50%';
-        st.className = 'status' + (ok ? ' ok' : fail ? ' bad' : '');
-        st.textContent = (rec.owner || 'actions') + ' · ' + (rec.minutes != null ? rec.minutes + ' min' : '') + (rec.notes ? ' · ' + rec.notes : '');
-      });
-    })
-    .catch(function () {
-      document.querySelectorAll('.task .lb').forEach(function (el) { el.textContent = 'Run log not yet initialized'; });
-    });
-})();
-</script>
+      }
+    })();
+  </script>
 </body>
 </html>
