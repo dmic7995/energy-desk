@@ -301,6 +301,7 @@ html, body {
 }
 .card-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
@@ -312,6 +313,34 @@ html, body {
 }
 .muted { margin: 0; color: var(--muted); font-size: 0.86rem; }
 code { font: 0.82rem var(--mono); background: var(--surface-alt); padding: 1px 4px; border-radius: 3px; }
+
+/* CSV Dropzone */
+.dropzone {
+  display: grid;
+  gap: 4px;
+  place-items: center;
+  text-align: center;
+  padding: 20px 16px;
+  border: 1.5px dashed var(--gilt);
+  border-radius: 6px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.dropzone:hover, .dropzone.over {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.dropzone b { color: var(--accent); font-weight: 600; }
+.chk-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  cursor: pointer;
+}
 
 /* Controls & Buttons */
 .controls {
@@ -435,6 +464,7 @@ tbody tr:hover { background: var(--surface-alt); }
 }
 .pill.long, .pill.ok { color: var(--ok); border-color: var(--ok); }
 .pill.short, .pill.bad { color: var(--bad); border-color: var(--bad); }
+.pill.warn { color: var(--warn); border-color: var(--warn); }
 
 /* Lists */
 .brief-mini-list, .setup-mini-list, .feed-list {

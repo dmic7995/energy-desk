@@ -12,6 +12,8 @@
     devs: null,
     briefs: null,
     undercovered: null,
+    exclusions: new Set(),
+    ucLocal: [], // uploaded CSV lists saved in localStorage
     runs: [],
     live: null,
   };
@@ -151,6 +153,250 @@
     if (s.group === 'Queue') return 'queue';
     return 'coverage';
   }
+
+  // ---------------- Undercovered CSV Uploader & Screener ----------------
+  const UC_KEY = 'energy_desk_uc_uploads_v1';
+  const UC_ALIAS = { HLX: 'HOS', ARX: 'AETUF', 'ARX:CA': 'AETUF', AE: 'AMPY' };
+  const UC_ENERGY = /energy|oil|gas|petrol|refin|pipeline|midstream|drilling|coal|uranium|tanker|lng\b/i;
+
+  function parseCSV(text) {
+    const clean = text.replace(/^\uFEFF/, '');
+    const first = clean.split(/\r?\n/, 1)[0] || '';
+    const sep = (first.match(/\t/g) || []).length > (first.match(/,/g) || []).length ? '\t'
+      : (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : ',';
+    const out = [];
+    let row = [], cur = '', q = false;
+    for (let i = 0; i < clean.length; i++) {
+      const c = clean[i];
+      if (q) {
+        if (c === '"') {
+          if (clean[i + 1] === '"') { cur += '"'; i++; } else q = false;
+        } else cur += c;
+      } else if (c === '"') {
+        q = true;
+      } else if (c === sep) {
+        row.push(cur); cur = '';
+      } else if (c === '\n' || c === '\r') {
+        if (c === '\r' && clean[i + 1] === '\n') i++;
+        row.push(cur); cur = '';
+        if (row.some((x) => x.trim() !== '')) out.push(row);
+        row = [];
+      } else cur += c;
+    }
+    row.push(cur);
+    if (row.some((x) => x.trim() !== '')) out.push(row);
+    return out;
+  }
+
+  function findCol(heads, tests) {
+    for (const re of tests) {
+      const i = heads.findIndex((h) => re.test(h));
+      if (i >= 0) return i;
+    }
+    return -1;
+  }
+
+  function listDateFromName(name) {
+    let m = String(name).match(/(20\d{2})[-_.](\d{2})[-_.](\d{2})/);
+    if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+    m = String(name).match(/(\d{2})[-_.](\d{2})[-_.](\d{2})/);
+    if (m) return `20${m[1]}-${m[2]}-${m[3]}`;
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function parseUndercoveredCSV(fileName, text) {
+    const grid = parseCSV(text);
+    if (grid.length < 2) return null;
+    const heads = grid[0].map((h) => h.trim());
+    const c = {
+      ticker: findCol(heads, [/^(ticker|symbol)$/i, /ticker|symbol/i]),
+      name: findCol(heads, [/^(company|name|company name)$/i, /company|name/i]),
+      sector: findCol(heads, [/sector/i]),
+      industry: findCol(heads, [/industry/i]),
+      pay: findCol(heads, [/current payment/i, /payment|payout|pay\b|rate/i]),
+      last: findCol(heads, [/last.*(cover|article|publish)/i, /cover.*date|date.*cover/i, /date/i]),
+      pv: findCol(heads, [/page ?views?|\bpvs?\b/i, /views/i]),
+      pending: findCol(heads, [/pending/i]),
+    };
+    if (c.ticker < 0) return { error: `No Ticker/Symbol column found in ${fileName}.` };
+
+    const get = (r, i) => (i >= 0 && r[i] != null ? r[i].trim() : '');
+    const rows = grid.slice(1).map((r) => {
+      const tk = get(r, c.ticker).toUpperCase();
+      const payTxt = get(r, c.pay);
+      const pm = payTxt.replace(/,/g, '').match(/\d+(\.\d+)?/);
+      const pvRaw = get(r, c.pv).replace(/,/g, '');
+      const lastTxt = get(r, c.last);
+      const t = Date.parse(lastTxt);
+      return {
+        ticker: tk,
+        name: get(r, c.name),
+        sector: get(r, c.sector),
+        industry: get(r, c.industry),
+        pay: pm ? Number(pm[0]) : null,
+        payTxt,
+        lastTxt,
+        lastTs: isNaN(t) ? null : t,
+        pv: pvRaw !== '' && !isNaN(Number(pvRaw)) ? Number(pvRaw) : null,
+        pending: /^(true|yes|1)$/i.test(get(r, c.pending)),
+      };
+    }).filter((r) => r.ticker);
+
+    return { file: fileName, date: listDateFromName(fileName), rows, hasSector: c.sector >= 0 || c.industry >= 0 };
+  }
+
+  function loadUcLocal() {
+    try {
+      const raw = localStorage.getItem(UC_KEY);
+      if (raw) STATE.ucLocal = JSON.parse(raw) || [];
+    } catch (_) { STATE.ucLocal = []; }
+  }
+
+  function saveUcLocal() {
+    try { localStorage.setItem(UC_KEY, JSON.stringify(STATE.ucLocal)); } catch (_) {}
+  }
+
+  async function handleUcFiles(fileList) {
+    const files = [...(fileList || [])].filter(Boolean);
+    if (!files.length) return;
+    const errors = [];
+    for (const f of files) {
+      const txt = await f.text();
+      const parsed = parseUndercoveredCSV(f.name, txt);
+      if (!parsed || parsed.error) {
+        errors.push((parsed && parsed.error) || `${f.name}: empty CSV`);
+        continue;
+      }
+      STATE.ucLocal = STATE.ucLocal.filter((x) => x.date !== parsed.date || x.file !== parsed.file);
+      STATE.ucLocal.push(parsed);
+    }
+    STATE.ucLocal.sort((a, b) => a.date.localeCompare(b.date));
+    saveUcLocal();
+    if (errors.length) $('#uc-summary').textContent = errors.join(' · ');
+    renderUndercovered();
+  }
+
+  function coveredTickerMap() {
+    const m = new Map();
+    ((STATE.stocks && STATE.stocks.stocks) || []).forEach((s) => m.set(s.ticker, s));
+    (Array.isArray(STATE.coverage) ? STATE.coverage : []).forEach((r) => m.set(r.ticker, r));
+    return m;
+  }
+
+  function renderUndercovered() {
+    const covM = coveredTickerMap();
+    const wrap = $('#uc-table-wrap');
+    const summary = $('#uc-summary');
+    const clearBtn = $('#uc-clear');
+    const expBtn = $('#uc-export-json');
+
+    const latest = STATE.ucLocal.length ? STATE.ucLocal[STATE.ucLocal.length - 1] : null;
+    if (latest) {
+      const scope = $('#uc-scope').value;
+      const covF = $('#uc-cov').value;
+      const hidePend = $('#uc-hide-pending').checked;
+      const hideExcl = $('#uc-hide-excl').checked;
+      const q = ($('#uc-search').value || '').trim().toLowerCase();
+
+      const filtered = latest.rows.map((r) => {
+        const canon = UC_ALIAS[r.ticker] || r.ticker;
+        const cov = covM.get(r.ticker) || covM.get(canon) || null;
+        const isEnergy = !latest.hasSector || UC_ENERGY.test((r.sector || '') + ' ' + (r.industry || ''));
+        const isExcl = STATE.exclusions.has(r.ticker) || STATE.exclusions.has(canon);
+        return { r, cov, isEnergy, isExcl };
+      }).filter(({ r, cov, isEnergy, isExcl }) => {
+        if (scope === 'energy' && !isEnergy && !cov) return false;
+        if (covF === 'new' && cov) return false;
+        if (covF === 'covered' && !cov) return false;
+        if (hidePend && r.pending) return false;
+        if (hideExcl && isExcl && !cov) return false;
+        if (q && !(r.ticker + ' ' + r.name + ' ' + r.industry + ' ' + r.sector).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      filtered.sort((a, b) =>
+        (a.cov ? 0 : 1) - (b.cov ? 0 : 1) ||
+        (b.r.pay ?? -1) - (a.r.pay ?? -1) ||
+        (a.r.lastTs ?? 0) - (b.r.lastTs ?? 0) ||
+        (b.r.pv ?? -1) - (a.r.pv ?? -1)
+      );
+
+      summary.textContent = `Loaded ${STATE.ucLocal.length} CSV file(s) · Showing latest (${latest.file}, ${latest.date}): ${filtered.length} of ${latest.rows.length} stocks matched.`;
+      wrap.hidden = false;
+      clearBtn.hidden = false;
+      expBtn.hidden = false;
+
+      const tb = $('#uc-table tbody');
+      tb.innerHTML = filtered.slice(0, 400).map(({ r, cov }) => {
+        const days = r.lastTs ? Math.round((Date.now() - r.lastTs) / 864e5) : null;
+        const saStatus = r.pending
+          ? '<span class="pill bad">Pending review</span>'
+          : days == null
+            ? '<span class="pill ok">Never covered</span>'
+            : days <= 30
+              ? `<span class="pill warn">${days}d ago</span>`
+              : `<span class="pill ok">${days > 365 ? Math.floor(days / 365) + 'y' : days + 'd'} ago</span>`;
+        const dashBadge = cov
+          ? `<span class="pill ok">${esc(cov.group || cov.action || 'Covered')}</span>`
+          : '<span class="pill">New</span>';
+        const key = 'S_' + String(cov ? cov.ticker : r.ticker).replace(/:/g, '_');
+        const issueUrl = `https://github.com/dmic7995/energy-desk/issues/new?template=brief-request.yml&title=${encodeURIComponent('Brief: ' + r.ticker)}`;
+        return `<tr>
+          <td><button type="button" class="tk-btn" data-open-tabula="${esc(key)}">${esc(r.ticker)}</button></td>
+          <td>${esc(r.name || (cov && cov.name) || '')}</td>
+          <td>${dashBadge}</td>
+          <td>${saStatus}</td>
+          <td class="num">${r.pay != null ? '$' + r.pay : (r.payTxt || '—')}</td>
+          <td>${esc(r.lastTxt || '—')}</td>
+          <td class="num">${r.pv != null ? Number(r.pv).toLocaleString() : '—'}</td>
+          <td>${esc(r.industry || r.sector || '—')}</td>
+          <td>
+            <button type="button" class="btn-sm" data-open-tabula="${esc(key)}">Chart</button>
+            <a class="btn-sm" href="${issueUrl}" target="_blank" rel="noopener">+ Brief</a>
+          </td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="9" class="muted">No stocks match the current filters.</td></tr>';
+
+      tb.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
+    } else {
+      summary.textContent = 'No CSV uploaded in this browser yet. Drop a Seeking Alpha undercovered-stocks CSV above to screen it immediately.';
+      wrap.hidden = true;
+      clearBtn.hidden = true;
+      expBtn.hidden = true;
+    }
+
+    const box = $('#undercovered-box');
+    const u = STATE.undercovered;
+    if (u && u.shortlist && u.shortlist.length) {
+      box.innerHTML = `<p class="muted" style="margin-top:8px"><b>GitHub Archive (<code>data/undercovered/history.json</code>):</b> ${u.lists} archived list(s) · ${u.tickers} unique tickers · ${u.shortlist.length} energy shortlist candidates:</p>
+        <div class="controls">${u.shortlist.map((tk) => `<a class="btn-sm" href="https://github.com/dmic7995/energy-desk/issues/new?template=brief-request.yml&title=${encodeURIComponent('Brief: ' + tk)}" target="_blank" rel="noopener">${esc(tk)} +Brief</a>`).join('')}</div>`;
+    } else {
+      box.innerHTML = '';
+    }
+  }
+
+  // Bind dropzone & filters
+  const ucDrop = $('#uc-drop');
+  const ucFile = $('#uc-file');
+  if (ucDrop && ucFile) {
+    ucDrop.addEventListener('click', () => ucFile.click());
+    ucDrop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ucFile.click(); } });
+    ucFile.addEventListener('change', () => { handleUcFiles(ucFile.files); ucFile.value = ''; });
+    ['dragenter', 'dragover'].forEach((t) => ucDrop.addEventListener(t, (e) => { e.preventDefault(); ucDrop.classList.add('over'); }));
+    ['dragleave', 'drop'].forEach((t) => ucDrop.addEventListener(t, (e) => { e.preventDefault(); ucDrop.classList.remove('over'); }));
+    ucDrop.addEventListener('drop', (e) => handleUcFiles(e.dataTransfer && e.dataTransfer.files));
+  }
+  ['#uc-scope', '#uc-cov', '#uc-hide-pending', '#uc-hide-excl'].forEach((s) => $(s).addEventListener('change', renderUndercovered));
+  $('#uc-search').addEventListener('input', renderUndercovered);
+  $('#uc-clear').addEventListener('click', () => { STATE.ucLocal = []; saveUcLocal(); renderUndercovered(); });
+  $('#uc-export-json').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(STATE.ucLocal, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'undercovered-screened.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 15000);
+  });
 
   // ---------------- Renderers ----------------
   function renderTickerStrip() {
@@ -374,17 +620,6 @@
       </div>`).join('') || '<p class="muted">No developments in <code>data/news/developments.json</code> yet.</p>';
   }
 
-  function renderUndercovered() {
-    const box = $('#undercovered-box');
-    const u = STATE.undercovered;
-    if (!u || !u.shortlist || !u.shortlist.length) {
-      box.innerHTML = '<p class="muted">No screened undercovered CSVs in <code>data/undercovered/history.json</code> yet.</p>';
-      return;
-    }
-    box.innerHTML = `<p class="muted">${u.lists} list(s) archived · ${u.tickers} unique tickers · ${u.shortlist.length} energy shortlist candidates:</p>
-      <div class="controls">${u.shortlist.map((tk) => `<a class="btn-sm" href="https://github.com/dmic7995/energy-desk/issues/new?template=brief-request.yml&title=${encodeURIComponent('Brief: ' + tk)}" target="_blank" rel="noopener">${esc(tk)} +Brief</a>`).join('')}</div>`;
-  }
-
   function renderBriefs() {
     const q = ($('#briefs-search').value || '').trim().toLowerCase();
     const files = ((STATE.briefs && STATE.briefs.files) || []).filter((f) =>
@@ -454,7 +689,8 @@
 
   // ---------------- Boot ----------------
   async function boot() {
-    const [summary, stocks, setups, coverage, queue, feed, devs, briefs, undercovered, live, runsTxt] = await Promise.all([
+    loadUcLocal();
+    const [summary, stocks, setups, coverage, queue, feed, devs, briefs, undercovered, exclusions, live, runsTxt] = await Promise.all([
       getJSON('./data/summary.json'),
       getJSON('./data/stocks.json'),
       getJSON('./data/setups.json'),
@@ -464,6 +700,7 @@
       getJSON('./data/news/developments.json'),
       getJSON('./data/briefs/index.json'),
       getJSON('./data/undercovered/history.json'),
+      getJSON('./data/exclusions.json'),
       getJSON('./data/live/quotes.json'),
       getText('./data/runs/task-runs.jsonl'),
     ]);
@@ -477,6 +714,7 @@
     STATE.devs = devs;
     STATE.briefs = briefs;
     STATE.undercovered = undercovered;
+    STATE.exclusions = new Set((exclusions && exclusions.tickers) || []);
     STATE.live = live;
     STATE.runs = runsTxt.trim().split(/\r?\n/).filter(Boolean).map((l) => { try { return JSON.parse(l); } catch (_) { return null; } }).filter(Boolean);
 

@@ -17,6 +17,7 @@ PUBLIC_DATA_ALLOWLIST = [
     "data/setups.json",
     "data/cpi.csv",
     "data/stocks.json",
+    "data/exclusions.json",
     "data/live/quotes.json",
     "data/coverage/coverage.json",
     "data/coverage/queue.json",

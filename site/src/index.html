@@ -212,10 +212,46 @@
         <div class="subpanel" id="sub-coverage-undercovered" hidden>
           <article class="card">
             <div class="card-head">
-              <h2>✠ Seeking Alpha Undercovered Shortlist</h2>
-              <a class="btn-ghost" href="https://github.com/dmic7995/energy-desk/actions/workflows/undercovered-screen.yml" target="_blank" rel="noopener">Run Screener ↗</a>
+              <h2>✠ Seeking Alpha Undercovered CSV Uploader &amp; Screener</h2>
+              <div class="controls" style="margin:0">
+                <a class="btn-ghost" href="https://github.com/dmic7995/energy-desk/upload/main/data/undercovered/raw" target="_blank" rel="noopener">Archive CSV to GitHub ↗</a>
+                <a class="btn-ghost" href="https://github.com/dmic7995/energy-desk/actions/workflows/undercovered-screen.yml" target="_blank" rel="noopener">Run W9 Screener ↗</a>
+              </div>
             </div>
-            <p class="muted">Populated automatically when Seeking Alpha CSVs are pushed to <code>data/undercovered/raw/</code> (filtered against <code>data/exclusions.json</code>).</p>
+            <p class="muted">Drop one or more Seeking Alpha <code>undercovered-stocks-YY-MM-DD.csv</code> exports below to screen them instantly in your browser (saved locally across reloads), or click <b>Archive CSV to GitHub</b> to commit them into <code>data/undercovered/raw/</code> and trigger <code>W9</code>.</p>
+
+            <div class="dropzone" id="uc-drop" tabindex="0" role="button" aria-label="Drop Seeking Alpha undercovered CSV files here or click to browse">
+              <b>Drop Seeking Alpha CSV file(s) here</b> or click to choose from disk
+              <span class="muted">Supports comma, tab, or semicolon CSVs · Auto-matches Ticker, Company, Sector, Industry, Payment, Last Covered, Page Views, and Pending Review</span>
+            </div>
+            <input id="uc-file" type="file" accept=".csv,.tsv,.txt,text/csv" multiple hidden>
+
+            <div class="controls" id="uc-controls">
+              <select id="uc-scope" aria-label="Sector filter">
+                <option value="energy">Energy &amp; Covered Only</option>
+                <option value="all">All Sectors</option>
+              </select>
+              <select id="uc-cov" aria-label="Coverage filter">
+                <option value="all">Covered &amp; New</option>
+                <option value="new">Not Yet Covered</option>
+                <option value="covered">Already Covered</option>
+              </select>
+              <label class="chk-label"><input type="checkbox" id="uc-hide-pending" checked> Hide Pending Review</label>
+              <label class="chk-label"><input type="checkbox" id="uc-hide-excl" checked> Apply Exclusions</label>
+              <input type="search" id="uc-search" placeholder="Search ticker, company, or industry…" aria-label="Search undercovered list">
+              <button type="button" id="uc-export-json" class="btn-sm" hidden>Export Screened JSON</button>
+              <button type="button" id="uc-clear" class="btn-sm" hidden>Clear Local Uploads</button>
+            </div>
+
+            <p class="muted" id="uc-summary"></p>
+
+            <div class="table-wrap" id="uc-table-wrap" hidden>
+              <table id="uc-table">
+                <thead><tr><th>Ticker</th><th>Company</th><th>Dashboard</th><th>SA Status</th><th class="num">Payment</th><th>Last Covered</th><th class="num">Page Views</th><th>Industry / Sector</th><th>Actions</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
             <div id="undercovered-box"></div>
           </article>
         </div>
