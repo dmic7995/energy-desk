@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedRow",
+  "type": "object",
+  "required": ["id", "ts", "tickers", "tier", "kind", "text", "url", "summary", "points", "why"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^f\\d+$"},
+    "ts": {"type": "string"},
+    "tickers": {"type": "array", "items": {"type": "string"}},
+    "handle": {"type": "string"},
+    "tier": {"type": "string", "enum": ["Reuters", "Newswire", "Specialist", "Other"]},
+    "kind": {"type": "string", "enum": ["Earnings", "Deal", "Rating", "Operations", "Capital return", "Management", "Contract", "Policy", "Market"]},
+    "text": {"type": "string"},
+    "url": {"type": "string"},
+    "dev_id": {"type": ["string", "null"]},
+    "summary": {"type": "string"},
+    "points": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 3},
+    "why": {"type": "string"},
+    "triaged_by": {"type": "string"},
+    "verified_by": {"type": ["string", "null"]}
+  }
+}

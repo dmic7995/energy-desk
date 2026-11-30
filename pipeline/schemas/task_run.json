@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TaskRun",
+  "type": "object",
+  "required": ["task", "run_id", "owner", "started_at", "finished_at", "status", "minutes"],
+  "properties": {
+    "task": {"type": "string"},
+    "run_id": {"type": "string"},
+    "owner": {"type": "string", "enum": ["actions", "gemini", "claude", "claude-mac"]},
+    "started_at": {"type": "string"},
+    "finished_at": {"type": "string"},
+    "status": {"type": "string", "enum": ["ok", "failed", "skipped"]},
+    "minutes": {"type": "number"},
+    "tokens_in": {"type": ["integer", "null"]},
+    "tokens_out": {"type": ["integer", "null"]},
+    "notes": {"type": "string"}
+  }
+}

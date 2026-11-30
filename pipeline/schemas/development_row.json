@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DevelopmentRow",
+  "type": "object",
+  "required": ["id", "date", "ticker", "headline", "context", "read", "source", "url"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^n\\d+$"},
+    "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "ticker": {"type": "string"},
+    "headline": {"type": "string"},
+    "context": {"type": "string"},
+    "read": {"type": "string", "enum": ["Supports", "Challenges", "Mixed", "Neutral"]},
+    "source": {"type": "string"},
+    "url": {"type": "string"},
+    "channel": {"type": "string"}
+  }
+}

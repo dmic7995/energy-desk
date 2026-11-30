@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Energy Desk — System Status</title>
+  <style>
+    body{font:15px/1.5 system-ui,-apple-system,sans-serif;max-width:56rem;margin:2rem auto;padding:0 1rem;color:#1b1f23;background:#f8f9fa}
+    h1{margin:0 0 .25rem} .muted{color:#57606a;margin:0 0 1.5rem}
+    table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d0d7de;border-radius:6px;overflow:hidden}
+    th,td{padding:.6rem .75rem;border-bottom:1px solid #d0d7de;text-align:left;font-size:.9rem}
+    th{background:#f6f8fa;font-weight:600}
+    .ok{color:#1a7f37;font-weight:600}.failed{color:#cf222e;font-weight:600}.skipped{color:#6e7781}
+  </style>
+</head>
+<body>
+  <h1>Energy Desk Status</h1>
+  <p class="muted">Latest recorded runs from <code>data/runs/task-runs.jsonl</code>.</p>
+  <table>
+    <thead><tr><th>Task</th><th>Owner</th><th>Status</th><th>Finished (UTC)</th><th>Minutes</th><th>Notes</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="6">Loading…</td></tr></tbody>
+  </table>
+  <script>
+    fetch('../data/runs/task-runs.jsonl', {cache: 'no-cache'})
+      .then(r => r.ok ? r.text() : '')
+      .then(txt => {
+        const lines = txt.trim().split(/\r?\n/).filter(Boolean).map(l => JSON.parse(l));
+        const latest = new Map();
+        lines.forEach(r => latest.set(r.task, r));
+        const tb = document.getElementById('rows');
+        if (!latest.size) { tb.innerHTML = '<tr><td colspan="6">No runs recorded yet.</td></tr>'; return; }
+        tb.innerHTML = [...latest.values()].sort((a,b) => a.task.localeCompare(b.task)).map(r =>
+          `<tr><td>${r.task}</td><td>${r.owner}</td><td class="${r.status}">${r.status}</td><td>${r.finished_at}</td><td>${r.minutes}</td><td>${r.notes || ''}</td></tr>`
+        ).join('');
+      });
+  </script>
+</body>
+</html>
