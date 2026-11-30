@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """Build site/dist/ using an explicit ALLOWLIST (§2.10).
-Private newsletter facts, drafts, secrets, and Tradify247 (unless explicitly
-opted in via INCLUDE_TRADIFY247=1 per R4) are NEVER copied into a public build."""
+Private newsletter facts (data/news/inbox_facts/), secrets, drafts, and
+Tradify247 (unless opted in via INCLUDE_TRADIFY247=1 per R4) are NEVER copied
+into a public build. Also indexes prepared brief PDFs and workbooks into
+site/dist/data/briefs/index.json for direct download links."""
+import glob
+import json
 import os
+import re
 import shutil
+from datetime import datetime, timezone
 
 PUBLIC_DATA_ALLOWLIST = [
     "data/manifest.json",
@@ -13,13 +19,19 @@ PUBLIC_DATA_ALLOWLIST = [
     "data/stocks.json",
     "data/live/quotes.json",
     "data/coverage/coverage.json",
+    "data/coverage/queue.json",
+    "data/news/feed.json",
+    "data/news/developments.json",
     "data/recon/recon.json",
     "data/recon/cashflow.json",
+    "data/undercovered/history.json",
+    "data/runs/task-runs.jsonl",
 ]
 
 PUBLIC_DIR_ALLOWLIST = [
     "data/bars",
     "data/intraday",  # present in Actions cache / local builds when rebuilt nightly
+    "data/briefs/pdf",
 ]
 
 
@@ -39,15 +51,68 @@ def inject_tabula_adapter(dist_tabula_index: str) -> None:
         f.write(html)
 
 
+def build_briefs_index(dist: str, include_workbooks: bool) -> None:
+    files = []
+    statuses = {}
+
+    for sp in sorted(glob.glob("data/briefs/status/*.json")):
+        try:
+            doc = json.load(open(sp, encoding="utf-8"))
+            tk = doc.get("ticker") or os.path.splitext(os.path.basename(sp))[0]
+            statuses[tk] = doc
+        except Exception:
+            pass
+
+    for pdf in sorted(glob.glob("data/briefs/pdf/*.pdf"), reverse=True):
+        name = os.path.basename(pdf)
+        m = re.match(r"^([A-Z0-9.:-]+)[_-]", name, re.I)
+        tk = m.group(1).upper() if m else os.path.splitext(name)[0].upper()
+        dm = re.search(r"(20\d{2}[-_]?\d{2}[-_]?\d{2}|\d{6})", name)
+        files.append({
+            "ticker": tk,
+            "kind": "PDF Brief",
+            "name": name,
+            "date": dm.group(1) if dm else "",
+            "bytes": os.path.getsize(pdf),
+            "href": f"./data/briefs/pdf/{name}",
+        })
+
+    if include_workbooks:
+        for wb in sorted(glob.glob("data/workbooks/xlsx/*.xlsx"), reverse=True):
+            name = os.path.basename(wb)
+            m = re.match(r"^([A-Z0-9.:-]+)[_-]", name, re.I)
+            tk = m.group(1).upper() if m else os.path.splitext(name)[0].upper()
+            dst = os.path.join(dist, "data/workbooks/xlsx", name)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(wb, dst)
+            files.append({
+                "ticker": tk,
+                "kind": "Workbook (.xlsx)",
+                "name": name,
+                "date": "",
+                "bytes": os.path.getsize(wb),
+                "href": f"./data/workbooks/xlsx/{name}",
+            })
+
+    out = os.path.join(dist, "data/briefs/index.json")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump({
+            "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "files": files,
+            "statuses": statuses,
+        }, f, indent=2)
+
+
 def main():
     dist = "site/dist"
     if os.path.exists(dist):
         shutil.rmtree(dist)
     os.makedirs(dist, exist_ok=True)
 
-    root_index = "site/src/index.html"
-    if os.path.exists(root_index):
-        shutil.copy2(root_index, os.path.join(dist, "index.html"))
+    for root_file in ("site/src/index.html", "site/src/styles.css", "site/src/app.js"):
+        if os.path.exists(root_file):
+            shutil.copy2(root_file, os.path.join(dist, os.path.basename(root_file)))
 
     for src in ("site/src/tracker", "site/src/tabula", "site/src/launcher", "site/src/status"):
         if os.path.exists(src):
@@ -65,12 +130,15 @@ def main():
         if os.path.isdir(rel_dir):
             shutil.copytree(rel_dir, os.path.join(dist, rel_dir), dirs_exist_ok=True)
 
+    include_wb = os.environ.get("INCLUDE_WORKBOOKS", "1") == "1"
+    build_briefs_index(dist, include_workbooks=include_wb)
+
     if os.environ.get("INCLUDE_TRADIFY247") == "1" and os.path.exists("data/lists/tradify247.json"):
         dst = os.path.join(dist, "data/lists/tradify247.json")
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copy2("data/lists/tradify247.json", dst)
 
-    print(f"Built allowlisted site in {dist}")
+    print(f"Built unified Energy Desk site in {dist}")
 
 
 if __name__ == "__main__":

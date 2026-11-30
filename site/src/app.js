@@ -1,0 +1,487 @@
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+
+  const STATE = {
+    summary: null,
+    stocks: null,
+    setups: null,
+    coverage: null,
+    queue: null,
+    feed: null,
+    devs: null,
+    briefs: null,
+    undercovered: null,
+    runs: [],
+    live: null,
+  };
+
+  // ---------------- Theme ----------------
+  const THEME_KEY = 'energy_desk_theme';
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    $('#theme-toggle').textContent = 'Theme: ' + (theme === 'nocturne' ? 'Nocturne' : 'Mensura');
+    try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+  }
+  applyTheme((() => { try { return localStorage.getItem(THEME_KEY) || 'mensura'; } catch (_) { return 'mensura'; } })());
+  $('#theme-toggle').addEventListener('click', () => {
+    applyTheme(document.documentElement.dataset.theme === 'nocturne' ? 'mensura' : 'nocturne');
+  });
+
+  // ---------------- Navigation ----------------
+  function ensureIframe(id) {
+    const f = document.getElementById(id);
+    if (f && !f.src && f.dataset.src) f.src = f.dataset.src;
+    return f;
+  }
+
+  function showTab(tabId, subId) {
+    $$('.ptab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tabId)));
+    $$('.panel').forEach((p) => { p.hidden = p.id !== 'panel-' + tabId; });
+    if (tabId === 'markets') {
+      showSub('markets', subId || 'tabula');
+    } else if (tabId === 'coverage') {
+      showSub('coverage', subId || 'portfolio');
+    } else if (tabId === 'ops') {
+      showSub('ops', subId || 'launcher');
+    }
+    try { history.replaceState(null, '', '#' + tabId + (subId ? '/' + subId : '')); } catch (_) {}
+  }
+
+  function showSub(parent, subId) {
+    $$(`.stab[data-parent="${parent}"]`).forEach((b) => b.setAttribute('aria-selected', String(b.dataset.sub === subId)));
+    $$(`#panel-${parent} .subpanel`).forEach((sp) => { sp.hidden = sp.id !== `sub-${parent}-${subId}`; });
+    if (parent === 'markets' && subId === 'tabula') ensureIframe('tabula-frame');
+    if (parent === 'ops' && subId === 'launcher') ensureIframe('launcher-frame');
+  }
+
+  $$('.ptab').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+  $$('.stab').forEach((b) => b.addEventListener('click', () => showSub(b.dataset.parent, b.dataset.sub)));
+  $$('[data-jump]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.jump, b.dataset.sub)));
+
+  function openInTabula(key, ratioGold) {
+    const slug = String(key).replace(/^S_/, '').replace(/:/g, '_').toLowerCase();
+    const hash = '#' + slug + (ratioGold ? '-gold-monthly' : '-weekly');
+    showTab('markets', 'tabula');
+    const f = ensureIframe('tabula-frame');
+    if (f) f.src = './tabula/' + hash;
+    $('#tabula-popout').href = './tabula/' + hash;
+  }
+
+  $('#tabula-jump-btn').addEventListener('click', () => {
+    const raw = ($('#tabula-jump-input').value || '').trim();
+    if (raw) openInTabula(raw, false);
+  });
+  $('#tabula-jump-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') $('#tabula-jump-btn').click();
+  });
+
+  // ---------------- Formatters ----------------
+  const fmtNum = (v, d = 2) => (v == null || !isFinite(v) ? '—' : Number(v).toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d }));
+  const fmtPct = (v) => {
+    if (v == null || !isFinite(v)) return '<span class="muted">—</span>';
+    const cls = v >= 0 ? 'ok' : 'bad';
+    return `<span class="${cls}">${v >= 0 ? '+' : ''}${Number(v).toFixed(2)}%</span>`;
+  };
+  const fmtBp = (v) => {
+    if (v == null || !isFinite(v)) return '<span class="muted">—</span>';
+    const cls = v >= 0 ? 'ok' : 'bad';
+    return `<span class="${cls}">${v >= 0 ? '+' : ''}${Number(v).toFixed(1)} bp</span>`;
+  };
+  const fmtBytes = (b) => {
+    if (b == null) return '—';
+    return b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+  };
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // ---------------- Data Fetching ----------------
+  async function getJSON(url) {
+    try {
+      const r = await fetch(url, { cache: 'no-cache' });
+      return r.ok ? await r.json() : null;
+    } catch (_) { return null; }
+  }
+  async function getText(url) {
+    try {
+      const r = await fetch(url, { cache: 'no-cache' });
+      return r.ok ? await r.text() : '';
+    } catch (_) { return ''; }
+  }
+
+  function seriesMap() {
+    const base = (STATE.summary && STATE.summary.series) || {};
+    const liveQ = STATE.live && STATE.live.q;
+    if (!liveQ) return base;
+    const merged = { ...base };
+    for (const [k, q] of Object.entries(liveQ)) {
+      if (merged[k] && q && q[4] != null && q[5]) {
+        merged[k] = {
+          ...merged[k],
+          close: q[4],
+          chg_pct: ((q[4] / q[5]) - 1) * 100,
+          chg_bp: (q[4] - q[5]) * 100,
+          live: true,
+        };
+      }
+    }
+    return merged;
+  }
+
+  function categoryOf(key, s) {
+    if (s.rate) return 'rates';
+    if (['WTI', 'BRENT', 'WCS', 'GOLD', 'SILVER', 'PALLADIUM'].includes(key)) return 'commodities';
+    if (['SPX', 'DJI', 'RUT', 'DXY', 'EURUSD', 'USDJPY', 'GBPUSD', 'USDCAD'].includes(key)) return 'macro';
+    if (s.group === 'Queue') return 'queue';
+    return 'coverage';
+  }
+
+  // ---------------- Renderers ----------------
+  function renderTickerStrip() {
+    const S = seriesMap();
+    const picks = ['WTI', 'BRENT', 'GOLD', 'SILVER', 'SPX', 'US10Y', 'US2Y', 'DXY'];
+    const strip = $('#ticker-strip');
+    strip.innerHTML = picks.filter((k) => S[k]).map((k) => {
+      const s = S[k];
+      const chg = s.rate ? fmtBp(s.chg_bp) : fmtPct(s.chg_pct);
+      const val = s.rate ? fmtNum(s.close, 3) + '%' : fmtNum(s.close, 2);
+      return `<button type="button" class="tchip" data-open-tabula="${esc(k)}"><b>${esc(k)}</b><span>${val}</span>${chg}</button>`;
+    }).join('');
+    strip.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
+  }
+
+  function renderOverview() {
+    const S = seriesMap();
+    const gold = S.GOLD ? S.GOLD.close : null;
+    const stockList = (STATE.stocks && STATE.stocks.stocks) || [];
+    const covCount = stockList.filter((x) => x.group === 'Coverage').length;
+    const qCount = stockList.filter((x) => x.group === 'Queue').length;
+    const setupItems = (STATE.setups && STATE.setups.items) || [];
+    const briefFiles = (STATE.briefs && STATE.briefs.files) || [];
+
+    $('#asof-badge').textContent = STATE.summary && STATE.summary.updated_at
+      ? 'As of ' + String(STATE.summary.updated_at).slice(0, 10)
+      : 'Ready';
+
+    $('#overview-kpis').innerHTML = [
+      { label: 'Market Series', val: Object.keys(S).length, sub: 'Daily bars & yields in Tabula' },
+      { label: 'Covered Energy Names', val: covCount, sub: `${qCount} additional in brief queue` },
+      { label: 'Active Swing Setups', val: setupItems.length, sub: STATE.setups ? `Screened ${STATE.setups.asof || ''}` : 'Awaiting setups.json' },
+      { label: 'Prepared Briefs & Workbooks', val: briefFiles.length, sub: 'Ready for direct download' },
+    ].map((k) => `<div class="kpi"><span class="k-label">${esc(k.label)}</span><span class="k-val">${esc(k.val)}</span><span class="k-sub">${esc(k.sub)}</span></div>`).join('');
+
+    const tb = $('#ov-stocks-table tbody');
+    tb.innerHTML = stockList.map((st) => {
+      const key = 'S_' + st.ticker.replace(/:/g, '_');
+      const s = S[key];
+      const divG = s && gold ? (s.close / gold).toFixed(4) : '—';
+      return `<tr>
+        <td><button type="button" class="tk-btn" data-open-tabula="${esc(key)}">${esc(st.ticker)}</button></td>
+        <td>${esc(st.name)}</td>
+        <td><span class="pill">${esc(st.group)}</span></td>
+        <td class="num">${s ? '$' + fmtNum(s.close) : '—'}</td>
+        <td class="num">${s ? fmtPct(s.chg_pct) : '—'}</td>
+        <td class="num">${s && s.mtd ? fmtPct(s.mtd.chg_pct) : '—'}</td>
+        <td class="num"><button type="button" class="tk-btn" data-open-gold="${esc(key)}">${divG}</button></td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="7" class="muted">No tickers found in data/stocks.json.</td></tr>';
+
+    tb.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
+    tb.querySelectorAll('[data-open-gold]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openGold, true)));
+
+    // Mini Briefs
+    const bl = $('#ov-briefs-list');
+    if (briefFiles.length) {
+      bl.innerHTML = briefFiles.slice(0, 6).map((f) => `
+        <div class="mini-row">
+          <div><b>${esc(f.ticker)}</b> · <span class="muted">${esc(f.name)}</span></div>
+          <a class="btn-sm" href="${esc(f.href)}" download>Download ${esc(f.kind)}</a>
+        </div>`).join('');
+    } else {
+      bl.innerHTML = `<p class="muted">No compiled PDFs in <code>data/briefs/pdf/</code> yet. Once Claude exports briefs or W6/T11 builds them, direct download links appear here automatically.</p>`;
+    }
+
+    // Mini Setups
+    const sl = $('#ov-setups-list');
+    sl.innerHTML = setupItems.slice(0, 6).map((x) => `
+      <div class="mini-row">
+        <div>
+          <button type="button" class="tk-btn" data-open-tabula="${esc(x.key)}">${esc(x.ticker || x.key)}</button>
+          <span class="pill ${esc(x.dir)}">${esc(x.dir)}</span>
+          <span class="muted">${esc(x.kind)} · R:R ${fmtNum(x.rr, 2)}</span>
+        </div>
+        <span class="num">${fmtNum(x.close)}</span>
+      </div>`).join('') || '<p class="muted">No setups loaded.</p>';
+    sl.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
+  }
+
+  function renderMarketsBoard() {
+    const S = seriesMap();
+    const cat = $('#board-cat').value;
+    const q = ($('#board-search').value || '').trim().toLowerCase();
+
+    // Populate datalist once
+    const dl = $('#all-series-list');
+    if (!dl.children.length) {
+      dl.innerHTML = Object.keys(S).map((k) => `<option value="${esc(k.replace(/^S_/, ''))}">${esc(S[k].name || k)}</option>`).join('');
+    }
+
+    const rows = Object.entries(S).filter(([k, s]) => {
+      const c = categoryOf(k, s);
+      if (cat !== 'all' && c !== cat) return false;
+      if (q && !(k + ' ' + (s.name || '') + ' ' + (s.ticker || '')).toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const tb = $('#board-table tbody');
+    tb.innerHTML = rows.map(([k, s]) => {
+      const label = s.ticker || k;
+      const d = s.rate ? 3 : 2;
+      const chg1 = s.rate ? fmtBp(s.chg_bp) : fmtPct(s.chg_pct);
+      const chgW = s.wtd ? (s.rate ? fmtBp(s.wtd.chg_bp) : fmtPct(s.wtd.chg_pct)) : '—';
+      const chgM = s.mtd ? (s.rate ? fmtBp(s.mtd.chg_bp) : fmtPct(s.mtd.chg_pct)) : '—';
+      const rng = s.lo_52w != null && s.hi_52w != null ? `${fmtNum(s.lo_52w, d)} – ${fmtNum(s.hi_52w, d)}` : '—';
+      return `<tr>
+        <td><button type="button" class="tk-btn" data-open-tabula="${esc(k)}">${esc(label)}</button></td>
+        <td>${esc(s.name || '')}</td>
+        <td><span class="pill">${esc(s.group || categoryOf(k, s))}</span></td>
+        <td class="num">${fmtNum(s.close, d)}${s.rate ? '%' : ''}</td>
+        <td class="num">${chg1}</td>
+        <td class="num">${chgW}</td>
+        <td class="num">${chgM}</td>
+        <td class="num">${rng}</td>
+        <td><button type="button" class="btn-sm" data-open-tabula="${esc(k)}">Chart</button></td>
+      </tr>`;
+    }).join('');
+    tb.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
+  }
+
+  function renderSetups() {
+    const items = (STATE.setups && STATE.setups.items) || [];
+    if (STATE.setups && STATE.setups.rules) $('#setups-rules').textContent = STATE.setups.rules;
+
+    const gSel = $('#setups-group');
+    if (gSel.options.length === 1 && items.length) {
+      [...new Set(items.map((x) => x.group).filter(Boolean))].sort().forEach((g) => gSel.appendChild(new Option(g, g)));
+    }
+
+    const dir = $('#setups-dir').value;
+    const grp = gSel.value;
+    const q = ($('#setups-search').value || '').trim().toLowerCase();
+
+    const shown = items.filter((x) =>
+      (dir === 'all' || x.dir === dir) &&
+      (grp === 'all' || x.group === grp) &&
+      (!q || (x.key + ' ' + (x.name || '') + ' ' + (x.kind || '')).toLowerCase().includes(q))
+    );
+
+    const tb = $('#setups-table tbody');
+    tb.innerHTML = shown.map((x) => `<tr>
+      <td><button type="button" class="tk-btn" data-open-tabula="${esc(x.key)}">${esc(x.ticker || x.key)}</button></td>
+      <td>${esc(x.group || '')}</td>
+      <td><span class="pill ${esc(x.dir)}">${esc(x.dir)}</span></td>
+      <td>${esc((x.setups && x.setups[0]) || x.kind || '')}</td>
+      <td class="num">${fmtNum(x.close)}</td>
+      <td class="num">${fmtNum(x.entry)}</td>
+      <td class="num">${fmtNum(x.stop)}</td>
+      <td class="num">${fmtNum(x.target)}</td>
+      <td class="num">${fmtNum(x.rr, 2)}</td>
+      <td class="num">${fmtNum(x.fi, 2)}</td>
+      <td><button type="button" class="btn-sm" data-open-tabula="${esc(x.key)}">Chart</button></td>
+    </tr>`).join('') || '<tr><td colspan="11" class="muted">No matching setups.</td></tr>';
+    tb.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
+  }
+
+  function renderCoverage() {
+    const S = seriesMap();
+    const gold = S.GOLD ? S.GOLD.close : null;
+    const rows = Array.isArray(STATE.coverage) && STATE.coverage.length
+      ? STATE.coverage
+      : ((STATE.stocks && STATE.stocks.stocks) || []).map((st) => ({ ticker: st.ticker, name: st.name, group: st.group, action: st.group === 'Queue' ? 'Queued' : 'Covered' }));
+
+    const gSel = $('#cov-group');
+    if (gSel.options.length === 1 && rows.length) {
+      [...new Set(rows.map((r) => r.group).filter(Boolean))].sort().forEach((g) => gSel.appendChild(new Option(g, g)));
+    }
+
+    const grp = gSel.value;
+    const q = ($('#cov-search').value || '').trim().toLowerCase();
+    const shown = rows.filter((r) =>
+      (grp === 'all' || r.group === grp) &&
+      (!q || (r.ticker + ' ' + (r.name || '')).toLowerCase().includes(q))
+    );
+
+    const tb = $('#cov-table tbody');
+    tb.innerHTML = shown.map((r) => {
+      const key = 'S_' + String(r.ticker).replace(/:/g, '_');
+      const s = S[key];
+      const divG = s && gold ? (s.close / gold).toFixed(4) : '—';
+      const issueUrl = `https://github.com/dmic7995/energy-desk/issues/new?template=brief-request.yml&title=${encodeURIComponent('Brief: ' + r.ticker)}`;
+      return `<tr>
+        <td><button type="button" class="tk-btn" data-open-tabula="${esc(key)}">${esc(r.ticker)}</button></td>
+        <td>${esc(r.name || '')}</td>
+        <td><span class="pill">${esc(r.group || 'Coverage')}</span></td>
+        <td>${esc(r.action || r.status || 'Active')}</td>
+        <td class="num">${s ? '$' + fmtNum(s.close) : '—'}</td>
+        <td class="num">${s ? fmtPct(s.chg_pct) : '—'}</td>
+        <td class="num">${s && s.mtd ? fmtPct(s.mtd.chg_pct) : '—'}</td>
+        <td class="num"><button type="button" class="tk-btn" data-open-gold="${esc(key)}">${divG}</button></td>
+        <td>
+          <button type="button" class="btn-sm" data-open-tabula="${esc(key)}">Chart</button>
+          <a class="btn-sm" href="${issueUrl}" target="_blank" rel="noopener">Brief ↗</a>
+        </td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="9" class="muted">No coverage rows loaded yet.</td></tr>';
+
+    tb.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
+    tb.querySelectorAll('[data-open-gold]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openGold, true)));
+  }
+
+  function renderWireAndDevs() {
+    const tier = $('#wire-tier').value;
+    const q = ($('#wire-search').value || '').trim().toLowerCase();
+    const feed = Array.isArray(STATE.feed) ? STATE.feed : [];
+    const shown = feed.filter((r) =>
+      (tier === 'all' || r.tier === tier) &&
+      (!q || (String(r.text || '') + ' ' + (r.tickers || []).join(' ')).toLowerCase().includes(q))
+    );
+    $('#wire-list').innerHTML = shown.slice(0, 60).map((r) => `
+      <div class="feed-item">
+        <div class="feed-meta"><span>${esc((r.tickers || []).join(', ') || 'Sector')}</span><span>${esc(r.tier || '')}</span><span>${esc((r.ts || '').slice(0, 10))}</span></div>
+        <a href="${esc(r.url || '#')}" target="_blank" rel="noopener">${esc(r.text || '')}</a>
+        ${r.why ? `<div class="muted">${esc(r.why)}</div>` : ''}
+      </div>`).join('') || '<p class="muted">No news wire rows in <code>data/news/feed.json</code> yet. Run W4 (RSS) or Claude export to populate.</p>';
+
+    const devs = Array.isArray(STATE.devs) ? STATE.devs : [];
+    $('#dev-list').innerHTML = devs.slice(0, 60).map((d) => `
+      <div class="feed-item">
+        <div class="feed-meta"><b>${esc(d.ticker)}</b><span class="pill ${d.read === 'Supports' ? 'ok' : d.read === 'Challenges' ? 'bad' : ''}">${esc(d.read)}</span><span>${esc(d.date)}</span></div>
+        <div>${esc(d.headline)}</div>
+        <div class="muted">${esc(d.context || '')}</div>
+      </div>`).join('') || '<p class="muted">No developments in <code>data/news/developments.json</code> yet.</p>';
+  }
+
+  function renderUndercovered() {
+    const box = $('#undercovered-box');
+    const u = STATE.undercovered;
+    if (!u || !u.shortlist || !u.shortlist.length) {
+      box.innerHTML = '<p class="muted">No screened undercovered CSVs in <code>data/undercovered/history.json</code> yet.</p>';
+      return;
+    }
+    box.innerHTML = `<p class="muted">${u.lists} list(s) archived · ${u.tickers} unique tickers · ${u.shortlist.length} energy shortlist candidates:</p>
+      <div class="controls">${u.shortlist.map((tk) => `<a class="btn-sm" href="https://github.com/dmic7995/energy-desk/issues/new?template=brief-request.yml&title=${encodeURIComponent('Brief: ' + tk)}" target="_blank" rel="noopener">${esc(tk)} +Brief</a>`).join('')}</div>`;
+  }
+
+  function renderBriefs() {
+    const q = ($('#briefs-search').value || '').trim().toLowerCase();
+    const files = ((STATE.briefs && STATE.briefs.files) || []).filter((f) =>
+      !q || (f.ticker + ' ' + f.name + ' ' + f.kind).toLowerCase().includes(q)
+    );
+    $('#briefs-count').textContent = `${files.length} file${files.length === 1 ? '' : 's'}`;
+
+    const tb = $('#briefs-table tbody');
+    tb.innerHTML = files.map((f) => `<tr>
+      <td><button type="button" class="tk-btn" data-open-tabula="${esc('S_' + f.ticker.replace(/:/g, '_'))}">${esc(f.ticker)}</button></td>
+      <td><span class="pill">${esc(f.kind)}</span></td>
+      <td>${esc(f.name)}</td>
+      <td>${esc(f.date || f.status || 'Ready')}</td>
+      <td class="num">${fmtBytes(f.bytes)}</td>
+      <td><a class="btn-primary" href="${esc(f.href)}" download>Download</a></td>
+    </tr>`).join('') || '<tr><td colspan="6" class="muted">No PDFs in <code>data/briefs/pdf/</code> or workbooks in <code>data/workbooks/xlsx/</code> yet. Drop files there and rebuild with <code>python3 site/build.py</code> to generate direct download links.</td></tr>';
+    tb.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
+
+    const stockList = (STATE.stocks && STATE.stocks.stocks) || [];
+    const qRows = stockList.filter((s) => s.group === 'Queue');
+    const statuses = (STATE.briefs && STATE.briefs.statuses) || {};
+    const qtb = $('#queue-table tbody');
+    qtb.innerHTML = qRows.map((st) => {
+      const key = 'S_' + st.ticker.replace(/:/g, '_');
+      const status = statuses[st.ticker] ? statuses[st.ticker].state : 'Queued';
+      const issueUrl = `https://github.com/dmic7995/energy-desk/issues/new?template=brief-request.yml&title=${encodeURIComponent('Brief: ' + st.ticker)}`;
+      return `<tr>
+        <td><b>${esc(st.ticker)}</b></td>
+        <td>${esc(st.name)}</td>
+        <td><span class="pill">${esc(status)}</span></td>
+        <td><button type="button" class="btn-sm" data-open-tabula="${esc(key)}">Chart</button></td>
+        <td><a class="btn-sm" href="${issueUrl}" target="_blank" rel="noopener">Run Brief ↗</a></td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="5" class="muted">Queue is empty.</td></tr>';
+    qtb.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
+  }
+
+  function renderRuns() {
+    const tb = $('#runs-table tbody');
+    if (!STATE.runs.length) {
+      tb.innerHTML = '<tr><td colspan="6" class="muted">No task runs recorded in <code>data/runs/task-runs.jsonl</code> yet.</td></tr>';
+      return;
+    }
+    const latest = new Map();
+    STATE.runs.forEach((r) => latest.set(r.task, r));
+    tb.innerHTML = [...latest.values()].sort((a, b) => String(a.task).localeCompare(String(b.task))).map((r) => `<tr>
+      <td><b>${esc(r.task)}</b></td>
+      <td>${esc(r.owner)}</td>
+      <td><span class="pill ${r.status === 'ok' ? 'ok' : r.status === 'failed' ? 'bad' : ''}">${esc(r.status)}</span></td>
+      <td class="num">${esc(r.finished_at)}</td>
+      <td class="num">${r.minutes != null ? r.minutes : '—'}</td>
+      <td>${esc(r.notes || '')}</td>
+    </tr>`).join('');
+  }
+
+  // Filter bindings
+  $('#board-cat').addEventListener('change', renderMarketsBoard);
+  $('#board-search').addEventListener('input', renderMarketsBoard);
+  $('#setups-dir').addEventListener('change', renderSetups);
+  $('#setups-group').addEventListener('change', renderSetups);
+  $('#setups-search').addEventListener('input', renderSetups);
+  $('#cov-group').addEventListener('change', renderCoverage);
+  $('#cov-search').addEventListener('input', renderCoverage);
+  $('#wire-tier').addEventListener('change', renderWireAndDevs);
+  $('#wire-search').addEventListener('input', renderWireAndDevs);
+  $('#briefs-search').addEventListener('input', renderBriefs);
+
+  // ---------------- Boot ----------------
+  async function boot() {
+    const [summary, stocks, setups, coverage, queue, feed, devs, briefs, undercovered, live, runsTxt] = await Promise.all([
+      getJSON('./data/summary.json'),
+      getJSON('./data/stocks.json'),
+      getJSON('./data/setups.json'),
+      getJSON('./data/coverage/coverage.json'),
+      getJSON('./data/coverage/queue.json'),
+      getJSON('./data/news/feed.json'),
+      getJSON('./data/news/developments.json'),
+      getJSON('./data/briefs/index.json'),
+      getJSON('./data/undercovered/history.json'),
+      getJSON('./data/live/quotes.json'),
+      getText('./data/runs/task-runs.jsonl'),
+    ]);
+
+    STATE.summary = summary;
+    STATE.stocks = stocks;
+    STATE.setups = setups;
+    STATE.coverage = coverage;
+    STATE.queue = queue;
+    STATE.feed = feed;
+    STATE.devs = devs;
+    STATE.briefs = briefs;
+    STATE.undercovered = undercovered;
+    STATE.live = live;
+    STATE.runs = runsTxt.trim().split(/\r?\n/).filter(Boolean).map((l) => { try { return JSON.parse(l); } catch (_) { return null; } }).filter(Boolean);
+
+    renderTickerStrip();
+    renderOverview();
+    renderMarketsBoard();
+    renderSetups();
+    renderCoverage();
+    renderWireAndDevs();
+    renderUndercovered();
+    renderBriefs();
+    renderRuns();
+
+    const hash = (location.hash || '').slice(1);
+    if (hash) {
+      const [t, s] = hash.split('/');
+      if (['overview', 'markets', 'coverage', 'briefs', 'ops'].includes(t)) showTab(t, s);
+    }
+  }
+
+  boot();
+})();

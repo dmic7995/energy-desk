@@ -1,35 +1,285 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="mensura">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Energy Desk — Hub</title>
-  <style>
-    :root{--bg:#f3f5f4;--panel:#ffffff;--fg:#17201d;--muted:#5b6964;--line:#d5ddd9;--accent:#0f6b52}
-    @media (prefers-color-scheme:dark){:root{--bg:#111614;--panel:#18201d;--fg:#e4ebe8;--muted:#98a6a0;--line:#2b3632;--accent:#4fc59c}}
-    body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,sans-serif}
-    .wrap{max-width:48rem;margin:2.5rem auto;padding:0 1rem;display:grid;gap:1.25rem}
-    h1{margin:0;font-size:1.75rem}
-    .muted{margin:0;color:var(--muted)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
-    a.card{display:grid;gap:.35rem;padding:1rem 1.15rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit}
-    a.card:hover{border-color:var(--accent)}
-    a.card b{color:var(--accent);font-size:1.05rem}
-    a.card span{font-size:.9rem;color:var(--muted)}
-  </style>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Energy Desk — Coverage, Tabula Mercatuum &amp; Briefs</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IM+FELL+English+SC&display=swap">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="wrap">
-    <div>
-      <h1>Energy Desk</h1>
-      <p class="muted">Unified finance, energy coverage, Seeking Alpha research, and Tabula Mercatuum.</p>
-    </div>
-    <div class="grid">
-      <a class="card" href="./tracker/"><b>Coverage Tracker</b><span>10-tab portfolio tracker, PPI/EPS reconciliation, undercovered lists, and brief builder.</span></a>
-      <a class="card" href="./tabula/"><b>Tabula Mercatuum</b><span>Daily OHLC bars, yields, FX, ratios, and swing setups viewer.</span></a>
-      <a class="card" href="./launcher/"><b>Task Launcher</b><span>Dispatch GitHub Actions workflows and open brief, chart, or write-up requests.</span></a>
-      <a class="card" href="./status/"><b>System Status</b><span>Latest task runs, durations, and staleness healthchecks.</span></a>
-    </div>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="cross" aria-hidden="true">✠</span>
+        <div>
+          <h1>Energy Desk</h1>
+          <p class="subtitle">Coverage Tracker · Tabula Mercatuum · Briefs &amp; Operations</p>
+        </div>
+      </div>
+
+      <nav class="primary-tabs" role="tablist" aria-label="Energy Desk Sections">
+        <button type="button" class="ptab" role="tab" data-tab="overview" aria-selected="true">I. Overview</button>
+        <button type="button" class="ptab" role="tab" data-tab="markets" aria-selected="false">II. Markets &amp; Tabula</button>
+        <button type="button" class="ptab" role="tab" data-tab="coverage" aria-selected="false">III. Coverage &amp; Trackers</button>
+        <button type="button" class="ptab" role="tab" data-tab="briefs" aria-selected="false">IV. Briefs &amp; Downloads</button>
+        <button type="button" class="ptab" role="tab" data-tab="ops" aria-selected="false">V. Operations</button>
+      </nav>
+
+      <div class="top-actions">
+        <span id="asof-badge" class="badge">Loading…</span>
+        <button type="button" id="theme-toggle" class="btn-ghost" title="Switch between Mensura and Nocturne themes">Theme: Mensura</button>
+      </div>
+    </header>
+
+    <div class="ticker-strip" id="ticker-strip" aria-label="Key Market Benchmarks"></div>
+
+    <main class="workspace">
+      <!-- ==================== TAB I: OVERVIEW ==================== -->
+      <section class="panel" id="panel-overview" role="tabpanel">
+        <div class="kpi-grid" id="overview-kpis"></div>
+
+        <div class="two-col">
+          <article class="card">
+            <div class="card-head">
+              <h2>Covered Portfolio &amp; Queue</h2>
+              <button type="button" class="btn-link" data-jump="coverage">Open Coverage →</button>
+            </div>
+            <p class="muted">Active energy names from <code>data/stocks.json</code> paired with latest closes from <code>data/summary.json</code>. Click any ticker to chart it in Tabula.</p>
+            <div class="table-wrap">
+              <table id="ov-stocks-table">
+                <thead><tr><th>Ticker</th><th>Company</th><th>Group</th><th class="num">Close</th><th class="num">1D</th><th class="num">MTD</th><th class="num">÷ Gold</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+
+          <div class="stack">
+            <article class="card">
+              <div class="card-head">
+                <h2>Prepared Briefs &amp; Workbooks</h2>
+                <button type="button" class="btn-link" data-jump="briefs">All Downloads →</button>
+              </div>
+              <div id="ov-briefs-list" class="brief-mini-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h2>Top Swing Setups</h2>
+                <button type="button" class="btn-link" data-jump="markets" data-sub="setups">Full Screener →</button>
+              </div>
+              <div id="ov-setups-list" class="setup-mini-list"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB II: MARKETS & TABULA ==================== -->
+      <section class="panel" id="panel-markets" role="tabpanel" hidden>
+        <div class="subbar" role="tablist" aria-label="Markets Sub-tabs">
+          <button type="button" class="stab" data-parent="markets" data-sub="tabula" aria-selected="true">Tabula Chart Viewer</button>
+          <button type="button" class="stab" data-parent="markets" data-sub="board" aria-selected="false">Markets, Rates &amp; Equities Board</button>
+          <button type="button" class="stab" data-parent="markets" data-sub="setups" aria-selected="false">Swing Setups Screener</button>
+          <div class="subbar-right">
+            <input type="search" id="tabula-jump-input" list="all-series-list" placeholder="Jump to symbol (e.g. WTI, PSX, US10Y)…" aria-label="Jump to Tabula symbol">
+            <datalist id="all-series-list"></datalist>
+            <button type="button" id="tabula-jump-btn" class="btn-primary">Chart</button>
+            <a class="btn-ghost" id="tabula-popout" href="./tabula/" target="_blank" rel="noopener">Fullscreen ↗</a>
+          </div>
+        </div>
+
+        <div class="subpanel" id="sub-markets-tabula">
+          <div class="iframe-card">
+            <iframe id="tabula-frame" title="Tabula Mercatuum Chart Viewer" data-src="./tabula/" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="subpanel" id="sub-markets-board" hidden>
+          <div class="controls">
+            <select id="board-cat" aria-label="Category filter">
+              <option value="all">All Categories</option>
+              <option value="commodities">Energy &amp; Metals</option>
+              <option value="macro">Indices &amp; FX</option>
+              <option value="rates">Sovereign Yields</option>
+              <option value="coverage">Energy Coverage</option>
+              <option value="queue">Brief Queue</option>
+            </select>
+            <input type="search" id="board-search" placeholder="Filter by symbol or name…" aria-label="Filter markets board">
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table id="board-table">
+                <thead><tr><th>Series</th><th>Name</th><th>Category</th><th class="num">Close</th><th class="num">1D</th><th class="num">WTD</th><th class="num">MTD</th><th class="num">52-Wk Range</th><th>Chart</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="subpanel" id="sub-markets-setups" hidden>
+          <div class="controls">
+            <select id="setups-dir" aria-label="Direction filter">
+              <option value="all">Long &amp; Short</option>
+              <option value="long">Long Only</option>
+              <option value="short">Short Only</option>
+            </select>
+            <select id="setups-group" aria-label="Group filter">
+              <option value="all">All Groups</option>
+            </select>
+            <input type="search" id="setups-search" placeholder="Search setups…" aria-label="Search setups">
+          </div>
+          <p class="muted" id="setups-rules"></p>
+          <div class="card">
+            <div class="table-wrap">
+              <table id="setups-table">
+                <thead><tr><th>Symbol</th><th>Group</th><th>Dir</th><th>Setup</th><th class="num">Close</th><th class="num">Entry</th><th class="num">Stop</th><th class="num">Target</th><th class="num">R:R</th><th class="num">Force Idx</th><th>Chart</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB III: COVERAGE & TRACKERS ==================== -->
+      <section class="panel" id="panel-coverage" role="tabpanel" hidden>
+        <div class="subbar" role="tablist" aria-label="Coverage Sub-tabs">
+          <button type="button" class="stab" data-parent="coverage" data-sub="portfolio" aria-selected="true">Portfolio &amp; Conviction</button>
+          <button type="button" class="stab" data-parent="coverage" data-sub="wire" aria-selected="false">News Wire &amp; Developments</button>
+          <button type="button" class="stab" data-parent="coverage" data-sub="undercovered" aria-selected="false">Undercovered Lists</button>
+          <div class="subbar-right">
+            <a class="btn-ghost" href="./tracker/legacy/" target="_blank" rel="noopener">Legacy 10-Tab View ↗</a>
+          </div>
+        </div>
+
+        <div class="subpanel" id="sub-coverage-portfolio">
+          <div class="controls">
+            <select id="cov-group" aria-label="Portfolio group">
+              <option value="all">All Groups</option>
+            </select>
+            <input type="search" id="cov-search" placeholder="Search ticker or company…" aria-label="Search coverage">
+            <a class="btn-primary" href="https://github.com/dmic7995/energy-desk/issues/new?template=brief-request.yml" target="_blank" rel="noopener">+ Request Brief</a>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table id="cov-table">
+                <thead><tr><th>Ticker</th><th>Company</th><th>Group</th><th>Status / Action</th><th class="num">Close</th><th class="num">1D</th><th class="num">MTD</th><th class="num">÷ Gold</th><th>Actions</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="subpanel" id="sub-coverage-wire" hidden>
+          <div class="controls">
+            <select id="wire-tier" aria-label="Wire tier">
+              <option value="all">All Tiers</option>
+              <option value="Reuters">Reuters</option>
+              <option value="Newswire">Newswire</option>
+              <option value="Specialist">Specialist</option>
+              <option value="Other">Other</option>
+            </select>
+            <input type="search" id="wire-search" placeholder="Filter headlines or tickers…" aria-label="Filter wire">
+          </div>
+          <div class="two-col">
+            <article class="card">
+              <h2>Ticker News Wire</h2>
+              <div id="wire-list" class="feed-list"></div>
+            </article>
+            <article class="card">
+              <h2>Thesis Developments Log</h2>
+              <div id="dev-list" class="feed-list"></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="subpanel" id="sub-coverage-undercovered" hidden>
+          <article class="card">
+            <div class="card-head">
+              <h2>Seeking Alpha Undercovered Shortlist</h2>
+              <a class="btn-ghost" href="https://github.com/dmic7995/energy-desk/actions/workflows/undercovered-screen.yml" target="_blank" rel="noopener">Run Screener ↗</a>
+            </div>
+            <p class="muted">Populated automatically when Seeking Alpha CSVs are pushed to <code>data/undercovered/raw/</code> (filtered against <code>data/exclusions.json</code>).</p>
+            <div id="undercovered-box"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== TAB IV: BRIEFS & DOWNLOADS ==================== -->
+      <section class="panel" id="panel-briefs" role="tabpanel" hidden>
+        <div class="subbar">
+          <div class="controls" style="margin:0">
+            <input type="search" id="briefs-search" placeholder="Filter briefs by ticker or filename…" aria-label="Filter briefs">
+            <a class="btn-primary" href="https://github.com/dmic7995/energy-desk/issues/new?template=brief-request.yml" target="_blank" rel="noopener">+ Request Brief</a>
+            <a class="btn-ghost" href="https://github.com/dmic7995/energy-desk/issues/new?template=chart-request.yml" target="_blank" rel="noopener">+ Request Charts</a>
+            <a class="btn-ghost" href="https://github.com/dmic7995/energy-desk/issues/new?template=writeup-request.yml" target="_blank" rel="noopener">+ Request Write-Up</a>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <article class="card">
+            <div class="card-head">
+              <h2>Prepared Briefs (PDF) &amp; Workbooks (.xlsx)</h2>
+              <span class="badge" id="briefs-count">0 files</span>
+            </div>
+            <p class="muted">Direct download links for every compiled research brief PDF in <code>data/briefs/pdf/</code> and reconciliation workbook in <code>data/workbooks/xlsx/</code>.</p>
+            <div class="table-wrap">
+              <table id="briefs-table">
+                <thead><tr><th>Ticker</th><th>Type</th><th>File</th><th>Date / Status</th><th class="num">Size</th><th>Download</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Active Brief Queue</h2>
+              <a class="btn-ghost" href="https://github.com/dmic7995/energy-desk/actions/workflows/sec-fred-pipeline.yml" target="_blank" rel="noopener">Run SEC/FRED ↗</a>
+            </div>
+            <p class="muted">Tickers queued for data preparation, chart readings, and PDF assembly.</p>
+            <div class="table-wrap">
+              <table id="queue-table">
+                <thead><tr><th>Ticker</th><th>Company</th><th>Status</th><th>Chart</th><th>Action</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== TAB V: OPERATIONS ==================== -->
+      <section class="panel" id="panel-ops" role="tabpanel" hidden>
+        <div class="subbar" role="tablist" aria-label="Operations Sub-tabs">
+          <button type="button" class="stab" data-parent="ops" data-sub="launcher" aria-selected="true">Task Launcher</button>
+          <button type="button" class="stab" data-parent="ops" data-sub="status" aria-selected="false">System Status &amp; Run Ledger</button>
+          <div class="subbar-right">
+            <a class="btn-ghost" href="https://github.com/dmic7995/energy-desk/actions" target="_blank" rel="noopener">GitHub Actions ↗</a>
+          </div>
+        </div>
+
+        <div class="subpanel" id="sub-ops-launcher">
+          <div class="iframe-card iframe-tall">
+            <iframe id="launcher-frame" title="Tracker Task Launcher" data-src="./launcher/" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="subpanel" id="sub-ops-status" hidden>
+          <article class="card">
+            <div class="card-head">
+              <h2>Recent Task Runs</h2>
+              <a class="btn-ghost" href="./status/" target="_blank" rel="noopener">Standalone Status ↗</a>
+            </div>
+            <div class="table-wrap">
+              <table id="runs-table">
+                <thead><tr><th>Task</th><th>Owner</th><th>Status</th><th>Finished (UTC)</th><th class="num">Minutes</th><th>Notes</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
   </div>
+
+  <script src="./app.js"></script>
 </body>
 </html>
