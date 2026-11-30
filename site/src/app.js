@@ -13,9 +13,10 @@
     briefs: null,
     undercovered: null,
     exclusions: new Set(),
-    ucLocal: [], // uploaded CSV lists saved in localStorage
+    ucLocal: [],
     runs: [],
     live: null,
+    selectedNewsTicker: null,
   };
 
   // ---------------- Theme (Mensura & Marian-Blue Nocturne) ----------------
@@ -154,6 +155,88 @@
     return 'coverage';
   }
 
+  // ---------------- Desk Stock Lookup & News Retrieval Link ----------------
+  function deskStockMap() {
+    const m = new Map();
+    ((STATE.stocks && STATE.stocks.stocks) || []).forEach((s) => m.set(String(s.ticker).toUpperCase(), s));
+    (Array.isArray(STATE.coverage) ? STATE.coverage : []).forEach((r) => {
+      const tk = String(r.ticker || '').toUpperCase();
+      if (tk) m.set(tk, { ...(m.get(tk) || {}), ...r, ticker: tk });
+    });
+    return m;
+  }
+
+  function retrieveStockNews(ticker) {
+    const tk = String(ticker || '').trim().toUpperCase();
+    if (!tk) return;
+    STATE.selectedNewsTicker = tk;
+    $('#wire-search').value = tk;
+    showTab('coverage', 'wire');
+    renderWireAndDevs();
+    const panel = $('#stock-news-retrieval-panel');
+    if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function renderStockNewsRetrievalPanel() {
+    const panel = $('#stock-news-retrieval-panel');
+    if (!panel) return;
+    const tk = STATE.selectedNewsTicker;
+    if (!tk) {
+      panel.hidden = true;
+      panel.innerHTML = '';
+      return;
+    }
+    const dm = deskStockMap();
+    const meta = dm.get(tk) || { ticker: tk, name: tk, group: 'Desk' };
+    const bridge = window.EnergyDeskBreveBridge
+      ? window.EnergyDeskBreveBridge.buildStockNewsActions(tk, meta)
+      : null;
+    const matchingFeed = (Array.isArray(STATE.feed) ? STATE.feed : []).filter((r) =>
+      (r.tickers || []).some((x) => String(x).toUpperCase() === tk) ||
+      new RegExp(`\\b${tk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(String(r.text || '') + ' ' + String(r.summary || ''))
+    );
+    const matchingDevs = (Array.isArray(STATE.devs) ? STATE.devs : []).filter((d) =>
+      String(d.ticker || '').toUpperCase() === tk
+    );
+
+    panel.hidden = false;
+    panel.innerHTML = `
+      <div class="card-head">
+        <h2>✠ Desk Stock News &amp; Brief Retrieval: ${esc(tk)} <span class="pill ok">${esc(meta.group || 'Desk')}</span></h2>
+        <button type="button" class="btn-sm" id="clear-stock-news-filter">Show All Wire</button>
+      </div>
+      <p class="muted"><b>${esc(meta.name || tk)}</b> · Found <b>${matchingFeed.length}</b> feed item(s) and <b>${matchingDevs.length}</b> development log entry/entries in <code>data/news/</code> (linked with <code>dmic7995/breve-matutinum</code>).</p>
+      <div class="controls" style="margin:0">
+        <a class="btn-primary" href="${esc(bridge ? bridge.issueHref : '#')}" target="_blank" rel="noopener">Include in Brief (Issue) ↗</a>
+        <a class="btn-ghost" href="${esc(bridge ? bridge.briefHref : '#')}" target="_blank" rel="noopener">Briefs Folder ↗</a>
+        <button type="button" class="btn-ghost" id="copy-stock-news-prompt">Copy Retrieval Prompt</button>
+        <button type="button" class="btn-sm" data-open-tabula="${esc('S_' + tk.replace(/:/g, '_'))}">Tabula Chart</button>
+      </div>
+      <p class="muted" id="stock-news-prompt-preview"><code>${esc(bridge ? bridge.promptText : '')}</code></p>
+    `;
+
+    $('#clear-stock-news-filter').addEventListener('click', () => {
+      STATE.selectedNewsTicker = null;
+      $('#wire-search').value = '';
+      renderWireAndDevs();
+    });
+
+    const copyBtn = $('#copy-stock-news-prompt');
+    if (copyBtn && bridge) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(bridge.promptText);
+          copyBtn.textContent = 'Copied Prompt ✓';
+        } catch (_) {
+          copyBtn.textContent = 'See Prompt Below';
+        }
+      });
+    }
+    panel.querySelectorAll('[data-open-tabula]').forEach((b) =>
+      b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false))
+    );
+  }
+
   // ---------------- Undercovered CSV Uploader & Screener ----------------
   const UC_KEY = 'energy_desk_uc_uploads_v1';
   const UC_ALIAS = { HLX: 'HOS', ARX: 'AETUF', 'ARX:CA': 'AETUF', AE: 'AMPY' };
@@ -276,15 +359,8 @@
     renderUndercovered();
   }
 
-  function coveredTickerMap() {
-    const m = new Map();
-    ((STATE.stocks && STATE.stocks.stocks) || []).forEach((s) => m.set(s.ticker, s));
-    (Array.isArray(STATE.coverage) ? STATE.coverage : []).forEach((r) => m.set(r.ticker, r));
-    return m;
-  }
-
   function renderUndercovered() {
-    const covM = coveredTickerMap();
+    const covM = deskStockMap();
     const wrap = $('#uc-table-wrap');
     const summary = $('#uc-summary');
     const clearBtn = $('#uc-clear');
@@ -375,7 +451,6 @@
     }
   }
 
-  // Bind dropzone & filters
   const ucDrop = $('#uc-drop');
   const ucFile = $('#uc-file');
   if (ucDrop && ucFile) {
@@ -597,27 +672,61 @@
   }
 
   function renderWireAndDevs() {
+    renderStockNewsRetrievalPanel();
     const tier = $('#wire-tier').value;
     const q = ($('#wire-search').value || '').trim().toLowerCase();
     const feed = Array.isArray(STATE.feed) ? STATE.feed : [];
+    const dm = deskStockMap();
+    const deskTickers = [...dm.keys()].sort((a, b) => b.length - a.length);
+    const tickerRx = deskTickers.length
+      ? new RegExp(`\\b(${deskTickers.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'g')
+      : null;
+
     const shown = feed.filter((r) =>
       (tier === 'all' || r.tier === tier) &&
       (!q || (String(r.text || '') + ' ' + (r.tickers || []).join(' ')).toLowerCase().includes(q))
     );
-    $('#wire-list').innerHTML = shown.slice(0, 60).map((r) => `
+    $('#wire-list').innerHTML = shown.slice(0, 60).map((r) => {
+      const explicitTks = (r.tickers || []).map((t) => String(t).toUpperCase());
+      const textBlob = String(r.text || '') + ' ' + String(r.summary || '');
+      const mentioned = new Set(explicitTks.filter((t) => dm.has(t)));
+      if (tickerRx) {
+        for (const m of textBlob.matchAll(tickerRx)) {
+          if (dm.has(m[1])) mentioned.add(m[1]);
+        }
+      }
+      const deskChips = [...mentioned].map((t) =>
+        `<button type="button" class="btn-sm" data-retrieve-stock="${esc(t)}">Retrieve ${esc(t)} News &amp; Brief</button>`
+      ).join('');
+      return `
       <div class="feed-item">
         <div class="feed-meta"><span>${esc((r.tickers || []).join(', ') || 'Sector')}</span><span>${esc(r.tier || '')}</span><span>${esc((r.ts || '').slice(0, 10))}</span></div>
         <a href="${esc(r.url || '#')}" target="_blank" rel="noopener">${esc(r.text || '')}</a>
         ${r.why ? `<div class="muted">${esc(r.why)}</div>` : ''}
-      </div>`).join('') || '<p class="muted">No news wire rows in <code>data/news/feed.json</code> yet. Run W4 (RSS) or Claude export to populate.</p>';
+        ${deskChips ? `<div class="controls" style="margin:4px 0 0">${deskChips}</div>` : ''}
+      </div>`;
+    }).join('') || '<p class="muted">No news wire rows in <code>data/news/feed.json</code> yet. Run W4 (RSS) or Claude export to populate.</p>';
+
+    $('#wire-list').querySelectorAll('[data-retrieve-stock]').forEach((btn) =>
+      btn.addEventListener('click', () => retrieveStockNews(btn.dataset.retrieveStock))
+    );
 
     const devs = Array.isArray(STATE.devs) ? STATE.devs : [];
-    $('#dev-list').innerHTML = devs.slice(0, 60).map((d) => `
+    $('#dev-list').innerHTML = devs.slice(0, 60).map((d) => {
+      const tk = String(d.ticker || '').toUpperCase();
+      const hasDeskBtn = tk && dm.has(tk);
+      return `
       <div class="feed-item">
         <div class="feed-meta"><b>${esc(d.ticker)}</b><span class="pill ${d.read === 'Supports' ? 'ok' : d.read === 'Challenges' ? 'bad' : ''}">${esc(d.read)}</span><span>${esc(d.date)}</span></div>
         <div>${esc(d.headline)}</div>
         <div class="muted">${esc(d.context || '')}</div>
-      </div>`).join('') || '<p class="muted">No developments in <code>data/news/developments.json</code> yet.</p>';
+        ${hasDeskBtn ? `<div class="controls" style="margin:4px 0 0"><button type="button" class="btn-sm" data-retrieve-stock="${esc(tk)}">Retrieve ${esc(tk)} News &amp; Brief</button></div>` : ''}
+      </div>`;
+    }).join('') || '<p class="muted">No developments in <code>data/news/developments.json</code> yet.</p>';
+
+    $('#dev-list').querySelectorAll('[data-retrieve-stock]').forEach((btn) =>
+      btn.addEventListener('click', () => retrieveStockNews(btn.dataset.retrieveStock))
+    );
   }
 
   function renderBriefs() {

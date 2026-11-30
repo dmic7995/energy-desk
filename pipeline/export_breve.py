@@ -1,192 +1,195 @@
 #!/usr/bin/env python3
-"""Export Breve Matutinum handoff files from dmic7995/energy-desk (T17 / W12).
-
-Writes three public-safe JSON files under exports/breve/:
-  - markets.json     : summary.json + stocks.json for Tabula Mercatuum
-  - wire_since.json  : recent triaged news rows from data/news/feed.json
-  - desk_stocks.json : ticker directory + brief retrieval / request links
-                       for Breve Matutinum's news-to-desk bridge
-"""
-from __future__ import annotations
-
+"""T17: Export markets.json, wire_since.json, and desk_stocks.json for Breve Matutinum."""
 import json
 import os
 from datetime import datetime, timezone
-from pathlib import Path
-from urllib.parse import quote
+from zoneinfo import ZoneInfo
 
-ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
-EXPORTS = ROOT / "exports" / "breve"
-READY_DIR = DATA / "_ready" / "breve-export"
+DEFAULT_DESK_STOCKS = [
+    ("PSX", "Phillips 66", "Coverage"),
+    ("VLO", "Valero Energy", "Coverage"),
+    ("AR", "Antero Resources", "Coverage"),
+    ("RRC", "Range Resources", "Coverage"),
+    ("WMB", "The Williams Companies", "Coverage"),
+    ("MPLX", "MPLX LP", "Coverage"),
+    ("PARR", "Par Pacific Holdings", "Coverage"),
+    ("LNG", "Cheniere Energy", "Coverage"),
+    ("AMPY", "Amplify Energy", "Coverage"),
+    ("APA", "APA Corporation", "Coverage"),
+    ("HOS", "Hornbeck Offshore", "Coverage"),
+    ("FRO", "Frontline", "Coverage"),
+    ("AETUF", "ARC Resources", "Coverage"),
+    ("TTE", "TotalEnergies", "Coverage"),
+    ("NESR", "National Energy Services Reunited", "Coverage"),
+    ("ALVOF", "Alvopetro Energy", "Coverage"),
+    ("HP", "Helmerich & Payne", "Coverage"),
+    ("EC", "Ecopetrol", "Coverage"),
+    ("LBRT", "Liberty Energy", "Coverage"),
+    ("EQT", "EQT Corporation", "Coverage"),
+    ("DHT", "DHT Holdings", "Coverage"),
+    ("STNG", "Scorpio Tankers", "Coverage"),
+    ("VAL", "Valaris", "Coverage"),
+    ("DINO", "HF Sinclair", "Coverage"),
+    ("PBF", "PBF Energy", "Coverage"),
+    ("EROK", "EagleRock Land", "Queue"),
+    ("BDCO", "Blue Dolphin Energy", "Queue"),
+    ("NUCL", "Eagle Nuclear Energy", "Queue"),
+    ("KLXE", "KLX Energy Services", "Queue"),
+    ("TVK:CA", "TerraVest Industries", "Queue"),
+    ("CPK", "Chesapeake Utilities", "Queue"),
+    ("NC", "NACCO Industries", "Queue"),
+]
 
-REPO_SLUG = os.environ.get("ENERGY_DESK_REPO", "dmic7995/energy-desk")
-REPO_URL = f"https://github.com/{REPO_SLUG}"
-DESK_LOCAL_URL = os.environ.get("ENERGY_DESK_LOCAL_URL", "http://localhost:8770")
+REPO_OWNER = "dmic7995"
+REPO_NAME = "energy-desk"
 
 
-def load_json(path: Path, default):
-    if not path.exists():
-        return default
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
-        return default
+def load_json_safe(path, default):
+    if os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return default
 
 
-def find_latest_file(directory: Path, patterns: list[str]) -> str | None:
-    if not directory.exists():
-        return None
-    matches: list[Path] = []
-    for pat in patterns:
-        matches.extend(directory.glob(pat))
-    if not matches:
-        return None
-    matches.sort(key=lambda p: (p.stat().st_mtime, p.name), reverse=True)
-    return matches[0].relative_to(ROOT).as_posix()
+def main():
+    summary = load_json_safe("data/summary.json", {})
+    stocks = load_json_safe("data/stocks.json", {})
+    feed = load_json_safe("data/news/feed.json", [])
+    coverage = load_json_safe("data/coverage/coverage.json", [])
+    queue = load_json_safe("data/coverage/queue.json", {"tickers": [], "names": {}})
 
+    os.makedirs("exports/breve", exist_ok=True)
+    with open("exports/breve/markets.json", "w", encoding="utf-8") as f:
+        json.dump({"summary": summary, "stocks": stocks}, f, indent=2, ensure_ascii=False)
+    with open("exports/breve/wire_since.json", "w", encoding="utf-8") as f:
+        json.dump(feed[:100], f, indent=2, ensure_ascii=False)
 
-def build_desk_stocks(summary: dict, stocks_doc: dict) -> dict:
-    series_map = summary.get("series", {}) if isinstance(summary, dict) else {}
-    raw_stocks = stocks_doc.get("stocks", []) if isinstance(stocks_doc, dict) else []
+    # Build public-safe desk_stocks.json for Breve Matutinum news-to-desk linking
+    series_map = (summary.get("series") or {}) if isinstance(summary, dict) else {}
+    gold_close = None
+    gold_entry = series_map.get("GOLD")
+    if isinstance(gold_entry, dict) and isinstance(gold_entry.get("close"), (int, float)) and gold_entry["close"] > 0:
+        gold_close = float(gold_entry["close"])
 
-    briefs_pdf_dir = DATA / "briefs" / "pdf"
-    briefs_data_dir = DATA / "briefs" / "data"
-    workbooks_dir = DATA / "workbooks" / "xlsx"
-    research_tickers_dir = ROOT / "research" / "tickers"
+    by_ticker = {}
+    for tk, name, grp in DEFAULT_DESK_STOCKS:
+        by_ticker[tk] = {"ticker": tk, "name": name, "group": grp}
 
-    out_stocks: dict[str, dict] = {}
+    if isinstance(coverage, list):
+        for row in coverage:
+            if not isinstance(row, dict):
+                continue
+            if row.get("action") == "Retire" or row.get("status") == "Deal closed":
+                continue
+            tk = str(row.get("ticker", "")).strip().upper()
+            if tk:
+                by_ticker[tk] = {
+                    "ticker": tk,
+                    "name": row.get("name") or by_ticker.get(tk, {}).get("name", tk),
+                    "group": row.get("group") or "Coverage",
+                }
 
-    for item in raw_stocks:
-        tk = str(item.get("ticker", "")).strip().upper()
-        if not tk:
-            continue
-        safe_tk = tk.replace(":", "_")
-        series_key = f"S_{safe_tk}"
-        sdata = series_map.get(series_key) or {}
+    if isinstance(stocks, dict):
+        for row in (stocks.get("stocks") or []):
+            if not isinstance(row, dict):
+                continue
+            tk = str(row.get("ticker", "")).strip().upper()
+            if tk:
+                existing = by_ticker.get(tk, {"ticker": tk, "name": tk, "group": row.get("group") or "Coverage"})
+                if row.get("name"):
+                    existing["name"] = row["name"]
+                if row.get("group"):
+                    existing["group"] = row["group"]
+                by_ticker[tk] = existing
 
-        pdf_rel = find_latest_file(
-            briefs_pdf_dir,
-            [f"{tk}_*.pdf", f"{safe_tk}_*.pdf", f"{tk}.pdf", f"{safe_tk}.pdf"],
-        )
-        writeup_rel = find_latest_file(
-            research_tickers_dir / safe_tk / "writeups",
-            ["*.md"],
-        )
-        has_brief_data = (briefs_data_dir / f"{tk}.json").exists() or (
-            briefs_data_dir / f"{safe_tk}.json"
-        ).exists()
-        wb_rel = find_latest_file(
-            workbooks_dir,
-            [f"{tk}*.xlsx", f"{safe_tk}*.xlsx"],
-        )
+    q_names = (queue.get("names") or {}) if isinstance(queue, dict) else {}
+    for tk in ((queue.get("tickers") or []) if isinstance(queue, dict) else []):
+        t = str(tk).strip().upper()
+        if t and t not in by_ticker:
+            by_ticker[t] = {"ticker": t, "name": q_names.get(t, t), "group": "Queue"}
 
-        q_tk = quote(tk, safe="")
-        title_brief = quote(f"Brief: {tk}", safe="")
-        title_chart = quote(f"Charts: {tk}", safe="")
+    # Check prepared PDFs and writeups
+    pdf_by_tk = {}
+    for root_dir in ("data/briefs/pdf",):
+        if os.path.isdir(root_dir):
+            for fn in sorted(os.listdir(root_dir), reverse=True):
+                if fn.lower().endswith(".pdf"):
+                    prefix = fn.split("_")[0].split("-")[0].upper()
+                    if prefix and prefix not in pdf_by_tk:
+                        pdf_by_tk[prefix] = f"{root_dir}/{fn}"
 
-        retrieve_url = (
-            f"{REPO_URL}/blob/main/{pdf_rel}"
-            if pdf_rel
-            else (
-                f"{REPO_URL}/blob/main/{writeup_rel}"
-                if writeup_rel
-                else f"{REPO_URL}/tree/main/data/briefs"
-            )
-        )
+    writeup_by_tk = {}
+    tickers_root = "research/tickers"
+    if os.path.isdir(tickers_root):
+        for tk_dir in sorted(os.listdir(tickers_root)):
+            w_dir = os.path.join(tickers_root, tk_dir, "writeups")
+            if os.path.isdir(w_dir):
+                mds = sorted([x for x in os.listdir(w_dir) if x.endswith(".md")], reverse=True)
+                if mds:
+                    writeup_by_tk[tk_dir.upper()] = f"research/tickers/{tk_dir}/writeups/{mds[0]}"
 
-        out_stocks[tk] = {
+    desk_entries = {}
+    for tk, meta in sorted(by_ticker.items()):
+        s_key = "S_" + tk.replace(":", "_")
+        s_val = series_map.get(s_key) if isinstance(series_map.get(s_key), dict) else None
+        close_px = s_val.get("close") if s_val else None
+        px_date = s_val.get("date") if s_val else None
+        div_gold = round(float(close_px) / gold_close, 4) if (isinstance(close_px, (int, float)) and gold_close) else None
+        slug = tk.replace(":", "_").lower()
+
+        desk_entries[tk] = {
             "ticker": tk,
-            "name": item.get("name") or sdata.get("name") or tk,
-            "group": item.get("group") or sdata.get("group") or "Desk",
-            "brief_pdf": pdf_rel,
-            "writeup_md": writeup_rel,
-            "workbook_xlsx": wb_rel,
-            "has_brief_data": has_brief_data,
-            "brief_ready": bool(pdf_rel or writeup_rel),
-            "latest_close": sdata.get("close"),
-            "chg_pct": sdata.get("chg_pct"),
-            "as_of": sdata.get("date"),
-            "urls": {
-                "retrieve_brief": retrieve_url,
-                "request_brief": f"{REPO_URL}/issues/new?template=brief-request.yml&title={title_brief}&ticker={q_tk}",
-                "request_charts": f"{REPO_URL}/issues/new?template=chart-request.yml&title={title_chart}&ticker={q_tk}",
-                "research_dir": f"{REPO_URL}/tree/main/research/tickers/{quote(safe_tk, safe='')}",
-                "local_desk_briefs": f"{DESK_LOCAL_URL}/#briefs",
-                "local_tabula": f"{DESK_LOCAL_URL}/tabula/#{safe_tk.lower()}-weekly",
-            },
+            "name": meta["name"],
+            "group": meta["group"],
+            "close": close_px,
+            "price_date": px_date,
+            "chg_1d_pct": s_val.get("chg_pct") if s_val else None,
+            "chg_mtd_pct": (s_val.get("mtd") or {}).get("chg_pct") if s_val else None,
+            "div_gold": div_gold,
+            "brief_pdf": pdf_by_tk.get(tk),
+            "writeup_md": writeup_by_tk.get(tk),
+            "repo_brief_url": f"https://github.com/{REPO_OWNER}/{REPO_NAME}/tree/main/data/briefs/pdf",
+            "repo_ticker_url": f"https://github.com/{REPO_OWNER}/{REPO_NAME}/tree/main/research/tickers/{tk}",
+            "request_brief_url": f"https://github.com/{REPO_OWNER}/{REPO_NAME}/issues/new?template=brief-request.yml&title={tk}%20Brief",
+            "local_tabula_url": f"http://localhost:8770/tabula/#{slug}-weekly",
+            "desk_tracker_url": f"https://github.com/{REPO_OWNER}/{REPO_NAME}#coverage",
         }
 
-    return {
-        "repo": REPO_SLUG,
-        "repo_url": REPO_URL,
-        "desk_local_url": DESK_LOCAL_URL,
-        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "count": len(out_stocks),
-        "stocks": out_stocks,
+    today = datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
+    now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    desk_stocks_payload = {
+        "generated_at": now_utc,
+        "date": today,
+        "repo": f"{REPO_OWNER}/{REPO_NAME}",
+        "count": len(desk_entries),
+        "stocks": desk_entries,
     }
+    with open("exports/breve/desk_stocks.json", "w", encoding="utf-8") as f:
+        json.dump(desk_stocks_payload, f, indent=2, ensure_ascii=False)
 
-
-def main() -> None:
-    EXPORTS.mkdir(parents=True, exist_ok=True)
-    READY_DIR.mkdir(parents=True, exist_ok=True)
-
-    summary = load_json(DATA / "summary.json", {"series": {}, "errors": {}})
-    stocks_doc = load_json(DATA / "stocks.json", {"stocks": []})
-    feed = load_json(DATA / "news" / "feed.json", [])
-
-    markets = {
-        "exported_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "summary": summary,
-        "stocks": stocks_doc,
-    }
-    (EXPORTS / "markets.json").write_text(
-        json.dumps(markets, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-
-    wire_rows = feed if isinstance(feed, list) else feed.get("items", [])
-    (EXPORTS / "wire_since.json").write_text(
-        json.dumps(
-            {
-                "exported_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                "count": len(wire_rows),
-                "items": wire_rows[:250],
-            },
-            ensure_ascii=False,
-            indent=2,
-        )
-        + "\n",
-        encoding="utf-8",
-    )
-
-    desk_stocks = build_desk_stocks(summary, stocks_doc)
-    (EXPORTS / "desk_stocks.json").write_text(
-        json.dumps(desk_stocks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    ready_payload = {
+    os.makedirs("data/_ready/breve-export", exist_ok=True)
+    flag = {
         "stage": "breve-export",
         "date": today,
         "tz": "America/New_York",
-        "produced_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "produced_at": now_utc,
         "produced_by": "actions",
         "files": [
             "exports/breve/markets.json",
             "exports/breve/wire_since.json",
             "exports/breve/desk_stocks.json",
         ],
-        "rows": {
-            "desk_stocks": desk_stocks["count"],
-            "wire_items": len(wire_rows),
-        },
+        "rows": {"wire": min(len(feed), 100), "desk_stocks": len(desk_entries)},
         "unreachable": [],
-        "notes": "Includes desk_stocks.json for Breve Matutinum news-to-brief linking.",
+        "notes": "",
     }
-    (READY_DIR / f"{today}.json").write_text(
-        json.dumps(ready_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    print(f"Exported Breve handoff ({desk_stocks['count']} desk stocks, {len(wire_rows)} wire items).")
+    with open(f"data/_ready/breve-export/{today}.json", "w", encoding="utf-8") as f:
+        json.dump(flag, f, indent=2)
+    print(f"Exported Breve Matutinum handoff files ({len(desk_entries)} desk stocks).")
 
 
 if __name__ == "__main__":
