@@ -160,6 +160,13 @@ def main():
                     if prefix and prefix not in pdf_by_tk:
                         pdf_by_tk[prefix] = f"{root_dir}/{fn}"
 
+    html_by_tk = {}
+    if os.path.isdir("data/briefs/html"):
+        for fn in sorted(os.listdir("data/briefs/html"), reverse=True):
+            if fn.lower().endswith(".html"):
+                tk_key = os.path.splitext(fn)[0].upper().replace("_", ":")
+                html_by_tk[tk_key] = f"data/briefs/html/{fn}"
+
     writeup_by_tk = {}
     tickers_root = "research/tickers"
     if os.path.isdir(tickers_root):
@@ -199,6 +206,7 @@ def main():
                 "roe": fc_row.get("roe"),
                 "next_earnings": fc_row.get("next_earnings"),
             } if fc_row else None,
+            "brief_html": html_by_tk.get(tk),
             "brief_pdf": pdf_by_tk.get(tk),
             "writeup_md": writeup_by_tk.get(tk),
             "repo_brief_url": f"https://github.com/{REPO_OWNER}/{REPO_NAME}/tree/main/data/briefs/pdf",

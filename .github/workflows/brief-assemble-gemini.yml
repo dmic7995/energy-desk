@@ -35,9 +35,12 @@ jobs:
       - name: Synthesize color-coded Mercatuum pattern charts for brief
         run: |
           python pipeline/pattern_charts.py --tickers "${{ github.event.inputs.ticker }}"
-      - name: Commit Fincept brief data and pattern charts
+      - name: Render Mensura-styled HTML stock dossier
+        run: |
+          python pipeline/render_mensura_brief.py --tickers "${{ github.event.inputs.ticker }}"
+      - name: Commit Fincept brief data, Mensura HTML dossier, and pattern charts
         run: |
           git config user.name "energy-desk-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/briefs/data/ data/briefs/charts/ data/briefs/pattern_charts.json data/_ready/fincept-brief-prep/ || true
-          git diff --cached --quiet || (git commit -m "data(briefs): Fincept fundamentals/news + pattern chart for ${{ github.event.inputs.ticker }}" && git push) || true
+          git add data/briefs/data/ data/briefs/html/ data/briefs/charts/ data/briefs/pattern_charts.json data/_ready/fincept-brief-prep/ || true
+          git diff --cached --quiet || (git commit -m "data(briefs): Mensura brief + Fincept data + pattern chart for ${{ github.event.inputs.ticker }}" && git push) || true

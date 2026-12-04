@@ -36,6 +36,8 @@ PUBLIC_DIR_ALLOWLIST = [
     "data/bars",
     "data/intraday",  # present in Actions cache / local builds when rebuilt nightly
     "data/briefs/pdf",
+    "data/briefs/html",
+    "data/briefs/charts",
     "data/briefs/data",
 ]
 
@@ -67,6 +69,18 @@ def build_briefs_index(dist: str, include_workbooks: bool) -> None:
             statuses[tk] = doc
         except Exception:
             pass
+
+    for htm in sorted(glob.glob("data/briefs/html/*.html"), reverse=True):
+        name = os.path.basename(htm)
+        tk = os.path.splitext(name)[0].upper().replace("_", ":")
+        files.append({
+            "ticker": tk,
+            "kind": "Mensura Stock Brief",
+            "name": name,
+            "date": datetime.fromtimestamp(os.path.getmtime(htm), timezone.utc).strftime("%Y-%m-%d"),
+            "bytes": os.path.getsize(htm),
+            "href": f"./data/briefs/html/{name}",
+        })
 
     for pdf in sorted(glob.glob("data/briefs/pdf/*.pdf"), reverse=True):
         name = os.path.basename(pdf)
