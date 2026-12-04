@@ -1,34 +1,24 @@
 #!/usr/bin/env python3
-"""Render comprehensive, stock-specific Mensura-styled HTML dossiers for energy-desk.
+"""Render comprehensive Mensura, Numerus, Pondus stock research dossiers structured
+like Daniel's Seeking Alpha analytical essays & reconciliation packs, powered by
+Fincept Terminal scripts, SEC EDGAR XBRL, FRED/BLS dual deflators, Tabula Mercatuum
+bars/TA/fractals/patterns, and Breve Matutinum Memoria letters.
 
-Combines every data facet across dmic7995's GitHub repo dashboard + Fincept Terminal:
-  1. Fincept Terminal scripts (data/briefs/data/<TK>.json & data/fincept/corporate_snapshot.json):
-     - Corporate profile, 5Y + quarterly + TTM financial statements, full ratio matrix,
-       earnings surprise history, dividends & upcoming catalysts, 6-peer valuation comps,
-       SEC EDGAR filings, Form 4 insider activity, and Fincept ticker news.
-  2. Tabula Mercatuum & Energy Desk (data/bars/, data/summary.json, data/setups.json,
-     data/stocks.json, data/cpi.csv, data/coverage/coverage.json, data/news/):
-     - Multi-year price bars, moving averages, Force Index, 52W levels, CPI-deflated real
-       returns, <TK> / Gold and <TK> / WTI hard-asset ratios, swing setups.
-  3. Technical & Fractal Engines (pipeline/basic_ta.py, pipeline/tri_peak_fractals.py,
-     pipeline/pattern_charts.py):
-     - RSI(14), ATR%, MACD, Bollinger/MA regime, classical patterns, Tri-Peak Fractals SVG.
-  4. Breve Matutinum Memoria Letters (~/breve-matutinum/data/daily/*/inbox_letters.json):
-     - Cross-references unread newsletter/analyst letters mentioning <TK> or its sector.
+Outputs:
+  - data/briefs/html/<TK>.html   (standalone Mensura + Marian Nocturne + Print Letter HTML)
+  - data/briefs/index.json       (rebuilt automatically for Energy Desk dashboard)
 
-Output: data/briefs/html/<SAFE_TK>.html (self-contained Mensura + Marian Nocturne HTML,
-US Letter print/PDF ready, with inline SVG charts and strict booktabs tables).
+Usage:
+    .venv/bin/python pipeline/render_mensura_brief.py --tickers PSX XOM VLO RRC
+    .venv/bin/python pipeline/render_mensura_brief.py --all
 """
 from __future__ import annotations
 
 import argparse
 import csv
-import glob
 import html
 import json
 import math
-import os
-import re
 import statistics
 import sys
 from datetime import datetime, timezone
@@ -39,73 +29,118 @@ from zoneinfo import ZoneInfo
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
+if str(REPO_ROOT / "pipeline") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "pipeline"))
 
-from pipeline import basic_ta, pattern_charts, tri_peak_fractals
+import basic_ta
+import mensura_charts as mc
+import pattern_charts
+import tri_peak_fractals
+from pipeline.fincept_macro import get_macro_deflators
+from pipeline.fincept_valuation import (
+    build_valuation_bundle,
+    classify_subsector,
+    compute_dual_deflator_audit,
+)
 
-BREVE_ROOT = Path(os.environ.get("BREVE_REPO_DIR", str(Path.home() / "breve-matutinum")))
 
-# ── Formatting helpers ───────────────────────────────────────────────────────
+# ── Formatting Helpers ───────────────────────────────────────────────────────
 
-def esc(v: Any) -> str:
-    return html.escape("" if v is None else str(v), quote=True)
+def esc(s: Any) -> str:
+    return html.escape("" if s is None else str(s), quote=True)
 
 
 def num(v: Any) -> Optional[float]:
-    if v is None or isinstance(v, bool):
-        return None
     try:
-        x = float(v)
-        return x if math.isfinite(x) else None
-    except Exception:
+        if v is None or isinstance(v, bool):
+            return None
+        f = float(v)
+        return f if math.isfinite(f) else None
+    except (TypeError, ValueError):
         return None
 
 
-def fmt_money(v: Any, dec: int = 2) -> str:
-    x = num(v)
-    return "—" if x is None else f"${x:,.{dec}f}"
+def fmt_money(v: Any, digits: int = 2) -> str:
+    f = num(v)
+    if f is None:
+        return "—"
+    return f"-${abs(f):,.{digits}f}" if f < 0 else f"${f:,.{digits}f}"
 
 
 def fmt_big_usd(v: Any) -> str:
-    x = num(v)
-    if x is None:
+    f = num(v)
+    if f is None:
         return "—"
-    neg = "-" if x < 0 else ""
-    ax = abs(x)
-    if ax >= 1e12:
-        return f"{neg}${ax / 1e12:,.2f}T"
-    if ax >= 1e9:
-        return f"{neg}${ax / 1e9:,.2f}B"
-    if ax >= 1e6:
-        return f"{neg}${ax / 1e6:,.1f}M"
-    return f"{neg}${ax:,.0f}"
+    sign = "-" if f < 0 else ""
+    a = abs(f)
+    if a >= 1e12:
+        return f"{sign}${a / 1e12:,.2f}T"
+    if a >= 1e9:
+        return f"{sign}${a / 1e9:,.2f}B"
+    if a >= 1e6:
+        return f"{sign}${a / 1e6:,.1f}M"
+    if a >= 1e3:
+        return f"{sign}${a / 1e3:,.1f}K"
+    return f"{sign}${a:,.0f}"
 
 
-def fmt_pct(v: Any, is_ratio: bool = False, signed: bool = True, dec: int = 1) -> str:
-    x = num(v)
-    if x is None:
+def fmt_shares(v: Any) -> str:
+    f = num(v)
+    if f is None:
         return "—"
-    if is_ratio:
-        x *= 100.0
-    s = f"{x:+.{dec}f}%" if signed else f"{x:.{dec}f}%"
-    cls = "pos" if x > 0 else ("neg" if x < 0 else "")
-    return f'<span class="{cls}">{s}</span>' if signed and cls else s
+    a = abs(f)
+    if a >= 1e9:
+        return f"{f / 1e9:,.2f}B"
+    if a >= 1e6:
+        return f"{f / 1e6:,.1f}M"
+    return f"{f:,.0f}"
 
 
-def fmt_x(v: Any, dec: int = 1) -> str:
-    x = num(v)
-    return "—" if x is None else f"{x:,.{dec}f}x"
+def fmt_pct(v: Any, is_ratio: bool = False, digits: int = 1, signed: bool = True) -> str:
+    f = num(v)
+    if f is None:
+        return "—"
+    p = f * 100.0 if is_ratio else f
+    cls = "pos" if (signed and p > 0.05) else ("neg" if (signed and p < -0.05) else "")
+    s = f"{p:+.{digits}f}%" if signed else f"{p:.{digits}f}%"
+    return f'<span class="{cls}">{s}</span>' if cls else s
 
 
-def fmt_num(v: Any, dec: int = 2) -> str:
-    x = num(v)
-    return "—" if x is None else f"{x:,.{dec}f}"
+def fmt_pct_plain(v: Any, is_ratio: bool = False, digits: int = 1, signed: bool = True) -> str:
+    f = num(v)
+    if f is None:
+        return "—"
+    p = f * 100.0 if is_ratio else f
+    return f"{p:+.{digits}f}%" if signed else f"{p:.{digits}f}%"
+
+
+def fmt_x(v: Any, digits: int = 1) -> str:
+    f = num(v)
+    return "—" if f is None else f"{f:,.{digits}f}x"
+
+
+def fmt_num(v: Any, digits: int = 2) -> str:
+    f = num(v)
+    return "—" if f is None else f"{f:,.{digits}f}"
 
 
 def fmt_date(raw: Any) -> str:
     s = str(raw or "").strip()
     if not s:
         return "—"
-    return s[:10]
+    if s.isdigit() and len(s) >= 9:
+        try:
+            return datetime.fromtimestamp(int(s), tz=timezone.utc).strftime("%Y-%m-%d")
+        except Exception:
+            pass
+    if len(s) >= 10 and s[4:5] == "-" and s[7:8] == "-":
+        return s[:10]
+    for fmt in ("%a, %d %b %Y %H:%M:%S %Z", "%Y-%m-%dT%H:%M:%SZ"):
+        try:
+            return datetime.strptime(s, fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+    return s[:16]
 
 
 def load_json_safe(path: Path, default: Any) -> Any:
@@ -120,282 +155,69 @@ def load_json_safe(path: Path, default: Any) -> Any:
 def load_bars_csv(path: Path) -> List[Dict[str, Any]]:
     if not path.exists():
         return []
-    rows = []
+    out: List[Dict[str, Any]] = []
     try:
-        with path.open(encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                d = (r.get("date") or r.get("Date") or "").strip()[:10]
-                c = num(r.get("close") or r.get("Close"))
+        with path.open("r", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                d = (row.get("date") or row.get("Date") or "").strip()[:10]
+                c = num(row.get("close") or row.get("Close"))
                 if not d or c is None:
                     continue
-                rows.append({
+                out.append({
                     "date": d,
-                    "open": num(r.get("open") or r.get("Open")) or c,
-                    "high": num(r.get("high") or r.get("High")) or c,
-                    "low": num(r.get("low") or r.get("Low")) or c,
+                    "open": num(row.get("open") or row.get("Open")) or c,
+                    "high": num(row.get("high") or row.get("High")) or c,
+                    "low": num(row.get("low") or row.get("Low")) or c,
                     "close": c,
-                    "volume": num(r.get("volume") or r.get("Volume")) or 0.0,
+                    "volume": num(row.get("volume") or row.get("Volume")) or 0.0,
                 })
     except Exception:
         return []
-    rows.sort(key=lambda x: x["date"])
-    return rows
-
-
-def load_cpi_map() -> Dict[str, float]:
-    p = REPO_ROOT / "data" / "cpi.csv"
-    out: Dict[str, float] = {}
-    if not p.exists():
-        return out
-    try:
-        with p.open(encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                d = (r.get("date") or r.get("DATE") or "").strip()[:7]
-                v = num(r.get("cpi") or r.get("CPIAUCSL") or r.get("value") or r.get("close"))
-                if d and v:
-                    out[d] = v
-    except Exception:
-        pass
+    out.sort(key=lambda r: r["date"])
     return out
 
 
-def load_memoria_mentions(tk: str, company_name: str, sector: str) -> List[Dict[str, Any]]:
-    """Scan latest Breve Matutinum inbox_letters.json files for ticker or company mentions."""
-    if not BREVE_ROOT.exists():
+def load_memoria_mentions(tk: str, company_name: str) -> List[Dict[str, Any]]:
+    breve_dir = Path.home() / "breve-matutinum" / "data"
+    if not breve_dir.exists():
         return []
-    daily_files = sorted(glob.glob(str(BREVE_ROOT / "data" / "daily" / "*" / "inbox_letters.json")), reverse=True)
-    if not daily_files:
-        return []
-    tk_u = tk.upper()
-    name_words = [w for w in re.split(r"[^A-Za-z0-9]+", company_name or "") if len(w) >= 4 and w.lower() not in {"corp", "corporation", "energy", "resources", "holdings", "partners", "company", "limited", "group"}]
-    tk_re = re.compile(rf"\b{re.escape(tk_u)}\b")
-    name_re = re.compile(rf"\b{re.escape(name_words[0])}\b", re.I) if name_words else None
-
     hits: List[Dict[str, Any]] = []
-    seen = set()
-    for fn in daily_files[:4]:
-        doc = load_json_safe(Path(fn), {})
-        facts = (doc.get("facts") or []) + (doc.get("facts_since_last_brief") or [])
-        for it in facts:
-            if not isinstance(it, dict):
+    files = sorted(breve_dir.glob("20*.json"), reverse=True)[:14]
+    tk_u = tk.upper()
+    name_tok = (company_name.split()[0].lower() if company_name else "")
+    for fp in files:
+        doc = load_json_safe(fp, {})
+        if not isinstance(doc, dict):
+            continue
+        for item in doc.get("raw_items") or []:
+            if not isinstance(item, dict):
                 continue
-            tickers = [str(x).upper() for x in (it.get("tickers") or []) + (it.get("covered_tickers") or [])]
-            blob = f"{it.get('subj', '')} {it.get('text', '')}"
-            direct = (tk_u in tickers) or bool(tk_re.search(blob)) or (name_re and bool(name_re.search(blob)))
-            if not direct:
-                continue
-            key = (it.get("date"), it.get("src"), it.get("text", "")[:80])
-            if key in seen:
-                continue
-            seen.add(key)
-            hits.append(it)
-    hits.sort(key=lambda x: str(x.get("date") or ""), reverse=True)
-    return hits[:15]
-
-
-# ── Inline SVG Chart Builders (Mensura Crimson/Ink/Gold Palette) ─────────────
-
-def svg_price_chart(tk: str, bars: List[Dict[str, Any]], levels: List[Tuple[str, float]] = None) -> str:
-    if len(bars) < 10:
-        return ""
-    sl = bars[-180:]
-    closes = [b["close"] for b in sl]
-    highs = [b["high"] for b in sl]
-    lows = [b["low"] for b in sl]
-    sma50 = basic_ta.sma([b["close"] for b in bars], 50)[-len(sl):]
-    sma200 = basic_ta.sma([b["close"] for b in bars], 200)[-len(sl):]
-
-    W, H = 640, 220
-    pad_l, pad_r, pad_t, pad_b = 52, 16, 18, 28
-    vals = [x for x in highs + lows + [v for v in sma50 + sma200 if v is not None]]
-    lo, hi = min(vals), max(vals)
-    if hi <= lo:
-        hi = lo + 1.0
-    span = hi - lo
-    lo -= span * 0.05
-    hi += span * 0.05
-
-    def sx(i: int) -> float:
-        return pad_l + (W - pad_l - pad_r) * i / max(1, len(sl) - 1)
-
-    def sy(v: float) -> float:
-        return pad_t + (H - pad_t - pad_b) * (1.0 - (v - lo) / (hi - lo))
-
-    def poly(arr: List[Optional[float]]) -> str:
-        pts = [f"{sx(i):.1f},{sy(v):.1f}" for i, v in enumerate(arr) if v is not None]
-        return " ".join(pts)
-
-    grid_lines = []
-    for k in range(5):
-        gv = lo + (hi - lo) * k / 4
-        gy = sy(gv)
-        grid_lines.append(
-            f'<line x1="{pad_l}" y1="{gy:.1f}" x2="{W - pad_r}" y2="{gy:.1f}" stroke="var(--hair)" stroke-width="0.7" stroke-dasharray="2,3"/>'
-            f'<text x="{pad_l - 6}" y="{gy + 3:.1f}" text-anchor="end" font-size="9" fill="var(--soft)">${gv:,.1f}</text>'
-        )
-
-    level_lines = []
-    for lbl, lv in (levels or [])[:4]:
-        if lo <= lv <= hi:
-            ly = sy(lv)
-            level_lines.append(
-                f'<line x1="{pad_l}" y1="{ly:.1f}" x2="{W - pad_r}" y2="{ly:.1f}" stroke="var(--gold)" stroke-width="0.9" stroke-dasharray="4,3"/>'
-                f'<text x="{W - pad_r - 2}" y="{ly - 3:.1f}" text-anchor="end" font-size="8.5" fill="var(--gold)">{esc(lbl)} ${lv:,.2f}</text>'
-            )
-
-    # Area fill under price
-    area_pts = f"{sx(0):.1f},{H - pad_b} " + poly(closes) + f" {sx(len(sl) - 1):.1f},{H - pad_b}"
-    s50_pts = poly(sma50)
-    s200_pts = poly(sma200)
-    d_start, d_mid, d_end = sl[0]["date"], sl[len(sl) // 2]["date"], sl[-1]["date"]
-
-    return f"""
-<figure class="chart-box">
-  <svg viewBox="0 0 {W} {H}" role="img" aria-label="{esc(tk)} price chart">
-    {''.join(grid_lines)}
-    {''.join(level_lines)}
-    <polygon points="{area_pts}" fill="var(--red)" fill-opacity="0.08"/>
-    {f'<polyline fill="none" stroke="var(--azure)" stroke-width="1.2" stroke-dasharray="4,2" points="{s200_pts}"/>' if s200_pts else ''}
-    {f'<polyline fill="none" stroke="var(--gold)" stroke-width="1.3" points="{s50_pts}"/>' if s50_pts else ''}
-    <polyline fill="none" stroke="var(--red)" stroke-width="1.9" points="{poly(closes)}"/>
-    <circle cx="{sx(len(sl) - 1):.1f}" cy="{sy(closes[-1]):.1f}" r="3.2" fill="var(--red)"/>
-    <text x="{pad_l}" y="{H - 8}" font-size="9" fill="var(--soft)">{esc(d_start)}</text>
-    <text x="{(pad_l + W - pad_r)/2:.1f}" y="{H - 8}" text-anchor="middle" font-size="9" fill="var(--soft)">{esc(d_mid)}</text>
-    <text x="{W - pad_r}" y="{H - 8}" text-anchor="end" font-size="9" fill="var(--soft)">{esc(d_end)}</text>
-  </svg>
-  <figcaption class="cap"><b>{esc(tk)} Daily Close ({len(sl)} sessions)</b> — Crimson: close (${closes[-1]:,.2f}) · Gold: 50-DMA · Azure dashed: 200-DMA.</figcaption>
-</figure>"""
-
-
-def svg_ratio_chart(tk: str, ratio_pts: List[Tuple[str, float]], denom_label: str, unit: str) -> str:
-    if len(ratio_pts) < 10:
-        return ""
-    sl = ratio_pts[-260:]
-    vals = [v for _, v in sl]
-    lo, hi = min(vals), max(vals)
-    if hi <= lo:
-        hi = lo + 1e-6
-    W, H = 640, 145
-    pad_l, pad_r, pad_t, pad_b = 56, 16, 14, 24
-
-    def sx(i: int) -> float:
-        return pad_l + (W - pad_l - pad_r) * i / max(1, len(sl) - 1)
-
-    def sy(v: float) -> float:
-        return pad_t + (H - pad_t - pad_b) * (1.0 - (v - lo) / (hi - lo))
-
-    pts = " ".join(f"{sx(i):.1f},{sy(v):.1f}" for i, (_, v) in enumerate(sl))
-    med = statistics.median(vals)
-    my = sy(med)
-    chg = ((vals[-1] / vals[0]) - 1.0) * 100.0 if vals[0] else 0.0
-    return f"""
-<figure class="chart-box">
-  <svg viewBox="0 0 {W} {H}" role="img" aria-label="{esc(tk)} divided by {esc(denom_label)}">
-    <line x1="{pad_l}" y1="{my:.1f}" x2="{W - pad_r}" y2="{my:.1f}" stroke="var(--hair)" stroke-width="0.9" stroke-dasharray="3,3"/>
-    <text x="{pad_l - 6}" y="{sy(hi) + 4:.1f}" text-anchor="end" font-size="8.5" fill="var(--soft)">{hi:.4f}</text>
-    <text x="{pad_l - 6}" y="{my + 3:.1f}" text-anchor="end" font-size="8.5" fill="var(--grey)">med {med:.4f}</text>
-    <text x="{pad_l - 6}" y="{sy(lo) + 3:.1f}" text-anchor="end" font-size="8.5" fill="var(--soft)">{lo:.4f}</text>
-    <polyline fill="none" stroke="var(--gold)" stroke-width="1.8" points="{pts}"/>
-    <circle cx="{sx(len(sl) - 1):.1f}" cy="{sy(vals[-1]):.1f}" r="3" fill="var(--gold)"/>
-    <text x="{pad_l}" y="{H - 6}" font-size="8.5" fill="var(--soft)">{esc(sl[0][0])}</text>
-    <text x="{W - pad_r}" y="{H - 6}" text-anchor="end" font-size="8.5" fill="var(--soft)">{esc(sl[-1][0])} ({chg:+.1f}% over window)</text>
-  </svg>
-  <figcaption class="cap"><b>Hard-Asset Ratio: {esc(tk)} ÷ {esc(denom_label)} ({esc(unit)})</b> — Latest {vals[-1]:.4f} {esc(unit)} vs. window median {med:.4f}.</figcaption>
-</figure>"""
-
-
-def svg_hbars(title: str, rows: List[Tuple[str, float, bool]], fmt_fn, median_val: Optional[float] = None) -> str:
-    clean = [(lbl, float(val), hi) for lbl, val, hi in rows if num(val) is not None]
-    if not clean:
-        return ""
-    mx = max(abs(v) for _, v, _ in clean) or 1.0
-    row_h = 22
-    pad_l, pad_r, pad_t = 110, 68, 12
-    W = 640
-    H = pad_t + len(clean) * row_h + 16
-    bar_w = W - pad_l - pad_r
-    elems = []
-    if median_val is not None and median_val > 0 and median_val <= mx:
-        mx_x = pad_l + bar_w * (median_val / mx)
-        elems.append(f'<line x1="{mx_x:.1f}" y1="4" x2="{mx_x:.1f}" y2="{H - 12}" stroke="var(--azure)" stroke-width="1.1" stroke-dasharray="3,2"/>')
-    for i, (lbl, val, is_subject) in enumerate(clean):
-        y = pad_t + i * row_h
-        w = max(2.0, bar_w * (abs(val) / mx))
-        fill = "var(--red)" if is_subject else "var(--grey)"
-        fw = "700" if is_subject else "400"
-        elems.append(
-            f'<text x="{pad_l - 8}" y="{y + 13}" text-anchor="end" font-size="9.5" font-weight="{fw}" fill="var(--ink)">{esc(lbl)}</text>'
-            f'<rect x="{pad_l}" y="{y + 3}" width="{w:.1f}" height="12" rx="1.5" fill="{fill}" fill-opacity="{0.92 if is_subject else 0.55}"/>'
-            f'<text x="{pad_l + w + 6:.1f}" y="{y + 13}" font-size="9.5" font-weight="{fw}" fill="var(--ink)">{esc(fmt_fn(val))}</text>'
-        )
-    return f"""
-<figure class="chart-box">
-  <svg viewBox="0 0 {W} {H}" role="img" aria-label="{esc(title)}">{''.join(elems)}</svg>
-  <figcaption class="cap"><b>{esc(title)}</b>{f" · Azure dashed line: peer median ({fmt_fn(median_val)})" if median_val is not None else ""}</figcaption>
-</figure>"""
-
-
-def svg_eps_surprise(earnings: List[Dict[str, Any]]) -> str:
-    pts = [e for e in earnings if num(e.get("surprise_pct")) is not None][-12:]
-    if len(pts) < 2:
-        return ""
-    vals = [float(e["surprise_pct"]) for e in pts]
-    mx = max(max(abs(v) for v in vals), 10.0)
-    W, H = 640, 145
-    pad_l, pad_r, pad_t, pad_b = 42, 16, 18, 28
-    mid_y = pad_t + (H - pad_t - pad_b) / 2
-    half_h = (H - pad_t - pad_b) / 2 - 4
-    step = (W - pad_l - pad_r) / len(pts)
-    bw = max(10.0, step * 0.62)
-    elems = [f'<line x1="{pad_l}" y1="{mid_y:.1f}" x2="{W - pad_r}" y2="{mid_y:.1f}" stroke="var(--ink)" stroke-width="0.8"/>']
-    for i, e in enumerate(pts):
-        v = float(e["surprise_pct"])
-        x = pad_l + i * step + (step - bw) / 2
-        bh = abs(v) / mx * half_h
-        y = mid_y - bh if v >= 0 else mid_y
-        fill = "var(--up)" if v >= 0 else "var(--down)"
-        lbl = str(e.get("report_date") or "")[:7]
-        ty = y - 3 if v >= 0 else y + bh + 9
-        elems.append(
-            f'<rect x="{x:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{max(1.5, bh):.1f}" fill="{fill}" fill-opacity="0.82"/>'
-            f'<text x="{x + bw/2:.1f}" y="{ty:.1f}" text-anchor="middle" font-size="8.2" fill="var(--ink)">{v:+.1f}%</text>'
-            f'<text x="{x + bw/2:.1f}" y="{H - 8}" text-anchor="middle" font-size="8" fill="var(--soft)">{esc(lbl)}</text>'
-        )
-    return f"""
-<figure class="chart-box">
-  <svg viewBox="0 0 {W} {H}" role="img" aria-label="EPS Surprise History">{''.join(elems)}</svg>
-  <figcaption class="cap"><b>Quarterly EPS Surprise vs. Consensus (last {len(pts)} reports)</b> — Green: beat · Crimson: miss.</figcaption>
-</figure>"""
-
-
-# ── Statement extraction helpers ─────────────────────────────────────────────
-
-def stmt_pick(period_dict: Dict[str, Any], candidates: List[str]) -> Optional[float]:
-    if not isinstance(period_dict, dict):
-        return None
-    for c in candidates:
-        if c in period_dict and num(period_dict[c]) is not None:
-            return num(period_dict[c])
-    lower_map = {k.lower(): v for k, v in period_dict.items()}
-    for c in candidates:
-        if c.lower() in lower_map and num(lower_map[c.lower()]) is not None:
-            return num(lower_map[c.lower()])
-    return None
+            blob = f"{item.get('subj', '')} {item.get('text', '')}"
+            tks = [str(x).upper() for x in (item.get("tickers") or [])]
+            if tk_u in tks or (len(name_tok) >= 5 and name_tok in blob.lower()):
+                hits.append({
+                    "date": item.get("date") or fp.stem,
+                    "src": item.get("src") or item.get("from") or "Memoria",
+                    "subj": item.get("subj") or "(no subject)",
+                    "text": str(item.get("text") or "")[:360],
+                })
+        if len(hits) >= 8:
+            break
+    return hits
 
 
 def compute_returns(bars: List[Dict[str, Any]], cpi_map: Dict[str, float]) -> Dict[str, Optional[float]]:
     if not bars:
         return {}
-    last = bars[-1]
-    last_c = last["close"]
-    last_d = last["date"]
+    last_c = bars[-1]["close"]
+    last_d = bars[-1]["date"]
     out: Dict[str, Optional[float]] = {"close": last_c, "date": last_d}
 
-    def back(n_days: int) -> Optional[float]:
-        if len(bars) <= n_days:
+    def back(days: int) -> Optional[float]:
+        if len(bars) <= days:
             return None
-        prev = bars[-(n_days + 1)]["close"]
-        return ((last_c / prev) - 1.0) * 100.0 if prev else None
+        base = bars[-1 - days]["close"]
+        return ((last_c / base) - 1.0) * 100.0 if base else None
 
     out["1d"] = back(1)
     out["1w"] = back(5)
@@ -405,18 +227,17 @@ def compute_returns(bars: List[Dict[str, Any]], cpi_map: Dict[str, float]) -> Di
     out["1y"] = back(252)
     out["5y"] = back(min(len(bars) - 1, 1260)) if len(bars) > 500 else None
 
-    # YTD
     yr = last_d[:4]
     ytd_bars = [b for b in bars if b["date"].startswith(yr)]
     if ytd_bars and ytd_bars[0]["close"]:
         out["ytd"] = ((last_c / ytd_bars[0]["close"]) - 1.0) * 100.0
 
-    # 52W hi/lo
     yr_slice = bars[-252:]
     out["hi52"] = max(b["high"] for b in yr_slice)
     out["lo52"] = min(b["low"] for b in yr_slice)
+    out["hi52_date"] = max(yr_slice, key=lambda b: b["high"])["date"]
+    out["lo52_date"] = min(yr_slice, key=lambda b: b["low"])["date"]
 
-    # Real 1Y & 5Y return via CPI
     if cpi_map:
         cpi_dates = sorted(cpi_map.keys())
         cur_cpi = cpi_map.get(last_d[:7]) or (cpi_map[cpi_dates[-1]] if cpi_dates else None)
@@ -429,9 +250,55 @@ def compute_returns(bars: List[Dict[str, Any]], cpi_map: Dict[str, float]) -> Di
     return out
 
 
-# ── Main Mensura HTML Renderer ───────────────────────────────────────────────
+def compute_pair_stats(
+    stock_bars: List[Dict[str, Any]],
+    bench_bars: List[Dict[str, Any]],
+    window: int = 252,
+) -> Dict[str, Optional[float]]:
+    """Compute 1Y correlation of daily returns, stock CV vs bench CV, and ratio stats."""
+    bm = {b["date"]: b["close"] for b in bench_bars if b["close"] > 0}
+    aligned = [(b["date"], b["close"], bm[b["date"]]) for b in stock_bars if b["date"] in bm and b["close"] > 0][-window:]
+    if len(aligned) < 25:
+        return {}
+    s_px = [x[1] for x in aligned]
+    b_px = [x[2] for x in aligned]
+    ratios = [s / b for _, s, b in aligned]
+    s_ret = [(s_px[i] / s_px[i - 1] - 1.0) for i in range(1, len(s_px))]
+    b_ret = [(b_px[i] / b_px[i - 1] - 1.0) for i in range(1, len(b_px))]
 
-def render_brief_html(tk: str) -> Tuple[str, Dict[str, Any]]:
+    corr = None
+    if len(s_ret) >= 20:
+        ms, mb = statistics.mean(s_ret), statistics.mean(b_ret)
+        cov = sum((a - ms) * (b - mb) for a, b in zip(s_ret, b_ret))
+        ds = math.sqrt(sum((a - ms) ** 2 for a in s_ret))
+        db = math.sqrt(sum((b - mb) ** 2 for b in b_ret))
+        if ds > 0 and db > 0:
+            corr = cov / (ds * db)
+    s_chg = (s_px[-1] / s_px[0] - 1.0) * 100.0
+    b_chg = (b_px[-1] / b_px[0] - 1.0) * 100.0
+    r_chg = (ratios[-1] / ratios[0] - 1.0) * 100.0
+    return {
+        "n": len(aligned),
+        "start_date": aligned[0][0],
+        "end_date": aligned[-1][0],
+        "corr": corr,
+        "stock_chg_pct": s_chg,
+        "bench_chg_pct": b_chg,
+        "rel_spread_pct": s_chg - b_chg,
+        "ratio_now": ratios[-1],
+        "ratio_med": statistics.median(ratios),
+        "ratio_min": min(ratios),
+        "ratio_max": max(ratios),
+        "ratio_chg_pct": r_chg,
+        "ratio_cv": (statistics.stdev(ratios) / statistics.mean(ratios)) if len(ratios) > 2 else None,
+        "stock_cv": (statistics.stdev(s_px) / statistics.mean(s_px)) if len(s_px) > 2 else None,
+        "bench_cv": (statistics.stdev(b_px) / statistics.mean(b_px)) if len(b_px) > 2 else None,
+    }
+
+
+# ── Main Mensura × Seeking Alpha HTML Renderer ───────────────────────────────
+
+def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tuple[str, Dict[str, Any]]:
     tk_u = tk.strip().upper()
     safe_tk = tk_u.replace(":", "_")
     now_et = datetime.now(ZoneInfo("America/New_York"))
@@ -439,13 +306,14 @@ def render_brief_html(tk: str) -> Tuple[str, Dict[str, Any]]:
     today_pretty = now_et.strftime("%-d %B %Y")
     month_pretty = now_et.strftime("%B %Y")
 
-    # 1. Load ALL data facets across energy-desk + Fincept + Breve
+    # 1. Load ALL data facets
     brief_doc = load_json_safe(REPO_ROOT / "data" / "briefs" / "data" / f"{safe_tk}.json", {})
     fincept = brief_doc.get("fincept") if isinstance(brief_doc, dict) else {}
     if not isinstance(fincept, dict):
         fincept = {}
 
     profile = fincept.get("profile") if isinstance(fincept.get("profile"), dict) else {}
+    info = fincept.get("info") if isinstance(fincept.get("info"), dict) else {}
     ratios = fincept.get("ratios") if isinstance(fincept.get("ratios"), dict) else {}
     financials = fincept.get("financials") if isinstance(fincept.get("financials"), dict) else {}
     events = fincept.get("events") if isinstance(fincept.get("events"), dict) else {}
@@ -453,9 +321,27 @@ def render_brief_html(tk: str) -> Tuple[str, Dict[str, Any]]:
     peers_list = ((peers_wrap.get("comparison") or {}).get("peers") or []) if isinstance(peers_wrap.get("comparison"), dict) else []
     sec_raw = fincept.get("sec_filings") if isinstance(fincept.get("sec_filings"), dict) else {}
     sec_filings = sec_raw.get("data") if isinstance(sec_raw.get("data"), list) else []
+    sec_xbrl = fincept.get("sec_xbrl") if isinstance(fincept.get("sec_xbrl"), dict) else {}
     ins_raw = fincept.get("insider_trading") if isinstance(fincept.get("insider_trading"), dict) else {}
     insiders = ins_raw.get("data") if isinstance(ins_raw.get("data"), list) else []
+    analytics = fincept.get("analytics") if isinstance(fincept.get("analytics"), dict) else {}
+    quantstats_wrap = fincept.get("quantstats") if isinstance(fincept.get("quantstats"), dict) else {}
     fincept_ticker_news = fincept.get("news") if isinstance(fincept.get("news"), list) else []
+
+    if macro_doc is None:
+        macro_doc = load_json_safe(REPO_ROOT / "data" / "fincept" / "macro_deflators.json", {})
+        if not macro_doc:
+            macro_doc = get_macro_deflators(force_refresh=False)
+
+    macro_series = macro_doc.get("series") if isinstance(macro_doc.get("series"), dict) else {}
+    macro_vintage = macro_doc.get("vintage_date") or today_str
+    cpi_map = (macro_series.get("CPIAUCSL") or {}).get("monthly") or {}
+    m2_map = (macro_series.get("M2SL") or {}).get("monthly") or {}
+    rf_info = macro_doc.get("risk_free_usd") if isinstance(macro_doc.get("risk_free_usd"), dict) else {}
+    rf_pct = num(rf_info.get("rate_pct") or rf_info.get("yield_pct") or rf_info.get("rate"))
+    if rf_pct is not None and rf_pct < 1.0:
+        rf_pct *= 100.0
+    bench_quotes = macro_doc.get("benchmarks") if isinstance(macro_doc.get("benchmarks"), dict) else {}
 
     summary_doc = load_json_safe(REPO_ROOT / "data" / "summary.json", {})
     series_map = (summary_doc.get("series") or {}) if isinstance(summary_doc, dict) else {}
@@ -475,25 +361,40 @@ def render_brief_html(tk: str) -> Tuple[str, Dict[str, Any]]:
 
     fincept_global_news = (load_json_safe(REPO_ROOT / "data" / "news" / "fincept_news.json", {}).get("items") or [])
     feed_news = load_json_safe(REPO_ROOT / "data" / "news" / "feed.json", [])
-    cpi_map = load_cpi_map()
 
-    # Load daily bars (Tabula S_<TK>.csv) + Gold & WTI bars
+    company_name = str(profile.get("companyName") or info.get("company_name") or stock_meta.get("name") or corp_snap.get("name") or tk_u)
+    sector = str(profile.get("sector") or info.get("sector") or "Energy")
+    industry = str(profile.get("industry") or info.get("industry") or "")
+    exchange = str(events.get("full_exchange_name") or profile.get("exchange") or info.get("exchange") or "")
+    description = str(profile.get("description") or info.get("description") or "")
+
+    sub = fincept.get("subsector") if isinstance(fincept.get("subsector"), dict) else classify_subsector(tk_u, industry, description)
+    ppi_sid = sub.get("ppi_series") or "PCU21112111"
+    ppi_monthly = (macro_series.get(ppi_sid) or {}).get("monthly") or {}
+    ext_ppi_monthly = (macro_series.get("PCU21112111") or {}).get("monthly") or {}
+
+    # 2. Load daily bars (Stock, Gold, Silver, WTI, Brent, NG, Sector ETF, Primary Peer)
     bars_dir = REPO_ROOT / "data" / "bars"
-    bars = load_bars_csv(bars_dir / f"{s_key}.csv")
-    if not bars:
-        bars = load_bars_csv(bars_dir / f"{safe_tk}.csv")
+    bars = load_bars_csv(bars_dir / f"{s_key}.csv") or load_bars_csv(bars_dir / f"{safe_tk}.csv")
     gold_bars = load_bars_csv(bars_dir / "GOLD.csv")
+    silver_bars = load_bars_csv(bars_dir / "SILVER.csv")
     wti_bars = load_bars_csv(bars_dir / "WTI.csv")
+    brent_bars = load_bars_csv(bars_dir / "BRENT.csv")
+    ng_bars = load_bars_csv(bars_dir / "NG.csv")
+    etf_tk = sub.get("sector_etf") or "XLE"
+    etf_bars = load_bars_csv(bars_dir / f"S_{etf_tk}.csv") or load_bars_csv(bars_dir / f"{etf_tk}.csv")
+    peer_tk = sub.get("primary_peer")
+    peer_bars = load_bars_csv(bars_dir / f"S_{peer_tk.replace(':', '_')}.csv") if peer_tk else []
 
-    # Run live TA & Tri-Peak Fractals & Pattern Charts if bars exist
-    ta_info = basic_ta.analyze_series(tk_u, s_key, bars, universe=stock_meta.get("group") or "Desk", name=profile.get("companyName") or stock_meta.get("name") or tk_u) if len(bars) >= 30 else None
+    # Technical analysis, Ichimoku, Tri-Peak Fractals, Mercatuum Patterns
+    ta_info = basic_ta.analyze_series(tk_u, s_key, bars, universe=sub["label"], name=company_name) if len(bars) >= 30 else None
+    tech_snap = mc.compute_technical_snapshot(bars) if len(bars) >= 35 else {}
     tp_result = tri_peak_fractals.detect_tri_peaks(bars, window=180, span=3) if len(bars) >= 40 else None
     tp_svg = tri_peak_fractals.render_tri_peak_svg(tk_u, tp_result) if tp_result and (tp_result.get("tops") or tp_result.get("bottoms")) else ""
 
-    # Pattern chart (Mercatuum color-coded synthesizer)
     pat_chart_meta = None
     pat_svg_inline = ""
-    if bars:
+    if len(bars) >= 35:
         pat_out_dir = REPO_ROOT / "data" / "briefs" / "charts"
         pat_out_dir.mkdir(parents=True, exist_ok=True)
         try:
@@ -503,68 +404,104 @@ def render_brief_html(tk: str) -> Tuple[str, Dict[str, Any]]:
         except Exception:
             pat_chart_meta = None
 
-    company_name = str(profile.get("companyName") or stock_meta.get("name") or corp_snap.get("name") or tk_u)
-    sector = str(profile.get("sector") or "Energy")
-    industry = str(profile.get("industry") or "")
-    exchange = str(events.get("full_exchange_name") or profile.get("exchange") or "")
-    group_lbl = str(stock_meta.get("group") or "Energy Desk")
-
     # Price & returns
     rets = compute_returns(bars, cpi_map)
-    px = num(rets.get("close")) or num(profile.get("price")) or num(tabula_s.get("close"))
+    px = num(profile.get("price")) or num(info.get("current_price")) or num(rets.get("close")) or num(tabula_s.get("close"))
     px_date = rets.get("date") or tabula_s.get("date") or today_str
-    chg_1d = num(rets.get("1d")) if rets.get("1d") is not None else num(tabula_s.get("chg_pct"))
-    if chg_1d is None and peers_list:
-        subj_peer = next((p for p in peers_list if str(p.get("symbol", "")).upper() == tk_u), None)
-        if subj_peer:
-            chg_1d = num(subj_peer.get("change_pct"))
+    chg_1d = num(profile.get("changes"))
+    if chg_1d is None:
+        chg_1d = num(rets.get("1d")) if rets.get("1d") is not None else num(tabula_s.get("chg_pct"))
 
-    # Hard-asset ratios (TK / Gold and TK / WTI)
-    gold_by_d = {b["date"]: b["close"] for b in gold_bars}
-    wti_by_d = {b["date"]: b["close"] for b in wti_bars}
-    gold_ratio_pts = [(b["date"], b["close"] / gold_by_d[b["date"]]) for b in bars if b["date"] in gold_by_d and gold_by_d[b["date"]] > 0]
-    wti_ratio_pts = [(b["date"], b["close"] / wti_by_d[b["date"]]) for b in bars if b["date"] in wti_by_d and wti_by_d[b["date"]] > 0]
-    gold_close = num((series_map.get("GOLD") or {}).get("close")) or (gold_bars[-1]["close"] if gold_bars else None)
-    wti_close = num((series_map.get("WTI") or {}).get("close")) or (wti_bars[-1]["close"] if wti_bars else None)
-    px_div_gold = (px / gold_close) if (px and gold_close) else None
-    px_div_wti = (px / wti_close) if (px and wti_close) else None
+    # Core valuation & forensic engine (Fincept C++ parity!)
+    val_bundle = build_valuation_bundle(profile, info, ratios, financials, events, rf_pct, px)
+    fys = val_bundle["fiscal_years"]
+    dcf = val_bundle["dcf"]
+    ddm = val_bundle["ddm"]
+    altman = val_bundle["altman"]
+    piotroski = val_bundle["piotroski"]
+    beneish = val_bundle["beneish"]
+    graham = val_bundle["graham_number"]
+    graham_vs_px = val_bundle["graham_vs_price_pct"]
 
-    # Memoria letters mentioning TK
-    memoria_hits = load_memoria_mentions(tk_u, company_name, sector)
+    # Dual-deflator real financial audit
+    defl_audit = compute_dual_deflator_audit(
+        financials,
+        sec_xbrl.get("quarterly") or [],
+        ppi_monthly,
+        cpi_map,
+        ext_ppi_monthly,
+        sub.get("key", "oil_ep"),
+    )
 
-    # Key ratios (with safe fallbacks)
-    mcap = num(profile.get("marketCap")) or num(corp_snap.get("market_cap"))
-    pe_ttm = num(ratios.get("peRatio")) or num(corp_snap.get("pe_trailing"))
-    pe_fwd = num(ratios.get("forwardPE")) or num(corp_snap.get("pe_forward"))
-    ev_ebitda = num(ratios.get("enterpriseToEbitda")) or num(corp_snap.get("ev_ebitda"))
-    pb = num(ratios.get("priceToBook")) or num(corp_snap.get("pb"))
+    # Hard-asset & pair ratios
+    gold_by_d = {b["date"]: b["close"] for b in gold_bars if b["close"] > 0}
+    silver_by_d = {b["date"]: b["close"] for b in silver_bars if b["close"] > 0}
+    wti_by_d = {b["date"]: b["close"] for b in wti_bars if b["close"] > 0}
+    ng_by_d = {b["date"]: b["close"] for b in ng_bars if b["close"] > 0}
+    etf_by_d = {b["date"]: b["close"] for b in etf_bars if b["close"] > 0}
+    peer_by_d = {b["date"]: b["close"] for b in peer_bars if b["close"] > 0}
+
+    gold_ratio_pts = [(b["date"], b["close"] / gold_by_d[b["date"]]) for b in bars if b["date"] in gold_by_d]
+    silver_ratio_pts = [(b["date"], b["close"] / silver_by_d[b["date"]]) for b in bars if b["date"] in silver_by_d]
+    wti_ratio_pts = [(b["date"], b["close"] / wti_by_d[b["date"]]) for b in bars if b["date"] in wti_by_d]
+    ng_ratio_pts = [(b["date"], b["close"] / ng_by_d[b["date"]]) for b in bars if b["date"] in ng_by_d]
+    etf_ratio_pts = [(b["date"], b["close"] / etf_by_d[b["date"]]) for b in bars if b["date"] in etf_by_d]
+    peer_ratio_pts = [(b["date"], b["close"] / peer_by_d[b["date"]]) for b in bars if b["date"] in peer_by_d]
+
+    gold_spot = num((bench_quotes.get("GC=F") or {}).get("price")) or (gold_bars[-1]["close"] if gold_bars else None)
+    silver_spot = num((bench_quotes.get("SI=F") or {}).get("price")) or (silver_bars[-1]["close"] if silver_bars else None)
+    wti_spot = num((bench_quotes.get("CL=F") or {}).get("price")) or (wti_bars[-1]["close"] if wti_bars else None)
+    brent_spot = num((bench_quotes.get("BZ=F") or {}).get("price")) or (brent_bars[-1]["close"] if brent_bars else None)
+    ng_spot = num((bench_quotes.get("NG=F") or {}).get("price")) or (ng_bars[-1]["close"] if ng_bars else None)
+
+    px_div_gold = (px / gold_spot) if (px and gold_spot) else None
+    px_div_silver = (px / silver_spot) if (px and silver_spot) else None
+    px_div_wti = (px / wti_spot) if (px and wti_spot) else None
+
+    # Pair statistics
+    st_gold = compute_pair_stats(bars, gold_bars)
+    st_wti = compute_pair_stats(bars, wti_bars)
+    st_ng = compute_pair_stats(bars, ng_bars) if ng_bars else {}
+    st_etf = compute_pair_stats(bars, etf_bars) if etf_bars else {}
+    st_peer = compute_pair_stats(bars, peer_bars) if peer_bars else {}
+
+    # Core ratios
+    mcap = num(profile.get("marketCap")) or num(info.get("market_cap"))
+    pe_ttm = num(ratios.get("peRatio")) or num(info.get("pe_ratio"))
+    pe_fwd = num(ratios.get("forwardPE")) or num(info.get("forward_pe"))
+    ev_ebitda = num(ratios.get("enterpriseToEbitda")) or num(info.get("enterprise_to_ebitda"))
+    ev_rev = num(info.get("enterprise_to_revenue"))
+    pb = num(ratios.get("priceToBook")) or num(info.get("price_to_book"))
     ps = num(ratios.get("priceToSales"))
-    div_yld = num(ratios.get("dividendYield")) or num(events.get("dividend_yield_pct")) or num(corp_snap.get("dividend_yield"))
+    div_yld = num(ratios.get("dividendYield")) or num(events.get("dividend_yield_pct"))
     fcf_ps = num(ratios.get("freeCashFlowPerShare"))
-    fcf_yield = (fcf_ps / px * 100.0) if (fcf_ps and px and px > 0) else None
-    roe = num(ratios.get("returnOnEquity"))
-    roa = num(ratios.get("returnOnAssets"))
-    gross_m = num(ratios.get("grossMargin"))
-    op_m = num(ratios.get("operatingMargin"))
-    net_m = num(ratios.get("profitMargin"))
+    fcf_yield = (fcf_ps / px * 100.0) if (fcf_ps and px and px > 0) else ((dcf.get("fcf_base") / mcap * 100.0) if (dcf.get("fcf_base") and mcap) else None)
+    roe = num(ratios.get("returnOnEquity")) or num(info.get("return_on_equity"))
+    roa = num(ratios.get("returnOnAssets")) or num(info.get("return_on_assets"))
+    gross_m = num(ratios.get("grossMargin")) or num(info.get("gross_margins"))
+    op_m = num(ratios.get("operatingMargin")) or num(info.get("operating_margins"))
+    net_m = num(ratios.get("profitMargin")) or num(info.get("profit_margins"))
     d_to_e = num(ratios.get("debtToEquity"))
-    beta = num(profile.get("beta"))
+    beta = num(profile.get("beta")) or num(info.get("beta"))
     next_earn = events.get("next_earnings") or corp_snap.get("next_earnings")
 
-    # Peer medians (excluding subject)
+    # Peer medians (ex-subject)
     other_peers = [p for p in peers_list if str(p.get("symbol", "")).upper() != tk_u]
+
     def peer_med(field: str) -> Optional[float]:
         vs = [num(p.get(field)) for p in other_peers]
         vs = [v for v in vs if v is not None and v > 0]
         return statistics.median(vs) if vs else None
 
     med_pe = peer_med("pe")
+    med_fpe = peer_med("forward_pe")
     med_ev = peer_med("ev_ebitda")
     med_pb = peer_med("pb")
     med_om = peer_med("operating_margin")
     med_roe = peer_med("roe")
+    med_div = peer_med("dividend_yield_pct")
 
-    # Earnings stats
+    # Earnings surprise history
     earn_hist = [e for e in (events.get("earnings") or []) if isinstance(e, dict) and (num(e.get("eps_actual")) is not None or num(e.get("eps_estimate")) is not None)]
     recent_earn = earn_hist[-8:]
     beats = sum(1 for e in recent_earn if (num(e.get("surprise_pct")) or 0) > 0)
@@ -572,123 +509,759 @@ def render_brief_html(tk: str) -> Tuple[str, Dict[str, Any]]:
     avg_surp = statistics.mean(surps) if surps else None
     last_e = earn_hist[-1] if earn_hist else None
 
-    # Build Executive Callout lines (§I)
-    short_bullets = []
+    memoria_hits = load_memoria_mentions(tk_u, company_name)
+
+    # ══════════════════════════════════════════════════════════════════════════
+    # §0. VERIFICATION & DATA-INTEGRITY AUDIT
+    # ══════════════════════════════════════════════════════════════════════════
+    audit_rows: List[Tuple[str, str, str]] = []
+    if dcf.get("beta_flag"):
+        base_ps = (dcf.get("base") or {}).get("per_share")
+        norm_ps = (dcf.get("normalized_beta_dcf") or {}).get("per_share")
+        audit_rows.append((
+            "CAPM Beta Distortion",
+            '<span class="badge-warn">FLAG</span>',
+            f"Reported beta is <strong>{beta:.2f}</strong>, producing a low default cost of equity of <strong>{dcf['ke_default']*100:.2f}%</strong> (DCF {fmt_money(base_ps)}). "
+            f"At a normalized energy beta of {dcf['beta_norm']:.2f} ({dcf['ke_norm']*100:.2f}% discount rate), implied value drops to <strong>{fmt_money(norm_ps)}</strong>. Treat low-beta DCF upside with caution.",
+        ))
+    # Check SEC XBRL vs Fincept Vendor variance
+    q_audit = defl_audit.get("quarterly") or []
+    var_quarters = [q for q in q_audit if q.get("rev_var_pct") is not None and abs(q["rev_var_pct"]) > 2.0]
+    eps_var_quarters = [q for q in q_audit if q.get("eps_var") is not None and abs(q["eps_var"]) > 0.05]
+    if sec_xbrl.get("ok"):
+        if var_quarters or eps_var_quarters:
+            audit_rows.append((
+                "SEC XBRL vs. Vendor",
+                '<span class="badge-warn">VARIANCE</span>',
+                f"Cross-checked {len(q_audit)} quarters against SEC CIK {esc(sec_xbrl.get('cik'))}. Detected >2% revenue variance in {len(var_quarters)} quarter(s) and >$0.05 EPS variance in {len(eps_var_quarters)} quarter(s); table prioritizes primary SEC filings [V] where available.",
+            ))
+        else:
+            audit_rows.append((
+                "SEC XBRL vs. Vendor",
+                '<span class="badge-ok">VERIFIED</span>',
+                f"Primary SEC EDGAR XBRL facts (CIK {esc(sec_xbrl.get('cik'))}) reconcile cleanly with Fincept quarterly statements within tolerance.",
+            ))
+    else:
+        audit_rows.append((
+            "SEC XBRL Primary Facts",
+            '<span class="badge-info">SINGLE SOURCE</span>',
+            "Quarterly figures sourced from Fincept Yahoo statements [F] (foreign private issuer or XBRL tag mismatch); cross-check latest 10-Q/6-K before publication.",
+        ))
+
+    if info.get("currency") and info.get("financial_currency") and info["currency"] != info["financial_currency"]:
+        audit_rows.append((
+            "Reporting Currency",
+            '<span class="badge-warn">FX CHECK</span>',
+            f"Shares trade in <strong>{esc(info['currency'])}</strong> while statements report in <strong>{esc(info['financial_currency'])}</strong>. Verify FX conversion on multiples and per-share DCF.",
+        ))
+    if next_earn:
+        audit_rows.append((
+            "Next Earnings Date",
+            '<span class="badge-info">VERIFY IR</span>',
+            f"Vendor calendar lists <strong>{esc(fmt_date(next_earn))}</strong> — confirm against company IR press release before citing as firm.",
+        ))
+    n_analysts = num(info.get("number_of_analyst_opinions"))
+    if n_analysts is not None and n_analysts <= 3:
+        audit_rows.append((
+            "Thin Analyst Coverage",
+            '<span class="badge-warn">THIN</span>',
+            f"Only <strong>{int(n_analysts)}</strong> sell-side analyst(s) in consensus; surprise % and target range can swing sharply on one estimate.",
+        ))
+    if pe_ttm and med_pe and pe_ttm > med_pe * 1.12:
+        audit_rows.append((
+            "Multiple Premium",
+            '<span class="badge-info">PREMIUM</span>',
+            f"Trades at {pe_ttm:.1f}x P/E ({((pe_ttm/med_pe)-1)*100:+.1f}% vs. peer median {med_pe:.1f}x)" + (f" and {ev_ebitda:.1f}x EV/EBITDA vs. {med_ev:.1f}x median." if (ev_ebitda and med_ev) else "."),
+        ))
+    audit_rows.append((
+        "Deflator Vintage & 2020 Rule",
+        '<span class="badge-ok">RECORDED</span>',
+        f"Revenue deflated by <strong>{esc(ppi_sid)}</strong> ({esc(sub['ppi_name'])}); EPS/Net Income deflated by <strong>CPIAUCSL</strong> (purchasing power — never industry PPI). Vintage: <strong>{esc(macro_vintage)}</strong>. Any 2020 pandemic troughs are flagged, not smoothed.",
+    ))
+
+    audit_html = (
+        '<div class="bm-table-wrap"><table>'
+        '<thead><tr><th>Audit Check</th><th>Status</th><th>Finding &amp; Analytical Handling</th></tr></thead><tbody>'
+        + "".join(f'<tr><td>{esc(a)}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in audit_rows)
+        + '</tbody></table></div>'
+    )
+
+    # ══════════════════════════════════════════════════════════════════════════
+    # §1. THE SHORT VERSION & SCORECARD
+    # ══════════════════════════════════════════════════════════════════════════
+    short_bullets: List[str] = []
     if px is not None:
-        line = f"Latest price: <strong>{fmt_money(px)}</strong> as of {esc(px_date)}"
-        if chg_1d is not None:
-            line += f" ({fmt_pct(chg_1d)} 1D)"
-        if rets.get("ytd") is not None:
-            line += f", {fmt_pct(rets['ytd'])} YTD"
-        if rets.get("1y") is not None:
-            line += f", {fmt_pct(rets['1y'])} 1Y"
-        if mcap:
-            line += f"; market cap <strong>{fmt_big_usd(mcap)}</strong>"
+        s1 = f"<strong>Tape &amp; Hard-Asset Anchor:</strong> {esc(tk_u)} closed at <strong>{fmt_money(px)}</strong> ({fmt_pct(chg_1d)} 1D, {fmt_pct(rets.get('ytd'))} YTD, {fmt_pct(rets.get('1y'))} 1Y nominal"
+        if rets.get("1y_real_cpi") is not None:
+            s1 += f" / {fmt_pct(rets['1y_real_cpi'])} real CPI"
+        s1 += f") on a <strong>{fmt_big_usd(mcap)}</strong> market cap"
         if px_div_gold is not None:
-            line += f"; hard-asset ratio <strong>{px_div_gold:.4f} oz gold</strong>"
-        short_bullets.append(line + ". <em>[T/F]</em>")
+            s1 += f", equal to <strong>{px_div_gold:.4f} oz gold</strong>"
+        if px_div_silver is not None:
+            s1 += f" and <strong>{px_div_silver:.2f} oz silver</strong>"
+        short_bullets.append(s1 + ". <em>[T/F]</em>")
 
-    val_parts = []
+    # Capital allocation verdict
+    if fys:
+        fy0 = fys[0]
+        div0 = fy0.get("dividends_paid") or 0.0
+        buy0 = fy0.get("buybacks") or 0.0
+        eq_ret0 = div0 + buy0
+        eq_yld0 = (eq_ret0 / mcap * 100.0) if (eq_ret0 and mcap) else None
+        cap_s = f"<strong>What {esc(tk_u)} Did With Capital (FY{esc(fy0['year'])}):</strong> Generated {fmt_big_usd(fy0.get('operating_cash_flow'))} OCF, spent {fmt_big_usd(fy0.get('capex'))} CapEx → <strong>{fmt_big_usd(fy0.get('fcf'))} FCF</strong>"
+        if eq_ret0 > 0:
+            cap_s += f"; returned <strong>{fmt_big_usd(eq_ret0)}</strong> directly to equity ({fmt_big_usd(buy0)} buybacks + {fmt_big_usd(div0)} dividends"
+            if eq_yld0 is not None:
+                cap_s += f", {eq_yld0:.2f}% shareholder yield"
+            cap_s += ")"
+        if fy0.get("debt_repaid"):
+            cap_s += f" while separately retiring {fmt_big_usd(fy0['debt_repaid'])} of debt (creditor return, excluded from equity yield)"
+        short_bullets.append(cap_s + ". <em>[F]</em>")
+
+    # Dual-deflator verdict
+    dstats = defl_audit.get("stats") or {}
+    if dstats.get("cv_ratio") and defl_audit.get("quarterly"):
+        q_last = next((q for q in reversed(defl_audit["quarterly"]) if q.get("nom_rev_rank") is not None), None)
+        ds_s = f"<strong>Real vs. Nominal Fundamentals ({esc(ppi_sid)}):</strong> Deflating revenue by {esc(sub['ppi_name'])} compresses quarterly revenue volatility by <strong>{dstats['cv_ratio']:.2f}×</strong> (CV {dstats['cv_nominal']:.3f} nominal → {dstats['cv_real']:.3f} real)"
+        if q_last:
+            ds_s += f". Latest reconciled quarter ({esc(q_last['qkey'])}) ranks <strong>#{q_last['nom_rev_rank']} of {dstats['n_ranked']} nominal</strong> vs. <strong>#{q_last['real_rev_rank']} real</strong>"
+        short_bullets.append(ds_s + ". <em>[V/F]</em>")
+
+    # Valuation & forensic quality verdict
+    v_parts = []
     if pe_ttm is not None:
-        val_parts.append(f"P/E {fmt_x(pe_ttm)}" + (f" vs. peer median {fmt_x(med_pe)}" if med_pe else ""))
-    if pe_fwd is not None:
-        val_parts.append(f"Fwd P/E {fmt_x(pe_fwd)}")
+        v_parts.append(f"P/E {fmt_x(pe_ttm)}" + (f" vs. {fmt_x(med_pe)} peers" if med_pe else ""))
     if ev_ebitda is not None:
-        val_parts.append(f"EV/EBITDA {fmt_x(ev_ebitda)}" + (f" vs. peer median {fmt_x(med_ev)}" if med_ev else ""))
-    if pb is not None:
-        val_parts.append(f"P/B {fmt_x(pb, 2)}")
-    if fcf_yield is not None:
-        val_parts.append(f"FCF yield {fcf_yield:.2f}%")
-    if div_yld is not None:
-        val_parts.append(f"dividend yield {div_yld:.2f}%")
-    if val_parts:
-        short_bullets.append("Valuation & cash yield: " + "; ".join(val_parts) + ". <em>[F]</em>")
+        v_parts.append(f"EV/EBITDA {fmt_x(ev_ebitda)}" + (f" vs. {fmt_x(med_ev)} peers" if med_ev else ""))
+    if dcf.get("ok"):
+        dcf_show = (dcf.get("normalized_beta_dcf") if dcf.get("beta_flag") else dcf.get("base")) or {}
+        if dcf_show.get("per_share"):
+            lbl_dcf = f"Norm-β DCF {fmt_money(dcf_show['per_share'])}" if dcf.get("beta_flag") else f"Base DCF {fmt_money(dcf_show['per_share'])}"
+            v_parts.append(lbl_dcf)
+    if altman.get("ok"):
+        v_parts.append(f"Altman Z {altman['z']:.2f} ({altman['z_zone']})")
+    if piotroski.get("ok"):
+        v_parts.append(f"Piotroski F {piotroski['score']}/9 ({piotroski['zone']})")
+    if beneish.get("ok"):
+        v_parts.append(f"Beneish M {beneish['m']:.2f}")
+    if v_parts:
+        short_bullets.append("<strong>Valuation &amp; Forensic Quality:</strong> " + " · ".join(v_parts) + ". <em>[F]</em>")
 
-    if op_m is not None or roe is not None:
-        prof = []
-        if gross_m is not None: prof.append(f"gross margin {fmt_pct(gross_m, is_ratio=True, signed=False)}")
-        if op_m is not None: prof.append(f"operating margin {fmt_pct(op_m, is_ratio=True, signed=False)}")
-        if net_m is not None: prof.append(f"net margin {fmt_pct(net_m, is_ratio=True, signed=False)}")
-        if roe is not None: prof.append(f"ROE {fmt_pct(roe, is_ratio=True, signed=False)}")
-        if d_to_e is not None: prof.append(f"D/E {d_to_e:.1f}%")
-        short_bullets.append("Profitability & balance sheet: " + ", ".join(prof) + ". <em>[F]</em>")
+    # Technical & Ichimoku posture
+    if tech_snap:
+        t_parts = []
+        if tech_snap.get("cloud_posture"):
+            t_parts.append(f"Ichimoku {tech_snap['cloud_posture']}")
+        if tech_snap.get("sma200") and px:
+            t_parts.append(f"{((px/tech_snap['sma200'])-1)*100:+.1f}% vs. 200-DMA ({fmt_money(tech_snap['sma200'])})")
+        if tech_snap.get("rsi14") is not None:
+            t_parts.append(f"RSI(14) {tech_snap['rsi14']:.1f}")
+        if tp_result:
+            t_parts.append(f"Tri-Peak Fractals {len(tp_result.get('tops', []))}T/{len(tp_result.get('bottoms', []))}B")
+        short_bullets.append("<strong>Technical Frame:</strong> " + "; ".join(t_parts) + ". <em>[T]</em>")
 
-    if last_e:
-        short_bullets.append(
-            f"Earnings track record: last reported EPS {fmt_money(last_e.get('eps_actual'))} vs. {fmt_money(last_e.get('eps_estimate'))} expected "
-            f"({fmt_pct(last_e.get('surprise_pct'))} on {esc(fmt_date(last_e.get('report_date')))}); beat consensus in <strong>{beats} of last {len(recent_earn)}</strong> quarters"
-            + (f" (avg surprise {avg_surp:+.1f}%)" if avg_surp is not None else "")
-            + (f". Next earnings: <strong>{esc(fmt_date(next_earn))}</strong>" if next_earn else "")
-            + ". <em>[F]</em>"
-        )
+    # Falsification line
+    fals_parts = []
+    if tech_snap.get("sma200"):
+        fals_parts.append(f"sustained close below 200-DMA ({fmt_money(tech_snap['sma200'])})")
+    if st_gold.get("ratio_min") and gold_spot:
+        fals_parts.append(f"{tk_u}/Gold breaking 1Y floor {st_gold['ratio_min']:.4f} oz (≈ {fmt_money(st_gold['ratio_min']*gold_spot)} at spot gold)")
+    if fals_parts:
+        short_bullets.append("<strong>Checkable Invalidation Line:</strong> Structural posture weakens on " + " or ".join(fals_parts) + ".")
 
-    if ta_info:
-        regime = ta_info.get("trend") or ta_info.get("regime") or ""
-        rsi_v = num(ta_info.get("rsi14") or ta_info.get("rsi"))
-        sigs = ta_info.get("signals") or []
-        short_bullets.append(
-            f"Technical & fractal posture: {esc(regime or 'computed from Tabula daily bars')}"
-            + (f", RSI(14) {rsi_v:.0f}" if rsi_v is not None else "")
-            + (f"; signals: {', '.join(esc(s) for s in sigs[:4])}" if sigs else "")
-            + (f"; Tri-Peak Fractals: {len(tp_result.get('tops', []))} top / {len(tp_result.get('bottoms', []))} bottom" if tp_result else "")
-            + ". <em>[T]</em>"
-        )
+    # ══════════════════════════════════════════════════════════════════════════
+    # §3. WHERE EVERY DOLLAR OF REVENUE WENT (SANKEY + FINANCIALS)
+    # ══════════════════════════════════════════════════════════════════════════
+    sankey_svg = ""
+    cost_anatomy_html = ""
+    if fys:
+        fy0 = fys[0]
+        rev0 = fy0.get("revenue")
+        if rev0 and rev0 > 0:
+            cor0 = fy0.get("cost_of_revenue")
+            sga0 = fy0.get("sga")
+            rd0 = fy0.get("rd")
+            ot0 = fy0.get("other_taxes")
+            oop0 = fy0.get("other_opex")
+            int0 = fy0.get("interest_expense")
+            tax0 = fy0.get("tax_provision")
+            ni0 = fy0.get("net_income")
+            # Build clean mutually-exclusive Sankey branches from Total Revenue
+            branches: List[Tuple[str, float, str]] = []
+            accounted = 0.0
+            if cor0 and cor0 > 0:
+                branches.append(("Cost of Revenue / Feedstock", cor0, "var(--down)"))
+                accounted += cor0
+            if sga0 and sga0 > 0:
+                branches.append(("SG&A Expense", sga0, "var(--gold)"))
+                accounted += sga0
+            if ot0 and ot0 > 0:
+                branches.append(("Production / Excise / Other Taxes", ot0, "var(--grey)"))
+                accounted += ot0
+            if rd0 and rd0 > 0:
+                branches.append(("R&D / Exploration", rd0, "var(--azure)"))
+                accounted += rd0
+            if oop0 and oop0 > 0:
+                branches.append(("Other Operating Costs", oop0, "var(--soft)"))
+                accounted += oop0
+            if int0 and int0 > 0:
+                branches.append(("Interest Expense", int0, "var(--red)"))
+                accounted += int0
+            if tax0 and tax0 > 0:
+                branches.append(("Income Tax Provision", tax0, "var(--azure)"))
+                accounted += tax0
+            if ni0 is not None and ni0 > 0:
+                branches.append(("Net Income (to Equity)", ni0, "var(--up)"))
+                accounted += ni0
+            # Any residual (unclassified opex / D&A outside COR / minority / non-op offset)
+            rem = rev0 - accounted
+            if rem > rev0 * 0.015:
+                branches.append(("D&A / Other OpEx & Net Non-Op", rem, "var(--soft)"))
 
-    if ticker_setups:
-        s_names = [str(x.get("setup") or x.get("pattern") or x.get("signal") or "setup") for x in ticker_setups[:3]]
-        short_bullets.append(f"Active Tabula swing setups: {', '.join(esc(s) for s in s_names)}. <em>[T]</em>")
+            sankey_svg = mc.svg_revenue_sankey(tk_u, f"FY{fy0['year']}", rev0, branches, fmt_big_usd)
 
-    if memoria_hits:
-        short_bullets.append(f"Memoria inbox coverage: <strong>{len(memoria_hits)}</strong> recent newsletter/analyst mention(s) in Proton Mail (latest {esc(fmt_date(memoria_hits[0].get('date')))} from {esc(memoria_hits[0].get('src'))}). <em>[M]</em>")
+            # Dominant cost driver callout
+            cost_only = [(l, v) for l, v, _ in branches if "Net Income" not in l]
+            if cost_only:
+                dom_lbl, dom_val = max(cost_only, key=lambda x: x[1])
+                cost_anatomy_html = (
+                    f'<div class="exemplum"><strong>Dominant Cost Driver ({esc(sub["label"])}):</strong> '
+                    f'<strong>{esc(dom_lbl)}</strong> absorbed <strong>{fmt_big_usd(dom_val)}</strong> '
+                    f'(<strong>{dom_val/rev0*100:.1f}%</strong> of FY{esc(fy0["year"])} revenue; subsector core exposure: {esc(sub["dominant_cost_hint"])}). '
+                    + (f'Reconciled D&amp;A was {fmt_big_usd(fy0["depreciation"])} ({fy0["depreciation"]/rev0*100:.1f}% of revenue). ' if fy0.get("depreciation") else "")
+                    + (f'Net margin landed at <strong>{ni0/rev0*100:.1f}%</strong> ({fmt_big_usd(ni0)}).' if ni0 is not None else "")
+                    + '</div>'
+                )
 
-    # ── Build Financial Statement Tables (§III) ──────────────────────────────
-    inc_stmt = financials.get("income_statement") if isinstance(financials.get("income_statement"), dict) else {}
-    bs_stmt = financials.get("balance_sheet") if isinstance(financials.get("balance_sheet"), dict) else {}
-    cf_stmt = financials.get("cash_flow") if isinstance(financials.get("cash_flow"), dict) else {}
-    periods = sorted(inc_stmt.keys(), reverse=True)[:5]
-
+    # Multi-year Income & Cash table
     fin_table_html = ""
-    rev_bars_svg = ""
-    if periods:
-        hdrs = "".join(f'<th class="num">{esc(p[:4])}</th>' for p in periods)
-        fin_rows_spec = [
-            ("Total Revenue", inc_stmt, ["Total Revenue", "Operating Revenue"]),
-            ("Gross Profit", inc_stmt, ["Gross Profit"]),
-            ("EBITDA", inc_stmt, ["EBITDA", "Normalized EBITDA"]),
-            ("Operating Income (EBIT)", inc_stmt, ["Operating Income", "EBIT"]),
-            ("Net Income", inc_stmt, ["Net Income", "Net Income Common Stockholders", "Net Income From Continuing Operation Net Minority Interest"]),
-            ("Operating Cash Flow", cf_stmt, ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"]),
-            ("Capital Expenditure", cf_stmt, ["Capital Expenditure", "Purchase Of PPE"]),
-            ("Free Cash Flow", cf_stmt, ["Free Cash Flow"]),
-            ("Dividends Paid", cf_stmt, ["Cash Dividends Paid", "Common Stock Dividend Paid"]),
-            ("Share Buybacks", cf_stmt, ["Repurchase Of Capital Stock", "Common Stock Payments"]),
-            ("Total Debt", bs_stmt, ["Total Debt"]),
-            ("Net Debt", bs_stmt, ["Net Debt"]),
-            ("Stockholders' Equity", bs_stmt, ["Stockholders Equity", "Common Stock Equity"]),
+    if fys:
+        yr_cols = fys[:5]
+        hdrs = "".join(f'<th class="num">FY{esc(y["year"])}</th>' for y in yr_cols)
+        rows_spec = [
+            ("Total Revenue", "revenue", fmt_big_usd),
+            ("Cost of Revenue", "cost_of_revenue", fmt_big_usd),
+            ("Gross Profit", "gross_profit", fmt_big_usd),
+            ("EBITDA", "ebitda", fmt_big_usd),
+            ("Operating Income (EBIT)", "ebit", fmt_big_usd),
+            ("D&A (Cash Flow / Reconciled)", "depreciation", fmt_big_usd),
+            ("Interest Expense", "interest_expense", fmt_big_usd),
+            ("Income Tax Provision", "tax_provision", fmt_big_usd),
+            ("Net Income", "net_income", fmt_big_usd),
+            ("Diluted EPS ($)", "eps_diluted", fmt_money),
         ]
-        body_rows = []
-        fcf_chart_rows = []
-        for label, src_stmt, keys in fin_rows_spec:
-            vals = [stmt_pick(src_stmt.get(p, {}), keys) for p in periods]
+        b_rows = []
+        for lbl, key, fn in rows_spec:
+            vals = [y.get(key) for y in yr_cols]
             if not any(v is not None for v in vals):
                 continue
-            yoy = None
-            if len(vals) >= 2 and vals[0] is not None and vals[1] not in (None, 0):
-                yoy = ((vals[0] - vals[1]) / abs(vals[1])) * 100.0
-            cells = "".join(f'<td class="num">{fmt_big_usd(v)}</td>' for v in vals)
-            body_rows.append(f'<tr><td>{esc(label)}</td>{cells}<td class="num">{fmt_pct(yoy)}</td></tr>')
-            if label == "Free Cash Flow":
-                fcf_chart_rows = [(p[:4], vals[i], i == 0) for i, p in enumerate(periods) if vals[i] is not None]
-        fin_table_html = f"""
-<div class="bm-table-wrap"><table>
-  <thead><tr><th>Line Item ($ Reported)</th>{hdrs}<th class="num">YoY</th></tr></thead>
-  <tbody>{''.join(body_rows)}</tbody>
-</table></div>
-<p class="cap"><b>Source:</b> Fincept Terminal <code>yfinance_data.py financials</code> (fiscal years {esc(periods[-1][:4])}–{esc(periods[0][:4])}). [F]</p>"""
-        if fcf_chart_rows:
-            rev_bars_svg = svg_hbars(f"{tk_u} Annual Free Cash Flow by Fiscal Year", list(reversed(fcf_chart_rows)), fmt_big_usd)
+            yoy = ((vals[0] - vals[1]) / abs(vals[1]) * 100.0) if (len(vals) >= 2 and vals[0] is not None and vals[1] not in (None, 0)) else None
+            cells = "".join(f'<td class="num">{fn(v)}</td>' for v in vals)
+            b_rows.append(f'<tr><td>{esc(lbl)}</td>{cells}<td class="num">{fmt_pct(yoy)}</td></tr>')
+        fin_table_html = (
+            f'<div class="bm-table-wrap"><table><thead><tr><th>Income Statement ($ Reported)</th>{hdrs}<th class="num">YoY</th></tr></thead>'
+            f'<tbody>{"".join(b_rows)}</tbody></table></div>'
+        )
 
-    # ── Build Peer Comparison Table (§VI) ────────────────────────────────────
+    # ══════════════════════════════════════════════════════════════════════════
+    # §4. WHAT <COMPANY> DID WITH THE MONEY (CAPITAL ALLOCATION & BALANCE SHEET)
+    # ══════════════════════════════════════════════════════════════════════════
+    cap_alloc_html = ""
+    fcf_bars_svg = ""
+    if fys:
+        yr_cols = fys[:5]
+        hdrs = "".join(f'<th class="num">FY{esc(y["year"])}</th>' for y in yr_cols)
+        cap_rows = []
+        for lbl, fn_row in [
+            ("Operating Cash Flow", lambda y: fmt_big_usd(y.get("operating_cash_flow"))),
+            ("Capital Expenditure", lambda y: fmt_big_usd(y.get("capex"))),
+            ("Free Cash Flow (OCF − CapEx)", lambda y: f'<strong>{fmt_big_usd(y.get("fcf"))}</strong>'),
+            ("Dividends Paid [Equity Return]", lambda y: fmt_big_usd(y.get("dividends_paid"))),
+            ("Share Buybacks [Equity Return]", lambda y: fmt_big_usd(y.get("buybacks"))),
+            ("Total Equity Returns (Div + Buybacks)", lambda y: f'<strong>{fmt_big_usd((y.get("dividends_paid") or 0) + (y.get("buybacks") or 0)) if (y.get("dividends_paid") or y.get("buybacks")) else "—"}</strong>'),
+            ("Debt Repaid [Creditor — Excluded]", lambda y: fmt_big_usd(y.get("debt_repaid"))),
+            ("Debt Issued", lambda y: fmt_big_usd(y.get("debt_issued"))),
+            ("Cash &amp; Equivalents", lambda y: fmt_big_usd(y.get("cash"))),
+            ("Total Debt", lambda y: fmt_big_usd(y.get("total_debt"))),
+            ("Net Debt", lambda y: fmt_big_usd(y.get("net_debt"))),
+            ("Stockholders' Equity", lambda y: fmt_big_usd(y.get("equity"))),
+            ("Shares Outstanding (Period End)", lambda y: fmt_shares(y.get("shares"))),
+        ]:
+            cells = "".join(f'<td class="num">{fn_row(y)}</td>' for y in yr_cols)
+            cap_rows.append(f'<tr><td>{lbl}</td>{cells}</tr>')
+        cap_alloc_html = (
+            f'<div class="bm-table-wrap"><table><thead><tr><th>Capital Allocation &amp; Balance Sheet</th>{hdrs}</tr></thead>'
+            f'<tbody>{"".join(cap_rows)}</tbody></table></div>'
+        )
+        fcf_pts = [(f"FY{y['year']}", y["fcf"], i == 0) for i, y in enumerate(yr_cols) if y.get("fcf") is not None]
+        if fcf_pts:
+            fcf_bars_svg = mc.svg_hbars(f"{tk_u} Annual Free Cash Flow by Fiscal Year", list(reversed(fcf_pts)), fmt_big_usd)
+
+        # Share count change summary
+        sh_vals = [y.get("shares") for y in yr_cols if y.get("shares")]
+        if len(sh_vals) >= 2 and sh_vals[-1] > 0:
+            sh_chg = (sh_vals[0] / sh_vals[-1] - 1.0) * 100.0
+            sh_word = "retired (net shrink)" if sh_chg < 0 else "expanded (net dilution)"
+            cap_alloc_html += (
+                f'<p class="cap"><b>Discipline Note:</b> Equity returns (buybacks + dividends) are tallied strictly separately from creditor debt repayments. '
+                f'Over FY{esc(yr_cols[-1]["year"])}–FY{esc(yr_cols[0]["year"])}, share count {sh_word} by <strong>{sh_chg:+.1f}%</strong> ({fmt_shares(sh_vals[-1])} → {fmt_shares(sh_vals[0])}). [F]</p>'
+            )
+
+    # ══════════════════════════════════════════════════════════════════════════
+    # §5. DUAL-DEFLATOR REAL FINANCIAL AUDIT (NAICS PPI + CPIAUCSL)
+    # ══════════════════════════════════════════════════════════════════════════
+    defl_html = ""
+    defl_svg = ""
+    if defl_audit.get("ok") and defl_audit.get("quarterly"):
+        q_rows = defl_audit["quarterly"][-12:]
+        base_ppi_q = dstats.get("base_ppi_q") or "Latest"
+        base_cpi_q = dstats.get("base_cpi_q") or "Latest"
+        is_ref = sub.get("key") == "refining"
+        crack_th = '<th class="num">Crack Proxy</th>' if is_ref else ""
+
+        t_qrows = []
+        for r in reversed(q_rows):
+            flag_20 = ' <span class="badge-warn">2020</span>' if r.get("is_2020_artifact") else ""
+            rk_txt = f"#{r['nom_rev_rank']} → #{r['real_rev_rank']}" if (r.get("nom_rev_rank") and r.get("real_rev_rank")) else "—"
+            var_txt = "—"
+            if r.get("rev_var_pct") is not None:
+                var_txt = f"{r['rev_var_pct']:+.1f}%"
+            crack_td = f'<td class="num">{fmt_num(r.get("crack_proxy"), 3)}</td>' if is_ref else ""
+            t_qrows.append(
+                f'<tr><td>{esc(r["qkey"])}{flag_20}</td>'
+                f'<td class="num">{fmt_big_usd(r.get("rev_best"))}</td>'
+                f'<td class="num">{fmt_num(r.get("ppi_idx"), 1)}</td>'
+                f'<td class="num"><strong>{fmt_big_usd(r.get("real_rev"))}</strong></td>'
+                f'<td class="num">{rk_txt}</td>'
+                f'<td class="num">{fmt_money(r.get("eps_best"))}</td>'
+                f'<td class="num">{fmt_num(r.get("cpi_idx"), 1)}</td>'
+                f'<td class="num"><strong>{fmt_money(r.get("real_eps_cpi"))}</strong></td>'
+                f'{crack_td}'
+                f'<td><span class="muted">{esc(r.get("rev_source", "—"))}{f" ({var_txt})" if var_txt != "—" else ""}</span></td></tr>'
+            )
+
+        cv_box = ""
+        if dstats.get("cv_ratio"):
+            cv_box = (
+                f'<div class="exemplum"><strong>Volatility Compression Audit (Window = {dstats["n_ranked"]} Quarters):</strong> '
+                f'Nominal revenue CV = <strong>{dstats["cv_nominal"]:.3f}</strong> (max/min {dstats["nom_max_min"]:.2f}×) vs. '
+                f'PPI-deflated real revenue CV = <strong>{dstats["cv_real"]:.3f}</strong> (max/min {dstats["real_max_min"]:.2f}×) — '
+                f'deflation removes <strong>{dstats["cv_ratio"]:.2f}×</strong> of apparent top-line swing, isolating underlying physical volume/throughput from commodity price noise.</div>'
+            )
+
+        defl_svg = mc.svg_dual_deflator_bars(
+            f"{tk_u} Quarterly Revenue: Nominal vs. {ppi_sid}-Deflated Real",
+            q_rows,
+            fmt_big_usd,
+            base_label=base_ppi_q,
+        )
+
+        # Annual rollup
+        ann_rows = defl_audit.get("annual") or []
+        ann_html = ""
+        if ann_rows:
+            base_ay = defl_audit.get("base_ann_year") or "Latest"
+            a_trs = []
+            for a in ann_rows:
+                crack_td = f'<td class="num">{fmt_num(a.get("crack_proxy"), 3)}</td>' if is_ref else ""
+                a_trs.append(
+                    f'<tr><td>FY{esc(a["year"])}</td>'
+                    f'<td class="num">{fmt_big_usd(a.get("revenue"))}</td>'
+                    f'<td class="num">{fmt_num(a.get("ppi_avg"), 1)}</td>'
+                    f'<td class="num"><strong>{fmt_big_usd(a.get("real_rev"))}</strong></td>'
+                    f'<td class="num">{fmt_money(a.get("eps_diluted"))}</td>'
+                    f'<td class="num">{fmt_num(a.get("cpi_avg"), 1)}</td>'
+                    f'<td class="num"><strong>{fmt_money(a.get("real_eps_cpi"))}</strong></td>'
+                    f'{crack_td}</tr>'
+                )
+            ann_html = (
+                f'<h3>Annual Dual-Deflator Rollup (Constant FY{esc(base_ay)} Dollars)</h3>'
+                f'<div class="bm-table-wrap"><table><thead><tr>'
+                f'<th>Fiscal Year</th><th class="num">Nom. Rev</th><th class="num">PPI Avg</th><th class="num">Real Rev ({esc(base_ay)}$)</th>'
+                f'<th class="num">Nom. EPS</th><th class="num">CPI Avg</th><th class="num">Real EPS ({esc(base_ay)}$)</th>{crack_th}'
+                f'</tr></thead><tbody>{"".join(a_trs)}</tbody></table></div>'
+            )
+
+        defl_html = (
+            cv_box
+            + defl_svg
+            + f'<div class="bm-table-wrap"><table><thead><tr>'
+            f'<th>Qtr</th><th class="num">Nom. Rev</th><th class="num">PPI ({esc(base_ppi_q)}=100)</th><th class="num">Real Rev</th>'
+            f'<th class="num">Rank (Nom→Real)</th><th class="num">Nom. EPS</th><th class="num">CPI ({esc(base_cpi_q)}=100)</th>'
+            f'<th class="num">Real EPS (CPI)</th>{crack_th}<th>Provenance</th>'
+            f'</tr></thead><tbody>{"".join(t_qrows)}</tbody></table></div>'
+            + ann_html
+            + f'<p class="cap"><b>Deflator Methodology &amp; Caveat:</b> Revenue deflated by quarterly-average <code>{esc(ppi_sid)}</code> ({esc(sub["ppi_name"])}) as a real-activity proxy; '
+            f'EPS deflated strictly by <code>CPIAUCSL</code> (general purchasing power — never industry PPI). '
+            f'{esc(sub["ppi_caveat"])} Series vintage: {esc(macro_vintage)}.</p>'
+        )
+
+    # ══════════════════════════════════════════════════════════════════════════
+    # §6. FINCEPT VALUATION, DCF SENSITIVITY, FORENSIC SCORES & QUANTSTATS RISK
+    # ══════════════════════════════════════════════════════════════════════════
+    dcf_html = ""
+    if dcf.get("ok"):
+        base_r, bear_r, bull_r, norm_r = dcf["base"], dcf["bear"], dcf["bull"], dcf["normalized_beta_dcf"]
+        def vs_px(val: Optional[float]) -> str:
+            if val is None or not px:
+                return "—"
+            return fmt_pct((val / px - 1.0) * 100.0)
+
+        case_rows = [
+            ("Bear Case (Default β +150 bps, lower growth)", bear_r.get("discount"), bear_r.get("growth"), bear_r.get("terminal_growth"), bear_r.get("per_share"), bear_r.get("terminal_fraction")),
+            ("Base Case (Fincept Default CAPM)", base_r.get("discount"), base_r.get("growth"), base_r.get("terminal_growth"), base_r.get("per_share"), base_r.get("terminal_fraction")),
+            ("Bull Case (Default β −100 bps, higher growth)", bull_r.get("discount"), bull_r.get("growth"), bull_r.get("terminal_growth"), bull_r.get("per_share"), bull_r.get("terminal_fraction")),
+            (f"Normalized Energy-Beta Cross-Check (β = {dcf['beta_norm']:.2f})", norm_r.get("discount"), norm_r.get("growth"), norm_r.get("terminal_growth"), norm_r.get("per_share"), norm_r.get("terminal_fraction")),
+        ]
+        c_trs = []
+        for lbl, dr, gr, tg, ps_v, tf in case_rows:
+            cls = ' class="subject-row"' if ("Normalized" in lbl and dcf.get("beta_flag")) or ("Base Case" in lbl and not dcf.get("beta_flag")) else ""
+            c_trs.append(
+                f'<tr{cls}><td>{esc(lbl)}</td>'
+                f'<td class="num">{fmt_pct_plain(dr, is_ratio=True, signed=False, digits=2)}</td>'
+                f'<td class="num">{fmt_pct_plain(gr, is_ratio=True, digits=1)} → {fmt_pct_plain(tg, is_ratio=True, signed=False, digits=1)}</td>'
+                f'<td class="num"><strong>{fmt_money(ps_v)}</strong></td>'
+                f'<td class="num">{vs_px(ps_v)}</td>'
+                f'<td class="num">{fmt_pct_plain(tf, is_ratio=True, signed=False, digits=0)}</td></tr>'
+            )
+
+        # Sensitivity 3x3 grid
+        sens = dcf.get("sensitivity") or {}
+        tg_grid = sens.get("tg_grid") or []
+        s_trs = []
+        for srow in sens.get("rows") or []:
+            tds = "".join(f'<td class="num">{fmt_money(v)} <span class="muted">({fmt_pct_plain((v/px-1)*100, digits=0) if (v and px) else "—"})</span></td>' for v in srow["values"])
+            s_trs.append(f'<tr><td>Discount Rate {srow["discount"]*100:.2f}%</td>{tds}</tr>')
+
+        imp_txt = []
+        if dcf.get("implied_growth_default") is not None:
+            imp_txt.append(f"At spot {fmt_money(px)}, the market prices in <strong>{dcf['implied_growth_default']*100:+.1f}%/yr</strong> initial FCF growth under default CAPM ({dcf['ke_default']*100:.2f}%)")
+        if dcf.get("implied_growth_norm") is not None and dcf.get("beta_flag"):
+            imp_txt.append(f"or <strong>{dcf['implied_growth_norm']*100:+.1f}%/yr</strong> under normalized β={dcf['beta_norm']:.2f} ({dcf['ke_norm']*100:.2f}%)")
+        if ddm.get("ok"):
+            imp_txt.append(f"Dividend Discount Model (DDM) cross-check: <strong>{fmt_money(ddm['per_share'])}</strong> ({vs_px(ddm['per_share'])})")
+        if graham is not None:
+            imp_txt.append(f"Graham Number: <strong>{fmt_money(graham)}</strong> ({fmt_pct(graham_vs_px)} vs. spot)")
+
+        dcf_html = (
+            f'<p><strong>Inputs ({esc(dcf["fcf_source"])}):</strong> Base FCF {fmt_big_usd(dcf["fcf_base"])}, '
+            f'Rf = {dcf["rf"]*100:.2f}% (10Y Treasury), ERP = {dcf["erp"]*100:.1f}%, reported β = {fmt_num(beta, 2)}, '
+            f'shares = {fmt_shares(dcf["shares"])}, 10-year linear growth fade to terminal growth. [F]</p>'
+            f'<div class="bm-table-wrap"><table><thead><tr><th>DCF Valuation Model</th><th class="num">Discount (Ke)</th><th class="num">FCF Growth Path</th><th class="num">Implied Value</th><th class="num">vs. Spot</th><th class="num">TV Share</th></tr></thead>'
+            f'<tbody>{"".join(c_trs)}</tbody></table></div>'
+            + (f'<p>{"; ".join(imp_txt)}.</p>' if imp_txt else "")
+            + f'<h3>Discount-Rate × Terminal-Growth Sensitivity ({esc(sens.get("centered_on", "").replace("_", " ").title())})</h3>'
+            f'<div class="bm-table-wrap"><table><thead><tr><th>Cost of Equity \\ Terminal g</th>'
+            + "".join(f'<th class="num">g = {g*100:.1f}%</th>' for g in tg_grid)
+            + f'</tr></thead><tbody>{"".join(s_trs)}</tbody></table></div>'
+        )
+    else:
+        dcf_html = f'<p>Standard FCFE DCF unavailable (negative or missing positive base FCF: {fmt_big_usd(dcf.get("fcf_base"))}). Use EV/EBITDA, P/B, and hard-asset ratio anchors below.</p>'
+        if graham is not None:
+            dcf_html += f'<p>Graham Number: <strong>{fmt_money(graham)}</strong> ({fmt_pct(graham_vs_px)} vs. spot).</p>'
+
+    # Forensic Quality Scores (Altman Z / Z'', Piotroski F 9-test grid, Beneish M 8 indices)
+    forensic_html = ""
+    score_cards = []
+    if altman.get("ok") or altman.get("z2_ok"):
+        z_str = f"{altman['z']:.2f} ({altman['z_zone']})" if altman.get("ok") else "—"
+        z2_str = f"{altman['z2']:.2f} ({altman['z2_zone']})" if altman.get("z2_ok") else "—"
+        score_cards.append(("Altman Z / Non-Mfg Z″", f"Z = {z_str} · Z″ = {z2_str}", "Safe: Z ≥ 2.99 (Z″ ≥ 2.60); Grey: 1.81–2.99; Distress < 1.81."))
+    if piotroski.get("ok"):
+        roa_hist = val_bundle.get("roa_history") or []
+        roa_note = ""
+        if len(roa_hist) >= 3 and roa_hist[0]["roa"] < roa_hist[1]["roa"] < roa_hist[2]["roa"]:
+            roa_note = f" ROA declined consecutively ({roa_hist[2]['year']} {roa_hist[2]['roa']*100:.1f}% → {roa_hist[0]['year']} {roa_hist[0]['roa']*100:.1f}%)."
+        score_cards.append(("Piotroski F-Score", f"{piotroski['score']} / 9 ({piotroski['zone']})", f"Computed across {piotroski['available']} available YoY tests.{roa_note}"))
+    if beneish.get("ok"):
+        score_cards.append(("Beneish M-Score", f"{beneish['m']:.2f} ({beneish['zone']})", "Threshold −1.78 (above = elevated manipulation risk; below −2.22 = unlikely)."))
+    if analytics.get("quality"):
+        q_sum = analytics["quality"].get("summary")
+        q_res = analytics["quality"].get("results") or []
+        q_bits = []
+        for qr in q_res:
+            if not isinstance(qr, dict):
+                continue
+            mn = str(qr.get("metric_name") or "")
+            val = num(qr.get("value"))
+            if val is not None and any(k in mn for k in ("CFO to Net Income", "FCF to Net Income", "Accrual Ratio", "Days Sales Outstanding")):
+                q_bits.append(f"{mn}: {val:.2f}")
+        q_desc = " · ".join(q_bits) if q_bits else (str(q_sum)[:180] if q_sum else "Evaluated via Fincept Analytics CLI.")
+        score_cards.append(("Fincept Quality CLI", f"{len(q_res)} Metrics Computed", q_desc))
+
+    if score_cards:
+        forensic_html += (
+            '<h3>Credit &amp; Forensic Quality Scores (Fincept Engine)</h3>'
+            '<div class="bm-table-wrap"><table><thead><tr><th>Forensic Model</th><th>Score &amp; Zone</th><th>Diagnostic Reading</th></tr></thead><tbody>'
+            + "".join(f'<tr><td>{esc(a)}</td><td><strong>{esc(b)}</strong></td><td>{esc(c)}</td></tr>' for a, b, c in score_cards)
+            + '</tbody></table></div>'
+        )
+    if piotroski.get("tests"):
+        p_cells = []
+        for t in piotroski["tests"]:
+            st = '<span class="pos">PASS</span>' if t["pass"] is True else ('<span class="neg">FAIL</span>' if t["pass"] is False else '<span class="muted">N/A</span>')
+            p_cells.append(f'<tr><td>{esc(t["name"])}</td><td class="num">{st}</td></tr>')
+        # Pair into 2-column compact table
+        paired = []
+        for i in range(0, len(p_cells), 2):
+            left = p_cells[i].replace("<tr>", "").replace("</tr>", "")
+            right = p_cells[i + 1].replace("<tr>", "").replace("</tr>", "") if i + 1 < len(p_cells) else "<td></td><td></td>"
+            paired.append(f"<tr>{left}{right}</tr>")
+        forensic_html += (
+            f'<div class="bm-table-wrap"><table><thead><tr><th>Piotroski Test (FY{esc(piotroski["period"][:4])} vs. FY{esc(piotroski["prior_period"][:4])})</th><th class="num">Result</th><th>Piotroski Test</th><th class="num">Result</th></tr></thead>'
+            f'<tbody>{"".join(paired)}</tbody></table></div>'
+        )
+    if beneish.get("components"):
+        bc = beneish["components"]
+        forensic_html += (
+            '<p class="cap"><b>Beneish M-Score Components:</b> '
+            + " · ".join(f"<code>{k}</code> {v:.2f}" for k, v in bc.items())
+            + f' ({beneish["imputed"]} neutral stand-in(s)). [F]</p>'
+        )
+
+    # Fincept QuantStats Risk Table (with local 3Y bar fallback vs SPX & Sector ETF so every ticker is populated)
+    qs_html = ""
+    qs_spy = quantstats_wrap.get("vs_spy") if isinstance(quantstats_wrap, dict) else None
+    qs_sec = quantstats_wrap.get("vs_sector") if isinstance(quantstats_wrap, dict) else None
+    spx_bars = load_bars_csv(bars_dir / "SPX.csv")
+
+    def _local_rel(s_bars: List[Dict[str, Any]], b_bars: List[Dict[str, Any]], rf_ann: float) -> Dict[str, Optional[float]]:
+        bm = {b["date"]: b["close"] for b in b_bars if b["close"] > 0}
+        al = [(b["date"], b["close"], bm[b["date"]]) for b in s_bars if b["date"] in bm and b["close"] > 0][-756:]
+        if len(al) < 40:
+            return {}
+        sr = [al[i][1] / al[i - 1][1] - 1.0 for i in range(1, len(al))]
+        br = [al[i][2] / al[i - 1][2] - 1.0 for i in range(1, len(al))]
+        ms, mb = statistics.mean(sr), statistics.mean(br)
+        vb = sum((x - mb) ** 2 for x in br) / (len(br) - 1)
+        vs = sum((x - ms) ** 2 for x in sr) / (len(sr) - 1)
+        cov = sum((a - ms) * (b - mb) for a, b in zip(sr, br)) / (len(sr) - 1)
+        if vb <= 0 or vs <= 0:
+            return {}
+        beta_v = cov / vb
+        corr_v = cov / math.sqrt(vs * vb)
+        rf_d = (1.0 + rf_ann) ** (1.0 / 252.0) - 1.0
+        alpha_v = ((ms - rf_d) - beta_v * (mb - rf_d)) * 252.0
+        up_p = [a for a, b in zip(sr, br) if b > 0]
+        up_b = [b for b in br if b > 0]
+        dn_p = [a for a, b in zip(sr, br) if b < 0]
+        dn_b = [b for b in br if b < 0]
+        up_cap = (statistics.mean(up_p) / statistics.mean(up_b)) if (up_p and statistics.mean(up_b) != 0) else None
+        dn_cap = (statistics.mean(dn_p) / statistics.mean(dn_b)) if (dn_p and statistics.mean(dn_b) != 0) else None
+        return {"beta": beta_v, "alpha": alpha_v, "correlation": corr_v, "r_squared": corr_v * corr_v, "up_capture": up_cap, "down_capture": dn_cap}
+
+    def _local_qs(s_bars: List[Dict[str, Any]], rf_ann: float) -> Dict[str, Any]:
+        sl = s_bars[-756:]
+        if len(sl) < 60:
+            return {}
+        rs = [sl[i]["close"] / sl[i - 1]["close"] - 1.0 for i in range(1, len(sl)) if sl[i - 1]["close"] > 0]
+        if len(rs) < 50:
+            return {}
+        tot = sl[-1]["close"] / sl[0]["close"] - 1.0
+        yrs = len(rs) / 252.0
+        cagr = (1.0 + tot) ** (1.0 / yrs) - 1.0 if (1.0 + tot) > 0 and yrs > 0 else None
+        vol = statistics.stdev(rs) * math.sqrt(252.0)
+        rf_d = (1.0 + rf_ann) ** (1.0 / 252.0) - 1.0
+        sharpe = ((statistics.mean(rs) - rf_d) / statistics.stdev(rs)) * math.sqrt(252.0) if statistics.stdev(rs) > 0 else None
+        dn = [r for r in rs if r < 0]
+        ddev = math.sqrt(sum(r * r for r in dn) / len(rs)) * math.sqrt(252.0) if dn else None
+        sortino = ((statistics.mean(rs) - rf_d) * 252.0 / ddev) if (ddev and ddev > 0) else None
+        pk, mdd = sl[0]["close"], 0.0
+        for b in sl:
+            pk = max(pk, b["close"])
+            mdd = min(mdd, b["close"] / pk - 1.0)
+        calmar = (cagr / abs(mdd)) if (cagr is not None and mdd < 0) else None
+        srt = sorted(rs)
+        var95 = srt[max(0, int(0.05 * len(srt)))]
+        return {
+            "performance": {"annualized_return": cagr, "total_return": tot},
+            "risk": {"annualized_volatility": vol, "max_drawdown": mdd, "var_95_daily": var95},
+            "ratios": {"sharpe_ratio": sharpe, "sortino_ratio": sortino, "calmar_ratio": calmar},
+            "distribution": {"win_rate": sum(1 for r in rs if r > 0) / len(rs)},
+            "drawdowns": [],
+        }
+
+    rf_ann = dcf.get("rf") or 0.043
+    qs_core = qs_spy if (isinstance(qs_spy, dict) and qs_spy.get("performance")) else _local_qs(bars, rf_ann)
+    if isinstance(qs_core, dict) and qs_core.get("performance"):
+        perf = qs_core.get("performance") or {}
+        rsk = qs_core.get("risk") or {}
+        rat = qs_core.get("ratios") or {}
+        dist = qs_core.get("distribution") or {}
+        rel_spy = (qs_spy.get("relative") if isinstance(qs_spy, dict) else None) or _local_rel(bars, spx_bars, rf_ann)
+        rel_sec = (qs_sec.get("relative") if isinstance(qs_sec, dict) else None) or _local_rel(bars, etf_bars, rf_ann)
+        dds = (qs_core.get("drawdowns") or [])[:3]
+        qs_src = "Fincept <code>quantstats_analysis.py</code>" if (isinstance(qs_spy, dict) and qs_spy.get("performance")) else "Tabula/Fincept 3Y Daily Bars"
+        qs_html = f"""
+<h3>Fincept QuantStats 3-Year Risk &amp; Factor Profile</h3>
+<div class="bm-table-wrap"><table>
+  <thead><tr><th>Return &amp; Risk</th><th class="num">Value</th><th>vs. SPX / SPY (3Y)</th><th class="num">Value</th><th>vs. {esc(etf_tk)} (3Y)</th><th class="num">Value</th></tr></thead>
+  <tbody>
+    <tr><td>3Y Annualized Return (Total)</td><td class="num">{fmt_pct(perf.get("annualized_return") or perf.get("cagr"), is_ratio=True)} <span class="muted">({fmt_pct_plain(perf.get("total_return"), is_ratio=True, digits=0)})</span></td><td>Realized Beta</td><td class="num">{fmt_num(rel_spy.get("beta"), 2)}</td><td>Realized Beta</td><td class="num">{fmt_num(rel_sec.get("beta"), 2)}</td></tr>
+    <tr><td>Annualized Volatility · VaR 95%</td><td class="num">{fmt_pct(rsk.get("annualized_volatility") or rsk.get("volatility"), is_ratio=True, signed=False)} · {fmt_pct_plain(rsk.get("var_95_daily"), is_ratio=True)}</td><td>Jensen Alpha</td><td class="num">{fmt_pct(rel_spy.get("alpha"), is_ratio=True)}</td><td>Jensen Alpha</td><td class="num">{fmt_pct(rel_sec.get("alpha"), is_ratio=True)}</td></tr>
+    <tr><td>Sharpe / Sortino</td><td class="num">{fmt_num(rat.get("sharpe_ratio") or rat.get("sharpe"), 2)} / {fmt_num(rat.get("sortino_ratio") or rat.get("sortino"), 2)}</td><td>Correlation / R²</td><td class="num">{fmt_num(rel_spy.get("correlation"), 2)} / {fmt_pct_plain(rel_spy.get("r_squared"), is_ratio=True, signed=False, digits=0)}</td><td>Correlation / R²</td><td class="num">{fmt_num(rel_sec.get("correlation"), 2)} / {fmt_pct_plain(rel_sec.get("r_squared"), is_ratio=True, signed=False, digits=0)}</td></tr>
+    <tr><td>Max Drawdown / Calmar</td><td class="num">{fmt_pct(rsk.get("max_drawdown"), is_ratio=True)} / {fmt_num(rat.get("calmar_ratio") or rat.get("calmar"), 2)}</td><td>Up / Down Capture</td><td class="num">{fmt_num(rel_spy.get("up_capture"), 2)} / {fmt_num(rel_spy.get("down_capture"), 2)}</td><td>Up / Down Capture</td><td class="num">{fmt_num(rel_sec.get("up_capture"), 2)} / {fmt_num(rel_sec.get("down_capture"), 2)}</td></tr>
+  </tbody>
+</table></div>"""
+        if dds:
+            dd_str = " · ".join(f"{d['depth']*100:.1f}% ({d['start']} → {d['trough']}, {d['days']}d{', open' if not d.get('end') else ''})" for d in dds if d.get("depth") is not None)
+            qs_html += f'<p class="cap"><b>Worst 3-Year Drawdowns ({qs_src}):</b> {esc(dd_str)}. Win rate: {fmt_pct_plain(dist.get("win_rate"), is_ratio=True, signed=False)}. [F]</p>'
+        else:
+            qs_html += f'<p class="cap"><b>Risk Basis:</b> Computed over trailing 3 years via {qs_src}. Daily win rate: {fmt_pct_plain(dist.get("win_rate"), is_ratio=True, signed=False)}. [F/T]</p>'
+
+    # ══════════════════════════════════════════════════════════════════════════
+    # §7. MULTI-TIMEFRAME TECHNICAL, ICHIMOKU & FRACTAL FRAME
+    # ══════════════════════════════════════════════════════════════════════════
+    price_levels: List[Tuple[str, float]] = []
+    if rets.get("hi52"):
+        price_levels.append(("52W High", rets["hi52"]))
+    if rets.get("lo52"):
+        price_levels.append(("52W Low", rets["lo52"]))
+    if tech_snap.get("kijun"):
+        price_levels.append(("Kijun-sen", tech_snap["kijun"]))
+
+    ichi_svg = mc.svg_ichimoku_price_rsi_macd(tk_u, bars, levels=price_levels[:3], window=252)
+
+    # "What Is Marked, and What Each Mark Is Worth" Table
+    marks_rows = []
+    if rets.get("hi52") and px:
+        marks_rows.append(("52-Week High", f"{fmt_money(rets['hi52'])} ({esc(rets.get('hi52_date'))})", fmt_pct((px/rets["hi52"]-1)*100), "Overhead structural cap / breakout threshold"))
+    if tech_snap.get("sma50") and px:
+        marks_rows.append(("50-Day SMA", fmt_money(tech_snap["sma50"]), fmt_pct((px/tech_snap["sma50"]-1)*100), "Intermediate swing trend pivot"))
+    if tech_snap.get("sma200") and px:
+        marks_rows.append(("200-Day SMA", fmt_money(tech_snap["sma200"]), fmt_pct((px/tech_snap["sma200"]-1)*100), "Primary secular trend / invalidation line"))
+    if tech_snap.get("span_a") and tech_snap.get("span_b"):
+        top_k, bot_k = max(tech_snap["span_a"], tech_snap["span_b"]), min(tech_snap["span_a"], tech_snap["span_b"])
+        marks_rows.append(("Ichimoku Kumo Cloud", f"{fmt_money(bot_k)} – {fmt_money(top_k)}", "—", esc(tech_snap.get("cloud_posture") or "")))
+    if tech_snap.get("rsi14") is not None:
+        rsi_st = "Overbought (>70)" if tech_snap["rsi14"] >= 70 else ("Oversold (<30)" if tech_snap["rsi14"] <= 30 else ("Bullish momentum (>50)" if tech_snap["rsi14"] >= 50 else "Sub-midline (<50)"))
+        ma_s = f" vs. MA {tech_snap['rsi_ma14']:.1f}" if tech_snap.get("rsi_ma14") else ""
+        marks_rows.append(("RSI (14)", f"{tech_snap['rsi14']:.1f}{ma_s}", "—", rsi_st))
+    if tech_snap.get("macd") is not None and tech_snap.get("macd_signal") is not None:
+        m_st = "Bullish histogram (>0)" if (tech_snap.get("macd_hist") or 0) >= 0 else "Bearish histogram (<0)"
+        marks_rows.append(("MACD (12, 26, 9)", f"{tech_snap['macd']:.2f} / Sig {tech_snap['macd_signal']:.2f}", "—", m_st))
+    if rets.get("lo52") and px:
+        marks_rows.append(("52-Week Low", f"{fmt_money(rets['lo52'])} ({esc(rets.get('lo52_date'))})", fmt_pct((px/rets["lo52"]-1)*100), "Structural cycle floor"))
+    if tp_result:
+        marks_rows.append(("Tri-Peak Fractals (180d)", f"{len(tp_result.get('tops', []))} Top / {len(tp_result.get('bottoms', []))} Bottom", "—", "Harmonic 3-peak structural rhythm"))
+    if ta_info and ta_info.get("signals"):
+        marks_rows.append(("Tabula Signals", esc(", ".join(ta_info["signals"][:5])), "—", esc(ta_info.get("trend") or "Active automated signal")))
+
+    marks_html = (
+        '<div class="bm-table-wrap"><table><thead><tr><th>Marked Structure / Indicator</th><th class="num">Level / Reading</th><th class="num">vs. Spot</th><th>Analytical Role [T]</th></tr></thead><tbody>'
+        + "".join(f'<tr><td>{esc(a)}</td><td class="num">{b}</td><td class="num">{c}</td><td>{d}</td></tr>' for a, b, c, d in marks_rows)
+        + '</tbody></table></div>'
+    ) if marks_rows else ""
+
+    # ══════════════════════════════════════════════════════════════════════════
+    # §8. HARD-ASSET, SECTOR & PEER-PAIR RATIOS + INDEXED DIVERGENCE
+    # ══════════════════════════════════════════════════════════════════════════
+    # Single-axis indexed divergence (base = 100 — never dual y-axes)
+    div_series: List[Tuple[str, str, List[Tuple[str, float]]]] = [
+        (tk_u, "var(--red)", [(b["date"], b["close"]) for b in bars]),
+        ("Gold", "var(--gold)", [(b["date"], b["close"]) for b in gold_bars]),
+    ]
+    if etf_bars:
+        div_series.append((etf_tk, "var(--azure)", [(b["date"], b["close"]) for b in etf_bars]))
+    elif wti_bars:
+        div_series.append(("WTI", "var(--azure)", [(b["date"], b["close"]) for b in wti_bars]))
+    divergence_svg = mc.svg_indexed_divergence(f"1-Year Indexed Divergence: {tk_u} vs. Gold &amp; {etf_tk if etf_bars else 'WTI'}", div_series)
+
+    # TK / Gold SVG + Gold Scenario Implied Nominal Price Matrix (Daniel's FRO / LNG signature!)
+    gold_floor = st_gold.get("ratio_min")
+    gold_trig = st_gold.get("ratio_max")
+    gold_ratio_svg = mc.svg_ratio_panel(f"{tk_u} ÷ Gold Ratio (oz per share)", gold_ratio_pts, " oz", floor_val=gold_floor, trigger_val=gold_trig, log_scale=True)
+
+    gold_matrix_html = ""
+    if gold_spot and px_div_gold and st_gold.get("ratio_med"):
+        g_scenarios = sorted({round(gold_spot, 0), 4000.0, 4500.0, 5000.0})
+        g_hdrs = "".join(f'<th class="num">Au ${g:,.0f}{" (Spot)" if abs(g - round(gold_spot, 0)) < 1 else ""}</th>' for g in g_scenarios)
+        ratio_anchors = [
+            ("1Y Ratio Floor (Invalidation)", st_gold["ratio_min"]),
+            ("1Y Ratio Median (Fair Anchor)", st_gold["ratio_med"]),
+            ("Current Spot Ratio", px_div_gold),
+            ("1Y Ratio High (Breakout Trigger)", st_gold["ratio_max"]),
+        ]
+        gm_trs = []
+        for lbl, rv in ratio_anchors:
+            cls = ' class="subject-row"' if "Current" in lbl else ""
+            cells = "".join(f'<td class="num">{fmt_money(rv * g)}</td>' for g in g_scenarios)
+            gm_trs.append(f'<tr{cls}><td>{esc(lbl)}</td><td class="num">{rv:.4f} oz</td>{cells}</tr>')
+        gold_matrix_html = (
+            f'<h3>{esc(tk_u)} ÷ Gold Scenario Matrix — Implied Nominal Share Price</h3>'
+            f'<div class="bm-table-wrap"><table><thead><tr><th>Ratio Boundary</th><th class="num">{esc(tk_u)}/Au</th>{g_hdrs}</tr></thead>'
+            f'<tbody>{"".join(gm_trs)}</tbody></table></div>'
+            f'<p class="cap"><b>Reading the Matrix:</b> Translates structural {esc(tk_u)}/Gold ratio floors and triggers into nominal USD prices across Gold regimes (arithmetic identity: Share Price = Ratio × Gold Spot; not a price target).</p>'
+        )
+
+    # Secondary ratio charts: Primary Peer Pair + Silver (for refiners) or Primary Commodity / Sector ETF
+    secondary_ratio_svgs = []
+    if peer_tk and len(peer_ratio_pts) >= 20:
+        secondary_ratio_svgs.append(mc.svg_ratio_panel(f"Primary Peer Pair: {tk_u} ÷ {peer_tk}", peer_ratio_pts, "x", log_scale=True))
+    if sub.get("key") == "refining" and len(silver_ratio_pts) >= 20:
+        secondary_ratio_svgs.append(mc.svg_ratio_panel(f"{tk_u} ÷ Silver Ratio (oz per share — Real Refining Value Lens)", silver_ratio_pts, " oz", log_scale=True))
+    elif sub.get("primary_commodity") == "NG" and len(ng_ratio_pts) >= 20:
+        secondary_ratio_svgs.append(mc.svg_ratio_panel(f"{tk_u} ÷ Henry Hub Natural Gas Ratio", ng_ratio_pts, " MMBtu", log_scale=True))
+    elif len(wti_ratio_pts) >= 20:
+        secondary_ratio_svgs.append(mc.svg_ratio_panel(f"{tk_u} ÷ WTI Crude Ratio (barrels per share)", wti_ratio_pts, " bbl", log_scale=True))
+    if len(etf_ratio_pts) >= 20:
+        secondary_ratio_svgs.append(mc.svg_ratio_panel(f"{tk_u} ÷ {etf_tk} Sector Relative Ratio", etf_ratio_pts, "x", log_scale=True))
+
+    # Commodity & Benchmark Statistical Table (Correlation, CV, Relative Spread)
+    bench_stat_rows = []
+    for lbl, st in [
+        ("Gold (Hard-Asset Anchor)", st_gold),
+        ("WTI Crude Oil", st_wti),
+        ("Henry Hub Natural Gas", st_ng),
+        (f"{etf_tk} Sector ETF", st_etf),
+        (f"{peer_tk} Primary Peer" if peer_tk else "Peer", st_peer),
+    ]:
+        if not st:
+            continue
+        bench_stat_rows.append(
+            f'<tr><td>{esc(lbl)}</td>'
+            f'<td class="num">{fmt_num(st.get("corr"), 2)}</td>'
+            f'<td class="num">{fmt_pct(st.get("stock_chg_pct"))}</td>'
+            f'<td class="num">{fmt_pct(st.get("bench_chg_pct"))}</td>'
+            f'<td class="num">{fmt_pct(st.get("ratio_chg_pct"))}</td>'
+            f'<td class="num">{fmt_num(st.get("ratio_cv"), 3)}</td></tr>'
+        )
+    bench_stats_html = (
+        '<h3>1-Year Cross-Asset Correlation, Divergence &amp; Ratio Dispersion</h3>'
+        '<div class="bm-table-wrap"><table><thead><tr><th>Benchmark</th><th class="num">Daily Corr.</th><th class="num">Stock 1Y</th><th class="num">Bench 1Y</th><th class="num">Ratio Chg</th><th class="num">Ratio CV</th></tr></thead>'
+        f'<tbody>{"".join(bench_stat_rows)}</tbody></table></div>'
+    ) if bench_stat_rows else ""
+
+    # Live commodity tape summary
+    comm_chips = []
+    if wti_spot: comm_chips.append(f"WTI {fmt_money(wti_spot)}/bbl")
+    if brent_spot: comm_chips.append(f"Brent {fmt_money(brent_spot)}/bbl")
+    if ng_spot: comm_chips.append(f"Henry Hub {fmt_money(ng_spot)}/MMBtu")
+    if gold_spot: comm_chips.append(f"Gold {fmt_money(gold_spot, 0)}/oz")
+    if silver_spot: comm_chips.append(f"Silver {fmt_money(silver_spot)}/oz")
+    if rf_pct: comm_chips.append(f"US 10Y {rf_pct:.2f}%")
+    if m2_map:
+        m2_d = sorted(m2_map.keys())[-1]
+        comm_chips.append(f"M2SL ${m2_map[m2_d]:,.0f}B ({m2_d})")
+
+    # ══════════════════════════════════════════════════════════════════════════
+    # §9. WHAT EVERYONE ELSE EXPECTS & PEER VALUATION MATRIX
+    # ══════════════════════════════════════════════════════════════════════════
+    consensus_html = ""
+    t_lo, t_mean, t_hi = num(info.get("target_low_price")), num(info.get("target_mean_price")), num(info.get("target_high_price"))
+    if t_mean is not None or info.get("recommendation_key"):
+        consensus_html = (
+            f'<div class="optio"><h3>Sell-Side Street Expectations (Consensus Data Only — Not a Recommendation)</h3>'
+            f'<p>Consensus rating: <strong>{esc(str(info.get("recommendation_key") or "—").upper())}</strong> '
+            f'(mean score {fmt_num(info.get("recommendation_mean"), 2)} across <strong>{int(n_analysts) if n_analysts else "—"}</strong> analysts). '
+            f'Street target range: Low <strong>{fmt_money(t_lo)}</strong> · Mean <strong>{fmt_money(t_mean)}</strong> '
+            + (f'({fmt_pct((t_mean/px - 1)*100)} vs. spot)' if (t_mean and px) else "")
+            + f' · High <strong>{fmt_money(t_hi)}</strong>. '
+            + (f'Short interest: {fmt_pct_plain(info.get("short_percent_of_float"), is_ratio=True, signed=False)} of float ({fmt_num(info.get("short_ratio"), 1)} days to cover). ' if info.get("short_percent_of_float") else "")
+            + '<em>[F]</em></p></div>'
+        )
+
+    # Peer table + EV/EBITDA bar SVG
     peer_html = ""
     peer_ev_svg = ""
     if peers_list:
@@ -709,33 +1282,33 @@ def render_brief_html(tk: str) -> Tuple[str, Dict[str, Any]]:
                 f'<td class="num">{fmt_x(pr.get("pb"), 2)}</td>'
                 f'<td class="num">{fmt_pct(pr.get("operating_margin"), is_ratio=True, signed=False)}</td>'
                 f'<td class="num">{fmt_pct(pr.get("roe"), is_ratio=True, signed=False)}</td>'
-                f'<td class="num">{fmt_pct(pr.get("dividend_yield_pct"), signed=False)}</td>'
-                f'</tr>'
+                f'<td class="num">{fmt_pct(pr.get("dividend_yield_pct"), signed=False)}</td></tr>'
             )
             if num(pr.get("ev_ebitda")) is not None:
                 ev_chart_rows.append((sym, float(pr["ev_ebitda"]), is_subj))
         p_rows.append(
             f'<tr class="median-row"><td><em>Peer Median (ex-{esc(tk_u)})</em></td>'
             f'<td class="num">—</td><td class="num">—</td>'
-            f'<td class="num">{fmt_x(med_pe)}</td><td class="num">{fmt_x(peer_med("forward_pe"))}</td>'
+            f'<td class="num">{fmt_x(med_pe)}</td><td class="num">{fmt_x(med_fpe)}</td>'
             f'<td class="num">{fmt_x(med_ev)}</td><td class="num">{fmt_x(med_pb, 2)}</td>'
             f'<td class="num">{fmt_pct(med_om, is_ratio=True, signed=False)}</td>'
             f'<td class="num">{fmt_pct(med_roe, is_ratio=True, signed=False)}</td>'
-            f'<td class="num">{fmt_pct(peer_med("dividend_yield_pct"), signed=False)}</td></tr>'
+            f'<td class="num">{fmt_pct(med_div, signed=False)}</td></tr>'
         )
-        peer_html = f"""
-<div class="bm-table-wrap"><table>
-  <thead><tr><th>Peer</th><th class="num">Price</th><th class="num">Mkt Cap</th><th class="num">P/E</th><th class="num">Fwd P/E</th><th class="num">EV/EBITDA</th><th class="num">P/B</th><th class="num">Op Mgn</th><th class="num">ROE</th><th class="num">Div Yld</th></tr></thead>
-  <tbody>{''.join(p_rows)}</tbody>
-</table></div>"""
+        peer_html = (
+            '<div class="bm-table-wrap"><table><thead><tr>'
+            '<th>Peer</th><th class="num">Price</th><th class="num">Mkt Cap</th><th class="num">P/E</th><th class="num">Fwd P/E</th>'
+            '<th class="num">EV/EBITDA</th><th class="num">P/B</th><th class="num">Op Mgn</th><th class="num">ROE</th><th class="num">Div Yld</th>'
+            f'</tr></thead><tbody>{"".join(p_rows)}</tbody></table></div>'
+        )
         if ev_chart_rows:
-            peer_ev_svg = svg_hbars(f"EV/EBITDA Multiple: {tk_u} vs. Auto-Matched Peers", ev_chart_rows, lambda v: f"{v:.1f}x", median_val=med_ev)
+            peer_ev_svg = mc.svg_hbars(f"EV/EBITDA Multiple: {tk_u} vs. Subsector Peers", ev_chart_rows, lambda v: f"{v:.1f}x", median_val=med_ev)
 
-    # ── Earnings & Dividend History (§VII) ───────────────────────────────────
+    # Earnings surprise table
     earn_rows_html = ""
     if earn_hist:
         rows_e = []
-        for e in reversed(earn_hist[-12:]):
+        for e in reversed(earn_hist[-10:]):
             rows_e.append(
                 f'<tr><td>{esc(fmt_date(e.get("report_date")))}</td>'
                 f'<td class="num">{fmt_money(e.get("eps_estimate"))}</td>'
@@ -743,140 +1316,94 @@ def render_brief_html(tk: str) -> Tuple[str, Dict[str, Any]]:
                 f'<td class="num">{fmt_pct(e.get("surprise_pct"))}</td>'
                 f'<td>{esc(e.get("date_source") or "reported")}</td></tr>'
             )
-        earn_rows_html = f"""
-<div class="bm-table-wrap"><table>
-  <thead><tr><th>Report Date</th><th class="num">EPS Est.</th><th class="num">EPS Actual</th><th class="num">Surprise</th><th>Source</th></tr></thead>
-  <tbody>{''.join(rows_e)}</tbody>
-</table></div>"""
+        earn_rows_html = (
+            '<h3>Quarterly Earnings Estimate vs. Actual Surprise Record</h3>'
+            '<div class="bm-table-wrap"><table><thead><tr><th>Report Date</th><th class="num">EPS Est.</th><th class="num">EPS Actual</th><th class="num">Surprise</th><th>Date Basis</th></tr></thead>'
+            f'<tbody>{"".join(rows_e)}</tbody></table></div>'
+        )
 
-    # ── SEC Filings & Insiders (§IX) ─────────────────────────────────────────
-    key_forms = [f for f in sec_filings if isinstance(f, dict) and str(f.get("form") or "").upper() in {"10-K", "10-Q", "8-K", "20-F", "6-K", "DEF 14A", "S-3", "SC 13G", "SC 13D"}][:15]
-    if not key_forms:
-        key_forms = [f for f in sec_filings if isinstance(f, dict)][:12]
-    sec_rows_html = ""
-    if key_forms:
-        srows = []
-        for fl in key_forms:
-            url = fl.get("url") or fl.get("filingUrl") or fl.get("document_url") or ""
-            acc = str(fl.get("accessionNumber") or "")
-            doc_desc = str(fl.get("primaryDocDescription") or fl.get("primaryDocument") or acc)
-            link = f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(doc_desc[:56])}</a>' if url else esc(doc_desc[:56])
-            srows.append(f'<tr><td>{esc(fmt_date(fl.get("filingDate")))}</td><td><strong>{esc(fl.get("form"))}</strong></td><td>{esc(fmt_date(fl.get("reportDate")))}</td><td>{link}</td></tr>')
-        sec_rows_html = f"""
-<div class="bm-table-wrap"><table>
-  <thead><tr><th>Filed</th><th>Form</th><th>Period</th><th>Document [V]</th></tr></thead>
-  <tbody>{''.join(srows)}</tbody>
-</table></div>"""
+    # ══════════════════════════════════════════════════════════════════════════
+    # §10. EVERYTHING THAT ACTUALLY HAPPENED, NEWEST FIRST (MASTER CHRONOLOGY)
+    # ══════════════════════════════════════════════════════════════════════════
+    chron: List[Dict[str, str]] = []
+    seen_ch = set()
 
-    ins_rows_html = ""
-    if insiders:
-        irows = []
-        for ins in insiders[:10]:
-            if not isinstance(ins, dict):
-                continue
-            u = ins.get("filing_detail_url") or ins.get("document_url") or ""
-            acc = str(ins.get("accession_number") or ins.get("accessionNumber") or "Form 4")
-            lnk = f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(acc)}</a>' if u else esc(acc)
-            irows.append(f'<tr><td>{esc(fmt_date(ins.get("filing_date")))}</td><td>{esc(fmt_date(ins.get("report_date")))}</td><td>{esc(ins.get("form") or "4")}</td><td>{lnk}</td></tr>')
-        ins_rows_html = f"""
-<h3>Recent SEC Form 4 Insider Filings</h3>
-<div class="bm-table-wrap"><table>
-  <thead><tr><th>Filed</th><th>Report Date</th><th>Form</th><th>EDGAR Filing [V]</th></tr></thead>
-  <tbody>{''.join(irows)}</tbody>
-</table></div>"""
-
-    # ── Consolidated News: Fincept + Wire + Memoria (§X) ─────────────────────
-    unified_news: List[Dict[str, Any]] = []
-    seen_n = set()
-
-    def push_news(date_s: str, title: str, src: str, url: str, tag: str, summary: str = "") -> None:
-        key = url or title[:70].lower()
-        if not title or key in seen_n:
+    def add_chron(dt: str, kind: str, title: str, src: str, tag: str, url: str = "") -> None:
+        key = (dt, title[:64].lower())
+        if not title or key in seen_ch:
             return
-        seen_n.add(key)
-        unified_news.append({"date": fmt_date(date_s), "title": title, "src": src, "url": url, "tag": tag, "summary": summary})
+        seen_ch.add(key)
+        chron.append({"date": fmt_date(dt), "kind": kind, "title": title, "src": src, "tag": tag, "url": url})
 
+    # Primary SEC filings (10-K, 10-Q, 8-K, DEF 14A, 20-F, 6-K)
+    key_forms = [f for f in sec_filings if isinstance(f, dict) and str(f.get("form") or "").upper() in {"10-K", "10-Q", "8-K", "20-F", "6-K", "DEF 14A", "S-3", "SC 13D", "SC 13G"}][:12]
+    for fl in key_forms:
+        u = fl.get("url") or fl.get("filingUrl") or fl.get("document_url") or ""
+        desc = str(fl.get("primaryDocDescription") or fl.get("primaryDocument") or fl.get("accessionNumber") or "")
+        add_chron(fl.get("filingDate"), "Corporate Filing", f"SEC Form {fl.get('form')} (period {fmt_date(fl.get('reportDate'))}): {desc[:70]}", "SEC EDGAR", "[V]", u)
+
+    # Form 4 insiders (top 5)
+    for ins in insiders[:5]:
+        if isinstance(ins, dict):
+            u = ins.get("filing_detail_url") or ins.get("document_url") or ""
+            add_chron(ins.get("filing_date"), "Insider Form 4", f"Form {ins.get('form') or '4'} insider transaction report ({ins.get('accession_number') or ''})", "SEC EDGAR", "[V]", u)
+
+    # Memoria letters
     for m in memoria_hits:
-        push_news(m.get("date", ""), f"{m.get('subj', '')}: {m.get('text', '')[:160]}", m.get("src", "Memoria"), "", "[M]")
+        add_chron(m.get("date", ""), "Memoria Letter", f"{m.get('subj', '')} — {m.get('text', '')[:130]}", m.get("src", "Memoria"), "[M]")
+
+    # Fincept ticker news & global news
     for n in fincept_ticker_news:
-        push_news(n.get("published", ""), n.get("title", ""), n.get("source", "Fincept"), n.get("url", ""), "[F]", n.get("summary", ""))
+        add_chron(n.get("published", ""), "Company / Market News", n.get("title", ""), n.get("source", "Fincept"), "[F]", n.get("url", ""))
     for n in fincept_global_news:
         if isinstance(n, dict) and (str(n.get("ticker") or "").upper() == tk_u or tk_u in [str(x).upper() for x in (n.get("tickers") or [])]):
-            push_news(n.get("published", ""), n.get("title", ""), n.get("source", "Fincept"), n.get("url", ""), "[F]", n.get("summary", ""))
+            add_chron(n.get("published", ""), "Sector News", n.get("title", ""), n.get("source", "Fincept"), "[F]", n.get("url", ""))
     for n in (feed_news if isinstance(feed_news, list) else []):
         if isinstance(n, dict) and tk_u in [str(x).upper() for x in (n.get("tickers") or [])]:
-            push_news(n.get("ts", ""), n.get("summary") or n.get("text", ""), n.get("tier") or n.get("handle") or "Wire", n.get("url", ""), "[S]")
+            add_chron(n.get("ts", ""), "Desk Wire", n.get("summary") or n.get("text", ""), n.get("tier") or n.get("handle") or "Wire", "[S]", n.get("url", ""))
 
-    unified_news.sort(key=lambda x: x["date"], reverse=True)
-    news_rows_html = ""
-    if unified_news:
-        nrows = []
-        for it in unified_news[:22]:
+    chron.sort(key=lambda x: x["date"], reverse=True)
+    chron_html = ""
+    if chron:
+        c_rows = []
+        for it in chron[:26]:
             ttl = f'<a href="{esc(it["url"])}" target="_blank" rel="noopener">{esc(it["title"])}</a>' if it["url"] else esc(it["title"])
-            nrows.append(f'<tr><td>{esc(it["date"])}</td><td>{ttl}</td><td>{esc(it["src"])} <span class="tk">{esc(it["tag"])}</span></td></tr>')
-        news_rows_html = f"""
-<div class="bm-table-wrap"><table>
-  <thead><tr><th>Date</th><th>Headline / Read-Through</th><th>Source</th></tr></thead>
-  <tbody>{''.join(nrows)}</tbody>
-</table></div>"""
+            c_rows.append(
+                f'<tr><td>{esc(it["date"])}</td><td><span class="muted">{esc(it["kind"])}</span></td>'
+                f'<td>{ttl}</td><td>{esc(it["src"])} <span class="tk">{esc(it["tag"])}</span></td></tr>'
+            )
+        chron_html = (
+            '<div class="bm-table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Event / Filing</th><th>Source</th></tr></thead>'
+            f'<tbody>{"".join(c_rows)}</tbody></table></div>'
+        )
+    else:
+        chron_html = f'<p>No recent company filings or news captured; run <code>fincept_brief_prep.py --tickers {esc(tk_u)}</code>.</p>'
 
-    # ── Technical & TA Table (§V) ────────────────────────────────────────────
-    ta_rows_html = ""
-    if ta_info or pat_chart_meta or tp_result:
-        trows = []
-        if ta_info:
-            for lbl, val in [
-                ("Trend / Regime", ta_info.get("trend") or ta_info.get("regime")),
-                ("RSI (14)", fmt_num(ta_info.get("rsi14") or ta_info.get("rsi"), 1)),
-                ("ATR (14) % of Price", fmt_pct(ta_info.get("atr_pct"), signed=False)),
-                ("50-Day SMA", fmt_money(ta_info.get("sma50"))),
-                ("200-Day SMA", fmt_money(ta_info.get("sma200"))),
-                ("Distance vs. 200-DMA", fmt_pct(ta_info.get("dist_sma200_pct") or ta_info.get("vs_sma200_pct"))),
-                ("Signals Detected", ", ".join(ta_info.get("signals") or []) or "None"),
-            ]:
-                if val not in (None, "", "—"):
-                    trows.append(f"<tr><td>{esc(lbl)}</td><td>{val}</td></tr>")
-        if tabula_s.get("fi") is not None:
-            trows.append(f'<tr><td>Tabula Force Index</td><td>{fmt_num(tabula_s.get("fi"), 2)}</td></tr>')
-        if tp_result:
-            tops = tp_result.get("tops") or []
-            bots = tp_result.get("bottoms") or []
-            trows.append(f"<tr><td>Tri-Peak Fractals (180d)</td><td>{len(tops)} top pattern(s), {len(bots)} bottom pattern(s)</td></tr>")
-        if trows:
-            ta_rows_html = f"""
-<div class="bm-table-wrap"><table>
-  <thead><tr><th>Technical Metric</th><th>Reading [T]</th></tr></thead>
-  <tbody>{''.join(trows)}</tbody>
-</table></div>"""
+    # ══════════════════════════════════════════════════════════════════════════
+    # §11. WHAT WOULD BREAK THIS (FALSIFICATION) & RATIOS WORTH RUNNING NEXT
+    # ══════════════════════════════════════════════════════════════════════════
+    break_items: List[str] = []
+    if tech_snap.get("sma200"):
+        break_items.append(f"<strong>Technical Trend Break:</strong> Weekly close below the 200-DMA ({fmt_money(tech_snap['sma200'])}) or breakdown beneath the Ichimoku Kumo cloud invalidates bullish momentum structure.")
+    if st_gold.get("ratio_min") and gold_spot:
+        break_items.append(f"<strong>Hard-Asset Floor Failure:</strong> {esc(tk_u)} ÷ Gold breaking its 1-year floor of <strong>{st_gold['ratio_min']:.4f} oz</strong> (≈ {fmt_money(st_gold['ratio_min']*gold_spot)} at spot gold, or {fmt_money(st_gold['ratio_min']*4500)} at $4,500 gold) signals nominal gains are purely fiat illusion.")
+    if dcf.get("beta_flag"):
+        norm_ps = (dcf.get("normalized_beta_dcf") or {}).get("per_share")
+        break_items.append(f"<strong>Discount-Rate Repricing:</strong> If market beta mean-reverts toward energy-sector norms (0.75+), cost of equity rises from {dcf['ke_default']*100:.2f}% to {dcf['ke_norm']*100:.2f}% (DCF anchor {fmt_money(norm_ps)}), compressing multiple upside.")
+    if pe_ttm and med_pe and pe_ttm > med_pe * 1.1:
+        break_items.append(f"<strong>Valuation Compression:</strong> Multiple reversion from {pe_ttm:.1f}x P/E back to peer median ({med_pe:.1f}x) implies {((med_pe/pe_ttm)-1)*100:+.1f}% price drag absent offsetting EPS beats.")
+    if piotroski.get("ok") and piotroski["score"] <= 5:
+        break_items.append(f"<strong>Profitability Erosion:</strong> Piotroski F-Score is currently {piotroski['score']}/9; further margin or ROA contraction below 4/9 flags fundamental deterioration.")
+    break_items.append(f"<strong>Subsector Macro Shock ({esc(sub['label'])}):</strong> Adverse move in {esc(sub['primary_commodity'])} realizations or {esc(sub['dominant_cost_hint'])} inflation that outpaces realized revenue in PPI-deflated terms.")
 
-    # ── Caveats & Watchlist (§XI) ────────────────────────────────────────────
-    caveats = []
-    if beta is not None and beta < 0.35:
-        caveats.append(f"Low reported beta ({beta:.2f}) artificially depresses CAPM cost of equity in default DCF models — cross-check intrinsic value with a 0.6–0.9 energy-sector beta and +100–200 bps discount-rate sensitivity.")
-    if pe_ttm is not None and med_pe is not None and pe_ttm > med_pe * 1.1:
-        caveats.append(f"Valuation premium: {tk_u} trades at {pe_ttm:.1f}x trailing P/E ({((pe_ttm/med_pe)-1)*100:+.1f}% vs. peer median {med_pe:.1f}x); multiple compression is a key downside vector if earnings growth stalls.")
-    if ev_ebitda is not None and med_ev is not None and ev_ebitda > med_ev * 1.1:
-        caveats.append(f"EV/EBITDA sits at {ev_ebitda:.1f}x vs. peer median {med_ev:.1f}x ({((ev_ebitda/med_ev)-1)*100:+.1f}%).")
-    caveats.append("2020 artifact warning: collapsed pandemic commodity/PPI readings distort multi-year real-terms comparisons; flag rather than smooth.")
-    caveats.append("Output-price deflators partly remove the commodity cycle itself; quote real-terms direction with greater confidence than exact magnitude.")
+    next_ratios_rows = "".join(
+        f'<tr><td><strong>{esc(r_name)}</strong></td><td>{esc(r_why)}</td></tr>'
+        for r_name, r_why in (sub.get("key_ratios_next") or [])
+    )
 
-    watch_items = []
-    if next_earn:
-        watch_items.append(f"Next earnings catalyst: <strong>{esc(fmt_date(next_earn))}</strong>" + (f" (last surprise {fmt_pct(last_e.get('surprise_pct'))})." if last_e else "."))
-    if events.get("ex_dividend_date"):
-        watch_items.append(f"Dividend calendar: ex-dividend {esc(fmt_date(events.get('ex_dividend_date')))}, annual rate {fmt_money(events.get('dividend_rate'))} (yield {fmt_pct(div_yld, signed=False)}).")
-    if rets.get("hi52") and rets.get("lo52") and px:
-        watch_items.append(f"52-week price frame: {fmt_money(rets['lo52'])} low to {fmt_money(rets['hi52'])} high (current close {((px/rets['hi52'])-1)*100:+.1f}% from 52W high).")
-    if px_div_gold is not None:
-        watch_items.append(f"Hard-asset benchmark: {tk_u} / Gold at {px_div_gold:.4f} oz" + (f", {tk_u} / WTI at {px_div_wti:.2f} bbl" if px_div_wti else "") + ".")
-    if sec_filings:
-        watch_items.append(f"Latest SEC filing on record: Form {esc(sec_filings[0].get('form'))} filed {esc(fmt_date(sec_filings[0].get('filingDate')))}.")
-
-    # ── Assemble full Mensura HTML document ──────────────────────────────────
-    price_levels = []
-    if rets.get("hi52"): price_levels.append(("52W Hi", rets["hi52"]))
-    if rets.get("lo52"): price_levels.append(("52W Lo", rets["lo52"]))
-
+    # ══════════════════════════════════════════════════════════════════════════
+    # ASSEMBLE FULL MENSURA, NUMERUS, PONDUS HTML DOCUMENT
+    # ══════════════════════════════════════════════════════════════════════════
     title_initial = esc(company_name[:1])
     title_rest = esc(company_name[1:])
 
@@ -885,7 +1412,7 @@ def render_brief_html(tk: str) -> Tuple[str, Dict[str, Any]]:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(company_name)} ({esc(tk_u)}) — Mensura Stock Brief ({esc(month_pretty)})</title>
+<title>{esc(company_name)} ({esc(tk_u)}) — Mensura Stock Dossier ({esc(month_pretty)})</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IM+FELL+English+SC&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
@@ -894,7 +1421,7 @@ def render_brief_html(tk: str) -> Tuple[str, Dict[str, Any]]:
   --paper:#F7F0DE; --surface:#FDFAF2; --ink:#22190F; --soft:#5A4E3E; --grey:#9C9077;
   --hair:#D9CBAE; --red:#A11A1E; --red-hover:#7F1418; --tint:#F1E3CF; --azure:#1E4E8C;
   --gold:#A97C36; --up:#1B6E41; --down:#A11A1E;
-  --bm-font-size:11.3pt; --bm-line-height:1.45; --bm-max-width:6.6in;
+  --bm-font-size:11.1pt; --bm-line-height:1.45; --bm-max-width:6.8in;
 }}
 :root[data-theme="nocturne"]{{
   --paper:#0B1528; --surface:#12213D; --ink:#EEF4FC; --soft:#A8C0DC; --grey:#7F9BBF;
@@ -906,127 +1433,139 @@ def render_brief_html(tk: str) -> Tuple[str, Dict[str, Any]]:
 html,body{{margin:0;padding:0;background:var(--paper);color:var(--ink);overflow-x:clip}}
 :root[data-theme="nocturne"] body{{background:radial-gradient(ellipse 82% 42% at 50% 0%,#182D52 0%,#0B1528 68%) fixed;background-color:#0B1528}}
 body{{font:var(--bm-font-size)/var(--bm-line-height) "EB Garamond",Garamond,Georgia,serif;font-variant-numeric:oldstyle-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-.frame{{position:fixed;inset:.28in;border:2.4px solid var(--red);pointer-events:none;z-index:0}}
+.frame{{position:fixed;inset:.26in;border:2.4px solid var(--red);pointer-events:none;z-index:0}}
 .frame::after{{content:"";position:absolute;inset:5px;border:.8px solid var(--red)}}
 .frame i{{position:absolute;width:9px;height:9px;background:var(--red);transform:rotate(45deg)}}
 .frame i:nth-child(1){{top:-6px;left:-6px}}.frame i:nth-child(2){{top:-6px;right:-6px}}.frame i:nth-child(3){{bottom:-6px;left:-6px}}.frame i:nth-child(4){{bottom:-6px;right:-6px}}
 :root[data-theme="nocturne"] .frame::after{{border-color:var(--azure)}}
-main{{position:relative;z-index:1;max-width:var(--bm-max-width);margin:0 auto;padding:.78in .22in .85in}}
-.rh{{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:9pt/1.2 "IM FELL English SC",serif;letter-spacing:.06em;text-transform:lowercase;color:var(--soft);margin-bottom:.28in}}
-.toolbar{{display:flex;justify-content:flex-end;gap:8px;margin-bottom:.12in}}
+main{{position:relative;z-index:1;max-width:var(--bm-max-width);margin:0 auto;padding:.76in .22in .85in}}
+.rh{{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:9pt/1.2 "IM FELL English SC",serif;letter-spacing:.06em;text-transform:lowercase;color:var(--soft);margin-bottom:.24in}}
+.toolbar{{display:flex;justify-content:flex-end;gap:8px;margin-bottom:.1in}}
 .btn{{font:400 8.8pt/1.2 "IM FELL English SC",serif;letter-spacing:.05em;padding:4px 10px;border:1px solid var(--red);background:transparent;color:var(--red);cursor:pointer;border-radius:2px;text-decoration:none}}
 .btn:hover{{background:var(--red);color:var(--paper)}}
-.mast{{text-align:center;margin-bottom:.26in}}
-.mast h1{{font:400 34pt/1.08 "UnifrakturMaguntia",serif;color:var(--ink);margin:.08in 0 .04in}}
+.mast{{text-align:center;margin-bottom:.22in}}
+.mast h1{{font:400 33pt/1.08 "UnifrakturMaguntia",serif;color:var(--ink);margin:.06in 0 .04in}}
 .mast h1 .ini{{color:var(--red)}}
-.mast .sub{{font:400 11.5pt/1.3 "IM FELL English SC",serif;color:var(--soft);letter-spacing:.05em}}
-.mast .date{{color:var(--red);font-size:10pt;margin-top:.05in}}
-.epi{{font-style:italic;text-align:center;font-size:10.3pt;line-height:1.38;margin:.12in auto 0;max-width:5.4in}}
-.epi span{{display:block;font:normal 8.8pt/1.3 "IM FELL English SC",serif;color:var(--red);margin-top:2px}}
-h2{{font:500 15pt/1.22 "EB Garamond",serif;color:var(--red);margin:.32in 0 .06in;border-bottom:.7px solid var(--hair);padding-bottom:3px;break-after:avoid}}
-h2 em{{display:block;font:italic 10.5pt/1.3 "EB Garamond",serif;color:var(--soft);margin-top:1px}}
-h3{{font:400 11pt/1.28 "IM FELL English SC",serif;color:var(--red);letter-spacing:.04em;margin:.2in 0 .05in;break-after:avoid}}
+.mast .sub{{font:400 11pt/1.3 "IM FELL English SC",serif;color:var(--soft);letter-spacing:.05em}}
+.mast .date{{color:var(--red);font-size:9.8pt;margin-top:.04in}}
+.epi{{font-style:italic;text-align:center;font-size:10.1pt;line-height:1.36;margin:.1in auto 0;max-width:5.4in}}
+.epi span{{display:block;font:normal 8.6pt/1.3 "IM FELL English SC",serif;color:var(--red);margin-top:2px}}
+.tape{{text-align:center;font-size:9pt;color:var(--soft);border-top:.6px solid var(--hair);border-bottom:.6px solid var(--hair);padding:5px 0;margin:.12in 0}}
+h2{{font:500 14.8pt/1.22 "EB Garamond",serif;color:var(--red);margin:.3in 0 .06in;border-bottom:.7px solid var(--hair);padding-bottom:3px;break-after:avoid}}
+h2 em{{display:block;font:italic 10.2pt/1.28 "EB Garamond",serif;color:var(--soft);margin-top:1px}}
+h3{{font:400 10.8pt/1.26 "IM FELL English SC",serif;color:var(--red);letter-spacing:.04em;margin:.18in 0 .05in;break-after:avoid}}
 .lead{{text-align:justify;hyphens:auto}}
-.lead::first-letter{{float:left;font:400 38pt/.82 "UnifrakturMaguntia",serif;color:var(--red);padding:.04in .07in 0 0}}
+.lead::first-letter{{float:left;font:400 36pt/.82 "UnifrakturMaguntia",serif;color:var(--red);padding:.04in .07in 0 0}}
 p{{margin:.07in 0;text-align:justify;hyphens:auto}}
 a{{color:inherit;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:2px}}
 a:hover{{text-decoration-color:var(--red)}}
-.kpi-grid{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:.16in 0}}
+.kpi-grid{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:.14in 0}}
 .kpi{{background:var(--surface);border:1px solid var(--hair);padding:7px 9px}}
-.kpi .kl{{display:block;font:400 8.2pt/1.2 "IM FELL English SC",serif;color:var(--soft);letter-spacing:.04em}}
-.kpi .kv{{display:block;font:600 12.5pt/1.25 "EB Garamond",serif;color:var(--ink);font-variant-numeric:tabular-nums lining-nums;margin-top:2px}}
-.kpi .ks{{display:block;font-size:8.6pt;color:var(--grey);margin-top:1px}}
-.optio{{border:3.2px double var(--red);padding:.13in .16in;margin:.15in 0;break-inside:avoid;background:var(--surface)}}
+.kpi .kl{{display:block;font:400 8.1pt/1.2 "IM FELL English SC",serif;color:var(--soft);letter-spacing:.04em}}
+.kpi .kv{{display:block;font:600 12.2pt/1.25 "EB Garamond",serif;color:var(--ink);font-variant-numeric:tabular-nums lining-nums;margin-top:2px}}
+.kpi .ks{{display:block;font-size:8.4pt;color:var(--grey);margin-top:1px}}
+.optio{{border:3.2px double var(--red);padding:.12in .15in;margin:.14in 0;break-inside:avoid;background:var(--surface)}}
 :root[data-theme="nocturne"] .optio{{border-color:var(--gold)}}
-.optio h3{{margin:0 0 .05in;font-size:10.5pt}}
-.exemplum{{background:var(--tint);padding:.11in .15in;margin:.12in 0;border-left:2.5px solid var(--red)}}
+.optio h3{{margin:0 0 .05in;font-size:10.4pt}}
+.exemplum{{background:var(--tint);padding:.1in .14in;margin:.12in 0;border-left:2.6px solid var(--red);font-size:10.3pt}}
 .bm-table-wrap{{width:100%;overflow-x:auto}}
-table{{width:100%;border-collapse:collapse;margin:.1in 0 .05in;font-size:9.6pt;line-height:1.32;font-variant-numeric:tabular-nums lining-nums}}
-thead th{{font:400 8.6pt/1.25 "IM FELL English SC",serif;text-align:left;vertical-align:bottom;border-top:1.3px solid var(--ink);border-bottom:.6px solid var(--ink);padding:5px 5px;letter-spacing:.03em}}
-td{{padding:4.5px 5px;vertical-align:top;border-bottom:.4px solid var(--hair)}}
+table{{width:100%;border-collapse:collapse;margin:.09in 0 .05in;font-size:9.3pt;line-height:1.3;font-variant-numeric:tabular-nums lining-nums}}
+thead th{{font:400 8.3pt/1.22 "IM FELL English SC",serif;text-align:left;vertical-align:bottom;border-top:1.3px solid var(--ink);border-bottom:.6px solid var(--ink);padding:4.5px 4.5px;letter-spacing:.03em}}
+td{{padding:4.2px 4.5px;vertical-align:top;border-bottom:.4px solid var(--hair)}}
 td:first-child{{color:var(--red)}}
 th.num,td.num{{text-align:right;white-space:nowrap}}
 tbody tr:last-child td{{border-bottom:1.3px solid var(--ink)}}
 tr.subject-row td{{background:var(--tint);font-weight:600}}
 tr.median-row td{{border-top:1px solid var(--ink);color:var(--soft)}}
 .pos{{color:var(--up);font-weight:600}}.neg{{color:var(--down);font-weight:600}}
-.muted{{color:var(--soft);font-size:8.6pt}}
-.tk{{display:inline-block;font:400 8.2pt/1.2 "IM FELL English SC",serif;color:var(--red);letter-spacing:.04em;margin-left:3px}}
-.cap{{font-size:9.2pt;line-height:1.35;margin:.04in 0 .12in;color:var(--soft);text-align:left}}.cap b{{font:400 9.2pt "IM FELL English SC",serif;color:var(--red)}}
-.chart-box{{margin:.14in 0;padding:8px 8px 2px;background:var(--surface);border:1px solid var(--hair);break-inside:avoid}}
+.muted{{color:var(--soft);font-size:8.4pt}}
+.tk{{display:inline-block;font:400 8pt/1.2 "IM FELL English SC",serif;color:var(--red);letter-spacing:.04em;margin-left:3px}}
+.badge-ok,.badge-warn,.badge-info{{display:inline-block;font:600 7.6pt/1.15 "IM FELL English SC",serif;padding:1px 5px;border-radius:2px;letter-spacing:.04em}}
+.badge-ok{{background:rgba(27,110,65,.14);color:var(--up);border:.6px solid var(--up)}}
+.badge-warn{{background:rgba(161,26,30,.14);color:var(--down);border:.6px solid var(--down)}}
+.badge-info{{background:rgba(30,78,140,.13);color:var(--azure);border:.6px solid var(--azure)}}
+.cap{{font-size:9pt;line-height:1.34;margin:.04in 0 .11in;color:var(--soft);text-align:left}}.cap b{{font:400 9pt "IM FELL English SC",serif;color:var(--red)}}
+.chart-box{{margin:.12in 0;padding:8px 8px 3px;background:var(--surface);border:1px solid var(--hair);break-inside:avoid}}
 .chart-box svg{{display:block;width:100%;height:auto}}
 ul.clean{{margin:.06in 0;padding-left:.22in}} ul.clean li{{margin:.05in 0;text-align:justify}}
-ol.items{{list-style:none;padding:0;margin:.06in 0;counter-reset:n}}
-ol.items li{{counter-increment:n;position:relative;padding-left:.32in;margin:.08in 0;break-inside:avoid;text-align:justify}}
-ol.items li::before{{content:counter(n,lower-roman)".";position:absolute;left:0;top:.03em;width:.26in;text-align:right;color:var(--grey);font-size:9.5pt}}
-.fin{{text-align:center;margin-top:.34in;font-size:16pt;color:var(--red)}}
-@media (max-width:640px){{.frame{{inset:.12in}}.kpi-grid{{grid-template-columns:repeat(2,minmax(0,1fr))}}main{{padding:.48in .24in .6in}}.mast h1{{font-size:24pt}}}}
+ol.items{{list-style:none;padding:0;margin:.05in 0;counter-reset:n}}
+ol.items li{{counter-increment:n;position:relative;padding-left:.3in;margin:.07in 0;break-inside:avoid;text-align:justify}}
+ol.items li::before{{content:counter(n,lower-roman)".";position:absolute;left:0;top:.03em;width:.24in;text-align:right;color:var(--grey);font-size:9.3pt}}
+code{{font-size:8.8pt}}
+.fin{{text-align:center;margin-top:.32in;font-size:16pt;color:var(--red)}}
+@media (max-width:640px){{.frame{{inset:.1in}}.kpi-grid{{grid-template-columns:repeat(2,minmax(0,1fr))}}main{{padding:.46in .22in .6in}}.mast h1{{font-size:23pt}}}}
 @media print{{.toolbar{{display:none}}.frame{{position:fixed}}}}
 </style>
 </head>
 <body>
 <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<main data-ticker="{esc(tk_u)}" data-date="{esc(today_str)}">
+<main data-ticker="{esc(tk_u)}" data-date="{esc(today_str)}" data-subsector="{esc(sub['key'])}">
   <div class="toolbar">
     <button type="button" class="btn" id="theme-btn">Nocturne</button>
     <button type="button" class="btn" onclick="window.print()">Print / PDF</button>
     <a class="btn" href="../../">Energy Desk</a>
   </div>
   <div class="rh">
-    <span>dmic7995 · energy desk — mensura stock dossier</span>
-    <span>{esc(tk_u)} · {esc(today_pretty)}</span>
+    <span>dmic7995 · energy desk — mensura equity dossier</span>
+    <span>{esc(tk_u)} · {esc(sub['label'])} · {esc(today_pretty)}</span>
   </div>
   <header class="mast">
-    <svg width="88" height="14" viewBox="0 0 88 14"><line x1="0" y1="7" x2="36" y2="7"/><circle cx="44" cy="7" r="3"/><line x1="52" y1="7" x2="88" y2="7"/></svg>
+    <svg width="88" height="14" viewBox="0 0 88 14"><line x1="0" y1="7" x2="36" y2="7" stroke="var(--red)" stroke-width=".8"/><circle cx="44" cy="7" r="2.8" fill="var(--red)"/><line x1="52" y1="7" x2="88" y2="7" stroke="var(--red)" stroke-width=".8"/></svg>
     <h1><span class="ini">{title_initial}</span>{title_rest}</h1>
-    <div class="sub">{esc(tk_u)}{f" · {esc(exchange)}" if exchange else ""} · {esc(sector)}{f" — {esc(industry)}" if industry else ""} · {esc(group_lbl)}</div>
-    <div class="date">Compiled {esc(today_pretty)} · Price as of {esc(px_date)} · Sources: Tabula Mercatuum, Fincept Terminal, SEC EDGAR, Memoria</div>
+    <div class="sub">{esc(tk_u)}{f" · {esc(exchange)}" if exchange else ""} · {esc(sub['label'])} ({esc(industry or sector)})</div>
+    <div class="date">Compiled {esc(today_pretty)} · Spot as of {esc(px_date)} · Fincept Terminal · SEC EDGAR XBRL · FRED/BLS ({esc(macro_vintage)}) · Tabula Mercatuum</div>
     <p class="epi" id="epi-q">Sed omnia in mensura, et numero, et pondere disposuisti.<span id="epi-r">Sap. xi. 21</span></p>
   </header>
 
+  {f'<div class="tape">{" · ".join(comm_chips)}</div>' if comm_chips else ''}
+
   <section class="kpi-grid">
     <div class="kpi"><span class="kl">Share Price</span><span class="kv">{fmt_money(px)}</span><span class="ks">{fmt_pct(chg_1d)} 1D · {esc(px_date)}</span></div>
-    <div class="kpi"><span class="kl">Market Cap</span><span class="kv">{fmt_big_usd(mcap)}</span><span class="ks">Beta {fmt_num(beta, 2)} · Div {fmt_pct(div_yld, signed=False)}</span></div>
-    <div class="kpi"><span class="kl">P/E · EV/EBITDA</span><span class="kv">{fmt_x(pe_ttm)} · {fmt_x(ev_ebitda)}</span><span class="ks">Fwd P/E {fmt_x(pe_fwd)} · P/B {fmt_x(pb, 2)}</span></div>
-    <div class="kpi"><span class="kl">Hard-Asset &amp; Cash</span><span class="kv">{f"{px_div_gold:.4f} oz Au" if px_div_gold else "—"}</span><span class="ks">{f"{px_div_wti:.2f} bbl WTI" if px_div_wti else "—"} · FCF/sh {fmt_money(fcf_ps)}</span></div>
+    <div class="kpi"><span class="kl">Market Cap · Risk</span><span class="kv">{fmt_big_usd(mcap)}</span><span class="ks">β {fmt_num(beta, 2)} · Div {fmt_pct_plain(div_yld, signed=False)} · FCF Yld {fmt_pct_plain(fcf_yield, signed=False)}</span></div>
+    <div class="kpi"><span class="kl">Multiples</span><span class="kv">{fmt_x(pe_ttm)} P/E · {fmt_x(ev_ebitda)} EV</span><span class="ks">Fwd {fmt_x(pe_fwd)} · P/B {fmt_x(pb, 2)} · EV/Rev {fmt_x(ev_rev, 2)}</span></div>
+    <div class="kpi"><span class="kl">Hard-Asset Anchor</span><span class="kv">{f"{px_div_gold:.4f} oz Au" if px_div_gold else "—"}</span><span class="ks">{f"{px_div_silver:.2f} oz Ag" if px_div_silver else "—"} · {f"{px_div_wti:.2f} bbl WTI" if px_div_wti else "—"}</span></div>
   </section>
 
-  <h2>I. The Short Version<em>Executive synthesis across Tabula prices, Fincept fundamentals, technicals, SEC filings, and Memoria letters.</em></h2>
+  <h2>0. Verification &amp; Data-Integrity Audit<em>Primary SEC XBRL cross-checks, CAPM beta sanity check, and methodology guards before reading any headline number.</em></h2>
+  {audit_html}
+  <p class="cap"><b>Provenance Tags:</b> <code>[V]</code> SEC EDGAR primary filing / XBRL · <code>[F]</code> Fincept Terminal scripts · <code>[T]</code> Tabula Mercatuum / TA engine · <code>[M]</code> Memoria Proton Mail letter · <code>[S]</code> secondary wire.</p>
+
+  <h2>I. The Short Version<em>Tight synthesis of price posture, real (deflated) fundamentals, capital allocation, forensic quality, and the invalidation line.</em></h2>
   <div class="optio">
-    <h3>Dossier Summary — {esc(tk_u)}</h3>
-    <ol class="items">
-      {''.join(f'<li>{b}</li>' for b in short_bullets)}
-    </ol>
+    <h3>Executive Scorecard — {esc(tk_u)} ({esc(sub['label'])})</h3>
+    <ol class="items">{"".join(f'<li>{b}</li>' for b in short_bullets)}</ol>
   </div>
-  <p class="cap"><b>Provenance Tags:</b> <code>[V]</code> SEC EDGAR / primary filing · <code>[F]</code> Fincept Terminal scripts · <code>[T]</code> Tabula Mercatuum / TA engine · <code>[M]</code> Memoria Proton Mail letter · <code>[S]</code> secondary news/wire.</p>
 
-  <h2>II. Corporate Profile &amp; Operating Footprint<em>Business description and structural metadata from Fincept Terminal.</em></h2>
-  <p class="lead">{esc(profile.get("description") or f"{company_name} ({tk_u}) is tracked in the Energy Desk {group_lbl} universe.")}</p>
+  <h2>II. Corporate Profile &amp; Ownership Footprint<em>Operating footprint, reporting structure, and market-microstructure ownership data from Fincept Terminal.</em></h2>
+  <p class="lead">{esc(description or f"{company_name} ({tk_u}) operates in {sub['label']}.")}</p>
   <div class="bm-table-wrap"><table>
-    <thead><tr><th>Attribute</th><th>Detail</th><th>Attribute</th><th>Detail</th></tr></thead>
+    <thead><tr><th>Attribute</th><th>Detail</th><th>Market Structure</th><th>Detail</th></tr></thead>
     <tbody>
-      <tr><td>Headquarters</td><td>{esc(', '.join(x for x in [profile.get('city'), profile.get('country')] if x) or '—')}</td><td>Exchange / Currency</td><td>{esc(exchange or '—')} / {esc(profile.get('currency') or events.get('currency') or 'USD')}</td></tr>
-      <tr><td>Sector / Industry</td><td>{esc(sector)} · {esc(industry or '—')}</td><td>Employees</td><td>{f"{int(profile['employees']):,}" if num(profile.get('employees')) else '—'}</td></tr>
-      <tr><td>Website</td><td>{f'<a href="{esc(profile["website"])}" target="_blank" rel="noopener">{esc(profile["website"])}</a>' if profile.get('website') else '—'}</td><td>Next Earnings</td><td><strong>{esc(fmt_date(next_earn))}</strong></td></tr>
+      <tr><td>Headquarters</td><td>{esc(', '.join(x for x in [profile.get('city'), profile.get('country')] if x) or '—')}</td><td>Shares Outstanding / Float</td><td>{fmt_shares(info.get('shares_outstanding'))} / {fmt_shares(info.get('float_shares'))}</td></tr>
+      <tr><td>Subsector / Industry</td><td>{esc(sub['label'])} · {esc(industry or sector)}</td><td>Institutional / Insider Held</td><td>{fmt_pct_plain(info.get('held_percent_institutions'), is_ratio=True, signed=False)} / {fmt_pct_plain(info.get('held_percent_insiders'), is_ratio=True, signed=False)}</td></tr>
+      <tr><td>Employees / SEC CIK</td><td>{f"{int(profile['employees']):,}" if num(profile.get('employees')) else '—'} / {esc(sec_xbrl.get('cik') or '—')}</td><td>Short % Float / Days to Cover</td><td>{fmt_pct_plain(info.get('short_percent_of_float'), is_ratio=True, signed=False)} / {fmt_num(info.get('short_ratio'), 1)}</td></tr>
+      <tr><td>Website</td><td>{f'<a href="{esc(profile["website"])}" target="_blank" rel="noopener">{esc(profile["website"])}</a>' if profile.get('website') else '—'}</td><td>Next Earnings (Unconfirmed)</td><td><strong>{esc(fmt_date(next_earn))}</strong></td></tr>
     </tbody>
   </table></div>
 
-  <h2>III. Financial Statements, Cash Flows &amp; Ratio Matrix<em>Multi-year reported income statement, cash generation, balance sheet, and Fincept quality ratios.</em></h2>
-  {fin_table_html or '<p>No multi-year Fincept financial statements on file yet; run <code>fincept_brief_prep.py --tickers ' + esc(tk_u) + '</code>.</p>'}
-  {rev_bars_svg}
-  <h3>Profitability, Valuation &amp; Balance-Sheet Ratios</h3>
-  <div class="bm-table-wrap"><table>
-    <thead><tr><th>Valuation</th><th class="num">Value</th><th>Profitability</th><th class="num">Value</th><th>Balance Sheet &amp; Cash</th><th class="num">Value</th></tr></thead>
-    <tbody>
-      <tr><td>Trailing P/E</td><td class="num">{fmt_x(pe_ttm)}</td><td>Gross Margin</td><td class="num">{fmt_pct(gross_m, is_ratio=True, signed=False)}</td><td>Debt / Equity</td><td class="num">{fmt_num(d_to_e, 1)}%</td></tr>
-      <tr><td>Forward P/E</td><td class="num">{fmt_x(pe_fwd)}</td><td>Operating Margin</td><td class="num">{fmt_pct(op_m, is_ratio=True, signed=False)}</td><td>Current / Quick</td><td class="num">{fmt_x(ratios.get("currentRatio"), 2)} / {fmt_x(ratios.get("quickRatio"), 2)}</td></tr>
-      <tr><td>EV / EBITDA</td><td class="num">{fmt_x(ev_ebitda)}</td><td>Net Margin</td><td class="num">{fmt_pct(net_m, is_ratio=True, signed=False)}</td><td>FCF / Share</td><td class="num">{fmt_money(fcf_ps)}</td></tr>
-      <tr><td>Price / Book</td><td class="num">{fmt_x(pb, 2)}</td><td>Return on Equity</td><td class="num">{fmt_pct(roe, is_ratio=True, signed=False)}</td><td>FCF Yield</td><td class="num">{fmt_pct(fcf_yield, signed=False)}</td></tr>
-      <tr><td>Price / Sales · PEG</td><td class="num">{fmt_x(ps, 2)} · {fmt_num(ratios.get("pegRatio"), 2)}</td><td>Return on Assets</td><td class="num">{fmt_pct(roa, is_ratio=True, signed=False)}</td><td>Rev / Earn Growth</td><td class="num">{fmt_pct(ratios.get("revenueGrowth"), is_ratio=True)} / {fmt_pct(ratios.get("earningsGrowth"), is_ratio=True)}</td></tr>
-    </tbody>
-  </table></div>
+  <h2>III. Where Every Dollar of Revenue Went<em>Line-by-line revenue-to-net-income flow anatomy and five-year reported income statement.</em></h2>
+  {sankey_svg}
+  {cost_anatomy_html}
+  {fin_table_html or '<p>No multi-year income statement available.</p>'}
 
-  <h2>IV. Price Action, Tabula Mercatuum &amp; Hard-Asset Yardsticks<em>Nominal performance, CPI-deflated real return, and {esc(tk_u)} priced in Gold and WTI crude.</em></h2>
+  <h2>IV. What {esc(company_name)} Did With the Money<em>Cash generation, balance sheet, and strict separation of equity returns (buybacks + dividends) from creditor debt paydown.</em></h2>
+  {cap_alloc_html or '<p>No multi-year cash flow statement available.</p>'}
+  {fcf_bars_svg}
+
+  <h2>V. Dual-Deflator Real Financial Audit (Nominal vs. Real)<em>Revenue deflated by {esc(ppi_sid)} ({esc(sub['ppi_name'])}) for real activity; EPS deflated strictly by CPIAUCSL for purchasing power.</em></h2>
+  {defl_html or '<p>Insufficient quarterly/deflator data for dual-deflator audit.</p>'}
+
+  <h2>VI. Fincept Valuation, DCF Sensitivity, Forensic Scores &amp; Risk<em>Fincept FCFE DCF (with normalized-beta cross-check), Altman Z/Z″, Piotroski 9-test grid, Beneish M, and 3-year QuantStats profile.</em></h2>
+  {dcf_html}
+  {forensic_html}
+  {qs_html}
+
+  <h2>VII. Multi-Timeframe Technical, Ichimoku &amp; Fractal Frame<em>Nominal daily trend, Ichimoku Cloud (9,26,52,26), RSI(14), MACD(12,26,9), Tri-Peak Fractals, and Mercatuum classical patterns.</em></h2>
   <div class="bm-table-wrap"><table>
     <thead><tr><th>1D</th><th class="num">1W</th><th class="num">1M</th><th class="num">3M</th><th class="num">YTD</th><th class="num">1Y Nom.</th><th class="num">1Y Real (CPI)</th><th class="num">5Y Nom.</th><th class="num">52W Range</th></tr></thead>
     <tbody><tr>
@@ -1041,120 +1580,174 @@ ol.items li::before{{content:counter(n,lower-roman)".";position:absolute;left:0;
       <td class="num">{fmt_money(rets.get("lo52"))} – {fmt_money(rets.get("hi52"))}</td>
     </tr></tbody>
   </table></div>
-  {svg_price_chart(tk_u, bars, levels=price_levels) or '<p>No daily bars in <code>data/bars/' + esc(s_key) + '.csv</code> yet — run <code>mercatus.py update</code> to populate multi-year Tabula history for ' + esc(tk_u) + '.</p>'}
-  {svg_ratio_chart(tk_u, gold_ratio_pts, "Gold", "oz Au")}
-  {svg_ratio_chart(tk_u, wti_ratio_pts, "WTI Crude", "bbl WTI")}
+  {ichi_svg}
+  <h3>What Is Marked, and What Each Mark Is Worth</h3>
+  {marks_html}
+  {f'<h3>Tri-Peak Fractal Scanner (180-Day Window)</h3><div class="chart-box">{tp_svg}</div>' if tp_svg else ''}
+  {f'<h3>Mercatuum Classical Pattern Synthesizer (120-Day Window)</h3><div class="chart-box">{pat_svg_inline}</div>' if pat_svg_inline else ''}
 
-  <h2>V. Technical Analysis, Mercatuum Pattern Scan &amp; Tri-Peak Fractals<em>Computed directly from Tabula daily bars via basic_ta.py, pattern_charts.py, and tri_peak_fractals.py.</em></h2>
-  {ta_rows_html or '<p>Technical scan activates automatically once daily bars for ' + esc(tk_u) + ' are present in <code>data/bars/</code>.</p>'}
-  {f'<figure class="chart-box">{pat_svg_inline}<figcaption class="cap"><b>Color-Coded Mercatuum Pattern Chart ({esc(tk_u)})</b> — synthesized from Tabula daily bars via <code>pattern_charts.py</code>. [T]</figcaption></figure>' if pat_svg_inline else ''}
-  {f'<figure class="chart-box">{tp_svg}<figcaption class="cap"><b>Tri-Peak Fractal Scan ({esc(tk_u)}, 180-session window)</b> — via <code>tri_peak_fractals.py</code>. [T]</figcaption></figure>' if tp_svg else ''}
+  <h2>VIII. Hard-Asset, Sector &amp; Peer-Pair Ratios<em>Single-axis indexed divergence (base = 100), log-scaled hard-asset ratios, Gold scenario implied nominal matrix, and cross-asset dispersion.</em></h2>
+  {divergence_svg}
+  {gold_ratio_svg}
+  {gold_matrix_html}
+  {"".join(secondary_ratio_svgs)}
+  {bench_stats_html}
 
-  <h2>VI. Peer Valuation &amp; Industry Positioning<em>Auto-matched industry peer comparison from Fincept equity_research_data.py.</em></h2>
-  {peer_html or '<p>No peer comparison table on file yet.</p>'}
+  <h2>IX. What Everyone Else Expects &amp; Peer Valuation Matrix<em>Sell-side consensus expectations, quarterly earnings surprise record, and six-peer multiple comparison.</em></h2>
+  {consensus_html}
+  {peer_html or '<p>No peer comparison table on file.</p>'}
   {peer_ev_svg}
+  {earn_rows_html}
 
-  <h2>VII. Earnings History, Dividends &amp; Upcoming Catalysts<em>Consensus EPS vs. reported actuals, surprise consistency, and capital-return schedule.</em></h2>
-  {svg_eps_surprise(earn_hist)}
-  {earn_rows_html or '<p>No quarterly earnings surprise history returned.</p>'}
-  <div class="exemplum">
-    <h3>Dividend &amp; Capital-Return Profile</h3>
-    <p>Annual dividend rate: <strong>{fmt_money(events.get("dividend_rate"))}</strong> · Current yield: <strong>{fmt_pct(div_yld, signed=False)}</strong> · 5Y avg yield: <strong>{fmt_pct(events.get("five_year_avg_yield_pct"), signed=False)}</strong> · Payout ratio: <strong>{fmt_pct(events.get("payout_ratio"), is_ratio=True, signed=False)}</strong> · Ex-dividend: <strong>{esc(fmt_date(events.get("ex_dividend_date")))}</strong> · Pay date: <strong>{esc(fmt_date(events.get("dividend_pay_date")))}</strong>.</p>
-  </div>
+  <h2>X. Everything That Actually Happened, Newest First<em>Unified reverse-chronological log separating primary SEC EDGAR filings and Form 4s from Memoria letters and market news.</em></h2>
+  {chron_html}
 
-  <h2>VIII. Inflation-Adjusted &amp; Deflator Framework<em>Matching the right inflation yardstick to each analytical claim for {esc(tk_u)}.</em></h2>
-  <div class="bm-table-wrap"><table>
-    <thead><tr><th>Measure</th><th>What It Answers</th><th>When to Use for {esc(tk_u)}</th></tr></thead>
-    <tbody>
-      <tr><td>CPI (CPIAUCSL)</td><td>Purchasing power for shareholders</td><td>Dividends, buybacks, and real share-price returns</td></tr>
-      <tr><td>Industry Output PPI</td><td>What the company's own output sells for</td><td>Separating volume/margin execution from commodity price swings</td></tr>
-      <tr><td>Oilfield / Capex PPI</td><td>Drilling, steel, and equipment cost inflation</td><td>Testing whether CapEx buys real barrels/capacity or just inflation</td></tr>
-      <tr><td>Gold / WTI Ratio</td><td>Hard-asset value in oz Au or bbl crude</td><td>Tabula Mercatuum's core hard-money cross-check ({f'{px_div_gold:.4f} oz Au' if px_div_gold else 'add GOLD bars'})</td></tr>
-      <tr><td>FCF Yield vs. 10Y TIPS</td><td>Inflation-neutral real yield spread</td><td>Comparing {fmt_pct(fcf_yield, signed=False)} FCF yield directly to real Treasury yields</td></tr>
-    </tbody>
-  </table></div>
-
-  <h2>IX. SEC EDGAR Filings &amp; Form 4 Insider Activity<em>Primary regulatory filings retrieved via Fincept sec_data.py.</em></h2>
-  {sec_rows_html or '<p>No SEC EDGAR filings retrieved (foreign issuers file 20-F / 6-K or non-US exchange disclosures).</p>'}
-  {ins_rows_html}
-
-  <h2>X. Everything That Happened — News, Wire &amp; Memoria Letters<em>Unified timeline combining Fincept ticker news [F], Memoria Proton Mail letters [M], and Energy Desk wire [S].</em></h2>
-  {news_rows_html or '<p>No recent news items logged for ' + esc(tk_u) + '.</p>'}
-
-  <h2>XI. Corrections, What to Watch &amp; Falsification Criteria<em>Data-integrity checks and testable conditions that strengthen or weaken the thesis.</em></h2>
-  <h3>Data-Integrity &amp; Model Caveats</h3>
-  <ul class="clean">{''.join(f'<li>{esc(c)}</li>' for c in caveats)}</ul>
-  <h3>Key Catalysts &amp; Levels to Watch</h3>
-  <ol class="items">{''.join(f'<li>{w}</li>' for w in watch_items)}</ol>
+  <h2>XI. What Would Break This &amp; Ratios Worth Running Next<em>Checkable falsification triggers and highest-ROI follow-up ratios for {esc(sub['label'])}.</em></h2>
   <div class="optio">
-    <h3>Falsification (Stated So It Can Be Checked Later)</h3>
-    <p>The constructive case for <strong>{esc(tk_u)}</strong> weakens if operating margins ({fmt_pct(op_m, is_ratio=True, signed=False)}) or FCF generation ({fmt_money(fcf_ps)}/sh) deteriorate in real terms, if {esc(tk_u)} loses relative ground in Gold/WTI terms, or if upcoming earnings ({esc(fmt_date(next_earn))}) break the beat streak ({beats}/{len(recent_earn)}). It strengthens if real-terms cash flow expands alongside multiple discipline relative to the peer median ({fmt_x(med_ev)} EV/EBITDA). <em>Research dossier for the author — not investment advice.</em></p>
+    <h3>Checkable Falsification Criteria — {esc(tk_u)}</h3>
+    <ul class="clean">{"".join(f'<li>{x}</li>' for x in break_items)}</ul>
   </div>
+  <h3>Ratios Worth Running Next (Ordered by Analytical ROI)</h3>
+  <div class="bm-table-wrap"><table>
+    <thead><tr><th>Ratio</th><th>What It Isolates</th></tr></thead>
+    <tbody>{next_ratios_rows}</tbody>
+  </table></div>
+  <p class="cap"><b>Charting Mechanics Note:</b> Plot multi-year ratio series on a <em>log scale</em>; when comparing price against a commodity or index, rebase both to <em>100 on a single y-axis</em> (never dual y-axes); compute quarterly deflators as <em>simple averages of monthly BLS/FRED prints</em>; always keep nominal alongside deflated figures.</p>
 
-  <p class="fin">✠</p>
+  <h2>XII. Method, Caveats &amp; Source Provenance<em>Complete audit trail of Fincept scripts, SEC EDGAR identifiers, FRED/BLS series vintages, and research boundaries.</em></h2>
+  <p class="cap"><b>Fincept Terminal Modules Executed:</b> <code>yfinance_data.py</code> (company_profile, info, financial_ratios, financials [annual/quarterly/TTM], news, historical_period, batch_quotes), <code>equity_research_data.py</code> (events, peers_suggest, peers_compare, risk_free), <code>sec_data.py</code> (company_filings, insider_trading), <code>sec_xbrl_data.py</code> (facts), <code>Analytics/financial_analysis_cli.py</code> (analyze_quality, analyze_comprehensive), <code>quantstats_analysis.py</code> (3Y risk &amp; capture vs. SPY &amp; {esc(etf_tk)}), plus Fincept C++ parity valuation/forensic scoring (<code>EquityValuationModels.cpp</code>).<br>
+  <b>Deflators &amp; Benchmarks:</b> <code>CPIAUCSL</code>, <code>M2SL</code>, <code>{esc(ppi_sid)}</code>{', <code>PCU21112111</code>' if sub['key']=='refining' else ''} (FRED/BLS vintage {esc(macro_vintage)}).<br>
+  <b>Editorial Standard:</b> Analytical research dossier and arithmetic cross-check only — not investment advice, a buy/sell recommendation, or a price target. All figures derived directly from cited sources without fabrication.</p>
+
+  <div class="fin">✠</div>
 </main>
 <script>
-(() => {{
-  const btn = document.getElementById('theme-btn');
-  const eq = document.getElementById('epi-q');
-  const apply = (mode) => {{
-    document.documentElement.dataset.theme = mode;
-    btn.textContent = mode === 'nocturne' ? 'Mensura' : 'Nocturne';
-    eq.innerHTML = mode === 'nocturne'
-      ? 'Signum magnum apparuit in caelo: mulier amicta sole, et luna sub pedibus eius.<span>Apoc. xii. 1</span>'
-      : 'Sed omnia in mensura, et numero, et pondere disposuisti.<span>Sap. xi. 21</span>';
-    try {{ localStorage.setItem('energy_desk_theme', mode); }} catch (_) {{}}
-  }};
-  try {{ apply(localStorage.getItem('energy_desk_theme') || 'mensura'); }} catch (_) {{}}
-  btn.addEventListener('click', () => apply(document.documentElement.dataset.theme === 'nocturne' ? 'mensura' : 'nocturne'));
+(function(){{
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-btn');
+  var saved = null;
+  try {{ saved = localStorage.getItem('mensura-theme'); }} catch(e) {{}}
+  function apply(t){{
+    root.setAttribute('data-theme', t);
+    if(btn) btn.textContent = (t === 'nocturne') ? 'Mensura' : 'Nocturne';
+    try {{ localStorage.setItem('mensura-theme', t); }} catch(e) {{}}
+  }}
+  apply(saved || 'mensura');
+  if(btn) btn.addEventListener('click', function(){{
+    apply(root.getAttribute('data-theme') === 'nocturne' ? 'mensura' : 'nocturne');
+  }});
 }})();
 </script>
 </body>
 </html>
 """
+
     meta = {
         "ticker": tk_u,
         "name": company_name,
+        "subsector": sub["label"],
         "date": today_str,
         "price": px,
-        "bars_count": len(bars),
-        "peers_count": len(peers_list),
-        "sec_count": len(sec_filings),
-        "news_count": len(unified_news),
-        "memoria_count": len(memoria_hits),
-        "has_pattern_chart": bool(pat_svg_inline),
-        "has_tri_peak": bool(tp_svg),
+        "price_date": px_date,
+        "market_cap": mcap,
+        "pe": pe_ttm,
+        "ev_ebitda": ev_ebitda,
+        "altman_z": altman.get("z"),
+        "piotroski_f": piotroski.get("score") if piotroski.get("ok") else None,
+        "beneish_m": beneish.get("m") if beneish.get("ok") else None,
+        "ppi_series": ppi_sid,
+        "html_rel": f"data/briefs/html/{safe_tk}.html",
+        "data_rel": f"data/briefs/data/{safe_tk}.json",
+        "style": "mensura-seeking-alpha",
+        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     return html_doc, meta
 
 
+def rebuild_briefs_index(html_dir: Path) -> Dict[str, Any]:
+    entries: List[Dict[str, Any]] = []
+    idx_path = REPO_ROOT / "data" / "briefs" / "index.json"
+    prev = load_json_safe(idx_path, {})
+    prev_map = {str(x.get("ticker", "")).upper(): x for x in (prev.get("briefs") or []) if isinstance(x, dict)}
+    for hp in sorted(html_dir.glob("*.html")):
+        tk = hp.stem.replace("_", ":").upper()
+        info = prev_map.get(tk, {})
+        entries.append({
+            "ticker": tk,
+            "name": info.get("name") or tk,
+            "subsector": info.get("subsector") or "",
+            "date": info.get("date") or datetime.fromtimestamp(hp.stat().st_mtime).strftime("%Y-%m-%d"),
+            "price": info.get("price"),
+            "pe": info.get("pe"),
+            "ev_ebitda": info.get("ev_ebitda"),
+            "piotroski_f": info.get("piotroski_f"),
+            "html": f"data/briefs/html/{hp.name}",
+            "style": info.get("style") or "mensura-seeking-alpha",
+        })
+    doc = {"updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "count": len(entries), "briefs": entries}
+    idx_path.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+    return doc
+
+
 def main() -> int:
-    p = argparse.ArgumentParser(description="Render Mensura-styled comprehensive stock briefs.")
-    p.add_argument("--tickers", nargs="+", required=True, help="Ticker(s), space or comma separated")
-    p.add_argument("--out-dir", default="data/briefs/html", help="Output directory relative to repo root")
+    p = argparse.ArgumentParser(description="Render Mensura × Seeking Alpha HTML stock dossiers from Fincept + Tabula + SEC + FRED.")
+    p.add_argument("--tickers", nargs="+", help="One or more tickers")
+    p.add_argument("--all", action="store_true", help="Render all tickers that have data/briefs/data/<TK>.json")
     args = p.parse_args()
 
-    tickers: List[str] = []
-    for chunk in args.tickers:
-        for tk in chunk.split(","):
-            if tk.strip():
-                tickers.append(tk.strip().upper())
+    data_dir = REPO_ROOT / "data" / "briefs" / "data"
+    html_dir = REPO_ROOT / "data" / "briefs" / "html"
+    html_dir.mkdir(parents=True, exist_ok=True)
 
-    out_dir = REPO_ROOT / args.out_dir
-    out_dir.mkdir(parents=True, exist_ok=True)
+    tickers: List[str] = []
+    if args.tickers:
+        for chunk in args.tickers:
+            for tk in chunk.split(","):
+                if tk.strip():
+                    tickers.append(tk.strip().upper())
+    elif args.all:
+        tickers = sorted(fp.stem.replace("_", ":").upper() for fp in data_dir.glob("*.json"))
+    else:
+        p.error("Provide --tickers <TK ...> or --all")
+
+    macro_doc = load_json_safe(REPO_ROOT / "data" / "fincept" / "macro_deflators.json", {})
+    if not macro_doc:
+        macro_doc = get_macro_deflators(force_refresh=False)
+
+    idx_path = REPO_ROOT / "data" / "briefs" / "index.json"
+    idx_doc = load_json_safe(idx_path, {"briefs": []})
+    by_tk = {str(x.get("ticker", "")).upper(): x for x in (idx_doc.get("briefs") or []) if isinstance(x, dict)}
+
     total = len(tickers)
-    for idx, tk in enumerate(tickers, 1):
-        html_doc, meta = render_brief_html(tk)
-        safe_tk = tk.replace(":", "_")
-        out_path = out_dir / f"{safe_tk}.html"
-        out_path.write_text(html_doc, encoding="utf-8")
-        filled = int(20 * idx / max(1, total))
+    for i, tk in enumerate(tickers, 1):
+        filled = int(20 * i / max(1, total))
         bar = "█" * filled + "░" * (20 - filled)
-        print(
-            f"[{bar}] {idx}/{total} {tk:<6s} -> {out_path.relative_to(REPO_ROOT)} "
-            f"(bars={meta['bars_count']} peers={meta['peers_count']} sec={meta['sec_count']} news={meta['news_count']} memoria={meta['memoria_count']})",
-            flush=True,
-        )
+        print(f"[{bar}] {i}/{total} Rendering Mensura × SA dossier for {tk} ...", flush=True)
+        html_text, meta = render_brief_html(tk, macro_doc=macro_doc)
+        safe_tk = tk.replace(":", "_")
+        out_html = html_dir / f"{safe_tk}.html"
+        out_html.write_text(html_text, encoding="utf-8")
+        by_tk[tk] = {
+            "ticker": tk,
+            "name": meta["name"],
+            "subsector": meta["subsector"],
+            "date": meta["date"],
+            "price": meta["price"],
+            "pe": meta["pe"],
+            "ev_ebitda": meta["ev_ebitda"],
+            "piotroski_f": meta["piotroski_f"],
+            "html": meta["html_rel"],
+            "style": meta["style"],
+        }
+        print(f"  -> {out_html.relative_to(REPO_ROOT)} ({len(html_text):,} bytes, subsector={meta['subsector']}, PPI={meta['ppi_series']})")
+
+    idx_out = {
+        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "count": len(by_tk),
+        "briefs": sorted(by_tk.values(), key=lambda x: x["ticker"]),
+    }
+    idx_path.write_text(json.dumps(idx_out, indent=2) + "\n", encoding="utf-8")
+    rebuild_briefs_index(html_dir)
     return 0
 
 

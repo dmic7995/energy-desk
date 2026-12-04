@@ -90,6 +90,7 @@ def run_fincept_script(
     args: List[str],
     timeout: int = 45,
     scripts_dir: Optional[Path] = None,
+    stdin_text: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Execute a Fincept script and return {'ok': bool, 'data': ..., 'error': ..., 'script': ...}."""
     sdir = scripts_dir or find_scripts_dir()
@@ -119,6 +120,7 @@ def run_fincept_script(
     try:
         proc = subprocess.run(
             cmd,
+            input=stdin_text,
             capture_output=True,
             text=True,
             timeout=timeout,
