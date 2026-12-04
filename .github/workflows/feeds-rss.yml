@@ -19,3 +19,9 @@ jobs:
         run: pip install feedparser
       - name: Pull RSS
         run: python pipeline/feeds.py
+      - name: Commit if changed
+        run: |
+          git config user.name "energy-desk-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add work/ data/_ready/rss/ || true
+          git diff --cached --quiet || (git commit -m "data(rss): energy wire pull [skip ci]" && git push) || true

@@ -54,16 +54,34 @@ def load_json_safe(path, default):
     return default
 
 
+def load_latest_rss():
+    if not os.path.isdir("work"):
+        return []
+    rss_files = sorted(
+        (fn for fn in os.listdir("work") if fn.startswith("rss_") and fn.endswith(".json")),
+        reverse=True,
+    )
+    for fn in rss_files:
+        payload = load_json_safe(os.path.join("work", fn), {})
+        items = payload.get("items") if isinstance(payload, dict) else None
+        if isinstance(items, list) and items:
+            return items
+    return []
+
+
 def main():
     summary = load_json_safe("data/summary.json", {})
     stocks = load_json_safe("data/stocks.json", {})
+    live_quotes = load_json_safe("data/live/quotes.json", {})
     feed = load_json_safe("data/news/feed.json", [])
+    if not feed:
+        feed = load_latest_rss()
     coverage = load_json_safe("data/coverage/coverage.json", [])
     queue = load_json_safe("data/coverage/queue.json", {"tickers": [], "names": {}})
 
     os.makedirs("exports/breve", exist_ok=True)
     with open("exports/breve/markets.json", "w", encoding="utf-8") as f:
-        json.dump({"summary": summary, "stocks": stocks}, f, indent=2, ensure_ascii=False)
+        json.dump({"summary": summary, "stocks": stocks, "live": live_quotes}, f, indent=2, ensure_ascii=False)
     with open("exports/breve/wire_since.json", "w", encoding="utf-8") as f:
         json.dump(feed[:100], f, indent=2, ensure_ascii=False)
 

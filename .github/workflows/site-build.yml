@@ -1,7 +1,7 @@
 name: W10 Site Build
 on:
   workflow_run:
-    workflows: ['W2 Prices Evening', 'W5 News Triage (Gemini)']
+    workflows: ['W2 Prices Evening', 'W4 RSS Feeds Pull']
     types: [completed]
   workflow_dispatch:
 permissions:

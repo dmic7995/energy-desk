@@ -15,14 +15,12 @@ jobs:
         with:
           python-version: "3.12"
       - name: Timezone gate (07:00-17:30 ET)
+        if: github.event_name == 'schedule'
         run: python pipeline/tz_gate.py --between 07:00-17:30 --tz America/New_York
       - name: Fetch live quotes
         run: |
-          if [ -f pipeline/mercatus.py ]; then
-            python pipeline/mercatus.py live --stocks data/stocks.json data/lists/*.json --json data/live/quotes.json
-          else
-            echo "Awaiting pipeline/mercatus.py export from Tabula Mercatuum"
-          fi
+          mkdir -p data/live
+          python pipeline/mercatus.py live --stocks data/stocks.json data/lists/*.json --json data/live/quotes.json
       - name: Commit if changed
         run: |
           git config user.name "energy-desk-bot"
