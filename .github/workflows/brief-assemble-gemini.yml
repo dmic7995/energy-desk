@@ -20,16 +20,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: Sparse-checkout Fincept Terminal scripts
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/Fincept-Corporation/FinceptTerminal.git .fincept_scripts
+          git -C .fincept_scripts sparse-checkout set fincept-qt/scripts
+      - name: Pull corporate info, SEC filings, peers, and news from Fincept
+        env:
+          FINCEPT_SCRIPTS_DIR: ${{ github.workspace }}/.fincept_scripts/fincept-qt/scripts
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          python pipeline/fincept_brief_prep.py --tickers "${{ github.event.inputs.ticker }}"
       - name: Synthesize color-coded Mercatuum pattern charts for brief
         run: |
           python pipeline/pattern_charts.py --tickers "${{ github.event.inputs.ticker }}"
-      - name: Assemble First Draft
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: echo "Run Gemini brief draft using runbooks/gemini/brief_draft.md and runbooks/gemini/pattern_charts.md"
-      - name: Commit pattern charts and manifest
+      - name: Commit Fincept brief data and pattern charts
         run: |
           git config user.name "energy-desk-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/briefs/charts/ data/briefs/pattern_charts.json
-          git diff --cached --quiet || (git commit -m "data(briefs): add color-coded Mercatuum pattern chart for ${{ github.event.inputs.ticker }}" && git push)
+          git add data/briefs/data/ data/briefs/charts/ data/briefs/pattern_charts.json data/_ready/fincept-brief-prep/ || true
+          git diff --cached --quiet || (git commit -m "data(briefs): Fincept fundamentals/news + pattern chart for ${{ github.event.inputs.ticker }}" && git push) || true

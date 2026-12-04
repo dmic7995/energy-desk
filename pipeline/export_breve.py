@@ -76,6 +76,24 @@ def main():
     feed = load_json_safe("data/news/feed.json", [])
     if not feed:
         feed = load_latest_rss()
+    fincept_news_doc = load_json_safe("data/news/fincept_news.json", {})
+    fincept_news = fincept_news_doc.get("items") if isinstance(fincept_news_doc, dict) else []
+    fincept_corp_doc = load_json_safe("data/fincept/corporate_snapshot.json", {})
+    fincept_corp = (fincept_corp_doc.get("stocks") or {}) if isinstance(fincept_corp_doc, dict) else {}
+
+    # Additively merge existing wire/RSS with Fincept corporate & energy news
+    combined_wire = []
+    seen_wire = set()
+    for row in list(feed or []) + list(fincept_news or []):
+        if not isinstance(row, dict):
+            continue
+        k = row.get("url") or row.get("link") or row.get("title")
+        if k and k in seen_wire:
+            continue
+        if k:
+            seen_wire.add(k)
+        combined_wire.append(row)
+
     coverage = load_json_safe("data/coverage/coverage.json", [])
     queue = load_json_safe("data/coverage/queue.json", {"tickers": [], "names": {}})
 
@@ -83,7 +101,10 @@ def main():
     with open("exports/breve/markets.json", "w", encoding="utf-8") as f:
         json.dump({"summary": summary, "stocks": stocks, "live": live_quotes}, f, indent=2, ensure_ascii=False)
     with open("exports/breve/wire_since.json", "w", encoding="utf-8") as f:
-        json.dump(feed[:100], f, indent=2, ensure_ascii=False)
+        json.dump(combined_wire[:150], f, indent=2, ensure_ascii=False)
+    if fincept_corp_doc:
+        with open("exports/breve/fincept_corporate.json", "w", encoding="utf-8") as f:
+            json.dump(fincept_corp_doc, f, indent=2, ensure_ascii=False)
 
     # Build public-safe desk_stocks.json for Breve Matutinum news-to-desk linking
     series_map = (summary.get("series") or {}) if isinstance(summary, dict) else {}
@@ -158,6 +179,7 @@ def main():
         div_gold = round(float(close_px) / gold_close, 4) if (isinstance(close_px, (int, float)) and gold_close) else None
         slug = tk.replace(":", "_").lower()
 
+        fc_row = fincept_corp.get(tk) if isinstance(fincept_corp.get(tk), dict) else {}
         desk_entries[tk] = {
             "ticker": tk,
             "name": meta["name"],
@@ -167,6 +189,16 @@ def main():
             "chg_1d_pct": s_val.get("chg_pct") if s_val else None,
             "chg_mtd_pct": (s_val.get("mtd") or {}).get("chg_pct") if s_val else None,
             "div_gold": div_gold,
+            "fincept": {
+                "pe_trailing": fc_row.get("pe_trailing"),
+                "pe_forward": fc_row.get("pe_forward"),
+                "ev_ebitda": fc_row.get("ev_ebitda"),
+                "pb": fc_row.get("pb"),
+                "dividend_yield": fc_row.get("dividend_yield"),
+                "market_cap": fc_row.get("market_cap"),
+                "roe": fc_row.get("roe"),
+                "next_earnings": fc_row.get("next_earnings"),
+            } if fc_row else None,
             "brief_pdf": pdf_by_tk.get(tk),
             "writeup_md": writeup_by_tk.get(tk),
             "repo_brief_url": f"https://github.com/{REPO_OWNER}/{REPO_NAME}/tree/main/data/briefs/pdf",
@@ -200,8 +232,9 @@ def main():
             "exports/breve/markets.json",
             "exports/breve/wire_since.json",
             "exports/breve/desk_stocks.json",
+            "exports/breve/fincept_corporate.json",
         ],
-        "rows": {"wire": min(len(feed), 100), "desk_stocks": len(desk_entries)},
+        "rows": {"wire": min(len(combined_wire), 150), "desk_stocks": len(desk_entries), "fincept_stocks": len(fincept_corp)},
         "unreachable": [],
         "notes": "",
     }

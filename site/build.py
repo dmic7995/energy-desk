@@ -22,7 +22,10 @@ PUBLIC_DATA_ALLOWLIST = [
     "data/coverage/coverage.json",
     "data/coverage/queue.json",
     "data/news/feed.json",
+    "data/news/fincept_news.json",
     "data/news/developments.json",
+    "data/fincept/corporate_snapshot.json",
+    "data/fincept/eia_petroleum.json",
     "data/recon/recon.json",
     "data/recon/cashflow.json",
     "data/undercovered/history.json",
@@ -33,6 +36,7 @@ PUBLIC_DIR_ALLOWLIST = [
     "data/bars",
     "data/intraday",  # present in Actions cache / local builds when rebuilt nightly
     "data/briefs/pdf",
+    "data/briefs/data",
 ]
 
 

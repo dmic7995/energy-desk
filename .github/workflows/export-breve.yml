@@ -18,17 +18,25 @@ jobs:
         if: github.event_name == 'schedule'
         run: python pipeline/tz_gate.py --at 08:02 --tz America/New_York --window 15
       - name: Install deps
-        run: pip install feedparser
-      - name: Refresh pre-market quotes and RSS feeds
+        run: pip install -r requirements.txt
+      - name: Sparse-checkout Fincept Terminal scripts
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/Fincept-Corporation/FinceptTerminal.git .fincept_scripts
+          git -C .fincept_scripts sparse-checkout set fincept-qt/scripts
+      - name: Refresh pre-market quotes, RSS feeds, and Fincept corporate/news data
+        env:
+          FINCEPT_SCRIPTS_DIR: ${{ github.workspace }}/.fincept_scripts/fincept-qt/scripts
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
         run: |
           mkdir -p data/live
           python pipeline/mercatus.py live --stocks data/stocks.json data/lists/*.json --json data/live/quotes.json || true
           python pipeline/feeds.py || true
+          python pipeline/fincept_tabula_sync.py || true
       - name: Export for Breve Matutinum
         run: python pipeline/export_breve.py
       - name: Commit
         run: |
           git config user.name "energy-desk-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/live/ work/ exports/breve/ data/_ready/ || true
-          git diff --cached --quiet || (git commit -m "data(breve): daily 08:02 ET export" && git push) || true
+          git add data/live/ data/fincept/ data/news/fincept_news.json work/ exports/breve/ data/_ready/ || true
+          git diff --cached --quiet || (git commit -m "data(breve): daily 08:02 ET export + Fincept corporate/news" && git push) || true
