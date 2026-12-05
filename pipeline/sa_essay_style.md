@@ -1,55 +1,70 @@
-# Seeking Alpha Analytical Essay Style Specification (M&T Research Group)
+# Seeking Alpha Article Architecture Specification (Daniel Michael / M&T Research Group)
 
-Distilled directly from Daniel Michael's published Seeking Alpha energy essays & research packs (Cheniere Energy, Range Resources, Phillips 66, Frontline PLC). Every automated Opus 5.5 essay in `data/briefs/opus_reviews/<SAFE_TK>.md` MUST follow this exact architecture, voice, and evidentiary discipline.
+Distilled directly from Daniel Michael's published Seeking Alpha articles in `/Users/danielmichael/Desktop/Articles/Published Articles` (e.g., Frontline PLC, Phillips 66, Range Resources, Cheniere Energy, Amplify Energy). Every brief in `data/briefs/opus_reviews/<SAFE_TK>.md` MUST follow this exact section-by-section and paragraph-by-paragraph blueprint.
 
-## 1. Voice & Prose Discipline
-- **Spare, intellectually honest analytical prose.** Short, declarative thesis sentences backed immediately by hard accounting, filing, or commodity numbers.
-- **Signature cadence:** Lead with the central tension or divergence — e.g., *"The company held up and the commodity did not."*, *"Moving the gas cost more than finding, drilling and depreciating it combined."*, *"A share price is a numerator looking for a denominator."*, *"The arithmetic is right and the economics are nonsense; both belong in the footnote."*
-- **Zero hype, zero filler.** Ban marketing adjectives (*"pristine"*, *"blockbuster"*, *"game-changer"*, *"unstoppable"*, *"hidden gem"*, *"attractive entry"*). Let the numbers carry the conviction.
-- **Honest caveats up front, never buried.** Explicitly flag when an industry PPI mismatches the company's actual commodity mix (e.g., an oil-weighted extraction PPI applied to a gas-weighted producer, or a container-heavy freight PPI applied to crude tankers), when 2020 pandemic troughs create a deflator artifact, when low beta distorts CAPM DCF, when foreign/CAD reporting introduces FX translation noise, or when thin analyst coverage skews consensus.
-- **Non-negotiable desk boundary:** **NO buy/sell/hold recommendations and NO author price targets.** Cite sell-side consensus targets or Gold-matrix arithmetic identities ONLY as attributed third-party consensus or arithmetic ratios (`Ratio × Gold Spot`), never as investment advice.
-- **Zero fabrication:** Every single dollar amount, percentage, multiple, date, ratio, score, and filing reference MUST come directly from `data/briefs/summaries/<SAFE_TK>.json` (or `data/briefs/data/<SAFE_TK>.json`). If a figure is missing or `null`, state plainly that it is not available in the dataset rather than estimating.
+## Voice & Evidentiary Rules
+- **Authoritative, crisp, unadorned analytical prose.** Short declarative framing sentences backed immediately by hard accounting, filing, ratio, and commodity numbers.
+- **Zero fluff, zero fabrication:** Every single dollar amount, percentage, date, multiple, ratio, scenario figure, and SEC filing/event MUST come directly from `data/briefs/summaries/<SAFE_TK>.json` (or `data/briefs/data/<SAFE_TK>.json`). If a specific year's project disclosure is sparse in the dataset, report the verified financial/capital/filing milestones for that year plainly rather than inventing projects.
+- **Strict accounting honesty:** Always separate actual returns to equity holders (dividends + buybacks) from creditor debt paydown; always flag subsector PPI-fit caveats (e.g., container-heavy freight PPI vs. crude tankers, oil-heavy extraction PPI vs. gas producers) and any 2020 COVID deflator artifacts; always flag low-beta CAPM distortion or FX/IFRS currency mismatches.
 
-## 2. Exact 7-Section Essay Structure (Target: 750–1,050 words per ticker)
-
-Use this exact markdown outline (so `render_mensura_brief.py` converts it cleanly into Mensura print typography):
+## Exact 4-Section, Paragraph-by-Paragraph Blueprint
 
 ```markdown
-# <Company Name> (<TICKER>): <Sharp Analytical Tension Headline — No Buy/Sell Language>
+# <Company Name> (<TICKER>): <Editorial Headline Capturing the Core Thesis>
 
-*<One-sentence standfirst framing the core divergence between nominal tape/earnings and real asset or operating reality.>*
+*<One-sentence italic standfirst summarizing the company's operational trajectory and market setup.>*
 
-## The Short Version
+## <Company Name> (<TICKER>):
 
-<One punchy 12–20 word summary sentence setting up the verdict.>
+[Paragraph 1 — Corporate Introduction]
+Introduce the company: headquarters, listing/exchange, core subsector, exact assets/fleet/basins/segments/services owned and operated, how it generates revenue (spot vs. contracted/fee-based exposure), and its structural cost profile.
 
-- **Tape & Real Value:** Spot price, 1Y nominal vs. real (CPI) return, market cap, and hard-asset anchor (`TK ÷ Gold` oz and/or `TK ÷ Silver` / `TK ÷ WTI`).
-- **Operations & Capital Reality:** Latest FY OCF, CapEx, FCF, and actual equity returns (buybacks + dividends) strictly separated from creditor debt paydown.
-- **Dual-Deflator Verdict:** What happens to revenue (NAICS PPI-deflated) and EPS (`CPIAUCSL`-deflated) once price-level noise is stripped out — including ordinal rank shifts or CV compression.
-- **Valuation & Forensics:** Exact multiples vs. peer medians, Fincept FCFE DCF (flagging low-beta CAPM distortion if present), Piotroski F / Altman Z / Beneish M posture.
-- **The Falsification Line:** The single concrete price level, hard-asset ratio floor, or operating trigger that breaks the constructive case.
+[Paragraph 2 — 2026 Projects, Filings & Developments]
+Detail concrete 2026 operational projects, capex programs, acquisitions/divestitures, balance-sheet actions, SEC filings/events, and recent corporate news from the verified dataset.
 
-## Corporate Footprint & Where Every Dollar of Revenue Went
+[Paragraph 3 — 2025 Projects & Execution]
+Detail 2025 operational and financial execution: FY2025 revenue, capex deployed, FCF generation, debt issuance/retirement, asset or fleet moves, and shareholder returns (strictly distinguishing buybacks/dividends from debt reduction).
 
-One crisp paragraph explaining what the business actually owns, produces, refines, ships, or services (assets, geographic footprint, contract vs. spot exposure — grounded in `profile.description` and subsector). One crisp paragraph reading the income-statement cost anatomy (`Where Every Dollar of Revenue Went`): identify the dominant claim on the top line (% of revenue), gross/operating/net margins, and how operating leverage behaves when the underlying commodity swings.
+[Paragraph 4 — 2024 Projects & Foundation]
+Detail 2024 operational and financial baseline: FY2024 revenue, capex, FCF, balance-sheet posture, share count evolution, and how 2024 set up the 2025–2026 trajectory.
 
-## What Management Did With the Money
+[Paragraph 5 — Thesis Summary]
+One tight thesis paragraph summarizing expectations across BOTH fundamentals (real/deflated earnings power, margins, capital discipline, valuation) and technicals (nominal chart structure + benchmark ETF/peer & hard-asset ratio setups).
 
-One tight paragraph auditing the balance sheet and multi-year capital allocation (`OCF`, `CapEx`, `FCF`, `cash`, `total_debt`, `net_debt`, share count expansion or shrink). Strictly separate genuine returns to equity holders (dividends + buybacks, with shareholder yield if computable) from debt reduction (creditor return — explicitly note it is good for solvency but not an equity return).
+## Financials
 
-## Inflation Stripped Out: The Dual-Deflator Real-Value Audit
+{{CHART:SANKEY}}
 
-One to two crisp paragraphs walking through the dual-deflator audit: how nominal revenue compares to NAICS PPI-deflated revenue (cite exact series code, latest quarter ordinal rank shift `nominal #X → real #Y`, and CV compression ratio if present) and how nominal EPS compares to `CPIAUCSL`-deflated real EPS (remembering that deflating per-share figures mixes price level with share-count change, so real revenue carries the operating argument and real EPS is corroboration). Include one explicit **honest deflator-fit caveat** specific to this issuer's commodity mix or any 2020 artifact zone.
+[Paragraph 1 — Latest Earnings Release & Where Every Dollar Went]
+Analyze the latest earnings release (latest quarter & trailing/annual breakdown) and walk directly through the Sankey revenue waterfall showing where every dollar went: core revenue vs. cost of revenue / operating expenses (identifying the single dominant % claim on the top line), D&A, interest, tax, net income/margin, and cash flow conversion (OCF, CapEx, FCF).
 
-## Technical Structure & Hard-Asset Ratios
+{{CHART:DEFLATOR}}
 
-One to two crisp paragraphs reading the nominal trend (50/200-DMA, Ichimoku cloud position, RSI(14), 52-week range, classical/fractal structure) alongside the hard-asset ratio lens (`TK ÷ Gold` 1Y change, floor, median, breakout trigger, and Gold-scenario arithmetic implied nominal prices at spot/$4,500/$5,000; plus `TK ÷ Silver` for refiners or `TK ÷ WTI`/`HH` & `TK ÷ Sector ETF` / `TK ÷ Primary Peer`). Explicitly answer the two-lens test: do the price-based real-value lens (`TK ÷ Gold`) and the fundamentals-based real-value lens (PPI-deflated revenue) point in the same direction, or is one running ahead of the other?
+[Paragraph 2 — Quarterly Earnings in Nominal vs. Inflation-Adjusted Bases]
+Place the quarterly earnings in nominal AND inflation-adjusted context using the Dual-Deflator Audit: deflate revenue by the assigned NAICS industry PPI (`ppi_series`), citing exact ordinal rank shifts (`nominal #X -> real #Y`) and CV volatility compression, and deflate EPS strictly by `CPIAUCSL` for purchasing power (noting share-count mixing). Include an explicit, honest deflator-fit caveat for this specific business and note any 2020 artifact zone.
 
-## What Everyone Else Expects vs. Intrinsic Reality
+## Technical Analysis
 
-One crisp paragraph contrasting sell-side expectations (analyst count, consensus rating, target range vs. spot, recent earnings surprise streak, short interest) against the peer valuation matrix (`P/E`, `EV/EBITDA`, `P/B` vs. peer medians) and Fincept's intrinsic/forensic models (`FCFE DCF`, normalized-beta DCF if flagged, `Piotroski F`, `Altman Z`, `Beneish M`). Name the exact variable the two camps disagree on. Include a brief nod to Seeking Alpha Undercovered persistence (appearances, streak, $65 payout tier) if present in the summary JSON.
+{{CHART:NOMINAL_TA}}
 
-## What to Watch, Falsification Criteria & What Broke Along the Way
+[Paragraph 1 — Nominal Price Chart, Technicals & Pattern Price Projections]
+Analyze the nominal daily/weekly price chart: current price vs. 52-week range, 50-DMA, 200-DMA, Ichimoku Cloud posture, RSI(14), MACD, and any detected Tri-Peak Fractal or Mercatuum classical patterns (channels, cup-and-handle, inverse H&S, breakouts). State clear nominal support/invalidation levels and measured price projections derived from the chart structure.
 
-3–4 concise numbered items (`1.`, `2.`, `3.`, `4.`) stating checkable **falsification conditions** (specific technical level, hard-asset ratio floor, next earnings/FCF hurdle, commodity/margin trigger) followed by one short paragraph stating what would *strengthen* the case and a 2-sentence **Data Integrity Note** ("what broke along the way": SEC XBRL vs. vendor variances, FX/IFRS caveats, low-beta CAPM distortion, or thin coverage).
+{{CHART:ETF_PEER_RATIO}}
+
+[Paragraph 2 — Stock-to-ETF / Benchmark Corp Ratio Chart & Nominal Scenario Comparison]
+Analyze the Stock ÷ Sector ETF (`etf_tk`) and/or Stock ÷ Primary Peer (`peer_tk`) log-scaled ratio chart: 1Y trend, correlation, 1Y floor, median, current spot ratio, and 1Y breakout high. Using the pre-computed `etf_scenario_matrix` (and `peer_scenario_matrix` if present) in the summary JSON, calculate and state the implied nominal stock prices across clean benchmark price scenarios (below, near, and above spot).
+
+{{CHART:HARD_ASSET_RATIO}}
+
+[Paragraph 3 — Stock-to-Hard-Asset Ratio Chart & Dynamic 100 / 500 Nominal Price Comparison]
+Analyze the Stock ÷ Gold (and Stock ÷ Silver for refiners, or Stock ÷ WTI/Henry Hub) log-scaled ratio chart: 1Y floor, median, spot ratio, and 1Y breakout trigger. Using the pre-computed `gold_scenario_matrix` in the summary JSON — explicitly anchored to today's Gold spot, the **nearest hundred**, the **nearest multiple of $500 below spot**, and the **nearest multiple of $500 above spot** — present the exact nominal price comparison at key ratio boundaries (median and breakout high vs. floor).
+
+## Conclusions and Outlook
+
+[Paragraph 1 — Integrated Outlook & Measured Price Target / Target Range]
+Synthesize the 2024–2026 projects, real vs. nominal fundamentals (including Fincept FCFE DCF / normalized-beta cross-check, Piotroski F, Altman Z/Z'', and Beneish M), and technical/ratio architecture into a clear **outlook** (constructive, neutral/range-bound, or cautious) and a **measured price target or price target range** anchored explicitly to the nominal pattern projections, ETF/hard-asset ratio scenarios, and valuation bounds, alongside the exact technical/ratio invalidation line.
+
+[Paragraph 2 — Street & Analyst Cross-Check + Undercovered Context]
+Compare this outlook and price target range directly against Wall Street sell-side consensus (`recommendation_key`, analyst count, Street low/mean/high targets, recent earnings surprise streak, short interest) and peer multiples (`P/E`, `EV/EBITDA`, `P/B` vs. medians) — stating plainly whether Street analysts fall in line with or diverge from our expectations and why. Close with a concise note on Seeking Alpha Undercovered persistence (`undercovered_archive`, `$65` payout tier) and any data-integrity caveats from `audit_flags`.
 ```

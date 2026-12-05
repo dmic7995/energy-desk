@@ -1,46 +1,51 @@
 #!/usr/bin/env python3
-"""Multi-model, section-proportionate Seeking Alpha essay builder for Energy Desk.
+"""Multi-model, section-proportionate Seeking Alpha article builder for Energy Desk.
 
-Routes each section of the 7-section M&T Research Group / Seeking Alpha essay
-to the model family and effort tier proportionate to its analytical complexity,
-spreading load across BOTH quota pools (Gemini 4 Hydrogen/Carbon/Neon + Claude
-5.5 Sonnet/Opus) with automatic cross-pool failover if a 5-hour bucket depletes:
+Models every brief strictly after Daniel Michael's Seeking Alpha articles in
+~/Desktop/Articles/Published Articles, routing each section to the model family
+and effort tier proportionate to its analytical complexity across BOTH quota pools
+(Gemini 4 Hydrogen/Carbon/Neon + Claude 5.5 Sonnet/Opus) with automatic failover:
 
-  Stage 1 (Parallel):
-    - Part A [Low-Med effort — Descriptive & Accounting Fact-Mapping]:
-        ## Corporate Footprint & Where Every Dollar of Revenue Went
-        ## What Management Did With the Money
-        Primary: gemini-4-hydrogen-medium
+  Stage 1 (Parallel across 3 distinct model families):
+    - Part A [Low-Med effort — Corporate Intro + 2026/2025/2024 Project Chronology]:
+        4 paragraphs: Corporate Intro, 2026 Projects, 2025 Projects, 2024 Projects.
+        Primary:  gemini-4-hydrogen-medium
         Fallback: gemini-4-carbon-low -> claude-sonnet-5-5-low
 
-    - Part B [Med-High effort — Dual-Deflator Real Audit & Hard-Asset Ratios]:
-        ## Inflation Stripped Out: The Dual-Deflator Real-Value Audit
-        ## Technical Structure & Hard-Asset Ratios
-        Primary: gemini-4-carbon-high
+    - Part B [Med-High effort — Financials (Sankey + Nominal vs. Inflation-Adjusted)]:
+        2 paragraphs: P1 Latest Earnings & Where Every Dollar Went;
+                      P2 Nominal vs. Dual-Deflator (NAICS PPI + CPIAUCSL) Quarterly Context.
+        Primary:  gemini-4-carbon-medium
         Fallback: gemini-4-neon-medium -> claude-sonnet-5-5-medium
 
-    - Part C [Medium effort — Street Expectations, Peer Matrix & Forensics]:
-        ## What Everyone Else Expects vs. Intrinsic Reality
-        Primary: claude-sonnet-5-5-medium
-        Fallback: gemini-4-neon-medium -> gemini-4-carbon-medium
+    - Part C [Med-High effort — Technical Analysis (Nominal + ETF/Peer + Hard-Asset Scenarios)]:
+        3 paragraphs: P1 Nominal Chart, Technicals & Pattern Projections;
+                      P2 Stock-to-ETF / Peer Ratio Chart & Implied Nominal Scenarios;
+                      P3 Stock-to-Hard-Asset (Gold/Silver/WTI) Ratio & Nearest-100 / ±500 Nominal Comparison.
+        Primary:  claude-sonnet-5-5-medium
+        Fallback: gemini-4-neon-medium -> gemini-4-carbon-high
 
-  Stage 2 (Editorial Finisher — reads Parts A, B, C + summary JSON):
-    - Part D [Highest effort — Editorial Synthesis, Tension Framing & Falsification]:
-        # Headline + *Standfirst* + ## The Short Version   (_partD_head.md)
-        ## What to Watch, Falsification Criteria & What Broke Along the Way (_partD_tail.md)
-        Primary: claude-opus-5-5-medium
+  Stage 2 (Highest-effort editorial synthesizer — reads Parts A, B, C + summary JSON):
+    - Part D [Highest effort — Headline, Standfirst, Thesis Paragraph, Conclusions/Outlook,
+              Price Target Range & Wall Street Analyst Cross-Check]:
+        Writes:
+          _partD_head.md   (# Headline + *Standfirst*)
+          _partD_thesis.md (Paragraph 5 of Section 1 — Thesis Summary across fundamentals & technicals)
+          _partD_tail.md   (## Conclusions and Outlook — Outlook, Target Range, Street Cross-Check)
+        Primary:  claude-opus-5-5-medium
         Fallback: gemini-4-neon-high -> claude-sonnet-5-5-high
 
   Stage 3 (Deterministic Stitcher):
-    Assembles data/briefs/opus_reviews/<SAFE_TK>.md and writes per-section model
-    provenance to data/briefs/opus_reviews/<SAFE_TK>.meta.json.
+    Stitches all sections with inline {{CHART:...}} placements (Sankey, Dual-Deflator,
+    Nominal TA, ETF/Peer Ratio, Hard-Asset Ratio + Dynamic 100/500 Matrix) into
+    data/briefs/opus_reviews/<SAFE_TK>.md and writes per-section model provenance
+    into data/briefs/opus_reviews/<SAFE_TK>.meta.json.
 """
 from __future__ import annotations
 
 import argparse
 import concurrent.futures
 import json
-import os
 import re
 import subprocess
 import sys
@@ -55,10 +60,12 @@ PARTS_DIR = REPO / "data" / "briefs" / "parts"
 REVIEWS_DIR = REPO / "data" / "briefs" / "opus_reviews"
 SUMMARIES_DIR = REPO / "data" / "briefs" / "summaries"
 
+FORMAT_VERSION = "sa-v2-4section"
+
 MODEL_CHAINS: Dict[str, List[str]] = {
     "partA": ["gemini-4-hydrogen-medium", "gemini-4-carbon-low", "claude-sonnet-5-5-low"],
-    "partB": ["gemini-4-carbon-high", "gemini-4-neon-medium", "claude-sonnet-5-5-medium"],
-    "partC": ["claude-sonnet-5-5-medium", "gemini-4-neon-medium", "gemini-4-carbon-medium"],
+    "partB": ["gemini-4-carbon-medium", "gemini-4-neon-medium", "claude-sonnet-5-5-medium"],
+    "partC": ["claude-sonnet-5-5-medium", "gemini-4-neon-medium", "gemini-4-carbon-high"],
     "partD": ["claude-opus-5-5-medium", "gemini-4-neon-high", "claude-sonnet-5-5-high"],
 }
 
@@ -96,99 +103,98 @@ def build_prompt(part: str, tickers: List[str]) -> str:
     safe_list = ", ".join(safe_tk(t) for t in tickers)
     common_rules = (
         "You are running in /Users/danielmichael/energy-desk.\n"
-        "First read pipeline/sa_essay_style.md for the exact M&T Research Group / Seeking Alpha voice and rules:\n"
-        "- Spare, intellectually honest analytical prose; ZERO marketing adjectives, ZERO buy/sell/hold calls, ZERO author price targets.\n"
-        "- Cite ONLY exact verified numbers from data/briefs/summaries/<SAFE_TK>.json — never invent or extrapolate figures. If a figure is null/missing, say so plainly.\n"
+        "First read pipeline/sa_essay_style.md carefully for Daniel Michael's exact Seeking Alpha article structure and M&T Research Group voice.\n"
+        "Strict rules: cite ONLY exact verified numbers, filings, and events from data/briefs/summaries/<SAFE_TK>.json (and data/briefs/data/<SAFE_TK>.json if extra filing/news context helps). Never fabricate projects, dates, or figures; if a year's project disclosure is limited in the feed, anchor that year's paragraph in verified financial/capital/filing milestones from the JSON.\n"
     )
 
     if part == "partA":
         return (
             common_rules
-            + f"\nTask (Part A — Accounting & Footprint) for tickers: {tk_list} (file stems: {safe_list}).\n"
+            + f"\nTask (Part A — Corporate Intro & 2026/2025/2024 Chronology) for tickers: {tk_list} (file stems: {safe_list}).\n"
             "For EACH ticker:\n"
             "1. Read data/briefs/summaries/<SAFE_TK>.json.\n"
-            "2. Write ONLY these two markdown sections (~220–280 words total) to data/briefs/parts/<SAFE_TK>_partA.md:\n"
-            "   ## Corporate Footprint & Where Every Dollar of Revenue Went\n"
-            "   (2 crisp paragraphs: what assets/basins/vessels/services the business owns & spot-vs-contract posture; then exact income-statement cost anatomy identifying the dominant % claim on revenue, margins, and operating leverage.)\n"
-            "   ## What Management Did With the Money\n"
-            "   (1–2 tight paragraphs: OCF, CapEx, FCF, total debt vs. net debt vs. cash, share count expansion/shrink, and STRICT separation of actual equity returns [dividends + buybacks] from creditor debt paydown.)\n"
+            "2. Write EXACTLY four crisp paragraphs (~260–340 words total, NO headings, separated by blank lines) to data/briefs/parts/<SAFE_TK>_partA.md:\n"
+            "   - Paragraph 1 (Corporate Introduction): Headquarters, exchange, subsector, exact assets/fleet/basins/segments operated, revenue model (spot vs. fee/contract exposure), and cost structure.\n"
+            "   - Paragraph 2 (2026 Projects & Developments): Concrete 2026 operational/strategic developments, capex, filings/events, earnings headlines, or balance-sheet moves documented in the JSON.\n"
+            "   - Paragraph 3 (2025 Projects & Execution): FY2025 operational and financial execution — revenue, capex deployed, FCF, debt changes, and equity returns (strictly separating buybacks/dividends from debt reduction).\n"
+            "   - Paragraph 4 (2024 Projects & Foundation): FY2024 operational and financial baseline — revenue, capex, FCF, balance-sheet posture, share count trend, and how 2024 set up 2025–2026.\n"
             "3. Write ONLY data/briefs/parts/<SAFE_TK>_partA.md files and exit cleanly."
         )
 
     if part == "partB":
         return (
             common_rules
-            + f"\nTask (Part B — Dual-Deflator Real Audit & Hard-Asset Ratios) for tickers: {tk_list} (file stems: {safe_list}).\n"
+            + f"\nTask (Part B — Financials: Sankey Money Flow + Inflation-Adjusted vs. Nominal Quarterly Context) for tickers: {tk_list} (file stems: {safe_list}).\n"
             "For EACH ticker:\n"
             "1. Read data/briefs/summaries/<SAFE_TK>.json.\n"
-            "2. Write ONLY these two markdown sections (~260–340 words total) to data/briefs/parts/<SAFE_TK>_partB.md:\n"
-            "   ## Inflation Stripped Out: The Dual-Deflator Real-Value Audit\n"
-            "   (1–2 crisp paragraphs: nominal vs. NAICS PPI-deflated revenue with exact series code, latest quarter ordinal rank shift `nominal #X -> real #Y`, CV compression ratio if available, plus CPIAUCSL-deflated real EPS as corroboration [noting share-count mixing], AND an explicit honest subsector PPI-fit caveat + any 2020 artifact note.)\n"
-            "   ## Technical Structure & Hard-Asset Ratios\n"
-            "   (1–2 crisp paragraphs: nominal trend [50/200-DMA, Ichimoku cloud, RSI(14), 52W range] paired with hard-asset ratios [`TK ÷ Gold` 1Y change, floor, median, trigger, and Gold-scenario arithmetic implied nominal prices at spot/$4,500/$5,000; plus `TK ÷ Silver` for refiners or `TK ÷ WTI`/`HH` & `TK ÷ Sector ETF`/`Peer`]. Explicitly state whether the price-based real lens and fundamentals-based real lens agree or diverge.)\n"
-            "3. Write ONLY data/briefs/parts/<SAFE_TK>_partB.md files and exit cleanly."
+            "2. Write TWO files per ticker (plain prose paragraphs, NO markdown headings):\n"
+            "   a) data/briefs/parts/<SAFE_TK>_partB_p1.md (~130–170 words — Latest Earnings & Where Every Dollar Went):\n"
+            "      Walk through the latest earnings release (latest quarter & FY breakdown) and reference the Sankey revenue breakdown shown above it: trace where every dollar of revenue went (cost of revenue / operating expenses — naming the dominant % claim on the top line — D&A, interest, tax, net income/margin, plus OCF, CapEx, FCF, and equity returns vs. debt paydown).\n"
+            "   b) data/briefs/parts/<SAFE_TK>_partB_p2.md (~140–185 words — Quarterly Earnings in Nominal vs. Inflation-Adjusted Bases):\n"
+            "      Contextualize quarterly earnings in BOTH nominal and inflation-adjusted bases using `dual_deflator`: NAICS industry PPI (`ppi_series`) for revenue (exact ordinal rank shift `nominal #X -> real #Y`, CV volatility compression ratio, real vs. nominal trend) and `CPIAUCSL` for EPS purchasing power (noting share-count mixing). Include an explicit, honest subsector PPI-fit caveat and flag any 2020 artifact zone.\n"
+            "3. Write ONLY _partB_p1.md and _partB_p2.md files in data/briefs/parts/ and exit cleanly."
         )
 
     if part == "partC":
         return (
             common_rules
-            + f"\nTask (Part C — Consensus, Peers & Forensic/Intrinsic Cross-Check) for tickers: {tk_list} (file stems: {safe_list}).\n"
+            + f"\nTask (Part C — Technical Analysis: Nominal + ETF/Peer Ratio + Hard-Asset Ratio Scenarios) for tickers: {tk_list} (file stems: {safe_list}).\n"
             "For EACH ticker:\n"
-            "1. Read data/briefs/summaries/<SAFE_TK>.json.\n"
-            "2. Write ONLY this markdown section (~150–210 words) to data/briefs/parts/<SAFE_TK>_partC.md:\n"
-            "   ## What Everyone Else Expects vs. Intrinsic Reality\n"
-            "   (1–2 tight paragraphs contrasting sell-side consensus [analyst count, rating, target range as attributed consensus only, short interest, recent earnings surprise record] against peer medians [P/E, EV/EBITDA, P/B], Fincept FCFE DCF [explicitly flagging low-beta CAPM distortion & normalized-beta DCF if beta_flag is true], and Piotroski F / Altman Z & Z'' / Beneish M scores. Name the exact axis of disagreement between camps, and cite Seeking Alpha Undercovered Archive persistence [appearances/streak/$65 tier] if present in `undercovered_archive`.)\n"
-            "3. Write ONLY data/briefs/parts/<SAFE_TK>_partC.md files and exit cleanly."
+            "1. Read data/briefs/summaries/<SAFE_TK>.json — especially `returns`, `technicals`, and `hard_asset_and_ratios` (including `etf_scenario_matrix`, `peer_scenario_matrix`, and `gold_scenario_matrix`).\n"
+            "2. Write THREE files per ticker (plain prose paragraphs, NO markdown headings):\n"
+            "   a) data/briefs/parts/<SAFE_TK>_partC_p1.md (~130–175 words — Nominal Price Chart & Pattern Projections):\n"
+            "      Analyze the nominal price chart shown above: spot price vs. 52-week range, 50-DMA, 200-DMA, Ichimoku Cloud posture, RSI(14), MACD, and detected Tri-Peak Fractal / classical pattern signals. State clear nominal support/invalidation levels and measured nominal price projections derived from the chart levels.\n"
+            "   b) data/briefs/parts/<SAFE_TK>_partC_p2.md (~130–175 words — Stock-to-ETF / Benchmark Corp Ratio Chart & Nominal Scenarios):\n"
+            "      Analyze the Stock ÷ Sector ETF (`etf_tk`) and Stock ÷ Primary Peer (`peer_tk`) ratio charts shown above (1Y change, correlation, 1Y floor, median, current ratio, 1Y high). Cite exact pre-computed implied nominal share prices from `etf_scenario_matrix` (and `peer_scenario_matrix` if present) across the clean benchmark price levels below, near, and above spot.\n"
+            "   c) data/briefs/parts/<SAFE_TK>_partC_p3.md (~140–185 words — Stock-to-Hard-Asset Ratio Chart & Dynamic 100 / ±500 Nominal Comparison):\n"
+            "      Analyze the Stock ÷ Gold (plus Silver if refiner / WTI if oil E&P) ratio chart shown above. Explicitly cite today's live Gold spot and the exact `gold_scenario_matrix` dynamic scenarios — the **nearest multiple of $500 below spot**, the **nearest hundred**, and the **nearest multiple of $500 above spot** — comparing implied nominal stock prices at the 1Y ratio floor, median, current ratio, and 1Y breakout high.\n"
+            "3. Write ONLY _partC_p1.md, _partC_p2.md, and _partC_p3.md files in data/briefs/parts/ and exit cleanly."
         )
 
-    # partD — Highest-effort editorial finisher
+    # partD — Highest-effort editorial synthesizer
     return (
         common_rules
-        + f"\nTask (Part D — Executive Editorial Synthesis, Tension Framing & Falsification) for tickers: {tk_list} (file stems: {safe_list}).\n"
-        "You are the senior editor finishing each Seeking Alpha dossier.\n"
+        + f"\nTask (Part D — Headline, Thesis Paragraph & Conclusions/Outlook with Target Range + Street Cross-Check) for tickers: {tk_list} (file stems: {safe_list}).\n"
+        "You are the senior editor finishing each Seeking Alpha article.\n"
         "For EACH ticker:\n"
-        "1. Read data/briefs/summaries/<SAFE_TK>.json AND the already-drafted sections in data/briefs/parts/<SAFE_TK>_partA.md, _partB.md, and _partC.md (so every number and claim harmonizes with zero contradiction).\n"
-        "2. Write TWO files per ticker:\n"
-        "   a) data/briefs/parts/<SAFE_TK>_partD_head.md (~190–240 words):\n"
-        "      - `# <Company Name> (<TICKER>): <Sharp Analytical Tension Headline — No Buy/Sell Language>`\n"
-        "      - `*<One-sentence italic standfirst framing the core divergence between nominal tape/earnings and real asset or operating reality.>*`\n"
-        "      - `## The Short Version`\n"
-        "      - One punchy 12–20 word summary sentence + 5 tight bullets (`**Tape & Real Value:**`, `**Operations & Capital Reality:**`, `**Dual-Deflator Verdict:**`, `**Valuation & Forensics:**`, `**The Falsification Line:**`).\n"
-        "   b) data/briefs/parts/<SAFE_TK>_partD_tail.md (~170–220 words):\n"
-        "      - `## What to Watch, Falsification Criteria & What Broke Along the Way`\n"
-        "      - 3–4 numbered checkable falsification conditions (`1.`, `2.`, `3.`, `4.`), one short paragraph on what would strengthen the case, and a crisp 2-sentence **Data Integrity Note** summarizing audit flags (SEC XBRL vs. vendor variances, FX/IFRS caveats, low-beta CAPM distortion, or thin coverage).\n"
-        "3. Write ONLY the _partD_head.md and _partD_tail.md files in data/briefs/parts/ and exit cleanly."
+        "1. Read data/briefs/summaries/<SAFE_TK>.json AND all already-drafted sections in data/briefs/parts/ (`_partA.md`, `_partB_p1.md`, `_partB_p2.md`, `_partC_p1.md`, `_partC_p2.md`, `_partC_p3.md`) so every figure harmonizes cleanly.\n"
+        "2. Write THREE files per ticker:\n"
+        "   a) data/briefs/parts/<SAFE_TK>_partD_head.md (~35–55 words):\n"
+        "      - `# <Company Name> (<TICKER>): <Sharp Editorial Headline>`\n"
+        "      - `*<One-sentence italic standfirst capturing the core thesis tension.>*`\n"
+        "   b) data/briefs/parts/<SAFE_TK>_partD_thesis.md (~95–135 words — Paragraph 5 of Section 1, NO heading):\n"
+        "      One tight thesis paragraph summarizing expectations across BOTH fundamentals (real/deflated earnings, balance sheet, FCF, valuation) and technicals (nominal pattern setup + benchmark & hard-asset ratio posture) before handing off to the Financials section.\n"
+        "   c) data/briefs/parts/<SAFE_TK>_partD_tail.md (~210–270 words — `## Conclusions and Outlook`):\n"
+        "      Start with `## Conclusions and Outlook`, then write TWO crisp paragraphs:\n"
+        "      - Paragraph 1 (Outlook & Price Target / Target Range): Based on the 2024–2026 projects, real vs. nominal fundamentals (including Fincept FCFE DCF / normalized-beta check, Piotroski F, Altman Z/Z'', Beneish M), and technical/ratio architecture, suggest a clear analytical **outlook** (constructive, neutral/range-bound, or cautious) and give a **measured price target or price target range** anchored explicitly to the chart projections, Gold/ETF ratio scenario math, and valuation bounds — along with the concrete invalidation level that breaks the outlook.\n"
+        "      - Paragraph 2 (Street & Analyst Cross-Check): Compare our outlook and target range directly against Wall Street sell-side consensus (`recommendation_key`, analyst count, low/mean/high targets, recent earnings surprise streak, short interest) and peer multiples (`P/E`, `EV/EBITDA`, `P/B` vs. peer medians), stating explicitly whether Street analysts fall in line with or disagree with expectations and why. Close with a concise nod to Seeking Alpha Undercovered persistence (`undercovered_archive`, `$65` tier) and any key `audit_flags` (e.g., low-beta CAPM distortion, thin coverage, or FX/IFRS caveats).\n"
+        "3. Write ONLY _partD_head.md, _partD_thesis.md, and _partD_tail.md files in data/briefs/parts/ and exit cleanly."
     )
 
 
-def expected_files(part: str, tickers: List[str]) -> List[Path]:
-    out: List[Path] = []
-    for tk in tickers:
-        s = safe_tk(tk)
-        if part == "partD":
-            out.append(PARTS_DIR / f"{s}_partD_head.md")
-            out.append(PARTS_DIR / f"{s}_partD_tail.md")
-        else:
-            out.append(PARTS_DIR / f"{s}_{part}.md")
-    return out
+def part_files_for_ticker(part: str, tk: str) -> List[Path]:
+    s = safe_tk(tk)
+    if part == "partA":
+        return [PARTS_DIR / f"{s}_partA.md"]
+    if part == "partB":
+        return [PARTS_DIR / f"{s}_partB_p1.md", PARTS_DIR / f"{s}_partB_p2.md"]
+    if part == "partC":
+        return [PARTS_DIR / f"{s}_partC_p1.md", PARTS_DIR / f"{s}_partC_p2.md", PARTS_DIR / f"{s}_partC_p3.md"]
+    return [PARTS_DIR / f"{s}_partD_head.md", PARTS_DIR / f"{s}_partD_thesis.md", PARTS_DIR / f"{s}_partD_tail.md"]
 
 
 def missing_tickers(part: str, tickers: List[str]) -> List[str]:
     miss: List[str] = []
+    min_bytes = 90 if part == "partD" else 160
     for tk in tickers:
-        s = safe_tk(tk)
-        files = (
-            [PARTS_DIR / f"{s}_partD_head.md", PARTS_DIR / f"{s}_partD_tail.md"]
-            if part == "partD"
-            else [PARTS_DIR / f"{s}_{part}.md"]
-        )
-        if not all(f.exists() and f.stat().st_size >= 180 for f in files):
+        files = part_files_for_ticker(part, tk)
+        if not all(f.exists() and f.stat().st_size >= min_bytes for f in files):
             miss.append(tk)
     return miss
 
 
-def run_part_with_failover(part: str, tickers: List[str], timeout_sec: int = 360) -> Tuple[str, Optional[str], List[str]]:
-    """Run agy for one section part across the batch with automatic cross-pool model failover."""
+def run_part_with_failover(part: str, tickers: List[str], timeout_sec: int = 240) -> Tuple[str, Optional[str], List[str]]:
+    """Run agy for one section part across the batch with automatic cross-pool failover."""
     chain = MODEL_CHAINS[part]
     used_model: Optional[str] = None
     remaining = missing_tickers(part, tickers)
@@ -233,39 +239,89 @@ def run_part_with_failover(part: str, tickers: List[str], timeout_sec: int = 360
     return part, used_model, remaining
 
 
+def _read_txt(p: Path) -> str:
+    return p.read_text(encoding="utf-8").strip() if p.exists() else ""
+
+
+def _strip_leading_heading(txt: str) -> str:
+    lines = txt.splitlines()
+    while lines and lines[0].strip().startswith("#"):
+        lines.pop(0)
+    return "\n".join(lines).strip()
+
+
 def stitch_ticker(tk: str, models_used: Dict[str, Optional[str]]) -> bool:
     s = safe_tk(tk)
-    p_head = PARTS_DIR / f"{s}_partD_head.md"
-    p_a = PARTS_DIR / f"{s}_partA.md"
-    p_b = PARTS_DIR / f"{s}_partB.md"
-    p_c = PARTS_DIR / f"{s}_partC.md"
-    p_tail = PARTS_DIR / f"{s}_partD_tail.md"
+    sum_doc = json.loads((SUMMARIES_DIR / f"{s}.json").read_text(encoding="utf-8"))
+    comp_name = sum_doc.get("name") or tk.upper()
 
-    chunks: List[str] = []
-    for fp in (p_head, p_a, p_b, p_c, p_tail):
-        if fp.exists():
-            txt = fp.read_text(encoding="utf-8").strip()
-            if txt:
-                chunks.append(txt)
+    head = _read_txt(PARTS_DIR / f"{s}_partD_head.md")
+    intro_26_25_24 = _strip_leading_heading(_read_txt(PARTS_DIR / f"{s}_partA.md"))
+    thesis = _strip_leading_heading(_read_txt(PARTS_DIR / f"{s}_partD_thesis.md"))
+    fin_p1 = _strip_leading_heading(_read_txt(PARTS_DIR / f"{s}_partB_p1.md"))
+    fin_p2 = _strip_leading_heading(_read_txt(PARTS_DIR / f"{s}_partB_p2.md"))
+    ta_p1 = _strip_leading_heading(_read_txt(PARTS_DIR / f"{s}_partC_p1.md"))
+    ta_p2 = _strip_leading_heading(_read_txt(PARTS_DIR / f"{s}_partC_p2.md"))
+    ta_p3 = _strip_leading_heading(_read_txt(PARTS_DIR / f"{s}_partC_p3.md"))
+    tail = _read_txt(PARTS_DIR / f"{s}_partD_tail.md")
+    if tail and not tail.startswith("##"):
+        tail = "## Conclusions and Outlook\n\n" + tail
 
-    if len(chunks) < 3:
-        print(f"  [stitch] WARN: {tk} only has {len(chunks)}/5 sections; skipping overwrite.", flush=True)
+    present = sum(1 for x in (head, intro_26_25_24, thesis, fin_p1, fin_p2, ta_p1, ta_p2, ta_p3, tail) if x)
+    if present < 5:
+        print(f"  [stitch] WARN: {tk} only has {present}/9 blocks; skipping overwrite.", flush=True)
         return False
 
-    full_md = "\n\n".join(chunks) + "\n"
+    sections: List[str] = []
+    if head:
+        sections.append(head)
+    else:
+        sections.append(f"# {comp_name} ({tk.upper()}): Fundamentals, Real-Value Audit & Ratio Technicals")
+
+    sec1_parts = [f"## {comp_name} ({tk.upper()})"]
+    if intro_26_25_24:
+        sec1_parts.append(intro_26_25_24)
+    if thesis:
+        sec1_parts.append(thesis)
+    sections.append("\n\n".join(sec1_parts))
+
+    sec2_parts = ["## Financials", "{{CHART:SANKEY}}"]
+    if fin_p1:
+        sec2_parts.append(fin_p1)
+    sec2_parts.append("{{CHART:DEFLATOR}}")
+    if fin_p2:
+        sec2_parts.append(fin_p2)
+    sections.append("\n\n".join(sec2_parts))
+
+    sec3_parts = ["## Technical Analysis", "{{CHART:NOMINAL_TA}}"]
+    if ta_p1:
+        sec3_parts.append(ta_p1)
+    sec3_parts.append("{{CHART:ETF_PEER_RATIO}}")
+    if ta_p2:
+        sec3_parts.append(ta_p2)
+    sec3_parts.append("{{CHART:HARD_ASSET_RATIO}}")
+    if ta_p3:
+        sec3_parts.append(ta_p3)
+    sections.append("\n\n".join(sec3_parts))
+
+    if tail:
+        sections.append(tail)
+
+    full_md = "\n\n".join(sections) + "\n"
     REVIEWS_DIR.mkdir(parents=True, exist_ok=True)
     out_md = REVIEWS_DIR / f"{s}.md"
     out_md.write_text(full_md, encoding="utf-8")
 
     meta = {
         "ticker": tk.upper(),
+        "format_version": FORMAT_VERSION,
         "assembled_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "mode": "multi-model-section-proportionate",
         "sections": {
-            "headline_short_version_falsification": models_used.get("partD"),
-            "footprint_cost_capital": models_used.get("partA"),
-            "dual_deflator_technicals_ratios": models_used.get("partB"),
-            "consensus_peers_forensics": models_used.get("partC"),
+            "intro_2026_2025_2024": models_used.get("partA"),
+            "financials_sankey_deflator": models_used.get("partB"),
+            "technical_nominal_etf_hard_asset": models_used.get("partC"),
+            "headline_thesis_conclusions_outlook": models_used.get("partD"),
         },
         "labels": [
             SHORT_LABELS.get(m, m)
@@ -280,14 +336,26 @@ def stitch_ticker(tk: str, models_used: Dict[str, Optional[str]]) -> bool:
     }
     (REVIEWS_DIR / f"{s}.meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     words = len(full_md.split())
-    print(f"  [stitch] {tk} -> {out_md.relative_to(REPO)} ({words} words, {len(chunks)}/5 parts)", flush=True)
+    print(f"  [stitch] {tk} -> {out_md.relative_to(REPO)} ({words} words, {present}/9 blocks, format={FORMAT_VERSION})", flush=True)
     return True
 
 
+def is_current_format_complete(s: str) -> bool:
+    md_p = REVIEWS_DIR / f"{s}.md"
+    meta_p = REVIEWS_DIR / f"{s}.meta.json"
+    if not (md_p.exists() and md_p.stat().st_size >= 2500 and meta_p.exists()):
+        return False
+    try:
+        meta = json.loads(meta_p.read_text(encoding="utf-8"))
+        return meta.get("format_version") == FORMAT_VERSION
+    except Exception:
+        return False
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Multi-model section-proportionate Seeking Alpha brief builder.")
+    ap = argparse.ArgumentParser(description="Multi-model section-proportionate Seeking Alpha article builder.")
     ap.add_argument("--tickers", nargs="+", required=True, help="Tickers in this batch")
-    ap.add_argument("--force", action="store_true", help="Rebuild even if opus_reviews/<TK>.md already exists")
+    ap.add_argument("--force", action="store_true", help="Rebuild even if current-format essay already exists")
     args = ap.parse_args()
 
     PARTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -303,29 +371,28 @@ def main() -> int:
             if not (SUMMARIES_DIR / f"{s}.json").exists():
                 print(f"  [skip] {t}: missing data/briefs/summaries/{s}.json (run render_mensura_brief.py first)", flush=True)
                 continue
-            if not args.force and (REVIEWS_DIR / f"{s}.md").exists() and (REVIEWS_DIR / f"{s}.md").stat().st_size >= 1500:
-                print(f"  [skip] {t}: complete essay already exists at data/briefs/opus_reviews/{s}.md", flush=True)
+            if not args.force and is_current_format_complete(s):
+                print(f"  [skip] {t}: up-to-date {FORMAT_VERSION} essay already exists", flush=True)
                 continue
             tickers.append(t)
 
     if not tickers:
-        print("  -> All tickers in batch already have complete essays.", flush=True)
+        print(f"  -> All tickers in batch already have complete {FORMAT_VERSION} essays.", flush=True)
         return 0
 
-    if args.force:
-        for tk in tickers:
-            s = safe_tk(tk)
-            for suf in ("_partA.md", "_partB.md", "_partC.md", "_partD_head.md", "_partD_tail.md"):
-                fp = PARTS_DIR / f"{s}{suf}"
-                if fp.exists():
-                    fp.unlink()
+    # Clear stale part files from older format versions for tickers we are rebuilding
+    for tk in tickers:
+        s = safe_tk(tk)
+        if args.force or not is_current_format_complete(s):
+            for fp in PARTS_DIR.glob(f"{s}_part*.md"):
+                fp.unlink()
 
-    print(f"=== Multi-Model Section-Proportionate Builder: {', '.join(tickers)} ===", flush=True)
-    print("  Stage 1 (Parallel): Part A [Hydrogen] | Part B [Carbon High] | Part C [Sonnet 5.5]", flush=True)
+    print(f"=== Multi-Model Seeking Alpha Article Builder ({FORMAT_VERSION}): {', '.join(tickers)} ===", flush=True)
+    print("  Stage 1 (Parallel): Part A [Hydrogen] | Part B [Carbon Med] | Part C [Sonnet 5.5]", flush=True)
 
     models_used: Dict[str, Optional[str]] = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-        futs = [pool.submit(run_part_with_failover, p, tickers) for p in ("partA", "partB", "partC")]
+        futs = [pool.submit(run_part_with_failover, p, tickers, 240) for p in ("partA", "partB", "partC")]
         for fut in concurrent.futures.as_completed(futs):
             part, model, still_miss = fut.result()
             models_used[part] = model
@@ -333,7 +400,7 @@ def main() -> int:
                 print(f"  [{part}] WARN still missing after all fallbacks: {', '.join(still_miss)}", flush=True)
 
     print("  Stage 2 (Editorial Finisher): Part D [Opus 5.5 Med -> fallback Neon High]", flush=True)
-    _, model_d, miss_d = run_part_with_failover("partD", tickers, timeout_sec=420)
+    _, model_d, miss_d = run_part_with_failover("partD", tickers, timeout_sec=300)
     models_used["partD"] = model_d
     if miss_d:
         print(f"  [partD] WARN still missing after all fallbacks: {', '.join(miss_d)}", flush=True)
@@ -343,7 +410,7 @@ def main() -> int:
         if stitch_ticker(tk, models_used):
             ok_n += 1
 
-    print(f"=== Assembled {ok_n}/{len(tickers)} Seeking Alpha essays ===", flush=True)
+    print(f"=== Assembled {ok_n}/{len(tickers)} {FORMAT_VERSION} Seeking Alpha articles ===", flush=True)
     return 0 if ok_n > 0 else 1
 
 

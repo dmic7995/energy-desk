@@ -190,9 +190,86 @@ def _md_inline(txt: str) -> str:
     return s
 
 
-def render_sa_essay_markdown(raw_md: str) -> str:
-    """Convert structured Seeking Alpha essay markdown (from Opus 5.5) to Mensura HTML."""
+def _dynamic_price_scenarios(spot: Optional[float], near_step: float, bracket_step: float) -> Optional[Dict[str, float]]:
+    """Compute exact dynamic scenario anchors: nearest bracket below, nearest round, nearest bracket above."""
+    if spot is None or spot <= 0:
+        return None
+    below = math.floor((spot - 1e-6) / bracket_step) * bracket_step
+    if below <= 0:
+        below = max(near_step, round(spot * 0.85 / near_step) * near_step)
+    nearest = round(spot / near_step) * near_step
+    above = math.ceil((spot + 1e-6) / bracket_step) * bracket_step
+    return {
+        "spot": round(spot, 2),
+        "below": round(below, 2),
+        "nearest": round(nearest, 2),
+        "above": round(above, 2),
+    }
+
+
+def _auto_benchmark_steps(spot: float) -> Tuple[float, float]:
+    """Choose clean (nearest_step, bracket_step) for ETF or peer benchmark prices."""
+    if spot >= 1000:
+        return (100.0, 500.0)
+    if spot >= 200:
+        return (10.0, 50.0)
+    if spot >= 50:
+        return (5.0, 20.0)
+    if spot >= 15:
+        return (1.0, 5.0)
+    return (0.5, 2.0)
+
+
+def _build_ratio_scenario_dict(
+    bench_name: str,
+    spot_bench: Optional[float],
+    cur_ratio: Optional[float],
+    stats: Dict[str, Any],
+    near_step: Optional[float] = None,
+    bracket_step: Optional[float] = None,
+) -> Optional[Dict[str, Any]]:
+    if not spot_bench or not cur_ratio or not stats or stats.get("ratio_med") is None:
+        return None
+    if near_step is None or bracket_step is None:
+        near_step, bracket_step = _auto_benchmark_steps(spot_bench)
+    sc = _dynamic_price_scenarios(spot_bench, near_step, bracket_step)
+    if not sc:
+        return None
+    cols = [
+        {"label": f"Below ({bracket_step:g}-step)", "bench_price": sc["below"]},
+        {"label": f"Nearest ({near_step:g}-step)", "bench_price": sc["nearest"]},
+        {"label": "Spot", "bench_price": sc["spot"]},
+        {"label": f"Above ({bracket_step:g}-step)", "bench_price": sc["above"]},
+    ]
+    anchors = [
+        ("1Y Ratio Floor (Support)", stats.get("ratio_min")),
+        ("1Y Ratio Median (Fair Anchor)", stats.get("ratio_med")),
+        ("Current Spot Ratio", cur_ratio),
+        ("1Y Ratio High (Breakout Trigger)", stats.get("ratio_max")),
+    ]
+    rows = []
+    for lbl, rv in anchors:
+        if rv is None:
+            continue
+        rows.append({
+            "boundary": lbl,
+            "ratio": round(rv, 5),
+            "implied": {c["label"]: round(rv * c["bench_price"], 2) for c in cols},
+            "implied_by_price": {f"${c['bench_price']:,.2f}".rstrip("0").rstrip("."): round(rv * c["bench_price"], 2) for c in cols},
+        })
+    return {
+        "benchmark": bench_name,
+        "spot_benchmark": sc["spot"],
+        "scenarios": sc,
+        "columns": cols,
+        "rows": rows,
+    }
+
+
+def render_sa_essay_markdown(raw_md: str, chart_slots: Optional[Dict[str, str]] = None) -> str:
+    """Convert structured Seeking Alpha essay markdown (from multi-model pipeline) to Mensura HTML."""
     lines = raw_md.replace("\r\n", "\n").splitlines()
+    slots = chart_slots or {}
     out: List[str] = []
     in_ul = False
     in_ol = False
@@ -231,6 +308,14 @@ def render_sa_essay_markdown(raw_md: str) -> str:
         if not s:
             flush_para()
             close_lists()
+            continue
+        m_slot = re.match(r"^\{\{CHART:([A-Z0-9_]+)\}\}$", s)
+        if m_slot:
+            flush_para()
+            close_lists()
+            slot_html = slots.get(m_slot.group(1), "")
+            if slot_html:
+                out.append(f'<div class="sa-figure">{slot_html}</div>')
             continue
         if s.startswith("### "):
             flush_para()
@@ -508,6 +593,10 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     ng_bars = load_bars_csv(bars_dir / "NG.csv")
     etf_tk = sub.get("sector_etf") or "XLE"
     etf_bars = load_bars_csv(bars_dir / f"S_{etf_tk}.csv") or load_bars_csv(bars_dir / f"{etf_tk}.csv")
+    if not etf_bars and etf_tk != "XLE":
+        etf_bars = load_bars_csv(bars_dir / "S_XLE.csv") or load_bars_csv(bars_dir / "XLE.csv")
+        if etf_bars:
+            etf_tk = "XLE"
     peer_tk = sub.get("primary_peer")
     peer_bars = load_bars_csv(bars_dir / f"S_{peer_tk.replace(':', '_')}.csv") if peer_tk else []
 
@@ -1292,45 +1381,85 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         div_series.append(("WTI", "var(--azure)", [(b["date"], b["close"]) for b in wti_bars]))
     divergence_svg = mc.svg_indexed_divergence(f"1-Year Indexed Divergence: {tk_u} vs. Gold &amp; {etf_tk if etf_bars else 'WTI'}", div_series)
 
-    # TK / Gold SVG + Gold Scenario Implied Nominal Price Matrix (Daniel's FRO / LNG signature!)
+    # TK / Gold SVG + Dynamic Gold Scenario Implied Nominal Price Matrix (Below-500, Nearest-100, Spot, Above-500)
     gold_floor = st_gold.get("ratio_min")
     gold_trig = st_gold.get("ratio_max")
     gold_ratio_svg = mc.svg_ratio_panel(f"{tk_u} ÷ Gold Ratio (oz per share)", gold_ratio_pts, " oz", floor_val=gold_floor, trigger_val=gold_trig, log_scale=True)
 
-    gold_matrix_html = ""
-    if gold_spot and px_div_gold and st_gold.get("ratio_med"):
-        g_scenarios = sorted({round(gold_spot, 0), 4000.0, 4500.0, 5000.0})
-        g_hdrs = "".join(f'<th class="num">Au ${g:,.0f}{" (Spot)" if abs(g - round(gold_spot, 0)) < 1 else ""}</th>' for g in g_scenarios)
-        ratio_anchors = [
-            ("1Y Ratio Floor (Invalidation)", st_gold["ratio_min"]),
-            ("1Y Ratio Median (Fair Anchor)", st_gold["ratio_med"]),
-            ("Current Spot Ratio", px_div_gold),
-            ("1Y Ratio High (Breakout Trigger)", st_gold["ratio_max"]),
-        ]
-        gm_trs = []
-        for lbl, rv in ratio_anchors:
-            cls = ' class="subject-row"' if "Current" in lbl else ""
-            cells = "".join(f'<td class="num">{fmt_money(rv * g)}</td>' for g in g_scenarios)
-            gm_trs.append(f'<tr{cls}><td>{esc(lbl)}</td><td class="num">{rv:.4f} oz</td>{cells}</tr>')
-        gold_matrix_html = (
-            f'<h3>{esc(tk_u)} ÷ Gold Scenario Matrix — Implied Nominal Share Price</h3>'
-            f'<div class="bm-table-wrap"><table><thead><tr><th>Ratio Boundary</th><th class="num">{esc(tk_u)}/Au</th>{g_hdrs}</tr></thead>'
-            f'<tbody>{"".join(gm_trs)}</tbody></table></div>'
-            f'<p class="cap"><b>Reading the Matrix:</b> Translates structural {esc(tk_u)}/Gold ratio floors and triggers into nominal USD prices across Gold regimes (arithmetic identity: Share Price = Ratio × Gold Spot; not a price target).</p>'
+    gold_scenario_data = _build_ratio_scenario_dict("Gold (oz)", gold_spot, px_div_gold, st_gold, near_step=100.0, bracket_step=500.0)
+    etf_spot = etf_bars[-1]["close"] if etf_bars else None
+    px_div_etf = (px / etf_spot) if (px and etf_spot and etf_spot > 0) else None
+    etf_scenario_data = _build_ratio_scenario_dict(etf_tk, etf_spot, px_div_etf, st_etf)
+    peer_spot = peer_bars[-1]["close"] if peer_bars else None
+    px_div_peer = (px / peer_spot) if (px and peer_spot and peer_spot > 0) else None
+    peer_scenario_data = _build_ratio_scenario_dict(peer_tk, peer_spot, px_div_peer, st_peer) if peer_tk else None
+
+    def _render_scenario_matrix_html(title: str, sym_label: str, unit_suffix: str, sc_data: Optional[Dict[str, Any]], note: str) -> str:
+        if not sc_data:
+            return ""
+        # Deduplicate columns while preserving chronological price order (Below, Nearest, Spot if distinct, Above)
+        seen_p = set()
+        ordered_cols = []
+        for c in sorted(sc_data["columns"], key=lambda x: x["bench_price"]):
+            p = c["bench_price"]
+            if p in seen_p:
+                continue
+            seen_p.add(p)
+            tag = " (Spot)" if abs(p - sc_data["spot_benchmark"]) < 0.01 else (
+                " (-500)" if c["label"].startswith("Below") and "500" in c["label"] else (
+                    " (+500)" if c["label"].startswith("Above") and "500" in c["label"] else (
+                        " (Near 100)" if c["label"].startswith("Nearest") and "100" in c["label"] else ""
+                    )
+                )
+            )
+            ordered_cols.append((p, tag))
+        hdrs = "".join(f'<th class="num">{esc(sym_label)} ${p:,.0f}{tag}</th>' if p >= 100 else f'<th class="num">{esc(sym_label)} ${p:,.2f}{tag}</th>' for p, tag in ordered_cols)
+        trs = []
+        for r in sc_data["rows"]:
+            cls = ' class="subject-row"' if "Current" in r["boundary"] else ""
+            rv = r["ratio"]
+            cells = "".join(f'<td class="num">{fmt_money(rv * p)}</td>' for p, _ in ordered_cols)
+            r_fmt = f"{rv:.4f}{unit_suffix}" if rv < 1 else f"{rv:.3f}{unit_suffix}"
+            trs.append(f'<tr{cls}><td>{esc(r["boundary"])}</td><td class="num">{r_fmt}</td>{cells}</tr>')
+        return (
+            f'<h3>{esc(title)}</h3>'
+            f'<div class="bm-table-wrap"><table><thead><tr><th>Ratio Boundary</th><th class="num">{esc(tk_u)}/{esc(sym_label)}</th>{hdrs}</tr></thead>'
+            f'<tbody>{"".join(trs)}</tbody></table></div>'
+            f'<p class="cap">{note}</p>'
         )
+
+    gold_matrix_html = _render_scenario_matrix_html(
+        f"{tk_u} ÷ Gold Scenario Matrix — Implied Nominal Share Price",
+        "Au",
+        " oz",
+        gold_scenario_data,
+        f"<b>Reading the Matrix:</b> Translates structural {esc(tk_u)}/Gold ratio boundaries into nominal USD prices across dynamic Gold scenarios (nearest multiple of $500 below spot, nearest $100, live spot, and nearest multiple of $500 above spot; arithmetic identity: Share Price = Ratio × Gold).",
+    )
+    etf_matrix_html = _render_scenario_matrix_html(
+        f"{tk_u} ÷ {etf_tk} Benchmark Ratio Scenario Matrix",
+        etf_tk,
+        "x",
+        etf_scenario_data,
+        f"<b>Reading the Matrix:</b> Translates {esc(tk_u)} ÷ {esc(etf_tk)} ratio boundaries into implied nominal share prices across clean {esc(etf_tk)} price levels below, near, and above spot.",
+    )
+    etf_ratio_svg = mc.svg_ratio_panel(f"{tk_u} ÷ {etf_tk} Sector Relative Ratio", etf_ratio_pts, "x", floor_val=st_etf.get("ratio_min"), trigger_val=st_etf.get("ratio_max"), log_scale=True) if len(etf_ratio_pts) >= 20 else ""
+    peer_ratio_svg = mc.svg_ratio_panel(f"Primary Peer Pair: {tk_u} ÷ {peer_tk}", peer_ratio_pts, "x", floor_val=st_peer.get("ratio_min"), trigger_val=st_peer.get("ratio_max"), log_scale=True) if (peer_tk and len(peer_ratio_pts) >= 20) else ""
+    silver_ratio_svg = mc.svg_ratio_panel(f"{tk_u} ÷ Silver Ratio (oz per share — Real Refining Value Lens)", silver_ratio_pts, " oz", log_scale=True) if (sub.get("key") == "refining" and len(silver_ratio_pts) >= 20) else ""
 
     # Secondary ratio charts: Primary Peer Pair + Silver (for refiners) or Primary Commodity / Sector ETF
     secondary_ratio_svgs = []
-    if peer_tk and len(peer_ratio_pts) >= 20:
-        secondary_ratio_svgs.append(mc.svg_ratio_panel(f"Primary Peer Pair: {tk_u} ÷ {peer_tk}", peer_ratio_pts, "x", log_scale=True))
-    if sub.get("key") == "refining" and len(silver_ratio_pts) >= 20:
-        secondary_ratio_svgs.append(mc.svg_ratio_panel(f"{tk_u} ÷ Silver Ratio (oz per share — Real Refining Value Lens)", silver_ratio_pts, " oz", log_scale=True))
+    if peer_ratio_svg:
+        secondary_ratio_svgs.append(peer_ratio_svg)
+    if silver_ratio_svg:
+        secondary_ratio_svgs.append(silver_ratio_svg)
     elif sub.get("primary_commodity") == "NG" and len(ng_ratio_pts) >= 20:
         secondary_ratio_svgs.append(mc.svg_ratio_panel(f"{tk_u} ÷ Henry Hub Natural Gas Ratio", ng_ratio_pts, " MMBtu", log_scale=True))
     elif len(wti_ratio_pts) >= 20:
         secondary_ratio_svgs.append(mc.svg_ratio_panel(f"{tk_u} ÷ WTI Crude Ratio (barrels per share)", wti_ratio_pts, " bbl", log_scale=True))
-    if len(etf_ratio_pts) >= 20:
-        secondary_ratio_svgs.append(mc.svg_ratio_panel(f"{tk_u} ÷ {etf_tk} Sector Relative Ratio", etf_ratio_pts, "x", log_scale=True))
+    if etf_ratio_svg:
+        secondary_ratio_svgs.append(etf_ratio_svg)
+    if etf_matrix_html:
+        secondary_ratio_svgs.append(etf_matrix_html)
 
     # Commodity & Benchmark Statistical Table (Correlation, CV, Relative Spread)
     bench_stat_rows = []
@@ -1640,16 +1769,26 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             "piotroski": {k: piotroski.get(k) for k in ("ok", "score", "zone") if k in piotroski},
             "beneish": {k: beneish.get(k) for k in ("ok", "m", "zone") if k in beneish},
         },
-        "technicals": tech_snap,
+        "technicals": {
+            **(tech_snap if isinstance(tech_snap, dict) else {}),
+            "tri_peak_tops": len(tp_result.get("tops", [])) if isinstance(tp_result, dict) else 0,
+            "tri_peak_bottoms": len(tp_result.get("bottoms", [])) if isinstance(tp_result, dict) else 0,
+            "ta_signals": (ta_info.get("signals") or [])[:6] if isinstance(ta_info, dict) else [],
+            "ta_trend": ta_info.get("trend") if isinstance(ta_info, dict) else None,
+        },
         "hard_asset_and_ratios": {
             "px_div_gold": px_div_gold,
             "px_div_silver": px_div_silver,
             "px_div_wti": px_div_wti,
+            "px_div_etf": px_div_etf,
+            "px_div_peer": px_div_peer,
             "gold_spot": gold_spot,
             "silver_spot": silver_spot,
             "wti_spot": wti_spot,
             "brent_spot": brent_spot,
             "ng_spot": ng_spot,
+            "etf_spot": etf_spot,
+            "peer_spot": peer_spot,
             "rf_pct": rf_pct,
             "etf_tk": etf_tk,
             "peer_tk": peer_tk,
@@ -1658,6 +1797,9 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             "ng_stats": st_ng,
             "etf_stats": st_etf,
             "peer_stats": st_peer,
+            "gold_scenario_matrix": gold_scenario_data,
+            "etf_scenario_matrix": etf_scenario_data,
+            "peer_scenario_matrix": peer_scenario_data,
         },
         "consensus_and_peers": {
             "recommendation_key": info.get("recommendation_key"),
@@ -1687,12 +1829,19 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     # ASSEMBLE FULL MENSURA, NUMERUS, PONDUS HTML DOCUMENT
     # ══════════════════════════════════════════════════════════════════════════
     # Optional Seeking Alpha Analytical Essay (data/briefs/opus_reviews/<TK>.md)
+    essay_chart_slots = {
+        "SANKEY": sankey_svg,
+        "DEFLATOR": defl_svg,
+        "NOMINAL_TA": ichi_svg + (f'<div class="chart-box">{pat_svg_inline}</div>' if pat_svg_inline else ""),
+        "ETF_PEER_RATIO": etf_ratio_svg + etf_matrix_html + peer_ratio_svg,
+        "HARD_ASSET_RATIO": gold_ratio_svg + gold_matrix_html + silver_ratio_svg,
+    }
     opus_review_html = ""
     opus_md_path = REPO_ROOT / "data" / "briefs" / "opus_reviews" / f"{safe_tk}.md"
     if opus_md_path.exists():
         raw_op = opus_md_path.read_text(encoding="utf-8").strip()
         if raw_op:
-            essay_body = render_sa_essay_markdown(raw_op)
+            essay_body = render_sa_essay_markdown(raw_op, chart_slots=essay_chart_slots)
             meta_op = load_json_safe(REPO_ROOT / "data" / "briefs" / "opus_reviews" / f"{safe_tk}.meta.json", {})
             model_labels = [x for x in (meta_op.get("labels") or []) if isinstance(x, str) and x.strip()]
             if model_labels:
@@ -1777,6 +1926,7 @@ a:hover{{text-decoration-color:var(--red)}}
 .sa-deck{{font:italic 11.2pt/1.36 "EB Garamond",serif;color:var(--soft);margin:0 0 .12in;text-align:left}}
 .sa-essay h3{{font:500 11.4pt/1.25 "IM FELL English SC",serif;color:var(--red);margin:.16in 0 .05in;border-bottom:.5px solid var(--hair);padding-bottom:2px}}
 .sa-essay h4{{font:600 10.4pt/1.25 "EB Garamond",serif;color:var(--ink);margin:.1in 0 .03in}}
+.sa-figure{{margin:.14in 0}}
 .bm-table-wrap{{width:100%;overflow-x:auto}}
 table{{width:100%;border-collapse:collapse;margin:.09in 0 .05in;font-size:9.3pt;line-height:1.3;font-variant-numeric:tabular-nums lining-nums}}
 thead th{{font:400 8.3pt/1.22 "IM FELL English SC",serif;text-align:left;vertical-align:bottom;border-top:1.3px solid var(--ink);border-bottom:.6px solid var(--ink);padding:4.5px 4.5px;letter-spacing:.03em}}
