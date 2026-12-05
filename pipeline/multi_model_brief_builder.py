@@ -70,10 +70,10 @@ _QUOTA_CACHE: Tuple[float, Dict[str, Dict[str, Any]]] = (0.0, {})
 ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]|\r")
 
 MODEL_CHAINS: Dict[str, List[str]] = {
-    "partA": ["gemini-4-hydrogen-medium", "gemini-4-carbon-low", "claude-sonnet-5-5-low"],
-    "partB": ["gemini-4-carbon-medium", "gemini-4-neon-medium", "claude-sonnet-5-5-medium"],
-    "partC": ["claude-sonnet-5-5-medium", "gemini-4-neon-medium", "gemini-4-carbon-high"],
-    "partD": ["claude-opus-5-5-medium", "gemini-4-neon-high", "claude-sonnet-5-5-high"],
+    "partA": ["claude-sonnet-5-5-low", "claude-sonnet-5-5-medium"],
+    "partB": ["claude-sonnet-5-5-medium", "claude-sonnet-5-5-high"],
+    "partC": ["claude-sonnet-5-5-medium", "claude-sonnet-5-5-high"],
+    "partD": ["claude-opus-5-5-medium", "claude-opus-5-5-low", "claude-sonnet-5-5-high"],
 }
 
 SHORT_LABELS = {
@@ -541,8 +541,8 @@ def main() -> int:
         _ok, msg = pool_is_eligible(q0, p)
         print(f"  [quota-guard] {msg}", flush=True)
 
-    print(f"=== Multi-Model Seeking Alpha Article Builder ({FORMAT_VERSION}): {', '.join(tickers)} ===", flush=True)
-    print("  Stage 1 (Parallel): Part A [Hydrogen] | Part B [Carbon Med] | Part C [Sonnet 5.5]", flush=True)
+    print(f"=== Claude Section-Proportionate Seeking Alpha Builder ({FORMAT_VERSION}): {', '.join(tickers)} ===", flush=True)
+    print("  Stage 1 (Parallel): Part A [Sonnet 5.5 Low] | Part B [Sonnet 5.5 Med] | Part C [Sonnet 5.5 Med]", flush=True)
 
     wait_flag = not args.no_wait
     models_used: Dict[str, Optional[str]] = {}
@@ -554,7 +554,7 @@ def main() -> int:
             if still_miss:
                 print(f"  [{part}] WARN still missing after guard/fallbacks: {', '.join(still_miss)}", flush=True)
 
-    print("  Stage 2 (Editorial Finisher): Part D [Opus 5.5 Med -> fallback Neon High]", flush=True)
+    print("  Stage 2 (Editorial Finisher): Part D [Opus 5.5 Med -> fallback Opus Low / Sonnet High]", flush=True)
     _, model_d, miss_d = run_part_with_failover("partD", tickers, 300, wait_flag)
     models_used["partD"] = model_d
     if miss_d:
