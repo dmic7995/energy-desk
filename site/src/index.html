@@ -174,7 +174,7 @@
               <option value="all">All Groups</option>
             </select>
             <input type="search" id="cov-search" placeholder="Search ticker or company…" aria-label="Search coverage">
-            <a class="btn-primary" href="https://github.com/dmic7995/energy-desk/issues/new?template=brief-request.yml" target="_blank" rel="noopener">+ Request Brief</a>
+            <button type="button" class="btn-primary" data-build-brief="">+ Build Brief</button>
           </div>
           <div class="card">
             <div class="table-wrap">
@@ -316,7 +316,8 @@
         <div class="subbar">
           <div class="controls" style="margin:0">
             <input type="search" id="briefs-search" placeholder="Filter briefs by ticker or filename…" aria-label="Filter briefs">
-            <a class="btn-primary" href="https://github.com/dmic7995/energy-desk/issues/new?template=brief-request.yml" target="_blank" rel="noopener">+ Request Brief</a>
+            <input type="text" id="brief-quick-tk" placeholder="New ticker (e.g. CVX)" aria-label="Ticker for new Mensura brief" style="width:155px;text-transform:uppercase">
+            <button type="button" id="brief-quick-go" class="btn-primary">+ Build Mensura Brief</button>
             <a class="btn-ghost" href="https://github.com/dmic7995/energy-desk/issues/new?template=chart-request.yml" target="_blank" rel="noopener">+ Request Charts</a>
             <a class="btn-ghost" href="https://github.com/dmic7995/energy-desk/issues/new?template=writeup-request.yml" target="_blank" rel="noopener">+ Request Write-Up</a>
           </div>
@@ -392,6 +393,79 @@
       <span>Mensura &amp; Nocturne (Marian Blue)</span>
     </footer>
   </div>
+
+  <!-- In-Page Mensura Brief Builder & Live Build Progress Modal -->
+  <div class="bm-modal-backdrop" id="brief-modal-backdrop" hidden>
+    <div class="bm-modal" role="dialog" aria-modal="true" aria-labelledby="bm-modal-title">
+      <div class="bm-modal-head">
+        <h2 id="bm-modal-title">✠ Build Mensura Stock Brief</h2>
+        <div class="controls" style="margin:0">
+          <button type="button" class="btn-sm" id="bm-modal-min" hidden>Minimize</button>
+          <button type="button" class="btn-sm" id="bm-modal-close" aria-label="Close">✕</button>
+        </div>
+      </div>
+
+      <div id="bm-setup-view">
+        <p class="muted" style="margin:0 0 10px">Triggers <code>W8 Brief Assemble</code> (Fincept fundamentals, SEC XBRL, QuantStats, BLS/FRED deflators, Mercatuum charts &amp; Mensura HTML dossier) followed by automatic GitHub Pages deployment — right from this page.</p>
+        <div class="bm-field-row">
+          <label for="bm-tk-input"><b>Ticker Symbol</b></label>
+          <input type="text" id="bm-tk-input" placeholder="e.g. CVX, MPC, LNG, FRO" autocomplete="off" style="text-transform:uppercase;width:180px">
+          <span class="muted" id="bm-tk-existing"></span>
+        </div>
+
+        <div class="bm-token-box" id="bm-token-box">
+          <div class="bm-field-row" style="margin-bottom:4px">
+            <label for="bm-pat-input"><b>GitHub Token</b> <span class="muted">(stored locally in this browser only)</span></label>
+          </div>
+          <div class="controls" style="margin:0">
+            <input type="password" id="bm-pat-input" placeholder="Fine-grained PAT: Actions (R/W) + Contents (R/W) on energy-desk" style="flex:1;min-width:240px">
+            <button type="button" class="btn-sm" id="bm-pat-save">Save</button>
+            <button type="button" class="btn-sm" id="bm-pat-clear">Clear</button>
+          </div>
+          <p class="muted" id="bm-pat-note" style="font-size:0.78rem;margin:5px 0 0">Needs a GitHub Fine-Grained PAT scoped to <code>dmic7995/energy-desk</code> with <b>Actions: Read &amp; Write</b> and <b>Contents: Read &amp; Write</b>.</p>
+        </div>
+
+        <div class="controls" style="margin-top:12px;justify-content:space-between">
+          <div class="controls" style="margin:0">
+            <button type="button" class="btn-primary" id="bm-launch-btn">Launch Live Brief Build</button>
+            <a class="btn-ghost" id="bm-issue-fallback" href="#" target="_blank" rel="noopener">Or Submit via GitHub Issue ↗</a>
+          </div>
+          <span class="muted" style="font-size:0.78rem">Typical build + Pages deploy: ~2 min</span>
+        </div>
+        <p class="muted" id="bm-setup-err" style="color:var(--bad);margin:8px 0 0"></p>
+      </div>
+
+      <div id="bm-progress-view" hidden>
+        <div class="bm-prog-meta">
+          <span id="bm-prog-stage"><b>Dispatching build…</b></span>
+          <span class="num" id="bm-prog-pct"><b>0%</b></span>
+        </div>
+        <div class="bm-prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bm-prog-bar-wrap">
+          <div class="bm-prog-fill" id="bm-prog-fill" style="width:3%"></div>
+        </div>
+        <div class="bm-prog-timers">
+          <span id="bm-prog-elapsed">Elapsed: 0:00</span>
+          <span id="bm-prog-eta">Estimated remaining: ~2m 00s</span>
+        </div>
+        <ul class="bm-step-list" id="bm-step-list"></ul>
+        <div class="controls" style="margin-top:12px;justify-content:space-between">
+          <div class="controls" style="margin:0" id="bm-done-actions">
+            <a class="btn-ghost" id="bm-run-log-link" href="https://github.com/dmic7995/energy-desk/actions/workflows/brief-assemble-gemini.yml" target="_blank" rel="noopener">Actions Log ↗</a>
+          </div>
+          <button type="button" class="btn-sm" id="bm-new-build-btn" hidden>Build Another Ticker</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Minimized Progress Pill -->
+  <button type="button" class="bm-toast" id="brief-toast" hidden>
+    <div class="bm-toast-top">
+      <b id="bm-toast-label">Building…</b>
+      <span class="num" id="bm-toast-eta">0%</span>
+    </div>
+    <div class="bm-toast-track"><div class="bm-toast-fill" id="bm-toast-fill" style="width:5%"></div></div>
+  </button>
 
   <script src="./breve_bridge.js"></script>
   <script src="./app.js"></script>

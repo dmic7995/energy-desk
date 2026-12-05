@@ -1,4 +1,5 @@
 name: W8 Brief Assemble (Gemini)
+
 on:
   workflow_dispatch:
     inputs:
@@ -6,41 +7,86 @@ on:
         description: 'Ticker to draft'
         required: true
       use_pattern_charts:
-        description: 'Synthesize color-coded pattern charts from Mercatuum bars instead of new captures (true/false)'
+        description: 'Synthesize color-coded pattern charts from Mercatuum bars (true/false)'
         required: false
         default: 'true'
+  issues:
+    types: [opened]
+
 permissions:
   contents: write
+  issues: write
+
 jobs:
   run:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      contains(github.event.issue.title, 'Brief:') ||
+      contains(github.event.issue.title, 'Brief ') ||
+      endsWith(github.event.issue.title, 'Brief')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Resolve target ticker
+        id: resolve
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_TK: ${{ github.event.inputs.ticker }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          ev = os.environ.get("EVENT_NAME", "")
+          tk = (os.environ.get("INPUT_TK") or "").strip().upper()
+          if not tk and ev == "issues":
+              title = os.environ.get("ISSUE_TITLE", "")
+              m = re.search(r"Brief[:\s]+([A-Z0-9.:-]+)", title, re.I) or re.search(r"^([A-Z0-9.:-]+)\s+Brief", title, re.I)
+              if m:
+                  tk = m.group(1).strip().upper()
+          tk = re.sub(r"[^A-Z0-9.:-]", "", tk)
+          if not tk:
+              raise SystemExit("Could not resolve a valid ticker symbol.")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"ticker={tk}\n")
+              f.write(f"safe_ticker={tk.replace(':', '_')}\n")
+          print(f"Resolved ticker: {tk}")
+          PY
+
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install deps
+      - name: Install Python dependencies
         run: pip install -r requirements.txt
       - name: Sparse-checkout Fincept Terminal scripts
         run: |
           git clone --depth 1 --filter=blob:none --sparse https://github.com/Fincept-Corporation/FinceptTerminal.git .fincept_scripts
           git -C .fincept_scripts sparse-checkout set fincept-qt/scripts
-      - name: Pull corporate info, SEC filings, peers, and news from Fincept
+      - name: Pull Fincept fundamentals, SEC XBRL, QuantStats & macro deflators
         env:
           FINCEPT_SCRIPTS_DIR: ${{ github.workspace }}/.fincept_scripts/fincept-qt/scripts
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
-          python pipeline/fincept_brief_prep.py --tickers "${{ github.event.inputs.ticker }}"
-      - name: Synthesize color-coded Mercatuum pattern charts for brief
+          python pipeline/fincept_brief_prep.py --tickers "${{ steps.resolve.outputs.ticker }}"
+      - name: Synthesize Mercatuum pattern charts
         run: |
-          python pipeline/pattern_charts.py --tickers "${{ github.event.inputs.ticker }}"
-      - name: Render Mensura-styled HTML stock dossier
+          python pipeline/pattern_charts.py --tickers "${{ steps.resolve.outputs.ticker }}" || true
+      - name: Render Mensura × Seeking Alpha HTML dossier
         run: |
-          python pipeline/render_mensura_brief.py --tickers "${{ github.event.inputs.ticker }}"
-      - name: Commit Fincept brief data, Mensura HTML dossier, and pattern charts
+          python pipeline/render_mensura_brief.py --tickers "${{ steps.resolve.outputs.ticker }}"
+          python pipeline/stocklist.py
+      - name: Commit brief, data & charts to main
         run: |
           git config user.name "energy-desk-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add data/briefs/data/ data/briefs/html/ data/briefs/charts/ data/briefs/pattern_charts.json data/_ready/fincept-brief-prep/ || true
-          git diff --cached --quiet || (git commit -m "data(briefs): Mensura brief + Fincept data + pattern chart for ${{ github.event.inputs.ticker }}" && git push) || true
+          git config user.email "actions@users.noreply.github.com"
+          git add data/briefs/ data/fincept/macro_deflators.json data/bars/ data/stocks.json data/_ready/ || true
+          git diff --cached --quiet || (git commit -m "data(briefs): Mensura brief + Fincept data for ${{ steps.resolve.outputs.ticker }}" && git push) || true
+      - name: Comment live brief link on GitHub Issue
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+          SAFE_TK: ${{ steps.resolve.outputs.safe_ticker }}
+          TK: ${{ steps.resolve.outputs.ticker }}
+        run: |
+          gh issue comment "$ISSUE_NUM" --body "Mensura × Seeking Alpha dossier for **$TK** has been compiled and queued for GitHub Pages deployment (~30s): https://dmic7995.github.io/energy-desk/data/briefs/html/${SAFE_TK}.html" || true

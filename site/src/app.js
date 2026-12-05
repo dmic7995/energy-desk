@@ -255,7 +255,7 @@
       </div>
       <p class="muted"><b>${esc(meta.name || tk)}</b> · Found <b>${matchingFeed.length}</b> wire/Fincept item(s) and <b>${matchingDevs.length}</b> development log entry/entries.</p>
       <div class="controls" style="margin:0">
-        ${briefHit ? `<a class="btn-primary" href="${esc(briefHit.href)}" target="_blank" rel="noopener">Open Mensura Brief ↗</a>` : `<a class="btn-primary" href="${esc(bridge ? bridge.issueHref : '#')}" target="_blank" rel="noopener">Request Brief (Issue) ↗</a>`}
+        ${briefHit ? `<a class="btn-primary" href="${esc(briefHit.href)}" target="_blank" rel="noopener">Open Mensura Brief ↗</a>` : `<button type="button" class="btn-primary" data-build-brief="${esc(tk)}">+ Build Brief</button>`}
         <button type="button" class="btn-ghost" id="copy-stock-news-prompt">Copy Retrieval Prompt</button>
         <button type="button" class="btn-sm" data-open-tabula="${esc('S_' + tk.replace(/:/g, '_'))}">Tabula Chart</button>
       </div>
@@ -844,7 +844,7 @@
           <td>${esc(r.industry || r.sector || '—')}</td>
           <td>
             <button type="button" class="btn-sm" data-open-tabula="${esc(key)}">Chart</button>
-            ${briefHit ? `<a class="btn-sm" href="${esc(briefHit.href)}" target="_blank" rel="noopener">Open Brief ↗</a>` : `<a class="btn-sm" href="${issueUrl}" target="_blank" rel="noopener">+ Brief</a>`}
+            ${briefHit ? `<a class="btn-sm" href="${esc(briefHit.href)}" target="_blank" rel="noopener">Open Brief ↗</a>` : `<button type="button" class="btn-sm" data-build-brief="${esc(r.ticker)}">+ Build Brief</button>`}
           </td>
         </tr>`;
       }).join('') || '<tr><td colspan="10" class="muted">No stocks match the current filters.</td></tr>';
@@ -998,7 +998,7 @@
           <td class="num">${t.latestPv != null ? Number(t.latestPv).toLocaleString() : '—'}</td>
           <td>
             <button type="button" class="btn-sm" data-open-tabula="${esc(key)}">Chart</button>
-            <a class="btn-sm" href="${issueUrl}" target="_blank" rel="noopener">+ Brief</a>
+            <button type="button" class="btn-sm" data-build-brief="${esc(t.ticker)}">+ Build Brief</button>
           </td>
         </tr>`;
       }).join('') || '<tr><td colspan="10" class="muted">Upload one or more lists to populate persistence &amp; payout trends.</td></tr>';
@@ -1010,7 +1010,7 @@
     const u = STATE.undercovered;
     if (u && u.shortlist && u.shortlist.length) {
       box.innerHTML = `<p class="muted" style="margin-top:10px"><b>GitHub Shortlist (<code>data/undercovered/history.json</code>):</b> ${u.lists} repo list(s) · ${u.tickers} unique tickers · ${u.shortlist.length} shortlist candidates:</p>
-        <div class="controls">${u.shortlist.map((tk) => `<a class="btn-sm" href="https://github.com/dmic7995/energy-desk/issues/new?template=brief-request.yml&title=${encodeURIComponent('Brief: ' + tk)}" target="_blank" rel="noopener">${esc(tk)} +Brief</a>`).join('')}</div>`;
+        <div class="controls">${u.shortlist.map((tk) => `<button type="button" class="btn-sm" data-build-brief="${esc(tk)}">${esc(tk)} + Build Brief</button>`).join('')}</div>`;
     } else {
       box.innerHTML = '';
     }
@@ -1328,7 +1328,7 @@
         <td class="num"><button type="button" class="tk-btn" data-open-gold="${esc(key)}">${divG}</button></td>
         <td>
           <button type="button" class="btn-sm" data-open-tabula="${esc(key)}">Chart</button>
-          ${briefHit ? `<a class="btn-primary" href="${esc(briefHit.href)}" target="_blank" rel="noopener">Open Brief ↗</a>` : `<a class="btn-sm" href="${issueUrl}" target="_blank" rel="noopener">Brief ↗</a>`}
+          ${briefHit ? `<a class="btn-primary" href="${esc(briefHit.href)}" target="_blank" rel="noopener">Open Brief ↗</a>` : `<button type="button" class="btn-sm" data-build-brief="${esc(r.ticker)}">+ Build Brief</button>`}
         </td>
       </tr>`;
     }).join('') || '<tr><td colspan="9" class="muted">No coverage rows loaded yet.</td></tr>';
@@ -1434,7 +1434,7 @@
         <td>${esc(st.name)}</td>
         <td><span class="pill ${briefHit ? 'ok' : 'warn'}">${esc(status)}</span></td>
         <td><button type="button" class="btn-sm" data-open-tabula="${esc(key)}">Chart</button></td>
-        <td>${briefHit ? `<a class="btn-primary" href="${esc(briefHit.href)}" target="_blank" rel="noopener">Open Brief ↗</a>` : `<a class="btn-sm" href="${issueUrl}" target="_blank" rel="noopener">Run Brief ↗</a>`}</td>
+        <td>${briefHit ? `<a class="btn-primary" href="${esc(briefHit.href)}" target="_blank" rel="noopener">Open Brief ↗</a>` : `<button type="button" class="btn-sm" data-build-brief="${esc(st.ticker)}">+ Build Brief</button>`}</td>
       </tr>`;
     }).join('') || '<tr><td colspan="5" class="muted">Queue is empty.</td></tr>';
     qtb.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
@@ -1456,6 +1456,388 @@
       <td class="num">${r.minutes != null ? r.minutes : '—'}</td>
       <td>${esc(r.notes || '')}</td>
     </tr>`).join('');
+  }
+
+  // ---------------- In-Page Mensura Brief Builder & Live Build Progress Modal ----------------
+  const BRIEF_BUILD = {
+    active: false,
+    ticker: '',
+    startedAt: 0,
+    estTotalSec: 120,
+    pct: 0,
+    stage: '',
+    pollTimer: null,
+    tickTimer: null,
+    w8RunId: null,
+    w11RunId: null,
+    w8Done: false,
+    w11Done: false,
+    steps: [],
+  };
+
+  function fmtDur(sec) {
+    const s = Math.max(0, Math.round(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${String(r).padStart(2, '0')}`;
+  }
+
+  function updateBriefIssueFallback() {
+    const tk = (($('#bm-tk-input') && $('#bm-tk-input').value) || '').trim().toUpperCase();
+    const fb = $('#bm-issue-fallback');
+    if (fb) {
+      fb.href = tk
+        ? `https://github.com/dmic7995/energy-desk/issues/new?template=brief-request.yml&title=${encodeURIComponent('Brief: ' + tk)}`
+        : 'https://github.com/dmic7995/energy-desk/issues/new?template=brief-request.yml';
+    }
+    const ex = $('#bm-tk-existing');
+    if (ex) {
+      const hit = tk ? preparedBriefMap().get(tk) : null;
+      ex.innerHTML = hit ? `Already built (${esc(hit.date)}) · <a href="${esc(hit.href)}" target="_blank" rel="noopener">Open existing ↗</a>` : '';
+    }
+  }
+
+  function syncBriefPatUi() {
+    const inp = $('#bm-pat-input');
+    const note = $('#bm-pat-note');
+    const tok = localStorage.getItem(UC_GH_TOKEN_KEY) || '';
+    if (inp) inp.value = tok ? '•••••••• (saved locally)' : '';
+    if (note) {
+      note.innerHTML = tok
+        ? '<span class="ok">GitHub token saved locally in this browser.</span> Click <b>Launch Live Brief Build</b> to build &amp; track in-page.'
+        : 'Needs a GitHub Fine-Grained PAT scoped to <code>dmic7995/energy-desk</code> with <b>Actions: Read &amp; Write</b> and <b>Contents: Read &amp; Write</b> (shared with Undercovered 1-click archive).';
+    }
+  }
+
+  function openBriefBuilder(ticker) {
+    const bd = $('#brief-modal-backdrop');
+    if (!bd) return;
+    bd.hidden = false;
+    $('#brief-toast').hidden = true;
+    if (BRIEF_BUILD.active && (!ticker || ticker.toUpperCase() === BRIEF_BUILD.ticker)) {
+      $('#bm-setup-view').hidden = true;
+      $('#bm-progress-view').hidden = false;
+      $('#bm-modal-min').hidden = false;
+      return;
+    }
+    $('#bm-setup-view').hidden = false;
+    $('#bm-progress-view').hidden = true;
+    $('#bm-modal-min').hidden = true;
+    $('#bm-setup-err').textContent = '';
+    const tkIn = $('#bm-tk-input');
+    if (tkIn) {
+      tkIn.value = String(ticker || '').trim().toUpperCase();
+      setTimeout(() => tkIn.focus(), 40);
+    }
+    $('#bm-modal-title').textContent = tkIn && tkIn.value
+      ? `✠ Build Mensura Brief — ${tkIn.value}`
+      : '✠ Build Mensura Stock Brief';
+    syncBriefPatUi();
+    updateBriefIssueFallback();
+  }
+
+  function closeBriefModal(minimizeOnly) {
+    const bd = $('#brief-modal-backdrop');
+    if (bd) bd.hidden = true;
+    if (BRIEF_BUILD.active) {
+      $('#brief-toast').hidden = false;
+    } else if (!minimizeOnly) {
+      $('#brief-toast').hidden = true;
+    }
+  }
+
+  function stopBriefTimers() {
+    if (BRIEF_BUILD.pollTimer) { clearInterval(BRIEF_BUILD.pollTimer); BRIEF_BUILD.pollTimer = null; }
+    if (BRIEF_BUILD.tickTimer) { clearInterval(BRIEF_BUILD.tickTimer); BRIEF_BUILD.tickTimer = null; }
+  }
+
+  function renderBriefProgressUi() {
+    const elapsed = (Date.now() - BRIEF_BUILD.startedAt) / 1000;
+    const pct = Math.min(100, Math.max(0, Math.round(BRIEF_BUILD.pct)));
+    const rem = pct >= 100 ? 0 : Math.max(5, Math.round(BRIEF_BUILD.estTotalSec * (1 - pct / 100)));
+    $('#bm-prog-stage').innerHTML = `<b>${esc(BRIEF_BUILD.stage)}</b>`;
+    $('#bm-prog-pct').innerHTML = `<b>${pct}%</b>`;
+    $('#bm-prog-fill').style.width = `${Math.max(3, pct)}%`;
+    $('#bm-prog-bar-wrap').setAttribute('aria-valuenow', String(pct));
+    $('#bm-prog-elapsed').textContent = `Elapsed: ${fmtDur(elapsed)}`;
+    $('#bm-prog-eta').textContent = pct >= 100
+      ? 'Complete — Ready to open'
+      : `Est. remaining: ~${fmtDur(rem)}`;
+
+    // Floating minimized pill
+    $('#bm-toast-label').textContent = pct >= 100
+      ? `✓ ${BRIEF_BUILD.ticker} Brief Ready`
+      : `Building ${BRIEF_BUILD.ticker} (${pct}%)`;
+    $('#bm-toast-eta').textContent = pct >= 100 ? 'Open' : `~${fmtDur(rem)}`;
+    $('#bm-toast-fill').style.width = `${Math.max(4, pct)}%`;
+
+    const ul = $('#bm-step-list');
+    if (ul) {
+      ul.innerHTML = BRIEF_BUILD.steps.map((st) => {
+        const cls = st.state === 'done' ? 'st-done' : st.state === 'run' ? 'st-run' : st.state === 'fail' ? 'st-fail' : 'st-wait';
+        const ico = st.state === 'done' ? '✓' : st.state === 'run' ? '●' : st.state === 'fail' ? '✕' : '○';
+        return `<li class="${cls}"><span><span class="st-ico">${ico}</span> ${esc(st.label)}</span><span class="muted">${esc(st.note || '')}</span></li>`;
+      }).join('');
+    }
+  }
+
+  async function launchBriefBuild() {
+    const tk = (($('#bm-tk-input') && $('#bm-tk-input').value) || '').trim().toUpperCase().replace(/[^A-Z0-9.:-]/g, '');
+    const errEl = $('#bm-setup-err');
+    if (!tk) { errEl.textContent = 'Enter a valid ticker symbol (e.g., CVX, MPC, LNG, FRO).'; return; }
+    const token = localStorage.getItem(UC_GH_TOKEN_KEY) || '';
+    if (!token) {
+      errEl.textContent = 'Save a GitHub Fine-Grained PAT above first, or click "Or Submit via GitHub Issue ↗" for zero-token build.';
+      return;
+    }
+
+    stopBriefTimers();
+    errEl.textContent = '';
+    const hdrs = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
+    const dispatchTimeIso = new Date(Date.now() - 8000).toISOString();
+
+    $('#bm-modal-title').textContent = `✠ Building Mensura Brief — ${tk}`;
+    $('#bm-setup-view').hidden = true;
+    $('#bm-progress-view').hidden = false;
+    $('#bm-modal-min').hidden = false;
+    $('#bm-new-build-btn').hidden = true;
+    $('#bm-done-actions').innerHTML = '<a class="btn-ghost" id="bm-run-log-link" href="https://github.com/dmic7995/energy-desk/actions/workflows/brief-assemble-gemini.yml" target="_blank" rel="noopener">Actions Log ↗</a>';
+
+    BRIEF_BUILD.active = true;
+    BRIEF_BUILD.ticker = tk;
+    BRIEF_BUILD.startedAt = Date.now();
+    BRIEF_BUILD.estTotalSec = 125;
+    BRIEF_BUILD.pct = 5;
+    BRIEF_BUILD.stage = `Dispatching W8 Brief Assemble for ${tk}…`;
+    BRIEF_BUILD.w8RunId = null;
+    BRIEF_BUILD.w11RunId = null;
+    BRIEF_BUILD.w8Done = false;
+    BRIEF_BUILD.w11Done = false;
+    BRIEF_BUILD.steps = [
+      { label: 'Dispatch W8 Brief Assemble workflow', state: 'run', note: 'sending…' },
+      { label: 'Pull Fincept fundamentals, SEC XBRL, QuantStats & BLS deflators', state: 'wait' },
+      { label: 'Synthesize Mercatuum charts & render Mensura HTML dossier', state: 'wait' },
+      { label: 'Commit brief & trigger W11 GitHub Pages deploy', state: 'wait' },
+      { label: 'Verify live Mensura HTML URL', state: 'wait' },
+    ];
+    renderBriefProgressUi();
+
+    try {
+      const disp = await fetch('https://api.github.com/repos/dmic7995/energy-desk/actions/workflows/brief-assemble-gemini.yml/dispatches', {
+        method: 'POST',
+        headers: hdrs,
+        body: JSON.stringify({ ref: 'main', inputs: { ticker: tk, use_pattern_charts: 'true' } }),
+      });
+      if (!disp.ok) {
+        const txt = await disp.text();
+        throw new Error(`GitHub dispatch failed (HTTP ${disp.status}): ${txt.slice(0, 140)}`);
+      }
+      BRIEF_BUILD.pct = 10;
+      BRIEF_BUILD.stage = `Queued W8 Brief Assemble for ${tk} — waiting for runner…`;
+      BRIEF_BUILD.steps[0] = { label: 'Dispatch W8 Brief Assemble workflow', state: 'done', note: 'queued' };
+      renderBriefProgressUi();
+    } catch (err) {
+      BRIEF_BUILD.active = false;
+      $('#bm-setup-view').hidden = false;
+      $('#bm-progress-view').hidden = true;
+      $('#bm-modal-min').hidden = true;
+      errEl.textContent = err.message;
+      return;
+    }
+
+    // 1-second smooth elapsed/ETA ticker
+    BRIEF_BUILD.tickTimer = setInterval(() => {
+      if (!BRIEF_BUILD.active) return;
+      if (BRIEF_BUILD.pct < 95) BRIEF_BUILD.pct = Math.min(95, BRIEF_BUILD.pct + 0.35);
+      renderBriefProgressUi();
+    }, 1000);
+
+    const safeTk = tk.replace(/:/g, '_');
+    const briefHref = `./data/briefs/html/${safeTk}.html`;
+
+    const pollOnce = async () => {
+      if (!BRIEF_BUILD.active) return;
+      try {
+        // Phase 1: Track W8 Brief Assemble
+        if (!BRIEF_BUILD.w8Done) {
+          if (!BRIEF_BUILD.w8RunId) {
+            const rl = await fetch(`https://api.github.com/repos/dmic7995/energy-desk/actions/workflows/brief-assemble-gemini.yml/runs?event=workflow_dispatch&per_page=5`, { headers: hdrs });
+            if (rl.ok) {
+              const j = await rl.json();
+              const hit = (j.workflow_runs || []).find((r) => r.created_at >= dispatchTimeIso);
+              if (hit) {
+                BRIEF_BUILD.w8RunId = hit.id;
+                const lg = $('#bm-run-log-link');
+                if (lg) lg.href = hit.html_url;
+              }
+            }
+          }
+          if (BRIEF_BUILD.w8RunId) {
+            const rr = await fetch(`https://api.github.com/repos/dmic7995/energy-desk/actions/runs/${BRIEF_BUILD.w8RunId}`, { headers: hdrs });
+            const jb = await fetch(`https://api.github.com/repos/dmic7995/energy-desk/actions/runs/${BRIEF_BUILD.w8RunId}/jobs`, { headers: hdrs });
+            if (rr.ok && jb.ok) {
+              const run = await rr.json();
+              const jobs = (await jb.json()).jobs || [];
+              const jobSteps = (jobs[0] && jobs[0].steps) || [];
+              const visibleSteps = jobSteps.filter((s) => !/^Set up job|^Complete job|^Post /i.test(s.name));
+              if (visibleSteps.length) {
+                const doneN = visibleSteps.filter((s) => s.status === 'completed').length;
+                BRIEF_BUILD.pct = Math.max(BRIEF_BUILD.pct, Math.round(12 + (doneN / visibleSteps.length) * 62));
+                const cur = visibleSteps.find((s) => s.status === 'in_progress') || visibleSteps[visibleSteps.length - 1];
+                BRIEF_BUILD.stage = `W8: ${cur.name}…`;
+                BRIEF_BUILD.steps = [
+                  ...visibleSteps.map((s) => ({
+                    label: s.name,
+                    state: s.status === 'completed' ? (s.conclusion === 'failure' ? 'fail' : 'done') : (s.status === 'in_progress' ? 'run' : 'wait'),
+                    note: s.status === 'completed' ? (s.conclusion || 'done') : (s.status === 'in_progress' ? 'running' : ''),
+                  })),
+                  { label: 'W11 GitHub Pages build & live deploy', state: 'wait' },
+                ];
+              }
+              if (run.status === 'completed') {
+                if (run.conclusion !== 'success') {
+                  BRIEF_BUILD.active = false;
+                  stopBriefTimers();
+                  BRIEF_BUILD.stage = `W8 build failed (${run.conclusion}) — check Actions Log.`;
+                  $('#bm-new-build-btn').hidden = false;
+                  renderBriefProgressUi();
+                  return;
+                }
+                BRIEF_BUILD.w8Done = true;
+                BRIEF_BUILD.pct = Math.max(BRIEF_BUILD.pct, 76);
+                BRIEF_BUILD.stage = 'W8 finished! Deploying to GitHub Pages (W11)…';
+              }
+            }
+          }
+          renderBriefProgressUi();
+          return;
+        }
+
+        // Phase 2: Track W11 Site Publish
+        if (!BRIEF_BUILD.w11Done) {
+          if (!BRIEF_BUILD.w11RunId) {
+            const pl = await fetch(`https://api.github.com/repos/dmic7995/energy-desk/actions/workflows/site-publish.yml/runs?per_page=5`, { headers: hdrs });
+            if (pl.ok) {
+              const j = await pl.json();
+              const hit = (j.workflow_runs || []).find((r) => r.created_at >= dispatchTimeIso);
+              if (hit) BRIEF_BUILD.w11RunId = hit.id;
+            }
+          }
+          if (BRIEF_BUILD.w11RunId) {
+            const pr = await fetch(`https://api.github.com/repos/dmic7995/energy-desk/actions/runs/${BRIEF_BUILD.w11RunId}`, { headers: hdrs });
+            if (pr.ok) {
+              const run = await pr.json();
+              const lastIdx = BRIEF_BUILD.steps.length - 1;
+              if (lastIdx >= 0) {
+                BRIEF_BUILD.steps[lastIdx] = {
+                  label: 'W11 GitHub Pages build & live deploy',
+                  state: run.status === 'completed' ? (run.conclusion === 'success' ? 'done' : 'fail') : 'run',
+                  note: run.status,
+                };
+              }
+              if (run.status === 'in_progress') BRIEF_BUILD.pct = Math.max(BRIEF_BUILD.pct, 88);
+              if (run.status === 'completed') {
+                BRIEF_BUILD.w11Done = true;
+                BRIEF_BUILD.pct = 96;
+                BRIEF_BUILD.stage = `Verifying live URL for ${tk}…`;
+              }
+            }
+          }
+          renderBriefProgressUi();
+          return;
+        }
+
+        // Phase 3: Verify live HTML URL & refresh in-page tables
+        const chk = await fetch(`${briefHref}?t=${Date.now()}`, { method: 'HEAD', cache: 'no-store' });
+        if (chk.ok) {
+          BRIEF_BUILD.active = false;
+          stopBriefTimers();
+          BRIEF_BUILD.pct = 100;
+          BRIEF_BUILD.stage = `✓ ${tk} Mensura Stock Brief is live!`;
+          // Refresh live index & stocks silently so Briefs/Coverage/Overview update immediately
+          const [newBriefs, newStocks] = await Promise.all([
+            getJSON(`./data/briefs/index.json?t=${Date.now()}`),
+            getJSON(`./data/stocks.json?t=${Date.now()}`),
+          ]);
+          if (newBriefs) STATE.briefs = newBriefs;
+          if (newStocks) STATE.stocks = newStocks;
+          renderOverview();
+          renderCoverage();
+          renderBriefs();
+          renderUndercovered();
+
+          const act = $('#bm-done-actions');
+          if (act) {
+            act.innerHTML = `<a class="btn-primary" href="${esc(briefHref)}" target="_blank" rel="noopener">Open ${esc(tk)} Mensura Brief ↗</a>
+              <a class="btn-sm" href="${esc(briefHref)}" download>Save HTML</a>
+              <a class="btn-ghost" href="https://github.com/dmic7995/energy-desk/actions/runs/${BRIEF_BUILD.w8RunId}" target="_blank" rel="noopener">Actions Log ↗</a>`;
+          }
+          $('#bm-new-build-btn').hidden = false;
+          $('#bm-modal-min').hidden = true;
+          renderBriefProgressUi();
+        }
+      } catch (_) {}
+    };
+
+    BRIEF_BUILD.pollTimer = setInterval(pollOnce, 4500);
+    setTimeout(pollOnce, 3000);
+  }
+
+  // Global delegated trigger so every "+ Build Brief" button opens the in-page modal
+  document.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-build-brief]') : null;
+    if (!btn) return;
+    e.preventDefault();
+    openBriefBuilder(btn.dataset.buildBrief || '');
+  });
+  if ($('#brief-quick-go')) {
+    $('#brief-quick-go').addEventListener('click', () => {
+      const tk = ($('#brief-quick-tk').value || '').trim().toUpperCase();
+      openBriefBuilder(tk);
+    });
+  }
+  if ($('#brief-quick-tk')) {
+    $('#brief-quick-tk').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') $('#brief-quick-go').click();
+    });
+  }
+  if ($('#bm-tk-input')) {
+    $('#bm-tk-input').addEventListener('input', updateBriefIssueFallback);
+    $('#bm-tk-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') launchBriefBuild(); });
+  }
+  if ($('#bm-pat-save')) {
+    $('#bm-pat-save').addEventListener('click', () => {
+      const v = ($('#bm-pat-input').value || '').trim();
+      if (!v || v.startsWith('••')) return;
+      localStorage.setItem(UC_GH_TOKEN_KEY, v);
+      syncBriefPatUi();
+      if ($('#uc-gh-token')) $('#uc-gh-token').value = '•••••••• (saved locally)';
+    });
+  }
+  if ($('#bm-pat-clear')) {
+    $('#bm-pat-clear').addEventListener('click', () => {
+      localStorage.removeItem(UC_GH_TOKEN_KEY);
+      syncBriefPatUi();
+      if ($('#uc-gh-token')) $('#uc-gh-token').value = '';
+    });
+  }
+  if ($('#bm-launch-btn')) $('#bm-launch-btn').addEventListener('click', launchBriefBuild);
+  if ($('#bm-modal-close')) $('#bm-modal-close').addEventListener('click', () => closeBriefModal(false));
+  if ($('#bm-modal-min')) $('#bm-modal-min').addEventListener('click', () => closeBriefModal(true));
+  if ($('#brief-modal-backdrop')) {
+    $('#brief-modal-backdrop').addEventListener('click', (e) => {
+      if (e.target === $('#brief-modal-backdrop')) closeBriefModal(true);
+    });
+  }
+  if ($('#brief-toast')) {
+    $('#brief-toast').addEventListener('click', () => openBriefBuilder(BRIEF_BUILD.ticker));
+  }
+  if ($('#bm-new-build-btn')) {
+    $('#bm-new-build-btn').addEventListener('click', () => {
+      BRIEF_BUILD.active = false;
+      stopBriefTimers();
+      openBriefBuilder('');
+    });
   }
 
   // Filter bindings
