@@ -133,6 +133,17 @@ def main():
         if os.path.exists(root_file):
             shutil.copy2(root_file, os.path.join(dist, os.path.basename(root_file)))
 
+    # Stamp cache-busting query string on styles.css & app.js so Safari never serves stale JS
+    dist_idx = os.path.join(dist, "index.html")
+    if os.path.exists(dist_idx):
+        ver = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+        with open(dist_idx, "r", encoding="utf-8") as f:
+            idx_html = f.read()
+        idx_html = idx_html.replace('href="./styles.css"', f'href="./styles.css?v={ver}"')
+        idx_html = idx_html.replace('src="./app.js"', f'src="./app.js?v={ver}"')
+        with open(dist_idx, "w", encoding="utf-8") as f:
+            f.write(idx_html)
+
     for src in ("site/src/tracker", "site/src/tabula", "site/src/launcher", "site/src/status"):
         if os.path.exists(src):
             shutil.copytree(src, os.path.join(dist, os.path.basename(src)))

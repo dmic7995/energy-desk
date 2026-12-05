@@ -1049,7 +1049,8 @@
   // Optional Direct GitHub PAT Push handlers
   const ghTokIn = $('#uc-gh-token');
   if (ghTokIn && localStorage.getItem(UC_GH_TOKEN_KEY)) {
-    ghTokIn.value = '•••••••• (saved locally)';
+    ghTokIn.value = '';
+    ghTokIn.placeholder = 'Token saved locally — paste new github_pat_... to replace';
     if ($('#uc-gh-status')) $('#uc-gh-status').textContent = 'Token saved in this browser.';
   }
   if ($('#uc-gh-save')) {
@@ -1497,11 +1498,16 @@
     const inp = $('#bm-pat-input');
     const note = $('#bm-pat-note');
     const tok = localStorage.getItem(UC_GH_TOKEN_KEY) || '';
-    if (inp) inp.value = tok ? '•••••••• (saved locally)' : '';
+    if (inp) {
+      inp.value = '';
+      inp.placeholder = tok
+        ? 'Token saved locally — paste new github_pat_... to replace'
+        : 'Paste github_pat_... (Actions R/W + Contents R/W on energy-desk)';
+    }
     if (note) {
       note.innerHTML = tok
-        ? '<span class="ok">GitHub token saved locally in this browser.</span> Click <b>Launch Live Brief Build</b> to build &amp; track in-page.'
-        : 'Needs a GitHub Fine-Grained PAT scoped to <code>dmic7995/energy-desk</code> with <b>Actions: Read &amp; Write</b> and <b>Contents: Read &amp; Write</b> (shared with Undercovered 1-click archive).';
+        ? `<span class="ok">GitHub token saved locally (<code>${esc(tok.slice(0, 12))}…</code>, ${tok.length} chars).</span> Click <b>Launch Live Brief Build</b> to build &amp; track in-page.`
+        : 'Needs a GitHub Fine-Grained PAT scoped to <code>dmic7995/energy-desk</code> with <b>Actions: Read &amp; Write</b> and <b>Contents: Read &amp; Write</b>.';
     }
   }
 
@@ -1579,25 +1585,28 @@
 
   async function saveAndVerifyPat(rawVal, noteEl) {
     const clean = String(rawVal || '').trim().replace(/^["']|["']$/g, '').replace(/\s+/g, '');
-    if (!clean || clean.startsWith('••')) return localStorage.getItem(UC_GH_TOKEN_KEY) || '';
+    if (!clean) return localStorage.getItem(UC_GH_TOKEN_KEY) || '';
     if (!/^(github_pat_|ghp_|gho_|ghu_)/.test(clean)) {
-      if (noteEl) noteEl.innerHTML = '<span class="bad">That does not look like a GitHub token (must start with <code>github_pat_</code> or <code>ghp_</code> — watch out for Safari password autofill!).</span>';
+      if (noteEl) noteEl.innerHTML = `<span class="bad">Invalid token format (got "${esc(clean.slice(0, 14))}…", ${clean.length} chars). Must start with <code>github_pat_</code> or <code>ghp_</code>.</span>`;
       return '';
     }
     if (noteEl) noteEl.textContent = 'Verifying token with GitHub…';
     try {
       const r = await fetch('https://api.github.com/user', {
-        headers: { Authorization: `Bearer ${clean}`, Accept: 'application/vnd.github+json' },
+        headers: { Authorization: `Bearer ${clean}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
       });
       if (!r.ok) {
-        if (noteEl) noteEl.innerHTML = `<span class="bad">GitHub rejected this token (HTTP ${r.status}). Generate a fresh Fine-Grained PAT for <code>dmic7995/energy-desk</code> with Actions (R/W) + Contents (R/W).</span>`;
+        if (noteEl) noteEl.innerHTML = `<span class="bad">GitHub rejected <code>${esc(clean.slice(0, 12))}…</code> (${clean.length} chars) with HTTP ${r.status}. Double-check you copied the full token from GitHub and it has not expired or been revoked.</span>`;
         return '';
       }
       const u = await r.json();
       localStorage.setItem(UC_GH_TOKEN_KEY, clean);
-      if ($('#bm-pat-input')) $('#bm-pat-input').value = '•••••••• (saved locally)';
-      if ($('#uc-gh-token')) $('#uc-gh-token').value = '•••••••• (saved locally)';
-      if (noteEl) noteEl.innerHTML = `<span class="ok">✓ Authenticated as <b>${esc(u.login || 'GitHub user')}</b> — token saved locally.</span>`;
+      syncBriefPatUi();
+      if ($('#uc-gh-token')) {
+        $('#uc-gh-token').value = '';
+        $('#uc-gh-token').placeholder = 'Token saved locally — paste new github_pat_... to replace';
+      }
+      if (noteEl) noteEl.innerHTML = `<span class="ok">✓ Authenticated as <b>${esc(u.login || 'GitHub user')}</b> (<code>${esc(clean.slice(0, 12))}…</code>) — saved locally.</span>`;
       return clean;
     } catch (err) {
       if (noteEl) noteEl.innerHTML = `<span class="bad">Could not verify token: ${esc(err.message)}</span>`;
@@ -1609,21 +1618,23 @@
     const tk = (($('#bm-tk-input') && $('#bm-tk-input').value) || '').trim().toUpperCase().replace(/[^A-Z0-9.:-]/g, '');
     const errEl = $('#bm-setup-err');
     if (!tk) { errEl.textContent = 'Enter a valid ticker symbol (e.g., CVX, MPC, LNG, FRO).'; return; }
-    // Auto-save & verify if user pasted a token into the box without clicking Save first
-    const patInVal = ($('#bm-pat-input') && $('#bm-pat-input').value) || '';
+    // Always prefer freshly pasted text in input box; otherwise use saved token
+    const patInVal = (($('#bm-pat-input') && $('#bm-pat-input').value) || '').trim();
     let token = localStorage.getItem(UC_GH_TOKEN_KEY) || '';
-    if (patInVal && !patInVal.startsWith('••')) {
+    if (patInVal) {
       token = await saveAndVerifyPat(patInVal, $('#bm-pat-note'));
       if (!token) return;
+    } else if (token) {
+      // Quick sanity verify saved token so stale/expired tokens fail with a clear message
+      token = await saveAndVerifyPat(token, $('#bm-pat-note'));
+      if (!token) {
+        localStorage.removeItem(UC_GH_TOKEN_KEY);
+        syncBriefPatUi();
+        return;
+      }
     }
     if (!token) {
-      errEl.textContent = 'Paste & save a valid GitHub Fine-Grained PAT (github_pat_...) above first, or click "Or Submit via GitHub Issue ↗".';
-      return;
-    }
-    if (!/^(github_pat_|ghp_|gho_|ghu_)/.test(token)) {
-      localStorage.removeItem(UC_GH_TOKEN_KEY);
-      syncBriefPatUi();
-      errEl.textContent = 'Cleared invalid saved token (likely browser password autofill). Paste your github_pat_... token and try again.';
+      errEl.textContent = 'Paste a valid GitHub Fine-Grained PAT (github_pat_...) above first, or click "Or Submit via GitHub Issue ↗".';
       return;
     }
 
