@@ -1728,13 +1728,14 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
 *{{box-sizing:border-box}}
 html,body{{margin:0;padding:0;background:var(--paper);color:var(--ink);overflow-x:clip}}
 :root[data-theme="nocturne"] body{{background:radial-gradient(ellipse 82% 42% at 50% 0%,#182D52 0%,#0B1528 68%) fixed;background-color:#0B1528}}
-body{{font:var(--bm-font-size)/var(--bm-line-height) "EB Garamond",Garamond,Georgia,serif;font-variant-numeric:oldstyle-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-.frame{{position:fixed;inset:.26in;border:2.4px solid var(--red);pointer-events:none;z-index:0}}
-.frame::after{{content:"";position:absolute;inset:5px;border:.8px solid var(--red)}}
-.frame i{{position:absolute;width:9px;height:9px;background:var(--red);transform:rotate(45deg)}}
-.frame i:nth-child(1){{top:-6px;left:-6px}}.frame i:nth-child(2){{top:-6px;right:-6px}}.frame i:nth-child(3){{bottom:-6px;left:-6px}}.frame i:nth-child(4){{bottom:-6px;right:-6px}}
-:root[data-theme="nocturne"] .frame::after{{border-color:var(--azure)}}
-main{{position:relative;z-index:1;max-width:var(--bm-max-width);margin:0 auto;padding:.76in .22in .85in}}
+body{{font:var(--bm-font-size)/var(--bm-line-height) "EB Garamond",Garamond,Georgia,serif;font-variant-numeric:oldstyle-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:clamp(14px,2.4vw,30px) clamp(10px,2.2vw,26px)}}
+.folio{{position:relative;max-width:calc(var(--bm-max-width) + 1.16in);margin:0 auto;background:var(--paper);border:2.2px solid var(--red);box-shadow:0 2px 24px rgba(34,25,15,.08)}}
+.folio::before{{content:"";position:absolute;inset:5px;border:.85px solid var(--red);pointer-events:none;z-index:0}}
+.folio>i{{position:absolute;width:8px;height:8px;background:var(--red);transform:rotate(45deg);pointer-events:none;z-index:2}}
+.folio>i:nth-child(1){{top:-5px;left:-5px}}.folio>i:nth-child(2){{top:-5px;right:-5px}}.folio>i:nth-child(3){{bottom:-5px;left:-5px}}.folio>i:nth-child(4){{bottom:-5px;right:-5px}}
+:root[data-theme="nocturne"] .folio{{background:rgba(11,21,40,.92);box-shadow:0 6px 32px rgba(0,0,0,.42)}}
+:root[data-theme="nocturne"] .folio::before{{border-color:var(--azure)}}
+main{{position:relative;z-index:1;max-width:100%;margin:0 auto;padding:.52in .56in .62in}}
 .rh{{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:9pt/1.2 "IM FELL English SC",serif;letter-spacing:.06em;text-transform:lowercase;color:var(--soft);margin-bottom:.24in}}
 .toolbar{{display:flex;justify-content:flex-end;gap:8px;margin-bottom:.1in}}
 .btn{{font:400 8.8pt/1.2 "IM FELL English SC",serif;letter-spacing:.05em;padding:4px 10px;border:1px solid var(--red);background:transparent;color:var(--red);cursor:pointer;border-radius:2px;text-decoration:none}}
@@ -1795,12 +1796,12 @@ ol.items li{{counter-increment:n;position:relative;padding-left:.3in;margin:.07i
 ol.items li::before{{content:counter(n,lower-roman)".";position:absolute;left:0;top:.03em;width:.24in;text-align:right;color:var(--grey);font-size:9.3pt}}
 code{{font-size:8.8pt}}
 .fin{{text-align:center;margin-top:.32in;font-size:16pt;color:var(--red)}}
-@media (max-width:640px){{.frame{{inset:.1in}}.kpi-grid{{grid-template-columns:repeat(2,minmax(0,1fr))}}main{{padding:.46in .22in .6in}}.mast h1{{font-size:23pt}}}}
-@media print{{.toolbar{{display:none}}.frame{{position:fixed}}}}
+@media (max-width:640px){{body{{padding:8px}}.folio{{border-width:1.8px}}.folio::before{{inset:4px}}.folio>i{{width:6px;height:6px}}.folio>i:nth-child(1){{top:-4px;left:-4px}}.folio>i:nth-child(2){{top:-4px;right:-4px}}.folio>i:nth-child(3){{bottom:-4px;left:-4px}}.folio>i:nth-child(4){{bottom:-4px;right:-4px}}.kpi-grid{{grid-template-columns:repeat(2,minmax(0,1fr))}}main{{padding:22px 16px 28px}}.mast h1{{font-size:23pt}}}}
+@media print{{body{{padding:0}}.toolbar{{display:none}}.folio{{max-width:none;box-shadow:none;border-width:1.8px}}main{{padding:.34in .38in .42in}}}}
 </style>
 </head>
 <body>
-<div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="folio"><i></i><i></i><i></i><i></i>
 <main data-ticker="{esc(tk_u)}" data-date="{esc(today_str)}" data-subsector="{esc(sub['key'])}">
   <div class="toolbar">
     <button type="button" class="btn" id="theme-btn">Nocturne</button>
@@ -1924,6 +1925,7 @@ code{{font-size:8.8pt}}
 
   <div class="fin">✠</div>
 </main>
+</div>
 <script>
 (function(){{
   var root = document.documentElement;
