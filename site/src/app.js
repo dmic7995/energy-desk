@@ -1054,11 +1054,7 @@
   }
   if ($('#uc-gh-save')) {
     $('#uc-gh-save').addEventListener('click', () => {
-      const v = (ghTokIn.value || '').trim();
-      if (!v || v.startsWith('••')) return;
-      localStorage.setItem(UC_GH_TOKEN_KEY, v);
-      ghTokIn.value = '•••••••• (saved locally)';
-      if ($('#uc-gh-status')) $('#uc-gh-status').textContent = 'Token saved locally (never leaves your browser except to api.github.com).';
+      saveAndVerifyPat(ghTokIn.value, $('#uc-gh-status'));
     });
   }
   if ($('#uc-gh-forget')) {
@@ -1581,13 +1577,53 @@
     }
   }
 
+  async function saveAndVerifyPat(rawVal, noteEl) {
+    const clean = String(rawVal || '').trim().replace(/^["']|["']$/g, '').replace(/\s+/g, '');
+    if (!clean || clean.startsWith('••')) return localStorage.getItem(UC_GH_TOKEN_KEY) || '';
+    if (!/^(github_pat_|ghp_|gho_|ghu_)/.test(clean)) {
+      if (noteEl) noteEl.innerHTML = '<span class="bad">That does not look like a GitHub token (must start with <code>github_pat_</code> or <code>ghp_</code> — watch out for Safari password autofill!).</span>';
+      return '';
+    }
+    if (noteEl) noteEl.textContent = 'Verifying token with GitHub…';
+    try {
+      const r = await fetch('https://api.github.com/user', {
+        headers: { Authorization: `Bearer ${clean}`, Accept: 'application/vnd.github+json' },
+      });
+      if (!r.ok) {
+        if (noteEl) noteEl.innerHTML = `<span class="bad">GitHub rejected this token (HTTP ${r.status}). Generate a fresh Fine-Grained PAT for <code>dmic7995/energy-desk</code> with Actions (R/W) + Contents (R/W).</span>`;
+        return '';
+      }
+      const u = await r.json();
+      localStorage.setItem(UC_GH_TOKEN_KEY, clean);
+      if ($('#bm-pat-input')) $('#bm-pat-input').value = '•••••••• (saved locally)';
+      if ($('#uc-gh-token')) $('#uc-gh-token').value = '•••••••• (saved locally)';
+      if (noteEl) noteEl.innerHTML = `<span class="ok">✓ Authenticated as <b>${esc(u.login || 'GitHub user')}</b> — token saved locally.</span>`;
+      return clean;
+    } catch (err) {
+      if (noteEl) noteEl.innerHTML = `<span class="bad">Could not verify token: ${esc(err.message)}</span>`;
+      return '';
+    }
+  }
+
   async function launchBriefBuild() {
     const tk = (($('#bm-tk-input') && $('#bm-tk-input').value) || '').trim().toUpperCase().replace(/[^A-Z0-9.:-]/g, '');
     const errEl = $('#bm-setup-err');
     if (!tk) { errEl.textContent = 'Enter a valid ticker symbol (e.g., CVX, MPC, LNG, FRO).'; return; }
-    const token = localStorage.getItem(UC_GH_TOKEN_KEY) || '';
+    // Auto-save & verify if user pasted a token into the box without clicking Save first
+    const patInVal = ($('#bm-pat-input') && $('#bm-pat-input').value) || '';
+    let token = localStorage.getItem(UC_GH_TOKEN_KEY) || '';
+    if (patInVal && !patInVal.startsWith('••')) {
+      token = await saveAndVerifyPat(patInVal, $('#bm-pat-note'));
+      if (!token) return;
+    }
     if (!token) {
-      errEl.textContent = 'Save a GitHub Fine-Grained PAT above first, or click "Or Submit via GitHub Issue ↗" for zero-token build.';
+      errEl.textContent = 'Paste & save a valid GitHub Fine-Grained PAT (github_pat_...) above first, or click "Or Submit via GitHub Issue ↗".';
+      return;
+    }
+    if (!/^(github_pat_|ghp_|gho_|ghu_)/.test(token)) {
+      localStorage.removeItem(UC_GH_TOKEN_KEY);
+      syncBriefPatUi();
+      errEl.textContent = 'Cleared invalid saved token (likely browser password autofill). Paste your github_pat_... token and try again.';
       return;
     }
 
@@ -1807,11 +1843,7 @@
   }
   if ($('#bm-pat-save')) {
     $('#bm-pat-save').addEventListener('click', () => {
-      const v = ($('#bm-pat-input').value || '').trim();
-      if (!v || v.startsWith('••')) return;
-      localStorage.setItem(UC_GH_TOKEN_KEY, v);
-      syncBriefPatUi();
-      if ($('#uc-gh-token')) $('#uc-gh-token').value = '•••••••• (saved locally)';
+      saveAndVerifyPat($('#bm-pat-input').value, $('#bm-pat-note'));
     });
   }
   if ($('#bm-pat-clear')) {

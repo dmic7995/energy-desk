@@ -240,7 +240,7 @@
             <details class="uc-gh-details" id="uc-gh-sync">
               <summary class="muted">Optional: Direct 1-click GitHub Archive Push (saves CSV into <code>data/undercovered/raw/</code> &amp; triggers W9 + Pages deploy across all devices)</summary>
               <div class="controls" style="margin-top:8px">
-                <input type="password" id="uc-gh-token" placeholder="GitHub fine-grained PAT (Contents: Read/Write on energy-desk)" aria-label="GitHub personal access token" style="min-width:290px">
+                <input type="password" id="uc-gh-token" autocomplete="new-password" data-lpignore="true" placeholder="GitHub fine-grained PAT (github_pat_...)" aria-label="GitHub personal access token" style="min-width:290px">
                 <button type="button" id="uc-gh-save" class="btn-sm">Save Token Locally</button>
                 <button type="button" id="uc-gh-forget" class="btn-sm">Forget Token</button>
                 <button type="button" id="uc-gh-push-all" class="btn-sm">Push All Local Lists to GitHub</button>
@@ -418,8 +418,8 @@
             <label for="bm-pat-input"><b>GitHub Token</b> <span class="muted">(stored locally in this browser only)</span></label>
           </div>
           <div class="controls" style="margin:0">
-            <input type="password" id="bm-pat-input" placeholder="Fine-grained PAT: Actions (R/W) + Contents (R/W) on energy-desk" style="flex:1;min-width:240px">
-            <button type="button" class="btn-sm" id="bm-pat-save">Save</button>
+            <input type="password" id="bm-pat-input" autocomplete="new-password" data-lpignore="true" placeholder="Paste github_pat_... (Actions R/W + Contents R/W on energy-desk)" style="flex:1;min-width:240px">
+            <button type="button" class="btn-sm" id="bm-pat-save">Save &amp; Verify</button>
             <button type="button" class="btn-sm" id="bm-pat-clear">Clear</button>
           </div>
           <p class="muted" id="bm-pat-note" style="font-size:0.78rem;margin:5px 0 0">Needs a GitHub Fine-Grained PAT scoped to <code>dmic7995/energy-desk</code> with <b>Actions: Read &amp; Write</b> and <b>Contents: Read &amp; Write</b>.</p>
