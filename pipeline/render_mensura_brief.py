@@ -1686,16 +1686,22 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     # ══════════════════════════════════════════════════════════════════════════
     # ASSEMBLE FULL MENSURA, NUMERUS, PONDUS HTML DOCUMENT
     # ══════════════════════════════════════════════════════════════════════════
-    # Optional Claude Opus 5.5 Seeking Alpha Analytical Essay (data/briefs/opus_reviews/<TK>.md)
+    # Optional Seeking Alpha Analytical Essay (data/briefs/opus_reviews/<TK>.md)
     opus_review_html = ""
     opus_md_path = REPO_ROOT / "data" / "briefs" / "opus_reviews" / f"{safe_tk}.md"
     if opus_md_path.exists():
         raw_op = opus_md_path.read_text(encoding="utf-8").strip()
         if raw_op:
             essay_body = render_sa_essay_markdown(raw_op)
+            meta_op = load_json_safe(REPO_ROOT / "data" / "briefs" / "opus_reviews" / f"{safe_tk}.meta.json", {})
+            model_labels = [x for x in (meta_op.get("labels") or []) if isinstance(x, str) and x.strip()]
+            if model_labels:
+                model_badge = "Multi-Model (" + " · ".join(dict.fromkeys(model_labels)) + ")"
+            else:
+                model_badge = "Claude Opus 5.5"
             opus_review_html = (
                 f'<section class="sa-essay">'
-                f'<div class="sa-kicker">Seeking Alpha Analytical Essay Draft · Claude Opus 5.5 · Modeled on M&amp;T Research Group</div>'
+                f'<div class="sa-kicker">Seeking Alpha Analytical Essay Draft · {esc(model_badge)} · Modeled on M&amp;T Research Group</div>'
                 f'{essay_body}'
                 f'</section>'
             )
