@@ -310,7 +310,7 @@ def main() -> None:
 
     os.makedirs("data/undercovered", exist_ok=True)
     with open("data/undercovered/history.json", "w", encoding="utf-8") as f:
-        json.dump(out_doc, f, indent=2)
+        json.dump(out_doc, f, separators=(",", ":"))
         f.write("\n")
 
     today = datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d")

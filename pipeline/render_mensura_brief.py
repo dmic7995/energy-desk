@@ -19,6 +19,7 @@ import csv
 import html
 import json
 import math
+import re
 import statistics
 import sys
 from datetime import datetime, timezone
@@ -150,6 +151,130 @@ def load_json_safe(path: Path, default: Any) -> Any:
         except Exception:
             pass
     return default
+
+
+_UC_HISTORY_CACHE: Optional[Dict[str, Any]] = None
+
+
+def load_undercovered_status(tk_u: str) -> Optional[Dict[str, Any]]:
+    global _UC_HISTORY_CACHE
+    if _UC_HISTORY_CACHE is None:
+        _UC_HISTORY_CACHE = load_json_safe(REPO_ROOT / "data" / "undercovered" / "history.json", {})
+    if not isinstance(_UC_HISTORY_CACHE, dict):
+        return None
+    total_lists = _UC_HISTORY_CACHE.get("lists")
+    date_range = _UC_HISTORY_CACHE.get("date_range") or []
+    for t in (_UC_HISTORY_CACHE.get("trends") or []):
+        if isinstance(t, dict) and str(t.get("ticker", "")).upper() == tk_u:
+            return {
+                "appearances": t.get("appearances"),
+                "total_lists": total_lists,
+                "date_range": date_range,
+                "streak": t.get("streak"),
+                "active": t.get("active"),
+                "first_seen": t.get("first_seen"),
+                "last_seen": t.get("last_seen"),
+                "latest_pay": t.get("latest_pay"),
+                "first_pay": t.get("first_pay"),
+                "latest_pv": t.get("latest_pv"),
+                "pending": t.get("pending"),
+            }
+    return None
+
+
+def _md_inline(txt: str) -> str:
+    s = esc(txt)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", s)
+    return s
+
+
+def render_sa_essay_markdown(raw_md: str) -> str:
+    """Convert structured Seeking Alpha essay markdown (from Opus 5.5) to Mensura HTML."""
+    lines = raw_md.replace("\r\n", "\n").splitlines()
+    out: List[str] = []
+    in_ul = False
+    in_ol = False
+    lead_used = False
+    para_buf: List[str] = []
+
+    def flush_para() -> None:
+        nonlocal lead_used
+        if not para_buf:
+            return
+        text = " ".join(x.strip() for x in para_buf).strip()
+        para_buf.clear()
+        if not text:
+            return
+        # Standalone italic line right after headline = standfirst deck
+        if not lead_used and len(text) > 10 and text.startswith("*") and text.endswith("*") and not text.startswith("**"):
+            out.append(f'<p class="sa-deck">{_md_inline(text[1:-1].strip())}</p>')
+            return
+        if not lead_used:
+            lead_used = True
+            out.append(f'<p class="lead">{_md_inline(text)}</p>')
+        else:
+            out.append(f'<p>{_md_inline(text)}</p>')
+
+    def close_lists() -> None:
+        nonlocal in_ul, in_ol
+        if in_ul:
+            out.append("</ul>")
+            in_ul = False
+        if in_ol:
+            out.append("</ol>")
+            in_ol = False
+
+    for raw in lines:
+        s = raw.strip()
+        if not s:
+            flush_para()
+            close_lists()
+            continue
+        if s.startswith("### "):
+            flush_para()
+            close_lists()
+            out.append(f'<h4>{_md_inline(s[4:].strip())}</h4>')
+        elif s.startswith("## "):
+            flush_para()
+            close_lists()
+            out.append(f'<h3>{_md_inline(s[3:].strip())}</h3>')
+        elif s.startswith("# "):
+            flush_para()
+            close_lists()
+            out.append(f'<div class="sa-headline">{_md_inline(s[2:].strip())}</div>')
+        elif s.startswith("> "):
+            flush_para()
+            close_lists()
+            out.append(f'<div class="exemplum">{_md_inline(s[2:].strip())}</div>')
+        elif re.match(r"^[-*•]\s+", s):
+            flush_para()
+            if in_ol:
+                out.append("</ol>")
+                in_ol = False
+            if not in_ul:
+                out.append('<ul class="clean">')
+                in_ul = True
+            item = re.sub(r"^[-*•]\s+", "", s)
+            out.append(f"<li>{_md_inline(item)}</li>")
+        elif re.match(r"^\d+\.\s+", s):
+            flush_para()
+            if in_ul:
+                out.append("</ul>")
+                in_ul = False
+            if not in_ol:
+                out.append('<ol class="items">')
+                in_ol = True
+            item = re.sub(r"^\d+\.\s+", "", s)
+            out.append(f"<li>{_md_inline(item)}</li>")
+        else:
+            close_lists()
+            para_buf.append(s)
+
+    flush_para()
+    close_lists()
+    return "\n".join(out)
 
 
 def load_bars_csv(path: Path) -> List[Dict[str, Any]]:
@@ -1402,18 +1527,177 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     )
 
     # ══════════════════════════════════════════════════════════════════════════
+    # EXPORT COMPACT VERIFIED SUMMARY JSON FOR OPUS 5.5 SEEKING ALPHA ESSAYS
+    # ══════════════════════════════════════════════════════════════════════════
+    uc_status = load_undercovered_status(tk_u)
+    summaries_dir = REPO_ROOT / "data" / "briefs" / "summaries"
+    summaries_dir.mkdir(parents=True, exist_ok=True)
+    summary_payload = {
+        "ticker": tk_u,
+        "safe_ticker": safe_tk,
+        "name": company_name,
+        "exchange": exchange,
+        "sector": sector,
+        "industry": industry,
+        "subsector": sub.get("label"),
+        "ppi_series": ppi_sid,
+        "ppi_name": sub.get("ppi_name"),
+        "ppi_caveat": sub.get("ppi_caveat"),
+        "dominant_cost_hint": sub.get("dominant_cost_hint"),
+        "primary_commodity": sub.get("primary_commodity"),
+        "compiled_date": today_str,
+        "price": px,
+        "price_date": px_date,
+        "currency": info.get("currency"),
+        "financial_currency": info.get("financial_currency"),
+        "market_cap": mcap,
+        "beta": beta,
+        "pe_ttm": pe_ttm,
+        "pe_fwd": pe_fwd,
+        "ev_ebitda": ev_ebitda,
+        "ev_rev": ev_rev,
+        "pb": pb,
+        "div_yield_pct": div_yld,
+        "fcf_yield_pct": fcf_yield,
+        "gross_margin": gross_m,
+        "operating_margin": op_m,
+        "profit_margin": net_m,
+        "roe": roe,
+        "roa": roa,
+        "shares_outstanding": info.get("shares_outstanding"),
+        "float_shares": info.get("float_shares"),
+        "held_pct_institutions": info.get("held_percent_institutions"),
+        "held_pct_insiders": info.get("held_percent_insiders"),
+        "short_pct_float": info.get("short_percent_of_float"),
+        "short_ratio": info.get("short_ratio"),
+        "next_earnings": fmt_date(next_earn) if next_earn else None,
+        "headquarters": ", ".join(x for x in [profile.get("city"), profile.get("country")] if x),
+        "employees": profile.get("employees"),
+        "sec_cik": sec_xbrl.get("cik"),
+        "description": (description or "")[:1400],
+        "undercovered_archive": uc_status,
+        "returns": rets,
+        "income_and_capital_fy": [
+            {
+                "year": y.get("year"),
+                "revenue": y.get("revenue"),
+                "cost_of_revenue": y.get("cost_of_revenue"),
+                "gross_profit": y.get("gross_profit"),
+                "ebitda": y.get("ebitda"),
+                "ebit": y.get("ebit"),
+                "depreciation": y.get("depreciation"),
+                "interest_expense": y.get("interest_expense"),
+                "tax_provision": y.get("tax_provision"),
+                "net_income": y.get("net_income"),
+                "eps_diluted": y.get("eps_diluted"),
+                "ocf": y.get("operating_cash_flow"),
+                "capex": y.get("capex"),
+                "fcf": y.get("fcf"),
+                "dividends_paid": y.get("dividends_paid"),
+                "buybacks": y.get("buybacks"),
+                "equity_returns_total": ((y.get("dividends_paid") or 0) + (y.get("buybacks") or 0)) if (y.get("dividends_paid") or y.get("buybacks")) else None,
+                "debt_repaid": y.get("debt_repaid"),
+                "debt_issued": y.get("debt_issued"),
+                "cash": y.get("cash"),
+                "total_debt": y.get("total_debt"),
+                "net_debt": y.get("net_debt"),
+                "equity": y.get("equity"),
+                "shares": y.get("shares"),
+            }
+            for y in fys[:5]
+        ],
+        "dual_deflator": {
+            "ok": defl_audit.get("ok"),
+            "macro_vintage": macro_vintage,
+            "stats": dstats,
+            "recent_quarters": [
+                {
+                    "qkey": q.get("qkey"),
+                    "rev": q.get("rev_best"),
+                    "ppi_idx": q.get("ppi_idx"),
+                    "real_rev": q.get("real_rev"),
+                    "nom_rev_rank": q.get("nom_rev_rank"),
+                    "real_rev_rank": q.get("real_rev_rank"),
+                    "eps": q.get("eps_best"),
+                    "cpi_idx": q.get("cpi_idx"),
+                    "real_eps_cpi": q.get("real_eps_cpi"),
+                    "is_2020_artifact": q.get("is_2020_artifact"),
+                    "crack_proxy": q.get("crack_proxy"),
+                    "rev_source": q.get("rev_source"),
+                    "rev_var_pct": q.get("rev_var_pct"),
+                }
+                for q in (defl_audit.get("quarterly") or [])[-8:]
+            ],
+            "annual": (defl_audit.get("annual") or [])[:5],
+        },
+        "valuation": {
+            "dcf": {
+                k: dcf.get(k)
+                for k in ("ok", "fcf_base", "ke_default", "ke_norm", "beta_norm", "beta_flag", "bear", "base", "bull", "normalized_beta_dcf", "market_implied_growth")
+                if k in dcf
+            },
+            "altman": altman,
+            "piotroski": {k: piotroski.get(k) for k in ("ok", "score", "zone") if k in piotroski},
+            "beneish": {k: beneish.get(k) for k in ("ok", "m", "zone") if k in beneish},
+        },
+        "technicals": tech_snap,
+        "hard_asset_and_ratios": {
+            "px_div_gold": px_div_gold,
+            "px_div_silver": px_div_silver,
+            "px_div_wti": px_div_wti,
+            "gold_spot": gold_spot,
+            "silver_spot": silver_spot,
+            "wti_spot": wti_spot,
+            "brent_spot": brent_spot,
+            "ng_spot": ng_spot,
+            "rf_pct": rf_pct,
+            "etf_tk": etf_tk,
+            "peer_tk": peer_tk,
+            "gold_stats": st_gold,
+            "wti_stats": st_wti,
+            "ng_stats": st_ng,
+            "etf_stats": st_etf,
+            "peer_stats": st_peer,
+        },
+        "consensus_and_peers": {
+            "recommendation_key": info.get("recommendation_key"),
+            "recommendation_mean": info.get("recommendation_mean"),
+            "num_analysts": n_analysts,
+            "target_low": t_lo,
+            "target_mean": t_mean,
+            "target_high": t_hi,
+            "peer_medians": {"pe": med_pe, "forward_pe": med_fpe, "ev_ebitda": med_ev, "pb": med_pb, "op_margin": med_om, "roe": med_roe, "div_yield_pct": med_div},
+            "earnings_beats_last8": beats,
+            "earnings_count_last8": len(recent_earn),
+            "avg_surprise_pct": avg_surp,
+            "last_earnings": last_e,
+        },
+        "audit_flags": [
+            {"check": a, "detail": re.sub(r"<[^>]+>", "", c)}
+            for a, _b, c in audit_rows
+        ],
+        "recent_events": [
+            {"date": it["date"], "kind": it["kind"], "title": it["title"][:140], "src": it["src"]}
+            for it in chron[:8]
+        ],
+    }
+    (summaries_dir / f"{safe_tk}.json").write_text(json.dumps(summary_payload, indent=2, default=str) + "\n", encoding="utf-8")
+
+    # ══════════════════════════════════════════════════════════════════════════
     # ASSEMBLE FULL MENSURA, NUMERUS, PONDUS HTML DOCUMENT
     # ══════════════════════════════════════════════════════════════════════════
-    # Optional Claude Opus 5.5 editorial & thesis-fit note (data/briefs/opus_reviews/<TK>.md)
+    # Optional Claude Opus 5.5 Seeking Alpha Analytical Essay (data/briefs/opus_reviews/<TK>.md)
     opus_review_html = ""
     opus_md_path = REPO_ROOT / "data" / "briefs" / "opus_reviews" / f"{safe_tk}.md"
     if opus_md_path.exists():
         raw_op = opus_md_path.read_text(encoding="utf-8").strip()
         if raw_op:
-            paras = [f"<p>{esc(p.strip())}</p>" for p in raw_op.split("\n\n") if p.strip()]
+            essay_body = render_sa_essay_markdown(raw_op)
             opus_review_html = (
-                f'<div class="exemplum"><h3>Claude Opus 5.5 Editorial &amp; Thesis-Fit Synthesis</h3>'
-                f'{"".join(paras)}</div>'
+                f'<section class="sa-essay">'
+                f'<div class="sa-kicker">Seeking Alpha Analytical Essay Draft · Claude Opus 5.5 · Modeled on M&amp;T Research Group</div>'
+                f'{essay_body}'
+                f'</section>'
             )
 
     title_initial = esc(company_name[:1])
@@ -1480,6 +1764,12 @@ a:hover{{text-decoration-color:var(--red)}}
 :root[data-theme="nocturne"] .optio{{border-color:var(--gold)}}
 .optio h3{{margin:0 0 .05in;font-size:10.4pt}}
 .exemplum{{background:var(--tint);padding:.1in .14in;margin:.12in 0;border-left:2.6px solid var(--red);font-size:10.3pt}}
+.sa-essay{{background:var(--surface);border-top:2.2px solid var(--red);border-bottom:2.2px solid var(--red);padding:.16in .18in .14in;margin:.16in 0}}
+.sa-kicker{{font:400 8.2pt/1.2 "IM FELL English SC",serif;letter-spacing:.08em;color:var(--red);text-transform:lowercase;margin-bottom:.06in}}
+.sa-headline{{font:600 17pt/1.2 "EB Garamond",serif;color:var(--ink);margin:.02in 0 .06in}}
+.sa-deck{{font:italic 11.2pt/1.36 "EB Garamond",serif;color:var(--soft);margin:0 0 .12in;text-align:left}}
+.sa-essay h3{{font:500 11.4pt/1.25 "IM FELL English SC",serif;color:var(--red);margin:.16in 0 .05in;border-bottom:.5px solid var(--hair);padding-bottom:2px}}
+.sa-essay h4{{font:600 10.4pt/1.25 "EB Garamond",serif;color:var(--ink);margin:.1in 0 .03in}}
 .bm-table-wrap{{width:100%;overflow-x:auto}}
 table{{width:100%;border-collapse:collapse;margin:.09in 0 .05in;font-size:9.3pt;line-height:1.3;font-variant-numeric:tabular-nums lining-nums}}
 thead th{{font:400 8.3pt/1.22 "IM FELL English SC",serif;text-align:left;vertical-align:bottom;border-top:1.3px solid var(--ink);border-bottom:.6px solid var(--ink);padding:4.5px 4.5px;letter-spacing:.03em}}
