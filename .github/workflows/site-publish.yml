@@ -8,12 +8,13 @@ on:
       - 'data/briefs/**'
       - 'data/fincept/**'
       - 'data/news/**'
+      - 'data/undercovered/**'
       - 'data/summary.json'
       - 'data/stocks.json'
       - 'data/setups.json'
       - '.github/workflows/site-publish.yml'
   workflow_run:
-    workflows: ['W10 Site Build']
+    workflows: ['W10 Site Build', 'W9 Undercovered Screen']
     types: [completed]
   workflow_dispatch:
 

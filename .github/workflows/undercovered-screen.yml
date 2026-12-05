@@ -16,5 +16,14 @@ jobs:
           python-version: "3.12"
       - name: Install deps
         run: pip install pandas
-      - name: Screen CSVs
+      - name: Screen & archive CSVs
         run: python pipeline/undercovered.py
+      - name: Commit archive & trend history
+        run: |
+          git config user.name "energy-desk-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/undercovered/history.json data/_ready/undercovered/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(undercovered): update archive & trend history"
+            git push
+          fi

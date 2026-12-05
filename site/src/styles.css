@@ -529,3 +529,70 @@ tbody tr:hover { background: var(--surface-alt); }
   letter-spacing: 0.05em;
 }
 .col-cross { color: var(--accent); font-size: 0.95rem; }
+
+/* Undercovered Archive, Historical Backfill & Trend Analysis */
+.uc-hist-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  background: var(--surface-alt);
+  border: 1px dashed var(--gilt);
+  border-radius: 4px;
+}
+.uc-hist-title {
+  font: 600 0.85rem/1.2 var(--sc);
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+.uc-hist-bar input[type="date"],
+.uc-hist-bar input[type="file"] {
+  font-size: 0.82rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+.uc-gh-details {
+  margin: 6px 0 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+}
+.uc-gh-details summary { cursor: pointer; font-size: 0.82rem; }
+.uc-trend-svg {
+  margin: 10px 0;
+  padding: 10px 12px 6px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.uc-trend-svg svg { display: block; width: 100%; height: auto; }
+.uc-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+}
+.uc-diff-panel {
+  padding: 10px 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.uc-diff-panel h4 {
+  margin: 0 0 6px;
+  font: 600 0.82rem/1.2 var(--sc);
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+.uc-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.subhead {
+  font: 600 0.9rem/1.2 var(--sc);
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
