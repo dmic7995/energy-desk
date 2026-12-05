@@ -35,8 +35,8 @@ One tight thesis paragraph summarizing expectations across BOTH fundamentals (re
 
 {{CHART:SANKEY}}
 
-[Paragraph 1 — Latest Earnings Release & Where Every Dollar Went]
-Analyze the latest earnings release (latest quarter & trailing/annual breakdown) and walk directly through the Sankey revenue waterfall showing where every dollar went: core revenue vs. cost of revenue / operating expenses (identifying the single dominant % claim on the top line), D&A, interest, tax, net income/margin, and cash flow conversion (OCF, CapEx, FCF).
+[Paragraph 1 — Latest Quarterly Earnings Release & Where Every Dollar Went]
+Analyze the latest quarterly earnings release (`quarterly_financials[0]` vs. prior quarters — quarterly basis, NOT yearly) and interpret the quarterly Sankey revenue waterfall shown above: trace where every dollar of quarterly revenue went (dominant cost line % of revenue, D&A, interest, tax, net income/margin) plus quarterly OCF, CapEx, FCF, and equity returns strictly separated from creditor debt paydown.
 
 {{CHART:DEFLATOR}}
 
@@ -47,18 +47,18 @@ Interpret the Nominal vs. Real Revenue (`ppi_series`) and Nominal vs. Real EPS (
 
 {{CHART:NOMINAL_TA}}
 
-[Paragraph 1 — Nominal Price Chart, Technicals & Pattern Price Projections]
-Analyze the nominal daily/weekly price chart: current price vs. 52-week range, 50-DMA, 200-DMA, Ichimoku Cloud posture, RSI(14), MACD, and any detected Tri-Peak Fractal or Mercatuum classical patterns (channels, cup-and-handle, inverse H&S, breakouts). State clear nominal support/invalidation levels and measured price projections derived from the chart structure.
+[Paragraph 1 — Nominal Price Chart, Tabula Patterns, Relevance & Price Projections]
+Interpret the nominal Ichimoku/RSI/MACD + Tabula Mercatuum Pattern & Tri-Peak Fractal chart snippets and pattern projection table shown above (`tabula_pattern_projections['nominal']`): explicitly name each detected pattern (Channel, Double Bottom/Top, Wedge/Triangle, Tri-Peak Base/Top), explain its structural relevance right now, and state the exact measured price projections and invalidation levels derived from those patterns alongside 50/200-DMA, Ichimoku cloud, and RSI(14).
 
 {{CHART:ETF_PEER_RATIO}}
 
-[Paragraph 2 — Stock-to-ETF / Benchmark Corp Ratio Chart & Nominal Scenario Comparison]
-Analyze the Stock ÷ Sector ETF (`etf_tk`) and/or Stock ÷ Primary Peer (`peer_tk`) log-scaled ratio chart: 1Y trend, correlation, 1Y floor, median, current spot ratio, and 1Y breakout high. Using the pre-computed `etf_scenario_matrix` (and `peer_scenario_matrix` if present) in the summary JSON, calculate and state the implied nominal stock prices across clean benchmark price scenarios (below, near, and above spot).
+[Paragraph 2 — Stock-to-ETF / Benchmark Corp Ratio Patterns & Nominal Scenario Comparison]
+Interpret the Stock ÷ Sector ETF (`etf_tk`) and Stock ÷ Primary Peer (`peer_tk`) Tabula ratio chart snippets and pattern cards (`tabula_pattern_projections['etf_ratio']` and `etf_scenario_matrix`): explain the relevance of any detected ratio patterns and translate their measured ratio targets and 1Y ratio boundaries into exact implied nominal USD stock prices across clean benchmark price levels below, near, and above spot.
 
 {{CHART:HARD_ASSET_RATIO}}
 
-[Paragraph 3 — Stock-to-Hard-Asset Ratio Chart & Dynamic 100 / 500 Nominal Price Comparison]
-Analyze the Stock ÷ Gold (and Stock ÷ Silver for refiners, or Stock ÷ WTI/Henry Hub) log-scaled ratio chart: 1Y floor, median, spot ratio, and 1Y breakout trigger. Using the pre-computed `gold_scenario_matrix` in the summary JSON — explicitly anchored to today's Gold spot, the **nearest hundred**, the **nearest multiple of $500 below spot**, and the **nearest multiple of $500 above spot** — present the exact nominal price comparison at key ratio boundaries (median and breakout high vs. floor).
+[Paragraph 3 — Stock-to-Hard-Asset Ratio Patterns & Dynamic 100 / 500 Nominal Price Comparison]
+Interpret the Stock ÷ Gold (and Stock ÷ Silver for refiners, or Stock ÷ WTI/Henry Hub) Tabula ratio chart snippets and pattern cards (`tabula_pattern_projections['gold_ratio']` and `gold_scenario_matrix`): explain the relevance of detected hard-asset ratio patterns (Tri-Peak Base/Top, Channel, Triangle/Wedge, Double Bottom) and compare implied nominal USD stock prices at today's Gold spot, the **nearest hundred**, the **nearest multiple of $500 below spot**, and the **nearest multiple of $500 above spot** across both 1Y boundaries and pattern-projected ratio targets.
 
 ## Conclusions and Outlook
 

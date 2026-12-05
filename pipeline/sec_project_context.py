@@ -52,21 +52,21 @@ def _strip_html(raw: str) -> str:
     return txt.strip()
 
 
-def _extract_sentences(text: str, max_chars: int = 350000) -> List[str]:
+def _extract_sentences(text: str, max_chars: int = 650000) -> List[str]:
     text = text[:max_chars]
     # Split on sentence boundaries carefully
     raw_sents = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", text)
     out: List[str] = []
     for s in raw_sents:
         s = s.strip()
-        if len(s) < 65 or len(s) > 460:
+        if len(s) < 60 or len(s) > 520:
             continue
         if BOILERPLATE_RE.search(s):
             continue
         if not PROJECT_KW_RE.search(s):
             continue
         # Require at least one concrete detail (a year, dollar figure, unit, or percentage)
-        if not re.search(r"(\$|202[3-7]|%|million|billion|boe|bbl|mcf|mtpa|vessel|rig|well|field|basin|facility|train)", s, re.I):
+        if not re.search(r"(\$|202[3-7]|%|million|billion|boe|bbl|mcf|mtpa|vessel|rig|well|field|basin|facility|train|refiner|acre|barrel)", s, re.I):
             continue
         out.append(s)
     return out
@@ -128,23 +128,23 @@ def extract_project_context(ticker: str, fincept_doc: Optional[Dict[str, Any]] =
     raw_news = fin.get("news")
     ticker_news = (raw_news.get("data") if isinstance(raw_news, dict) else raw_news) or []
 
-    # Select high-value filings: latest 10-K/20-F, latest 2026 10-Q/6-K, and up to 2 recent 8-Ks
+    # Select high-value filings: up to 2 Form 10-Ks/20-Fs (covers 2025 & 2024 projects), 2 latest 10-Qs/6-Ks, and up to 4 recent 8-Ks
     picked: List[Dict[str, Any]] = []
     seen_forms = {"10-K": 0, "10-Q": 0, "8-K": 0}
     for fl in sec_filings:
         if not isinstance(fl, dict):
             continue
         form = str(fl.get("form") or "").upper()
-        if form in ("10-K", "20-F") and seen_forms["10-K"] < 1:
+        if form in ("10-K", "20-F") and seen_forms["10-K"] < 2:
             picked.append(fl)
             seen_forms["10-K"] += 1
         elif form in ("10-Q", "6-K") and seen_forms["10-Q"] < 2:
             picked.append(fl)
             seen_forms["10-Q"] += 1
-        elif form == "8-K" and seen_forms["8-K"] < 2:
+        elif form == "8-K" and seen_forms["8-K"] < 4:
             picked.append(fl)
             seen_forms["8-K"] += 1
-        if len(picked) >= 5:
+        if len(picked) >= 8:
             break
 
     by_year: Dict[str, List[Dict[str, Any]]] = {"2026": [], "2025": [], "2024": []}
@@ -217,7 +217,7 @@ def extract_project_context(ticker: str, fincept_doc: Optional[Dict[str, Any]] =
                 continue
             picked_yr.append({"source": item["source"], "text": item["text"]})
             picked_toks.append(toks)
-            if len(picked_yr) >= 6:
+            if len(picked_yr) >= 8:
                 break
         trimmed[yr] = picked_yr
 

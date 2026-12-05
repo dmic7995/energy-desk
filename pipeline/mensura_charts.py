@@ -748,16 +748,18 @@ def svg_nominal_vs_real_lines(
 
 def svg_capital_allocation_bars(
     title: str,
-    fy_rows: List[Dict[str, Any]],
+    period_rows: List[Dict[str, Any]],
     fmt_usd: Callable[[Optional[float]], str],
+    period_key: str = "qkey",
+    period_prefix: str = "",
 ) -> str:
-    """Visual grouped annual bars: OCF (azure), CapEx (gold), FCF (crimson/up), Equity Returns (green), Debt Repaid (grey)."""
-    clean = list(reversed(fy_rows[:5]))
+    """Visual grouped bars (Quarterly or Annual): OCF (azure), CapEx (gold), FCF (crimson), Equity Returns (green), Debt Repaid (grey)."""
+    clean = list(reversed(period_rows[:8]))
     if not clean:
         return ""
     all_v = []
     for y in clean:
-        for k in ("operating_cash_flow", "capex", "fcf", "debt_repaid"):
+        for k in ("operating_cash_flow", "ocf", "capex", "fcf", "debt_repaid"):
             if y.get(k) is not None:
                 all_v.append(float(y[k]))
         eq = (y.get("dividends_paid") or 0.0) + (y.get("buybacks") or 0.0)
@@ -768,12 +770,12 @@ def svg_capital_allocation_bars(
     lo = min(0.0, min(all_v) * 1.12)
     hi = max(1.0, max(all_v) * 1.15)
 
-    W, H = 680, 215
+    W, H = 680, 218
     PL, PR, PT, PB = 62, 16, 30, 30
     pw, ph = W - PL - PR, H - PT - PB
     n = len(clean)
     slot = pw / n
-    bw = max(6.0, min(14.0, (slot - 14.0) / 5.0))
+    bw = max(4.5, min(13.0, (slot - 10.0) / 5.0))
 
     def fy(v: float) -> float:
         return PT + (1.0 - (v - lo) / (hi - lo)) * ph
@@ -792,8 +794,9 @@ def svg_capital_allocation_bars(
     for i, y in enumerate(clean):
         cx = PL + (i + 0.5) * slot
         eq_ret = (y.get("dividends_paid") or 0.0) + (y.get("buybacks") or 0.0)
+        ocf_v = y.get("operating_cash_flow") if y.get("operating_cash_flow") is not None else y.get("ocf")
         series = [
-            (y.get("operating_cash_flow"), "var(--azure)"),
+            (ocf_v, "var(--azure)"),
             (y.get("capex"), "var(--gold)"),
             (y.get("fcf"), "var(--red)"),
             (eq_ret if eq_ret > 0 else None, "var(--up)"),
@@ -807,7 +810,8 @@ def svg_capital_allocation_bars(
             top = min(yv, zy)
             h = max(1.5, abs(yv - zy))
             bars_svg.append(f'<rect x="{x0 + j * (bw + 1):.1f}" y="{top:.1f}" width="{bw:.1f}" height="{h:.1f}" fill="{col}" opacity="0.86" rx="1"/>')
-        bars_svg.append(f'<text x="{cx:.1f}" y="{H - 10}" text-anchor="middle" font-size="8.6" font-weight="600" fill="var(--ink)">FY{esc(y.get("year"))}</text>')
+        plbl = f"{period_prefix}{y.get(period_key) or y.get('year') or ''}"
+        bars_svg.append(f'<text x="{cx:.1f}" y="{H - 10}" text-anchor="middle" font-size="8.2" font-weight="600" fill="var(--ink)">{esc(plbl)}</text>')
 
     return f"""<div class="chart-box">
 <svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(title)}">

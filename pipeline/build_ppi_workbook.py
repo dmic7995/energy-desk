@@ -364,8 +364,47 @@ def build_ppi_workbook(
                 ws_rf.cell(rr, cc).font = FONT_BOLD
     rf_end = max(rf_start, rf_start + len(q_rows) - 1)
 
+    # Append Quarterly Income, Cash Flow & Capital Allocation raw table (primary quarterly view!)
+    q_cap = summary_doc.get("quarterly_financials") or []
+    cur_raw_r = rf_end + 3
+    if q_cap:
+        ws_rf.cell(cur_raw_r, 1, "QUARTERLY INCOME, CASH FLOW & CAPITAL ALLOCATION ($ in millions, except EPS & Shares)").font = FONT_SEC
+        q_hdrs = [
+            "Quarter", "Period End", "Revenue ($mm)", "Cost of Rev ($mm)", "Gross Profit ($mm)", "EBITDA ($mm)",
+            "EBIT ($mm)", "D&A ($mm)", "Interest ($mm)", "Tax ($mm)", "Net Income ($mm)",
+            "Diluted EPS ($)", "OCF ($mm)", "CapEx ($mm)", "FCF ($mm)",
+            "Dividends [Eq]", "Buybacks [Eq]", "Total Eq Return", "Debt Repaid [Cred]",
+            "Cash ($mm)", "Total Debt ($mm)", "Net Debt ($mm)", "Equity ($mm)", "Shares (M)",
+        ]
+        for c, h in enumerate(q_hdrs, 1):
+            ws_rf.cell(cur_raw_r + 1, c, h)
+        _style_header_row(ws_rf, cur_raw_r + 1, len(q_hdrs), fill=NAVY_FILL)
+        for j, qy in enumerate(reversed(q_cap)):
+            rr = cur_raw_r + 2 + j
+            def _qm(k):
+                v = _num(qy.get(k))
+                return round(v / 1e6, 2) if v is not None else None
+            vals = [
+                qy.get("qkey"), qy.get("period_end"), _qm("revenue"), _qm("cost_of_revenue"), _qm("gross_profit"), _qm("ebitda"),
+                _qm("ebit"), _qm("depreciation"), _qm("interest_expense"), _qm("tax_provision"), _qm("net_income"),
+                _num(qy.get("eps_diluted")), _qm("ocf"), _qm("capex"), f"=M{rr}-N{rr}",
+                _qm("dividends_paid"), _qm("buybacks"), f'=IF(COUNT(P{rr}:Q{rr})>0,SUM(P{rr}:Q{rr}),"")', _qm("debt_repaid"),
+                _qm("cash"), _qm("total_debt"), _qm("net_debt"), _qm("equity"), _qm("shares"),
+            ]
+            for cc, val in enumerate(vals, 1):
+                cell = ws_rf.cell(rr, cc, val)
+                cell.border = BORDER_CELL
+                cell.font = FONT_BOLD if cc in (1, 15, 18) else (FONT_INPUT if not str(val or "").startswith("=") else FONT_DATA)
+                if cc == 12:
+                    cell.number_format = "$#,##0.00;($#,##0.00)"
+                elif cc == 24:
+                    cell.number_format = "#,##0.00"
+                elif cc > 2:
+                    cell.number_format = "#,##0.0;(#,##0.0)"
+        cur_raw_r = cur_raw_r + 2 + len(q_cap) + 2
+
     # Append 5Y Annual Income, Cash Flow & Capital Allocation raw table underneath
-    ann_raw_start = rf_end + 3
+    ann_raw_start = cur_raw_r
     ws_rf.cell(ann_raw_start, 1, "5-YEAR ANNUAL INCOME, CASH FLOW & CAPITAL ALLOCATION ($ in millions, except EPS & Shares)").font = FONT_SEC
     fy_hdrs = [
         "Fiscal Year", "Revenue ($mm)", "Cost of Rev ($mm)", "Gross Profit ($mm)", "EBITDA ($mm)",

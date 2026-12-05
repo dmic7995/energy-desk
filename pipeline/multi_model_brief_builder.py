@@ -221,30 +221,30 @@ def build_prompt(part: str, tickers: List[str]) -> str:
     if part == "partB":
         return (
             common_rules
-            + f"\nTask (Part B — Financials: Sankey Money Flow + Inflation-Adjusted vs. Nominal Quarterly Context) for tickers: {tk_list} (file stems: {safe_list}).\n"
+            + f"\nTask (Part B — Quarterly Financials: Sankey Money Flow + Inflation-Adjusted vs. Nominal Quarterly Context) for tickers: {tk_list} (file stems: {safe_list}).\n"
             "For EACH ticker:\n"
-            "1. Read data/briefs/summaries/<SAFE_TK>.json.\n"
-            "2. Write TWO files per ticker (plain prose paragraphs, NO markdown headings, illustrative prose referencing the embedded SVG charts rather than reciting raw multi-row tables — note that full raw schedules live in the accompanying PPI Reconciliation Excel workbook):\n"
-            "   a) data/briefs/parts/<SAFE_TK>_partB_p1.md (~130–170 words — Latest Earnings & Where Every Dollar Went):\n"
-            "      Walk through the latest earnings release and interpret the Sankey revenue waterfall shown above: trace where every dollar of revenue went (cost of revenue / operating expenses — naming the dominant % claim on the top line — D&A, interest, tax, net income/margin, plus OCF, CapEx, FCF, and equity returns vs. debt paydown).\n"
-            "   b) data/briefs/parts/<SAFE_TK>_partB_p2.md (~140–185 words — Quarterly Earnings in Nominal vs. Inflation-Adjusted Bases):\n"
-            "      Interpret the Nominal vs. Real Revenue (`ppi_series`) and Nominal vs. Real EPS (`CPIAUCSL`) trend charts shown above using `dual_deflator`: highlight the exact ordinal rank shift (`nominal #X -> real #Y`), CV volatility compression ratio, whether recent earnings strength is real or price-level illusion, an explicit honest subsector PPI-fit caveat, and any 2020 artifact zone (referencing the accompanying `<SAFE_TK>_PPI_Reconciliation.xlsx` for the full quarterly series).\n"
+            "1. Read data/briefs/summaries/<SAFE_TK>.json — use `quarterly_financials` (QUARTERLY basis, NOT yearly!) and `dual_deflator`.\n"
+            "2. Write TWO files per ticker (plain prose paragraphs, NO markdown headings, illustrative prose interpreting the embedded quarterly SVG charts — raw multi-quarter schedules live in the accompanying `<SAFE_TK>_PPI_Reconciliation.xlsx` workbook):\n"
+            "   a) data/briefs/parts/<SAFE_TK>_partB_p1.md (~135–175 words — Latest Quarterly Earnings & Where Every Dollar Went):\n"
+            "      Walk through the latest quarterly earnings release (`quarterly_financials[0]` vs. prior quarters) and interpret the quarterly Sankey revenue waterfall shown above: trace where every dollar of quarterly revenue went (dominant cost line % of revenue, D&A, interest, tax, net income/margin) plus quarterly OCF, CapEx, FCF, and equity returns strictly separated from debt paydown.\n"
+            "   b) data/briefs/parts/<SAFE_TK>_partB_p2.md (~145–190 words — Quarterly Earnings in Nominal vs. Inflation-Adjusted Bases):\n"
+            "      Interpret the quarterly Nominal vs. Real Revenue (`ppi_series`) and Nominal vs. Real EPS (`CPIAUCSL`) trend line charts shown above using `dual_deflator`: highlight exact ordinal rank shifts (`nominal #X -> real #Y`), CV volatility compression ratio, whether recent quarterly strength is real or price-level illusion, an explicit honest subsector PPI-fit caveat, and any 2020 artifact zone (pointing to `<SAFE_TK>_PPI_Reconciliation.xlsx` for the full raw quarterly data).\n"
             "3. Write ONLY _partB_p1.md and _partB_p2.md files in data/briefs/parts/ and exit cleanly."
         )
 
     if part == "partC":
         return (
             common_rules
-            + f"\nTask (Part C — Technical Analysis: Nominal + ETF/Peer Ratio + Hard-Asset Ratio Scenarios) for tickers: {tk_list} (file stems: {safe_list}).\n"
+            + f"\nTask (Part C — Technical Analysis: Tabula Pattern Snippets, Relevance & Measured Price Projections across Nominal, ETF/Peer & Hard-Asset Ratios) for tickers: {tk_list} (file stems: {safe_list}).\n"
             "For EACH ticker:\n"
-            "1. Read data/briefs/summaries/<SAFE_TK>.json — especially `returns`, `technicals`, and `hard_asset_and_ratios` (including `etf_scenario_matrix`, `peer_scenario_matrix`, and `gold_scenario_matrix`).\n"
-            "2. Write THREE files per ticker (plain prose paragraphs, NO markdown headings):\n"
-            "   a) data/briefs/parts/<SAFE_TK>_partC_p1.md (~130–175 words — Nominal Price Chart & Pattern Projections):\n"
-            "      Analyze the nominal price chart shown above: spot price vs. 52-week range, 50-DMA, 200-DMA, Ichimoku Cloud posture, RSI(14), MACD, and detected Tri-Peak Fractal / classical pattern signals. State clear nominal support/invalidation levels and measured nominal price projections derived from the chart levels.\n"
-            "   b) data/briefs/parts/<SAFE_TK>_partC_p2.md (~130–175 words — Stock-to-ETF / Benchmark Corp Ratio Chart & Nominal Scenarios):\n"
-            "      Analyze the Stock ÷ Sector ETF (`etf_tk`) and Stock ÷ Primary Peer (`peer_tk`) ratio charts shown above (1Y change, correlation, 1Y floor, median, current ratio, 1Y high). Cite exact pre-computed implied nominal share prices from `etf_scenario_matrix` (and `peer_scenario_matrix` if present) across the clean benchmark price levels below, near, and above spot.\n"
-            "   c) data/briefs/parts/<SAFE_TK>_partC_p3.md (~140–185 words — Stock-to-Hard-Asset Ratio Chart & Dynamic 100 / ±500 Nominal Comparison):\n"
-            "      Analyze the Stock ÷ Gold (plus Silver if refiner / WTI if oil E&P) ratio chart shown above. Explicitly cite today's live Gold spot and the exact `gold_scenario_matrix` dynamic scenarios — the **nearest multiple of $500 below spot**, the **nearest hundred**, and the **nearest multiple of $500 above spot** — comparing implied nominal stock prices at the 1Y ratio floor, median, current ratio, and 1Y breakout high.\n"
+            "1. Read data/briefs/summaries/<SAFE_TK>.json — ESPECIALLY `tabula_pattern_projections` (`nominal`, `etf_ratio`, `gold_ratio`), `technicals`, `returns`, and `hard_asset_and_ratios` (`etf_scenario_matrix`, `gold_scenario_matrix`).\n"
+            "2. Write THREE files per ticker (plain prose paragraphs, NO markdown headings — each paragraph directly interprets the Tabula Mercatuum chart snippet, detected pattern card, and measured projections embedded right above it):\n"
+            "   a) data/briefs/parts/<SAFE_TK>_partC_p1.md (~150–195 words — Nominal Chart, Pattern Relevance & Measured Price Projections):\n"
+            "      Interpret the nominal Ichimoku/RSI/MACD + Tabula Mercatuum Pattern & Tri-Peak Fractal chart snippets shown above (`tabula_pattern_projections['nominal']`). Explicitly name EACH detected pattern (e.g., Ascending/Descending Channel, Double Bottom/Top, Triangle/Wedge, Tri-Peak Base/Top), explain WHY that pattern is structurally relevant right now (accumulation base, distribution cap, volatility squeeze, or trend channel), and state the EXACT measured price projections (`projection`) and invalidation levels (`invalidation`) derived from those patterns alongside 50/200-DMA, Ichimoku cloud, and RSI(14).\n"
+            "   b) data/briefs/parts/<SAFE_TK>_partC_p2.md (~140–185 words — Stock-to-ETF / Benchmark Corp Ratio Patterns & Implied Nominal Scenarios):\n"
+            "      Interpret the Stock ÷ Sector ETF (`etf_tk`) and Stock ÷ Primary Peer (`peer_tk`) Tabula ratio chart snippets (`tabula_pattern_projections['etf_ratio']` and `etf_scenario_matrix`). Explain the relevance of any detected ratio patterns (channels, wedges, double tops/bottoms, tri-peaks) and translate their measured ratio targets and 1Y ratio boundaries into exact implied nominal USD share prices across clean ETF benchmark levels below, near, and above spot.\n"
+            "   c) data/briefs/parts/<SAFE_TK>_partC_p3.md (~150–195 words — Stock-to-Hard-Asset Ratio Patterns & Dynamic 100 / ±500 Nominal Comparison):\n"
+            "      Interpret the Stock ÷ Gold (plus Silver if refiner / WTI if oil E&P) Tabula ratio chart snippets (`tabula_pattern_projections['gold_ratio']` and `gold_scenario_matrix`). Detail the relevance of detected Gold-ratio patterns (e.g., Tri-Peak Base/Top, Channel, Wedge, Double Bottom) and explicitly calculate/compare implied nominal USD share prices at today's Gold spot, the **nearest multiple of $500 below spot**, the **nearest hundred**, and the **nearest multiple of $500 above spot** across both 1Y ratio boundaries and pattern-projected ratio targets.\n"
             "3. Write ONLY _partC_p1.md, _partC_p2.md, and _partC_p3.md files in data/briefs/parts/ and exit cleanly."
         )
 

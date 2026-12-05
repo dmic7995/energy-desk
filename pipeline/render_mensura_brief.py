@@ -194,6 +194,291 @@ def _md_inline(txt: str) -> str:
     return s
 
 
+def _pick_stmt_val(row: Dict[str, Any], keys: Tuple[str, ...]) -> Optional[float]:
+    if not isinstance(row, dict):
+        return None
+    for k in keys:
+        v = num(row.get(k))
+        if v is not None:
+            return v
+    return None
+
+
+def extract_quarterly_financials(financials: Dict[str, Any], max_q: int = 8) -> List[Dict[str, Any]]:
+    """Extract normalized quarterly Income, Cash Flow & Balance Sheet rows (newest first)."""
+    qroot = financials.get("quarterly") if isinstance(financials, dict) else None
+    if not isinstance(qroot, dict):
+        return []
+    inc_m = qroot.get("income_statement") if isinstance(qroot.get("income_statement"), dict) else {}
+    bs_m = qroot.get("balance_sheet") if isinstance(qroot.get("balance_sheet"), dict) else {}
+    cf_m = qroot.get("cash_flow") if isinstance(qroot.get("cash_flow"), dict) else {}
+    periods = sorted(set(inc_m.keys()) | set(cf_m.keys()) | set(bs_m.keys()), reverse=True)
+    out: List[Dict[str, Any]] = []
+    for p in periods[:max_q]:
+        ds = str(p)[:10]
+        if len(ds) < 7 or not ds[:4].isdigit():
+            continue
+        mo = int(ds[5:7])
+        qnum = (mo - 1) // 3 + 1
+        qkey = f"{ds[:4]}Q{qnum}"
+        inc = inc_m.get(p) if isinstance(inc_m.get(p), dict) else {}
+        bs = bs_m.get(p) if isinstance(bs_m.get(p), dict) else {}
+        cf = cf_m.get(p) if isinstance(cf_m.get(p), dict) else {}
+
+        rev = _pick_stmt_val(inc, ("Total Revenue", "Operating Revenue"))
+        cor = _pick_stmt_val(inc, ("Reconciled Cost Of Revenue", "Cost Of Revenue"))
+        gp = _pick_stmt_val(inc, ("Gross Profit",))
+        if gp is None and rev is not None and cor is not None:
+            gp = rev - cor
+        sga = _pick_stmt_val(inc, ("Selling General And Administration", "General And Administrative Expense"))
+        rd = _pick_stmt_val(inc, ("Research And Development", "Exploration Development And Mineral Property Lease Expenses"))
+        ot = _pick_stmt_val(inc, ("Other Taxes", "Taxes Other Than Income"))
+        oop = _pick_stmt_val(inc, ("Other Operating Expenses",))
+        ebitda = _pick_stmt_val(inc, ("EBITDA", "Normalized EBITDA"))
+        ebit = _pick_stmt_val(inc, ("EBIT", "Operating Income"))
+        dep = _pick_stmt_val(inc, ("Reconciled Depreciation", "Depreciation And Amortization In Income Statement"))
+        if dep is None:
+            dep = _pick_stmt_val(cf, ("Depreciation And Amortization", "Depreciation Amortization Depletion"))
+        int_exp = _pick_stmt_val(inc, ("Interest Expense", "Interest Expense Non Operating"))
+        tax = _pick_stmt_val(inc, ("Tax Provision",))
+        ni = _pick_stmt_val(inc, ("Net Income", "Net Income Common Stockholders", "Net Income From Continuing Operation Net Minority Interest"))
+        eps = _pick_stmt_val(inc, ("Diluted EPS", "Basic EPS"))
+
+        ocf = _pick_stmt_val(cf, ("Operating Cash Flow", "Cash Flow From Continuing Operating Activities"))
+        capex_raw = _pick_stmt_val(cf, ("Capital Expenditure", "Purchase Of PPE"))
+        capex = abs(capex_raw) if capex_raw is not None else None
+        fcf = _pick_stmt_val(cf, ("Free Cash Flow",))
+        if fcf is None and ocf is not None and capex is not None:
+            fcf = ocf - capex
+        div_raw = _pick_stmt_val(cf, ("Cash Dividends Paid", "Common Stock Dividend Paid"))
+        div_paid = abs(div_raw) if div_raw is not None else None
+        buy_raw = _pick_stmt_val(cf, ("Repurchase Of Capital Stock", "Common Stock Payments"))
+        buybacks = abs(buy_raw) if buy_raw is not None else None
+        debt_rep_raw = _pick_stmt_val(cf, ("Repayment Of Debt", "Long Term Debt Payments"))
+        debt_repaid = abs(debt_rep_raw) if debt_rep_raw is not None else None
+        debt_iss = _pick_stmt_val(cf, ("Issuance Of Debt", "Long Term Debt Issuance"))
+
+        cash = _pick_stmt_val(bs, ("Cash And Cash Equivalents", "Cash Cash Equivalents And Short Term Investments"))
+        tot_debt = _pick_stmt_val(bs, ("Total Debt", "Long Term Debt And Capital Lease Obligation"))
+        net_debt = _pick_stmt_val(bs, ("Net Debt",))
+        if net_debt is None and tot_debt is not None and cash is not None:
+            net_debt = tot_debt - cash
+        eq = _pick_stmt_val(bs, ("Stockholders Equity", "Common Stock Equity", "Total Equity Gross Minority Interest"))
+        sh = _pick_stmt_val(bs, ("Ordinary Shares Number", "Share Issued")) or _pick_stmt_val(inc, ("Diluted Average Shares",))
+
+        if rev is None and ocf is None and ni is None:
+            continue
+        out.append({
+            "qkey": qkey,
+            "period_end": ds,
+            "revenue": rev,
+            "cost_of_revenue": cor,
+            "gross_profit": gp,
+            "sga": sga,
+            "rd": rd,
+            "other_taxes": ot,
+            "other_opex": oop,
+            "ebitda": ebitda,
+            "ebit": ebit,
+            "depreciation": dep,
+            "interest_expense": int_exp,
+            "tax_provision": tax,
+            "net_income": ni,
+            "eps_diluted": eps,
+            "operating_cash_flow": ocf,
+            "ocf": ocf,
+            "capex": capex,
+            "fcf": fcf,
+            "dividends_paid": div_paid,
+            "buybacks": buybacks,
+            "equity_returns_total": ((div_paid or 0.0) + (buybacks or 0.0)) if (div_paid or buybacks) else None,
+            "debt_repaid": debt_repaid,
+            "debt_issued": debt_iss,
+            "cash": cash,
+            "total_debt": tot_debt,
+            "net_debt": net_debt,
+            "equity": eq,
+            "shares": sh,
+        })
+    return out
+
+
+def _ratio_pts_to_bars(pts: List[Tuple[str, float]]) -> List[Dict[str, Any]]:
+    return [{"date": d, "open": v, "high": v, "low": v, "close": v, "volume": 0.0} for d, v in pts if v is not None and v > 0]
+
+
+def _summarize_tabula_patterns(
+    series_label: str,
+    bar_list: List[Dict[str, Any]],
+    spot_val: Optional[float],
+    unit: str = "$",
+    bench_scenarios: Optional[Dict[str, float]] = None,
+) -> Dict[str, Any]:
+    """Run Tabula Mercatuum classical pattern + Tri-Peak fractal detectors and compute pattern relevance & measured price projections."""
+    if len(bar_list) < 35 or not spot_val or spot_val <= 0:
+        return {"series": series_label, "patterns": [], "pat_result": None, "tp_result": None}
+    pat_res = pattern_charts.detect_patterns(bar_list, window=min(120, len(bar_list)))
+    tp_res = tri_peak_fractals.detect_tri_peaks(bar_list, window=min(180, len(bar_list)), span=3) if len(bar_list) >= 40 else None
+
+    def _fmt_v(v: Optional[float]) -> str:
+        if v is None:
+            return "—"
+        if unit == "$":
+            return fmt_money(v)
+        return f"{v:.5f}{unit}" if abs(v) < 0.05 else f"{v:.4f}{unit}"
+
+    def _bench_implied(rv: Optional[float]) -> str:
+        if not bench_scenarios or rv is None:
+            return ""
+        b_lo = bench_scenarios.get("below")
+        b_near = bench_scenarios.get("nearest")
+        b_hi = bench_scenarios.get("above")
+        parts = []
+        if b_lo: parts.append(f"{fmt_money(rv * b_lo)} @ ${b_lo:,.0f}")
+        if b_near: parts.append(f"{fmt_money(rv * b_near)} @ ${b_near:,.0f}")
+        if b_hi: parts.append(f"{fmt_money(rv * b_hi)} @ ${b_hi:,.0f}")
+        return " (" + " · ".join(parts) + ")" if parts else ""
+
+    items: List[Dict[str, Any]] = []
+    for p in (pat_res.get("patterns") or []):
+        pid = p.get("id")
+        pname = p.get("pattern") or "Structure"
+        if pid in ("reg-channel", "reg-envelope"):
+            up_last = (p.get("upper") or [None])[-1]
+            lo_last = (p.get("lower") or [None])[-1]
+            mid_last = (p.get("mid") or [None])[-1]
+            r2 = p.get("r2")
+            bias = "Bullish" if "Ascending" in pname else ("Bearish" if "Descending" in pname else "Range-Bound")
+            rel = (
+                f"120-bar linear regression structure (R²={r2:.2f}); upper rail marks swing resistance and lower rail defines structural trend support."
+                if r2 is not None else "120-bar regression trend envelope."
+            )
+            proj_txt = f"Upper rail {_fmt_v(up_last)} ({((up_last/spot_val)-1)*100:+.1f}%){_bench_implied(up_last)}; Mid {_fmt_v(mid_last)}" if up_last else "—"
+            items.append({
+                "pattern": pname,
+                "bias": bias,
+                "relevance": rel,
+                "trigger": f"Midline {_fmt_v(mid_last)}",
+                "projection": proj_txt,
+                "projection_num": up_last,
+                "invalidation": f"Lower rail {_fmt_v(lo_last)}{_bench_implied(lo_last)}",
+            })
+        elif pid == "double-bottom":
+            neck = p.get("neckline")
+            trough = min(p["p1"]["price"], p["p2"]["price"])
+            target = round(neck + max(0.0, neck - trough), 5) if neck else None
+            items.append({
+                "pattern": "Double Bottom (W-Reversal)",
+                "bias": "Bullish",
+                "relevance": f"Twin swing troughs ({p['p1']['date']} & {p['p2']['date']}) absorb supply; decisive close above neckline confirms measured upside reversal.",
+                "trigger": f"Neckline {_fmt_v(neck)}",
+                "projection": f"{_fmt_v(target)} ({((target/spot_val)-1)*100:+.1f}%){_bench_implied(target)}" if target else "—",
+                "projection_num": target,
+                "invalidation": f"Trough floor {_fmt_v(trough)}",
+            })
+        elif pid == "double-top":
+            neck = p.get("neckline")
+            peak = max(p["p1"]["price"], p["p2"]["price"])
+            target = round(max(0.0, neck - max(0.0, peak - neck)), 5) if neck else None
+            items.append({
+                "pattern": "Double Top (M-Distribution)",
+                "bias": "Bearish",
+                "relevance": f"Failed retest across twin swing highs ({p['p1']['date']} & {p['p2']['date']}); break below neckline activates downside measured move.",
+                "trigger": f"Neckline {_fmt_v(neck)}",
+                "projection": f"{_fmt_v(target)} ({((target/spot_val)-1)*100:+.1f}%){_bench_implied(target)}" if target else "—",
+                "projection_num": target,
+                "invalidation": f"Peak cap {_fmt_v(peak)}",
+            })
+        elif pid == "triangle-wedge":
+            u_end = (p.get("upper_line") or {}).get("y2")
+            l_end = (p.get("lower_line") or {}).get("y2")
+            u_start = (p.get("upper_line") or {}).get("y1")
+            l_start = (p.get("lower_line") or {}).get("y1")
+            span_h = abs(u_start - l_start) if (u_start is not None and l_start is not None) else 0.0
+            up_t = round(u_end + span_h, 5) if u_end else None
+            dn_t = round(max(0.0, l_end - span_h), 5) if l_end else None
+            bias = "Bullish Breakout Bias" if ("Ascending" in pname or "Falling Wedge" in pname) else ("Bearish Breakdown Bias" if ("Descending" in pname or "Rising Wedge" in pname) else "Compression Squeeze")
+            items.append({
+                "pattern": pname,
+                "bias": bias,
+                "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+                "trigger": f"Upper {_fmt_v(u_end)} / Lower {_fmt_v(l_end)}",
+                "projection": f"Breakout {_fmt_v(up_t)}{_bench_implied(up_t)} | Breakdown {_fmt_v(dn_t)}" if up_t else "—",
+                "projection_num": up_t,
+                "invalidation": f"Lower rail {_fmt_v(l_end)}",
+            })
+
+    if tp_res:
+        tb = tp_res.get("latest_bottom")
+        if tb:
+            tgt = tb.get("measured_upside_target")
+            neck = tb.get("neckline")
+            tr = tb.get("trough_extreme")
+            items.append({
+                "pattern": f"Tri-Peak Base: {tb['subtype']}",
+                "bias": "Bullish Accumulation",
+                "relevance": f"Three-trough fractal base ({tb['breakout_state'].replace('_', ' ')}); clearing the neckline projects base depth above resistance.",
+                "trigger": f"Neckline {_fmt_v(neck)}",
+                "projection": f"{_fmt_v(tgt)} ({((tgt/spot_val)-1)*100:+.1f}%){_bench_implied(tgt)}" if tgt else "—",
+                "projection_num": tgt,
+                "invalidation": f"Base extreme {_fmt_v(tr)}",
+            })
+        tt = tp_res.get("latest_top")
+        if tt:
+            tgt = tt.get("measured_downside_target")
+            neck = tt.get("neckline")
+            pk = tt.get("peak_extreme")
+            items.append({
+                "pattern": f"Tri-Peak Top: {tt['subtype']}",
+                "bias": "Bearish Exhaustion",
+                "relevance": f"Three-peak exhaustion structure ({tt['breakout_state'].replace('_', ' ')}); breakdown below neckline projects peak height downward.",
+                "trigger": f"Neckline {_fmt_v(neck)}",
+                "projection": f"{_fmt_v(tgt)} ({((tgt/spot_val)-1)*100:+.1f}%){_bench_implied(tgt)}" if tgt else "—",
+                "projection_num": tgt,
+                "invalidation": f"Peak cap {_fmt_v(pk)}",
+            })
+
+    return {
+        "series": series_label,
+        "patterns": items,
+        "pat_result": pat_res,
+        "tp_result": tp_res,
+    }
+
+
+def _render_tabula_pattern_card(
+    pack: Dict[str, Any],
+    tabula_slug: str,
+    tabula_suffix: str = "-weekly",
+    tabula_btn_label: str = "Open Live in Tabula Mercatuum ↗",
+) -> str:
+    items = pack.get("patterns") or []
+    if not items:
+        return ""
+    trs = []
+    for it in items[:5]:
+        b = str(it.get("bias") or "")
+        cls = "badge-ok" if "Bull" in b else ("badge-warn" if "Bear" in b else "badge-info")
+        trs.append(
+            f'<tr>'
+            f'<td><strong>{esc(it["pattern"])}</strong><br><span class="{cls}">{esc(b)}</span></td>'
+            f'<td>{esc(it["relevance"])}</td>'
+            f'<td class="num">{esc(it["trigger"])}</td>'
+            f'<td class="num"><strong>{esc(it["projection"])}</strong></td>'
+            f'<td class="num">{esc(it["invalidation"])}</td>'
+            f'</tr>'
+        )
+    tab_href = f"../../../tabula/#{tabula_slug}{tabula_suffix}"
+    return (
+        f'<div class="pattern-card">'
+        f'<div class="pattern-card-head"><span>Tabula Mercatuum Detected Patterns &amp; Measured Projections — {esc(pack["series"])}</span>'
+        f'<a class="btn" href="{esc(tab_href)}" target="_blank" rel="noopener">{esc(tabula_btn_label)}</a></div>'
+        f'<div class="bm-table-wrap"><table><thead><tr>'
+        f'<th>Detected Pattern</th><th>Analytical Relevance</th><th class="num">Key Trigger / Rail</th><th class="num">Measured Projection</th><th class="num">Invalidation</th>'
+        f'</tr></thead><tbody>{"".join(trs)}</tbody></table></div></div>'
+    )
+
+
 def _dynamic_price_scenarios(spot: Optional[float], near_step: float, bracket_step: float) -> Optional[Dict[str, float]]:
     """Compute exact dynamic scenario anchors: nearest bracket below, nearest round, nearest bracket above."""
     if spot is None or spot <= 0:
@@ -608,7 +893,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     ta_info = basic_ta.analyze_series(tk_u, s_key, bars, universe=sub["label"], name=company_name) if len(bars) >= 30 else None
     tech_snap = mc.compute_technical_snapshot(bars) if len(bars) >= 35 else {}
     tp_result = tri_peak_fractals.detect_tri_peaks(bars, window=180, span=3) if len(bars) >= 40 else None
-    tp_svg = tri_peak_fractals.render_tri_peak_svg(tk_u, tp_result) if tp_result and (tp_result.get("tops") or tp_result.get("bottoms")) else ""
+    tp_svg = tri_peak_fractals.render_tri_peak_svg(tk_u, tp_result) if tp_result and (tp_result.get("latest_top") or tp_result.get("latest_bottom")) else ""
 
     pat_chart_meta = None
     pat_svg_inline = ""
@@ -630,9 +915,10 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     if chg_1d is None:
         chg_1d = num(rets.get("1d")) if rets.get("1d") is not None else num(tabula_s.get("chg_pct"))
 
-    # Core valuation & forensic engine (Fincept C++ parity!)
+    # Core valuation & forensic engine (Fincept C++ parity!) + Quarterly Financials (Primary!)
     val_bundle = build_valuation_bundle(profile, info, ratios, financials, events, rf_pct, px)
     fys = val_bundle["fiscal_years"]
+    q_fins = extract_quarterly_financials(financials, max_q=8)
     dcf = val_bundle["dcf"]
     ddm = val_bundle["ddm"]
     altman = val_bundle["altman"]
@@ -888,23 +1174,27 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         short_bullets.append("<strong>Checkable Invalidation Line:</strong> Structural posture weakens on " + " or ".join(fals_parts) + ".")
 
     # ══════════════════════════════════════════════════════════════════════════
-    # §3. WHERE EVERY DOLLAR OF REVENUE WENT (SANKEY + FINANCIALS)
+    # §3. WHERE EVERY DOLLAR OF REVENUE WENT (QUARTERLY-FIRST SANKEY + FINANCIALS)
     # ══════════════════════════════════════════════════════════════════════════
     sankey_svg = ""
     cost_anatomy_html = ""
-    if fys:
-        fy0 = fys[0]
-        rev0 = fy0.get("revenue")
+    # Prefer latest quarter for Sankey (quarterly-first!), fall back to latest FY if missing
+    sankey_src = next((q for q in q_fins if q.get("revenue") and q["revenue"] > 0), None)
+    sankey_lbl = sankey_src["qkey"] if sankey_src else (f"FY{fys[0]['year']}" if fys else "")
+    if sankey_src is None and fys:
+        sankey_src = fys[0]
+
+    if sankey_src:
+        rev0 = sankey_src.get("revenue")
         if rev0 and rev0 > 0:
-            cor0 = fy0.get("cost_of_revenue")
-            sga0 = fy0.get("sga")
-            rd0 = fy0.get("rd")
-            ot0 = fy0.get("other_taxes")
-            oop0 = fy0.get("other_opex")
-            int0 = fy0.get("interest_expense")
-            tax0 = fy0.get("tax_provision")
-            ni0 = fy0.get("net_income")
-            # Build clean mutually-exclusive Sankey branches from Total Revenue
+            cor0 = sankey_src.get("cost_of_revenue")
+            sga0 = sankey_src.get("sga")
+            rd0 = sankey_src.get("rd")
+            ot0 = sankey_src.get("other_taxes")
+            oop0 = sankey_src.get("other_opex")
+            int0 = sankey_src.get("interest_expense")
+            tax0 = sankey_src.get("tax_provision")
+            ni0 = sankey_src.get("net_income")
             branches: List[Tuple[str, float, str]] = []
             accounted = 0.0
             if cor0 and cor0 > 0:
@@ -931,31 +1221,30 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             if ni0 is not None and ni0 > 0:
                 branches.append(("Net Income (to Equity)", ni0, "var(--up)"))
                 accounted += ni0
-            # Any residual (unclassified opex / D&A outside COR / minority / non-op offset)
             rem = rev0 - accounted
             if rem > rev0 * 0.015:
                 branches.append(("D&A / Other OpEx & Net Non-Op", rem, "var(--soft)"))
 
-            sankey_svg = mc.svg_revenue_sankey(tk_u, f"FY{fy0['year']}", rev0, branches, fmt_big_usd)
+            sankey_svg = mc.svg_revenue_sankey(tk_u, sankey_lbl, rev0, branches, fmt_big_usd)
 
-            # Dominant cost driver callout
             cost_only = [(l, v) for l, v, _ in branches if "Net Income" not in l]
             if cost_only:
                 dom_lbl, dom_val = max(cost_only, key=lambda x: x[1])
                 cost_anatomy_html = (
-                    f'<div class="exemplum"><strong>Dominant Cost Driver ({esc(sub["label"])}):</strong> '
+                    f'<div class="exemplum"><strong>Dominant Cost Driver ({esc(sankey_lbl)} · {esc(sub["label"])}):</strong> '
                     f'<strong>{esc(dom_lbl)}</strong> absorbed <strong>{fmt_big_usd(dom_val)}</strong> '
-                    f'(<strong>{dom_val/rev0*100:.1f}%</strong> of FY{esc(fy0["year"])} revenue; subsector core exposure: {esc(sub["dominant_cost_hint"])}). '
-                    + (f'Reconciled D&amp;A was {fmt_big_usd(fy0["depreciation"])} ({fy0["depreciation"]/rev0*100:.1f}% of revenue). ' if fy0.get("depreciation") else "")
+                    f'(<strong>{dom_val/rev0*100:.1f}%</strong> of {esc(sankey_lbl)} revenue; subsector core exposure: {esc(sub["dominant_cost_hint"])}). '
+                    + (f'Reconciled D&amp;A was {fmt_big_usd(sankey_src["depreciation"])} ({sankey_src["depreciation"]/rev0*100:.1f}% of revenue). ' if sankey_src.get("depreciation") else "")
                     + (f'Net margin landed at <strong>{ni0/rev0*100:.1f}%</strong> ({fmt_big_usd(ni0)}).' if ni0 is not None else "")
                     + '</div>'
                 )
 
-    # Multi-year Income & Cash table
+    # Quarterly Income Statement table (fallback to annual only if quarterly unavailable)
     fin_table_html = ""
-    if fys:
-        yr_cols = fys[:5]
-        hdrs = "".join(f'<th class="num">FY{esc(y["year"])}</th>' for y in yr_cols)
+    fin_table_is_q = bool(q_fins)
+    inc_cols = q_fins[:6] if q_fins else fys[:5]
+    if inc_cols:
+        hdrs = "".join(f'<th class="num">{esc(y["qkey"]) if fin_table_is_q else "FY" + esc(y["year"])}</th>' for y in inc_cols)
         rows_spec = [
             ("Total Revenue", "revenue", fmt_big_usd),
             ("Cost of Revenue", "cost_of_revenue", fmt_big_usd),
@@ -970,31 +1259,34 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         ]
         b_rows = []
         for lbl, key, fn in rows_spec:
-            vals = [y.get(key) for y in yr_cols]
+            vals = [y.get(key) for y in inc_cols]
             if not any(v is not None for v in vals):
                 continue
-            yoy = ((vals[0] - vals[1]) / abs(vals[1]) * 100.0) if (len(vals) >= 2 and vals[0] is not None and vals[1] not in (None, 0)) else None
+            chg_v = ((vals[0] - vals[1]) / abs(vals[1]) * 100.0) if (len(vals) >= 2 and vals[0] is not None and vals[1] not in (None, 0)) else None
             cells = "".join(f'<td class="num">{fn(v)}</td>' for v in vals)
-            b_rows.append(f'<tr><td>{esc(lbl)}</td>{cells}<td class="num">{fmt_pct(yoy)}</td></tr>')
+            b_rows.append(f'<tr><td>{esc(lbl)}</td>{cells}<td class="num">{fmt_pct(chg_v)}</td></tr>')
         fin_table_html = (
-            f'<div class="bm-table-wrap"><table><thead><tr><th>Income Statement ($ Reported)</th>{hdrs}<th class="num">YoY</th></tr></thead>'
+            f'<div class="bm-table-wrap"><table><thead><tr><th>{"Quarterly" if fin_table_is_q else "Annual"} Income Statement ($ Reported)</th>{hdrs}<th class="num">{"QoQ" if fin_table_is_q else "YoY"}</th></tr></thead>'
             f'<tbody>{"".join(b_rows)}</tbody></table></div>'
         )
 
     # ══════════════════════════════════════════════════════════════════════════
-    # §4. WHAT <COMPANY> DID WITH THE MONEY (CAPITAL ALLOCATION & BALANCE SHEET)
+    # §4. WHAT <COMPANY> DID WITH THE MONEY (QUARTERLY-FIRST CAPITAL ALLOCATION)
     # ══════════════════════════════════════════════════════════════════════════
     cap_alloc_html = ""
     cap_alloc_svg = ""
     fcf_bars_svg = ""
-    if fys:
-        yr_cols = fys[:5]
+    cap_is_q = any(q.get("operating_cash_flow") is not None or q.get("fcf") is not None for q in q_fins)
+    cap_cols = q_fins[:6] if cap_is_q else fys[:5]
+    if cap_cols:
         cap_alloc_svg = mc.svg_capital_allocation_bars(
-            f"{tk_u} Cash Generation, CapEx, Equity Returns vs. Creditor Debt Paydown",
-            yr_cols,
+            f"{tk_u} {'Quarterly' if cap_is_q else 'Annual'} Cash Flow, CapEx, Equity Returns vs. Creditor Debt Paydown",
+            cap_cols,
             fmt_big_usd,
+            period_key="qkey" if cap_is_q else "year",
+            period_prefix="" if cap_is_q else "FY",
         )
-        hdrs = "".join(f'<th class="num">FY{esc(y["year"])}</th>' for y in yr_cols)
+        hdrs = "".join(f'<th class="num">{esc(y["qkey"]) if cap_is_q else "FY" + esc(y["year"])}</th>' for y in cap_cols)
         cap_rows = []
         for lbl, fn_row in [
             ("Operating Cash Flow", lambda y: fmt_big_usd(y.get("operating_cash_flow"))),
@@ -1011,24 +1303,25 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             ("Stockholders' Equity", lambda y: fmt_big_usd(y.get("equity"))),
             ("Shares Outstanding (Period End)", lambda y: fmt_shares(y.get("shares"))),
         ]:
-            cells = "".join(f'<td class="num">{fn_row(y)}</td>' for y in yr_cols)
+            cells = "".join(f'<td class="num">{fn_row(y)}</td>' for y in cap_cols)
             cap_rows.append(f'<tr><td>{lbl}</td>{cells}</tr>')
         cap_alloc_html = (
-            f'<div class="bm-table-wrap"><table><thead><tr><th>Capital Allocation &amp; Balance Sheet</th>{hdrs}</tr></thead>'
+            f'<div class="bm-table-wrap"><table><thead><tr><th>{"Quarterly" if cap_is_q else "Annual"} Capital Allocation &amp; Balance Sheet</th>{hdrs}</tr></thead>'
             f'<tbody>{"".join(cap_rows)}</tbody></table></div>'
         )
-        fcf_pts = [(f"FY{y['year']}", y["fcf"], i == 0) for i, y in enumerate(yr_cols) if y.get("fcf") is not None]
+        fcf_pts = [(y["qkey"] if cap_is_q else f"FY{y['year']}", y["fcf"], i == 0) for i, y in enumerate(cap_cols) if y.get("fcf") is not None]
         if fcf_pts:
-            fcf_bars_svg = mc.svg_hbars(f"{tk_u} Annual Free Cash Flow by Fiscal Year", list(reversed(fcf_pts)), fmt_big_usd)
+            fcf_bars_svg = mc.svg_hbars(f"{tk_u} {'Quarterly' if cap_is_q else 'Annual'} Free Cash Flow", list(reversed(fcf_pts)), fmt_big_usd)
 
-        # Share count change summary
-        sh_vals = [y.get("shares") for y in yr_cols if y.get("shares")]
+        sh_vals = [y.get("shares") for y in cap_cols if y.get("shares")]
         if len(sh_vals) >= 2 and sh_vals[-1] > 0:
             sh_chg = (sh_vals[0] / sh_vals[-1] - 1.0) * 100.0
             sh_word = "retired (net shrink)" if sh_chg < 0 else "expanded (net dilution)"
+            p_start = cap_cols[-1]["qkey"] if cap_is_q else f"FY{cap_cols[-1]['year']}"
+            p_end = cap_cols[0]["qkey"] if cap_is_q else f"FY{cap_cols[0]['year']}"
             cap_alloc_html += (
                 f'<p class="cap"><b>Discipline Note:</b> Equity returns (buybacks + dividends) are tallied strictly separately from creditor debt repayments. '
-                f'Over FY{esc(yr_cols[-1]["year"])}–FY{esc(yr_cols[0]["year"])}, share count {sh_word} by <strong>{sh_chg:+.1f}%</strong> ({fmt_shares(sh_vals[-1])} → {fmt_shares(sh_vals[0])}). [F]</p>'
+                f'Over {esc(p_start)}–{esc(p_end)}, share count {sh_word} by <strong>{sh_chg:+.1f}%</strong> ({fmt_shares(sh_vals[-1])} → {fmt_shares(sh_vals[0])}). [F]</p>'
             )
 
     # ══════════════════════════════════════════════════════════════════════════
@@ -1686,9 +1979,50 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         for r_name, r_why in (sub.get("key_ratios_next") or [])
     )
 
+    # Tabula Mercatuum Pattern & Measured Projection Packs (Nominal, ETF Ratio, Gold Ratio!)
+    tabula_slug = safe_tk.lower()
+    nom_pat_pack = _summarize_tabula_patterns(f"{tk_u} Nominal", bars, px, unit="$")
+    etf_pat_pack = _summarize_tabula_patterns(
+        f"{tk_u} ÷ {etf_tk}",
+        _ratio_pts_to_bars(etf_ratio_pts),
+        px_div_etf,
+        unit="x",
+        bench_scenarios=(etf_scenario_data or {}).get("scenarios"),
+    )
+    gold_pat_pack = _summarize_tabula_patterns(
+        f"{tk_u} ÷ Gold",
+        _ratio_pts_to_bars(gold_ratio_pts),
+        px_div_gold,
+        unit=" oz",
+        bench_scenarios=(gold_scenario_data or {}).get("scenarios"),
+    )
+    nom_pat_card = _render_tabula_pattern_card(nom_pat_pack, tabula_slug, "-weekly", "Open Nominal in Tabula ↗")
+    etf_pat_card = _render_tabula_pattern_card(etf_pat_pack, tabula_slug, "-weekly", "Open in Tabula ↗")
+    gold_pat_card = _render_tabula_pattern_card(gold_pat_pack, tabula_slug, "-gold-monthly", "Open ÷ Gold in Tabula ↗")
+
+    # Render 2024-2026 SEC Operational Projects Timeline Card for §II
+    proj_ctx = load_json_safe(REPO_ROOT / "data" / "briefs" / "projects" / f"{safe_tk}.json", {})
+    proj_by_yr = proj_ctx.get("by_year") if isinstance(proj_ctx, dict) else {}
+    projects_timeline_html = ""
+    if isinstance(proj_by_yr, dict) and any(proj_by_yr.get(y) for y in ("2026", "2025", "2024")):
+        yr_blocks = []
+        for yr in ("2026", "2025", "2024"):
+            items_yr = proj_by_yr.get(yr) or []
+            if not items_yr:
+                continue
+            lis = "".join(
+                f'<li><span class="muted">[{esc(it.get("source", "SEC"))}]</span> {esc(it.get("text", ""))}</li>'
+                for it in items_yr[:5]
+            )
+            yr_blocks.append(f'<h4>{yr} Projects, Capital Programs &amp; Operational Milestones</h4><ul class="clean">{lis}</ul>')
+        if yr_blocks:
+            projects_timeline_html = (
+                f'<div class="exemplum"><h3>2024–2026 Operational Projects &amp; SEC Filing Chronology</h3>'
+                f'{"".join(yr_blocks)}</div>'
+            )
+
     # Export compact verified summary JSON + build accompanying PPI Reconciliation Excel Workbook
     uc_status = load_undercovered_status(tk_u)
-    proj_ctx = load_json_safe(REPO_ROOT / "data" / "briefs" / "projects" / f"{safe_tk}.json", {})
     summaries_dir = REPO_ROOT / "data" / "briefs" / "summaries"
     summaries_dir.mkdir(parents=True, exist_ok=True)
     summary_payload = {
@@ -1736,6 +2070,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         "description": (description or "")[:1400],
         "undercovered_archive": uc_status,
         "returns": rets,
+        "quarterly_financials": q_fins,
         "income_and_capital_fy": [
             {
                 "year": y.get("year"),
@@ -1801,10 +2136,15 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         },
         "technicals": {
             **(tech_snap if isinstance(tech_snap, dict) else {}),
-            "tri_peak_tops": len(tp_result.get("tops", [])) if isinstance(tp_result, dict) else 0,
-            "tri_peak_bottoms": len(tp_result.get("bottoms", [])) if isinstance(tp_result, dict) else 0,
+            "tri_peak_latest_top": (tp_result.get("latest_top") if isinstance(tp_result, dict) else None),
+            "tri_peak_latest_bottom": (tp_result.get("latest_bottom") if isinstance(tp_result, dict) else None),
             "ta_signals": (ta_info.get("signals") or [])[:6] if isinstance(ta_info, dict) else [],
             "ta_trend": ta_info.get("trend") if isinstance(ta_info, dict) else None,
+        },
+        "tabula_pattern_projections": {
+            "nominal": nom_pat_pack.get("patterns") or [],
+            "etf_ratio": etf_pat_pack.get("patterns") or [],
+            "gold_ratio": gold_pat_pack.get("patterns") or [],
         },
         "hard_asset_and_ratios": {
             "px_div_gold": px_div_gold,
@@ -1872,9 +2212,14 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     essay_chart_slots = {
         "SANKEY": sankey_svg,
         "DEFLATOR": defl_svg,
-        "NOMINAL_TA": ichi_svg + (f'<div class="chart-box">{pat_svg_inline}</div>' if pat_svg_inline else ""),
-        "ETF_PEER_RATIO": etf_ratio_svg + etf_matrix_html + peer_ratio_svg,
-        "HARD_ASSET_RATIO": gold_ratio_svg + gold_matrix_html + silver_ratio_svg,
+        "NOMINAL_TA": (
+            ichi_svg
+            + (f'<div class="chart-box">{pat_svg_inline}</div>' if pat_svg_inline else "")
+            + (f'<div class="chart-box">{tp_svg}</div>' if tp_svg else "")
+            + nom_pat_card
+        ),
+        "ETF_PEER_RATIO": etf_ratio_svg + etf_pat_card + etf_matrix_html + peer_ratio_svg,
+        "HARD_ASSET_RATIO": gold_ratio_svg + gold_pat_card + gold_matrix_html + silver_ratio_svg,
     }
     opus_review_html = ""
     opus_md_path = REPO_ROOT / "data" / "briefs" / "opus_reviews" / f"{safe_tk}.md"
@@ -1970,6 +2315,8 @@ a:hover{{text-decoration-color:var(--red)}}
 .raw-drawer{{margin:.1in 0 .14in;padding:.06in .12in;background:var(--surface);border:1px solid var(--hair)}}
 .raw-drawer summary{{cursor:pointer;font:400 8.8pt/1.3 "IM FELL English SC",serif;letter-spacing:.04em;color:var(--red)}}
 .raw-drawer[open] summary{{margin-bottom:.08in}}
+.pattern-card{{margin:.1in 0 .14in;padding:.09in .12in;background:var(--surface);border:1px solid var(--hair);border-left:2.8px solid var(--azure)}}
+.pattern-card-head{{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:500 9.4pt/1.25 "IM FELL English SC",serif;color:var(--red);margin-bottom:.05in}}
 .bm-table-wrap{{width:100%;overflow-x:auto}}
 table{{width:100%;border-collapse:collapse;margin:.09in 0 .05in;font-size:9.3pt;line-height:1.3;font-variant-numeric:tabular-nums lining-nums}}
 thead th{{font:400 8.3pt/1.22 "IM FELL English SC",serif;text-align:left;vertical-align:bottom;border-top:1.3px solid var(--ink);border-bottom:.6px solid var(--ink);padding:4.5px 4.5px;letter-spacing:.03em}}
@@ -2051,16 +2398,17 @@ code{{font-size:8.8pt}}
       <tr><td>Website</td><td>{f'<a href="{esc(profile["website"])}" target="_blank" rel="noopener">{esc(profile["website"])}</a>' if profile.get('website') else '—'}</td><td>Next Earnings (Unconfirmed)</td><td><strong>{esc(fmt_date(next_earn))}</strong></td></tr>
     </tbody>
   </table></div>
+  {projects_timeline_html}
 
-  <h2>III. Where Every Dollar of Revenue Went<em>Visual revenue-to-net-income Sankey flow; raw multi-year schedules live in the accompanying PPI Reconciliation workbook (.xlsx).</em></h2>
+  <h2>III. Where Every Dollar of Revenue Went ({esc(sankey_lbl or 'Quarterly')})<em>Quarterly revenue-to-net-income Sankey flow; raw multi-quarter schedules live in the accompanying PPI Reconciliation workbook (.xlsx).</em></h2>
   {sankey_svg}
   {cost_anatomy_html}
-  {f'<details class="raw-drawer"><summary>Inspect Raw 5-Year Income Statement (full figures in {esc(safe_tk)}_PPI_Reconciliation.xlsx)</summary>{fin_table_html}</details>' if fin_table_html else '<p>No multi-year income statement available.</p>'}
+  {f'<details class="raw-drawer"><summary>Inspect Raw Quarterly Income Statement (full figures in {esc(safe_tk)}_PPI_Reconciliation.xlsx)</summary>{fin_table_html}</details>' if fin_table_html else '<p>No quarterly income statement available.</p>'}
 
-  <h2>IV. What {esc(company_name)} Did With the Money<em>Visual cash-flow and capital-allocation breakdown separating equity returns (buybacks + dividends) from creditor debt paydown.</em></h2>
+  <h2>IV. What {esc(company_name)} Did With the Money (Quarterly Cash Flow &amp; Capital Allocation)<em>Quarterly cash generation, CapEx, equity returns (buybacks + dividends), and creditor debt paydown.</em></h2>
   {cap_alloc_svg}
   {fcf_bars_svg}
-  {f'<details class="raw-drawer"><summary>Inspect Raw 5-Year Cash Flow &amp; Balance Sheet Table (full figures in {esc(safe_tk)}_PPI_Reconciliation.xlsx)</summary>{cap_alloc_html}</details>' if cap_alloc_html else '<p>No multi-year cash flow statement available.</p>'}
+  {f'<details class="raw-drawer"><summary>Inspect Raw Quarterly Cash Flow &amp; Balance Sheet Table (full figures in {esc(safe_tk)}_PPI_Reconciliation.xlsx)</summary>{cap_alloc_html}</details>' if cap_alloc_html else '<p>No quarterly cash flow statement available.</p>'}
 
   <h2>V. Dual-Deflator Real Financial Audit (Nominal vs. Real)<em>Revenue deflated by {esc(ppi_sid)} ({esc(sub['ppi_name'])}) for real activity; EPS deflated strictly by CPIAUCSL for purchasing power.</em></h2>
   {defl_html or '<p>Insufficient quarterly/deflator data for dual-deflator audit.</p>'}
@@ -2086,15 +2434,18 @@ code{{font-size:8.8pt}}
     </tr></tbody>
   </table></div>
   {ichi_svg}
+  {nom_pat_card}
   <h3>What Is Marked, and What Each Mark Is Worth</h3>
   {marks_html}
   {f'<h3>Tri-Peak Fractal Scanner (180-Day Window)</h3><div class="chart-box">{tp_svg}</div>' if tp_svg else ''}
   {f'<h3>Mercatuum Classical Pattern Synthesizer (120-Day Window)</h3><div class="chart-box">{pat_svg_inline}</div>' if pat_svg_inline else ''}
 
-  <h2>VIII. Hard-Asset, Sector &amp; Peer-Pair Ratios<em>Single-axis indexed divergence (base = 100), log-scaled hard-asset ratios, Gold scenario implied nominal matrix, and cross-asset dispersion.</em></h2>
+  <h2>VIII. Hard-Asset, Sector &amp; Peer-Pair Ratios<em>Single-axis indexed divergence (base = 100), log-scaled hard-asset ratios, Tabula pattern projections, Gold scenario implied nominal matrix, and cross-asset dispersion.</em></h2>
   {divergence_svg}
   {gold_ratio_svg}
+  {gold_pat_card}
   {gold_matrix_html}
+  {etf_pat_card}
   {"".join(secondary_ratio_svgs)}
   {bench_stats_html}
 
