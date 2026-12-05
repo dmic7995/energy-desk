@@ -43,6 +43,10 @@ from pipeline.fincept_valuation import (
     classify_subsector,
     compute_dual_deflator_audit,
 )
+try:
+    from pipeline.build_ppi_workbook import build_ppi_workbook
+except Exception:
+    build_ppi_workbook = None
 
 
 # ── Formatting Helpers ───────────────────────────────────────────────────────
@@ -981,9 +985,15 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     # §4. WHAT <COMPANY> DID WITH THE MONEY (CAPITAL ALLOCATION & BALANCE SHEET)
     # ══════════════════════════════════════════════════════════════════════════
     cap_alloc_html = ""
+    cap_alloc_svg = ""
     fcf_bars_svg = ""
     if fys:
         yr_cols = fys[:5]
+        cap_alloc_svg = mc.svg_capital_allocation_bars(
+            f"{tk_u} Cash Generation, CapEx, Equity Returns vs. Creditor Debt Paydown",
+            yr_cols,
+            fmt_big_usd,
+        )
         hdrs = "".join(f'<th class="num">FY{esc(y["year"])}</th>' for y in yr_cols)
         cap_rows = []
         for lbl, fn_row in [
@@ -1026,8 +1036,12 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     # ══════════════════════════════════════════════════════════════════════════
     defl_html = ""
     defl_svg = ""
+    defl_lines_svg = ""
+    defl_eps_svg = ""
+    wb_rel_href = f"../../workbooks/xlsx/{safe_tk}_PPI_Reconciliation.xlsx"
     if defl_audit.get("ok") and defl_audit.get("quarterly"):
-        q_rows = defl_audit["quarterly"][-12:]
+        q_all = defl_audit["quarterly"]
+        q_rows = q_all[-12:]
         base_ppi_q = dstats.get("base_ppi_q") or "Latest"
         base_cpi_q = dstats.get("base_cpi_q") or "Latest"
         is_ref = sub.get("key") == "refining"
@@ -1063,12 +1077,23 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
                 f'deflation removes <strong>{dstats["cv_ratio"]:.2f}×</strong> of apparent top-line swing, isolating underlying physical volume/throughput from commodity price noise.</div>'
             )
 
-        defl_svg = mc.svg_dual_deflator_bars(
-            f"{tk_u} Quarterly Revenue: Nominal vs. {ppi_sid}-Deflated Real",
-            q_rows,
+        defl_lines_svg = mc.svg_nominal_vs_real_lines(
+            f"{tk_u} Quarterly Revenue: Nominal vs. {ppi_sid}-Deflated Real ({base_ppi_q} $)",
+            q_all,
+            "rev_best",
+            "real_rev",
             fmt_big_usd,
-            base_label=base_ppi_q,
+            real_label=f"Real ({ppi_sid})",
         )
+        defl_eps_svg = mc.svg_nominal_vs_real_lines(
+            f"{tk_u} Quarterly Diluted EPS: Nominal vs. CPIAUCSL-Deflated Real ({base_cpi_q} $)",
+            q_all,
+            "eps_best",
+            "real_eps_cpi",
+            fmt_money,
+            real_label="Real (CPI)",
+        )
+        defl_svg = defl_lines_svg + defl_eps_svg
 
         # Annual rollup
         ann_rows = defl_audit.get("annual") or []
@@ -1096,15 +1121,21 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
                 f'</tr></thead><tbody>{"".join(a_trs)}</tbody></table></div>'
             )
 
-        defl_html = (
-            cv_box
-            + defl_svg
-            + f'<div class="bm-table-wrap"><table><thead><tr>'
+        raw_defl_tables = (
+            f'<div class="bm-table-wrap"><table><thead><tr>'
             f'<th>Qtr</th><th class="num">Nom. Rev</th><th class="num">PPI ({esc(base_ppi_q)}=100)</th><th class="num">Real Rev</th>'
             f'<th class="num">Rank (Nom→Real)</th><th class="num">Nom. EPS</th><th class="num">CPI ({esc(base_cpi_q)}=100)</th>'
             f'<th class="num">Real EPS (CPI)</th>{crack_th}<th>Provenance</th>'
             f'</tr></thead><tbody>{"".join(t_qrows)}</tbody></table></div>'
             + ann_html
+        )
+
+        defl_html = (
+            cv_box
+            + defl_lines_svg
+            + defl_eps_svg
+            + f'<p class="cap"><b>Accompanying PPI Reconciliation Spreadsheet:</b> All raw quarterly &amp; annual nominal/deflated numbers, live dual-base formulas, SEC verification log, and ratio scenario matrices are in <a href="{esc(wb_rel_href)}" download><strong>{esc(safe_tk)}_PPI_Reconciliation.xlsx ↗</strong></a>.</p>'
+            + f'<details class="raw-drawer"><summary>Inspect Raw Quarterly &amp; Annual Deflator Schedules (full live-formula workbook in .xlsx)</summary>{raw_defl_tables}</details>'
             + f'<p class="cap"><b>Deflator Methodology &amp; Caveat:</b> Revenue deflated by quarterly-average <code>{esc(ppi_sid)}</code> ({esc(sub["ppi_name"])}) as a real-activity proxy; '
             f'EPS deflated strictly by <code>CPIAUCSL</code> (general purchasing power — never industry PPI). '
             f'{esc(sub["ppi_caveat"])} Series vintage: {esc(macro_vintage)}.</p>'
@@ -1655,10 +1686,9 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         for r_name, r_why in (sub.get("key_ratios_next") or [])
     )
 
-    # ══════════════════════════════════════════════════════════════════════════
-    # EXPORT COMPACT VERIFIED SUMMARY JSON FOR OPUS 5.5 SEEKING ALPHA ESSAYS
-    # ══════════════════════════════════════════════════════════════════════════
+    # Export compact verified summary JSON + build accompanying PPI Reconciliation Excel Workbook
     uc_status = load_undercovered_status(tk_u)
+    proj_ctx = load_json_safe(REPO_ROOT / "data" / "briefs" / "projects" / f"{safe_tk}.json", {})
     summaries_dir = REPO_ROOT / "data" / "briefs" / "summaries"
     summaries_dir.mkdir(parents=True, exist_ok=True)
     summary_payload = {
@@ -1822,8 +1852,18 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             {"date": it["date"], "kind": it["kind"], "title": it["title"][:140], "src": it["src"]}
             for it in chron[:8]
         ],
+        "project_context_2024_2026": proj_ctx.get("by_year") if isinstance(proj_ctx, dict) else {},
+        "project_filings_read": proj_ctx.get("filings_read") if isinstance(proj_ctx, dict) else [],
+        "ppi_workbook_rel": f"data/workbooks/xlsx/{safe_tk}_PPI_Reconciliation.xlsx",
     }
     (summaries_dir / f"{safe_tk}.json").write_text(json.dumps(summary_payload, indent=2, default=str) + "\n", encoding="utf-8")
+
+    # Always generate accompanying Dual-Base PPI & CPI Reconciliation Excel Workbook (.xlsx)
+    if build_ppi_workbook is not None:
+        try:
+            build_ppi_workbook(tk_u, fincept_doc=fincept, macro_doc=macro_doc, summary_doc=summary_payload)
+        except Exception as _wb_err:
+            print(f"  [warn] PPI workbook build failed for {tk_u}: {_wb_err}", flush=True)
 
     # ══════════════════════════════════════════════════════════════════════════
     # ASSEMBLE FULL MENSURA, NUMERUS, PONDUS HTML DOCUMENT
@@ -1927,6 +1967,9 @@ a:hover{{text-decoration-color:var(--red)}}
 .sa-essay h3{{font:500 11.4pt/1.25 "IM FELL English SC",serif;color:var(--red);margin:.16in 0 .05in;border-bottom:.5px solid var(--hair);padding-bottom:2px}}
 .sa-essay h4{{font:600 10.4pt/1.25 "EB Garamond",serif;color:var(--ink);margin:.1in 0 .03in}}
 .sa-figure{{margin:.14in 0}}
+.raw-drawer{{margin:.1in 0 .14in;padding:.06in .12in;background:var(--surface);border:1px solid var(--hair)}}
+.raw-drawer summary{{cursor:pointer;font:400 8.8pt/1.3 "IM FELL English SC",serif;letter-spacing:.04em;color:var(--red)}}
+.raw-drawer[open] summary{{margin-bottom:.08in}}
 .bm-table-wrap{{width:100%;overflow-x:auto}}
 table{{width:100%;border-collapse:collapse;margin:.09in 0 .05in;font-size:9.3pt;line-height:1.3;font-variant-numeric:tabular-nums lining-nums}}
 thead th{{font:400 8.3pt/1.22 "IM FELL English SC",serif;text-align:left;vertical-align:bottom;border-top:1.3px solid var(--ink);border-bottom:.6px solid var(--ink);padding:4.5px 4.5px;letter-spacing:.03em}}
@@ -1960,6 +2003,7 @@ code{{font-size:8.8pt}}
 <div class="folio"><i></i><i></i><i></i><i></i>
 <main data-ticker="{esc(tk_u)}" data-date="{esc(today_str)}" data-subsector="{esc(sub['key'])}">
   <div class="toolbar">
+    <a class="btn" href="{esc(wb_rel_href)}" download>PPI Workbook (.xlsx)</a>
     <button type="button" class="btn" id="theme-btn">Nocturne</button>
     <button type="button" class="btn" onclick="window.print()">Print / PDF</button>
     <a class="btn" href="../../">Energy Desk</a>
@@ -2008,14 +2052,15 @@ code{{font-size:8.8pt}}
     </tbody>
   </table></div>
 
-  <h2>III. Where Every Dollar of Revenue Went<em>Line-by-line revenue-to-net-income flow anatomy and five-year reported income statement.</em></h2>
+  <h2>III. Where Every Dollar of Revenue Went<em>Visual revenue-to-net-income Sankey flow; raw multi-year schedules live in the accompanying PPI Reconciliation workbook (.xlsx).</em></h2>
   {sankey_svg}
   {cost_anatomy_html}
-  {fin_table_html or '<p>No multi-year income statement available.</p>'}
+  {f'<details class="raw-drawer"><summary>Inspect Raw 5-Year Income Statement (full figures in {esc(safe_tk)}_PPI_Reconciliation.xlsx)</summary>{fin_table_html}</details>' if fin_table_html else '<p>No multi-year income statement available.</p>'}
 
-  <h2>IV. What {esc(company_name)} Did With the Money<em>Cash generation, balance sheet, and strict separation of equity returns (buybacks + dividends) from creditor debt paydown.</em></h2>
-  {cap_alloc_html or '<p>No multi-year cash flow statement available.</p>'}
+  <h2>IV. What {esc(company_name)} Did With the Money<em>Visual cash-flow and capital-allocation breakdown separating equity returns (buybacks + dividends) from creditor debt paydown.</em></h2>
+  {cap_alloc_svg}
   {fcf_bars_svg}
+  {f'<details class="raw-drawer"><summary>Inspect Raw 5-Year Cash Flow &amp; Balance Sheet Table (full figures in {esc(safe_tk)}_PPI_Reconciliation.xlsx)</summary>{cap_alloc_html}</details>' if cap_alloc_html else '<p>No multi-year cash flow statement available.</p>'}
 
   <h2>V. Dual-Deflator Real Financial Audit (Nominal vs. Real)<em>Revenue deflated by {esc(ppi_sid)} ({esc(sub['ppi_name'])}) for real activity; EPS deflated strictly by CPIAUCSL for purchasing power.</em></h2>
   {defl_html or '<p>Insufficient quarterly/deflator data for dual-deflator audit.</p>'}

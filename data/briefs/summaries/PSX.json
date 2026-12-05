@@ -11,7 +11,7 @@
   "ppi_caveat": "Refining PPI tracks gross refined-product output prices, not the crude-to-product crack spread itself; read alongside the Refining/Extraction PPI crack-margin proxy.",
   "dominant_cost_hint": "crude oil feedstock & purchased refined products",
   "primary_commodity": "WTI",
-  "compiled_date": "2026-12-04",
+  "compiled_date": "2026-12-05",
   "price": 251.23,
   "price_date": "2026-11-27",
   "currency": "USD",
@@ -481,17 +481,38 @@
     "kijun": 262.67,
     "span_a": 281.0,
     "span_b": 253.18,
-    "cloud_posture": "Below Kumo (bearish)"
+    "cloud_posture": "Below Kumo (bearish)",
+    "tri_peak_tops": 0,
+    "tri_peak_bottoms": 0,
+    "ta_signals": [],
+    "ta_trend": {
+      "bias": "neutral",
+      "above_sma20": false,
+      "above_sma50": false,
+      "above_sma100": false,
+      "above_sma200": true,
+      "sma20": 253.46,
+      "sma50": 265.7572,
+      "sma100": 246.9213,
+      "sma200": 208.9169,
+      "ema21": 252.5931,
+      "dist_sma200_pct": 15.89,
+      "recent_cross": null
+    }
   },
   "hard_asset_and_ratios": {
     "px_div_gold": 0.06576529410224863,
     "px_div_silver": 5.402795698924731,
     "px_div_wti": 3.02431684121825,
+    "px_div_etf": 3.9934827531394057,
+    "px_div_peer": 0.7627128935304655,
     "gold_spot": 3820.1,
     "silver_spot": 46.5,
     "wti_spot": 83.07,
     "brent_spot": 91.44,
     "ng_spot": 3.553,
+    "etf_spot": 62.91,
+    "peer_spot": 329.39,
     "rf_pct": 5.0220003,
     "etf_tk": "XLE",
     "peer_tk": "VLO",
@@ -534,18 +555,18 @@
       "n": 252,
       "start_date": "2025-11-26",
       "end_date": "2026-11-27",
-      "corr": 0.7790760085190143,
+      "corr": 0.7808686874479636,
       "stock_chg_pct": 79.40130409010075,
-      "bench_chg_pct": 42.08858936697195,
-      "rel_spread_pct": 37.3127147231288,
+      "bench_chg_pct": 38.14964157706093,
+      "rel_spread_pct": 41.25166251303982,
       "ratio_now": 3.9260580509161667,
-      "ratio_med": 3.159232819443558,
-      "ratio_min": 2.814530586340782,
+      "ratio_med": 3.114680494716824,
+      "ratio_min": 2.7598354792560804,
       "ratio_max": 4.395830252846371,
-      "ratio_chg_pct": 26.260176759698382,
-      "ratio_cv": 0.14184640223256476,
+      "ratio_chg_pct": 29.860129959171356,
+      "ratio_cv": 0.14920059133740998,
       "stock_cv": 0.24588231104567215,
-      "bench_cv": 0.11776606248794134
+      "bench_cv": 0.11124810968183116
     },
     "peer_stats": {
       "n": 252,
@@ -563,6 +584,288 @@
       "ratio_cv": 0.06479489598965509,
       "stock_cv": 0.24588231104567215,
       "bench_cv": 0.291496736622749
+    },
+    "gold_scenario_matrix": {
+      "benchmark": "Gold (oz)",
+      "spot_benchmark": 3820.1,
+      "scenarios": {
+        "spot": 3820.1,
+        "below": 3500.0,
+        "nearest": 3800.0,
+        "above": 4000.0
+      },
+      "columns": [
+        {
+          "label": "Below (500-step)",
+          "bench_price": 3500.0
+        },
+        {
+          "label": "Nearest (100-step)",
+          "bench_price": 3800.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 3820.1
+        },
+        {
+          "label": "Above (500-step)",
+          "bench_price": 4000.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.02679,
+          "implied": {
+            "Below (500-step)": 93.76,
+            "Nearest (100-step)": 101.8,
+            "Spot": 102.34,
+            "Above (500-step)": 107.16
+          },
+          "implied_by_price": {
+            "$3,500": 93.76,
+            "$3,800": 101.8,
+            "$3,820.1": 102.34,
+            "$4,000": 107.16
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.04009,
+          "implied": {
+            "Below (500-step)": 140.31,
+            "Nearest (100-step)": 152.34,
+            "Spot": 153.14,
+            "Above (500-step)": 160.36
+          },
+          "implied_by_price": {
+            "$3,500": 140.31,
+            "$3,800": 152.34,
+            "$3,820.1": 153.14,
+            "$4,000": 160.36
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.06577,
+          "implied": {
+            "Below (500-step)": 230.18,
+            "Nearest (100-step)": 249.91,
+            "Spot": 251.23,
+            "Above (500-step)": 263.06
+          },
+          "implied_by_price": {
+            "$3,500": 230.18,
+            "$3,800": 249.91,
+            "$3,820.1": 251.23,
+            "$4,000": 263.06
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.07254,
+          "implied": {
+            "Below (500-step)": 253.89,
+            "Nearest (100-step)": 275.66,
+            "Spot": 277.11,
+            "Above (500-step)": 290.16
+          },
+          "implied_by_price": {
+            "$3,500": 253.89,
+            "$3,800": 275.66,
+            "$3,820.1": 277.11,
+            "$4,000": 290.16
+          }
+        }
+      ]
+    },
+    "etf_scenario_matrix": {
+      "benchmark": "XLE",
+      "spot_benchmark": 62.91,
+      "scenarios": {
+        "spot": 62.91,
+        "below": 60.0,
+        "nearest": 65.0,
+        "above": 80.0
+      },
+      "columns": [
+        {
+          "label": "Below (20-step)",
+          "bench_price": 60.0
+        },
+        {
+          "label": "Nearest (5-step)",
+          "bench_price": 65.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 62.91
+        },
+        {
+          "label": "Above (20-step)",
+          "bench_price": 80.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 2.75984,
+          "implied": {
+            "Below (20-step)": 165.59,
+            "Nearest (5-step)": 179.39,
+            "Spot": 173.62,
+            "Above (20-step)": 220.79
+          },
+          "implied_by_price": {
+            "$60": 165.59,
+            "$65": 179.39,
+            "$62.91": 173.62,
+            "$80": 220.79
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 3.11468,
+          "implied": {
+            "Below (20-step)": 186.88,
+            "Nearest (5-step)": 202.45,
+            "Spot": 195.94,
+            "Above (20-step)": 249.17
+          },
+          "implied_by_price": {
+            "$60": 186.88,
+            "$65": 202.45,
+            "$62.91": 195.94,
+            "$80": 249.17
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 3.99348,
+          "implied": {
+            "Below (20-step)": 239.61,
+            "Nearest (5-step)": 259.58,
+            "Spot": 251.23,
+            "Above (20-step)": 319.48
+          },
+          "implied_by_price": {
+            "$60": 239.61,
+            "$65": 259.58,
+            "$62.91": 251.23,
+            "$80": 319.48
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 4.39583,
+          "implied": {
+            "Below (20-step)": 263.75,
+            "Nearest (5-step)": 285.73,
+            "Spot": 276.54,
+            "Above (20-step)": 351.67
+          },
+          "implied_by_price": {
+            "$60": 263.75,
+            "$65": 285.73,
+            "$62.91": 276.54,
+            "$80": 351.67
+          }
+        }
+      ]
+    },
+    "peer_scenario_matrix": {
+      "benchmark": "VLO",
+      "spot_benchmark": 329.39,
+      "scenarios": {
+        "spot": 329.39,
+        "below": 300.0,
+        "nearest": 330.0,
+        "above": 350.0
+      },
+      "columns": [
+        {
+          "label": "Below (50-step)",
+          "bench_price": 300.0
+        },
+        {
+          "label": "Nearest (10-step)",
+          "bench_price": 330.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 329.39
+        },
+        {
+          "label": "Above (50-step)",
+          "bench_price": 350.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.63452,
+          "implied": {
+            "Below (50-step)": 190.36,
+            "Nearest (10-step)": 209.39,
+            "Spot": 209.0,
+            "Above (50-step)": 222.08
+          },
+          "implied_by_price": {
+            "$300": 190.36,
+            "$330": 209.39,
+            "$329.39": 209.0,
+            "$350": 222.08
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.70582,
+          "implied": {
+            "Below (50-step)": 211.74,
+            "Nearest (10-step)": 232.92,
+            "Spot": 232.49,
+            "Above (50-step)": 247.04
+          },
+          "implied_by_price": {
+            "$300": 211.74,
+            "$330": 232.92,
+            "$329.39": 232.49,
+            "$350": 247.04
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.76271,
+          "implied": {
+            "Below (50-step)": 228.81,
+            "Nearest (10-step)": 251.7,
+            "Spot": 251.23,
+            "Above (50-step)": 266.95
+          },
+          "implied_by_price": {
+            "$300": 228.81,
+            "$330": 251.7,
+            "$329.39": 251.23,
+            "$350": 266.95
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.84282,
+          "implied": {
+            "Below (50-step)": 252.85,
+            "Nearest (10-step)": 278.13,
+            "Spot": 277.62,
+            "Above (50-step)": 294.99
+          },
+          "implied_by_price": {
+            "$300": 252.85,
+            "$330": 278.13,
+            "$329.39": 277.62,
+            "$350": 294.99
+          }
+        }
+      ]
     }
   },
   "consensus_and_peers": {
@@ -656,5 +959,93 @@
       "title": "Analyst Upgrade Might Change The Case For Investing In Phillips 66 Stock (PSX)",
       "src": "Simply Wall St."
     }
-  ]
+  ],
+  "project_context_2024_2026": {
+    "2026": [
+      {
+        "source": "SEC 10-Q (2026-08-05)",
+        "text": "This increase was primarily due to a before-tax gain of $110 million recorded in the second quarter of 2026, related to post-closing adjustments from the partial sale of Germany and Austria Marketing, as well as a before-tax loss recognized in the second quarter of 2025, primarily associated with an aggregate unrealized loss of $89 million on foreign currency forward contracts entered into in connection with this transaction."
+      },
+      {
+        "source": "SEC 10-Q (2026-10-28)",
+        "text": "During the second quarter of 2026, we recognized a before-tax gain of $ 110 million related to post-closing adjustments for the divestiture, which is presented within the \u201cNet gain on dispositions\u201d line item on our consolidated statement of income for the nine months ended September 30, 2026, and is reported in our Marketing and Specialties (M&S) segment."
+      },
+      {
+        "source": "SEC 10-Q (2026-08-05)",
+        "text": "Net income attributable to noncontrolling interests decreased $26 million for the six months ended June 30, 2026, primarily due to lower earnings from DCP Midstream, LP (DCP LP) following the sale of its equity investment in Gulf Coast Express Pipeline LLC (GCX) in the first quarter of 2025."
+      },
+      {
+        "source": "SEC 10-Q (2026-10-28)",
+        "text": "In the first quarter of 2026, following the cessation of fuel production at the Los Angeles Refinery, we transferred $ 2,965 million of gross PP&E and $ 2,699 million of accumulated depreciation and amortization related to the idled refinery from our Refining segment to Corporate and Other."
+      },
+      {
+        "source": "SEC 10-Q (2026-10-28)",
+        "text": "This includes $1.3 billion of growth capital, primarily in our Midstream segment. \u2022 During the third quarter of 2026, we executed a joint venture agreement and made a final investment decision on the proposed Western Gateway Pipeline system."
+      },
+      {
+        "source": "SEC 10-Q (2026-08-05)",
+        "text": "The decrease in the six months ended June 30, 2026, was primarily due to a before-tax gain of $1 billion associated with the sale of our investment in Coop recognized in January 2025, as well as lower U.S. and international marketing fuel margins, mainly driven by commodity derivative activity."
+      }
+    ],
+    "2025": [
+      {
+        "source": "SEC 10-Q (2026-10-28)",
+        "text": "D&A Net PP&E Midstream $ 31,188 6,676 24,512 29,558 5,771 23,787 Chemicals \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 Refining 23,150 11,153 11,997 25,955 13,685 12,270 Marketing and Specialties 1,053 578 475 1,014 543 471 Renewable Fuels 3,799 1,836 1,963 3,772 1,762 2,010 Corporate and Other 4,504 3,718 786 1,492 933 559 $ 63,694 23,961 39,733 61,791 22,694 39,097 In the fourth quarter of 2025, we ceased fuel production and began idling facilities at our Los Angeles Refinery."
+      },
+      {
+        "source": "SEC 10-K (2026-02-20)",
+        "text": "The increase in 2025 was primarily due to a before-tax aggregate gain of $1.9 billion associated with the partial sale of Germany and Austria Marketing in December 2025, improved realized refining margins, primarily driven by higher market crack spreads, as well as a before-tax gain of $1 billion associated with the sale of our investment in Coop recognized in January 2025 in the M&S segment."
+      },
+      {
+        "source": "SEC 10-K (2026-02-20)",
+        "text": "Depreciation and amortization increased 20% in 2024, primarily due to $253 million of accelerated depreciation recorded in 2024 associated with our plan to cease operations at our Los Angeles Refinery during the fourth quarter of 2025, as well as depreciation and amortization associated with the startup of additional production capacity at the Rodeo Complex."
+      },
+      {
+        "source": "SEC 10-K (2026-02-20)",
+        "text": "Within our Midstream segment, we are primarily focused on maximizing the value of our fully integrated natural gas liquids (NGL) wellhead-to-market value chain. \u25aa In 2025, we funded capital expenditures and investments of $2.2 billion and completed a Midstream acquisition of $2.2 billion."
+      },
+      {
+        "source": "SEC 10-K (2026-02-20)",
+        "text": "Corporate overhead and other increased $90 million in 2025, compared with 2024, primarily due to higher depreciation expense associated with information technology assets, as well as higher advisory fees recorded during the second quarter of 2025 related to proxy solicitation services."
+      },
+      {
+        "source": "SEC 10-K (2026-02-20)",
+        "text": "During the second quarter of 2025, we completed the Coastal Bend acquisition, which own various long haul NGL pipelines, fractionation facilities and distribution systems, for total consideration of $2.2 billion, net of cash acquired."
+      }
+    ],
+    "2024": [
+      {
+        "source": "SEC 10-K (2026-02-20)",
+        "text": "Net gain on dispositions increased $206 million in 2024, primarily due to a before-tax gain of $238 million associated with the sale of our ownership interest in REX, as well as a before-tax gain of $67 million associated with the foreign currency forward contracts entered into in connection with the sale of our ownership interest in Coop."
+      },
+      {
+        "source": "SEC 10-K (2026-02-20)",
+        "text": "Impairments increased $432 million in 2024, primarily due to before-tax impairments recorded in our Midstream segment of certain gathering and processing assets in Texas, an equity investment in a crude pipeline in Oklahoma and certain crude gathering assets in Texas."
+      },
+      {
+        "source": "SEC 10-K (2026-02-20)",
+        "text": "These increases were partially offset by the absence of a before-tax gain of $238 million recognized in the Midstream segment in the second quarter of 2024, associated with the sale of our ownership interest in Rockies Express Pipeline LLC (REX)."
+      },
+      {
+        "source": "SEC 10-K (2026-02-20)",
+        "text": "Corporate overhead and other decreased $133 million in 2024, compared with 2023, primarily due to a decrease in consulting fees associated with our business transformation, as well as lower employee-related expenses."
+      },
+      {
+        "source": "SEC 10-K (2026-02-20)",
+        "text": "The decrease in 2024 was primarily driven by an accrual of $605 million recorded during the third quarter of 2024 related to litigation with Propel Fuels, as well as lower U.S. marketing fuel margins."
+      },
+      {
+        "source": "SEC 10-K (2026-02-20)",
+        "text": "On July 1, 2024, we acquired Dos Picos in our Midstream segment to expand our natural gas gathering and processing operations in the Permian Basin for cash consideration of $565 million."
+      }
+    ]
+  },
+  "project_filings_read": [
+    "Form 10-Q (2026-10-28, period 2026-09-30)",
+    "Form 8-K (2026-10-28, period 2026-10-28)",
+    "Form 8-K (2026-10-05, period 2026-09-29)",
+    "Form 10-Q (2026-08-05, period 2026-06-30)",
+    "Form 10-K (2026-02-20, period 2025-12-31)"
+  ],
+  "ppi_workbook_rel": "data/workbooks/xlsx/PSX_PPI_Reconciliation.xlsx"
 }

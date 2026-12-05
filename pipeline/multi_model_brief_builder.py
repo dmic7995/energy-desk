@@ -207,15 +207,15 @@ def build_prompt(part: str, tickers: List[str]) -> str:
     if part == "partA":
         return (
             common_rules
-            + f"\nTask (Part A — Corporate Intro & 2026/2025/2024 Chronology) for tickers: {tk_list} (file stems: {safe_list}).\n"
+            + f"\nTask (Part A — Corporate Intro & Detailed 2026/2025/2024 Project Chronology) for tickers: {tk_list} (file stems: {safe_list}).\n"
             "For EACH ticker:\n"
-            "1. Read data/briefs/summaries/<SAFE_TK>.json.\n"
-            "2. Write EXACTLY four crisp paragraphs (~260–340 words total, NO headings, separated by blank lines) to data/briefs/parts/<SAFE_TK>_partA.md:\n"
-            "   - Paragraph 1 (Corporate Introduction): Headquarters, exchange, subsector, exact assets/fleet/basins/segments operated, revenue model (spot vs. fee/contract exposure), and cost structure.\n"
-            "   - Paragraph 2 (2026 Projects & Developments): Concrete 2026 operational/strategic developments, capex, filings/events, earnings headlines, or balance-sheet moves documented in the JSON.\n"
-            "   - Paragraph 3 (2025 Projects & Execution): FY2025 operational and financial execution — revenue, capex deployed, FCF, debt changes, and equity returns (strictly separating buybacks/dividends from debt reduction).\n"
-            "   - Paragraph 4 (2024 Projects & Foundation): FY2024 operational and financial baseline — revenue, capex, FCF, balance-sheet posture, share count trend, and how 2024 set up 2025–2026.\n"
-            "3. Write ONLY data/briefs/parts/<SAFE_TK>_partA.md files and exit cleanly."
+            "1. Read data/briefs/summaries/<SAFE_TK>.json — PAY SPECIAL ATTENTION to `project_context_2024_2026` (direct excerpts from SEC 10-K, 10-Q, and 8-K filings + news), `description`, `recent_events`, and `income_and_capital_fy`.\n"
+            "2. Write EXACTLY four rich, substantive narrative paragraphs (~320–420 words total, NO headings, separated by blank lines) modeled after Daniel Michael's Frontline, APA, and Cheniere Seeking Alpha openings to data/briefs/parts/<SAFE_TK>_partA.md:\n"
+            "   - Paragraph 1 (Corporate Introduction): Headquarters, exchange, subsector, exact assets/fleet/basins/segments/plants owned and operated, how it generates revenue (spot vs. contracted/fee exposure), and its structural cost profile.\n"
+            "   - Paragraph 2 (2026 Projects & How They Are Going): Write a concrete operational narrative of 2026 projects and developments from `project_context_2024_2026['2026']` and `recent_events` — naming specific fields, wells, vessels, pipelines, royalty relief, acquisitions/divestitures, capex spending, credit facility redeterminations, or contract wins, and how execution is progressing.\n"
+            "   - Paragraph 3 (2025 Projects & How They Went): Concrete operational and strategic milestones from `project_context_2024_2026['2025']` paired with FY2025 execution (divestitures/acquisitions, drilling/fleet/refining programs, capex deployed, FCF, debt restructuring, and equity returns strictly separated from debt paydown).\n"
+            "   - Paragraph 4 (2024 Projects & Foundation): Concrete 2024 operational/regulatory/project milestones from `project_context_2024_2026['2024']` paired with FY2024 baseline execution (revenue, capex, FCF, asset base, and balance-sheet setup heading into 2025–2026).\n"
+            "3. Never fabricate projects; cite the exact SEC filing/news milestones in `project_context_2024_2026`. Write ONLY data/briefs/parts/<SAFE_TK>_partA.md files and exit cleanly."
         )
 
     if part == "partB":
@@ -224,11 +224,11 @@ def build_prompt(part: str, tickers: List[str]) -> str:
             + f"\nTask (Part B — Financials: Sankey Money Flow + Inflation-Adjusted vs. Nominal Quarterly Context) for tickers: {tk_list} (file stems: {safe_list}).\n"
             "For EACH ticker:\n"
             "1. Read data/briefs/summaries/<SAFE_TK>.json.\n"
-            "2. Write TWO files per ticker (plain prose paragraphs, NO markdown headings):\n"
+            "2. Write TWO files per ticker (plain prose paragraphs, NO markdown headings, illustrative prose referencing the embedded SVG charts rather than reciting raw multi-row tables — note that full raw schedules live in the accompanying PPI Reconciliation Excel workbook):\n"
             "   a) data/briefs/parts/<SAFE_TK>_partB_p1.md (~130–170 words — Latest Earnings & Where Every Dollar Went):\n"
-            "      Walk through the latest earnings release (latest quarter & FY breakdown) and reference the Sankey revenue breakdown shown above it: trace where every dollar of revenue went (cost of revenue / operating expenses — naming the dominant % claim on the top line — D&A, interest, tax, net income/margin, plus OCF, CapEx, FCF, and equity returns vs. debt paydown).\n"
+            "      Walk through the latest earnings release and interpret the Sankey revenue waterfall shown above: trace where every dollar of revenue went (cost of revenue / operating expenses — naming the dominant % claim on the top line — D&A, interest, tax, net income/margin, plus OCF, CapEx, FCF, and equity returns vs. debt paydown).\n"
             "   b) data/briefs/parts/<SAFE_TK>_partB_p2.md (~140–185 words — Quarterly Earnings in Nominal vs. Inflation-Adjusted Bases):\n"
-            "      Contextualize quarterly earnings in BOTH nominal and inflation-adjusted bases using `dual_deflator`: NAICS industry PPI (`ppi_series`) for revenue (exact ordinal rank shift `nominal #X -> real #Y`, CV volatility compression ratio, real vs. nominal trend) and `CPIAUCSL` for EPS purchasing power (noting share-count mixing). Include an explicit, honest subsector PPI-fit caveat and flag any 2020 artifact zone.\n"
+            "      Interpret the Nominal vs. Real Revenue (`ppi_series`) and Nominal vs. Real EPS (`CPIAUCSL`) trend charts shown above using `dual_deflator`: highlight the exact ordinal rank shift (`nominal #X -> real #Y`), CV volatility compression ratio, whether recent earnings strength is real or price-level illusion, an explicit honest subsector PPI-fit caveat, and any 2020 artifact zone (referencing the accompanying `<SAFE_TK>_PPI_Reconciliation.xlsx` for the full quarterly series).\n"
             "3. Write ONLY _partB_p1.md and _partB_p2.md files in data/briefs/parts/ and exit cleanly."
         )
 

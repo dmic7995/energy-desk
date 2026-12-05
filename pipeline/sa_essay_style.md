@@ -19,14 +19,14 @@ Distilled directly from Daniel Michael's published Seeking Alpha articles in `/U
 [Paragraph 1 — Corporate Introduction]
 Introduce the company: headquarters, listing/exchange, core subsector, exact assets/fleet/basins/segments/services owned and operated, how it generates revenue (spot vs. contracted/fee-based exposure), and its structural cost profile.
 
-[Paragraph 2 — 2026 Projects, Filings & Developments]
-Detail concrete 2026 operational projects, capex programs, acquisitions/divestitures, balance-sheet actions, SEC filings/events, and recent corporate news from the verified dataset.
+[Paragraph 2 — 2026 Projects & How They Are Going]
+Detail concrete 2026 operational projects, acquisitions/divestitures, field/basin/well/fleet developments, royalty relief, capex programs, contracts, and credit-facility actions from `project_context_2024_2026['2026']` and SEC 10-Q/8-K filings — explaining how execution is progressing.
 
-[Paragraph 3 — 2025 Projects & Execution]
-Detail 2025 operational and financial execution: FY2025 revenue, capex deployed, FCF generation, debt issuance/retirement, asset or fleet moves, and shareholder returns (strictly distinguishing buybacks/dividends from debt reduction).
+[Paragraph 3 — 2025 Projects & How They Went]
+Detail 2025 operational and strategic milestones from `project_context_2024_2026['2025']` paired with FY2025 execution: asset sales/acquisitions, drilling/fleet/refining programs, capex deployed, FCF generation, debt issuance/retirement, and shareholder returns (strictly distinguishing buybacks/dividends from debt reduction).
 
 [Paragraph 4 — 2024 Projects & Foundation]
-Detail 2024 operational and financial baseline: FY2024 revenue, capex, FCF, balance-sheet posture, share count evolution, and how 2024 set up the 2025–2026 trajectory.
+Detail 2024 operational, regulatory, and strategic milestones from `project_context_2024_2026['2024']` paired with the FY2024 baseline: revenue, capex, FCF, asset base, and balance-sheet setup heading into 2025–2026.
 
 [Paragraph 5 — Thesis Summary]
 One tight thesis paragraph summarizing expectations across BOTH fundamentals (real/deflated earnings power, margins, capital discipline, valuation) and technicals (nominal chart structure + benchmark ETF/peer & hard-asset ratio setups).
@@ -41,7 +41,7 @@ Analyze the latest earnings release (latest quarter & trailing/annual breakdown)
 {{CHART:DEFLATOR}}
 
 [Paragraph 2 — Quarterly Earnings in Nominal vs. Inflation-Adjusted Bases]
-Place the quarterly earnings in nominal AND inflation-adjusted context using the Dual-Deflator Audit: deflate revenue by the assigned NAICS industry PPI (`ppi_series`), citing exact ordinal rank shifts (`nominal #X -> real #Y`) and CV volatility compression, and deflate EPS strictly by `CPIAUCSL` for purchasing power (noting share-count mixing). Include an explicit, honest deflator-fit caveat for this specific business and note any 2020 artifact zone.
+Interpret the Nominal vs. Real Revenue (`ppi_series`) and Nominal vs. Real EPS (`CPIAUCSL`) trend charts shown above rather than reciting walls of raw numbers (noting that all raw quarterly & annual nominal/real figures with live dual-base Excel formulas live in the accompanying `<SAFE_TK>_PPI_Reconciliation.xlsx` workbook): highlight exact ordinal rank shifts (`nominal #X -> real #Y`), CV volatility compression, whether earnings strength is real or price-level illusion, an explicit honest deflator-fit caveat for this specific business, and any 2020 artifact zone.
 
 ## Technical Analysis
 

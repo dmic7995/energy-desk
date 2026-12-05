@@ -11,9 +11,9 @@
   "ppi_caveat": "Fee-based midstream/LNG tollbooths earn contracted margins rather than spot commodity revenue; deflating pass-through gas revenue by commodity PPI can overstate or understate real throughput.",
   "dominant_cost_hint": "pass-through natural gas/feedstock purchases & compression/operating costs",
   "primary_commodity": "NG",
-  "compiled_date": "2026-12-04",
+  "compiled_date": "2026-12-05",
   "price": 29.32,
-  "price_date": "2026-12-04",
+  "price_date": "2026-12-05",
   "currency": "USD",
   "financial_currency": "USD",
   "market_cap": 1491869056.0,
@@ -301,16 +301,25 @@
       "zone": "Unlikely Manipulator"
     }
   },
-  "technicals": {},
+  "technicals": {
+    "tri_peak_tops": 0,
+    "tri_peak_bottoms": 0,
+    "ta_signals": [],
+    "ta_trend": null
+  },
   "hard_asset_and_ratios": {
     "px_div_gold": 0.0076751917489070965,
     "px_div_silver": 0.6305376344086021,
     "px_div_wti": 0.35295533887083186,
+    "px_div_etf": 0.17093219844925087,
+    "px_div_peer": 0.09611854183057959,
     "gold_spot": 3820.1,
     "silver_spot": 46.5,
     "wti_spot": 83.07,
     "brent_spot": 91.44,
     "ng_spot": 3.553,
+    "etf_spot": 171.53,
+    "peer_spot": 305.04,
     "rf_pct": 5.0220003,
     "etf_tk": "XOP",
     "peer_tk": "LNG",
@@ -318,7 +327,10 @@
     "wti_stats": {},
     "ng_stats": {},
     "etf_stats": {},
-    "peer_stats": {}
+    "peer_stats": {},
+    "gold_scenario_matrix": null,
+    "etf_scenario_matrix": null,
+    "peer_scenario_matrix": null
   },
   "consensus_and_peers": {
     "recommendation_key": "none",
@@ -415,5 +427,39 @@
       "title": "PBT Land and Minerals Completes Combination of Permian Basin Royalty Trust With US Land Guild",
       "src": "MT Newswires"
     }
-  ]
+  ],
+  "project_context_2024_2026": {
+    "2026": [
+      {
+        "source": "SEC 10-Q (2026-11-20)",
+        "text": "The Company intends to use (i) approximately $112.0 million of the net proceeds to repay borrowings of US Land Guild, LLC, under a secured revolving credit facility entered into on June 1, 2026, and (ii) the remaining approximately $7.3 million to repay a related party payable to Greybeard Energy."
+      },
+      {
+        "source": "SEC 10-Q (2026-11-20)",
+        "text": "SUBSEQUENT EVENTS On October 23 , 2026, the Company commenced a rights offering (the \u201cRights Offering\u201d) to holders of units of beneficial interest in the Trust (\u201cTrust Units\u201d) as of October 13, 2026 (the \u201cRecord Date\u201d)."
+      },
+      {
+        "source": "SEC 10-Q (2026-11-20)",
+        "text": "The Rights Offering commenced on October 23, 2026, and is expected to expire at 5:00 p.m., Eastern Time, on November 23, 2026, unless extended or terminated earlier."
+      },
+      {
+        "source": "SEC 10-Q (2026-11-20)",
+        "text": "Accordingly, we expect to receive aggregate gross proceeds of approximately $120.0 million if the Rights Offering and the Blackbeard and Greybeard Subscription are completed."
+      },
+      {
+        "source": "News (24/7 Wall St., 2026-10-08)",
+        "text": "A $2.2 Billion Texas Minerals Platform Will Control 111,000 Royalty Acres. Social Security Draws a Line Between Owning the Royalty and Working the Well"
+      },
+      {
+        "source": "News (PR Newswire, 2026-09-18)",
+        "text": "PERMIAN BASIN ROYALTY TRUST ANNOUNCES SEPTEMBER CASH DISTRIBUTION AND EXCESS COST POSITION ON WADDELL RANCH PROPERTIES"
+      }
+    ],
+    "2025": [],
+    "2024": []
+  },
+  "project_filings_read": [
+    "Form 10-Q (2026-11-20, period 2026-09-30)"
+  ],
+  "ppi_workbook_rel": "data/workbooks/xlsx/PBT_PPI_Reconciliation.xlsx"
 }

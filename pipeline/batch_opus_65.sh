@@ -52,7 +52,10 @@ for BATCH in "${BATCHES[@]}"; do
     echo "  -> Reusing fresh Fincept data (<36h old) for: $BATCH" | tee -a "$LOG"
   fi
 
-  # 2. Initial Mensura render + export compact verified summary JSONs (data/briefs/summaries/<SAFE_TK>.json)
+  # 1b. Extract 2024-2026 operational project milestones from SEC 10-K/10-Q/8-K filings
+  "$PY" pipeline/sec_project_context.py --tickers $BATCH 2>&1 | tee -a "$LOG" || true
+
+  # 2. Initial Mensura render + export compact summary JSONs + build PPI Reconciliation .xlsx workbooks
   "$PY" pipeline/render_mensura_brief.py --tickers $BATCH 2>&1 | tee -a "$LOG" || true
 
   # 3. Multi-model section-proportionate Seeking Alpha essay generation:
@@ -66,9 +69,9 @@ for BATCH in "${BATCHES[@]}"; do
   "$PY" pipeline/render_mensura_brief.py --tickers $BATCH 2>&1 | tee -a "$LOG" || true
   "$PY" pipeline/stocklist.py 2>&1 | tee -a "$LOG" || true
 
-  # 5. Commit & push batch so W11 Site Publish deploys each batch live
+  # 5. Commit & push batch so W11 Site Publish deploys each batch + PPI .xlsx workbooks live
   git pull --rebase --autostash origin main 2>&1 | tee -a "$LOG" || true
-  git add data/briefs/ data/fincept/macro_deflators.json data/bars/ data/stocks.json data/_ready/ || true
+  git add data/briefs/ data/workbooks/xlsx/ data/fincept/macro_deflators.json data/bars/ data/stocks.json data/_ready/ || true
   if ! git diff --cached --quiet; then
     git commit -m "data(briefs): multi-model SA Mensura briefs batch $IDX/$TOTAL ($BATCH)" 2>&1 | tee -a "$LOG" || true
     git push origin main 2>&1 | tee -a "$LOG" || true

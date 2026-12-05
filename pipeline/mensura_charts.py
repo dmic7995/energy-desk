@@ -666,3 +666,155 @@ def svg_hbars(
   {''.join(elems)}
 </svg>
 </div>"""
+
+
+def svg_nominal_vs_real_lines(
+    title: str,
+    rows: List[Dict[str, Any]],
+    nom_key: str,
+    real_key: str,
+    fmt_fn: Callable[[Optional[float]], str],
+    real_label: str = "Real",
+) -> str:
+    """Two-line quarterly chart comparing Nominal (azure) vs. Inflation-Adjusted Real (crimson) — modeled on Daniel's RRC Page 9 chart."""
+    pts = [r for r in rows if r.get(nom_key) is not None and r.get(real_key) is not None][-24:]
+    if len(pts) < 2:
+        return ""
+    vals = [float(r[nom_key]) for r in pts] + [float(r[real_key]) for r in pts]
+    lo, hi = min(vals), max(vals)
+    if lo > 0:
+        lo = min(0.0, lo * 0.85)
+    pad = (hi - lo) * 0.12 or 1.0
+    lo, hi = lo - pad * 0.25, hi + pad
+
+    W, H = 680, 205
+    PL, PR, PT, PB = 62, 20, 30, 28
+    pw, ph = W - PL - PR, H - PT - PB
+    n = len(pts)
+
+    def fx(i: int) -> float:
+        return PL + (i / max(1, n - 1)) * pw
+
+    def fy(v: float) -> float:
+        return PT + (1.0 - (v - lo) / (hi - lo)) * ph
+
+    grid = []
+    for k in range(5):
+        v = lo + (hi - lo) * k / 4.0
+        y = fy(v)
+        grid.append(
+            f'<line x1="{PL}" y1="{y:.1f}" x2="{W - PR}" y2="{y:.1f}" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/>'
+            f'<text x="{PL - 6}" y="{y + 3:.1f}" text-anchor="end" font-size="8.1" fill="var(--soft)">{esc(fmt_fn(v))}</text>'
+        )
+    zero_line = ""
+    if lo < 0 < hi:
+        zy = fy(0.0)
+        zero_line = f'<line x1="{PL}" y1="{zy:.1f}" x2="{W - PR}" y2="{zy:.1f}" stroke="var(--ink)" stroke-width="0.8" stroke-dasharray="3 2" opacity="0.6"/>'
+
+    nom_poly = " ".join(f"{fx(i):.1f},{fy(float(r[nom_key])):.1f}" for i, r in enumerate(pts))
+    real_poly = " ".join(f"{fx(i):.1f},{fy(float(r[real_key])):.1f}" for i, r in enumerate(pts))
+
+    # Highlight 2020 artifact dots & latest endpoints
+    dots = [
+        f'<circle cx="{fx(n - 1):.1f}" cy="{fy(float(pts[-1][nom_key])):.1f}" r="3" fill="var(--azure)"/>',
+        f'<circle cx="{fx(n - 1):.1f}" cy="{fy(float(pts[-1][real_key])):.1f}" r="3.2" fill="var(--red)"/>',
+    ]
+    for i, r in enumerate(pts):
+        if r.get("is_2020_artifact"):
+            dots.append(f'<circle cx="{fx(i):.1f}" cy="{fy(float(r[real_key])):.1f}" r="3.5" fill="none" stroke="var(--gold)" stroke-width="1.4"/>')
+
+    step = max(1, n // 6)
+    ticks = [
+        f'<text x="{fx(i):.1f}" y="{H - 8}" text-anchor="middle" font-size="7.9" fill="var(--soft)">{esc(pts[i]["qkey"])}</text>'
+        for i in sorted(set(list(range(0, n, step)) + [n - 1]))
+    ]
+    last_n = fmt_fn(pts[-1][nom_key])
+    last_r = fmt_fn(pts[-1][real_key])
+
+    return f"""<div class="chart-box">
+<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(title)}">
+  <text x="{PL}" y="15" font-family="IM FELL English SC, serif" font-size="10.4" fill="var(--red)">{esc(title)}</text>
+  <text x="{W - PR}" y="15" text-anchor="end" font-size="8.2" fill="var(--soft)">Blue: Nominal ({esc(last_n)}) · Crimson: {esc(real_label)} ({esc(last_r)})</text>
+  {''.join(grid)}
+  {zero_line}
+  <polyline fill="none" stroke="var(--azure)" stroke-width="1.65" points="{nom_poly}"/>
+  <polyline fill="none" stroke="var(--red)" stroke-width="2.1" points="{real_poly}"/>
+  {''.join(dots)}
+  <line x1="{PL}" y1="{PT + ph}" x2="{W - PR}" y2="{PT + ph}" stroke="var(--ink)" stroke-width="0.8"/>
+  {''.join(ticks)}
+</svg>
+</div>"""
+
+
+def svg_capital_allocation_bars(
+    title: str,
+    fy_rows: List[Dict[str, Any]],
+    fmt_usd: Callable[[Optional[float]], str],
+) -> str:
+    """Visual grouped annual bars: OCF (azure), CapEx (gold), FCF (crimson/up), Equity Returns (green), Debt Repaid (grey)."""
+    clean = list(reversed(fy_rows[:5]))
+    if not clean:
+        return ""
+    all_v = []
+    for y in clean:
+        for k in ("operating_cash_flow", "capex", "fcf", "debt_repaid"):
+            if y.get(k) is not None:
+                all_v.append(float(y[k]))
+        eq = (y.get("dividends_paid") or 0.0) + (y.get("buybacks") or 0.0)
+        if eq:
+            all_v.append(float(eq))
+    if not all_v:
+        return ""
+    lo = min(0.0, min(all_v) * 1.12)
+    hi = max(1.0, max(all_v) * 1.15)
+
+    W, H = 680, 215
+    PL, PR, PT, PB = 62, 16, 30, 30
+    pw, ph = W - PL - PR, H - PT - PB
+    n = len(clean)
+    slot = pw / n
+    bw = max(6.0, min(14.0, (slot - 14.0) / 5.0))
+
+    def fy(v: float) -> float:
+        return PT + (1.0 - (v - lo) / (hi - lo)) * ph
+
+    zy = fy(0.0)
+    grid = []
+    for k in range(5):
+        v = lo + (hi - lo) * k / 4.0
+        y = fy(v)
+        grid.append(
+            f'<line x1="{PL}" y1="{y:.1f}" x2="{W - PR}" y2="{y:.1f}" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/>'
+            f'<text x="{PL - 6}" y="{y + 3:.1f}" text-anchor="end" font-size="8.1" fill="var(--soft)">{esc(fmt_usd(v))}</text>'
+        )
+
+    bars_svg = []
+    for i, y in enumerate(clean):
+        cx = PL + (i + 0.5) * slot
+        eq_ret = (y.get("dividends_paid") or 0.0) + (y.get("buybacks") or 0.0)
+        series = [
+            (y.get("operating_cash_flow"), "var(--azure)"),
+            (y.get("capex"), "var(--gold)"),
+            (y.get("fcf"), "var(--red)"),
+            (eq_ret if eq_ret > 0 else None, "var(--up)"),
+            (y.get("debt_repaid"), "var(--grey)"),
+        ]
+        x0 = cx - 2.5 * bw - 2
+        for j, (val, col) in enumerate(series):
+            if val is None:
+                continue
+            yv = fy(float(val))
+            top = min(yv, zy)
+            h = max(1.5, abs(yv - zy))
+            bars_svg.append(f'<rect x="{x0 + j * (bw + 1):.1f}" y="{top:.1f}" width="{bw:.1f}" height="{h:.1f}" fill="{col}" opacity="0.86" rx="1"/>')
+        bars_svg.append(f'<text x="{cx:.1f}" y="{H - 10}" text-anchor="middle" font-size="8.6" font-weight="600" fill="var(--ink)">FY{esc(y.get("year"))}</text>')
+
+    return f"""<div class="chart-box">
+<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(title)}">
+  <text x="{PL}" y="15" font-family="IM FELL English SC, serif" font-size="10.4" fill="var(--red)">{esc(title)}</text>
+  <text x="{W - PR}" y="15" text-anchor="end" font-size="7.9" fill="var(--soft)">Blue: OCF · Gold: CapEx · Crimson: FCF · Green: Equity Ret · Grey: Debt Repaid</text>
+  {''.join(grid)}
+  {''.join(bars_svg)}
+  <line x1="{PL}" y1="{zy:.1f}" x2="{W - PR}" y2="{zy:.1f}" stroke="var(--ink)" stroke-width="0.9"/>
+</svg>
+</div>"""

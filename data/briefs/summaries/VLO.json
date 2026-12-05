@@ -11,7 +11,7 @@
   "ppi_caveat": "Refining PPI tracks gross refined-product output prices, not the crude-to-product crack spread itself; read alongside the Refining/Extraction PPI crack-margin proxy.",
   "dominant_cost_hint": "crude oil feedstock & purchased refined products",
   "primary_commodity": "WTI",
-  "compiled_date": "2026-12-04",
+  "compiled_date": "2026-12-05",
   "price": 356.86,
   "price_date": "2026-11-27",
   "currency": "USD",
@@ -481,17 +481,38 @@
     "kijun": 376.78,
     "span_a": 427.9225,
     "span_b": 381.435,
-    "cloud_posture": "Below Kumo (bearish)"
+    "cloud_posture": "Below Kumo (bearish)",
+    "tri_peak_tops": 0,
+    "tri_peak_bottoms": 0,
+    "ta_signals": [],
+    "ta_trend": {
+      "bias": "neutral",
+      "above_sma20": false,
+      "above_sma50": false,
+      "above_sma100": false,
+      "above_sma200": true,
+      "sma20": 355.702,
+      "sma50": 390.8134,
+      "sma100": 362.9168,
+      "sma200": 301.2806,
+      "ema21": 356.5068,
+      "dist_sma200_pct": 9.33,
+      "recent_cross": null
+    }
   },
   "hard_asset_and_ratios": {
     "px_div_gold": 0.0934164027119709,
     "px_div_silver": 7.674408602150538,
     "px_div_wti": 4.295895028289395,
+    "px_div_etf": 5.6725480845652525,
+    "px_div_peer": null,
     "gold_spot": 3820.1,
     "silver_spot": 46.5,
     "wti_spot": 83.07,
     "brent_spot": 91.44,
     "ng_spot": 3.553,
+    "etf_spot": 62.91,
+    "peer_spot": null,
     "rf_pct": 5.0220003,
     "etf_tk": "XLE",
     "peer_tk": "MPC",
@@ -534,20 +555,209 @@
       "n": 252,
       "start_date": "2025-11-26",
       "end_date": "2026-11-27",
-      "corr": 0.7061377385042232,
+      "corr": 0.7075931306237555,
       "stock_chg_pct": 88.79463518083337,
-      "bench_chg_pct": 42.08858936697195,
-      "rel_spread_pct": 46.706045813861415,
+      "bench_chg_pct": 38.14964157706093,
+      "rel_spread_pct": 50.644993603772434,
       "ratio_now": 5.34117074752716,
-      "ratio_med": 4.425163522048365,
-      "ratio_min": 3.6244029413938663,
+      "ratio_med": 4.367515953454216,
+      "ratio_min": 3.553966699314398,
       "ratio_max": 6.802575107296138,
-      "ratio_chg_pct": 32.87107432197374,
-      "ratio_cv": 0.18900754128463107,
+      "ratio_chg_pct": 36.659518639085476,
+      "ratio_cv": 0.19664812543765278,
       "stock_cv": 0.291496736622749,
-      "bench_cv": 0.11776606248794134
+      "bench_cv": 0.11124810968183116
     },
-    "peer_stats": {}
+    "peer_stats": {},
+    "gold_scenario_matrix": {
+      "benchmark": "Gold (oz)",
+      "spot_benchmark": 3820.1,
+      "scenarios": {
+        "spot": 3820.1,
+        "below": 3500.0,
+        "nearest": 3800.0,
+        "above": 4000.0
+      },
+      "columns": [
+        {
+          "label": "Below (500-step)",
+          "bench_price": 3500.0
+        },
+        {
+          "label": "Nearest (100-step)",
+          "bench_price": 3800.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 3820.1
+        },
+        {
+          "label": "Above (500-step)",
+          "bench_price": 4000.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.03431,
+          "implied": {
+            "Below (500-step)": 120.1,
+            "Nearest (100-step)": 130.39,
+            "Spot": 131.08,
+            "Above (500-step)": 137.25
+          },
+          "implied_by_price": {
+            "$3,500": 120.1,
+            "$3,800": 130.39,
+            "$3,820.1": 131.08,
+            "$4,000": 137.25
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.05634,
+          "implied": {
+            "Below (500-step)": 197.18,
+            "Nearest (100-step)": 214.08,
+            "Spot": 215.21,
+            "Above (500-step)": 225.35
+          },
+          "implied_by_price": {
+            "$3,500": 197.18,
+            "$3,800": 214.08,
+            "$3,820.1": 215.21,
+            "$4,000": 225.35
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.09342,
+          "implied": {
+            "Below (500-step)": 326.96,
+            "Nearest (100-step)": 354.98,
+            "Spot": 356.86,
+            "Above (500-step)": 373.67
+          },
+          "implied_by_price": {
+            "$3,500": 326.96,
+            "$3,800": 354.98,
+            "$3,820.1": 356.86,
+            "$4,000": 373.67
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.11193,
+          "implied": {
+            "Below (500-step)": 391.74,
+            "Nearest (100-step)": 425.32,
+            "Spot": 427.57,
+            "Above (500-step)": 447.7
+          },
+          "implied_by_price": {
+            "$3,500": 391.74,
+            "$3,800": 425.32,
+            "$3,820.1": 427.57,
+            "$4,000": 447.7
+          }
+        }
+      ]
+    },
+    "etf_scenario_matrix": {
+      "benchmark": "XLE",
+      "spot_benchmark": 62.91,
+      "scenarios": {
+        "spot": 62.91,
+        "below": 60.0,
+        "nearest": 65.0,
+        "above": 80.0
+      },
+      "columns": [
+        {
+          "label": "Below (20-step)",
+          "bench_price": 60.0
+        },
+        {
+          "label": "Nearest (5-step)",
+          "bench_price": 65.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 62.91
+        },
+        {
+          "label": "Above (20-step)",
+          "bench_price": 80.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 3.55397,
+          "implied": {
+            "Below (20-step)": 213.24,
+            "Nearest (5-step)": 231.01,
+            "Spot": 223.58,
+            "Above (20-step)": 284.32
+          },
+          "implied_by_price": {
+            "$60": 213.24,
+            "$65": 231.01,
+            "$62.91": 223.58,
+            "$80": 284.32
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 4.36752,
+          "implied": {
+            "Below (20-step)": 262.05,
+            "Nearest (5-step)": 283.89,
+            "Spot": 274.76,
+            "Above (20-step)": 349.4
+          },
+          "implied_by_price": {
+            "$60": 262.05,
+            "$65": 283.89,
+            "$62.91": 274.76,
+            "$80": 349.4
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 5.67255,
+          "implied": {
+            "Below (20-step)": 340.35,
+            "Nearest (5-step)": 368.72,
+            "Spot": 356.86,
+            "Above (20-step)": 453.8
+          },
+          "implied_by_price": {
+            "$60": 340.35,
+            "$65": 368.72,
+            "$62.91": 356.86,
+            "$80": 453.8
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 6.80258,
+          "implied": {
+            "Below (20-step)": 408.15,
+            "Nearest (5-step)": 442.17,
+            "Spot": 427.95,
+            "Above (20-step)": 544.21
+          },
+          "implied_by_price": {
+            "$60": 408.15,
+            "$65": 442.17,
+            "$62.91": 427.95,
+            "$80": 544.21
+          }
+        }
+      ]
+    },
+    "peer_scenario_matrix": null
   },
   "consensus_and_peers": {
     "recommendation_key": "hold",
@@ -593,10 +803,40 @@
   ],
   "recent_events": [
     {
+      "date": "2026-12-05",
+      "kind": "Sector News",
+      "title": "Valero Energy (VLO) Closes Houston Refinery Deal As Undervalued Narrative Holds",
+      "src": "Simply Wall St."
+    },
+    {
       "date": "2026-12-04",
       "kind": "Sector News",
+      "title": "This Is the Year's Top Stock -- and It's Not Even Close",
+      "src": "Motley Fool"
+    },
+    {
+      "date": "2026-12-04",
+      "kind": "Sector News",
+      "title": "Eni Steps Up Venezuela Operations With Junin-5 Field Development",
+      "src": "Zacks"
+    },
+    {
+      "date": "2026-12-04",
+      "kind": "Sector News",
+      "title": "LyondellBasell Industries Completes $320.5 Million Sale of Houston Refinery Site to Valero",
+      "src": "MT Newswires"
+    },
+    {
+      "date": "2026-12-04",
+      "kind": "Sector News",
+      "title": "LyondellBasell completes sale of former Houston Refinery site",
+      "src": "GlobeNewswire"
+    },
+    {
+      "date": "2026-12-04",
+      "kind": "Desk Wire",
       "title": "MP Materials Sees Robotics Demand Grow as China Export Curbs Drive Magnet Supply Concerns",
-      "src": "MarketBeat"
+      "src": "Fincept"
     },
     {
       "date": "2026-12-03",
@@ -609,36 +849,74 @@
       "kind": "Company / Market News",
       "title": "Bet on Winning DuPont Analysis & Pick 5 Top Stocks",
       "src": "Zacks"
-    },
-    {
-      "date": "2026-12-03",
-      "kind": "Company / Market News",
-      "title": "Investors Heavily Search Valero Energy Corporation (VLO): Here is What You Need to Know",
-      "src": "Zacks"
-    },
-    {
-      "date": "2026-12-03",
-      "kind": "Company / Market News",
-      "title": "U.S. Refineries Ran at 97.8% of Capacity in the Last Week of November",
-      "src": "CNW Group"
-    },
-    {
-      "date": "2026-12-03",
-      "kind": "Company / Market News",
-      "title": "Valero (VLO) Stock Trades Near Fair Value Following Its 5 Year Run",
-      "src": "Simply Wall St."
-    },
-    {
-      "date": "2026-12-02",
-      "kind": "Company / Market News",
-      "title": "Are Earnings Upgrades Altering The Investment Case For Valero Energy Stock (VLO)?",
-      "src": "Simply Wall St."
-    },
-    {
-      "date": "2026-12-02",
-      "kind": "Company / Market News",
-      "title": "Equinor Exercises Additional Well Option for Deepsea Atlantic Rig",
-      "src": "Zacks"
     }
-  ]
+  ],
+  "project_context_2024_2026": {
+    "2026": [
+      {
+        "source": "SEC 10-Q (2026-10-28)",
+        "text": "Ethanol segment operating income increased by $89 million primarily due to the recognition of clean fuel production credits in 2026 and higher ethanol and corn-related co-product prices, partially offset by higher corn prices."
+      },
+      {
+        "source": "SEC 10-Q (2026-07-30)",
+        "text": "Accordingly, we recognized clean fuel production credits on qualifying sales of ethanol in the first six months of 2026. \u2022 An increase in ethanol prices had a favorable impact of approximately $90 million. \u2022 A decrease in corn prices had a favorable impact of approximately $80 million. \u2022 An increase in prices for the corn-related co-products that we produce, primarily DDGs and inedible DCOs, had a favorable impact of approximately $50 million."
+      },
+      {
+        "source": "SEC 10-Q (2026-10-28)",
+        "text": "Contract Balances Contract balances were as follows (in millions): September 30, 2026 December 31, 2025 Receivables from contracts with customers, included in receivables, net $ 9,447 $ 6,233 Contract liabilities, included in accrued expenses 82 60 Remaining Performance Obligations We have spot and term contracts with customers, the majority of which are spot contracts with no remaining performance obligations."
+      },
+      {
+        "source": "SEC 8-K (2026-10-30)",
+        "text": "On October 29, 2026, Valero Refining-Texas, L.P., a wholly owned subsidiary of the Company, entered into a definitive agreement to acquire all the outstanding equity interests of LYB Houston Hub Holdings LLC (\u201cLYB Houston\u201d) from a subsidiary of LyondellBasell for a purchase price of $320.5 million, subject to closing adjustments."
+      },
+      {
+        "source": "SEC 10-Q (2026-10-28)",
+        "text": "As discussed in Note 2, LIFO inventory levels related to our California operations declined during 2026 due to the phased idling of processing units and cessation of refining operations at the Benicia Refinery, which was completed by the end of April 2026."
+      },
+      {
+        "source": "SEC 10-Q (2026-07-30)",
+        "text": "During the second quarter of 2026, updated emissions modeling methodologies were released and additional actions were taken that increased the amount of clean fuel production credits generated from qualifying ethanol sales."
+      }
+    ],
+    "2025": [
+      {
+        "source": "SEC 10-K (2026-02-25)",
+        "text": "128 \u2014 199 Other 17 42 69 Total foreign 396 142 1,336 Income taxes paid, net $ 699 $ 843 $ 3,494 ________________________ (a) In 2025, the U.S. federal income taxes paid are shown net of the utilization of foreign tax credits and clean fuel production credits."
+      },
+      {
+        "source": "SEC 10-K (2026-02-25)",
+        "text": "Yes \u2610 No \u2611 The aggregate market value of the voting and non-voting common stock held by non-affiliates was approximately $ 41.8 billion based on the last sales price quoted as of June 30, 2025 on the New York Stock Exchange, the last business day of the registrant\u2019s most recently completed second fiscal quarter."
+      },
+      {
+        "source": "SEC 10-K (2026-02-25)",
+        "text": "The following table presents the locations of our ethanol plants, their annual production capacities for ethanol (in millions of gallons) and DDGs (in tons), and their annual corn processing capacities (in millions of bushels) as of December 31, 2025."
+      },
+      {
+        "source": "SEC 10-K (2026-02-25)",
+        "text": "In addition, effective January 1, 2025, the blender\u2019s tax credit, which offered a tax incentive of $1.00 per gallon to blenders of certain renewable fuels, was replaced by the clean fuel production credit."
+      },
+      {
+        "source": "SEC 10-K (2026-02-25)",
+        "text": "Also, we issued $650 million of 5.150 percent Senior Notes due February 15, 2030 during 2025, as described in Note 9 of Notes to Consolidated Financial Statements."
+      },
+      {
+        "source": "SEC 10-K (2026-02-25)",
+        "text": "We recorded a gross tax benefit in December 2024 related to these tax credits for the cellulosic ethanol produced by our Ethanol segment from 2020 through 2024, excluding the effects of unrecognized tax benefits, which are presented separately. (b) As permitted under Section 45Z of the Code, a clean fuel production credit was available through December 31, 2025 for qualifying sales of low-carbon transportation fuels that were produced in the U.S."
+      }
+    ],
+    "2024": [
+      {
+        "source": "SEC 10-K (2026-02-25)",
+        "text": "Our large-scale SAF production project at the DGD Port Arthur Plant (as defined below under \u201cOUR OPERATIONS\u2014 Renewable Diesel \u201d) was successfully completed in the fourth quarter of 2024."
+      }
+    ]
+  },
+  "project_filings_read": [
+    "Form 8-K (2026-10-30, period 2026-10-29)",
+    "Form 10-Q (2026-10-28, period 2026-09-30)",
+    "Form 8-K (2026-10-22, period 2026-10-22)",
+    "Form 10-Q (2026-07-30, period 2026-06-30)",
+    "Form 10-K (2026-02-25, period 2025-12-31)"
+  ],
+  "ppi_workbook_rel": "data/workbooks/xlsx/VLO_PPI_Reconciliation.xlsx"
 }
