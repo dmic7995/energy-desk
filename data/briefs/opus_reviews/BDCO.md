@@ -1,62 +1,45 @@
-# Blue Dolphin Energy (BDCO): A Crack-Spread Windfall the Model Treats as Permanent
+# Blue Dolphin Energy Company (BDCO): The Chart Has Already Discounted a Refining Windfall
 
-*Up 421% in a year on trivial trailing multiples, yet PPI-deflated revenue ranks the latest quarter in the bottom half: the earnings came from margin, not volume.*
+*Nine-month 2026 net income of $51.39M rebuilt Blue Dolphin's balance sheet, but a 71% retreat from the September high suggests the market is pricing a crack-spread peak rather than a new normal.*
 
-## The Short Version
+## Blue Dolphin Energy Company (BDCO)
 
-The refinery didn't get bigger; the spread between crude and products got wider, and the equity is one-tenth float.
+Headquartered in Houston, Texas and traded on OTCQX, Blue Dolphin Energy Company is an independent Refining & Marketing operator controlled by Lazarus Energy Holdings, LLC (89.3% insider ownership). Its Refinery Operations, Tolling and Terminaling, and Corporate segments center on the Nixon facility serving the lower Texas Triangle (Houston, San Antonio, Dallas/Fort Worth). Products include jet fuel, naphtha, heavy oil-based mud blendstock, and atmospheric gas oil, alongside tank rentals, blending, and tolling. Revenue blends spot crack spreads with fee-based terminaling, while crude feedstock and purchased products dominate costs ($271.00M, or 97.0% of FY2025 sales).
 
-- **Tape & Real Value:** $7.00 spot (2026-11-27), $104.5M market cap. 1Y +421.2% nominal, +402.0% CPI-real; 1M -42.1%. One share buys 0.00183 oz of gold; BDCO ÷ Gold rose 455.3% over the year.
-- **Operations & Capital Reality:** FY2025 operating cash flow (OCF) -$0.77M, CapEx $13K, free cash flow (FCF) -$0.78M. No dividends or buybacks. Debt issued ($8.68M) exceeded debt repaid ($6.94M): a net borrower.
-- **Dual-Deflator Verdict:** On PPI PCU324110324110, quarterly CV compresses from 0.282 to 0.151 (ratio 1.87). 2026Q3 falls from #3 nominal to #9 real of 13 ranked quarters.
-- **Valuation & Forensics:** P/E 2.10x vs. 7.81x peer median; EV/EBITDA 1.36x vs. 5.23x. FCFE DCF base $59.35 on a $56.1M FCF base. Piotroski F 5; Altman Z 3.17 (Safe) vs. Z″ -1.73 (Distress); Beneish M -2.56.
-- **The Falsification Line:** A daily close below the $6.01 200-DMA while the refining crack proxy falls back toward its FY2025 average of 1.67.
+Operations inflected sharply in 2026: 9M revenue reached $342.14M ($81.49M Q1, $144.26M Q2, $116.40M Q3) with $51.39M net income ($0.99, $1.19, and $1.27 diluted EPS) as the Refining/Extraction PPI crack-margin proxy widened from 1.46 to 2.31. Nine-month OCF surged to $54.40M against $0.40M CapEx ($54.00M FCF), funding $14.23M of debt repayments and lifting cash from $1.01M to $40.78M at September 30, 2026 ($33.47M total debt). Key events included an October 13 Zacks upgrade, an October 22 Form 8-K and CFO appointment, and November 16 Form 10-Q/8-K filings.
 
-## Corporate Footprint & Where Every Dollar of Revenue Went
+FY2025 revenue fell 12.0% YoY to $279.39M, though gross profit more than doubled to $8.38M and EBITDA turned positive at $1.35M, narrowing net loss to -$5.60M (-$0.38 EPS). Minimal CapEx ($13,000) against -$0.77M OCF yielded -$0.78M FCF. With zero dividends or buybacks, debt activity ($8.68M issued vs. $6.94M repaid) left $47.77M total debt ($46.54M net debt; $1.01M cash).
 
-Blue Dolphin is a small independent refiner in the lower Texas Triangle (Houston, San Antonio, Dallas/Fort Worth). It sells jet fuel and intermediates (naphtha, heavy oil-based mud blendstock, atmospheric gas oil), and it earns tolling, terminaling and tank-rental fees at its Nixon facility. Lazarus Energy Holdings controls it: insiders hold 89.3%, institutions 0%, and only 1.59M of 14.92M shares float.
+FY2024 marked the cyclical trough: revenue fell 19.8% to $317.52M, EBITDA dropped to -$1.30M, and net loss hit -$8.64M (-$0.58 EPS). OCF of -$15.67M and $46,000 CapEx (-$15.72M FCF) drained cash to $81,000, leaving $45.93M total debt ($45.39M net debt) and a flat 14.92M share count (zero equity returns) that preserved leverage for 2026's recovery.
 
-In FY2025, cost of revenue (crude feedstock and purchased product) took 97.0% of the $279.4M top line, leaving a 3.0% gross margin, EBIT of -$1.5M and net income of -$5.6M. On a 97-cent cost base, a small spread change is large relative to 3 cents of gross profit. The trailing figures show the swing: gross margin 18.7%, operating margin 16.7%, net margin 12.2% and ROE 92.9%.
+Our thesis weighs a real turnaround against a cyclical earnings base. On fundamentals, 2026 breaks sharply from the 2024–2025 losses: nine-month FCF of $54.00M lifted cash to $40.78M and cut debt to $33.47M, and the stock trades at 2.1x trailing earnings and 1.36x EV/EBITDA. But the deflator audit drops Q3 2026 revenue from nominal #3 to real #9, the refining PPI does not track crack spreads, Piotroski is only 5, and the Altman Z'' of -1.73 sits in Distress despite a Safe Z of 3.17. On technicals, the $7.14 close holds above the $6.01 200-DMA but sits below the Ichimoku cloud, and the XLE and gold ratios are about 1.75x and 2.1x their 1Y medians, so the risk of reversion is high.
 
-## What Management Did With the Money
+## Financials
 
-There has been little money to allocate. Shares were exactly 14,921,968 every year from 2022 to 2025: no dilution, buybacks or dividends. Total debt barely moved ($49.8M in 2022, $47.3M, $45.9M, $47.8M in 2025). Year-end 2025 cash was $1.0M, leaving net debt of $46.5M against $27.4M of equity.
+{{CHART:SANKEY}}
 
-The 2022–2023 FCF ($16.2M and $19.9M) didn't reach shareholders: 2022's $16.2M debt repayment served creditors, and 2023's $18.7M cash pile was consumed by 2024's -$15.7M FCF. CapEx of $13K–$102K a year is very little for a refinery; whether that defers costs is a question the dataset can't answer.
+Blue Dolphin's Sankey for FY2025 revenue of $279.4 million shows a refiner whose top line is almost entirely consumed by inputs: cost of revenue took 97.0% ($271.0 million), leaving gross profit of $8.4 million (3.0%). Depreciation absorbed $2.9 million (1.0%) and interest $5.4 million (1.9%), so EBIT was -$1.5 million, and after a $1.3 million tax benefit the net loss was $5.6 million (-2.0% margin, -$0.38 EPS). Operating cash flow was -$0.8 million, CapEx only $13 thousand, and free cash flow -$0.8 million. The company repaid $6.9 million of debt and issued $8.7 million, ending with $1.0 million of cash and $47.8 million of total debt; no dividends or buybacks appear in the feed. The latest quarter, Q3 2026 (results and 10-Q on November 16, 2026), reversed the pattern with revenue of $116.4 million and EPS of $1.27, up from -$0.31 on $70.4 million a year earlier, although a November 24 headline noted the stock fell 11.4% anyway.
 
-## Inflation Stripped Out: The Dual-Deflator Real-Value Audit
+{{CHART:DEFLATOR}}
 
-Deflating annual revenue by refinery PPI removes most of the apparent decline. Nominal fell from $487.5M (2022) to $279.4M (2025). In 2025 dollars it went $319.4M, $320.6M, $290.5M, $279.4M: a real decline of about 13%, not 43%. Quarterly, the nominal max/min spread of 2.55x compresses to 1.61x.
+Blue Dolphin's revenue deflated by the petroleum refineries PPI (PCU324110324110, base 2026Q3) shows the rank shifts clearly. Q3 2026 revenue of $116.4 million ranks nominal #3 -> real #9, and Q1 2025 moves from nominal #6 -> real #3, as higher PPI levels in 2026 flatter nominal comparisons. Q2 2026's $144.3 million stays #1 on both bases. Volatility compresses from a 28.2% nominal coefficient of variation to 15.1% real, a 1.87x ratio, and max/min narrows from 2.55x to 1.61x; 13 of 16 quarters were ranked. In real terms the rebound is real but smaller than headlines suggest, since the Q2 2026 peak sits at $149.7 million real. EPS deflated by CPIAUCSL barely moves (Q1 2026's $0.99 becomes $1.01), and the share-count mixing caveat applies across quarters. Fit caveat: the refining PPI tracks gross product prices, not the crack spread that drives refiner profit, so it is a weak proxy for margin. The window shows no flagged 2020 artifact quarters.
 
-The deflated 2026 rally: **2026Q2** revenue of $144.3M ranks #1 on both bases, a real volume peak. **2026Q3** ($116.4M, $1.27 EPS) is #3 nominal but only #9 real of 13.
+## Technical Analysis
 
-The refining crack proxy rose to 2.31 in 2026Q3, the highest reading in the window, from 1.46 in 2026Q1. CPI-real EPS climbed from $1.01 to $1.20 to $1.27 across the three 2026 quarters. Real revenue carries the operating argument: throughput did not hold its Q2 peak, but margin widened.
+{{CHART:NOMINAL_TA}}
 
-**Deflator-fit caveat:** the national refinery PPI tracks gasoline- and diesel-heavy product prices, not the crude-to-product spread. Blue Dolphin's slate is jet fuel plus intermediates, and part of its revenue is fee-based tolling that doesn't move with product prices at all.
+Blue Dolphin closed at $7.14 on 2026-11-27 after a violent year: +421.2% over one year (+402.0% CPI-real) and +376.0% YTD, yet down 42.1% in the last month. The 52-week range runs from $1.01 (2026-01-30) to $24.89 (2026-09-18), putting spot 71% below the high. Price is above the 200-DMA ($6.01, +18.8%) but below the 20-DMA ($7.93), 100-DMA ($8.97) and 50-DMA ($11.07). Ichimoku shows Below Kumo, with Tenkan $7.39, Kijun $9.96 and cloud spans $15.28 and $14.30. RSI(14) is 34.8, under its 29.8 average only marginally reversing; MACD (-1.258) sits just above its signal (-1.307) with a +0.048 histogram. The trend bias is neutral and the feed shows no Tri-Peak Fractal or classical pattern. Key nominal support is the 200-DMA at $6.01; a close below it would invalidate the base. Recovery levels from the chart are Kijun at $9.96, the 50-DMA at $11.07 and the cloud base near $14.30. The $1.01 low remains the structural floor.
 
-## Technical Structure & Hard-Asset Ratios
+{{CHART:ETF_PEER_RATIO}}
 
-The chart is a blow-off and retrace: $1.01 (2026-01-30) to $24.89 (2026-09-18), back to a $7.14 close. Price is below the 50-DMA ($11.07) but above the 200-DMA ($6.01), below the Kumo (Span A $15.28, Span B $14.30) and under the Kijun ($9.96). RSI(14) is 34.8; the MACD histogram just turned positive (+0.048), a marginal crossover from deeply negative levels.
+The XLE ratio is extremely volatile. Over 252 sessions from 2025-11-26 the stock-to-XLE ratio rose 254.0%, with a correlation of only 0.27. It stands at 0.1158 versus a floor of 0.0204, a median of 0.0661 and a high of 0.3732. Against PSX the correlation is 0.26 and the ratio rose 172.6% to 0.0295, versus a floor of 0.0070, median of 0.0205 and high of 0.0879. The XLE matrix (spot $62.91) implies: at $60, $1.22 floor, $3.97 median, $6.68 current and $22.39 high; at $65, $1.32, $4.30, $7.23 and $24.26; at $80, $1.63, $5.29, $8.90 and $29.86. The PSX matrix (spot $242.12) implies at $240 $1.69, $4.93, $6.94 and $21.09, and at $250 $1.76, $5.13, $7.23 and $21.97. Spot sits well above the median-ratio values of roughly $4–$5, so the stock is stretched versus both benchmarks. The low correlation means benchmark moves explain little of the price path.
 
-BDCO ÷ Gold reads 0.00195 against a 0.00086 median, a 0.00022–0.00542 range and a 0.86 CV. At the spot ratio, gold at $3,820.1, $4,500 and $5,000 implies $7.00, $8.25 and $9.16 as arithmetic identities; the median ratio at spot gold implies $3.27. The ratio also rose +245.2% vs. WTI, +244.2% vs. XLE and +172.6% vs. PSX.
+{{CHART:HARD_ASSET_RATIO}}
 
-**Two-lens test:** the lenses diverge. The price lens is up more than fourfold. The fundamentals lens, PPI-deflated revenue, ranks the latest quarter #9 of 13. The tape is pricing the crack margin, not a larger business.
+Gold spot is $3,820.1. The Stock ÷ Gold ratio is 0.00195 in the chart statistics (0.00183 in the matrix) against a 1Y floor of 0.00022, a median of 0.00086 and a high of 0.00542, a 455.3% rise with a correlation of -0.01 to gold. The gold_scenario_matrix prices the nearest $500 below ($3,500), nearest hundred ($3,800) and nearest $500 above ($4,000). At the floor ratio the implied price is $0.78, $0.84 and $0.89. At the median: $3.00, $3.25 and $3.43. At the current ratio: $6.41, $6.96 and $7.33. At the breakout high: $18.98, $20.61 and $21.70. At exact spot the matrix gives $0.85, $3.27, $7.00 and $20.72. The current ratio sits about 2.1 times the median, so a reversion to median at the $3,800 anchor implies $3.25, about 54% below the $7.14 close. A retest of the $20 area would need the ratio to revisit the breakout high. The 20x spread between floor and high outcomes shows gold is nearly irrelevant to price versus company-specific swings.
 
-## What Everyone Else Expects vs. Intrinsic Reality
+## Conclusions and Outlook
 
-No sell-side analyst covers the name, so there's no consensus rating, target, or surprise history. Short interest is 7.7% of a very small float, 1.85 days to cover.
+Our outlook is neutral and range-bound. The filings confirm the 2026 recovery, with nine-month net income of $51.39M and $14.23M of debt repaid, but it rests on a crack-margin proxy that widened from 1.46 to 2.31, and FY2025 still ended with a $5.60M loss. The FCFE DCF shows the problem: a $56.09M FCF base produces $59.35 in the base case and $44.63 at a normalized 0.75 beta. Those values capitalize peak margins and should not anchor a target. We set a target range of $7.00–$9.96. The floor matches the gold current-ratio value at spot ($7.00) and the XLE current-ratio band ($6.68–$7.23 at $60–$65). The ceiling is Kijun at $9.96, just under the $11.07 50-DMA. A close below the $6.01 200-DMA invalidates the range and opens a median-ratio reversion toward $3.25 (gold at $3,800) to $3.97–$4.30 (XLE at $60–$65).
 
-Peer comparisons look extreme: P/E 2.10x vs. 7.81x, P/B 1.33x vs. 2.10x, and operating margin 16.7% vs. 9.9%. The DCF ranges from a $34.19 bear case to $102.28 bull, with a normalized-beta value of $44.63. All of it rests on a $56.1M FCF base. FY2025 FCF was -$0.78M. The arithmetic is right, and the economics assume a peak-quarter spread runs forever; both belong in the footnote.
-
-The Altman split matters more. Z″ is in Distress because working capital (X1 -0.25) and retained earnings (X2 -0.13) are negative. **The variable in dispute is how long the crack spread lasts.** On Seeking Alpha's Undercovered list, BDCO has appeared 15 of 44 times (streak 15 since 2026-08-29) at the $65 tier, with 2,326 latest page views.
-
-## What to Watch, Falsification Criteria & What Broke Along the Way
-
-1. A daily close below the $6.01 200-DMA would break the longer-term uptrend.
-2. The crack proxy falling from 2.31 back toward the FY2025 average of 1.67, which would remove the margin tailwind.
-3. BDCO ÷ Gold falling to its 0.00086 median, about $3.27 at spot gold.
-4. Net debt holding above $46.5M despite three profitable 2026 quarters: earnings not becoming balance-sheet repair.
-
-The case strengthens if real revenue gets back to its #1 2026Q2 rank, debt falls in absolute terms, and price recovers the $9.96 Kijun.
-
-**Data Integrity Note:** SEC XBRL (CIK 0000793306) reconciles with Fincept, but 2025Q4 revenue is vendor-only and only 13 of 16 quarters rank. The $7.00 headline price and the $7.14 technical close differ, and the vendor's "0 employees" field is an artifact.
+There is no Street consensus to test against. BDCO has no recommendation key, analyst count or price targets, and the feed records no estimate for the Q3 2026 EPS of $1.27, so none of the 5 tracked quarters counts as a beat. The closest outside signal is Zacks' October 13 upgrade to Neutral, which is consistent with our stance. Short interest is modest at 7.7% of float (1.85 days). Peer multiples show the market already doubts that earnings will last: 2.1x P/E vs. a 7.8x median, 1.36x EV/EBITDA vs. 5.2x, and 1.33x P/B vs. 2.10x. BDCO has appeared on 15 consecutive Undercovered lists since August 29, 2026, at the $65 tier. Audit flags confirm clean SEC XBRL reconciliation.

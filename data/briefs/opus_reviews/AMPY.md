@@ -1,60 +1,45 @@
-# Amplify Energy (AMPY): Real Revenue Held Flat for Three Years, Then the Floor Gave Way
+# Amplify Energy Corp. (AMPY): A Debt-Free Balance Sheet Trapped in a Broken Tape
 
-*Strip out crude-extraction PPI and the 2022–2025 revenue slide is mostly price; the 2026 quarters show a break the deflator can't explain, and the tape has priced it harder than the forensic scores have.*
+*Amplify cut total debt to $3.75M in 2025, but negative free cash flow, a wide Q3 2026 miss and a stock near its 52-week low keep any rerating on hold.*
 
-## The Short Version
+## Amplify Energy Corp. (AMPY)
 
-The balance sheet got repaired, the revenue line broke down, and the share price followed the revenue.
+Headquartered in Houston, Texas and listed on the NYSE (Oil-Weighted E&P; 184 employees), Amplify Energy Corp. acquires and produces U.S. oil and natural gas. Core assets comprise the offshore Beta field near Long Beach, California, and the Bairoil complex (Lost Soldier and Wertz fields) in Wyoming. Revenue is tied to spot and domestic wellhead WTI pricing, with a cost structure dominated by LOE, gathering, and DD&A ($191.60M cost of revenue, or 72.8% of FY2025 sales, plus $32.48M depreciation).
 
-- **Tape & Real Value:** $3.36 spot (2026-11-27), $134.4M market cap. 1Y return -32.6% nominal, -35.1% CPI-real. One share buys 0.00088 oz of gold; AMPY ÷ Gold fell 24.4% over the year.
-- **Operations & Capital Reality:** FY2025 operating cash flow (OCF) $49.2M, CapEx $85.3M, free cash flow (FCF) -$36.1M. No dividends or buybacks reported for FY2025. Net debt paydown ($253.0M repaid vs. $126.0M issued) cut total debt to $3.75M: good for solvency, not a return to shareholders.
-- **Dual-Deflator Verdict:** Nominal FY revenue fell from $458.5M (2022) to $263.4M (2025). In 2025 dollars on PPI PCU21112111, it barely moved ($275.7M → $263.4M). Quarterly CV compresses from 0.324 to 0.204 (ratio 1.59). 2026Q3 ranks #15 nominal and #14 real of 16.
-- **Valuation & Forensics:** P/E 5.89x vs. 11.22x peer median; P/B 0.33x vs. 1.86x. FCFE DCF base $9.86 on a 0.25 beta, $6.06 at a normalized 0.75. Piotroski F 7; Altman Z 1.60 (Distress) vs. Z″ 5.10 (Safe); Beneish M -2.49.
-- **The Falsification Line:** A close below the $3.14 52-week low (2026-11-09), or an AMPY ÷ Gold ratio below its 1Y floor of 0.000773.
+Through Q3 2026, revenue totaled $141.59M ($37.46M Q1, $52.69M Q2, $51.44M Q3), with Q3 diluted EPS of -$0.46 (missing the $0.025 consensus) reported November 9 alongside Form 10-Q and Form 8-K filings. Management's November 9 release cited production growth, enhanced Beta royalty relief, and share repurchases. Nine-month CapEx of $50.92M against $10.37M OCF yielded -$40.55M FCF, reducing cash from $60.67M at year-end 2025 to $9.95M at September 30, 2026 ($5.52M debt; 40.77M shares). Subsequent filings included a November 24 Form 4 and December 4 Form 8-K.
 
-## Corporate Footprint & Where Every Dollar of Revenue Went
+In FY2025, revenue fell 10.6% YoY to $263.36M, while EBITDA rose 74.1% to $108.90M and net income reached $43.97M ($1.03 diluted EPS). CapEx increased 16.3% to $85.31M against $49.20M OCF (-$36.11M FCF). With zero dividends or buybacks, Amplify prioritized creditor deleveraging—repaying $253.00M of debt against $126.00M issued—cutting total debt from $132.47M to $3.75M and swinging to $56.91M net cash.
 
-Amplify is a 184-employee oil-weighted producer with two asset clusters: the Beta field in federal waters off the Port of Long Beach, California, and the Bairoil complex (Lost Soldier and Wertz fields) in Wyoming. It sells at commodity prices with no fee-based buffer.
+FY2024 set the reinvestment baseline on $294.68M revenue, $62.56M EBITDA, and $12.95M net income ($0.31 EPS). OCF of $51.29M trailed $73.34M CapEx (-$22.05M FCF) with nil equity returns. Net debt rose to $127.00M ($132.47M total debt; $0 cash) on $117.00M issued versus $105.00M repaid, while shares edged up 1.7% to 39.80M, framing 2025's deleveraging and 2026 Beta development.
 
-In FY2025, cost of revenue took 72.8% of the $263.4M top line, leaving a 27.2% gross margin; D&A took 12.3% and interest 5.9%. Reported EBIT ($76.4M) exceeded gross profit ($71.8M), so unitemized other items lifted it. Net margin was 16.7%. Trailing operating margin is -16.6% and ROA -3.1%: with costs this fixed, a revenue drop goes straight to operating income.
+The thesis is a split verdict. On fundamentals, FY2025 diluted EPS of $1.03 compares with a CPI-adjusted $0.32 for FY2024, total debt fell to $3.75M, Piotroski scores a Strong 7 and Beneish M reads -2.49; at 0.33x book and 5.9x trailing earnings, the stock is cheap. Against that, FCF was negative in 2024, 2025 and the first nine months of 2026 (-$40.55M), and the Altman Z of 1.60 sits in Distress even as Z'' reads 5.10 Safe. On technicals, the $3.53 close sits below every major moving average and the Ichimoku cloud, and the XOP and gold ratios are down 48.4% and 24.4%, so price must reclaim $3.87–$4.12 before value can reassert itself.
 
-## What Management Did With the Money
+## Financials
 
-The capital story is deleveraging. Total debt went from $198.0M (2022) to $132.5M (2024) to $3.75M (2025), leaving net debt of -$56.9M against $60.7M of cash. But FCF was negative in 2024 (-$22.1M) and 2025 (-$36.1M) as CapEx rose from $31.4M (2023) to $85.3M, so operations didn't fund the paydown, and the dataset doesn't name the source.
+{{CHART:SANKEY}}
 
-Equity returns were tiny: buybacks of $81K (2021), $563K (2022) and $2.43M (2023), no dividends. Diluted shares rose from 38.46M (2022) to 40.72M (2025); the current count is 40.00M, and the November 9 results headline mentions repurchases. Book equity went from -$4.6M (2022) to $458.7M (2025), mostly via 2023's $392.8M net income, which included a -$249.0M tax provision (a benefit), not cash earnings.
+Amplify Energy's Sankey traces FY2025 revenue of $263.4 million, and the dominant claim on the top line is cost of revenue at 72.8% ($191.6 million), leaving gross profit of $71.8 million (27.2%). Depreciation took $32.5 million (12.3%), interest $15.6 million (5.9%) and tax $16.9 million (6.4%), so net income landed at $44.0 million, a 16.7% margin and $1.03 diluted EPS. Cash conversion is where the picture weakens: operating cash flow was $49.2 million against $85.3 million of CapEx, producing negative free cash flow of $36.1 million. The company repaid $253.0 million of debt and issued $126.0 million, ending with $60.7 million of cash and $3.8 million of total debt; the feed shows no dividends or buybacks, so no cash went to equity holders. The latest quarter, Q3 2026 (10-Q filed November 9, 2026), brought revenue of $51.4 million, down from $66.4 million a year earlier, and an EPS loss of $0.46 against a $0.025 estimate.
 
-## Inflation Stripped Out: The Dual-Deflator Real-Value Audit
+{{CHART:DEFLATOR}}
 
-The deflated series splits the story in two. From 2022 to 2025, real revenue on PCU21112111 sits in a narrow band ($275.7M, $276.8M, $281.9M, $263.4M) while nominal revenue fell 43%. That decline was the crude price, not the operation. Within 2025 the rank shifts confirm it: 2025Q2 moves from #11 nominal to #5 real, and 2025Q3 from #12 to #6.
+Deflating quarterly revenue by the crude petroleum extraction PPI (PCU21112111, base 2026Q3) changes the ordering in places. Q3 2026 revenue of $51.4 million ranks nominal #15 -> real #14 of 16 quarters, while Q2 2025 ($68.4 million) moves from nominal #11 -> real #5, because the PPI index sat near 82 then. Volatility compresses: the coefficient of variation falls from 32.4% nominal to 20.4% real, a 1.59x compression, and the max/min spread shrinks from 3.37x to 2.42x. The real trend is still down, from $74.7 million in Q1 2025 to $51.4 million now, so inflation adjustment does not rescue the decline. EPS deflated by CPIAUCSL moves little: Q3 2025's -$0.52 becomes -$0.54 in today's dollars, while Q3 2026's -$0.46 is the base value. Quarterly EPS mixes share counts, so it is not strictly comparable across periods. Fit caveat: the crude extraction PPI tracks wellhead prices, can lag spot WTI, and only loosely captures Amplify's realized prices and volumes. The 16-quarter window flags no 2020 artifact quarters.
 
-2026 is different. 2026Q1 revenue of $37.5M ranks #16 on both bases; 2026Q2 ($52.7M) is #14 nominal and #15 real, 2026Q3 ($51.4M) #15 and #14. The PPI index sat above its 2025 levels, so deflating doesn't rescue them: this points to volume, mix or realized pricing, not the price level. CPI-real EPS agrees: -$0.95, $0.40, -$0.46.
+## Technical Analysis
 
-**Deflator-fit caveat:** the national crude-extraction PPI fits an oil-weighted producer. But Beta's California offshore barrels and Bairoil's Wyoming barrels price off regional differentials the index doesn't capture. The series also lags spot moves.
+{{CHART:NOMINAL_TA}}
 
-## Technical Structure & Hard-Asset Ratios
+Amplify Energy closed at $3.53 on 2026-11-27, just 12.4% above its 52-week low of $3.14 (set 2026-11-09) and 48% beneath the $6.79 high of 2026-03-13. The tape is bearish across every gauge. Price sits below the 20-, 50-, 100- and 200-day averages, with the 50-DMA at $4.12 and the 200-DMA at $4.81, 26.5% overhead. A death cross printed on 2026-06-23. The Ichimoku read is Below Kumo, with Tenkan at $3.72, Kijun at $3.87 and the cloud spanning $4.47–$4.56. RSI(14) is 39.99, under its 42.7 average, and MACD (-0.167) remains under its signal line (-0.154). The feed flags no Tri-Peak Fractal or classical pattern, so no pattern-based target is claimed. Nominal invalidation of the bearish case requires a reclaim of Kijun at $3.87, then the 50-DMA at $4.12. Support is the $3.14 low; a close beneath it would open a new 52-week low. Measured recovery levels from the chart are $3.87, $4.12 and the cloud base near $4.47, with the 200-DMA at $4.81 the major ceiling. One-year return is -32.6% (-35.1% CPI-real).
 
-The trend is down on every measure. The $3.53 close sits below the 50-DMA ($4.12) and 200-DMA ($4.81), and below the Kumo (Span A $4.47, Span B $4.565), with Tenkan ($3.715) under Kijun ($3.87). RSI(14) is 40.0 and MACD (-0.167) is under its signal (-0.154). The 52-week range runs from $6.79 (2026-03-13) to $3.14 (2026-11-09).
+{{CHART:ETF_PEER_RATIO}}
 
-AMPY ÷ Gold now reads 0.000962, below its 0.001059 median (the breakout trigger), with a 0.000773 floor. At the spot ratio, gold at $3,820.1, $4,500 and $5,000 implies $3.36, $3.96 and $4.40 as arithmetic identities, not targets.
+The XOP ratio chart confirms relative weakness. Over the trailing year (252 sessions from 2025-11-26) AMPY lost 33.4% while XOP gained 29.0%, a correlation of 0.71. The stock-to-XOP ratio is 0.0208 against a 1Y floor of 0.0183, median of 0.0282 and high of 0.0429, a 48.4% decline in the ratio. Versus APA the correlation is 0.64 and the ratio has fallen 64.4%, from a median of 0.1261 to 0.0766 now, with a floor at 0.0718 and a high at 0.2290. The XOP matrix (spot $171.53) implies: at $160, $2.92 floor, $4.51 median, $3.13 current, $6.86 high; at $170, $3.11, $4.80, $3.33, $7.29; at $180, $3.29, $5.08, $3.53, $7.72. The APA matrix (spot $46.10) gives $3.31 floor, $5.81 median, $3.36 current and $10.56 high at spot, and $3.59, $6.31, $3.64 and $11.45 at $50. Current-ratio values bracket spot, so reaching the median requires the ratio to mean-revert, not only a benchmark rally. The floor outcomes sit within 11% of today's price.
 
-AMPY ÷ WTI fell 53.0% while WTI rose 41.7%. AMPY ÷ APA fell 64.4% while APA rose 86.9%. **Two-lens test:** the two lenses agree. The gold ratio is falling, and PPI-deflated revenue sits in the bottom three of 16 quarters.
+{{CHART:HARD_ASSET_RATIO}}
 
-## What Everyone Else Expects vs. Intrinsic Reality
+Gold spot is $3,820.1, WTI $83.07. The Stock ÷ Gold ratio chart shows AMPY compressing: the ratio is 0.00096 versus a 1Y floor of 0.00077, median of 0.00106 and high of 0.00151, down 24.4% over the year with a -0.13 correlation to gold. Against WTI the ratio fell 53.0%, with a 0.54 correlation, floor 0.0351, median 0.0561 and high 0.0982. The gold_scenario_matrix prices the nominal stock at the nearest $500 below spot ($3,500), the nearest hundred ($3,800) and the nearest $500 above ($4,000). At the floor ratio: $2.71, $2.94 and $3.09. At the median: $3.71, $4.02 and $4.23. At the current ratio (0.00088 in the matrix): $3.08, $3.34 and $3.52. At the breakout high: $5.30, $5.76 and $6.06. At the exact spot of $3,820.1 the matrix returns $2.95, $4.04, $3.36 and $5.79. The gap between median and floor is about $1.00–$1.14 per share across scenarios, while breakout-high outcomes are roughly $2.6–$2.9 above the floor. Gold direction moves implied prices by only about 14% between $3,500 and $4,000, so the ratio, not gold, is the dominant swing factor.
 
-Two analysts post a 1.0 mean rating (the vendor scale's most favorable reading), with targets of $6.50–$9.00 (mean $7.75) against $3.36 spot. Their record: one beat in eight quarters, an average surprise of -344.6%, and a 2026Q3 actual of -$0.46 vs. a $0.025 estimate. Short interest is 10.9% of float, 5.44 days to cover.
+## Conclusions and Outlook
 
-The peer multiples screen cheap; EV/EBITDA of -24.1x isn't meaningful against the 5.22x median. The DCF spans $5.24 (bear) to $19.15 (bull), with terminal value 67% of the base case, on a $20.4M FCF base. Reported FY2025 FCF was -$36.1M; trailing FCF yield is -15.1%. **That's the variable the two camps disagree on:** whether Amplify generates positive free cash flow at all.
+Our outlook is neutral with a cautious bias. Amplify enters 2027 with almost no debt, but nine-month 2026 FCF of -$40.55M drew cash down to $9.95M, and the Q3 loss of $0.46 shows that Beta spending has not yet reached earnings. Valuation is a cushion, not a catalyst: the normalized-beta FCFE DCF gives $6.06 and the bear case $5.24, while the $9.86 base case rests on a 0.25 beta. We set a 12-month target range of $4.00–$4.85. The low end lines up with the gold-median value at $3,800 ($4.02) and the 50-DMA ($4.12). The high end lines up with the XOP-median value at spot ($4.84) and the 200-DMA ($4.81). A close below the $3.14 52-week low, where the XOP floor ($3.13) and gold floor ($2.94–$3.09) converge, breaks the outlook.
 
-On Seeking Alpha's Undercovered list, AMPY has appeared 44 of 44 times (streak 44), with the payout tier rising from $55 to $65 and 3,844 latest page views.
-
-## What to Watch, Falsification Criteria & What Broke Along the Way
-
-1. A daily close below $3.14 breaks the 52-week low and the November base.
-2. AMPY ÷ Gold below 0.000773, the 1Y floor (about $2.95 at $3,820.1 gold).
-3. The next print (vendor date 2027-03-08, unconfirmed): PPI-deflated quarterly revenue staying in the bottom quartile (ranks #13–#16) would confirm the 2026 break is structural.
-4. FY2026 FCF negative for a third straight year, which leaves the DCF's $20.4M base unearned.
-
-The case strengthens if real revenue gets back to its 2025Q2–Q3 rank (#5–#6), price recovers the $3.87 Kijun and then the cloud, and the gold ratio reclaims its 0.001059 median.
-
-**Data Integrity Note:** SEC XBRL (CIK 0001533924) reconciles with Fincept, but 2025Q4 revenue is vendor-only, and FY2024 cash shows $0.0. The headline $3.36 price and the $3.53 technical close come from different snapshots, and the 0.25 beta makes the default CAPM DCF unreliable.
+The Street is far more bullish. Two analysts rate AMPY strong_buy, with targets of $6.50–$9.00 (mean $7.75), so even the Street low sits above our normalized DCF. We disagree because the execution record does not support that confidence: Amplify beat estimates in only 1 of the last 8 quarters, with an average surprise of -344.6%, and short interest is 10.9% of float (5.44 days). Multiples look cheap (5.9x P/E vs. an 11.2x peer median, 0.33x P/B vs. 1.86x), but EV/EBITDA of -24.1 is not meaningful next to the 5.2x median. AMPY has appeared on 44 straight Undercovered lists since July 27, 2026, now at the $65 tier. Audit flags warn of low-beta CAPM distortion and thin two-analyst coverage.

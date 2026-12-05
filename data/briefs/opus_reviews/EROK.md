@@ -1,60 +1,45 @@
-# EagleRock Land (EROK): A Permian Landowner the Models Read as a Service Company
+# EagleRock Land LLC (EROK): Texas Pacific Land's Deal Now Prices the Permian Acreage
 
-*Texas Pacific Land's reported ~$3bn all-stock bid now sets the price, and the standard toolkit's oilfield-service deflator, peer set, and Altman inputs misread the business.*
+*TPL's $3 billion all-stock agreement now sets EagleRock's value, which leaves a short earnings record and stretched ratio charts as secondary inputs.*
 
-## The Short Version
+## EagleRock Land LLC (EROK)
 
-This is a 236,000-acre land business wearing an oilfield-services tag, and the bid now sets the price.
+Headquartered in Houston, Texas and listed on the NYSE (founded 2023; 28 employees), EagleRock Land LLC operates under Oilfield & Offshore Services as a Permian Basin land and water management firm. It owns or controls roughly 236,000 acres across the Delaware and Midland sub-basins plus an interest in ~70,000 acres dedicated to Midland Basin water infrastructure. Revenue monetizes surface and water activity tied to Permian drilling and WTI pricing, while costs center on field operations, materials, and DD&A ($71.99M cost of revenue, or 50.9% of FY2025 sales, plus $15.00M depreciation).
 
-- **Tape & Real Value:** $22.57 spot (2026-11-27), $2.97B market cap. YTD +0.6%, 3M -10.8%; no 1Y return (history starts 2026-05-14). One share buys 0.00591 oz of gold; EROK ÷ Gold is up 28.5% since then.
-- **Operations & Capital Reality:** FY2025 operating cash flow (OCF) $14.1M, CapEx $5.3M, free cash flow (FCF) $8.9M. No dividends or buybacks. $215.75M of debt issued vs. $23.75M repaid: net borrowing, not paydown.
-- **Dual-Deflator Verdict:** On PPI PCU213112213112, quarterly CV is unchanged (0.689 nominal vs. 0.688 real, ratio 1.00). 2026Q3 ranks #2 on both bases of 6. The variance is company-specific, not price-level.
-- **Valuation & Forensics:** EV/EBITDA is 210.9x vs. a 9.48x services median. The FCFE DCF base case is $2.55. Piotroski F is 8, and Altman Z is 179.9, which isn't a meaningful number. Beneish M is +3.28 (Elevated Manipulation Risk).
-- **The Falsification Line:** Deal-break risk. Absent a deal, the test is a close below the $20.17 Kumo floor while EROK ÷ Gold fails at its 0.006058 window high.
+Strategic M&A defined late 2026: following a November 23 Form 8-K, November 24–27 reports (Offshore Technology, Zacks, IntelliNews) detailed Texas Pacific Land's agreement to acquire EagleRock in a $3 billion all-stock deal. Nine-month 2026 revenue totaled $107.93M ($23.06M Q1, $41.53M Q2, $43.35M Q3), with Q3 diluted EPS of $0.08 ($0.288 adjusted vs. $0.136 consensus reported November 3) and 9M OCF of -$15.30M against $2.87M CapEx (-$18.17M FCF). Mid-year restructuring retired $273.90M of debt against $70.00M issued in Q2 (and $80.00M issued vs. $10.00M repaid in Q3), ending Q3 with $71.47M debt, $12.29M cash ($57.71M net debt), $345.86M equity, and 26.36M shares.
 
-## Corporate Footprint & Where Every Dollar of Revenue Went
+FY2025 was a breakout scaling year: revenue surged nearly eightfold to $141.44M (anchored by $92.98M in Q4), EBITDA rose 54.4% to $17.92M, and net income reached $0.36M ($0.01 EPS). OCF of $14.14M against $5.28M CapEx generated $8.86M FCF. With zero dividends or buybacks, EagleRock issued $215.75M of debt against $23.75M repaid, ending FY2025 with $15.22M cash and $291.63M net debt.
 
-EagleRock (founded 2023, 28 employees) owns or controls about 236,000 acres in the Delaware and Midland sub-basins, plus an interest in about 70,000 acres via an acreage dedication tied to Midland Basin water infrastructure. It owns land and water rights, not rigs or crews, so services benchmarks misfit it.
+FY2024 provided the initial commercial baseline: $17.70M revenue, $11.60M EBITDA, and a -$1.08M net loss (-$0.04 EPS) after $8.70M interest expense. OCF of $0.91M trailed $1.21M CapEx (-$0.30M FCF) with nil equity returns, while $75.91M debt issued ($7.72M repaid) left $72.01M debt, $1.06M cash, and 24.96M shares—setting up 2025's ramp and 2026's TPL deal.
 
-FY2025 revenue was $141.4M, up from $17.7M in 2024. Cost of revenue took 50.9%, leaving a 49.1% gross margin. D&A then absorbed 10.6% of revenue, and EBIT was $2.9M (2.1%). Net income was $357K, or $0.01 a share. The trailing figures pull in different directions: gross margin 77.7%, operating margin -19.5%, net margin 3.0%. Costs below the gross line still outweigh gross profit.
+For EagleRock, the thesis has narrowed to deal arithmetic. On fundamentals, revenue scaled from $17.70M in 2024 to $141.44M in 2025, but net income was only $0.36M, nine-month 2026 FCF was -$18.17M, and the FCFE DCF ($2.55 base, $2.65 at a normalized beta) captures none of the acreage value TPL is paying for. Piotroski scores a Strong 8, while a Beneish M of 3.28 flags elevated manipulation risk, a reading the eightfold 2025 revenue step-up can distort. Inflation adjustment changes nothing (CV of 68.9% nominal vs. 68.8% real). On technicals, the $21.97 close sits inside the Ichimoku cloud and above the $20.50 50-DMA, with the OIH ratio at 96% of its high and the gold ratio within 1.2% of a breakout, so upside depends on the ratios breaking out.
 
-## What Management Did With the Money
+## Financials
 
-Management borrowed to scale. In FY2025, debt issuance of $215.75M dwarfed OCF of $14.1M and repayments of $23.75M. The balance-sheet fields conflict (total debt $0.0, net debt $291.6M, equity $0.0, cash $15.2M), so the dataset can't settle leverage.
+{{CHART:SANKEY}}
 
-Share count was 24.96M in both years and is 26.36M now (modest issuance). No dividend or buyback is recorded. FY2025 FCF of $8.9M is about 0.3% of market cap: the valuation rests on acreage, not current cash flow.
+EagleRock's Sankey for FY2025 revenue of $141.4 million shows a lighter cost structure than the other three names: cost of revenue is the largest single claim at 50.9% ($72.0 million), leaving gross profit of $69.5 million (49.1%). Depreciation took $15.0 million (10.6%), leaving EBIT of $2.9 million (2.1%), and interest ($0.4 million) and tax ($0.1 million) were minimal, so net income was only $0.4 million (0.25% margin, $0.01 EPS). Operating cash flow was $14.1 million, CapEx $5.3 million and free cash flow $8.9 million. On financing, the feed shows $215.8 million of debt issued against $23.8 million repaid and net debt of $291.6 million; no dividends or buybacks are reported, so nothing returned to equity holders. FY2024 revenue was $17.7 million, so the 2025 figure is a step change. In the latest quarter, Q3 2026, revenue was $43.3 million with EPS of $0.08. On November 24, 2026, Texas Pacific Land agreed to acquire EagleRock in a $3 billion all-stock deal.
 
-## Inflation Stripped Out: The Dual-Deflator Real-Value Audit
+{{CHART:DEFLATOR}}
 
-The deflator does almost nothing here: NAICS 213112 PPI stayed between 98.5 and 100.0, and max/min spreads of 5.30x nominal vs. 5.32x real say the volatility is company-specific. 2026Q3 revenue of $43.3M is #2 on both bases, behind only 2025Q4's vendor-sourced $93.0M. Annual real revenue went from $17.9M (2024) to $141.4M (2025).
+EagleRock's quarterly history is short, with only seven quarters in the window and six ranked, because Q1 2025 has no revenue data. Deflating revenue by the support activities for oil and gas PPI (PCU213112213112, base 2026Q3) changes almost nothing. Q3 2026 revenue of $43.3 million ranks nominal #2 -> real #2, Q4 2025's $93.0 million stays #1, and Q2 2026 stays #3 on both bases. The coefficient of variation is 68.9% nominal against 68.8% real, a 1.00x compression ratio, with max/min of 5.30x versus 5.32x, so inflation adjustment does not tame the volatility, which reflects the lumpy and recently scaled business rather than prices. EPS deflated by CPIAUCSL is similarly close, with Q2 2025's -$2.84 becoming -$2.96, and quarterly EPS mixes share counts and periods, so it should be read cautiously. The feed's latest earnings record shows $0.288 for the September quarter versus $0.08 in the deflator table, an unreconciled difference. Fit caveat: a services PPI is a poor match for a land-management company. The window contains no 2020 artifact quarter.
 
-CPI-real EPS swings with no trend: -$2.96 (2025Q2), -$0.20 (2025Q3), $0.14 (2026Q1), -$0.29 (2026Q2), $0.08 (2026Q3). Real revenue carries the argument, and it says the business stepped up in scale in late 2025, consistent with the debt-funded expansion described above.
+## Technical Analysis
 
-**Deflator-fit caveat:** oilfield-support PPI measures what service companies charge. A landowner's land- and water-related revenue doesn't depend on service pricing. The flat index is a misfit, not proof of stable real value.
+{{CHART:NOMINAL_TA}}
 
-## Technical Structure & Hard-Asset Ratios
+EROK closed at $21.97 on 2026-11-27, within a 52-week range of $16.99 (2026-10-19) to $27.42 (2026-08-21). Spot is 29% above the low and 19.9% below the high. The one-year return is not available in the feed because history is short (137 sessions from 2026-05-14), so no 200-DMA exists. The 50-DMA is $20.50 and price is above it and the 20-DMA ($20.38), but below the 100-DMA ($22.08). Ichimoku is Inside Kumo (equilibrium/transition): Tenkan $21.24, Kijun $20.73, with cloud spans of $20.17 and $22.21. RSI(14) is 58.2 above its 53.0 average, and MACD (0.240) is above its signal (0.047) with a +0.193 histogram. Trend bias is neutral; the feed flags no Tri-Peak Fractal or classical pattern. Nominal support lies at Kijun $20.73 then the 50-DMA at $20.50; a close below $20.50 invalidates the recovery, with $16.99 the structural floor. Upside chart levels are the cloud top at $22.21, the 100-DMA at $22.08 and the $27.42 high. YTD return is +0.6%.
 
-The trend is neutral with improving momentum. The $21.97 close is above the 50-DMA ($20.50; no 200-DMA yet) and inside the Kumo (Span A $20.17, Span B $22.205), with Tenkan ($21.24) above Kijun ($20.725). RSI(14) is 58.2; the MACD histogram is +0.193. Range: $16.99 (2026-10-19) to $27.42 (2026-08-21).
+{{CHART:ETF_PEER_RATIO}}
 
-EROK ÷ Gold reads 0.005989, almost at its window high of 0.006058, against a median of 0.005173 and a low of 0.004197. That ceiling is the breakout trigger. At the spot ratio, gold at $3,820.1, $4,500 and $5,000 implies $22.57, $26.59 and $29.54 as arithmetic identities. EROK ÷ WTI rose 22.5% while WTI fell 17.9%. No ETF or peer ratio history is available.
+Over the available window (137 sessions from 2026-05-14) EROK gained 0.6% while OIH fell 19.3%, a 0.46 correlation. The stock-to-OIH ratio rose 24.6%, to 0.0617 against a floor of 0.0453, median of 0.0564 and high of 0.0640. The ratio is close to its high, at 96% of it. No peer ratio is available because the peer feed (SLB) returned no data. The OIH matrix (spot $360.64) gives implied prices at the floor, median, current and high ratio: at $350, $15.87, $19.73, $21.90 and $22.42; at $360, $16.32, $20.29, $22.53 and $23.06; at $400, $18.13, $22.55, $25.03 and $25.62. At exact spot the values are $16.35, $20.33, $22.57 and $23.10. Today's $21.97 sits below the current-ratio value at spot, $22.57, because the matrix uses the 0.06258 ratio. The median-ratio outcome at spot ($20.33) is 7.5% below the close, and the floor at spot ($16.35) is near the $16.99 52-week low. Upside to the ratio high at $400 OIH is $25.62.
 
-**Two-lens test:** the lenses agree, with both the gold ratio and real revenue near the top of short histories. But since November 24, a share-exchange bid sets the price more than either lens.
+{{CHART:HARD_ASSET_RATIO}}
 
-## What Everyone Else Expects vs. Intrinsic Reality
+Gold spot is $3,820.1. Across the same 137-session window, the Stock ÷ Gold ratio rose 28.5% to 0.00599, versus a floor of 0.00420, median of 0.00517 and high of 0.00606, a correlation of 0.19. Gold fell 21.7% while EROK gained 0.6%. The ratio is within 1.2% of its breakout high, so a decisive move above 0.00606 would be a 1Y ratio breakout. WTI at $83.07 gives a ratio of 0.2644, versus a median of 0.2468 and a high of 0.3107. The gold_scenario_matrix at the nearest $500 below ($3,500), nearest hundred ($3,800) and nearest $500 above ($4,000) shows: floor $14.69, $15.95, $16.79; median $18.10, $19.66, $20.69; current ratio $20.68, $22.45, $23.63; breakout high $21.20, $23.02, $24.23. At exact spot the matrix gives $16.03, $19.76, $22.57 and $23.14. The $3,800 anchor implies a median of $19.66 and a high of $23.02, so risk is about $2.3 down to the median against $1.05 up to the breakout high. Gold at $4,000 would put the breakout-high price at $24.23.
 
-Five analysts post a 1.83 mean rating with targets of $23.00–$28.00 (mean $26.60), all above spot. They've seen two beats in five quarters, with an average surprise of +216.4%. The 2026Q3 actual of $0.288 beat the $0.136 estimate by 111.8%, though XBRL records $0.08 for that quarter. Short interest is 6.31% of float.
+## Conclusions and Outlook
 
-The peer set is oilfield services, which is the wrong comparison: P/E 7.73x vs. 18.22x, forward P/E 29.24x vs. 14.92x, P/B 1.72x vs. 2.58x. The DCF ($1.62 bear, $2.55 base, $3.87 bull) capitalizes a $4.28M FCF base and has no value for undeveloped acreage. Altman Z of 179.9 comes from a $0.0 debt field (X4 = 299.6): the arithmetic is right and the economics are nonsense. The Beneish +3.28 likely reflects the revenue jump in a company founded in 2023, but the dataset can't confirm what drives it.
+Our outlook is neutral and range-bound, set by the merger rather than by fundamentals. TPL's $3 billion all-stock agreement, which followed the November 23 Form 8-K, is close to EagleRock's $2.97B market cap. Our feed does not include the exchange terms, so EROK should trade as a proxy for TPL until the deal closes. Standalone valuation offers little support: the FCFE DCF's $1.62–$3.87 band rests on a $4.28M FCF base, and the Altman Z of 179.9 is inflated by a market-value-to-liabilities term of 299.6. We set a target range of $22.45–$23.10. The low end is the gold current-ratio value at $3,800 ($22.45). The high end is the OIH breakout-high value at spot ($23.10), with the gold breakout-high value of $23.02 close by. A close below the $20.50 50-DMA breaks the outlook and opens the median-ratio values of $19.66–$20.33, with $16.99 as the structural floor.
 
-**The variable in dispute is what the acreage is worth:** cash flow DCFs can't see it, but an acquirer can. On Seeking Alpha's Undercovered list, EROK has appeared 44 of 44 times (streak 44) at the $65 tier, with 0 latest page views.
-
-## What to Watch, Falsification Criteria & What Broke Along the Way
-
-1. The Texas Pacific Land transaction failing or being repriced. The exchange ratio isn't in the dataset, so the TPL-implied value can't be checked here.
-2. A close below the $20.17 Kumo floor and the $20.725 Kijun.
-3. EROK ÷ Gold falling back below its 0.005173 median (about $19.76 at spot gold).
-4. Quarterly revenue dropping below 2026Q1's $23.1M, which would undercut the scale step-up (next print vendor-dated 2027-02-18, unconfirmed and possibly made moot by the deal).
-
-The case strengthens if EROK ÷ Gold clears 0.006058 and a filed merger proxy discloses terms that reconcile with the $26.60 consensus mean.
-
-**Data Integrity Note:** XBRL (CIK 0002104882) reconciles with Fincept, but beta is null, debt and equity show $0.0, and the 2025Q4 and 2026Q1 quarters are vendor-only. Coverage under NAICS 213112 and services peers is a misclassification, not a real comparison.
+The Street sits modestly above us. Five analysts rate EROK a buy (mean 1.83), with targets of $23.00–$28.00 (mean $26.60). Their low equals our ceiling, but the mean would require a move toward the $27.42 August high while the deal governs value. The execution record supports the Street: Q3's $0.288 beat the $0.136 estimate by 111.8%, though the deflator table shows $0.08. Short interest is 6.31% of float (3.73 days). Multiples are mixed: 7.7x trailing P/E vs. an 18.2x median and 1.72x P/B vs. 2.58x, against 29.2x forward P/E vs. 14.9x and 210.9x EV/EBITDA vs. 9.5x. EROK has appeared on all 44 Undercovered lists since July 27, 2026, at $65. Beta is unavailable, and the 2027-02-18 earnings date still needs IR confirmation.

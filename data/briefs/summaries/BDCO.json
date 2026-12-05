@@ -11,7 +11,7 @@
   "ppi_caveat": "Refining PPI tracks gross refined-product output prices, not the crude-to-product crack spread itself; read alongside the Refining/Extraction PPI crack-margin proxy.",
   "dominant_cost_hint": "crude oil feedstock & purchased refined products",
   "primary_commodity": "WTI",
-  "compiled_date": "2026-12-04",
+  "compiled_date": "2026-12-05",
   "price": 7.0,
   "price_date": "2026-11-27",
   "currency": "USD",
@@ -496,17 +496,38 @@
     "kijun": 9.96,
     "span_a": 15.2775,
     "span_b": 14.295,
-    "cloud_posture": "Below Kumo (bearish)"
+    "cloud_posture": "Below Kumo (bearish)",
+    "tri_peak_tops": 0,
+    "tri_peak_bottoms": 0,
+    "ta_signals": [],
+    "ta_trend": {
+      "bias": "neutral",
+      "above_sma20": false,
+      "above_sma50": false,
+      "above_sma100": false,
+      "above_sma200": true,
+      "sma20": 7.928,
+      "sma50": 11.071,
+      "sma100": 8.9701,
+      "sma200": 6.0101,
+      "ema21": 8.199,
+      "dist_sma200_pct": 18.8,
+      "recent_cross": null
+    }
   },
   "hard_asset_and_ratios": {
     "px_div_gold": 0.001832412764063768,
     "px_div_silver": 0.15053763440860216,
     "px_div_wti": 0.08426628144938005,
+    "px_div_etf": 0.11127006835161342,
+    "px_div_peer": 0.028911283660994547,
     "gold_spot": 3820.1,
     "silver_spot": 46.5,
     "wti_spot": 83.07,
     "brent_spot": 91.44,
     "ng_spot": 3.553,
+    "etf_spot": 62.91,
+    "peer_spot": 242.12,
     "rf_pct": 5.0220003,
     "etf_tk": "XLE",
     "peer_tk": "PSX",
@@ -549,18 +570,18 @@
       "n": 252,
       "start_date": "2025-11-26",
       "end_date": "2026-11-27",
-      "corr": 0.2653436282539111,
+      "corr": 0.27415003071778093,
       "stock_chg_pct": 389.04109589041093,
-      "bench_chg_pct": 42.08858936697195,
-      "rel_spread_pct": 346.95250652343896,
+      "bench_chg_pct": 38.14964157706093,
+      "rel_spread_pct": 350.89145431335,
       "ratio_now": 0.11577752553916004,
-      "ratio_med": 0.06694416998996741,
-      "ratio_min": 0.02078177249626873,
-      "ratio_max": 0.37541060534960113,
-      "ratio_chg_pct": 244.18041453516403,
-      "ratio_cv": 0.7433501168507014,
+      "ratio_med": 0.06611499699017251,
+      "ratio_min": 0.020377917747313824,
+      "ratio_max": 0.37319234955683406,
+      "ratio_chg_pct": 253.99374931973318,
+      "ratio_cv": 0.7492334101433838,
       "stock_cv": 0.8331128013157748,
-      "bench_cv": 0.11776606248794134
+      "bench_cv": 0.11124810968183116
     },
     "peer_stats": {
       "n": 252,
@@ -578,6 +599,288 @@
       "ratio_cv": 0.5988889856570951,
       "stock_cv": 0.8331128013157748,
       "bench_cv": 0.24588231104567215
+    },
+    "gold_scenario_matrix": {
+      "benchmark": "Gold (oz)",
+      "spot_benchmark": 3820.1,
+      "scenarios": {
+        "spot": 3820.1,
+        "below": 3500.0,
+        "nearest": 3800.0,
+        "above": 4000.0
+      },
+      "columns": [
+        {
+          "label": "Below (500-step)",
+          "bench_price": 3500.0
+        },
+        {
+          "label": "Nearest (100-step)",
+          "bench_price": 3800.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 3820.1
+        },
+        {
+          "label": "Above (500-step)",
+          "bench_price": 4000.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.00022,
+          "implied": {
+            "Below (500-step)": 0.78,
+            "Nearest (100-step)": 0.84,
+            "Spot": 0.85,
+            "Above (500-step)": 0.89
+          },
+          "implied_by_price": {
+            "$3,500": 0.78,
+            "$3,800": 0.84,
+            "$3,820.1": 0.85,
+            "$4,000": 0.89
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.00086,
+          "implied": {
+            "Below (500-step)": 3.0,
+            "Nearest (100-step)": 3.25,
+            "Spot": 3.27,
+            "Above (500-step)": 3.43
+          },
+          "implied_by_price": {
+            "$3,500": 3.0,
+            "$3,800": 3.25,
+            "$3,820.1": 3.27,
+            "$4,000": 3.43
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.00183,
+          "implied": {
+            "Below (500-step)": 6.41,
+            "Nearest (100-step)": 6.96,
+            "Spot": 7.0,
+            "Above (500-step)": 7.33
+          },
+          "implied_by_price": {
+            "$3,500": 6.41,
+            "$3,800": 6.96,
+            "$3,820.1": 7.0,
+            "$4,000": 7.33
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.00542,
+          "implied": {
+            "Below (500-step)": 18.98,
+            "Nearest (100-step)": 20.61,
+            "Spot": 20.72,
+            "Above (500-step)": 21.7
+          },
+          "implied_by_price": {
+            "$3,500": 18.98,
+            "$3,800": 20.61,
+            "$3,820.1": 20.72,
+            "$4,000": 21.7
+          }
+        }
+      ]
+    },
+    "etf_scenario_matrix": {
+      "benchmark": "XLE",
+      "spot_benchmark": 62.91,
+      "scenarios": {
+        "spot": 62.91,
+        "below": 60.0,
+        "nearest": 65.0,
+        "above": 80.0
+      },
+      "columns": [
+        {
+          "label": "Below (20-step)",
+          "bench_price": 60.0
+        },
+        {
+          "label": "Nearest (5-step)",
+          "bench_price": 65.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 62.91
+        },
+        {
+          "label": "Above (20-step)",
+          "bench_price": 80.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.02038,
+          "implied": {
+            "Below (20-step)": 1.22,
+            "Nearest (5-step)": 1.32,
+            "Spot": 1.28,
+            "Above (20-step)": 1.63
+          },
+          "implied_by_price": {
+            "$60": 1.22,
+            "$65": 1.32,
+            "$62.91": 1.28,
+            "$80": 1.63
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.06611,
+          "implied": {
+            "Below (20-step)": 3.97,
+            "Nearest (5-step)": 4.3,
+            "Spot": 4.16,
+            "Above (20-step)": 5.29
+          },
+          "implied_by_price": {
+            "$60": 3.97,
+            "$65": 4.3,
+            "$62.91": 4.16,
+            "$80": 5.29
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.11127,
+          "implied": {
+            "Below (20-step)": 6.68,
+            "Nearest (5-step)": 7.23,
+            "Spot": 7.0,
+            "Above (20-step)": 8.9
+          },
+          "implied_by_price": {
+            "$60": 6.68,
+            "$65": 7.23,
+            "$62.91": 7.0,
+            "$80": 8.9
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.37319,
+          "implied": {
+            "Below (20-step)": 22.39,
+            "Nearest (5-step)": 24.26,
+            "Spot": 23.48,
+            "Above (20-step)": 29.86
+          },
+          "implied_by_price": {
+            "$60": 22.39,
+            "$65": 24.26,
+            "$62.91": 23.48,
+            "$80": 29.86
+          }
+        }
+      ]
+    },
+    "peer_scenario_matrix": {
+      "benchmark": "PSX",
+      "spot_benchmark": 242.12,
+      "scenarios": {
+        "spot": 242.12,
+        "below": 200.0,
+        "nearest": 240.0,
+        "above": 250.0
+      },
+      "columns": [
+        {
+          "label": "Below (50-step)",
+          "bench_price": 200.0
+        },
+        {
+          "label": "Nearest (10-step)",
+          "bench_price": 240.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 242.12
+        },
+        {
+          "label": "Above (50-step)",
+          "bench_price": 250.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.00704,
+          "implied": {
+            "Below (50-step)": 1.41,
+            "Nearest (10-step)": 1.69,
+            "Spot": 1.7,
+            "Above (50-step)": 1.76
+          },
+          "implied_by_price": {
+            "$200": 1.41,
+            "$240": 1.69,
+            "$242.12": 1.7,
+            "$250": 1.76
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.02053,
+          "implied": {
+            "Below (50-step)": 4.11,
+            "Nearest (10-step)": 4.93,
+            "Spot": 4.97,
+            "Above (50-step)": 5.13
+          },
+          "implied_by_price": {
+            "$200": 4.11,
+            "$240": 4.93,
+            "$242.12": 4.97,
+            "$250": 5.13
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.02891,
+          "implied": {
+            "Below (50-step)": 5.78,
+            "Nearest (10-step)": 6.94,
+            "Spot": 7.0,
+            "Above (50-step)": 7.23
+          },
+          "implied_by_price": {
+            "$200": 5.78,
+            "$240": 6.94,
+            "$242.12": 7.0,
+            "$250": 7.23
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.08787,
+          "implied": {
+            "Below (50-step)": 17.57,
+            "Nearest (10-step)": 21.09,
+            "Spot": 21.28,
+            "Above (50-step)": 21.97
+          },
+          "implied_by_price": {
+            "$200": 17.57,
+            "$240": 21.09,
+            "$242.12": 21.28,
+            "$250": 21.97
+          }
+        }
+      ]
     }
   },
   "consensus_and_peers": {
