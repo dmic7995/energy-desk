@@ -1404,6 +1404,18 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     # ══════════════════════════════════════════════════════════════════════════
     # ASSEMBLE FULL MENSURA, NUMERUS, PONDUS HTML DOCUMENT
     # ══════════════════════════════════════════════════════════════════════════
+    # Optional Claude Opus 5.5 editorial & thesis-fit note (data/briefs/opus_reviews/<TK>.md)
+    opus_review_html = ""
+    opus_md_path = REPO_ROOT / "data" / "briefs" / "opus_reviews" / f"{safe_tk}.md"
+    if opus_md_path.exists():
+        raw_op = opus_md_path.read_text(encoding="utf-8").strip()
+        if raw_op:
+            paras = [f"<p>{esc(p.strip())}</p>" for p in raw_op.split("\n\n") if p.strip()]
+            opus_review_html = (
+                f'<div class="exemplum"><h3>Claude Opus 5.5 Editorial &amp; Thesis-Fit Synthesis</h3>'
+                f'{"".join(paras)}</div>'
+            )
+
     title_initial = esc(company_name[:1])
     title_rest = esc(company_name[1:])
 
@@ -1535,6 +1547,7 @@ code{{font-size:8.8pt}}
     <h3>Executive Scorecard — {esc(tk_u)} ({esc(sub['label'])})</h3>
     <ol class="items">{"".join(f'<li>{b}</li>' for b in short_bullets)}</ol>
   </div>
+  {opus_review_html}
 
   <h2>II. Corporate Profile &amp; Ownership Footprint<em>Operating footprint, reporting structure, and market-microstructure ownership data from Fincept Terminal.</em></h2>
   <p class="lead">{esc(description or f"{company_name} ({tk_u}) operates in {sub['label']}.")}</p>
