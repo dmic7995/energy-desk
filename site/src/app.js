@@ -131,9 +131,17 @@
 
   function seriesMap() {
     const base = (STATE.summary && STATE.summary.series) || {};
-    const liveQ = STATE.live && STATE.live.q;
-    if (!liveQ) return base;
     const merged = { ...base };
+    // Include latest prices for brief-generated tickers not present in Tabula Mercatuum
+    const briefQ = (STATE.briefs && STATE.briefs.brief_quotes) || {};
+    for (const [k, bq] of Object.entries(briefQ)) {
+      if (!bq || bq.close == null) continue;
+      if (!merged[k] || merged[k].close == null) {
+        merged[k] = { ...bq };
+      }
+    }
+    const liveQ = STATE.live && STATE.live.q;
+    if (!liveQ) return merged;
     for (const [k, q] of Object.entries(liveQ)) {
       if (merged[k] && q && q[4] != null && q[5]) {
         merged[k] = {
@@ -1187,9 +1195,14 @@
     if (briefFiles.length) {
       bl.innerHTML = briefFiles.slice(0, 8).map((f) => {
         const isHtml = String(f.href || '').endsWith('.html');
+        const key = 'S_' + String(f.ticker || '').replace(/:/g, '_').toUpperCase();
+        const s = S[key];
+        const px = s && s.close != null ? s.close : f.price;
+        const chg = s && s.chg_pct != null ? s.chg_pct : f.chg_pct;
+        const pxHtml = px != null ? ` · <b>$${fmtNum(px)}</b> ${fmtPct(chg)}` : '';
         return `
         <div class="mini-row">
-          <div><b>${esc(f.ticker)}</b> · <span class="muted">${esc(f.kind)} (${esc(f.date || 'Ready')})</span></div>
+          <div><b>${esc(f.ticker)}</b>${pxHtml} · <span class="muted">${esc(f.date || 'Ready')}</span></div>
           ${isHtml ? `<a class="btn-sm" href="${esc(f.href)}" target="_blank" rel="noopener">Open Brief ↗</a>` : `<a class="btn-sm" href="${esc(f.href)}" download>Download</a>`}
         </div>`;
       }).join('');
@@ -1393,26 +1406,33 @@
   }
 
   function renderBriefs() {
+    const S = seriesMap();
     const q = ($('#briefs-search').value || '').trim().toLowerCase();
     const files = ((STATE.briefs && STATE.briefs.files) || []).filter((f) =>
-      !q || (f.ticker + ' ' + f.name + ' ' + f.kind).toLowerCase().includes(q)
+      !q || (f.ticker + ' ' + (f.company || '') + ' ' + f.name + ' ' + f.kind).toLowerCase().includes(q)
     );
     $('#briefs-count').textContent = `${files.length} file${files.length === 1 ? '' : 's'}`;
 
     const tb = $('#briefs-table tbody');
     tb.innerHTML = files.map((f) => {
       const isHtml = String(f.href || '').endsWith('.html');
+      const key = 'S_' + String(f.ticker || '').replace(/:/g, '_').toUpperCase();
+      const s = S[key];
+      const px = s && s.close != null ? s.close : f.price;
+      const chg = s && s.chg_pct != null ? s.chg_pct : f.chg_pct;
       return `<tr>
-      <td><button type="button" class="tk-btn" data-open-tabula="${esc('S_' + f.ticker.replace(/:/g, '_'))}">${esc(f.ticker)}</button></td>
+      <td><button type="button" class="tk-btn" data-open-tabula="${esc(key)}">${esc(f.ticker)}</button></td>
       <td><span class="pill ${isHtml ? 'ok' : ''}">${esc(f.kind)}</span></td>
-      <td>${esc(f.name)}</td>
+      <td>${esc(f.company && f.company !== f.ticker ? f.company : f.name)}</td>
+      <td class="num">${px != null ? '$' + fmtNum(px) : '—'}</td>
+      <td class="num">${chg != null ? fmtPct(chg) : '<span class="muted">—</span>'}</td>
       <td>${esc(f.date || f.status || 'Ready')}</td>
       <td class="num">${fmtBytes(f.bytes)}</td>
       <td>${isHtml
         ? `<a class="btn-primary" href="${esc(f.href)}" target="_blank" rel="noopener">Open Brief ↗</a> <a class="btn-sm" href="${esc(f.href)}" download>Save</a>`
         : `<a class="btn-primary" href="${esc(f.href)}" download>Download</a>`}</td>
     </tr>`;
-    }).join('') || '<tr><td colspan="6" class="muted">No prepared briefs yet. Run <code>render_mensura_brief.py --tickers &lt;TK&gt;</code> and rebuild with <code>python3 site/build.py</code>.</td></tr>';
+    }).join('') || '<tr><td colspan="8" class="muted">No prepared briefs yet. Run <code>render_mensura_brief.py --tickers &lt;TK&gt;</code> and rebuild with <code>python3 site/build.py</code>.</td></tr>';
     tb.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
 
     const stockList = (STATE.stocks && STATE.stocks.stocks) || [];
