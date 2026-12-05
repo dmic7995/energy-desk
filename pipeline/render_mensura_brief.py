@@ -1362,11 +1362,13 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             )
 
         cv_box = ""
-        if dstats.get("cv_ratio"):
+        if dstats.get("cv_ratio") and dstats.get("cv_nominal") is not None and dstats.get("cv_real") is not None:
+            mm_nom = f' (max/min {dstats["nom_max_min"]:.2f}×)' if dstats.get("nom_max_min") is not None else ""
+            mm_real = f' (max/min {dstats["real_max_min"]:.2f}×)' if dstats.get("real_max_min") is not None else ""
             cv_box = (
                 f'<div class="exemplum"><strong>Volatility Compression Audit (Window = {dstats["n_ranked"]} Quarters):</strong> '
-                f'Nominal revenue CV = <strong>{dstats["cv_nominal"]:.3f}</strong> (max/min {dstats["nom_max_min"]:.2f}×) vs. '
-                f'PPI-deflated real revenue CV = <strong>{dstats["cv_real"]:.3f}</strong> (max/min {dstats["real_max_min"]:.2f}×) — '
+                f'Nominal revenue CV = <strong>{dstats["cv_nominal"]:.3f}</strong>{mm_nom} vs. '
+                f'PPI-deflated real revenue CV = <strong>{dstats["cv_real"]:.3f}</strong>{mm_real} — '
                 f'deflation removes <strong>{dstats["cv_ratio"]:.2f}×</strong> of apparent top-line swing, isolating underlying physical volume/throughput from commodity price noise.</div>'
             )
 
