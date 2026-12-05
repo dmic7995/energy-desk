@@ -9,6 +9,7 @@
     coverage: null,
     queue: null,
     feed: null,
+    finceptNews: null,
     devs: null,
     briefs: null,
     undercovered: null,
@@ -177,6 +178,52 @@
     if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
+  function preparedBriefMap() {
+    const m = new Map();
+    const files = (STATE.briefs && STATE.briefs.files) || [];
+    for (const f of files) {
+      if (!f || !f.ticker) continue;
+      const tk = String(f.ticker).toUpperCase();
+      const prev = m.get(tk);
+      if (!prev || String(f.href || '').endsWith('.html')) m.set(tk, f);
+    }
+    return m;
+  }
+
+  function getUnifiedWire() {
+    const merged = [];
+    const seen = new Set();
+    const add = (r) => {
+      if (!r || !r.text) return;
+      const key = String(r.url || r.text.slice(0, 90)).trim().toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      merged.push(r);
+    };
+    if (Array.isArray(STATE.feed)) {
+      for (const r of STATE.feed) add(r);
+    }
+    const finItems = (STATE.finceptNews && Array.isArray(STATE.finceptNews.items)) ? STATE.finceptNews.items : [];
+    for (const it of finItems) {
+      if (!it || !it.title) continue;
+      const tks = [...new Set([it.ticker, ...(it.tickers || [])].filter(Boolean).map((x) => String(x).toUpperCase()))];
+      const src = String(it.source || 'Fincept');
+      const tier = /reuters/i.test(src) ? 'Reuters' : (/pr newswire|business wire|globe|bloomberg|wsj|associated press/i.test(src) ? 'Newswire' : 'Fincept');
+      add({
+        ts: it.published || '',
+        tier,
+        source: src,
+        tickers: tks,
+        text: it.title,
+        summary: it.summary || '',
+        why: `${src} (Fincept)`,
+        url: it.url || '',
+      });
+    }
+    merged.sort((a, b) => String(b.ts || '').localeCompare(String(a.ts || '')));
+    return merged;
+  }
+
   function renderStockNewsRetrievalPanel() {
     const panel = $('#stock-news-retrieval-panel');
     if (!panel) return;
@@ -188,10 +235,11 @@
     }
     const dm = deskStockMap();
     const meta = dm.get(tk) || { ticker: tk, name: tk, group: 'Desk' };
+    const briefHit = preparedBriefMap().get(tk);
     const bridge = window.EnergyDeskBreveBridge
       ? window.EnergyDeskBreveBridge.buildStockNewsActions(tk, meta)
       : null;
-    const matchingFeed = (Array.isArray(STATE.feed) ? STATE.feed : []).filter((r) =>
+    const matchingFeed = getUnifiedWire().filter((r) =>
       (r.tickers || []).some((x) => String(x).toUpperCase() === tk) ||
       new RegExp(`\\b${tk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(String(r.text || '') + ' ' + String(r.summary || ''))
     );
@@ -205,10 +253,9 @@
         <h2>✠ Desk Stock News &amp; Brief Retrieval: ${esc(tk)} <span class="pill ok">${esc(meta.group || 'Desk')}</span></h2>
         <button type="button" class="btn-sm" id="clear-stock-news-filter">Show All Wire</button>
       </div>
-      <p class="muted"><b>${esc(meta.name || tk)}</b> · Found <b>${matchingFeed.length}</b> feed item(s) and <b>${matchingDevs.length}</b> development log entry/entries in <code>data/news/</code> (linked with <code>dmic7995/breve-matutinum</code>).</p>
+      <p class="muted"><b>${esc(meta.name || tk)}</b> · Found <b>${matchingFeed.length}</b> wire/Fincept item(s) and <b>${matchingDevs.length}</b> development log entry/entries.</p>
       <div class="controls" style="margin:0">
-        <a class="btn-primary" href="${esc(bridge ? bridge.issueHref : '#')}" target="_blank" rel="noopener">Include in Brief (Issue) ↗</a>
-        <a class="btn-ghost" href="${esc(bridge ? bridge.briefHref : '#')}" target="_blank" rel="noopener">Briefs Folder ↗</a>
+        ${briefHit ? `<a class="btn-primary" href="${esc(briefHit.href)}" target="_blank" rel="noopener">Open Mensura Brief ↗</a>` : `<a class="btn-primary" href="${esc(bridge ? bridge.issueHref : '#')}" target="_blank" rel="noopener">Request Brief (Issue) ↗</a>`}
         <button type="button" class="btn-ghost" id="copy-stock-news-prompt">Copy Retrieval Prompt</button>
         <button type="button" class="btn-sm" data-open-tabula="${esc('S_' + tk.replace(/:/g, '_'))}">Tabula Chart</button>
       </div>
@@ -747,21 +794,29 @@
         return true;
       });
 
+      const trendApp = new Map(trends.map((t) => [t.ticker, t.appearances]));
+      const tierOf = (cov) => {
+        if (!cov) return 2;
+        return String(cov.group || '').toLowerCase() === 'queue' ? 1 : 0;
+      };
       filtered.sort((a, b) =>
-        (a.cov ? 0 : 1) - (b.cov ? 0 : 1) ||
+        tierOf(a.cov) - tierOf(b.cov) ||
+        (tierOf(a.cov) === 0 ? ((a.cov.priority_rank ?? 999) - (b.cov.priority_rank ?? 999) || String(a.cov.published || '9').localeCompare(String(b.cov.published || '9'))) : 0) ||
         (b.r.pay ?? -1) - (a.r.pay ?? -1) ||
         (a.r.lastTs ?? 0) - (b.r.lastTs ?? 0) ||
-        (b.r.pv ?? -1) - (a.r.pv ?? -1)
+        (b.r.pv ?? -1) - (a.r.pv ?? -1) ||
+        (trendApp.get(b.r.ticker) || 0) - (trendApp.get(a.r.ticker) || 0)
       );
 
-      summary.textContent = `Archive holds ${enriched.length} dated list(s) · Screening ${activeLabel}: ${filtered.length} of ${displayRows.length} stocks matched.`;
+      summary.textContent = `Archive holds ${enriched.length} dated list(s) · Screening ${activeLabel}: ${filtered.length} of ${displayRows.length} stocks matched (ranked by Energy Desk priority cascade).`;
       wrap.hidden = false;
       clearBtn.hidden = !STATE.ucLocal.length;
       expBtn.hidden = false;
       if (expCsvBtn) expCsvBtn.hidden = false;
 
+      const briefM = preparedBriefMap();
       const tb = $('#uc-table tbody');
-      tb.innerHTML = filtered.slice(0, 400).map(({ r, cov }) => {
+      tb.innerHTML = filtered.slice(0, 400).map(({ r, cov }, idx) => {
         const days = r.lastTs ? Math.round((Date.now() - r.lastTs) / 864e5) : null;
         const saStatus = r.pending
           ? '<span class="pill bad">Pending review</span>'
@@ -771,11 +826,14 @@
               ? `<span class="pill warn">${days}d ago</span>`
               : `<span class="pill ok">${days > 365 ? Math.floor(days / 365) + 'y' : days + 'd'} ago</span>`;
         const dashBadge = cov
-          ? `<span class="pill ok">${esc(cov.group || cov.action || 'Covered')}</span>`
+          ? `<span class="pill ${String(cov.group || '').toLowerCase() === 'queue' ? 'warn' : 'ok'}">${esc(cov.group || cov.action || 'Covered')}</span>`
           : '<span class="pill">New</span>';
-        const key = 'S_' + String(cov ? cov.ticker : r.ticker).replace(/:/g, '_');
+        const canonTk = cov ? cov.ticker : (UC_ALIAS[r.ticker] || r.ticker);
+        const key = 'S_' + String(canonTk).replace(/:/g, '_');
+        const briefHit = briefM.get(r.ticker) || briefM.get(canonTk);
         const issueUrl = `https://github.com/dmic7995/energy-desk/issues/new?template=brief-request.yml&title=${encodeURIComponent('Brief: ' + r.ticker)}`;
         return `<tr>
+          <td class="num muted">${idx + 1}</td>
           <td><button type="button" class="tk-btn" data-open-tabula="${esc(key)}">${esc(r.ticker)}</button></td>
           <td>${esc(r.name || (cov && cov.name) || '')}</td>
           <td>${dashBadge}</td>
@@ -786,10 +844,10 @@
           <td>${esc(r.industry || r.sector || '—')}</td>
           <td>
             <button type="button" class="btn-sm" data-open-tabula="${esc(key)}">Chart</button>
-            <a class="btn-sm" href="${issueUrl}" target="_blank" rel="noopener">+ Brief</a>
+            ${briefHit ? `<a class="btn-sm" href="${esc(briefHit.href)}" target="_blank" rel="noopener">Open Brief ↗</a>` : `<a class="btn-sm" href="${issueUrl}" target="_blank" rel="noopener">+ Brief</a>`}
           </td>
         </tr>`;
-      }).join('') || '<tr><td colspan="9" class="muted">No stocks match the current filters.</td></tr>';
+      }).join('') || '<tr><td colspan="10" class="muted">No stocks match the current filters.</td></tr>';
 
       tb.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
     } else {
@@ -1130,13 +1188,16 @@
 
     const bl = $('#ov-briefs-list');
     if (briefFiles.length) {
-      bl.innerHTML = briefFiles.slice(0, 6).map((f) => `
+      bl.innerHTML = briefFiles.slice(0, 8).map((f) => {
+        const isHtml = String(f.href || '').endsWith('.html');
+        return `
         <div class="mini-row">
-          <div><b>${esc(f.ticker)}</b> · <span class="muted">${esc(f.name)}</span></div>
-          <a class="btn-sm" href="${esc(f.href)}" download>Download ${esc(f.kind)}</a>
-        </div>`).join('');
+          <div><b>${esc(f.ticker)}</b> · <span class="muted">${esc(f.kind)} (${esc(f.date || 'Ready')})</span></div>
+          ${isHtml ? `<a class="btn-sm" href="${esc(f.href)}" target="_blank" rel="noopener">Open Brief ↗</a>` : `<a class="btn-sm" href="${esc(f.href)}" download>Download</a>`}
+        </div>`;
+      }).join('');
     } else {
-      bl.innerHTML = `<p class="muted">No compiled PDFs in <code>data/briefs/pdf/</code> yet. Once Claude exports briefs or W6/T11 builds them, direct download links appear here automatically.</p>`;
+      bl.innerHTML = `<p class="muted">No briefs compiled yet. Run <code>render_mensura_brief.py --tickers &lt;TK&gt;</code> and rebuild to publish links here automatically.</p>`;
     }
 
     const sl = $('#ov-setups-list');
@@ -1247,24 +1308,27 @@
       (!q || (r.ticker + ' ' + (r.name || '')).toLowerCase().includes(q))
     );
 
+    const briefM = preparedBriefMap();
     const tb = $('#cov-table tbody');
     tb.innerHTML = shown.map((r) => {
-      const key = 'S_' + String(r.ticker).replace(/:/g, '_');
+      const tkU = String(r.ticker).toUpperCase();
+      const key = 'S_' + tkU.replace(/:/g, '_');
       const s = S[key];
       const divG = s && gold ? (s.close / gold).toFixed(4) : '—';
+      const briefHit = briefM.get(tkU);
       const issueUrl = `https://github.com/dmic7995/energy-desk/issues/new?template=brief-request.yml&title=${encodeURIComponent('Brief: ' + r.ticker)}`;
       return `<tr>
         <td><button type="button" class="tk-btn" data-open-tabula="${esc(key)}">${esc(r.ticker)}</button></td>
         <td>${esc(r.name || '')}</td>
-        <td><span class="pill">${esc(r.group || 'Coverage')}</span></td>
-        <td>${esc(r.action || r.status || 'Active')}</td>
+        <td><span class="pill ${String(r.group || '').toLowerCase() === 'queue' ? 'warn' : 'ok'}">${esc(r.group || 'Coverage')}</span></td>
+        <td>${esc(r.action || r.status || (briefHit ? 'Brief Ready' : 'Active'))}</td>
         <td class="num">${s ? '$' + fmtNum(s.close) : '—'}</td>
         <td class="num">${s ? fmtPct(s.chg_pct) : '—'}</td>
         <td class="num">${s && s.mtd ? fmtPct(s.mtd.chg_pct) : '—'}</td>
         <td class="num"><button type="button" class="tk-btn" data-open-gold="${esc(key)}">${divG}</button></td>
         <td>
           <button type="button" class="btn-sm" data-open-tabula="${esc(key)}">Chart</button>
-          <a class="btn-sm" href="${issueUrl}" target="_blank" rel="noopener">Brief ↗</a>
+          ${briefHit ? `<a class="btn-primary" href="${esc(briefHit.href)}" target="_blank" rel="noopener">Open Brief ↗</a>` : `<a class="btn-sm" href="${issueUrl}" target="_blank" rel="noopener">Brief ↗</a>`}
         </td>
       </tr>`;
     }).join('') || '<tr><td colspan="9" class="muted">No coverage rows loaded yet.</td></tr>';
@@ -1277,7 +1341,7 @@
     renderStockNewsRetrievalPanel();
     const tier = $('#wire-tier').value;
     const q = ($('#wire-search').value || '').trim().toLowerCase();
-    const feed = Array.isArray(STATE.feed) ? STATE.feed : [];
+    const feed = getUnifiedWire();
     const dm = deskStockMap();
     const deskTickers = [...dm.keys()].sort((a, b) => b.length - a.length);
     const tickerRx = deskTickers.length
@@ -1286,9 +1350,9 @@
 
     const shown = feed.filter((r) =>
       (tier === 'all' || r.tier === tier) &&
-      (!q || (String(r.text || '') + ' ' + (r.tickers || []).join(' ')).toLowerCase().includes(q))
+      (!q || (String(r.text || '') + ' ' + String(r.source || '') + ' ' + (r.tickers || []).join(' ')).toLowerCase().includes(q))
     );
-    $('#wire-list').innerHTML = shown.slice(0, 60).map((r) => {
+    $('#wire-list').innerHTML = shown.slice(0, 80).map((r) => {
       const explicitTks = (r.tickers || []).map((t) => String(t).toUpperCase());
       const textBlob = String(r.text || '') + ' ' + String(r.summary || '');
       const mentioned = new Set(explicitTks.filter((t) => dm.has(t)));
@@ -1298,16 +1362,16 @@
         }
       }
       const deskChips = [...mentioned].map((t) =>
-        `<button type="button" class="btn-sm" data-retrieve-stock="${esc(t)}">Retrieve ${esc(t)} News &amp; Brief</button>`
+        `<button type="button" class="btn-sm" data-retrieve-stock="${esc(t)}">Filter ${esc(t)}</button>`
       ).join('');
       return `
       <div class="feed-item">
-        <div class="feed-meta"><span>${esc((r.tickers || []).join(', ') || 'Sector')}</span><span>${esc(r.tier || '')}</span><span>${esc((r.ts || '').slice(0, 10))}</span></div>
+        <div class="feed-meta"><span><b>${esc((r.tickers || []).join(', ') || 'Energy Sector')}</b></span><span class="pill">${esc(r.tier || 'Wire')}</span><span>${esc(r.source || '')}</span><span>${esc((r.ts || '').slice(0, 10))}</span></div>
         <a href="${esc(r.url || '#')}" target="_blank" rel="noopener">${esc(r.text || '')}</a>
         ${r.why ? `<div class="muted">${esc(r.why)}</div>` : ''}
         ${deskChips ? `<div class="controls" style="margin:4px 0 0">${deskChips}</div>` : ''}
       </div>`;
-    }).join('') || '<p class="muted">No news wire rows in <code>data/news/feed.json</code> yet. Run W4 (RSS) or Claude export to populate.</p>';
+    }).join('') || '<p class="muted">No matching wire items. Try clearing filters or run W4 RSS / Fincept sync.</p>';
 
     $('#wire-list').querySelectorAll('[data-retrieve-stock]').forEach((btn) =>
       btn.addEventListener('click', () => retrieveStockNews(btn.dataset.retrieveStock))
@@ -1339,30 +1403,38 @@
     $('#briefs-count').textContent = `${files.length} file${files.length === 1 ? '' : 's'}`;
 
     const tb = $('#briefs-table tbody');
-    tb.innerHTML = files.map((f) => `<tr>
+    tb.innerHTML = files.map((f) => {
+      const isHtml = String(f.href || '').endsWith('.html');
+      return `<tr>
       <td><button type="button" class="tk-btn" data-open-tabula="${esc('S_' + f.ticker.replace(/:/g, '_'))}">${esc(f.ticker)}</button></td>
-      <td><span class="pill">${esc(f.kind)}</span></td>
+      <td><span class="pill ${isHtml ? 'ok' : ''}">${esc(f.kind)}</span></td>
       <td>${esc(f.name)}</td>
       <td>${esc(f.date || f.status || 'Ready')}</td>
       <td class="num">${fmtBytes(f.bytes)}</td>
-      <td><a class="btn-primary" href="${esc(f.href)}" download>Download</a></td>
-    </tr>`).join('') || '<tr><td colspan="6" class="muted">No PDFs in <code>data/briefs/pdf/</code> or workbooks in <code>data/workbooks/xlsx/</code> yet. Drop files there and rebuild with <code>python3 site/build.py</code> to generate direct download links.</td></tr>';
+      <td>${isHtml
+        ? `<a class="btn-primary" href="${esc(f.href)}" target="_blank" rel="noopener">Open Brief ↗</a> <a class="btn-sm" href="${esc(f.href)}" download>Save</a>`
+        : `<a class="btn-primary" href="${esc(f.href)}" download>Download</a>`}</td>
+    </tr>`;
+    }).join('') || '<tr><td colspan="6" class="muted">No prepared briefs yet. Run <code>render_mensura_brief.py --tickers &lt;TK&gt;</code> and rebuild with <code>python3 site/build.py</code>.</td></tr>';
     tb.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
 
     const stockList = (STATE.stocks && STATE.stocks.stocks) || [];
     const qRows = stockList.filter((s) => s.group === 'Queue');
     const statuses = (STATE.briefs && STATE.briefs.statuses) || {};
+    const briefM = preparedBriefMap();
     const qtb = $('#queue-table tbody');
     qtb.innerHTML = qRows.map((st) => {
-      const key = 'S_' + st.ticker.replace(/:/g, '_');
-      const status = statuses[st.ticker] ? statuses[st.ticker].state : 'Queued';
+      const tkU = String(st.ticker).toUpperCase();
+      const key = 'S_' + tkU.replace(/:/g, '_');
+      const briefHit = briefM.get(tkU);
+      const status = briefHit ? 'Brief Ready' : (statuses[st.ticker] ? statuses[st.ticker].state : 'Queued');
       const issueUrl = `https://github.com/dmic7995/energy-desk/issues/new?template=brief-request.yml&title=${encodeURIComponent('Brief: ' + st.ticker)}`;
       return `<tr>
         <td><b>${esc(st.ticker)}</b></td>
         <td>${esc(st.name)}</td>
-        <td><span class="pill">${esc(status)}</span></td>
+        <td><span class="pill ${briefHit ? 'ok' : 'warn'}">${esc(status)}</span></td>
         <td><button type="button" class="btn-sm" data-open-tabula="${esc(key)}">Chart</button></td>
-        <td><a class="btn-sm" href="${issueUrl}" target="_blank" rel="noopener">Run Brief ↗</a></td>
+        <td>${briefHit ? `<a class="btn-primary" href="${esc(briefHit.href)}" target="_blank" rel="noopener">Open Brief ↗</a>` : `<a class="btn-sm" href="${issueUrl}" target="_blank" rel="noopener">Run Brief ↗</a>`}</td>
       </tr>`;
     }).join('') || '<tr><td colspan="5" class="muted">Queue is empty.</td></tr>';
     qtb.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
@@ -1401,13 +1473,14 @@
   // ---------------- Boot ----------------
   async function boot() {
     loadUcLocal();
-    const [summary, stocks, setups, coverage, queue, feed, devs, briefs, undercovered, exclusions, live, runsTxt] = await Promise.all([
+    const [summary, stocks, setups, coverage, queue, feed, finceptNews, devs, briefs, undercovered, exclusions, live, runsTxt] = await Promise.all([
       getJSON('./data/summary.json'),
       getJSON('./data/stocks.json'),
       getJSON('./data/setups.json'),
       getJSON('./data/coverage/coverage.json'),
       getJSON('./data/coverage/queue.json'),
       getJSON('./data/news/feed.json'),
+      getJSON('./data/news/fincept_news.json'),
       getJSON('./data/news/developments.json'),
       getJSON('./data/briefs/index.json'),
       getJSON('./data/undercovered/history.json'),
@@ -1422,6 +1495,7 @@
     STATE.coverage = coverage;
     STATE.queue = queue;
     STATE.feed = feed;
+    STATE.finceptNews = finceptNews;
     STATE.devs = devs;
     STATE.briefs = briefs;
     STATE.undercovered = undercovered;

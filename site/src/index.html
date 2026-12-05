@@ -190,9 +190,10 @@
           <div class="controls">
             <select id="wire-tier" aria-label="Wire tier">
               <option value="all">All Tiers</option>
+              <option value="Newswire">Newswire (EIA / Wires)</option>
+              <option value="Specialist">Specialist (OilPrice / Rigzone / gCaptain)</option>
+              <option value="Fincept">Fincept Stock News</option>
               <option value="Reuters">Reuters</option>
-              <option value="Newswire">Newswire</option>
-              <option value="Specialist">Specialist</option>
               <option value="Other">Other</option>
             </select>
             <input type="search" id="wire-search" placeholder="Filter headlines or tickers…" aria-label="Filter wire">
@@ -270,11 +271,12 @@
               <button type="button" id="uc-clear" class="btn-sm" hidden>Clear Local Uploads</button>
             </div>
 
+            <p class="muted" id="uc-prio-rule" style="font-size:0.8rem;margin:4px 0 6px"><b>Prioritization Procedure:</b> 1) Covered names first (oldest article / highest priority rank) · 2) Queued names · 3) New Energy candidates by <b>Highest Payment ↓</b> → <b>Oldest Last Covered ↑</b> (Never Covered first) → <b>90d Page Views ↓</b> → <b>Archive Appearances ↓</b> (aliases: HLX→HOS, ARX→AETUF, AE→AMPY).</p>
             <p class="muted" id="uc-summary"></p>
 
             <div class="table-wrap" id="uc-table-wrap" hidden>
               <table id="uc-table">
-                <thead><tr><th>Ticker</th><th>Company</th><th>Dashboard</th><th>SA Status</th><th class="num">Payment</th><th>Last Covered</th><th class="num">Page Views</th><th>Industry / Sector</th><th>Actions</th></tr></thead>
+                <thead><tr><th class="num">#</th><th>Ticker</th><th>Company</th><th>Dashboard</th><th>SA Status</th><th class="num">Payment</th><th>Last Covered</th><th class="num">Page Views</th><th>Industry / Sector</th><th>Actions</th></tr></thead>
                 <tbody></tbody>
               </table>
             </div>
@@ -323,13 +325,13 @@
         <div class="two-col">
           <article class="card">
             <div class="card-head">
-              <h2>✠ Prepared Briefs (PDF) &amp; Workbooks (.xlsx)</h2>
+              <h2>✠ Prepared Briefs (Mensura HTML, PDF) &amp; Workbooks (.xlsx)</h2>
               <span class="badge" id="briefs-count">0 files</span>
             </div>
-            <p class="muted">Direct download links for every compiled research brief PDF in <code>data/briefs/pdf/</code> and reconciliation workbook in <code>data/workbooks/xlsx/</code>.</p>
+            <p class="muted">Direct links to open every Mensura × Seeking Alpha HTML dossier (<code>data/briefs/html/</code>), compiled PDF (<code>data/briefs/pdf/</code>), and reconciliation workbook (<code>data/workbooks/xlsx/</code>).</p>
             <div class="table-wrap">
               <table id="briefs-table">
-                <thead><tr><th>Ticker</th><th>Type</th><th>File</th><th>Date / Status</th><th class="num">Size</th><th>Download</th></tr></thead>
+                <thead><tr><th>Ticker</th><th>Type</th><th>File</th><th>Date / Status</th><th class="num">Size</th><th>Open / Save</th></tr></thead>
                 <tbody></tbody>
               </table>
             </div>
