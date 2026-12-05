@@ -34,19 +34,22 @@ for BATCH in "${BATCHES[@]}"; do
   echo "" | tee -a "$LOG"
   echo ">>> [Batch $IDX/$TOTAL] Processing: $BATCH ($(date))" | tee -a "$LOG"
 
-  # 1. Pull Fincept fundamentals, SEC XBRL, QuantStats, bars, macro deflators (skip if fresh from today)
+  # 1. Pull Fincept fundamentals, SEC XBRL, QuantStats, bars, macro deflators (skip if fresh within 36h)
   NEED_PREP=""
+  NOW_EPOCH="$(date +%s)"
   for TK in $BATCH; do
     SAFE="${TK//:/_}"
     JSON_FILE="$REPO/data/briefs/data/${SAFE}.json"
-    if [ ! -f "$JSON_FILE" ] || [ "$(date -r "$JSON_FILE" +%Y-%m-%d 2>/dev/null || echo '')" != "$TODAY" ]; then
+    FILE_EPOCH="$(stat -f %m "$JSON_FILE" 2>/dev/null || echo 0)"
+    AGE_SEC=$((NOW_EPOCH - FILE_EPOCH))
+    if [ ! -f "$JSON_FILE" ] || [ "$AGE_SEC" -gt 129600 ]; then
       NEED_PREP="$NEED_PREP $TK"
     fi
   done
   if [ -n "${NEED_PREP// /}" ]; then
     "$PY" pipeline/fincept_brief_prep.py --tickers $NEED_PREP 2>&1 | tee -a "$LOG" || true
   else
-    echo "  -> Reusing fresh Fincept data from $TODAY for: $BATCH" | tee -a "$LOG"
+    echo "  -> Reusing fresh Fincept data (<36h old) for: $BATCH" | tee -a "$LOG"
   fi
 
   # 2. Initial Mensura render + export compact verified summary JSONs (data/briefs/summaries/<SAFE_TK>.json)
