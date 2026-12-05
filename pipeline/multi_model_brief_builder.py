@@ -49,10 +49,12 @@ import json
 import re
 import subprocess
 import sys
+import threading
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
+from zoneinfo import ZoneInfo
 
 REPO = Path(__file__).resolve().parent.parent
 AGY = Path("/Users/danielmichael/.local/bin/agy")
@@ -61,6 +63,11 @@ REVIEWS_DIR = REPO / "data" / "briefs" / "opus_reviews"
 SUMMARIES_DIR = REPO / "data" / "briefs" / "summaries"
 
 FORMAT_VERSION = "sa-v2-4section"
+MIN_QUOTA_PCT = 25  # Hard floor: stop using any model pool immediately if < 25% remaining
+LOCAL_TZ = ZoneInfo("America/New_York")
+_QUOTA_LOCK = threading.Lock()
+_QUOTA_CACHE: Tuple[float, Dict[str, Dict[str, Any]]] = (0.0, {})
+ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]|\r")
 
 MODEL_CHAINS: Dict[str, List[str]] = {
     "partA": ["gemini-4-hydrogen-medium", "gemini-4-carbon-low", "claude-sonnet-5-5-low"],
@@ -96,6 +103,96 @@ QUOTA_ERR_RE = re.compile(
 
 def safe_tk(tk: str) -> str:
     return tk.strip().upper().replace(":", "_")
+
+
+def pool_for_model(model: str) -> str:
+    return "gemini" if model.lower().startswith("gemini") else "claude"
+
+
+def _parse_reset_ts(ts_str: str) -> Optional[datetime]:
+    s = ts_str.strip()
+    m_iso = re.search(r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})Z", s)
+    if m_iso:
+        try:
+            return datetime.strptime(m_iso.group(1), "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc).astimezone(LOCAL_TZ)
+        except ValueError:
+            pass
+    m = re.search(r"(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})", s)
+    if m:
+        try:
+            return datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=LOCAL_TZ)
+        except ValueError:
+            pass
+    return None
+
+
+def fetch_quota_status(force: bool = False) -> Dict[str, Dict[str, Any]]:
+    """Query `agy usage` and parse 5-hour & weekly remaining % + reset timestamps per pool."""
+    global _QUOTA_CACHE
+    with _QUOTA_LOCK:
+        now = time.time()
+        if not force and _QUOTA_CACHE[1] and (now - _QUOTA_CACHE[0]) < 20.0:
+            return _QUOTA_CACHE[1]
+        out: Dict[str, Dict[str, Any]] = {}
+        try:
+            proc = subprocess.run(
+                [str(AGY), "usage"],
+                cwd=str(REPO),
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+            txt = ANSI_RE.sub("", (proc.stdout or "") + "\n" + (proc.stderr or ""))
+            for line in txt.splitlines():
+                m = re.search(
+                    r"^(Gemini Models|Claude and GPT models)\s+(Weekly|Five Hour)\s+Limit Remaining\s+(\d+)%\s+(.+)$",
+                    line.strip(),
+                    re.I,
+                )
+                if not m:
+                    continue
+                pool = "gemini" if m.group(1).lower().startswith("gemini") else "claude"
+                kind = "weekly" if m.group(2).lower().startswith("weekly") else "five_hour"
+                pct = int(m.group(3))
+                reset_dt = _parse_reset_ts(m.group(4))
+                entry = out.setdefault(pool, {})
+                entry[f"{kind}_pct"] = pct
+                entry[f"{kind}_reset"] = reset_dt
+                entry[f"{kind}_reset_raw"] = m.group(4).strip()
+        except Exception as exc:
+            print(f"  [quota-guard] WARN failed to fetch `agy usage`: {exc}", flush=True)
+        if out:
+            _QUOTA_CACHE = (time.time(), out)
+        return out
+
+
+def pool_is_eligible(quota: Dict[str, Dict[str, Any]], pool: str) -> Tuple[bool, str]:
+    info = quota.get(pool)
+    if not info:
+        return False, f"{pool} quota unknown (fail-safe block)"
+    fh = info.get("five_hour_pct")
+    wk = info.get("weekly_pct")
+    if fh is None or wk is None:
+        return False, f"{pool} incomplete quota reading (5h={fh}, wk={wk})"
+    if fh < MIN_QUOTA_PCT:
+        return False, f"{pool} 5-hour limit {fh}% < {MIN_QUOTA_PCT}% floor (resets {info.get('five_hour_reset_raw', '?')})"
+    if wk < MIN_QUOTA_PCT:
+        return False, f"{pool} weekly limit {wk}% < {MIN_QUOTA_PCT}% floor (resets {info.get('weekly_reset_raw', '?')})"
+    return True, f"{pool} OK (5h={fh}%, wk={wk}%)"
+
+
+def earliest_reset_for_chain(quota: Dict[str, Dict[str, Any]], chain: List[str]) -> Optional[datetime]:
+    pools = sorted({pool_for_model(m) for m in chain})
+    candidates: List[datetime] = []
+    for p in pools:
+        info = quota.get(p) or {}
+        wk = info.get("weekly_pct", 0)
+        fh = info.get("five_hour_pct", 0)
+        if wk < MIN_QUOTA_PCT and info.get("weekly_reset"):
+            candidates.append(info["weekly_reset"])
+        elif fh < MIN_QUOTA_PCT and info.get("five_hour_reset"):
+            candidates.append(info["five_hour_reset"])
+    return min(candidates) if candidates else None
 
 
 def build_prompt(part: str, tickers: List[str]) -> str:
@@ -193,48 +290,85 @@ def missing_tickers(part: str, tickers: List[str]) -> List[str]:
     return miss
 
 
-def run_part_with_failover(part: str, tickers: List[str], timeout_sec: int = 240) -> Tuple[str, Optional[str], List[str]]:
-    """Run agy for one section part across the batch with automatic cross-pool failover."""
+def run_part_with_failover(
+    part: str,
+    tickers: List[str],
+    timeout_sec: int = 240,
+    wait_on_quota: bool = True,
+) -> Tuple[str, Optional[str], List[str]]:
+    """Run agy for one section part with hard <25% quota guard and cross-pool failover."""
     chain = MODEL_CHAINS[part]
     used_model: Optional[str] = None
     remaining = missing_tickers(part, tickers)
     if not remaining:
         return part, "cached", []
 
-    for model in chain:
+    while remaining:
+        quota = fetch_quota_status(force=True)
+        tried_any = False
+        for model in chain:
+            if not remaining:
+                break
+            pool = pool_for_model(model)
+            ok_q, reason_q = pool_is_eligible(quota, pool)
+            if not ok_q:
+                print(f"  [{part}] [quota-guard] SKIP {model}: {reason_q}", flush=True)
+                continue
+
+            tried_any = True
+            prompt = build_prompt(part, remaining)
+            t0 = time.time()
+            print(f"  [{part}] Dispatching {len(remaining)} ticker(s) ({', '.join(remaining)}) -> {model} [{reason_q}] ...", flush=True)
+            try:
+                proc = subprocess.run(
+                    [str(AGY), "-p", prompt, "--model", model, "--dangerously-skip-permissions"],
+                    cwd=str(REPO),
+                    capture_output=True,
+                    text=True,
+                    timeout=timeout_sec,
+                )
+                dt = time.time() - t0
+                combined = (proc.stdout or "") + "\n" + (proc.stderr or "")
+                still_missing = missing_tickers(part, remaining)
+                if not still_missing:
+                    used_model = model
+                    print(f"  [{part}] OK via {model} in {dt:.1f}s", flush=True)
+                    remaining = []
+                    break
+                quota_hit = bool(QUOTA_ERR_RE.search(combined))
+                reason = "quota/rate-limit" if quota_hit else f"rc={proc.returncode}, incomplete ({len(still_missing)} missing)"
+                print(f"  [{part}] {model} stopped ({reason}, {dt:.1f}s) -> checking quota & next model...", flush=True)
+                if len(still_missing) < len(remaining):
+                    used_model = model
+                remaining = still_missing
+                quota = fetch_quota_status(force=True)
+            except subprocess.TimeoutExpired:
+                print(f"  [{part}] {model} timed out after {timeout_sec}s -> checking next model...", flush=True)
+                remaining = missing_tickers(part, remaining)
+                quota = fetch_quota_status(force=True)
+            except Exception as exc:
+                print(f"  [{part}] {model} error: {exc} -> checking next model...", flush=True)
+                remaining = missing_tickers(part, remaining)
+
         if not remaining:
             break
-        prompt = build_prompt(part, remaining)
-        t0 = time.time()
-        print(f"  [{part}] Dispatching {len(remaining)} ticker(s) ({', '.join(remaining)}) -> {model} ...", flush=True)
-        try:
-            proc = subprocess.run(
-                [str(AGY), "-p", prompt, "--model", model, "--dangerously-skip-permissions"],
-                cwd=str(REPO),
-                capture_output=True,
-                text=True,
-                timeout=timeout_sec,
-            )
-            dt = time.time() - t0
-            combined = (proc.stdout or "") + "\n" + (proc.stderr or "")
-            still_missing = missing_tickers(part, remaining)
-            if not still_missing:
-                used_model = model
-                print(f"  [{part}] OK via {model} in {dt:.1f}s", flush=True)
-                remaining = []
+
+        if not tried_any:
+            reset_dt = earliest_reset_for_chain(quota, chain)
+            if not wait_on_quota:
+                print(f"  [{part}] [quota-guard] All pools < {MIN_QUOTA_PCT}% floor and --no-wait set; stopping cleanly.", flush=True)
                 break
-            quota_hit = bool(QUOTA_ERR_RE.search(combined))
-            reason = "quota/rate-limit" if quota_hit else f"rc={proc.returncode}, incomplete ({len(still_missing)} missing)"
-            print(f"  [{part}] {model} stopped ({reason}, {dt:.1f}s) -> failing over to next model...", flush=True)
-            if len(still_missing) < len(remaining):
-                used_model = model
-            remaining = still_missing
-        except subprocess.TimeoutExpired:
-            print(f"  [{part}] {model} timed out after {timeout_sec}s -> failing over...", flush=True)
-            remaining = missing_tickers(part, remaining)
-        except Exception as exc:
-            print(f"  [{part}] {model} error: {exc} -> failing over...", flush=True)
-            remaining = missing_tickers(part, remaining)
+            now_dt = datetime.now(LOCAL_TZ)
+            wake_dt = (reset_dt + timedelta(seconds=90)) if reset_dt else (now_dt + timedelta(minutes=15))
+            sleep_sec = max(60, int((wake_dt - now_dt).total_seconds()))
+            print(
+                f"  [{part}] [quota-guard] All pools < {MIN_QUOTA_PCT}% floor. Pausing {sleep_sec // 60}m until {wake_dt.strftime('%Y-%m-%d %H:%M %Z')} ...",
+                flush=True,
+            )
+            time.sleep(sleep_sec)
+        else:
+            # Tried eligible models and still missing (non-quota failure) — do not spin forever
+            break
 
     return part, used_model, remaining
 
@@ -354,9 +488,20 @@ def is_current_format_complete(s: str) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Multi-model section-proportionate Seeking Alpha article builder.")
-    ap.add_argument("--tickers", nargs="+", required=True, help="Tickers in this batch")
+    ap.add_argument("--tickers", nargs="+", help="Tickers in this batch")
     ap.add_argument("--force", action="store_true", help="Rebuild even if current-format essay already exists")
+    ap.add_argument("--no-wait", action="store_true", help="Exit cleanly instead of waiting when all model pools are below 25 percent")
+    ap.add_argument("--check-quota", action="store_true", help="Print parsed quota status and exit")
     args = ap.parse_args()
+
+    if args.check_quota:
+        q = fetch_quota_status(force=True)
+        for p in ("gemini", "claude"):
+            ok, msg = pool_is_eligible(q, p)
+            print(f"  {p}: eligible={ok} | {msg}")
+        return 0
+    if not args.tickers:
+        ap.error("--tickers is required unless --check-quota is passed")
 
     PARTS_DIR.mkdir(parents=True, exist_ok=True)
     REVIEWS_DIR.mkdir(parents=True, exist_ok=True)
@@ -380,30 +525,40 @@ def main() -> int:
         print(f"  -> All tickers in batch already have complete {FORMAT_VERSION} essays.", flush=True)
         return 0
 
-    # Clear stale part files from older format versions for tickers we are rebuilding
+    # Preserve already-generated current-format parts; clear only on --force or stale format marker
     for tk in tickers:
         s = safe_tk(tk)
-        if args.force or not is_current_format_complete(s):
+        fmt_marker = PARTS_DIR / f"{s}.fmt"
+        cur_fmt = fmt_marker.read_text(encoding="utf-8").strip() if fmt_marker.exists() else ""
+        if args.force or (cur_fmt and cur_fmt != FORMAT_VERSION):
             for fp in PARTS_DIR.glob(f"{s}_part*.md"):
                 fp.unlink()
+        fmt_marker.write_text(FORMAT_VERSION + "\n", encoding="utf-8")
+
+    # Pre-flight quota check banner
+    q0 = fetch_quota_status(force=True)
+    for p in ("gemini", "claude"):
+        _ok, msg = pool_is_eligible(q0, p)
+        print(f"  [quota-guard] {msg}", flush=True)
 
     print(f"=== Multi-Model Seeking Alpha Article Builder ({FORMAT_VERSION}): {', '.join(tickers)} ===", flush=True)
     print("  Stage 1 (Parallel): Part A [Hydrogen] | Part B [Carbon Med] | Part C [Sonnet 5.5]", flush=True)
 
+    wait_flag = not args.no_wait
     models_used: Dict[str, Optional[str]] = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-        futs = [pool.submit(run_part_with_failover, p, tickers, 240) for p in ("partA", "partB", "partC")]
+        futs = [pool.submit(run_part_with_failover, p, tickers, 240, wait_flag) for p in ("partA", "partB", "partC")]
         for fut in concurrent.futures.as_completed(futs):
             part, model, still_miss = fut.result()
             models_used[part] = model
             if still_miss:
-                print(f"  [{part}] WARN still missing after all fallbacks: {', '.join(still_miss)}", flush=True)
+                print(f"  [{part}] WARN still missing after guard/fallbacks: {', '.join(still_miss)}", flush=True)
 
     print("  Stage 2 (Editorial Finisher): Part D [Opus 5.5 Med -> fallback Neon High]", flush=True)
-    _, model_d, miss_d = run_part_with_failover("partD", tickers, timeout_sec=300)
+    _, model_d, miss_d = run_part_with_failover("partD", tickers, 300, wait_flag)
     models_used["partD"] = model_d
     if miss_d:
-        print(f"  [partD] WARN still missing after all fallbacks: {', '.join(miss_d)}", flush=True)
+        print(f"  [partD] WARN still missing after guard/fallbacks: {', '.join(miss_d)}", flush=True)
 
     ok_n = 0
     for tk in tickers:
