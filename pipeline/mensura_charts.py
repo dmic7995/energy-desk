@@ -1009,25 +1009,31 @@ def svg_combo_bars_and_lines(
     fmt_left: Callable[[Optional[float]], str],
     fmt_right: Callable[[Optional[float]], str],
     bar_nom_lbl: str = "Nom Rev",
-    bar_real_lbl: str = "Real Rev",
+    bar_real_lbl: str = "Real Rev (Latest $)",
     line_nom_lbl: str = "Nom EPS",
-    line_real_lbl: str = "Real EPS (CPI)",
+    line_real_lbl: str = "Real EPS (Latest CPI $)",
+    bar_base_a_key: Optional[str] = None,
+    line_base_a_key: Optional[str] = None,
+    bar_base_a_lbl: str = "Real Rev (1Q18 $)",
+    line_base_a_lbl: str = "Real EPS (1Q18 CPI $)",
 ) -> str:
     """Dual-axis institutional financial combo chart over full Q1 2018+ quarterly history:
-      - Left Y-Axis: Grouped vertical BARS for Nominal & Inflation-Adjusted Revenue (or OCF)
-      - Right Y-Axis: Overlaid dual LINES with markers for Nominal & Inflation-Adjusted EPS (or FCF)
-      - Highlights 2020 pandemic PPI artifact zone and prints exact latest figures in the legend."""
+      - Left Y-Axis: Grouped vertical BARS for Nominal, 1Q18-Adjusted & Latest-Q-Adjusted Revenue (or OCF)
+      - Right Y-Axis: Overlaid LINES with markers for Nominal, 1Q18-Adjusted & Latest-Q-Adjusted EPS (or FCF)
+      - Highlights 2020 pandemic PPI artifact zone and prints exact latest figures for all series in legend."""
+    bar_keys = [k for k in (bar_nom_key, bar_base_a_key, bar_real_key) if k]
+    line_keys = [k for k in (line_nom_key, line_base_a_key, line_real_key) if k]
     pts = [
         r for r in rows
-        if (r.get(bar_nom_key) is not None and r.get(bar_real_key) is not None)
-        or (r.get(line_nom_key) is not None and r.get(line_real_key) is not None)
+        if any(r.get(k) is not None for k in bar_keys)
+        or any(r.get(k) is not None for k in line_keys)
     ]
     if len(pts) < 2:
         return ""
     n = len(pts)
 
-    bar_vals = [float(r[k]) for r in pts for k in (bar_nom_key, bar_real_key) if r.get(k) is not None]
-    line_vals = [float(r[k]) for r in pts for k in (line_nom_key, line_real_key) if r.get(k) is not None]
+    bar_vals = [float(r[k]) for r in pts for k in bar_keys if r.get(k) is not None]
+    line_vals = [float(r[k]) for r in pts for k in line_keys if r.get(k) is not None]
     if not bar_vals:
         return ""
 
@@ -1042,11 +1048,15 @@ def svg_combo_bars_and_lines(
     else:
         l_lo, l_hi = -1.0, 1.0
 
-    W, H = 860, 326
-    PL, PR, PT, PB = 70, 68, 52, 38
+    has_base_a_bar = bool(bar_base_a_key and any(r.get(bar_base_a_key) is not None for r in pts))
+    has_base_a_line = bool(line_base_a_key and any(r.get(line_base_a_key) is not None for r in pts))
+    n_bars = 3 if has_base_a_bar else 2
+
+    W, H = 860, 352 if (has_base_a_bar or has_base_a_line) else 326
+    PL, PR, PT, PB = 70, 68, 66 if (has_base_a_bar or has_base_a_line) else 52, 38
     pw, ph = W - PL - PR, H - PT - PB
     slot = pw / max(1, n)
-    bw = max(2.8, min(13.5, slot * 0.37))
+    bw = max(2.2, min(10.5 if n_bars == 3 else 13.5, (slot * 0.80) / n_bars))
 
     def cx_of(i: int) -> float:
         return PL + (i + 0.5) * slot
@@ -1067,7 +1077,7 @@ def svg_combo_bars_and_lines(
         ax1 = cx_of(art_idx[-1]) + slot * 0.5
         art_band = (
             f'<rect x="{ax0:.1f}" y="{PT}" width="{max(6.0, ax1 - ax0):.1f}" height="{ph}" fill="var(--gold)" fill-opacity="0.11"/>'
-            f'<text x="{(ax0 + ax1) * 0.5:.1f}" y="{PT + 10}" text-anchor="middle" font-size="7.4" fill="var(--gold)">2020 PPI Artifact</text>'
+            f'<text x="{(ax0 + ax1) * 0.5:.1f}" y="{PT + 11}" text-anchor="middle" font-size="8.2" fill="var(--gold)">2020 PPI Artifact</text>'
         )
 
     # Left & right grids
@@ -1078,12 +1088,12 @@ def svg_combo_bars_and_lines(
         y = fy_bar(bv)
         grid.append(
             f'<line x1="{PL}" y1="{y:.1f}" x2="{W - PR}" y2="{y:.1f}" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/>'
-            f'<text x="{PL - 6}" y="{y + 3:.1f}" text-anchor="end" font-size="8.0" fill="var(--soft)">{esc(fmt_left(bv))}</text>'
+            f'<text x="{PL - 6}" y="{y + 3:.1f}" text-anchor="end" font-size="8.6" fill="var(--soft)">{esc(fmt_left(bv))}</text>'
         )
         if has_lines:
             lv = l_lo + (l_hi - l_lo) * frac
             grid.append(
-                f'<text x="{W - PR + 6}" y="{y + 3:.1f}" text-anchor="start" font-size="8.0" fill="var(--up)">{esc(fmt_right(lv))}</text>'
+                f'<text x="{W - PR + 6}" y="{y + 3:.1f}" text-anchor="start" font-size="8.6" fill="var(--up)">{esc(fmt_right(lv))}</text>'
             )
 
     l_zero_svg = ""
@@ -1091,35 +1101,46 @@ def svg_combo_bars_and_lines(
         ly0 = fy_line(0.0)
         l_zero_svg = f'<line x1="{PL}" y1="{ly0:.1f}" x2="{W - PR}" y2="{ly0:.1f}" stroke="var(--up)" stroke-width="0.7" stroke-dasharray="4 3" opacity="0.5"/>'
 
-    # Grouped vertical bars (Nominal azure + Real crimson)
+    # Grouped vertical bars: Nominal (azure), 1Q18-Adjusted (gold), Latest-Q-Adjusted (crimson)
     bars_svg: List[str] = []
     for i, r in enumerate(pts):
         cx = cx_of(i)
-        bn = r.get(bar_nom_key)
-        br = r.get(bar_real_key)
-        if bn is not None:
-            yn = fy_bar(float(bn))
+        if has_base_a_bar:
+            specs = [
+                (r.get(bar_nom_key), -1.5 * bw - 0.6, "var(--azure)", "0.52"),
+                (r.get(bar_base_a_key), -0.5 * bw, "var(--gold)", "0.78"),
+                (r.get(bar_real_key), 0.5 * bw + 0.6, "var(--red)", "0.82"),
+            ]
+        else:
+            specs = [
+                (r.get(bar_nom_key), -bw - 0.5, "var(--azure)", "0.52"),
+                (r.get(bar_real_key), 0.5, "var(--red)", "0.82"),
+            ]
+        for bval, dx, col, op in specs:
+            if bval is None:
+                continue
+            yv = fy_bar(float(bval))
             bars_svg.append(
-                f'<rect x="{cx - bw - 0.6:.1f}" y="{min(yn, b_zero):.1f}" width="{bw:.1f}" '
-                f'height="{max(1.2, abs(yn - b_zero)):.1f}" fill="var(--azure)" fill-opacity="0.50" stroke="var(--azure)" stroke-width="0.55" rx="0.8"/>'
-            )
-        if br is not None:
-            yr = fy_bar(float(br))
-            bars_svg.append(
-                f'<rect x="{cx + 0.6:.1f}" y="{min(yr, b_zero):.1f}" width="{bw:.1f}" '
-                f'height="{max(1.2, abs(yr - b_zero)):.1f}" fill="var(--red)" fill-opacity="0.80" stroke="var(--red)" stroke-width="0.55" rx="0.8"/>'
+                f'<rect x="{cx + dx:.1f}" y="{min(yv, b_zero):.1f}" width="{bw:.1f}" '
+                f'height="{max(1.2, abs(yv - b_zero)):.1f}" fill="{col}" fill-opacity="{op}" stroke="{col}" stroke-width="0.5" rx="0.7"/>'
             )
 
-    # Dual overlaid lines (Nominal ink + Real green) with circle markers
+    # Overlaid lines with circle markers: Nominal (ink), 1Q18-Adjusted (dotted gold), Latest-Q-Adjusted (dashed green)
     lines_svg: List[str] = []
     if has_lines:
         nom_pts = [(cx_of(i), fy_line(float(r[line_nom_key]))) for i, r in enumerate(pts) if r.get(line_nom_key) is not None]
+        ba_pts = [(cx_of(i), fy_line(float(r[line_base_a_key]))) for i, r in enumerate(pts) if has_base_a_line and r.get(line_base_a_key) is not None]
         real_pts = [(cx_of(i), fy_line(float(r[line_real_key]))) for i, r in enumerate(pts) if r.get(line_real_key) is not None]
         if len(nom_pts) >= 2:
             pstr = " ".join(f"{x:.1f},{y:.1f}" for x, y in nom_pts)
-            lines_svg.append(f'<polyline fill="none" stroke="var(--ink)" stroke-width="1.85" points="{pstr}"/>')
+            lines_svg.append(f'<polyline fill="none" stroke="var(--ink)" stroke-width="1.9" points="{pstr}"/>')
             for x, y in nom_pts:
                 lines_svg.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.2" fill="var(--ink)"/>')
+        if len(ba_pts) >= 2:
+            pstr = " ".join(f"{x:.1f},{y:.1f}" for x, y in ba_pts)
+            lines_svg.append(f'<polyline fill="none" stroke="var(--gold)" stroke-width="1.95" stroke-dasharray="2 2" points="{pstr}"/>')
+            for x, y in ba_pts:
+                lines_svg.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.2" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.2"/>')
         if len(real_pts) >= 2:
             pstr = " ".join(f"{x:.1f},{y:.1f}" for x, y in real_pts)
             lines_svg.append(f'<polyline fill="none" stroke="var(--up)" stroke-width="2.1" stroke-dasharray="5 2" points="{pstr}"/>')
@@ -1134,25 +1155,50 @@ def svg_combo_bars_and_lines(
         for i in tick_idxs
     ]
 
-    # Latest values for top legend
+    # Latest values for clean 2-row top legend (Row 1 = 3 Bars, Row 2 = 3 Lines)
     last_bn = next((fmt_left(r[bar_nom_key]) for r in reversed(pts) if r.get(bar_nom_key) is not None), "—")
+    last_ba = next((fmt_left(r[bar_base_a_key]) for r in reversed(pts) if has_base_a_bar and r.get(bar_base_a_key) is not None), "—")
     last_br = next((fmt_left(r[bar_real_key]) for r in reversed(pts) if r.get(bar_real_key) is not None), "—")
     last_ln = next((fmt_right(r[line_nom_key]) for r in reversed(pts) if r.get(line_nom_key) is not None), "—")
+    last_la = next((fmt_right(r[line_base_a_key]) for r in reversed(pts) if has_base_a_line and r.get(line_base_a_key) is not None), "—")
     last_lr = next((fmt_right(r[line_real_key]) for r in reversed(pts) if r.get(line_real_key) is not None), "—")
+
+    if has_base_a_bar or has_base_a_line:
+        legend_svg = (
+            f'  <rect x="{PL}" y="25" width="9" height="9" fill="var(--azure)" fill-opacity="0.55" stroke="var(--azure)" stroke-width="0.6"/>'
+            f'  <text x="{PL + 13}" y="33" font-size="9.0" fill="var(--ink)">{esc(bar_nom_lbl)}: {esc(last_bn)}</text>'
+            f'  <rect x="{PL + 218}" y="25" width="9" height="9" fill="var(--gold)" fill-opacity="0.82"/>'
+            f'  <text x="{PL + 231}" y="33" font-size="9.0" fill="var(--ink)">{esc(bar_base_a_lbl)}: {esc(last_ba)}</text>'
+            f'  <rect x="{PL + 478}" y="25" width="9" height="9" fill="var(--red)" fill-opacity="0.84"/>'
+            f'  <text x="{PL + 491}" y="33" font-size="9.0" fill="var(--ink)">{esc(bar_real_lbl)}: {esc(last_br)}</text>'
+            f'  <line x1="{PL}" y1="47.5" x2="{PL + 16}" y2="47.5" stroke="var(--ink)" stroke-width="2.0"/>'
+            f'  <circle cx="{PL + 8}" cy="47.5" r="2.3" fill="var(--ink)"/>'
+            f'  <text x="{PL + 20}" y="51" font-size="9.0" fill="var(--ink)">{esc(line_nom_lbl)}: {esc(last_ln)}</text>'
+            f'  <line x1="{PL + 218}" y1="47.5" x2="{PL + 234}" y2="47.5" stroke="var(--gold)" stroke-width="2.0" stroke-dasharray="2 2"/>'
+            f'  <circle cx="{PL + 226}" cy="47.5" r="2.3" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.2"/>'
+            f'  <text x="{PL + 238}" y="51" font-size="9.0" fill="var(--gold)">{esc(line_base_a_lbl)}: {esc(last_la)}</text>'
+            f'  <line x1="{PL + 478}" y1="47.5" x2="{PL + 494}" y2="47.5" stroke="var(--up)" stroke-width="2.1" stroke-dasharray="4 2"/>'
+            f'  <circle cx="{PL + 486}" cy="47.5" r="2.4" fill="var(--surface)" stroke="var(--up)" stroke-width="1.3"/>'
+            f'  <text x="{PL + 498}" y="51" font-size="9.0" fill="var(--up)">{esc(line_real_lbl)}: {esc(last_lr)}</text>'
+        )
+    else:
+        legend_svg = (
+            f'  <rect x="{PL}" y="27" width="9" height="9" fill="var(--azure)" fill-opacity="0.55" stroke="var(--azure)" stroke-width="0.6"/>'
+            f'  <text x="{PL + 13}" y="35" font-size="9.2" fill="var(--ink)">{esc(bar_nom_lbl)} ({esc(last_bn)})</text>'
+            f'  <rect x="{PL + 178}" y="27" width="9" height="9" fill="var(--red)" fill-opacity="0.82"/>'
+            f'  <text x="{PL + 191}" y="35" font-size="9.2" fill="var(--ink)">{esc(bar_real_lbl)} ({esc(last_br)})</text>'
+            f'  <line x1="{PL + 372}" y1="31.5" x2="{PL + 390}" y2="31.5" stroke="var(--ink)" stroke-width="2.1"/>'
+            f'  <circle cx="{PL + 381}" cy="31.5" r="2.5" fill="var(--ink)"/>'
+            f'  <text x="{PL + 395}" y="35" font-size="9.2" fill="var(--ink)">{esc(line_nom_lbl)} ({esc(last_ln)})</text>'
+            f'  <line x1="{PL + 556}" y1="31.5" x2="{PL + 574}" y2="31.5" stroke="var(--up)" stroke-width="2.2" stroke-dasharray="4 2"/>'
+            f'  <circle cx="{PL + 565}" cy="31.5" r="2.6" fill="var(--surface)" stroke="var(--up)" stroke-width="1.3"/>'
+            f'  <text x="{PL + 579}" y="35" font-size="9.2" fill="var(--up)">{esc(line_real_lbl)} ({esc(last_lr)})</text>'
+        )
 
     return f"""<div class="chart-box">
 <svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(title)}">
-  <text x="{PL}" y="18" font-family="IM FELL English SC, serif" font-size="12.0" fill="var(--red)">{esc(title)}</text>
-  <rect x="{PL}" y="27" width="9" height="9" fill="var(--azure)" fill-opacity="0.55" stroke="var(--azure)" stroke-width="0.6"/>
-  <text x="{PL + 13}" y="35" font-size="9.2" fill="var(--ink)">{esc(bar_nom_lbl)} ({esc(last_bn)})</text>
-  <rect x="{PL + 178}" y="27" width="9" height="9" fill="var(--red)" fill-opacity="0.82"/>
-  <text x="{PL + 191}" y="35" font-size="9.2" fill="var(--ink)">{esc(bar_real_lbl)} ({esc(last_br)})</text>
-  <line x1="{PL + 372}" y1="31.5" x2="{PL + 390}" y2="31.5" stroke="var(--ink)" stroke-width="2.1"/>
-  <circle cx="{PL + 381}" cy="31.5" r="2.5" fill="var(--ink)"/>
-  <text x="{PL + 395}" y="35" font-size="9.2" fill="var(--ink)">{esc(line_nom_lbl)} ({esc(last_ln)})</text>
-  <line x1="{PL + 556}" y1="31.5" x2="{PL + 574}" y2="31.5" stroke="var(--up)" stroke-width="2.2" stroke-dasharray="4 2"/>
-  <circle cx="{PL + 565}" cy="31.5" r="2.6" fill="var(--surface)" stroke="var(--up)" stroke-width="1.3"/>
-  <text x="{PL + 579}" y="35" font-size="9.2" fill="var(--up)">{esc(line_real_lbl)} ({esc(last_lr)})</text>
+  <text x="{PL}" y="17" font-family="IM FELL English SC, serif" font-size="11.8" fill="var(--red)">{esc(title)}</text>
+{legend_svg}
   {art_band}
   {''.join(grid)}
   {l_zero_svg}

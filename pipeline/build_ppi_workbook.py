@@ -155,6 +155,17 @@ def build_ppi_workbook(
     q_hist_doc = json.loads(q_hist_path.read_text(encoding="utf-8")) if q_hist_path.exists() else {}
     q_hist_rows = q_hist_doc.get("quarterly") if isinstance(q_hist_doc, dict) else []
 
+    # Backfill missing quarterly EPS from net_income / shares_outstanding (e.g. Canadian TSX tickers)
+    sh_fb = _num(info.get("shares_outstanding"))
+    q_hist_enriched = []
+    for qr in (q_hist_rows or []):
+        rc = dict(qr)
+        if rc.get("eps_diluted") is None and rc.get("net_income") is not None:
+            sh_q = _num(rc.get("shares")) or sh_fb
+            if sh_q and sh_q > 0:
+                rc["eps_diluted"] = round(float(rc["net_income"]) / float(sh_q), 4)
+        q_hist_enriched.append(rc)
+
     financials = fin.get("financials") or {}
     defl_audit = compute_dual_deflator_audit(
         financials,
@@ -163,7 +174,7 @@ def build_ppi_workbook(
         cpi_monthly,
         ext_monthly,
         sub.get("key", "oil_ep"),
-        quarterly_history=q_hist_rows,
+        quarterly_history=q_hist_enriched,
     )
     q_rows = defl_audit.get("quarterly") or []
     ann_rows = defl_audit.get("annual") or []
@@ -200,7 +211,7 @@ def build_ppi_workbook(
         ("2. WHAT THIS WORKBOOK DOES", None),
         ("Purpose", f"Reconciles {company_name}'s quarterly (from Q1 2018 where reported) and annual Revenue, Operating Cash Flow (OCF), Free Cash Flow (FCF), and EPS against its business-model deflator ({ppi_sid}) and consumer purchasing power (CPIAUCSL) so nominal vs. inflation-adjusted figures can be lifted straight into Seeking Alpha articles."),
         ("Dual-Deflator Rule", f"Revenue is deflated by {ppi_sid} to isolate real physical volume/activity. Quarterly OCF & FCF are deflated under BOTH {ppi_sid} (real per-unit operating cash capture) AND CPIAUCSL (real shareholder purchasing power). EPS is deflated strictly by CPIAUCSL."),
-        ("Dual-Base Design", "Base A anchors constant dollars to the earliest quarter in the reconciliation window; Base B anchors constant dollars to the latest quarter. Ordinal rankings, YoY growth rates, and CV compression ratios are mathematically identical under both bases (proved on ANNUAL_DualBase)."),
+        ("Dual-Base Design", "Base A anchors constant dollars strictly to 1Q18 (2018Q1); Base B anchors constant dollars to the latest quarter release (e.g., 2026Q3 or 2026Q4). Every data point across the sheets reports all three sets: Nominal, 1Q18-Adjusted, and Latest-Q-Adjusted. Ordinal rankings, YoY growth rates, and CV compression ratios are mathematically identical under both bases (proved on ANNUAL_DualBase and WINDOW_STATS)."),
         ("3. DATA SOURCES & AUDIT RULES", None),
         ("Primary Financials", f"SEC EDGAR XBRL CompanyFacts (CIKs {', '.join(q_hist_doc.get('ciks') or [str(sec_xbrl.get('cik') or 'N/A')])}; YTD cash flows cleanly un-accumulated & Q4 derived from 10-K minus 9M) cross-checked against StockAnalysis / Fincept statements. Sources: {', '.join(q_hist_doc.get('sources') or ['SEC/Fincept'])}. Variances are logged on VERIFICATION_Log."),
         ("Deflator Series", f"{ppi_sid} ({sub.get('ppi_name')}) + CPIAUCSL (CPI-U All Urban Consumers), BLS Public API vintage {macro_vintage}."),
@@ -212,9 +223,10 @@ def build_ppi_workbook(
         ("RAW_Financials", "Raw as-reported Q1 2018+ quarterly Revenue, EPS, OCF, CapEx, FCF & 5-year annual capital allocation ($mm)."),
         ("RAW_PPI_Monthly", f"Monthly 2017–2026 observations for {ppi_sid}, CPIAUCSL" + (" & WPU0561 (Crude Petroleum PPI)." if is_refining else ".")),
         ("PPI_Quarterly", "Live AVERAGEIFS quarterly averages (2018Q1+), YoY changes, crack-margin proxy (if refining), and Base A / Base B deflator factors."),
-        ("DEFLATED_DualBase", "Main article-ready Q1 2018+ quarterly table: Nominal vs. Real Revenue (Base A & B), Real OCF (PPI & CPI), Real FCF (PPI & CPI), ordinal ranks, and CPI-deflated Real EPS."),
-        ("ANNUAL_DualBase", "Fiscal-year Nominal vs. Real rollup with Base-Invariance proof (=0.000)."),
-        ("WINDOW_STATS", "Live Min, Max, Max/Min, Mean, Stdev, CV Compression for BOTH Revenue AND Operating Cash Flow (OCF), plus Gold / ETF Ratio Scenario Matrices."),
+        ("DEFLATED_DualBase", f"Main article-ready Q1 2018+ quarterly table: three sets (Nominal, 1Q18-Adj, Latest-Q-Adj) for Revenue ({ppi_sid}), Diluted EPS (CPI), OCF ({ppi_sid} & CPI), and FCF ({ppi_sid} & CPI), plus ordinal ranks."),
+        ("ANNUAL_DualBase", "Fiscal-year three-basis rollup (Nominal, 1Q18-Adj, Latest-Q-Adj) for Revenue, EPS, OCF, and FCF with Base-Invariance proof (=0.0000)."),
+        ("CAPITAL_ALLOC_3Basis", "Quarterly & annual three-basis reconciliation (Nominal, 1Q18-Adj, Latest-Q-Adj) for Gross Profit, EBITDA, EBIT, Net Income, CapEx, Dividends, Buybacks, and Debt Repaid."),
+        ("WINDOW_STATS", "Live Min, Max, Max/Min, Mean, Stdev, CV Compression across all 16 three-basis series (Revenue, EPS, OCF, FCF), Dual-Base Invariance proof, plus Gold / ETF Ratio Scenario Matrices."),
     ]
     r_idx = 5
     for k, v in readme_rows:
@@ -302,13 +314,16 @@ def build_ppi_workbook(
     for i, qk in enumerate(all_qkeys):
         pq_row_map[qk] = pq_start + i
 
-    # Anchor Base A = earliest quarter present in company q_rows (fallback first quarter with PPI)
-    base_a_qk = q_rows[0]["qkey"] if q_rows else (all_qkeys[0] if all_qkeys else "")
-    base_b_qk = q_rows[-1]["qkey"] if q_rows else (all_qkeys[-1] if all_qkeys else "")
+    # Anchor Base A strictly to 2018Q1 (1Q18 constant dollars) and Base B to the latest released quarter with BLS data!
+    dstats_wb = defl_audit.get("stats") or {}
+    base_a_qk = "2018Q1" if "2018Q1" in pq_row_map else (dstats_wb.get("base_a_ppi_q") or (all_qkeys[0] if all_qkeys else ""))
+    base_b_qk = dstats_wb.get("base_ppi_q") or (q_rows[-1]["qkey"] if q_rows else (all_qkeys[-1] if all_qkeys else ""))
+    if base_b_qk not in pq_row_map and all_qkeys:
+        base_b_qk = all_qkeys[-1]
     base_a_row = pq_row_map.get(base_a_qk, pq_start)
     base_b_row = pq_row_map.get(base_b_qk, pq_start + max(0, len(all_qkeys) - 1))
 
-    # Update header labels with exact base quarters
+    # Update header labels with exact base quarters (1Q18 & Latest Quarter Release)
     ws_pq.cell(3, 6, f"PPI Factor\nBase A ({base_a_qk})")
     ws_pq.cell(3, 7, f"PPI Factor\nBase B ({base_b_qk})")
     ws_pq.cell(3, 8, f"CPI Factor\nBase A ({base_a_qk})")
@@ -508,9 +523,9 @@ def build_ppi_workbook(
     ws_vl.freeze_panes = "A4"
     _autofit(ws_vl)
 
-    # ── 6. DEFLATED_DualBase (Flagship Article Table) ────────────────────────
+    # ── 6. DEFLATED_DualBase (Flagship Article Table — 3 Sets for EVERY Data Point) ──
     ws_dd = wb.create_sheet("DEFLATED_DualBase")
-    ws_dd["A1"] = f"DERIVED — DUAL-DEFLATOR REAL RESULTS UNDER TWO BASE PERIODS ({company_name} · {tk_u})"
+    ws_dd["A1"] = f"DERIVED — THREE-BASIS RECONCILIATION: NOMINAL vs. {base_a_qk}-ADJUSTED vs. {base_b_qk}-ADJUSTED ({company_name} · {tk_u})"
     ws_dd["A1"].font = FONT_TITLE
     ws_dd["A2"] = f"Base A ({base_a_qk}) {ppi_sid}:"
     ws_dd["A2"].font = FONT_BOLD
@@ -520,25 +535,37 @@ def build_ppi_workbook(
     ws_dd["D2"].font = FONT_BOLD
     ws_dd["E2"] = f"=PPI_Quarterly!B{base_b_row}"
     ws_dd["E2"].number_format = "0.00"
-    ws_dd["G2"] = f"Rev -> {ppi_sid} | OCF & FCF -> {ppi_sid} & CPIAUCSL | EPS -> CPIAUCSL"
-    ws_dd["G2"].font = FONT_SUB
+    ws_dd["G2"] = f"Base A ({base_a_qk}) CPI:"
+    ws_dd["G2"].font = FONT_BOLD
+    ws_dd["H2"] = f"=PPI_Quarterly!C{base_a_row}"
+    ws_dd["H2"].number_format = "0.00"
+    ws_dd["J2"] = f"Base B ({base_b_qk}) CPI:"
+    ws_dd["J2"].font = FONT_BOLD
+    ws_dd["K2"] = f"=PPI_Quarterly!C{base_b_row}"
+    ws_dd["K2"].number_format = "0.00"
+    ws_dd["M2"] = f"Every metric reports 3 sets: Nominal | {base_a_qk}-Adj | {base_b_qk}-Adj"
+    ws_dd["M2"].font = FONT_SUB
 
     dd_hdrs = [
         "Period",
         "Nominal Rev\n($mm)",
-        "Nominal EPS\n($)",
-        f"REAL Rev\nBase A ({base_a_qk} $mm)",
-        f"REAL Rev\nBase B ({base_b_qk} $mm)",
+        f"REAL Rev ({ppi_sid})\n1Q18-Adj ({base_a_qk} $mm)",
+        f"REAL Rev ({ppi_sid})\nLatest-Adj ({base_b_qk} $mm)",
         "Nom Rev\nRank",
         "Real Rev\nRank",
-        f"REAL EPS (CPI)\nBase A ({base_a_qk} $)",
-        f"REAL EPS (CPI)\nBase B ({base_b_qk} $)",
+        "Nominal EPS\n($)",
+        f"REAL EPS (CPI)\n1Q18-Adj ({base_a_qk} $)",
+        f"REAL EPS (CPI)\nLatest-Adj ({base_b_qk} $)",
         "Nominal OCF\n($mm)",
-        f"REAL OCF ({ppi_sid})\nBase B ({base_b_qk} $mm)",
-        f"REAL OCF (CPI)\nBase B ({base_b_qk} $mm)",
+        f"REAL OCF ({ppi_sid})\n1Q18-Adj ({base_a_qk} $mm)",
+        f"REAL OCF ({ppi_sid})\nLatest-Adj ({base_b_qk} $mm)",
+        f"REAL OCF (CPI)\n1Q18-Adj ({base_a_qk} $mm)",
+        f"REAL OCF (CPI)\nLatest-Adj ({base_b_qk} $mm)",
         "Nominal FCF\n($mm)",
-        f"REAL FCF ({ppi_sid})\nBase B ({base_b_qk} $mm)",
-        f"REAL FCF (CPI)\nBase B ({base_b_qk} $mm)",
+        f"REAL FCF ({ppi_sid})\n1Q18-Adj ({base_a_qk} $mm)",
+        f"REAL FCF ({ppi_sid})\nLatest-Adj ({base_b_qk} $mm)",
+        f"REAL FCF (CPI)\n1Q18-Adj ({base_a_qk} $mm)",
+        f"REAL FCF (CPI)\nLatest-Adj ({base_b_qk} $mm)",
         "2020 Flag",
         "Source",
     ]
@@ -551,28 +578,41 @@ def build_ppi_workbook(
     for i, q in enumerate(q_rows):
         rr = dd_start + i
         rf_r = rf_start + i
+        ppi_fa = f"INDEX(PPI_Quarterly!$F${pq_start}:$F${pq_end},MATCH(A{rr},PPI_Quarterly!$A${pq_start}:$A${pq_end},0))"
+        ppi_fb = f"INDEX(PPI_Quarterly!$G${pq_start}:$G${pq_end},MATCH(A{rr},PPI_Quarterly!$A${pq_start}:$A${pq_end},0))"
+        cpi_fa = f"INDEX(PPI_Quarterly!$H${pq_start}:$H${pq_end},MATCH(A{rr},PPI_Quarterly!$A${pq_start}:$A${pq_end},0))"
+        cpi_fb = f"INDEX(PPI_Quarterly!$I${pq_start}:$I${pq_end},MATCH(A{rr},PPI_Quarterly!$A${pq_start}:$A${pq_end},0))"
+
         ws_dd.cell(rr, 1, f"=RAW_Financials!A{rf_r}").font = FONT_BOLD
+        # Revenue: Nominal (B), 1Q18-Adj (C), Latest-Adj (D), Nom Rank (E), Real Rank (F)
         ws_dd.cell(rr, 2, f"=RAW_Financials!E{rf_r}").number_format = "#,##0.0"
-        ws_dd.cell(rr, 3, f"=RAW_Financials!H{rf_r}").number_format = "$#,##0.00;($#,##0.00)"
-        ws_dd.cell(rr, 4, f'=IFERROR(B{rr}*INDEX(PPI_Quarterly!$F${pq_start}:$F${pq_end},MATCH(A{rr},PPI_Quarterly!$A${pq_start}:$A${pq_end},0)),"")').number_format = "#,##0.0"
-        ws_dd.cell(rr, 5, f'=IFERROR(B{rr}*INDEX(PPI_Quarterly!$G${pq_start}:$G${pq_end},MATCH(A{rr},PPI_Quarterly!$A${pq_start}:$A${pq_end},0)),"")').number_format = "#,##0.0"
-        ws_dd.cell(rr, 6, f'=IF(ISNUMBER(B{rr}),RANK(B{rr},$B${dd_start}:$B${dd_end}),"")').number_format = "0"
-        ws_dd.cell(rr, 7, f'=IF(ISNUMBER(E{rr}),RANK(E{rr},$E${dd_start}:$E${dd_end}),"")').number_format = "0"
-        ws_dd.cell(rr, 8, f'=IFERROR(C{rr}*INDEX(PPI_Quarterly!$H${pq_start}:$H${pq_end},MATCH(A{rr},PPI_Quarterly!$A${pq_start}:$A${pq_end},0)),"")').number_format = "$#,##0.00;($#,##0.00)"
-        ws_dd.cell(rr, 9, f'=IFERROR(C{rr}*INDEX(PPI_Quarterly!$I${pq_start}:$I${pq_end},MATCH(A{rr},PPI_Quarterly!$A${pq_start}:$A${pq_end},0)),"")').number_format = "$#,##0.00;($#,##0.00)"
+        ws_dd.cell(rr, 3, f'=IFERROR(B{rr}*{ppi_fa},"")').number_format = "#,##0.0"
+        ws_dd.cell(rr, 4, f'=IFERROR(B{rr}*{ppi_fb},"")').number_format = "#,##0.0"
+        ws_dd.cell(rr, 5, f'=IF(ISNUMBER(B{rr}),RANK(B{rr},$B${dd_start}:$B${dd_end}),"")').number_format = "0"
+        ws_dd.cell(rr, 6, f'=IF(ISNUMBER(D{rr}),RANK(D{rr},$D${dd_start}:$D${dd_end}),"")').number_format = "0"
+        # Diluted EPS: Nominal (G), 1Q18-Adj CPI (H), Latest-Adj CPI (I)
+        ws_dd.cell(rr, 7, f"=RAW_Financials!H{rf_r}").number_format = "$#,##0.00;($#,##0.00)"
+        ws_dd.cell(rr, 8, f'=IFERROR(G{rr}*{cpi_fa},"")').number_format = "$#,##0.00;($#,##0.00)"
+        ws_dd.cell(rr, 9, f'=IFERROR(G{rr}*{cpi_fb},"")').number_format = "$#,##0.00;($#,##0.00)"
+        # Operating Cash Flow: Nominal (J), 1Q18-Adj PPI (K), Latest-Adj PPI (L), 1Q18-Adj CPI (M), Latest-Adj CPI (N)
         ws_dd.cell(rr, 10, f"=RAW_Financials!I{rf_r}").number_format = "#,##0.0;(#,##0.0)"
-        ws_dd.cell(rr, 11, f'=IFERROR(J{rr}*INDEX(PPI_Quarterly!$G${pq_start}:$G${pq_end},MATCH(A{rr},PPI_Quarterly!$A${pq_start}:$A${pq_end},0)),"")').number_format = "#,##0.0;(#,##0.0)"
-        ws_dd.cell(rr, 12, f'=IFERROR(J{rr}*INDEX(PPI_Quarterly!$I${pq_start}:$I${pq_end},MATCH(A{rr},PPI_Quarterly!$A${pq_start}:$A${pq_end},0)),"")').number_format = "#,##0.0;(#,##0.0)"
-        ws_dd.cell(rr, 13, f"=RAW_Financials!K{rf_r}").number_format = "#,##0.0;(#,##0.0)"
-        ws_dd.cell(rr, 14, f'=IFERROR(M{rr}*INDEX(PPI_Quarterly!$G${pq_start}:$G${pq_end},MATCH(A{rr},PPI_Quarterly!$A${pq_start}:$A${pq_end},0)),"")').number_format = "#,##0.0;(#,##0.0)"
-        ws_dd.cell(rr, 15, f'=IFERROR(M{rr}*INDEX(PPI_Quarterly!$I${pq_start}:$I${pq_end},MATCH(A{rr},PPI_Quarterly!$A${pq_start}:$A${pq_end},0)),"")').number_format = "#,##0.0;(#,##0.0)"
-        ws_dd.cell(rr, 16, "2020 ARTIFACT" if q.get("is_2020_artifact") else "")
-        ws_dd.cell(rr, 17, f"=RAW_Financials!L{rf_r}")
+        ws_dd.cell(rr, 11, f'=IFERROR(J{rr}*{ppi_fa},"")').number_format = "#,##0.0;(#,##0.0)"
+        ws_dd.cell(rr, 12, f'=IFERROR(J{rr}*{ppi_fb},"")').number_format = "#,##0.0;(#,##0.0)"
+        ws_dd.cell(rr, 13, f'=IFERROR(J{rr}*{cpi_fa},"")').number_format = "#,##0.0;(#,##0.0)"
+        ws_dd.cell(rr, 14, f'=IFERROR(J{rr}*{cpi_fb},"")').number_format = "#,##0.0;(#,##0.0)"
+        # Free Cash Flow: Nominal (O), 1Q18-Adj PPI (P), Latest-Adj PPI (Q), 1Q18-Adj CPI (R), Latest-Adj CPI (S)
+        ws_dd.cell(rr, 15, f"=RAW_Financials!K{rf_r}").number_format = "#,##0.0;(#,##0.0)"
+        ws_dd.cell(rr, 16, f'=IFERROR(O{rr}*{ppi_fa},"")').number_format = "#,##0.0;(#,##0.0)"
+        ws_dd.cell(rr, 17, f'=IFERROR(O{rr}*{ppi_fb},"")').number_format = "#,##0.0;(#,##0.0)"
+        ws_dd.cell(rr, 18, f'=IFERROR(O{rr}*{cpi_fa},"")').number_format = "#,##0.0;(#,##0.0)"
+        ws_dd.cell(rr, 19, f'=IFERROR(O{rr}*{cpi_fb},"")').number_format = "#,##0.0;(#,##0.0)"
+        ws_dd.cell(rr, 20, "2020 ARTIFACT" if q.get("is_2020_artifact") else "")
+        ws_dd.cell(rr, 21, f"=RAW_Financials!L{rf_r}")
         for cc in range(1, len(dd_hdrs) + 1):
             cell = ws_dd.cell(rr, cc)
             cell.border = BORDER_CELL
             if cc > 1:
-                cell.font = FONT_BOLD if cc in (4, 5, 8, 9, 11, 12, 14, 15) else FONT_DATA
+                cell.font = FONT_BOLD if cc in (3, 4, 8, 9, 11, 12, 16, 17) else FONT_DATA
             if q.get("is_2020_artifact"):
                 cell.fill = WARN_FILL
             elif i % 2 == 1:
@@ -580,17 +620,29 @@ def build_ppi_workbook(
     ws_dd.freeze_panes = "A5"
     _autofit(ws_dd)
 
-    # ── 7. ANNUAL_DualBase (with Base-Invariance Proof) ──────────────────────
+    # ── 7. ANNUAL_DualBase (3 Sets for EVERY Annual Data Point + Base-Invariance Proof) ──
     ws_ad = wb.create_sheet("ANNUAL_DualBase")
-    ws_ad["A1"] = f"DERIVED — ANNUAL DUAL-DEFLATOR ROLLUP & BASE-INVARIANCE PROOF ({company_name} · {tk_u})"
+    ws_ad["A1"] = f"DERIVED — ANNUAL THREE-BASIS ROLLUP (NOMINAL · {base_a_qk}-ADJ · {base_b_qk}-ADJ) & BASE-INVARIANCE PROOF ({company_name} · {tk_u})"
     ws_ad["A1"].font = FONT_TITLE
     ad_hdrs = [
-        "Fiscal Year", "Nominal Rev\n($mm)", f"{ppi_sid}\n(Annual Avg)",
-        "REAL Rev\nBase A (Earliest FY)", "REAL Rev\nBase B (Latest FY)",
-        "Real Rev Index\nBase A (Latest=100)", "Real Rev Index\nBase B (Latest=100)",
+        "Fiscal Year",
+        "Nominal Rev\n($mm)",
+        f"{ppi_sid}\n(Annual Avg)",
+        f"REAL Rev\n1Q18-Adj ({base_a_qk} $mm)",
+        f"REAL Rev\nLatest-Adj ({base_b_qk} $mm)",
+        "Real Rev Index\n1Q18 (Latest=100)",
+        "Real Rev Index\nLatest (Latest=100)",
         "Base Invariance\n(A - B = 0)",
-        "Nominal EPS\n($)", "CPIAUCSL\n(Annual Avg)",
-        "REAL EPS (CPI)\nBase B (Latest FY $)",
+        "Nominal EPS\n($)",
+        "CPIAUCSL\n(Annual Avg)",
+        f"REAL EPS (CPI)\n1Q18-Adj ({base_a_qk} $)",
+        f"REAL EPS (CPI)\nLatest-Adj ({base_b_qk} $)",
+        "Nominal OCF\n($mm)",
+        f"REAL OCF ({ppi_sid})\n1Q18-Adj ({base_a_qk} $mm)",
+        f"REAL OCF ({ppi_sid})\nLatest-Adj ({base_b_qk} $mm)",
+        "Nominal FCF\n($mm)",
+        f"REAL FCF ({ppi_sid})\n1Q18-Adj ({base_a_qk} $mm)",
+        f"REAL FCF ({ppi_sid})\nLatest-Adj ({base_b_qk} $mm)",
     ]
     for c, h in enumerate(ad_hdrs, 1):
         ws_ad.cell(3, c, h)
@@ -604,78 +656,197 @@ def build_ppi_workbook(
         ws_ad.cell(rr, 1, f"FY{a.get('year')}").font = FONT_BOLD
         ws_ad.cell(rr, 2, round(a["revenue"] / 1e6, 2) if _num(a.get("revenue")) is not None else None).number_format = "#,##0.0"
         ws_ad.cell(rr, 3, round(a["ppi_avg"], 2) if _num(a.get("ppi_avg")) is not None else None).number_format = "0.00"
-        ws_ad.cell(rr, 4, f'=IFERROR(B{rr}*($C${ad_start}/C{rr}),"")').number_format = "#,##0.0"
-        ws_ad.cell(rr, 5, f'=IFERROR(B{rr}*($C${ad_end}/C{rr}),"")').number_format = "#,##0.0"
+        ws_ad.cell(rr, 4, f'=IFERROR(B{rr}*(PPI_Quarterly!$B${base_a_row}/C{rr}),"")').number_format = "#,##0.0"
+        ws_ad.cell(rr, 5, f'=IFERROR(B{rr}*(PPI_Quarterly!$B${base_b_row}/C{rr}),"")').number_format = "#,##0.0"
         ws_ad.cell(rr, 6, f'=IFERROR(D{rr}/$D${ad_end}*100,"")').number_format = "0.00"
         ws_ad.cell(rr, 7, f'=IFERROR(E{rr}/$E${ad_end}*100,"")').number_format = "0.00"
         ws_ad.cell(rr, 8, f'=IFERROR(F{rr}-G{rr},"")').number_format = "0.0000"
         ws_ad.cell(rr, 9, _num(a.get("eps_diluted"))).number_format = "$#,##0.00;($#,##0.00)"
         ws_ad.cell(rr, 10, round(a["cpi_avg"], 2) if _num(a.get("cpi_avg")) is not None else None).number_format = "0.00"
-        ws_ad.cell(rr, 11, f'=IFERROR(I{rr}*($J${ad_end}/J{rr}),"")').number_format = "$#,##0.00;($#,##0.00)"
+        ws_ad.cell(rr, 11, f'=IFERROR(I{rr}*(PPI_Quarterly!$C${base_a_row}/J{rr}),"")').number_format = "$#,##0.00;($#,##0.00)"
+        ws_ad.cell(rr, 12, f'=IFERROR(I{rr}*(PPI_Quarterly!$C${base_b_row}/J{rr}),"")').number_format = "$#,##0.00;($#,##0.00)"
+        ws_ad.cell(rr, 13, round(a["ocf"] / 1e6, 2) if _num(a.get("ocf")) is not None else None).number_format = "#,##0.0;(#,##0.0)"
+        ws_ad.cell(rr, 14, f'=IFERROR(M{rr}*(PPI_Quarterly!$B${base_a_row}/C{rr}),"")').number_format = "#,##0.0;(#,##0.0)"
+        ws_ad.cell(rr, 15, f'=IFERROR(M{rr}*(PPI_Quarterly!$B${base_b_row}/C{rr}),"")').number_format = "#,##0.0;(#,##0.0)"
+        ws_ad.cell(rr, 16, round(a["fcf"] / 1e6, 2) if _num(a.get("fcf")) is not None else None).number_format = "#,##0.0;(#,##0.0)"
+        ws_ad.cell(rr, 17, f'=IFERROR(P{rr}*(PPI_Quarterly!$B${base_a_row}/C{rr}),"")').number_format = "#,##0.0;(#,##0.0)"
+        ws_ad.cell(rr, 18, f'=IFERROR(P{rr}*(PPI_Quarterly!$B${base_b_row}/C{rr}),"")').number_format = "#,##0.0;(#,##0.0)"
         for cc in range(1, len(ad_hdrs) + 1):
             ws_ad.cell(rr, cc).border = BORDER_CELL
-            if cc in (2, 3, 9, 10):
+            if cc in (2, 3, 9, 10, 13, 16):
                 ws_ad.cell(rr, cc).font = FONT_INPUT
-            elif cc in (4, 5, 11):
+            elif cc in (4, 5, 11, 12, 14, 15, 17, 18):
                 ws_ad.cell(rr, cc).font = FONT_BOLD
             elif cc > 1:
                 ws_ad.cell(rr, cc).font = FONT_DATA
     ws_ad.freeze_panes = "A4"
     _autofit(ws_ad)
 
+    # ── 7B. CAPITAL_ALLOC_3Basis (Every Income & Capital Allocation Line in 3 Sets!) ──
+    ws_ca = wb.create_sheet("CAPITAL_ALLOC_3Basis")
+    ws_ca["A1"] = f"DERIVED — THREE-BASIS INCOME & CAPITAL ALLOCATION (NOMINAL · {base_a_qk}-ADJ · {base_b_qk}-ADJ) — {company_name} ({tk_u}) [$mm]"
+    ws_ca["A1"].font = FONT_TITLE
+    ws_ca["A2"] = f"Operating lines (Gross Profit, EBITDA, EBIT, CapEx) deflated by {ppi_sid}; Shareholder/Creditor lines (Net Income, Dividends, Buybacks, Debt Repaid) deflated by CPIAUCSL."
+    ws_ca["A2"].font = FONT_SUB
+
+    ca_metrics = [
+        ("Gross Profit", "gross_profit", "ppi"),
+        ("EBITDA", "ebitda", "ppi"),
+        ("EBIT", "ebit", "ppi"),
+        ("Net Income", "net_income", "cpi"),
+        ("CapEx", "capex", "ppi"),
+        ("Dividends [Eq]", "dividends_paid", "cpi"),
+        ("Buybacks [Eq]", "buybacks", "cpi"),
+        ("Debt Repaid [Cred]", "debt_repaid", "cpi"),
+    ]
+    ca_hdrs = ["Period", "Basis"]
+    for m_lbl, _, _ in ca_metrics:
+        ca_hdrs.extend([
+            f"{m_lbl}\nNominal ($mm)",
+            f"{m_lbl}\n1Q18-Adj ({base_a_qk})",
+            f"{m_lbl}\nLatest-Adj ({base_b_qk})",
+        ])
+    for c, h in enumerate(ca_hdrs, 1):
+        ws_ca.cell(4, c, h)
+    _style_header_row(ws_ca, 4, len(ca_hdrs))
+
+    ca_r = 5
+    # Recent standalone quarters (chronological)
+    for qy in reversed(q_cap):
+        qk = str(qy.get("qkey") or "")
+        if not qk:
+            continue
+        ppi_fa = f"INDEX(PPI_Quarterly!$F${pq_start}:$F${pq_end},MATCH(A{ca_r},PPI_Quarterly!$A${pq_start}:$A${pq_end},0))"
+        ppi_fb = f"INDEX(PPI_Quarterly!$G${pq_start}:$G${pq_end},MATCH(A{ca_r},PPI_Quarterly!$A${pq_start}:$A${pq_end},0))"
+        cpi_fa = f"INDEX(PPI_Quarterly!$H${pq_start}:$H${pq_end},MATCH(A{ca_r},PPI_Quarterly!$A${pq_start}:$A${pq_end},0))"
+        cpi_fb = f"INDEX(PPI_Quarterly!$I${pq_start}:$I${pq_end},MATCH(A{ca_r},PPI_Quarterly!$A${pq_start}:$A${pq_end},0))"
+        ws_ca.cell(ca_r, 1, qk).font = FONT_BOLD
+        ws_ca.cell(ca_r, 2, "Quarterly").font = FONT_DATA
+        col_i = 3
+        for _, m_key, kind in ca_metrics:
+            v_raw = _num(qy.get(m_key))
+            v_mm = round(v_raw / 1e6, 2) if v_raw is not None else None
+            nom_col = get_column_letter(col_i)
+            fa = ppi_fa if kind == "ppi" else cpi_fa
+            fb = ppi_fb if kind == "ppi" else cpi_fb
+            ws_ca.cell(ca_r, col_i, v_mm).number_format = "#,##0.0;(#,##0.0)"
+            ws_ca.cell(ca_r, col_i + 1, f'=IFERROR({nom_col}{ca_r}*{fa},"")').number_format = "#,##0.0;(#,##0.0)"
+            ws_ca.cell(ca_r, col_i + 2, f'=IFERROR({nom_col}{ca_r}*{fb},"")').number_format = "#,##0.0;(#,##0.0)"
+            ws_ca.cell(ca_r, col_i).font = FONT_INPUT
+            ws_ca.cell(ca_r, col_i + 1).font = FONT_BOLD
+            ws_ca.cell(ca_r, col_i + 2).font = FONT_BOLD
+            col_i += 3
+        for cc in range(1, len(ca_hdrs) + 1):
+            ws_ca.cell(ca_r, cc).border = BORDER_CELL
+            if ca_r % 2 == 0:
+                ws_ca.cell(ca_r, cc).fill = ZEBRA_FILL
+        ca_r += 1
+
+    # Annual Fiscal Years (referencing ANNUAL_DualBase annual avg PPI & CPI!)
+    ann_row_by_fy = {f"FY{a.get('year')}": ad_start + idx_a for idx_a, a in enumerate(ann_chron)}
+    for y in reversed(fy_cap):
+        fy_lbl = f"FY{y.get('year')}"
+        ad_r_ref = ann_row_by_fy.get(fy_lbl)
+        ws_ca.cell(ca_r, 1, fy_lbl).font = FONT_BOLD
+        ws_ca.cell(ca_r, 2, "Annual").font = FONT_DATA
+        col_i = 3
+        for _, m_key, kind in ca_metrics:
+            v_raw = _num(y.get(m_key))
+            v_mm = round(v_raw / 1e6, 2) if v_raw is not None else None
+            nom_col = get_column_letter(col_i)
+            ws_ca.cell(ca_r, col_i, v_mm).number_format = "#,##0.0;(#,##0.0)"
+            if ad_r_ref:
+                if kind == "ppi":
+                    ws_ca.cell(ca_r, col_i + 1, f'=IFERROR({nom_col}{ca_r}*(PPI_Quarterly!$B${base_a_row}/ANNUAL_DualBase!$C${ad_r_ref}),"")').number_format = "#,##0.0;(#,##0.0)"
+                    ws_ca.cell(ca_r, col_i + 2, f'=IFERROR({nom_col}{ca_r}*(PPI_Quarterly!$B${base_b_row}/ANNUAL_DualBase!$C${ad_r_ref}),"")').number_format = "#,##0.0;(#,##0.0)"
+                else:
+                    ws_ca.cell(ca_r, col_i + 1, f'=IFERROR({nom_col}{ca_r}*(PPI_Quarterly!$C${base_a_row}/ANNUAL_DualBase!$J${ad_r_ref}),"")').number_format = "#,##0.0;(#,##0.0)"
+                    ws_ca.cell(ca_r, col_i + 2, f'=IFERROR({nom_col}{ca_r}*(PPI_Quarterly!$C${base_b_row}/ANNUAL_DualBase!$J${ad_r_ref}),"")').number_format = "#,##0.0;(#,##0.0)"
+            ws_ca.cell(ca_r, col_i).font = FONT_INPUT
+            ws_ca.cell(ca_r, col_i + 1).font = FONT_BOLD
+            ws_ca.cell(ca_r, col_i + 2).font = FONT_BOLD
+            col_i += 3
+        for cc in range(1, len(ca_hdrs) + 1):
+            ws_ca.cell(ca_r, cc).border = BORDER_CELL
+            ws_ca.cell(ca_r, cc).fill = SUBHDR_FILL
+        ca_r += 1
+
+    ws_ca.freeze_panes = "C5"
+    _autofit(ws_ca)
+
     # ── 8. WINDOW_STATS (+ Dynamic Gold & ETF Ratio Scenario Matrices) ───────
     ws_ws = wb.create_sheet("WINDOW_STATS")
-    ws_ws["A1"] = f"WINDOW STATISTICS & RATIO SCENARIO MATRICES — {company_name} ({tk_u})"
+    ws_ws["A1"] = f"WINDOW STATISTICS (NOMINAL · {base_a_qk}-ADJ · {base_b_qk}-ADJ) & RATIO SCENARIO MATRICES — {company_name} ({tk_u})"
     ws_ws["A1"].font = FONT_TITLE
-    ws_ws["A2"] = f"Live formulas over DEFLATED_DualBase rows {dd_start}:{dd_end} ({len(q_rows)} quarters)."
+    ws_ws["A2"] = f"Live formulas over DEFLATED_DualBase rows {dd_start}:{dd_end} ({len(q_rows)} quarters) covering all 3 bases for every series."
     ws_ws["A2"].font = FONT_SUB
 
-    ws_hdrs = ["Series", "Col", "n", "Min ($mm)", "Max ($mm)", "Max / Min", "Mean ($mm)", "Std Dev (Sample)", "Coeff. of Variation"]
+    ws_hdrs = ["Series", "Col", "n", "Min", "Max", "Max / Min", "Mean", "Std Dev (Sample)", "Coeff. of Variation"]
     for c, h in enumerate(ws_hdrs, 1):
         ws_ws.cell(4, c, h)
     _style_header_row(ws_ws, 4, len(ws_hdrs))
 
     stat_defs = [
-        ("Nominal Revenue ($mm)", "B"),
-        (f"REAL Revenue — Base A ({base_a_qk} $mm)", "D"),
-        (f"REAL Revenue — Base B ({base_b_qk} $mm)", "E"),
-        ("Nominal Operating Cash Flow ($mm)", "J"),
-        (f"REAL OCF ({ppi_sid}) — Base B ({base_b_qk} $mm)", "K"),
-        (f"REAL OCF (CPIAUCSL) — Base B ({base_b_qk} $mm)", "L"),
-        ("Nominal Free Cash Flow ($mm)", "M"),
-        (f"REAL FCF ({ppi_sid}) — Base B ({base_b_qk} $mm)", "N"),
+        ("Nominal Revenue ($mm)", "B", "#,##0.0;(#,##0.0)"),
+        (f"REAL Revenue ({ppi_sid}) — 1Q18-Adj ({base_a_qk} $mm)", "C", "#,##0.0;(#,##0.0)"),
+        (f"REAL Revenue ({ppi_sid}) — Latest-Adj ({base_b_qk} $mm)", "D", "#,##0.0;(#,##0.0)"),
+        ("Nominal Diluted EPS ($)", "G", "$#,##0.00;($#,##0.00)"),
+        (f"REAL Diluted EPS (CPI) — 1Q18-Adj ({base_a_qk} $)", "H", "$#,##0.00;($#,##0.00)"),
+        (f"REAL Diluted EPS (CPI) — Latest-Adj ({base_b_qk} $)", "I", "$#,##0.00;($#,##0.00)"),
+        ("Nominal Operating Cash Flow ($mm)", "J", "#,##0.0;(#,##0.0)"),
+        (f"REAL OCF ({ppi_sid}) — 1Q18-Adj ({base_a_qk} $mm)", "K", "#,##0.0;(#,##0.0)"),
+        (f"REAL OCF ({ppi_sid}) — Latest-Adj ({base_b_qk} $mm)", "L", "#,##0.0;(#,##0.0)"),
+        (f"REAL OCF (CPIAUCSL) — 1Q18-Adj ({base_a_qk} $mm)", "M", "#,##0.0;(#,##0.0)"),
+        (f"REAL OCF (CPIAUCSL) — Latest-Adj ({base_b_qk} $mm)", "N", "#,##0.0;(#,##0.0)"),
+        ("Nominal Free Cash Flow ($mm)", "O", "#,##0.0;(#,##0.0)"),
+        (f"REAL FCF ({ppi_sid}) — 1Q18-Adj ({base_a_qk} $mm)", "P", "#,##0.0;(#,##0.0)"),
+        (f"REAL FCF ({ppi_sid}) — Latest-Adj ({base_b_qk} $mm)", "Q", "#,##0.0;(#,##0.0)"),
+        (f"REAL FCF (CPIAUCSL) — 1Q18-Adj ({base_a_qk} $mm)", "R", "#,##0.0;(#,##0.0)"),
+        (f"REAL FCF (CPIAUCSL) — Latest-Adj ({base_b_qk} $mm)", "S", "#,##0.0;(#,##0.0)"),
     ]
-    for idx, (lbl, col_l) in enumerate(stat_defs):
+    for idx, (lbl, col_l, nfmt) in enumerate(stat_defs):
         rr = 5 + idx
         rng = f"DEFLATED_DualBase!{col_l}{dd_start}:{col_l}{dd_end}"
         ws_ws.cell(rr, 1, lbl).font = FONT_BOLD
         ws_ws.cell(rr, 2, col_l).alignment = Alignment(horizontal="center")
         ws_ws.cell(rr, 3, f"=COUNT({rng})").number_format = "0"
-        ws_ws.cell(rr, 4, f"=IFERROR(MIN({rng}),\"\")").number_format = "#,##0.0;(#,##0.0)"
-        ws_ws.cell(rr, 5, f"=IFERROR(MAX({rng}),\"\")").number_format = "#,##0.0;(#,##0.0)"
-        ws_ws.cell(rr, 6, f'=IFERROR(IF(D{rr}>0,E{rr}/D{rr},""),"")').number_format = "0.00\"x\""
-        ws_ws.cell(rr, 7, f"=IFERROR(AVERAGE({rng}),\"\")").number_format = "#,##0.0;(#,##0.0)"
-        ws_ws.cell(rr, 8, f"=IFERROR(STDEV.S({rng}),\"\")").number_format = "#,##0.0"
+        ws_ws.cell(rr, 4, f'=IFERROR(MIN({rng}),"")').number_format = nfmt
+        ws_ws.cell(rr, 5, f'=IFERROR(MAX({rng}),"")').number_format = nfmt
+        ws_ws.cell(rr, 6, f'=IFERROR(IF(D{rr}>0,E{rr}/D{rr},""),"")').number_format = '0.00"x"'
+        ws_ws.cell(rr, 7, f'=IFERROR(AVERAGE({rng}),"")').number_format = nfmt
+        ws_ws.cell(rr, 8, f'=IFERROR(STDEV.S({rng}),"")').number_format = nfmt
         ws_ws.cell(rr, 9, f'=IFERROR(H{rr}/ABS(G{rr}),"")').number_format = "0.000"
         for cc in range(1, 10):
             ws_ws.cell(rr, cc).border = BORDER_CELL
             if cc > 1:
                 ws_ws.cell(rr, cc).font = FONT_DATA
 
-    ws_ws.cell(14, 1, "Revenue CV Volatility Compression Ratio (Nominal CV / Real PPI CV)").font = FONT_BOLD
-    ws_ws.cell(14, 2, '=IFERROR(I5/I7,"")').number_format = '0.00"x"'
-    ws_ws.cell(14, 2).font = FONT_BOLD
-    ws_ws.cell(14, 2).fill = HIGHLIGHT_FILL
-    ws_ws.cell(14, 1).fill = HIGHLIGHT_FILL
+    ws_ws.cell(22, 1, f"Revenue CV Volatility Compression — {base_a_qk} Base (Nominal CV / 1Q18 Real CV)").font = FONT_BOLD
+    ws_ws.cell(22, 2, '=IFERROR(I5/I6,"")').number_format = '0.00"x"'
+    ws_ws.cell(22, 2).font = FONT_BOLD
+    ws_ws.cell(22, 2).fill = HIGHLIGHT_FILL
+    ws_ws.cell(22, 1).fill = HIGHLIGHT_FILL
 
-    ws_ws.cell(15, 1, "OCF CV Volatility Compression Ratio (Nominal OCF CV / Real PPI OCF CV)").font = FONT_BOLD
-    ws_ws.cell(15, 2, '=IFERROR(I8/I9,"")').number_format = '0.00"x"'
-    ws_ws.cell(15, 2).font = FONT_BOLD
-    ws_ws.cell(15, 2).fill = HIGHLIGHT_FILL
-    ws_ws.cell(15, 1).fill = HIGHLIGHT_FILL
+    ws_ws.cell(23, 1, f"Revenue CV Volatility Compression — {base_b_qk} Base (Nominal CV / Latest Real CV)").font = FONT_BOLD
+    ws_ws.cell(23, 2, '=IFERROR(I5/I7,"")').number_format = '0.00"x"'
+    ws_ws.cell(23, 2).font = FONT_BOLD
+    ws_ws.cell(23, 2).fill = HIGHLIGHT_FILL
+    ws_ws.cell(23, 1).fill = HIGHLIGHT_FILL
+
+    ws_ws.cell(24, 1, f"Dual-Base Invariance Proof (1Q18 Real CV minus {base_b_qk} Real CV = 0.0000)").font = FONT_BOLD
+    ws_ws.cell(24, 2, '=IFERROR(I6-I7,"")').number_format = "0.0000"
+    ws_ws.cell(24, 2).font = FONT_BOLD
+    ws_ws.cell(24, 2).fill = OK_FILL
+    ws_ws.cell(24, 1).fill = OK_FILL
+
+    ws_ws.cell(25, 1, "OCF CV Volatility Compression Ratio (Nominal OCF CV / Real PPI OCF CV)").font = FONT_BOLD
+    ws_ws.cell(25, 2, '=IFERROR(I11/I13,"")').number_format = '0.00"x"'
+    ws_ws.cell(25, 2).font = FONT_BOLD
+    ws_ws.cell(25, 2).fill = HIGHLIGHT_FILL
+    ws_ws.cell(25, 1).fill = HIGHLIGHT_FILL
 
     # Append live Gold & ETF Ratio Scenario Matrices (from summary_doc)
-    cur_r = 18
+    cur_r = 28
     har = summary_doc.get("hard_asset_and_ratios") or {}
     for m_key, m_title in [
         ("gold_scenario_matrix", f"{tk_u} / GOLD RATIO SCENARIO MATRIX (Below-500 · Nearest-100 · Spot · Above-500)"),

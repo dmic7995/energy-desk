@@ -1544,8 +1544,9 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     if defl_audit.get("ok") and defl_audit.get("quarterly"):
         q_all = defl_audit["quarterly"]
         q_rows = q_all
-        base_ppi_q = dstats.get("base_ppi_q") or "Latest"
-        base_cpi_q = dstats.get("base_cpi_q") or "Latest"
+        base_a_q = dstats.get("base_a_ppi_q") or "2018Q1"
+        base_ppi_q = dstats.get("base_ppi_q") or q_all[-1]["qkey"]
+        base_cpi_q = dstats.get("base_cpi_q") or q_all[-1]["qkey"]
         is_ref = sub.get("key") == "refining"
         crack_th = '<th class="num">Crack Proxy</th>' if is_ref else ""
 
@@ -1562,9 +1563,12 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         cov_span = q_hist_doc.get("coverage_note") or f"{q_all[0]['qkey']}–{q_all[-1]['qkey']} ({len(q_all)} quarters)"
         defl_audit_card = (
             f'<div class="optio">'
-            f'<h3>Business-Model Deflator Selection &amp; Cash-Flow Basis Audit — {esc(tk_u)}</h3>'
+            f'<h3>Business-Model Deflator Selection &amp; Dual-Anchor Audit — {esc(tk_u)}</h3>'
             f'<p><strong>Deflator Applied:</strong> <code>{esc(ppi_sid)}</code> — {esc(sub.get("ppi_name"))} '
             f'<span class="tk">[{esc(sub.get("deflator_type") or "BLS PPI")}]</span>{comp_html}</p>'
+            f'<p><strong>Two Constant-Dollar Adjustment Dates (Three Distinct Results):</strong> Every Revenue, EPS, OCF, and FCF observation is reported in '
+            f'<strong>(1) Nominal As-Reported Dollars</strong>, <strong>(2) Constant {esc(base_a_q)} (1Q18) Dollars</strong>, and '
+            f'<strong>(3) Constant {esc(base_ppi_q)} (Latest Release) Dollars</strong>.</p>'
             f'<p><strong>Why This Deflator Fits {esc(company_name)}:</strong> {esc(sub.get("deflator_rationale") or "")}</p>'
             f'<p><strong>Quarterly Cash-Flow Basis Check (Before Applying to OCF &amp; FCF):</strong> {esc(sub.get("cash_flow_basis_check") or "")}</p>'
             f'<p class="cap"><strong>Quarterly Data Window:</strong> {esc(cov_span)} · '
@@ -1572,6 +1576,69 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             f'Operating Cash Flow (OCF) quarters: <strong>{dstats.get("n_ocf_ranked", 0)}</strong> · '
             f'Free Cash Flow (FCF) quarters: <strong>{dstats.get("n_fcf_valid", 0)}</strong> · BLS vintage {esc(macro_vintage)}.</p>'
             f'</div>'
+        )
+
+        # Prominent Three-Basis Comparison Matrix: Latest Release + Prior Quarter + Multi-Year Window Mean
+        q_snap = next((q for q in reversed(q_all) if q.get("rev_best") is not None or q.get("eps_best") is not None), q_all[-1])
+        q_prev_snap = next((q for q in reversed(q_all) if q["qkey"] < q_snap["qkey"] and (q.get("rev_best") is not None or q.get("eps_best") is not None)), None)
+        def _mean_col(key_c: str) -> Optional[float]:
+            vals_c = [float(r[key_c]) for r in q_all if r.get(key_c) is not None]
+            return (sum(vals_c) / len(vals_c)) if vals_c else None
+
+        prev_rev_row = (
+            f'<tr><td>Prior Quarter Revenue ({esc(q_prev_snap["qkey"])})</td><td><code>{esc(ppi_sid)}</code></td>'
+            f'<td class="num">{fmt_big_usd(q_prev_snap.get("rev_best"))}</td>'
+            f'<td class="num">{fmt_big_usd(q_prev_snap.get("real_rev_2018q1"))}</td>'
+            f'<td class="num">{fmt_big_usd(q_prev_snap.get("real_rev"))}</td></tr>'
+            f'<tr><td>Prior Quarter Diluted EPS ({esc(q_prev_snap["qkey"])})</td><td><code>CPIAUCSL</code></td>'
+            f'<td class="num">{fmt_money(q_prev_snap.get("eps_best"))}</td>'
+            f'<td class="num">{fmt_money(q_prev_snap.get("real_eps_cpi_2018q1"))}</td>'
+            f'<td class="num">{fmt_money(q_prev_snap.get("real_eps_cpi"))}</td></tr>'
+        ) if q_prev_snap else ""
+
+        three_basis_html = (
+            f'<h3>Three-Basis Inflation Reconciliation — Nominal vs. {esc(base_a_q)} (1Q18) vs. {esc(base_ppi_q)} (Latest Release)</h3>'
+            f'<div class="bm-table-wrap"><table><thead><tr>'
+            f'<th>Metric &amp; Period</th><th>Deflator Basis</th>'
+            f'<th class="num">(1) Nominal As-Reported</th>'
+            f'<th class="num">(2) 1Q18-Adjusted ({esc(base_a_q)} $)</th>'
+            f'<th class="num">(3) Latest-Q-Adjusted ({esc(base_ppi_q)} $)</th>'
+            f'</tr></thead><tbody>'
+            f'<tr class="subject-row"><td><strong>Latest Quarter Revenue ({esc(q_snap["qkey"])})</strong></td><td><code>{esc(ppi_sid)}</code></td>'
+            f'<td class="num">{fmt_big_usd(q_snap.get("rev_best"))}</td>'
+            f'<td class="num"><strong>{fmt_big_usd(q_snap.get("real_rev_2018q1"))}</strong></td>'
+            f'<td class="num"><strong>{fmt_big_usd(q_snap.get("real_rev"))}</strong></td></tr>'
+            f'<tr class="subject-row"><td><strong>Latest Quarter Diluted EPS ({esc(q_snap["qkey"])})</strong></td><td><code>CPIAUCSL</code></td>'
+            f'<td class="num">{fmt_money(q_snap.get("eps_best"))}</td>'
+            f'<td class="num"><strong>{fmt_money(q_snap.get("real_eps_cpi_2018q1"))}</strong></td>'
+            f'<td class="num"><strong>{fmt_money(q_snap.get("real_eps_cpi"))}</strong></td></tr>'
+            f'{prev_rev_row}'
+            f'<tr class="median-row"><td><strong>Window Mean Quarterly Revenue ({esc(q_all[0]["qkey"])}–{esc(q_all[-1]["qkey"])})</strong></td><td><code>{esc(ppi_sid)}</code></td>'
+            f'<td class="num">{fmt_big_usd(_mean_col("rev_best"))}</td>'
+            f'<td class="num"><strong>{fmt_big_usd(_mean_col("real_rev_2018q1"))}</strong></td>'
+            f'<td class="num"><strong>{fmt_big_usd(_mean_col("real_rev"))}</strong></td></tr>'
+            f'<tr class="median-row"><td><strong>Window Mean Quarterly Diluted EPS ({esc(q_all[0]["qkey"])}–{esc(q_all[-1]["qkey"])})</strong></td><td><code>CPIAUCSL</code></td>'
+            f'<td class="num">{fmt_money(_mean_col("eps_best"))}</td>'
+            f'<td class="num"><strong>{fmt_money(_mean_col("real_eps_cpi_2018q1"))}</strong></td>'
+            f'<td class="num"><strong>{fmt_money(_mean_col("real_eps_cpi"))}</strong></td></tr>'
+            f'<tr><td>Latest Operating Cash Flow — PPI ({esc(q_snap["qkey"])})</td><td><code>{esc(ppi_sid)}</code></td>'
+            f'<td class="num">{fmt_big_usd(q_snap.get("ocf_best"))}</td>'
+            f'<td class="num">{fmt_big_usd(q_snap.get("real_ocf_ppi_2018q1"))}</td>'
+            f'<td class="num">{fmt_big_usd(q_snap.get("real_ocf_ppi"))}</td></tr>'
+            f'<tr><td>Latest Operating Cash Flow — CPI ({esc(q_snap["qkey"])})</td><td><code>CPIAUCSL</code></td>'
+            f'<td class="num">{fmt_big_usd(q_snap.get("ocf_best"))}</td>'
+            f'<td class="num">{fmt_big_usd(q_snap.get("real_ocf_cpi_2018q1"))}</td>'
+            f'<td class="num">{fmt_big_usd(q_snap.get("real_ocf_cpi"))}</td></tr>'
+            f'<tr><td>Latest Free Cash Flow — PPI ({esc(q_snap["qkey"])})</td><td><code>{esc(ppi_sid)}</code></td>'
+            f'<td class="num">{fmt_big_usd(q_snap.get("fcf_best"))}</td>'
+            f'<td class="num">{fmt_big_usd(q_snap.get("real_fcf_ppi_2018q1"))}</td>'
+            f'<td class="num">{fmt_big_usd(q_snap.get("real_fcf_ppi"))}</td></tr>'
+            f'<tr><td>Latest Free Cash Flow — CPI ({esc(q_snap["qkey"])})</td><td><code>CPIAUCSL</code></td>'
+            f'<td class="num">{fmt_big_usd(q_snap.get("fcf_best"))}</td>'
+            f'<td class="num">{fmt_big_usd(q_snap.get("real_fcf_cpi_2018q1"))}</td>'
+            f'<td class="num">{fmt_big_usd(q_snap.get("real_fcf_cpi"))}</td></tr>'
+            f'</tbody></table></div>'
+            f'<p class="cap"><b>Base-Invariance Note:</b> In the anchor quarter itself ({esc(base_ppi_q)}), the latest-quarter constant-dollar factor is exactly 1.0000 (so Nominal equals {esc(base_ppi_q)} $), whereas across every earlier quarter and multi-year mean all three bases produce distinct constant-dollar figures. Scaling between {esc(base_a_q)} (1Q18) and {esc(base_ppi_q)} applies a fixed ratio ({esc(ppi_sid)} {fmt_num(dstats.get("base_a_ppi"), 2)} vs. {fmt_num(dstats.get("base_b_ppi"), 2)}; CPIAUCSL {fmt_num(dstats.get("base_a_cpi"), 2)} vs. {fmt_num(dstats.get("base_b_cpi"), 2)}), leaving ordinal rankings, YoY growth rates, and CV compression ratios mathematically identical.</p>'
         )
 
         t_qrows = []
@@ -1582,14 +1649,18 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             t_qrows.append(
                 f'<tr><td>{esc(r["qkey"])}{flag_20}</td>'
                 f'<td class="num">{fmt_big_usd(r.get("rev_best"))}</td>'
+                f'<td class="num">{fmt_big_usd(r.get("real_rev_2018q1"))}</td>'
                 f'<td class="num"><strong>{fmt_big_usd(r.get("real_rev"))}</strong></td>'
                 f'<td class="num">{rk_txt}</td>'
+                f'<td class="num">{fmt_money(r.get("eps_best"))}</td>'
+                f'<td class="num">{fmt_money(r.get("real_eps_cpi_2018q1"))}</td>'
+                f'<td class="num"><strong>{fmt_money(r.get("real_eps_cpi"))}</strong></td>'
                 f'<td class="num">{fmt_big_usd(r.get("ocf_best"))}</td>'
+                f'<td class="num">{fmt_big_usd(r.get("real_ocf_ppi_2018q1"))}</td>'
                 f'<td class="num"><strong>{fmt_big_usd(r.get("real_ocf_ppi"))}</strong></td>'
-                f'<td class="num">{fmt_big_usd(r.get("real_ocf_cpi"))}</td>'
                 f'<td class="num">{fmt_big_usd(r.get("fcf_best"))}</td>'
+                f'<td class="num">{fmt_big_usd(r.get("real_fcf_ppi_2018q1"))}</td>'
                 f'<td class="num"><strong>{fmt_big_usd(r.get("real_fcf_ppi"))}</strong></td>'
-                f'<td class="num">{fmt_money(r.get("real_eps_cpi"))}</td>'
                 f'{crack_td}'
                 f'<td><span class="muted">{esc(r.get("ocf_source") or r.get("rev_source", "—"))}</span></td></tr>'
             )
@@ -1602,20 +1673,20 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
                 f'<strong>Revenue Volatility Compression ({dstats["n_ranked"]} Qtrs, {q_all[0]["qkey"]}–{q_all[-1]["qkey"]}):</strong> '
                 f'Nominal Rev CV = <strong>{dstats["cv_nominal"]:.3f}</strong>{mm_nom} vs. '
                 f'<code>{esc(ppi_sid)}</code>-deflated Real Rev CV = <strong>{dstats["cv_real"]:.3f}</strong>{mm_real} '
-                f'(<strong>{dstats["cv_ratio"]:.2f}×</strong> compression).'
+                f'(<strong>{dstats["cv_ratio"]:.2f}×</strong> compression — identical in both {esc(base_a_q)} and {esc(base_ppi_q)} constant dollars).'
             )
         if dstats.get("ocf_cv_ratio_ppi") and dstats.get("ocf_cv_nominal") is not None and dstats.get("ocf_cv_real_ppi") is not None:
             cv_parts.append(
                 f'<strong>Operating Cash Flow Compression ({dstats["n_ocf_ranked"]} Qtrs):</strong> '
                 f'Nominal OCF CV = <strong>{dstats["ocf_cv_nominal"]:.3f}</strong> vs. '
                 f'Real OCF (<code>{esc(ppi_sid)}</code>) CV = <strong>{dstats["ocf_cv_real_ppi"]:.3f}</strong> '
-                f'(<strong>{dstats["ocf_cv_ratio_ppi"]:.2f}×</strong> compression; avg real OCF = <strong>{fmt_big_usd(dstats.get("ocf_mean_real_ppi"))}</strong>/qtr).'
+                f'(<strong>{dstats["ocf_cv_ratio_ppi"]:.2f}×</strong> compression; avg real OCF = <strong>{fmt_big_usd(dstats.get("ocf_mean_real_ppi"))}</strong>/qtr in {esc(base_ppi_q)} $).'
             )
         cv_box = f'<div class="exemplum">{"<br>".join(cv_parts)}</div>' if cv_parts else ""
 
-        # Combined Financial Combo Chart: Grouped Bars (Nominal & Real Revenue) + Dual Lines (Nominal & Real EPS)
+        # Combined Financial Combo Chart: 3 Grouped Revenue Bars (Nom | 1Q18 | Latest-Q) + 3 Overlaid EPS Lines (Nom | 1Q18 | Latest-Q)
         defl_combo_rev_eps = mc.svg_combo_bars_and_lines(
-            f"{tk_u} Quarterly Revenue (Bars) & Diluted EPS (Lines): Nominal vs. Deflated Real ({q_all[0]['qkey']}–{q_all[-1]['qkey']})",
+            f"{tk_u} Quarterly Revenue (Bars) & Diluted EPS (Lines): Nominal vs. {base_a_q} vs. {base_ppi_q} Real ({q_all[0]['qkey']}–{q_all[-1]['qkey']})",
             q_all,
             "rev_best",
             "real_rev",
@@ -1624,13 +1695,17 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             fmt_big_usd,
             fmt_money,
             bar_nom_lbl="Nom Rev",
-            bar_real_lbl=f"Real Rev ({ppi_sid})",
+            bar_base_a_lbl=f"Real Rev ({base_a_q} $)",
+            bar_real_lbl=f"Real Rev ({base_ppi_q} $)",
             line_nom_lbl="Nom EPS",
-            line_real_lbl="Real EPS (CPI)",
+            line_base_a_lbl=f"Real EPS ({base_a_q} CPI)",
+            line_real_lbl=f"Real EPS ({base_cpi_q} CPI)",
+            bar_base_a_key="real_rev_2018q1",
+            line_base_a_key="real_eps_cpi_2018q1",
         )
-        # Matching Cash-Flow Combo Chart: Grouped Bars (Nominal & Real OCF) + Dual Lines (Nominal & Real FCF)
+        # Matching Cash-Flow Combo Chart: 3 Grouped OCF Bars + 3 Overlaid FCF Lines (Nom | 1Q18 | Latest-Q)
         defl_combo_ocf_fcf = mc.svg_combo_bars_and_lines(
-            f"{tk_u} Quarterly Operating Cash Flow (Bars) & Free Cash Flow (Lines): Nominal vs. {ppi_sid}-Deflated Real ({q_all[0]['qkey']}–{q_all[-1]['qkey']})",
+            f"{tk_u} Quarterly OCF (Bars) & FCF (Lines): Nominal vs. {base_a_q} vs. {base_ppi_q} {ppi_sid}-Deflated ({q_all[0]['qkey']}–{q_all[-1]['qkey']})",
             q_all,
             "ocf_best",
             "real_ocf_ppi",
@@ -1639,13 +1714,17 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             fmt_big_usd,
             fmt_big_usd,
             bar_nom_lbl="Nom OCF",
-            bar_real_lbl=f"Real OCF ({ppi_sid})",
+            bar_base_a_lbl=f"Real OCF ({base_a_q} $)",
+            bar_real_lbl=f"Real OCF ({base_ppi_q} $)",
             line_nom_lbl="Nom FCF",
-            line_real_lbl=f"Real FCF ({ppi_sid})",
+            line_base_a_lbl=f"Real FCF ({base_a_q} $)",
+            line_real_lbl=f"Real FCF ({base_ppi_q} $)",
+            bar_base_a_key="real_ocf_ppi_2018q1",
+            line_base_a_key="real_fcf_ppi_2018q1",
         )
-        defl_svg = defl_audit_card + defl_combo_rev_eps + defl_combo_ocf_fcf
+        defl_svg = defl_audit_card + three_basis_html + defl_combo_rev_eps + defl_combo_ocf_fcf
 
-        # Comprehensive written Deflator & Real-vs-Nominal Cash-Flow Narrative
+        # Comprehensive written Deflator & Three-Basis Narrative
         q_last_rk = next((q for q in reversed(q_all) if q.get("nom_rev_rank") is not None), None)
         q_last_ocf = next((q for q in reversed(q_all) if q.get("ocf_best") is not None and q.get("real_ocf_ppi") is not None), None)
         defl_prose_bits = []
@@ -1658,74 +1737,81 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
                 if rk_shift < 0
                 else "holds the exact same ordinal rank in both nominal and real terms"
             )
+            eps_tri = (
+                f" Diluted EPS for {esc(q_last_rk['qkey'])} registers three distinct figures: <strong>{fmt_money(q_last_rk['eps_best'])}</strong> nominal, "
+                f"<strong>{fmt_money(q_last_rk.get('real_eps_cpi_2018q1'))}</strong> in constant {esc(base_a_q)} CPI purchasing power, and "
+                f"<strong>{fmt_money(q_last_rk.get('real_eps_cpi'))}</strong> in constant {esc(base_cpi_q)} CPI dollars."
+                if q_last_rk.get("eps_best") is not None
+                else ""
+            )
             defl_prose_bits.append(
                 f"Over the {len(q_all)}-quarter reconciliation window ({esc(q_all[0]['qkey'])}–{esc(q_all[-1]['qkey'])}), "
-                f"applying <code>{esc(ppi_sid)}</code> to revenue and <code>CPIAUCSL</code> to diluted EPS demonstrates how inflation reshapes the fundamental trajectory. "
-                f"The latest reconciled quarter ({esc(q_last_rk['qkey'])}) posted nominal revenue of <strong>{fmt_big_usd(q_last_rk['rev_best'])}</strong> "
-                f"(<strong>{fmt_big_usd(q_last_rk['real_rev'])}</strong> in constant {esc(base_ppi_q)} dollars), ranking <strong>#{q_last_rk['nom_rev_rank']} nominal</strong> "
-                f"versus <strong>#{q_last_rk['real_rev_rank']} real</strong> out of {dstats.get('n_ranked', len(q_all))} quarters — meaning performance {rk_read}."
+                f"applying <code>{esc(ppi_sid)}</code> to revenue and <code>CPIAUCSL</code> to diluted EPS across both adjustment dates produces three distinct figures per quarter. "
+                f"In the latest reconciled release ({esc(q_last_rk['qkey'])}), revenue stands at <strong>{fmt_big_usd(q_last_rk['rev_best'])}</strong> nominal, "
+                f"<strong>{fmt_big_usd(q_last_rk.get('real_rev_2018q1'))}</strong> in constant {esc(base_a_q)} (1Q18) dollars, and "
+                f"<strong>{fmt_big_usd(q_last_rk['real_rev'])}</strong> in constant {esc(base_ppi_q)} dollars — ranking <strong>#{q_last_rk['nom_rev_rank']} nominal</strong> "
+                f"versus <strong>#{q_last_rk['real_rev_rank']} real</strong> out of {dstats.get('n_ranked', len(q_all))} quarters (invariant across both bases), meaning performance {rk_read}.{eps_tri}"
             )
         if q_last_ocf:
             defl_prose_bits.append(
-                f"On a cash-flow basis, {esc(q_last_ocf['qkey'])} Operating Cash Flow stood at <strong>{fmt_big_usd(q_last_ocf['ocf_best'])}</strong> nominal "
-                f"(<strong>{fmt_big_usd(q_last_ocf['real_ocf_ppi'])}</strong> deflated by {esc(ppi_sid)}; <strong>{fmt_big_usd(q_last_ocf.get('real_ocf_cpi'))}</strong> in CPI purchasing power)"
+                f"On a cash-flow basis, {esc(q_last_ocf['qkey'])} Operating Cash Flow equals <strong>{fmt_big_usd(q_last_ocf['ocf_best'])}</strong> nominal, "
+                f"<strong>{fmt_big_usd(q_last_ocf.get('real_ocf_ppi_2018q1'))}</strong> in constant {esc(base_a_q)} {esc(ppi_sid)} dollars, and "
+                f"<strong>{fmt_big_usd(q_last_ocf['real_ocf_ppi'])}</strong> in constant {esc(base_ppi_q)} {esc(ppi_sid)} dollars "
+                f"(CPI purchasing-power equivalents: {fmt_big_usd(q_last_ocf.get('real_ocf_cpi_2018q1'))} in {esc(base_a_q)} $ / {fmt_big_usd(q_last_ocf.get('real_ocf_cpi'))} in {esc(base_cpi_q)} $)"
                 + (
-                    f", against a multi-year window mean of {fmt_big_usd(dstats.get('ocf_mean_real_ppi'))}/quarter in constant {esc(base_ppi_q)} terms"
-                    if dstats.get("ocf_mean_real_ppi") is not None
-                    else ""
-                )
-                + (
-                    f" with Free Cash Flow at {fmt_big_usd(q_last_ocf.get('fcf_best'))} nominal ({fmt_big_usd(q_last_ocf.get('real_fcf_ppi'))} real)."
+                    f", with Free Cash Flow at {fmt_big_usd(q_last_ocf.get('fcf_best'))} nominal, "
+                    f"{fmt_big_usd(q_last_ocf.get('real_fcf_ppi_2018q1'))} ({esc(base_a_q)} $), and {fmt_big_usd(q_last_ocf.get('real_fcf_ppi'))} ({esc(base_ppi_q)} $)."
                     if q_last_ocf.get("fcf_best") is not None
                     else "."
                 )
             )
         defl_prose_html = f'<p>{" ".join(defl_prose_bits)}</p>' if defl_prose_bits else ""
 
-        # Annual rollup
+        # Annual rollup (3 sets: Nominal | 1Q18-Adj | Latest-Q-Adj)
         ann_rows = defl_audit.get("annual") or []
         ann_html = ""
         if ann_rows:
-            base_ay = defl_audit.get("base_ann_year") or "Latest"
             a_trs = []
             for a in ann_rows:
                 crack_td = f'<td class="num">{fmt_num(a.get("crack_proxy"), 3)}</td>' if is_ref else ""
                 a_trs.append(
                     f'<tr><td>FY{esc(a["year"])}</td>'
                     f'<td class="num">{fmt_big_usd(a.get("revenue"))}</td>'
-                    f'<td class="num">{fmt_num(a.get("ppi_avg"), 1)}</td>'
+                    f'<td class="num">{fmt_big_usd(a.get("real_rev_2018q1"))}</td>'
                     f'<td class="num"><strong>{fmt_big_usd(a.get("real_rev"))}</strong></td>'
                     f'<td class="num">{fmt_money(a.get("eps_diluted"))}</td>'
-                    f'<td class="num">{fmt_num(a.get("cpi_avg"), 1)}</td>'
+                    f'<td class="num">{fmt_money(a.get("real_eps_cpi_2018q1"))}</td>'
                     f'<td class="num"><strong>{fmt_money(a.get("real_eps_cpi"))}</strong></td>'
                     f'{crack_td}</tr>'
                 )
             ann_html = (
-                f'<h3>Annual Dual-Deflator Rollup (Constant FY{esc(base_ay)} Dollars)</h3>'
+                f'<h3>Annual Three-Basis Rollup (Nominal · {esc(base_a_q)} Constant $ · {esc(base_ppi_q)} Constant $)</h3>'
                 f'<div class="bm-table-wrap"><table><thead><tr>'
-                f'<th>Fiscal Year</th><th class="num">Nom. Rev</th><th class="num">Defl. Avg</th><th class="num">Real Rev ({esc(base_ay)}$)</th>'
-                f'<th class="num">Nom. EPS</th><th class="num">CPI Avg</th><th class="num">Real EPS ({esc(base_ay)}$)</th>{crack_th}'
+                f'<th>Fiscal Year</th><th class="num">Nom. Rev</th><th class="num">Real Rev ({esc(base_a_q)} $)</th><th class="num">Real Rev ({esc(base_ppi_q)} $)</th>'
+                f'<th class="num">Nom. EPS</th><th class="num">Real EPS ({esc(base_a_q)} $)</th><th class="num">Real EPS ({esc(base_cpi_q)} $)</th>{crack_th}'
                 f'</tr></thead><tbody>{"".join(a_trs)}</tbody></table></div>'
             )
 
         raw_defl_tables = (
             f'<div class="bm-table-wrap"><table><thead><tr>'
-            f'<th>Qtr</th><th class="num">Nom. Rev</th><th class="num">Real Rev ({esc(ppi_sid)})</th>'
-            f'<th class="num">Rev Rank</th><th class="num">Nom. OCF</th><th class="num">Real OCF ({esc(ppi_sid)})</th>'
-            f'<th class="num">Real OCF (CPI)</th><th class="num">Nom. FCF</th><th class="num">Real FCF ({esc(ppi_sid)})</th>'
-            f'<th class="num">Real EPS (CPI)</th>{crack_th}<th>Provenance</th>'
+            f'<th>Qtr</th><th class="num">Nom. Rev</th><th class="num">Rev ({esc(base_a_q)} $)</th><th class="num">Rev ({esc(base_ppi_q)} $)</th>'
+            f'<th class="num">Rank</th><th class="num">Nom. EPS</th><th class="num">EPS ({esc(base_a_q)} $)</th><th class="num">EPS ({esc(base_cpi_q)} $)</th>'
+            f'<th class="num">Nom. OCF</th><th class="num">OCF ({esc(base_a_q)} $)</th><th class="num">OCF ({esc(base_ppi_q)} $)</th>'
+            f'<th class="num">Nom. FCF</th><th class="num">FCF ({esc(base_a_q)} $)</th><th class="num">FCF ({esc(base_ppi_q)} $)</th>'
+            f'{crack_th}<th>Source</th>'
             f'</tr></thead><tbody>{"".join(t_qrows)}</tbody></table></div>'
             + ann_html
         )
 
         defl_html = (
             defl_audit_card
+            + three_basis_html
             + defl_combo_rev_eps
             + defl_combo_ocf_fcf
             + cv_box
             + defl_prose_html
-            + f'<p class="cap"><b>Accompanying PPI Reconciliation Spreadsheet ({esc(q_all[0]["qkey"])}–{esc(q_all[-1]["qkey"])}):</b> All {len(q_all)} quarters of raw nominal/deflated Revenue, OCF, FCF &amp; EPS, live dual-base formulas, SEC verification log, and ratio scenario matrices live in <a href="{esc(wb_rel_href)}" download><strong>{esc(safe_tk)}_PPI_Reconciliation.xlsx ↗</strong></a>.</p>'
-            + f'<details class="raw-drawer"><summary>Inspect All {len(q_all)} Quarters ({esc(q_all[0]["qkey"])}–{esc(q_all[-1]["qkey"])}) Raw &amp; Deflated Cash-Flow / Revenue Schedules</summary>{raw_defl_tables}</details>'
+            + f'<p class="cap"><b>Accompanying PPI Reconciliation Spreadsheet ({esc(q_all[0]["qkey"])}–{esc(q_all[-1]["qkey"])}):</b> All {len(q_all)} quarters and annual rollups include three full sets of live-formula figures (<strong>Nominal</strong>, <strong>{esc(base_a_q)}-Adjusted</strong>, and <strong>{esc(base_ppi_q)}-Adjusted</strong>) for every data point in <a href="{esc(wb_rel_href)}" download><strong>{esc(safe_tk)}_PPI_Reconciliation.xlsx ↗</strong></a>.</p>'
+            + f'<details class="raw-drawer"><summary>Inspect All {len(q_all)} Quarters ({esc(q_all[0]["qkey"])}–{esc(q_all[-1]["qkey"])}) Three-Basis (Nominal · {esc(base_a_q)} · {esc(base_ppi_q)}) Revenue, EPS &amp; Cash-Flow Schedules</summary>{raw_defl_tables}</details>'
             + f'<p class="cap"><b>Deflator Methodology &amp; Caveat:</b> {esc(sub["ppi_caveat"])} Series vintage: {esc(macro_vintage)}.</p>'
         )
 

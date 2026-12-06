@@ -1185,6 +1185,12 @@ def compute_dual_deflator_audit(
     if not ordered:
         return {"ok": False, "quarterly": [], "annual": [], "stats": {}}
 
+    # Dual-Base Anchoring:
+    #   Base A = 2018Q1 (1Q18 constant dollars — fixed historical anchor across all companies!)
+    #   Base B = latest released quarter with BLS data (e.g., 2026Q3 or 2026Q4 constant dollars!)
+    base_a_ppi_q = "2018Q1" if "2018Q1" in ppi_q else (sorted(ppi_q.keys())[0] if ppi_q else None)
+    base_a_cpi_q = "2018Q1" if "2018Q1" in cpi_q else (sorted(cpi_q.keys())[0] if cpi_q else None)
+
     latest_ppi_q = next((r["qkey"] for r in reversed(ordered) if r["qkey"] in ppi_q), None)
     if not latest_ppi_q and ppi_q:
         latest_ppi_q = sorted(ppi_q.keys())[-1]
@@ -1192,6 +1198,8 @@ def compute_dual_deflator_audit(
     if not latest_cpi_q and cpi_q:
         latest_cpi_q = sorted(cpi_q.keys())[-1]
 
+    base_a_ppi = ppi_q.get(base_a_ppi_q) if base_a_ppi_q else None
+    base_a_cpi = cpi_q.get(base_a_cpi_q) if base_a_cpi_q else None
     base_ppi = ppi_q.get(latest_ppi_q) if latest_ppi_q else None
     base_cpi = cpi_q.get(latest_cpi_q) if latest_cpi_q else None
 
@@ -1231,12 +1239,25 @@ def compute_dual_deflator_audit(
         r["cpi_level"] = cv
         r["ppi_idx"] = (pv / base_ppi * 100.0) if (pv and base_ppi) else None
         r["cpi_idx"] = (cv / base_cpi * 100.0) if (cv and base_cpi) else None
+        r["ppi_idx_2018q1"] = (pv / base_a_ppi * 100.0) if (pv and base_a_ppi) else None
+        r["cpi_idx_2018q1"] = (cv / base_a_cpi * 100.0) if (cv and base_a_cpi) else None
+
+        # Base B (Latest Quarter Release, e.g., 2026Q3 / 2026Q4 constant dollars)
         r["real_rev"] = (rev * (base_ppi / pv)) if (rev is not None and pv and base_ppi) else None
         r["real_ocf_ppi"] = (ocf * (base_ppi / pv)) if (ocf is not None and pv and base_ppi) else None
         r["real_ocf_cpi"] = (ocf * (base_cpi / cv)) if (ocf is not None and cv and base_cpi) else None
         r["real_fcf_ppi"] = (fcf * (base_ppi / pv)) if (fcf is not None and pv and base_ppi) else None
         r["real_fcf_cpi"] = (fcf * (base_cpi / cv)) if (fcf is not None and cv and base_cpi) else None
         r["real_eps_cpi"] = (eps * (base_cpi / cv)) if (eps is not None and cv and base_cpi) else None
+
+        # Base A (1Q18 / 2018Q1 constant dollars)
+        r["real_rev_2018q1"] = (rev * (base_a_ppi / pv)) if (rev is not None and pv and base_a_ppi) else None
+        r["real_ocf_ppi_2018q1"] = (ocf * (base_a_ppi / pv)) if (ocf is not None and pv and base_a_ppi) else None
+        r["real_ocf_cpi_2018q1"] = (ocf * (base_a_cpi / cv)) if (ocf is not None and cv and base_a_cpi) else None
+        r["real_fcf_ppi_2018q1"] = (fcf * (base_a_ppi / pv)) if (fcf is not None and pv and base_a_ppi) else None
+        r["real_fcf_cpi_2018q1"] = (fcf * (base_a_cpi / cv)) if (fcf is not None and cv and base_a_cpi) else None
+        r["real_eps_cpi_2018q1"] = (eps * (base_a_cpi / cv)) if (eps is not None and cv and base_a_cpi) else None
+
         if subsector_key == "refining" and pv and ext_q.get(r["qkey"]):
             r["crack_proxy"] = pv / ext_q[r["qkey"]]
         else:
@@ -1268,8 +1289,14 @@ def compute_dual_deflator_audit(
         "n_ranked": n_ranked,
         "n_ocf_ranked": n_ocf_ranked,
         "n_fcf_valid": n_fcf_valid,
+        "base_a_ppi_q": base_a_ppi_q,
+        "base_a_cpi_q": base_a_cpi_q,
+        "base_a_ppi": base_a_ppi,
+        "base_a_cpi": base_a_cpi,
         "base_ppi_q": latest_ppi_q,
         "base_cpi_q": latest_cpi_q,
+        "base_b_ppi": base_ppi,
+        "base_b_cpi": base_cpi,
     }
     if len(rev_valid) >= 4:
         nom_vs = [r["rev_best"] for r in rev_valid]
@@ -1318,20 +1345,32 @@ def compute_dual_deflator_audit(
 
     ann_rows = []
     latest_ann_yr = next((fy["year"] for fy in fys if fy["year"] in ann_ppi), None)
-    base_ann_ppi = ann_ppi.get(latest_ann_yr) if latest_ann_yr else None
-    base_ann_cpi = ann_cpi.get(latest_ann_yr) if latest_ann_yr else None
+    # Anchor Annual Dual-Base to the EXACT SAME two quarterly adjustment dates: 2018Q1 (Base A) & latest_ppi_q (Base B)!
+    b_a_ppi = base_a_ppi or ann_ppi.get("2018")
+    b_a_cpi = base_a_cpi or ann_cpi.get("2018")
+    b_b_ppi = base_ppi or (ann_ppi.get(latest_ann_yr) if latest_ann_yr else None)
+    b_b_cpi = base_cpi or (ann_cpi.get(latest_ann_yr) if latest_ann_yr else None)
     for fy in fys[:6]:
         yr = fy["year"]
         pv, cv, ev = ann_ppi.get(yr), ann_cpi.get(yr), ann_ext.get(yr)
+        ocf_y, fcf_y = fy.get("operating_cash_flow"), fy.get("fcf")
         ann_rows.append({
             "year": yr,
             "revenue": fy.get("revenue"),
             "eps_diluted": fy.get("eps_diluted"),
             "net_income": fy.get("net_income"),
+            "ocf": ocf_y,
+            "fcf": fcf_y,
             "ppi_avg": pv,
             "cpi_avg": cv,
-            "real_rev": (fy["revenue"] * (base_ann_ppi / pv)) if (fy.get("revenue") is not None and pv and base_ann_ppi) else None,
-            "real_eps_cpi": (fy["eps_diluted"] * (base_ann_cpi / cv)) if (fy.get("eps_diluted") is not None and cv and base_ann_cpi) else None,
+            "real_rev_2018q1": (fy["revenue"] * (b_a_ppi / pv)) if (fy.get("revenue") is not None and pv and b_a_ppi) else None,
+            "real_rev": (fy["revenue"] * (b_b_ppi / pv)) if (fy.get("revenue") is not None and pv and b_b_ppi) else None,
+            "real_eps_cpi_2018q1": (fy["eps_diluted"] * (b_a_cpi / cv)) if (fy.get("eps_diluted") is not None and cv and b_a_cpi) else None,
+            "real_eps_cpi": (fy["eps_diluted"] * (b_b_cpi / cv)) if (fy.get("eps_diluted") is not None and cv and b_b_cpi) else None,
+            "real_ocf_ppi_2018q1": (ocf_y * (b_a_ppi / pv)) if (ocf_y is not None and pv and b_a_ppi) else None,
+            "real_ocf_ppi": (ocf_y * (b_b_ppi / pv)) if (ocf_y is not None and pv and b_b_ppi) else None,
+            "real_fcf_ppi_2018q1": (fcf_y * (b_a_ppi / pv)) if (fcf_y is not None and pv and b_a_ppi) else None,
+            "real_fcf_ppi": (fcf_y * (b_b_ppi / pv)) if (fcf_y is not None and pv and b_b_ppi) else None,
             "crack_proxy": (pv / ev) if (subsector_key == "refining" and pv and ev) else None,
         })
 
@@ -1339,6 +1378,8 @@ def compute_dual_deflator_audit(
         "ok": True,
         "quarterly": ordered,
         "annual": ann_rows,
+        "base_a_q": base_a_ppi_q,
+        "base_b_q": latest_ppi_q,
         "base_ann_year": latest_ann_yr,
         "stats": stats,
     }
