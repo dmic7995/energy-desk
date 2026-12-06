@@ -842,116 +842,614 @@
   "tabula_pattern_projections": {
     "nominal": [
       {
+        "id": "p-0",
+        "kind": "reg-envelope",
+        "group": "range_envelope",
         "pattern": "Range / Mean-Reversion Band",
+        "name": "Range / Mean-Reversion Band",
         "bias": "Range-Bound",
         "relevance": "120-bar linear regression structure (R\u00b2=0.31); upper rail marks swing resistance and lower rail defines structural trend support.",
         "trigger": "Midline $48.79",
+        "trigger_label": "Midline $48.79",
+        "trigger_price": 48.7895,
         "projection": "Upper rail $54.15 (+23.1%); Mid $48.79",
         "projection_num": 54.1495,
-        "invalidation": "Lower rail $43.43"
+        "target_arith": 54.1495,
+        "target_geom": 54.1495,
+        "invalidation": "Lower rail $43.43",
+        "invalidation_label": "Lower rail $43.43",
+        "invalidation_price": 43.4295,
+        "implied_note": "",
+        "geometry": {
+          "upper": [
+            [
+              "2026-06-16",
+              60.2635
+            ],
+            [
+              "2026-12-04",
+              54.1495
+            ]
+          ],
+          "mid": [
+            [
+              "2026-06-16",
+              54.9035
+            ],
+            [
+              "2026-12-04",
+              48.7895
+            ]
+          ],
+          "lower": [
+            [
+              "2026-06-16",
+              49.5435
+            ],
+            [
+              "2026-12-04",
+              43.4295
+            ]
+          ]
+        }
       },
       {
+        "id": "p-1",
+        "kind": "triangle-wedge",
+        "group": "bull_breakout",
         "pattern": "Falling Wedge",
+        "name": "Falling Wedge",
         "bias": "Bullish Breakout Bias",
         "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
         "trigger": "Upper $47.02 / Lower $40.48",
+        "trigger_label": "Upper $47.02 / Lower $40.48",
+        "trigger_price": 47.0233,
         "projection": "Breakout $50.11 | Breakdown $37.39",
-        "projection_num": 50.11333,
-        "invalidation": "Lower rail $40.48"
+        "projection_num": 50.1133,
+        "target_arith": 50.1133,
+        "target_geom": 50.2007,
+        "target_down_arith": 37.3854,
+        "target_down_geom": 37.9136,
+        "invalidation": "Lower rail $40.48",
+        "invalidation_label": "Lower rail $40.48",
+        "invalidation_price": 40.4755,
+        "implied_note": "",
+        "geometry": {
+          "upper": [
+            [
+              "2026-11-13",
+              48.82
+            ],
+            [
+              "2026-12-04",
+              47.0233
+            ]
+          ],
+          "lower": [
+            [
+              "2026-11-10",
+              45.73
+            ],
+            [
+              "2026-12-04",
+              40.4755
+            ]
+          ]
+        }
       },
       {
+        "id": "p-2",
+        "kind": "tri-peak-bottom",
+        "group": "bull_breakout",
         "pattern": "Tri-Peak Base: Descending Tri-Peak Base (Three Drives Down)",
+        "name": "Tri-Peak Base (Descending Tri-Peak Base)",
         "bias": "Bullish Accumulation",
         "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
         "trigger": "Neckline $55.70",
-        "projection": "$69.07 (+57.0%)",
+        "trigger_label": "Neckline $55.70",
+        "trigger_price": 55.7,
+        "projection": "$69.07 (+57.0%) \u00b7 Geom $73.29",
         "projection_num": 69.07,
-        "invalidation": "Base extreme $42.33"
+        "target_arith": 69.07,
+        "target_geom": 73.2929,
+        "invalidation": "Base extreme $42.33",
+        "invalidation_label": "Base extreme $42.33",
+        "invalidation_price": 42.33,
+        "implied_note": "",
+        "geometry": {
+          "pivots": [
+            [
+              "2026-10-22",
+              51.84,
+              "B1"
+            ],
+            [
+              "2026-11-06",
+              45.45,
+              "B2"
+            ],
+            [
+              "2026-11-25",
+              42.33,
+              "B3"
+            ]
+          ],
+          "inter_pivots": [
+            [
+              "2026-10-30",
+              55.7,
+              "H1"
+            ],
+            [
+              "2026-11-13",
+              48.82,
+              "H2"
+            ]
+          ],
+          "neckline": 55.7,
+          "neck_start": "2026-10-22"
+        }
       },
       {
+        "id": "p-3",
+        "kind": "tri-peak-top",
+        "group": "bear_breakdown",
         "pattern": "Tri-Peak Top: Mixed Tri-Peak Top",
+        "name": "Tri-Peak Top (Mixed Tri-Peak Top)",
         "bias": "Bearish Exhaustion",
         "relevance": "Three-peak exhaustion structure (breakdown confirmed); breakdown below neckline projects peak height downward.",
         "trigger": "Neckline $45.45",
-        "projection": "$35.20 (-20.0%)",
+        "trigger_label": "Neckline $45.45",
+        "trigger_price": 45.45,
+        "projection": "$35.20 (-20.0%) \u00b7 Geom $37.09",
         "projection_num": 35.2,
-        "invalidation": "Peak cap $55.70"
+        "target_arith": 35.2,
+        "target_geom": 37.0862,
+        "invalidation": "Peak cap $55.70",
+        "invalidation_label": "Peak cap $55.70",
+        "invalidation_price": 55.7,
+        "implied_note": "",
+        "geometry": {
+          "pivots": [
+            [
+              "2026-10-20",
+              55.53,
+              "P1"
+            ],
+            [
+              "2026-10-30",
+              55.7,
+              "P2"
+            ],
+            [
+              "2026-11-13",
+              48.82,
+              "P3"
+            ]
+          ],
+          "inter_pivots": [
+            [
+              "2026-10-22",
+              51.84,
+              "L1"
+            ],
+            [
+              "2026-11-06",
+              45.45,
+              "L2"
+            ]
+          ],
+          "neckline": 45.45,
+          "neck_start": "2026-10-20"
+        }
       }
     ],
     "etf_ratio": [
       {
+        "id": "p-0",
+        "kind": "reg-channel",
+        "group": "bear_breakdown",
         "pattern": "Descending Channel",
+        "name": "Descending Channel",
         "bias": "Bearish",
         "relevance": "120-bar linear regression structure (R\u00b2=0.84); upper rail marks swing resistance and lower rail defines structural trend support.",
         "trigger": "Midline 0.2506x",
-        "projection": "Upper rail 0.2707x (+5.5%) ($43.31 @ $160 \u00b7 $46.02 @ $170 \u00b7 $48.73 @ $180); Mid 0.2506x",
-        "projection_num": 0.2707,
-        "invalidation": "Lower rail 0.2304x ($36.86 @ $160 \u00b7 $39.17 @ $170 \u00b7 $41.47 @ $180)"
+        "trigger_label": "Midline 0.2506x",
+        "trigger_price": 0.2506,
+        "projection": "Lower rail 0.2304x (-10.2%) ($36.86 @ $160 \u00b7 $39.17 @ $170 \u00b7 $41.47 @ $180); Mid 0.2506x",
+        "projection_num": 0.2304,
+        "target_arith": 0.2304,
+        "target_geom": 0.2304,
+        "invalidation": "Upper rail 0.2707x ($43.31 @ $160 \u00b7 $46.02 @ $170 \u00b7 $48.73 @ $180)",
+        "invalidation_label": "Upper rail 0.2707x",
+        "invalidation_price": 0.2707,
+        "implied_note": "$36.86 @ $160 \u00b7 $39.17 @ $170 \u00b7 $41.47 @ $180",
+        "geometry": {
+          "upper": [
+            [
+              "2026-06-16",
+              0.3514
+            ],
+            [
+              "2026-12-04",
+              0.2707
+            ]
+          ],
+          "mid": [
+            [
+              "2026-06-16",
+              0.3312
+            ],
+            [
+              "2026-12-04",
+              0.2506
+            ]
+          ],
+          "lower": [
+            [
+              "2026-06-16",
+              0.3111
+            ],
+            [
+              "2026-12-04",
+              0.2304
+            ]
+          ]
+        }
       },
       {
+        "id": "p-1",
+        "kind": "triangle-wedge",
+        "group": "compression_coil",
         "pattern": "Symmetrical Triangle",
+        "name": "Symmetrical Triangle",
         "bias": "Compression Squeeze",
         "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
         "trigger": "Upper 0.2634x / Lower 0.2629x",
+        "trigger_label": "Upper 0.2634x / Lower 0.2629x",
+        "trigger_price": 0.26341,
         "projection": "Breakout 0.2686x ($42.97 @ $160 \u00b7 $45.66 @ $170 \u00b7 $48.35 @ $180) | Breakdown 0.2577x",
         "projection_num": 0.26859,
-        "invalidation": "Lower rail 0.2629x"
+        "target_arith": 0.26859,
+        "target_geom": 0.26866,
+        "target_down_arith": 0.25769,
+        "target_down_geom": 0.25774,
+        "invalidation": "Lower rail 0.2629x",
+        "invalidation_label": "Lower rail 0.2629x",
+        "invalidation_price": 0.26287,
+        "implied_note": "$42.97 @ $160 \u00b7 $45.66 @ $170 \u00b7 $48.35 @ $180",
+        "geometry": {
+          "upper": [
+            [
+              "2026-11-23",
+              0.26544
+            ],
+            [
+              "2026-12-04",
+              0.26341
+            ]
+          ],
+          "lower": [
+            [
+              "2026-11-20",
+              0.26026
+            ],
+            [
+              "2026-12-04",
+              0.26287
+            ]
+          ]
+        }
       },
       {
+        "id": "p-2",
+        "kind": "tri-peak-bottom",
+        "group": "bull_breakout",
         "pattern": "Tri-Peak Base: Triple Bottom / Level Tri-Peak Base",
+        "name": "Tri-Peak Base (Triple Bottom / Level Tri-Peak Base)",
         "bias": "Bullish Accumulation",
         "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
         "trigger": "Neckline 0.2740x",
-        "projection": "0.2904x (+13.2%) ($46.46 @ $160 \u00b7 $49.37 @ $170 \u00b7 $52.27 @ $180)",
+        "trigger_label": "Neckline 0.2740x",
+        "trigger_price": 0.274,
+        "projection": "0.2904x (+13.2%) \u00b7 Geom 0.2914x ($46.46 @ $160 \u00b7 $49.37 @ $170 \u00b7 $52.27 @ $180)",
         "projection_num": 0.2904,
-        "invalidation": "Base extreme 0.2576x"
+        "target_arith": 0.2904,
+        "target_geom": 0.29144,
+        "invalidation": "Base extreme 0.2576x",
+        "invalidation_label": "Base extreme 0.2576x",
+        "invalidation_price": 0.2576,
+        "implied_note": "$46.46 @ $160 \u00b7 $49.37 @ $170 \u00b7 $52.27 @ $180",
+        "geometry": {
+          "pivots": [
+            [
+              "2026-10-26",
+              0.26726,
+              "B1"
+            ],
+            [
+              "2026-11-05",
+              0.26192,
+              "B2"
+            ],
+            [
+              "2026-11-17",
+              0.25759,
+              "B3"
+            ]
+          ],
+          "inter_pivots": [
+            [
+              "2026-10-29",
+              0.27401,
+              "H1"
+            ],
+            [
+              "2026-11-06",
+              0.27024,
+              "H2"
+            ]
+          ],
+          "neckline": 0.274,
+          "neck_start": "2026-10-26"
+        }
       },
       {
+        "id": "p-3",
+        "kind": "tri-peak-top",
+        "group": "bear_breakdown",
         "pattern": "Tri-Peak Top: Triple Top / Level Tri-Peak",
+        "name": "Tri-Peak Top (Triple Top / Level Tri-Peak)",
         "bias": "Bearish Exhaustion",
         "relevance": "Three-peak exhaustion structure (breakdown confirmed); breakdown below neckline projects peak height downward.",
         "trigger": "Neckline 0.2576x",
-        "projection": "0.2412x (-6.0%) ($38.59 @ $160 \u00b7 $41.00 @ $170 \u00b7 $43.42 @ $180)",
+        "trigger_label": "Neckline 0.2576x",
+        "trigger_price": 0.2576,
+        "projection": "0.2412x (-6.0%) \u00b7 Geom 0.2422x ($38.59 @ $160 \u00b7 $41.00 @ $170 \u00b7 $43.42 @ $180)",
         "projection_num": 0.2412,
-        "invalidation": "Peak cap 0.2740x"
+        "target_arith": 0.2412,
+        "target_geom": 0.24218,
+        "invalidation": "Peak cap 0.2740x",
+        "invalidation_label": "Peak cap 0.2740x",
+        "invalidation_price": 0.274,
+        "implied_note": "$38.59 @ $160 \u00b7 $41.00 @ $170 \u00b7 $43.42 @ $180",
+        "geometry": {
+          "pivots": [
+            [
+              "2026-10-29",
+              0.27401,
+              "P1"
+            ],
+            [
+              "2026-11-06",
+              0.27024,
+              "P2"
+            ],
+            [
+              "2026-11-25",
+              0.26594,
+              "P3"
+            ]
+          ],
+          "inter_pivots": [
+            [
+              "2026-11-05",
+              0.26192,
+              "L1"
+            ],
+            [
+              "2026-11-17",
+              0.25759,
+              "L2"
+            ]
+          ],
+          "neckline": 0.2576,
+          "neck_start": "2026-10-29"
+        }
       }
     ],
     "gold_ratio": [
       {
+        "id": "p-0",
+        "kind": "reg-envelope",
+        "group": "range_envelope",
         "pattern": "Range / Mean-Reversion Band",
+        "name": "Range / Mean-Reversion Band",
         "bias": "Range-Bound",
         "relevance": "120-bar linear regression structure (R\u00b2=0.03); upper rail marks swing resistance and lower rail defines structural trend support.",
         "trigger": "Midline 0.01230 oz",
+        "trigger_label": "Midline 0.01230 oz",
+        "trigger_price": 0.0123,
         "projection": "Upper rail 0.01350 oz (+16.1%) ($47.25 @ $3,500 \u00b7 $51.30 @ $3,800 \u00b7 $54.00 @ $4,000); Mid 0.01230 oz",
         "projection_num": 0.0135,
-        "invalidation": "Lower rail 0.01110 oz ($38.85 @ $3,500 \u00b7 $42.18 @ $3,800 \u00b7 $44.40 @ $4,000)"
+        "target_arith": 0.0135,
+        "target_geom": 0.0135,
+        "invalidation": "Lower rail 0.01110 oz ($38.85 @ $3,500 \u00b7 $42.18 @ $3,800 \u00b7 $44.40 @ $4,000)",
+        "invalidation_label": "Lower rail 0.01110 oz",
+        "invalidation_price": 0.0111,
+        "implied_note": "$47.25 @ $3,500 \u00b7 $51.30 @ $3,800 \u00b7 $54.00 @ $4,000",
+        "geometry": {
+          "upper": [
+            [
+              "2026-06-16",
+              0.0138
+            ],
+            [
+              "2026-12-04",
+              0.0135
+            ]
+          ],
+          "mid": [
+            [
+              "2026-06-16",
+              0.0126
+            ],
+            [
+              "2026-12-04",
+              0.0123
+            ]
+          ],
+          "lower": [
+            [
+              "2026-06-16",
+              0.0115
+            ],
+            [
+              "2026-12-04",
+              0.0111
+            ]
+          ]
+        }
       },
       {
+        "id": "p-1",
+        "kind": "triangle-wedge",
+        "group": "bear_breakdown",
         "pattern": "Rising Wedge",
+        "name": "Rising Wedge",
         "bias": "Bearish Breakdown Bias",
         "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
         "trigger": "Upper 0.01276 oz / Lower 0.01258 oz",
+        "trigger_label": "Upper 0.01276 oz / Lower 0.01258 oz",
+        "trigger_price": 0.01258,
         "projection": "Breakout 0.01336 oz ($46.76 @ $3,500 \u00b7 $50.77 @ $3,800 \u00b7 $53.44 @ $4,000) | Breakdown 0.01197 oz",
-        "projection_num": 0.01336,
-        "invalidation": "Lower rail 0.01258 oz"
+        "projection_num": 0.01197,
+        "target_arith": 0.01197,
+        "target_geom": 0.01197,
+        "target_down_arith": 0.01197,
+        "target_down_geom": 0.01197,
+        "invalidation": "Upper rail 0.01276 oz",
+        "invalidation_label": "Upper rail 0.01276 oz",
+        "invalidation_price": 0.01276,
+        "implied_note": "$41.89 @ $3,500 \u00b7 $45.49 @ $3,800 \u00b7 $47.88 @ $4,000",
+        "geometry": {
+          "upper": [
+            [
+              "2026-11-20",
+              0.01244
+            ],
+            [
+              "2026-12-04",
+              0.01276
+            ]
+          ],
+          "lower": [
+            [
+              "2026-11-17",
+              0.01184
+            ],
+            [
+              "2026-12-04",
+              0.01258
+            ]
+          ]
+        }
       },
       {
+        "id": "p-2",
+        "kind": "tri-peak-bottom",
+        "group": "bull_breakout",
         "pattern": "Tri-Peak Base: Inverted Crown / Inverse-H&S Tri-Peak Base",
+        "name": "Tri-Peak Base (Inverted Crown / Inverse-H&S Tri-Peak Base)",
         "bias": "Bullish Accumulation",
         "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
         "trigger": "Neckline 0.01420 oz",
-        "projection": "0.01740 oz (+49.6%) ($60.90 @ $3,500 \u00b7 $66.12 @ $3,800 \u00b7 $69.60 @ $4,000)",
+        "trigger_label": "Neckline 0.01420 oz",
+        "trigger_price": 0.0142,
+        "projection": "0.01740 oz (+49.6%) \u00b7 Geom 0.01817 oz ($60.90 @ $3,500 \u00b7 $66.12 @ $3,800 \u00b7 $69.60 @ $4,000)",
         "projection_num": 0.0174,
-        "invalidation": "Base extreme 0.01110 oz"
+        "target_arith": 0.0174,
+        "target_geom": 0.01817,
+        "invalidation": "Base extreme 0.01110 oz",
+        "invalidation_label": "Base extreme 0.01110 oz",
+        "invalidation_price": 0.0111,
+        "implied_note": "$60.90 @ $3,500 \u00b7 $66.12 @ $3,800 \u00b7 $69.60 @ $4,000",
+        "geometry": {
+          "pivots": [
+            [
+              "2026-10-15",
+              0.01275,
+              "B1"
+            ],
+            [
+              "2026-11-05",
+              0.01109,
+              "B2"
+            ],
+            [
+              "2026-11-17",
+              0.01184,
+              "B3"
+            ]
+          ],
+          "inter_pivots": [
+            [
+              "2026-10-30",
+              0.01422,
+              "H1"
+            ],
+            [
+              "2026-11-13",
+              0.01243,
+              "H2"
+            ]
+          ],
+          "neckline": 0.0142,
+          "neck_start": "2026-10-15"
+        }
       },
       {
+        "id": "p-3",
+        "kind": "tri-peak-top",
+        "group": "bear_breakdown",
         "pattern": "Tri-Peak Top: Mixed Tri-Peak Top",
+        "name": "Tri-Peak Top (Mixed Tri-Peak Top)",
         "bias": "Bearish Exhaustion",
         "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
         "trigger": "Neckline 0.01110 oz",
-        "projection": "0.00790 oz (-32.1%) ($27.65 @ $3,500 \u00b7 $30.02 @ $3,800 \u00b7 $31.60 @ $4,000)",
+        "trigger_label": "Neckline 0.01110 oz",
+        "trigger_price": 0.0111,
+        "projection": "0.00790 oz (-32.1%) \u00b7 Geom 0.00868 oz ($27.65 @ $3,500 \u00b7 $30.02 @ $3,800 \u00b7 $31.60 @ $4,000)",
         "projection_num": 0.0079,
-        "invalidation": "Peak cap 0.01420 oz"
+        "target_arith": 0.0079,
+        "target_geom": 0.00868,
+        "invalidation": "Peak cap 0.01420 oz",
+        "invalidation_label": "Peak cap 0.01420 oz",
+        "invalidation_price": 0.0142,
+        "implied_note": "$27.65 @ $3,500 \u00b7 $30.02 @ $3,800 \u00b7 $31.60 @ $4,000",
+        "geometry": {
+          "pivots": [
+            [
+              "2026-10-30",
+              0.01422,
+              "P1"
+            ],
+            [
+              "2026-11-13",
+              0.01243,
+              "P2"
+            ],
+            [
+              "2026-12-01",
+              0.01265,
+              "P3"
+            ]
+          ],
+          "inter_pivots": [
+            [
+              "2026-11-05",
+              0.01109,
+              "L1"
+            ],
+            [
+              "2026-11-17",
+              0.01184,
+              "L2"
+            ]
+          ],
+          "neckline": 0.0111,
+          "neck_start": "2026-10-30"
+        }
       }
     ]
   },

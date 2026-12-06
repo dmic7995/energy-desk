@@ -316,7 +316,8 @@ def _summarize_tabula_patterns(
     unit: str = "$",
     bench_scenarios: Optional[Dict[str, float]] = None,
 ) -> Dict[str, Any]:
-    """Run Tabula Mercatuum classical pattern + Tri-Peak fractal detectors and compute pattern relevance & measured price projections."""
+    """Run Tabula Mercatuum classical pattern + Tri-Peak fractal detectors and compute
+    thesis-grouped, color-coded pattern geometry & measured arithmetic/geometric projections."""
     if len(bar_list) < 35 or not spot_val or spot_val <= 0:
         return {"series": series_label, "patterns": [], "pat_result": None, "tp_result": None}
     pat_res = pattern_charts.detect_patterns(bar_list, window=min(120, len(bar_list)))
@@ -341,103 +342,262 @@ def _summarize_tabula_patterns(
         if b_hi: parts.append(f"{fmt_money(rv * b_hi)} @ ${b_hi:,.0f}")
         return " (" + " · ".join(parts) + ")" if parts else ""
 
+    def _r(v: Optional[float]) -> Optional[float]:
+        if v is None or not math.isfinite(v):
+            return None
+        return round(float(v), 5 if unit != "$" else 4)
+
     items: List[Dict[str, Any]] = []
+    p_bars = pat_res.get("bars") or []
+    p_n = len(p_bars)
+
     for p in (pat_res.get("patterns") or []):
         pid = p.get("id")
         pname = p.get("pattern") or "Structure"
+        uid = f"p-{len(items)}"
         if pid in ("reg-channel", "reg-envelope"):
-            up_last = (p.get("upper") or [None])[-1]
-            lo_last = (p.get("lower") or [None])[-1]
-            mid_last = (p.get("mid") or [None])[-1]
+            ups = p.get("upper") or []
+            los = p.get("lower") or []
+            mids = p.get("mid") or []
+            up_first, up_last = (ups[0], ups[-1]) if ups else (None, None)
+            lo_first, lo_last = (los[0], los[-1]) if los else (None, None)
+            mid_first, mid_last = (mids[0], mids[-1]) if mids else (None, None)
             r2 = p.get("r2")
-            bias = "Bullish" if "Ascending" in pname else ("Bearish" if "Descending" in pname else "Range-Bound")
+            is_asc = "Ascending" in pname
+            is_desc = "Descending" in pname
+            group = "bull_breakout" if is_asc else ("bear_breakdown" if is_desc else "range_envelope")
+            bias = "Bullish" if is_asc else ("Bearish" if is_desc else "Range-Bound")
             rel = (
                 f"120-bar linear regression structure (R²={r2:.2f}); upper rail marks swing resistance and lower rail defines structural trend support."
                 if r2 is not None else "120-bar regression trend envelope."
             )
-            proj_txt = f"Upper rail {_fmt_v(up_last)} ({((up_last/spot_val)-1)*100:+.1f}%){_bench_implied(up_last)}; Mid {_fmt_v(mid_last)}" if up_last else "—"
+            tgt_val = lo_last if is_desc else up_last
+            inv_val = up_last if is_desc else lo_last
+            proj_txt = (
+                f"{'Lower rail' if is_desc else 'Upper rail'} {_fmt_v(tgt_val)} ({((tgt_val/spot_val)-1)*100:+.1f}%){_bench_implied(tgt_val)}; Mid {_fmt_v(mid_last)}"
+                if tgt_val else "—"
+            )
+            geom = {}
+            if p_n >= 2 and up_first and up_last and lo_first and lo_last:
+                d0, d1 = str(p_bars[0]["date"])[:10], str(p_bars[-1]["date"])[:10]
+                geom = {
+                    "upper": [[d0, _r(up_first)], [d1, _r(up_last)]],
+                    "mid": [[d0, _r(mid_first)], [d1, _r(mid_last)]] if (mid_first and mid_last) else [],
+                    "lower": [[d0, _r(lo_first)], [d1, _r(lo_last)]],
+                }
             items.append({
+                "id": uid,
+                "kind": pid,
+                "group": group,
                 "pattern": pname,
+                "name": pname,
                 "bias": bias,
                 "relevance": rel,
                 "trigger": f"Midline {_fmt_v(mid_last)}",
+                "trigger_label": f"Midline {_fmt_v(mid_last)}",
+                "trigger_price": _r(mid_last),
                 "projection": proj_txt,
-                "projection_num": up_last,
-                "invalidation": f"Lower rail {_fmt_v(lo_last)}{_bench_implied(lo_last)}",
+                "projection_num": _r(tgt_val),
+                "target_arith": _r(tgt_val),
+                "target_geom": _r(tgt_val),
+                "invalidation": f"{'Upper rail' if is_desc else 'Lower rail'} {_fmt_v(inv_val)}{_bench_implied(inv_val)}",
+                "invalidation_label": f"{'Upper rail' if is_desc else 'Lower rail'} {_fmt_v(inv_val)}",
+                "invalidation_price": _r(inv_val),
+                "implied_note": _bench_implied(tgt_val).strip(" ()"),
+                "geometry": geom,
             })
         elif pid == "double-bottom":
             neck = p.get("neckline")
             trough = min(p["p1"]["price"], p["p2"]["price"])
             target = round(neck + max(0.0, neck - trough), 5) if neck else None
+            geom_tgt = round(neck * (neck / trough), 5) if (neck and trough and trough > 0) else target
+            span_b = abs(int(p["p2"].get("idx", 0)) - int(p["p1"].get("idx", 0)))
             items.append({
+                "id": uid,
+                "kind": "double-bottom",
+                "group": "bull_breakout",
                 "pattern": "Double Bottom (W-Reversal)",
+                "name": "Double Bottom (W-Reversal)",
                 "bias": "Bullish",
                 "relevance": f"Twin swing troughs ({p['p1']['date']} & {p['p2']['date']}) absorb supply; decisive close above neckline confirms measured upside reversal.",
                 "trigger": f"Neckline {_fmt_v(neck)}",
-                "projection": f"{_fmt_v(target)} ({((target/spot_val)-1)*100:+.1f}%){_bench_implied(target)}" if target else "—",
-                "projection_num": target,
+                "trigger_label": f"Neckline {_fmt_v(neck)}",
+                "trigger_price": _r(neck),
+                "projection": f"{_fmt_v(target)} ({((target/spot_val)-1)*100:+.1f}%) · Geom {_fmt_v(geom_tgt)}{_bench_implied(target)}" if target else "—",
+                "projection_num": _r(target),
+                "target_arith": _r(target),
+                "target_geom": _r(geom_tgt),
                 "invalidation": f"Trough floor {_fmt_v(trough)}",
+                "invalidation_label": f"Trough floor {_fmt_v(trough)}",
+                "invalidation_price": _r(trough),
+                "implied_note": _bench_implied(target).strip(" ()"),
+                "geometry": {
+                    "pivots": [
+                        [str(p["p1"]["date"])[:10], _r(p["p1"]["price"]), "L1"],
+                        [str(p["p2"]["date"])[:10], _r(p["p2"]["price"]), "L2"],
+                    ],
+                    "neckline": _r(neck),
+                    "neck_start": str(p["p1"]["date"])[:10],
+                    "bar_span": span_b,
+                },
             })
         elif pid == "double-top":
             neck = p.get("neckline")
             peak = max(p["p1"]["price"], p["p2"]["price"])
             target = round(max(0.0, neck - max(0.0, peak - neck)), 5) if neck else None
+            geom_tgt = round(neck * (neck / peak), 5) if (neck and peak and peak > 0) else target
+            span_b = abs(int(p["p2"].get("idx", 0)) - int(p["p1"].get("idx", 0)))
             items.append({
+                "id": uid,
+                "kind": "double-top",
+                "group": "bear_breakdown",
                 "pattern": "Double Top (M-Distribution)",
+                "name": "Double Top (M-Distribution)",
                 "bias": "Bearish",
                 "relevance": f"Failed retest across twin swing highs ({p['p1']['date']} & {p['p2']['date']}); break below neckline activates downside measured move.",
                 "trigger": f"Neckline {_fmt_v(neck)}",
-                "projection": f"{_fmt_v(target)} ({((target/spot_val)-1)*100:+.1f}%){_bench_implied(target)}" if target else "—",
-                "projection_num": target,
+                "trigger_label": f"Neckline {_fmt_v(neck)}",
+                "trigger_price": _r(neck),
+                "projection": f"{_fmt_v(target)} ({((target/spot_val)-1)*100:+.1f}%) · Geom {_fmt_v(geom_tgt)}{_bench_implied(target)}" if target else "—",
+                "projection_num": _r(target),
+                "target_arith": _r(target),
+                "target_geom": _r(geom_tgt),
                 "invalidation": f"Peak cap {_fmt_v(peak)}",
+                "invalidation_label": f"Peak cap {_fmt_v(peak)}",
+                "invalidation_price": _r(peak),
+                "implied_note": _bench_implied(target).strip(" ()"),
+                "geometry": {
+                    "pivots": [
+                        [str(p["p1"]["date"])[:10], _r(p["p1"]["price"]), "H1"],
+                        [str(p["p2"]["date"])[:10], _r(p["p2"]["price"]), "H2"],
+                    ],
+                    "neckline": _r(neck),
+                    "neck_start": str(p["p1"]["date"])[:10],
+                    "bar_span": span_b,
+                },
             })
         elif pid == "triangle-wedge":
-            u_end = (p.get("upper_line") or {}).get("y2")
-            l_end = (p.get("lower_line") or {}).get("y2")
-            u_start = (p.get("upper_line") or {}).get("y1")
-            l_start = (p.get("lower_line") or {}).get("y1")
+            ul = p.get("upper_line") or {}
+            ll = p.get("lower_line") or {}
+            u_end = ul.get("y2")
+            l_end = ll.get("y2")
+            u_start = ul.get("y1")
+            l_start = ll.get("y1")
             span_h = abs(u_start - l_start) if (u_start is not None and l_start is not None) else 0.0
             up_t = round(u_end + span_h, 5) if u_end else None
             dn_t = round(max(0.0, l_end - span_h), 5) if l_end else None
-            bias = "Bullish Breakout Bias" if ("Ascending" in pname or "Falling Wedge" in pname) else ("Bearish Breakdown Bias" if ("Descending" in pname or "Rising Wedge" in pname) else "Compression Squeeze")
+            up_geom = round(u_end * (u_start / l_start), 5) if (u_end and u_start and l_start and l_start > 0 and u_start >= l_start) else up_t
+            dn_geom = round(l_end * (l_start / u_start), 5) if (l_end and u_start and l_start and u_start > 0 and u_start >= l_start) else dn_t
+            is_bull_w = ("Ascending" in pname or "Falling Wedge" in pname)
+            is_bear_w = ("Descending" in pname or "Rising Wedge" in pname)
+            group = "bull_breakout" if is_bull_w else ("bear_breakdown" if is_bear_w else "compression_coil")
+            bias = "Bullish Breakout Bias" if is_bull_w else ("Bearish Breakdown Bias" if is_bear_w else "Compression Squeeze")
+            prim_t = dn_t if is_bear_w else up_t
+            prim_g = dn_geom if is_bear_w else up_geom
+            geom = {}
+            if p_n >= 2 and ul and ll:
+                ux1 = max(0, min(p_n - 1, int(ul.get("x1", 0))))
+                ux2 = max(0, min(p_n - 1, int(ul.get("x2", p_n - 1))))
+                lx1 = max(0, min(p_n - 1, int(ll.get("x1", 0))))
+                lx2 = max(0, min(p_n - 1, int(ll.get("x2", p_n - 1))))
+                geom = {
+                    "upper": [[str(p_bars[ux1]["date"])[:10], _r(u_start)], [str(p_bars[ux2]["date"])[:10], _r(u_end)]],
+                    "lower": [[str(p_bars[lx1]["date"])[:10], _r(l_start)], [str(p_bars[lx2]["date"])[:10], _r(l_end)]],
+                }
             items.append({
+                "id": uid,
+                "kind": "triangle-wedge",
+                "group": group,
                 "pattern": pname,
+                "name": pname,
                 "bias": bias,
                 "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
                 "trigger": f"Upper {_fmt_v(u_end)} / Lower {_fmt_v(l_end)}",
+                "trigger_label": f"Upper {_fmt_v(u_end)} / Lower {_fmt_v(l_end)}",
+                "trigger_price": _r(l_end if is_bear_w else u_end),
                 "projection": f"Breakout {_fmt_v(up_t)}{_bench_implied(up_t)} | Breakdown {_fmt_v(dn_t)}" if up_t else "—",
-                "projection_num": up_t,
-                "invalidation": f"Lower rail {_fmt_v(l_end)}",
+                "projection_num": _r(prim_t),
+                "target_arith": _r(prim_t),
+                "target_geom": _r(prim_g),
+                "target_down_arith": _r(dn_t),
+                "target_down_geom": _r(dn_geom),
+                "invalidation": f"{'Upper rail' if is_bear_w else 'Lower rail'} {_fmt_v(u_end if is_bear_w else l_end)}",
+                "invalidation_label": f"{'Upper rail' if is_bear_w else 'Lower rail'} {_fmt_v(u_end if is_bear_w else l_end)}",
+                "invalidation_price": _r(u_end if is_bear_w else l_end),
+                "implied_note": _bench_implied(prim_t).strip(" ()"),
+                "geometry": geom,
             })
 
     if tp_res:
         tb = tp_res.get("latest_bottom")
         if tb:
+            uid = f"p-{len(items)}"
             tgt = tb.get("measured_upside_target")
             neck = tb.get("neckline")
             tr = tb.get("trough_extreme")
+            geom_tgt = round(neck * (neck / tr), 5) if (neck and tr and tr > 0) else tgt
+            troughs = tb.get("troughs") or []
+            peaks_i = tb.get("peaks") or []
             items.append({
+                "id": uid,
+                "kind": "tri-peak-bottom",
+                "group": "bull_breakout",
                 "pattern": f"Tri-Peak Base: {tb['subtype']}",
+                "name": f"Tri-Peak Base ({tb['subtype'].split('(')[0].strip()})",
                 "bias": "Bullish Accumulation",
                 "relevance": f"Three-trough fractal base ({tb['breakout_state'].replace('_', ' ')}); clearing the neckline projects base depth above resistance.",
                 "trigger": f"Neckline {_fmt_v(neck)}",
-                "projection": f"{_fmt_v(tgt)} ({((tgt/spot_val)-1)*100:+.1f}%){_bench_implied(tgt)}" if tgt else "—",
-                "projection_num": tgt,
+                "trigger_label": f"Neckline {_fmt_v(neck)}",
+                "trigger_price": _r(neck),
+                "projection": f"{_fmt_v(tgt)} ({((tgt/spot_val)-1)*100:+.1f}%) · Geom {_fmt_v(geom_tgt)}{_bench_implied(tgt)}" if tgt else "—",
+                "projection_num": _r(tgt),
+                "target_arith": _r(tgt),
+                "target_geom": _r(geom_tgt),
                 "invalidation": f"Base extreme {_fmt_v(tr)}",
+                "invalidation_label": f"Base extreme {_fmt_v(tr)}",
+                "invalidation_price": _r(tr),
+                "implied_note": _bench_implied(tgt).strip(" ()"),
+                "geometry": {
+                    "pivots": [[str(pt["date"])[:10], _r(pt["price"]), f"B{k}"] for k, pt in enumerate(troughs, 1)],
+                    "inter_pivots": [[str(pt["date"])[:10], _r(pt["price"]), f"H{k}"] for k, pt in enumerate(peaks_i, 1)],
+                    "neckline": _r(neck),
+                    "neck_start": str(troughs[0]["date"])[:10] if troughs else "",
+                },
             })
         tt = tp_res.get("latest_top")
         if tt:
+            uid = f"p-{len(items)}"
             tgt = tt.get("measured_downside_target")
             neck = tt.get("neckline")
             pk = tt.get("peak_extreme")
+            geom_tgt = round(neck * (neck / pk), 5) if (neck and pk and pk > 0) else tgt
+            peaks_t = tt.get("peaks") or []
+            troughs_i = tt.get("troughs") or []
             items.append({
+                "id": uid,
+                "kind": "tri-peak-top",
+                "group": "bear_breakdown",
                 "pattern": f"Tri-Peak Top: {tt['subtype']}",
+                "name": f"Tri-Peak Top ({tt['subtype'].split('(')[0].strip()})",
                 "bias": "Bearish Exhaustion",
                 "relevance": f"Three-peak exhaustion structure ({tt['breakout_state'].replace('_', ' ')}); breakdown below neckline projects peak height downward.",
                 "trigger": f"Neckline {_fmt_v(neck)}",
-                "projection": f"{_fmt_v(tgt)} ({((tgt/spot_val)-1)*100:+.1f}%){_bench_implied(tgt)}" if tgt else "—",
-                "projection_num": tgt,
+                "trigger_label": f"Neckline {_fmt_v(neck)}",
+                "trigger_price": _r(neck),
+                "projection": f"{_fmt_v(tgt)} ({((tgt/spot_val)-1)*100:+.1f}%) · Geom {_fmt_v(geom_tgt)}{_bench_implied(tgt)}" if tgt else "—",
+                "projection_num": _r(tgt),
+                "target_arith": _r(tgt),
+                "target_geom": _r(geom_tgt),
                 "invalidation": f"Peak cap {_fmt_v(pk)}",
+                "invalidation_label": f"Peak cap {_fmt_v(pk)}",
+                "invalidation_price": _r(pk),
+                "implied_note": _bench_implied(tgt).strip(" ()"),
+                "geometry": {
+                    "pivots": [[str(pt["date"])[:10], _r(pt["price"]), f"P{k}"] for k, pt in enumerate(peaks_t, 1)],
+                    "inter_pivots": [[str(pt["date"])[:10], _r(pt["price"]), f"L{k}"] for k, pt in enumerate(troughs_i, 1)],
+                    "neckline": _r(neck),
+                    "neck_start": str(peaks_t[0]["date"])[:10] if peaks_t else "",
+                },
             })
 
     return {
@@ -453,32 +613,127 @@ def _render_tabula_pattern_card(
     tabula_slug: str,
     tabula_suffix: str = "-weekly",
     tabula_btn_label: str = "Open Live in Tabula Mercatuum ↗",
+    chart_id: str = "",
 ) -> str:
     items = pack.get("patterns") or []
     if not items:
         return ""
+    thesis_order = [
+        ("bull_breakout", "Bullish Upside / Breakout Projection Thesis"),
+        ("bear_breakdown", "Bearish Downside / Distribution Projection Thesis"),
+        ("compression_coil", "Compression / Bidirectional Breakout Thesis"),
+        ("range_envelope", "Range / Mean-Reversion Band Thesis"),
+    ]
     trs = []
-    for it in items[:5]:
-        b = str(it.get("bias") or "")
-        cls = "badge-ok" if "Bull" in b else ("badge-warn" if "Bear" in b else "badge-info")
-        trs.append(
-            f'<tr>'
-            f'<td><strong>{esc(it["pattern"])}</strong><br><span class="{cls}">{esc(b)}</span></td>'
-            f'<td>{esc(it["relevance"])}</td>'
-            f'<td class="num">{esc(it["trigger"])}</td>'
-            f'<td class="num"><strong>{esc(it["projection"])}</strong></td>'
-            f'<td class="num">{esc(it["invalidation"])}</td>'
-            f'</tr>'
-        )
+    for gk, glabel in thesis_order:
+        grp_items = [it for it in items if it.get("group") == gk]
+        if not grp_items:
+            continue
+        trs.append(f'<tr class="thesis-grp-row g-{gk}"><td colspan="5">● {esc(glabel)} ({len(grp_items)})</td></tr>')
+        for it in grp_items:
+            b = str(it.get("bias") or "")
+            cls = "badge-ok" if gk == "bull_breakout" else ("badge-warn" if gk == "bear_breakdown" else "badge-info")
+            focus_btn = (
+                f'<br><button type="button" class="bm-focus-btn" data-chart-id="{esc(chart_id)}" data-pat-id="{esc(it["id"])}">Focus on Chart ⌖</button>'
+                if chart_id and it.get("id") else ""
+            )
+            trs.append(
+                f'<tr>'
+                f'<td><strong>{esc(it["pattern"])}</strong><br><span class="{cls}">{esc(b)}</span>{focus_btn}</td>'
+                f'<td>{esc(it["relevance"])}</td>'
+                f'<td class="num">{esc(it["trigger"])}</td>'
+                f'<td class="num"><strong>{esc(it["projection"])}</strong></td>'
+                f'<td class="num">{esc(it["invalidation"])}</td>'
+                f'</tr>'
+            )
     tab_href = f"../../../tabula/#{tabula_slug}{tabula_suffix}"
     return (
         f'<div class="pattern-card">'
-        f'<div class="pattern-card-head"><span>Tabula Mercatuum Detected Patterns &amp; Measured Projections — {esc(pack["series"])}</span>'
+        f'<div class="pattern-card-head"><span>Tabula Mercatuum Detected Patterns — Grouped by Price Projection Thesis ({esc(pack["series"])})</span>'
         f'<a class="btn" href="{esc(tab_href)}" target="_blank" rel="noopener">{esc(tabula_btn_label)}</a></div>'
         f'<div class="bm-table-wrap"><table class="tbl-patterns"><thead><tr>'
-        f'<th>Detected Pattern</th><th>Analytical Relevance</th><th class="num">Key Trigger / Rail</th><th class="num">Measured Projection</th><th class="num">Invalidation</th>'
+        f'<th>Detected Pattern</th><th>Analytical Relevance</th><th class="num">Key Trigger / Rail</th><th class="num">Measured Projection (Arith · Geom)</th><th class="num">Invalidation</th>'
         f'</tr></thead><tbody>{"".join(trs)}</tbody></table></div></div>'
     )
+
+
+def _build_interactive_chart_cfg(
+    chart_id: str,
+    title: str,
+    bar_list: List[Dict[str, Any]],
+    unit: str = "$",
+    is_ratio: bool = False,
+    pat_pack: Optional[Dict[str, Any]] = None,
+    levels: Optional[List[Tuple[str, float]]] = None,
+    default_tf: str = "d",
+    default_scale: str = "lin",
+    default_range: str = "1Y",
+    default_ind: Optional[Dict[str, bool]] = None,
+    tabula_href: str = "",
+    max_bars: int = 1260,
+) -> Optional[Dict[str, Any]]:
+    if not bar_list or len(bar_list) < 15:
+        return None
+    dec = 4 if unit == "$" else 5
+    tail = bar_list[-max_bars:] if len(bar_list) > max_bars else bar_list
+    compact_bars = [
+        [
+            str(b["date"])[:10],
+            round(float(b["open"]), dec),
+            round(float(b["high"]), dec),
+            round(float(b["low"]), dec),
+            round(float(b["close"]), dec),
+        ]
+        for b in tail
+        if b.get("close") and b.get("open") and b.get("high") and b.get("low")
+    ]
+    if len(compact_bars) < 15:
+        return None
+    pats_clean = []
+    for it in ((pat_pack or {}).get("patterns") or []):
+        pats_clean.append({
+            "id": it.get("id"),
+            "kind": it.get("kind"),
+            "group": it.get("group") or "range_envelope",
+            "name": it.get("name") or it.get("pattern"),
+            "bias": it.get("bias") or "",
+            "relevance": it.get("relevance") or "",
+            "trigger_label": it.get("trigger_label") or it.get("trigger") or "",
+            "trigger_price": it.get("trigger_price"),
+            "target_arith": it.get("target_arith"),
+            "target_geom": it.get("target_geom"),
+            "target_down_arith": it.get("target_down_arith"),
+            "target_down_geom": it.get("target_down_geom"),
+            "invalidation_label": it.get("invalidation_label") or it.get("invalidation") or "",
+            "invalidation_price": it.get("invalidation_price"),
+            "implied_note": it.get("implied_note") or "",
+            "geometry": it.get("geometry") or {},
+        })
+    lvls_clean = [
+        {"label": str(lbl), "price": round(float(val), dec)}
+        for lbl, val in (levels or [])
+        if val is not None and math.isfinite(float(val)) and float(val) > 0
+    ]
+    return {
+        "id": chart_id,
+        "title": title,
+        "unit": unit,
+        "is_ratio": is_ratio,
+        "default_tf": default_tf,
+        "default_scale": default_scale,
+        "default_range": default_range,
+        "default_indicators": default_ind or {"ichi": False, "ma": True, "rsi": False, "macd": False},
+        "tabula_href": tabula_href,
+        "bars": compact_bars,
+        "levels": lvls_clean,
+        "patterns": pats_clean,
+    }
+
+
+def _wrap_interactive_chart(chart_id: str, static_svg_html: str, enabled: bool) -> str:
+    if not static_svg_html or not enabled:
+        return static_svg_html
+    return f'<div class="bm-ic-host" data-chart-id="{esc(chart_id)}"><div class="bm-ic-static">{static_svg_html}</div></div>'
 
 
 def _dynamic_price_scenarios(spot: Optional[float], near_step: float, bracket_step: float) -> Optional[Dict[str, float]]:
@@ -2064,11 +2319,62 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         unit=" oz",
         bench_scenarios=(gold_scenario_data or {}).get("scenarios"),
     )
-    nom_pat_card = _render_tabula_pattern_card(nom_pat_pack, tabula_slug, "-weekly", "Open Nominal in Tabula ↗")
-    etf_pat_card = _render_tabula_pattern_card(etf_pat_pack, tabula_slug, "-weekly", "Open in Tabula ↗")
-    gold_pat_card = _render_tabula_pattern_card(gold_pat_pack, tabula_slug, "-gold-monthly", "Open ÷ Gold in Tabula ↗")
+    nom_pat_card = _render_tabula_pattern_card(nom_pat_pack, tabula_slug, "-weekly", "Open Nominal in Tabula ↗", chart_id="ichi-nominal")
+    etf_pat_card = _render_tabula_pattern_card(etf_pat_pack, tabula_slug, "-weekly", "Open in Tabula ↗", chart_id="ratio-etf")
+    gold_pat_card = _render_tabula_pattern_card(gold_pat_pack, tabula_slug, "-gold-monthly", "Open ÷ Gold in Tabula ↗", chart_id="ratio-gold")
 
-    ichi_svg = mc.svg_ichimoku_price_rsi_macd(tk_u, bars, levels=price_levels[:2], window=252, pattern_pack=nom_pat_pack)
+    interactive_charts: Dict[str, Any] = {}
+    nom_ic = _build_interactive_chart_cfg(
+        "ichi-nominal",
+        f"{tk_u} — Nominal Candlesticks, Ichimoku & Auto-Laid Patterns",
+        bars,
+        unit="$",
+        is_ratio=False,
+        pat_pack=nom_pat_pack,
+        levels=price_levels[:4],
+        default_tf="d",
+        default_scale="lin",
+        default_range="1Y",
+        default_ind={"ichi": True, "ma": True, "rsi": True, "macd": True},
+        tabula_href=f"../../../tabula/#{tabula_slug}-weekly",
+    )
+    if nom_ic:
+        interactive_charts["ichi-nominal"] = nom_ic
+        classical_pats = [p for p in nom_ic["patterns"] if p.get("kind") in ("reg-channel", "reg-envelope", "double-bottom", "double-top", "triangle-wedge")]
+        tripeak_pats = [p for p in nom_ic["patterns"] if p.get("kind") in ("tri-peak-bottom", "tri-peak-top")]
+        if classical_pats:
+            interactive_charts["pat-classical"] = {
+                "id": "pat-classical",
+                "title": f"{tk_u} — Classical Pattern Scanner (Grouped by Projection Thesis)",
+                "unit": "$",
+                "is_ratio": False,
+                "default_tf": "d",
+                "default_scale": "lin",
+                "default_range": "6M",
+                "default_indicators": {"ichi": False, "ma": True, "rsi": False, "macd": False},
+                "tabula_href": f"../../../tabula/#{tabula_slug}-weekly",
+                "bars_ref": "ichi-nominal",
+                "levels": nom_ic["levels"],
+                "patterns": classical_pats,
+            }
+        if tripeak_pats:
+            interactive_charts["pat-tripeak"] = {
+                "id": "pat-tripeak",
+                "title": f"{tk_u} — Tri-Peak Fractal Scanner (Accumulation Base vs. Exhaustion Top)",
+                "unit": "$",
+                "is_ratio": False,
+                "default_tf": "d",
+                "default_scale": "lin",
+                "default_range": "1Y",
+                "default_indicators": {"ichi": False, "ma": False, "rsi": False, "macd": False},
+                "tabula_href": f"../../../tabula/#{tabula_slug}-weekly",
+                "bars_ref": "ichi-nominal",
+                "levels": [],
+                "patterns": tripeak_pats,
+            }
+
+    ichi_svg_raw = mc.svg_ichimoku_price_rsi_macd(tk_u, bars, levels=price_levels[:2], window=252, pattern_pack=nom_pat_pack)
+    ichi_svg = _wrap_interactive_chart("ichi-nominal", ichi_svg_raw, "ichi-nominal" in interactive_charts)
 
     # "What Is Marked, and What Each Mark Is Worth" Table
     marks_rows = []
@@ -2118,7 +2424,25 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     # TK / Gold SVG (with detected Gold-ratio patterns drawn directly onto candlesticks!)
     gold_floor = st_gold.get("ratio_min")
     gold_trig = st_gold.get("ratio_max")
-    gold_ratio_svg = mc.svg_ratio_panel(f"{tk_u} ÷ Gold Ratio (oz per share)", gold_ratio_pts, " oz", floor_val=gold_floor, trigger_val=gold_trig, log_scale=True, ohlc_bars=gold_ratio_ohlc, pattern_pack=gold_pat_pack)
+    gold_lvls = [(l, v) for l, v in [("Cycle Floor", gold_floor), ("Cycle Cap", gold_trig)] if v]
+    gold_ic = _build_interactive_chart_cfg(
+        "ratio-gold",
+        f"{tk_u} ÷ Gold Ratio (oz per share) — Interactive Patterns & Targets",
+        gold_ratio_ohlc,
+        unit=" oz",
+        is_ratio=True,
+        pat_pack=gold_pat_pack,
+        levels=gold_lvls,
+        default_tf="w",
+        default_scale="log",
+        default_range="2Y",
+        default_ind={"ichi": False, "ma": True, "rsi": False, "macd": False},
+        tabula_href=f"../../../tabula/#{tabula_slug}-gold-monthly",
+    )
+    if gold_ic:
+        interactive_charts["ratio-gold"] = gold_ic
+    gold_ratio_svg_raw = mc.svg_ratio_panel(f"{tk_u} ÷ Gold Ratio (oz per share)", gold_ratio_pts, " oz", floor_val=gold_floor, trigger_val=gold_trig, log_scale=True, ohlc_bars=gold_ratio_ohlc, pattern_pack=gold_pat_pack)
+    gold_ratio_svg = _wrap_interactive_chart("ratio-gold", gold_ratio_svg_raw, "ratio-gold" in interactive_charts)
 
     def _render_scenario_matrix_html(title: str, sym_label: str, unit_suffix: str, sc_data: Optional[Dict[str, Any]], note: str) -> str:
         if not sc_data:
@@ -2168,11 +2492,51 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         etf_scenario_data,
         f"<b>Reading the Matrix:</b> Translates {esc(tk_u)} ÷ {esc(etf_tk)} ratio boundaries into implied nominal share prices across clean {esc(etf_tk)} price levels below, near, and above spot.",
     )
-    etf_ratio_svg = mc.svg_ratio_panel(f"{tk_u} ÷ {etf_tk} Sector Relative Ratio", etf_ratio_pts, "x", floor_val=st_etf.get("ratio_min"), trigger_val=st_etf.get("ratio_max"), log_scale=True, ohlc_bars=etf_ratio_ohlc, pattern_pack=etf_pat_pack) if len(etf_ratio_pts) >= 20 else ""
-    peer_ratio_svg = mc.svg_ratio_panel(f"Primary Peer Pair: {tk_u} ÷ {peer_tk}", peer_ratio_pts, "x", floor_val=st_peer.get("ratio_min"), trigger_val=st_peer.get("ratio_max"), log_scale=True, ohlc_bars=peer_ratio_ohlc) if (peer_tk and len(peer_ratio_pts) >= 20) else ""
-    silver_ratio_svg = mc.svg_ratio_panel(f"{tk_u} ÷ Silver Ratio (oz per share — Real Refining Value Lens)", silver_ratio_pts, " oz", log_scale=True, ohlc_bars=silver_ratio_ohlc) if (sub.get("key") == "refining" and len(silver_ratio_pts) >= 20) else ""
+    etf_lvls = [(l, v) for l, v in [("Cycle Floor", st_etf.get("ratio_min")), ("Cycle Cap", st_etf.get("ratio_max"))] if v]
+    etf_ic = _build_interactive_chart_cfg(
+        "ratio-etf",
+        f"{tk_u} ÷ {etf_tk} Sector Relative Ratio — Interactive Patterns & Targets",
+        etf_ratio_ohlc,
+        unit="x",
+        is_ratio=True,
+        pat_pack=etf_pat_pack,
+        levels=etf_lvls,
+        default_tf="w",
+        default_scale="log",
+        default_range="2Y",
+        default_ind={"ichi": False, "ma": True, "rsi": False, "macd": False},
+        tabula_href=f"../../../tabula/#{tabula_slug}-weekly",
+    ) if len(etf_ratio_pts) >= 20 else None
+    if etf_ic:
+        interactive_charts["ratio-etf"] = etf_ic
+    etf_ratio_svg_raw = mc.svg_ratio_panel(f"{tk_u} ÷ {etf_tk} Sector Relative Ratio", etf_ratio_pts, "x", floor_val=st_etf.get("ratio_min"), trigger_val=st_etf.get("ratio_max"), log_scale=True, ohlc_bars=etf_ratio_ohlc, pattern_pack=etf_pat_pack) if len(etf_ratio_pts) >= 20 else ""
+    etf_ratio_svg = _wrap_interactive_chart("ratio-etf", etf_ratio_svg_raw, "ratio-etf" in interactive_charts)
 
-    # Secondary ratio charts (all rendered as Weekly OHLC Candlesticks!)
+    peer_pat_pack = _summarize_tabula_patterns(f"{tk_u} ÷ {peer_tk}", peer_ratio_ohlc, px_div_peer, unit="x", bench_scenarios=(peer_scenario_data or {}).get("scenarios")) if (peer_tk and len(peer_ratio_ohlc) >= 35 and px_div_peer) else None
+    peer_lvls = [(l, v) for l, v in [("Cycle Floor", st_peer.get("ratio_min")), ("Cycle Cap", st_peer.get("ratio_max"))] if v]
+    peer_ic = _build_interactive_chart_cfg(
+        "ratio-peer",
+        f"Primary Peer Pair: {tk_u} ÷ {peer_tk} — Interactive Patterns & Targets",
+        peer_ratio_ohlc,
+        unit="x",
+        is_ratio=True,
+        pat_pack=peer_pat_pack,
+        levels=peer_lvls,
+        default_tf="w",
+        default_scale="log",
+        default_range="2Y",
+        default_ind={"ichi": False, "ma": True, "rsi": False, "macd": False},
+        tabula_href=f"../../../tabula/#{tabula_slug}-weekly",
+    ) if (peer_tk and len(peer_ratio_pts) >= 20) else None
+    if peer_ic:
+        interactive_charts["ratio-peer"] = peer_ic
+    peer_ratio_svg_raw = mc.svg_ratio_panel(f"Primary Peer Pair: {tk_u} ÷ {peer_tk}", peer_ratio_pts, "x", floor_val=st_peer.get("ratio_min"), trigger_val=st_peer.get("ratio_max"), log_scale=True, ohlc_bars=peer_ratio_ohlc, pattern_pack=peer_pat_pack) if (peer_tk and len(peer_ratio_pts) >= 20) else ""
+    peer_ratio_svg = _wrap_interactive_chart("ratio-peer", peer_ratio_svg_raw, "ratio-peer" in interactive_charts)
+
+    silver_pat_pack = _summarize_tabula_patterns(f"{tk_u} ÷ Silver", silver_ratio_ohlc, px_div_silver, unit=" oz") if (sub.get("key") == "refining" and len(silver_ratio_ohlc) >= 35 and px_div_silver) else None
+    silver_ratio_svg_raw = mc.svg_ratio_panel(f"{tk_u} ÷ Silver Ratio (oz per share — Real Refining Value Lens)", silver_ratio_pts, " oz", log_scale=True, ohlc_bars=silver_ratio_ohlc, pattern_pack=silver_pat_pack) if (sub.get("key") == "refining" and len(silver_ratio_pts) >= 20) else ""
+
+    # Secondary ratio charts (all rendered as Interactive Weekly OHLC Candlesticks with print SVG fallback!)
     secondary_ratio_svgs = []
     if etf_ratio_svg:
         secondary_ratio_svgs.append(etf_ratio_svg)
@@ -2182,12 +2546,49 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         secondary_ratio_svgs.append(etf_matrix_html)
     if peer_ratio_svg:
         secondary_ratio_svgs.append(peer_ratio_svg)
-    if silver_ratio_svg:
-        secondary_ratio_svgs.append(silver_ratio_svg)
+    if silver_ratio_svg_raw:
+        sil_ic = _build_interactive_chart_cfg(
+            "ratio-comm",
+            f"{tk_u} ÷ Silver Ratio (oz per share) — Interactive Patterns & Targets",
+            silver_ratio_ohlc, unit=" oz", is_ratio=True, pat_pack=silver_pat_pack,
+            default_tf="w", default_scale="log", default_range="2Y",
+            default_ind={"ichi": False, "ma": True, "rsi": False, "macd": False},
+            tabula_href=f"../../../tabula/#{tabula_slug}-weekly",
+        )
+        if sil_ic:
+            interactive_charts["ratio-comm"] = sil_ic
+        secondary_ratio_svgs.append(_wrap_interactive_chart("ratio-comm", silver_ratio_svg_raw, "ratio-comm" in interactive_charts))
     elif sub.get("primary_commodity") == "NG" and len(ng_ratio_pts) >= 20:
-        secondary_ratio_svgs.append(mc.svg_ratio_panel(f"{tk_u} ÷ Henry Hub Natural Gas Ratio", ng_ratio_pts, " MMBtu", log_scale=True, ohlc_bars=ng_ratio_ohlc))
+        px_div_ng = (px / ng_spot) if (px and ng_spot and ng_spot > 0) else None
+        ng_pat_pack = _summarize_tabula_patterns(f"{tk_u} ÷ Henry Hub NG", ng_ratio_ohlc, px_div_ng, unit=" MMBtu") if (len(ng_ratio_ohlc) >= 35 and px_div_ng) else None
+        ng_ic = _build_interactive_chart_cfg(
+            "ratio-comm",
+            f"{tk_u} ÷ Henry Hub Natural Gas Ratio — Interactive Patterns & Targets",
+            ng_ratio_ohlc, unit=" MMBtu", is_ratio=True, pat_pack=ng_pat_pack,
+            default_tf="w", default_scale="log", default_range="2Y",
+            default_ind={"ichi": False, "ma": True, "rsi": False, "macd": False},
+            tabula_href=f"../../../tabula/#{tabula_slug}-weekly",
+        )
+        if ng_ic:
+            interactive_charts["ratio-comm"] = ng_ic
+        ng_svg_raw = mc.svg_ratio_panel(f"{tk_u} ÷ Henry Hub Natural Gas Ratio", ng_ratio_pts, " MMBtu", log_scale=True, ohlc_bars=ng_ratio_ohlc, pattern_pack=ng_pat_pack)
+        secondary_ratio_svgs.append(_wrap_interactive_chart("ratio-comm", ng_svg_raw, "ratio-comm" in interactive_charts))
     elif len(wti_ratio_pts) >= 20:
-        secondary_ratio_svgs.append(mc.svg_ratio_panel(f"{tk_u} ÷ WTI Crude Ratio (barrels per share)", wti_ratio_pts, " bbl", log_scale=True, ohlc_bars=wti_ratio_ohlc))
+        wti_pat_pack = _summarize_tabula_patterns(f"{tk_u} ÷ WTI Crude", wti_ratio_ohlc, px_div_wti, unit=" bbl") if (len(wti_ratio_ohlc) >= 35 and px_div_wti) else None
+        wti_ic = _build_interactive_chart_cfg(
+            "ratio-comm",
+            f"{tk_u} ÷ WTI Crude Ratio (barrels per share) — Interactive Patterns & Targets",
+            wti_ratio_ohlc, unit=" bbl", is_ratio=True, pat_pack=wti_pat_pack,
+            default_tf="w", default_scale="log", default_range="2Y",
+            default_ind={"ichi": False, "ma": True, "rsi": False, "macd": False},
+            tabula_href=f"../../../tabula/#{tabula_slug}-weekly",
+        )
+        if wti_ic:
+            interactive_charts["ratio-comm"] = wti_ic
+        wti_svg_raw = mc.svg_ratio_panel(f"{tk_u} ÷ WTI Crude Ratio (barrels per share)", wti_ratio_pts, " bbl", log_scale=True, ohlc_bars=wti_ratio_ohlc, pattern_pack=wti_pat_pack)
+        secondary_ratio_svgs.append(_wrap_interactive_chart("ratio-comm", wti_svg_raw, "ratio-comm" in interactive_charts))
+
+    interactive_charts_json = json.dumps({"ticker": tk_u, "charts": interactive_charts}, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
 
     # Commodity & Benchmark Statistical Table (Correlation, CV, Relative Spread)
     bench_stat_rows = []
@@ -2832,6 +3233,14 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         f'</div>'
     )
 
+    pat_classical_html = (
+        '<h3>B. Classical Pattern &amp; Tri-Peak Fractal Candlestick Scanners</h3>'
+        + _wrap_interactive_chart("pat-classical", f'<div class="chart-box">{pat_svg_inline}</div>', "pat-classical" in interactive_charts)
+    ) if pat_svg_inline else ""
+    pat_tripeak_html = (
+        _wrap_interactive_chart("pat-tripeak", f'<div class="chart-box">{tp_svg}</div>', "pat-tripeak" in interactive_charts)
+    ) if tp_svg else ""
+
     title_initial = esc(company_name[:1])
     title_rest = esc(company_name[1:])
 
@@ -2844,6 +3253,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IM+FELL+English+SC&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../brief_charts.css?v=20261206a">
 <style>
 :root{{
   --paper:#F7F0DE; --surface:#FDFAF2; --ink:#22190F; --soft:#5A4E3E; --grey:#9C9077;
@@ -3119,8 +3529,8 @@ code{{font-size:.84rem}}
   {ichi_svg}
   {nom_pat_card}
   {marks_html}
-  {f'<h3>B. Classical Pattern &amp; Tri-Peak Fractal Candlestick Scanners</h3><div class="chart-box">{pat_svg_inline}</div>' if pat_svg_inline else ''}
-  {f'<div class="chart-box">{tp_svg}</div>' if tp_svg else ''}
+  {pat_classical_html}
+  {pat_tripeak_html}
   <h3>C. Hard-Asset, Sector ETF &amp; Primary Peer Ratio Candlesticks &amp; Scenario Matrices</h3>
   {divergence_svg}
   {gold_ratio_svg}
@@ -3353,6 +3763,7 @@ code{{font-size:.84rem}}
   }}
   function closeChart(){{ modal.classList.remove('open'); inner.innerHTML = ''; }}
   document.querySelectorAll('.chart-box').forEach(function(b){{
+    if(b.closest('.bm-ic-static')) return;
     b.addEventListener('click', function(){{ openChart(b); }});
   }});
   document.getElementById('cz-in').addEventListener('click', function(){{ scale = Math.min(4, scale * 1.25); updTf(); }});
@@ -3380,6 +3791,8 @@ code{{font-size:.84rem}}
   stage.addEventListener('pointerup', function(){{ dragging = false; stage.classList.remove('drag'); }});
 }})();
 </script>
+<script type="application/json" id="bm-interactive-charts-data">{interactive_charts_json}</script>
+<script defer src="../../../brief_charts.js?v=20261206a"></script>
 </body>
 </html>
 """

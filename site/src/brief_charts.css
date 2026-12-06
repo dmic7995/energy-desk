@@ -1,0 +1,399 @@
+/* Tabula-grade Interactive Pattern Charts for Mensura Stock Briefs */
+:root {
+  --bm-bull: #1B7A4A;
+  --bm-bull-bg: rgba(27, 122, 74, 0.11);
+  --bm-bear: #A11A1E;
+  --bm-bear-bg: rgba(161, 26, 30, 0.11);
+  --bm-coil: #B86E14;
+  --bm-coil-bg: rgba(184, 110, 20, 0.12);
+  --bm-range: #5B21B6;
+  --bm-range-bg: rgba(91, 33, 182, 0.10);
+  --bm-canvas-bg: #FDFAF2;
+  --bm-canvas-grid: rgba(140, 127, 104, 0.24);
+  --bm-canvas-axis: #5A4E3E;
+  --bm-canvas-cross: rgba(34, 25, 15, 0.45);
+  --bm-toolbar-bg: #F1E3CF;
+}
+
+:root[data-theme="nocturne"] {
+  --bm-bull: #4ADE80;
+  --bm-bull-bg: rgba(74, 222, 128, 0.13);
+  --bm-bear: #F87171;
+  --bm-bear-bg: rgba(248, 113, 113, 0.14);
+  --bm-coil: #FBBF24;
+  --bm-coil-bg: rgba(251, 191, 36, 0.14);
+  --bm-range: #A78BFA;
+  --bm-range-bg: rgba(167, 139, 250, 0.14);
+  --bm-canvas-bg: #0E1B33;
+  --bm-canvas-grid: rgba(127, 155, 191, 0.18);
+  --bm-canvas-axis: #A8C0DC;
+  --bm-canvas-cross: rgba(238, 244, 252, 0.45);
+  --bm-toolbar-bg: #15284A;
+}
+
+/* Interactive chart container replaces static SVG on screen, falls back to SVG in print */
+.bm-ic-host {
+  position: relative;
+  margin: 0.9rem 0 1.05rem;
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-top: 2px solid var(--red);
+  break-inside: avoid;
+}
+.bm-ic-host.bm-ic-active > .bm-ic-static {
+  display: none;
+}
+.bm-ic-host .chart-box {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+/* Top Tabula-style toolbar */
+.bm-ic-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 6px 10px;
+  background: var(--bm-toolbar-bg);
+  border-bottom: 1px solid var(--hair);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11.5px;
+  line-height: 1.2;
+  user-select: none;
+}
+.bm-ic-title {
+  font-family: "IM FELL English SC", Georgia, serif;
+  font-size: 13px;
+  color: var(--ink);
+  letter-spacing: 0.03em;
+  margin-right: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.bm-ic-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px;
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+  background: var(--surface);
+}
+.bm-ic-btn {
+  border: 0;
+  background: transparent;
+  color: var(--soft);
+  padding: 3px 6px;
+  border-radius: 2px;
+  cursor: pointer;
+  font: 600 11px/1.15 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: background 0.12s, color 0.12s;
+  white-space: nowrap;
+}
+.bm-ic-btn:hover {
+  background: var(--tint);
+  color: var(--ink);
+}
+.bm-ic-btn.on {
+  background: var(--red);
+  color: #FDFAF2;
+}
+:root[data-theme="nocturne"] .bm-ic-btn.on {
+  background: var(--gold);
+  color: #0B1528;
+}
+.bm-ic-btn.bm-ic-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Thesis group color-coded filter bar */
+.bm-ic-thesis-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  padding: 6px 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--hair);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px;
+}
+.bm-ic-thesis-lbl {
+  font-family: "IM FELL English SC", Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--soft);
+  margin-right: 2px;
+}
+.bm-ic-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--hair);
+  background: transparent;
+  color: var(--soft);
+  cursor: pointer;
+  font: 600 11px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: all 0.14s ease;
+}
+.bm-ic-pill .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.bm-ic-pill.g-bull_breakout .dot { background: var(--bm-bull); }
+.bm-ic-pill.g-bear_breakdown .dot { background: var(--bm-bear); }
+.bm-ic-pill.g-compression_coil .dot { background: var(--bm-coil); }
+.bm-ic-pill.g-range_envelope .dot { background: var(--bm-range); }
+
+.bm-ic-pill.on.g-bull_breakout {
+  border-color: var(--bm-bull);
+  background: var(--bm-bull-bg);
+  color: var(--bm-bull);
+}
+.bm-ic-pill.on.g-bear_breakdown {
+  border-color: var(--bm-bear);
+  background: var(--bm-bear-bg);
+  color: var(--bm-bear);
+}
+.bm-ic-pill.on.g-compression_coil {
+  border-color: var(--bm-coil);
+  background: var(--bm-coil-bg);
+  color: var(--bm-coil);
+}
+.bm-ic-pill.on.g-range_envelope {
+  border-color: var(--bm-range);
+  background: var(--bm-range-bg);
+  color: var(--bm-range);
+}
+.bm-ic-pill.on.g-util {
+  border-color: var(--red);
+  background: var(--tint);
+  color: var(--ink);
+}
+.bm-ic-pill:not(.on) {
+  opacity: 0.55;
+}
+.bm-ic-pill:hover {
+  opacity: 1;
+}
+
+/* Live HUD bar (OHLC + indicator readout on crosshair hover) */
+.bm-ic-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 4px 10px;
+  background: var(--bm-canvas-bg);
+  border-bottom: 1px solid var(--hair);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  color: var(--soft);
+  min-height: 24px;
+}
+.bm-ic-hud b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.bm-ic-hud .up { color: var(--bm-bull); font-weight: 600; }
+.bm-ic-hud .dn { color: var(--bm-bear); font-weight: 600; }
+.bm-ic-hud .hint {
+  margin-left: auto;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 10.5px;
+  color: var(--grey);
+}
+
+/* Canvas viewport */
+.bm-ic-stage {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  background: var(--bm-canvas-bg);
+  touch-action: none;
+  cursor: crosshair;
+  overflow: hidden;
+}
+.bm-ic-stage.is-ratio {
+  height: 390px;
+}
+.bm-ic-stage.is-draw {
+  cursor: copy;
+}
+.bm-ic-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Pattern thesis chips rail below canvas (click to isolate & frame target) */
+.bm-ic-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--surface);
+  border-top: 1px solid var(--hair);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.bm-ic-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 7px;
+}
+.bm-ic-cg-tag {
+  font-family: "IM FELL English SC", Georgia, serif;
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 2px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.bm-ic-cg-tag.g-bull_breakout { background: var(--bm-bull-bg); color: var(--bm-bull); border-left: 2.5px solid var(--bm-bull); }
+.bm-ic-cg-tag.g-bear_breakdown { background: var(--bm-bear-bg); color: var(--bm-bear); border-left: 2.5px solid var(--bm-bear); }
+.bm-ic-cg-tag.g-compression_coil { background: var(--bm-coil-bg); color: var(--bm-coil); border-left: 2.5px solid var(--bm-coil); }
+.bm-ic-cg-tag.g-range_envelope { background: var(--bm-range-bg); color: var(--bm-range); border-left: 2.5px solid var(--bm-range); }
+
+.bm-ic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 3px;
+  border: 1px solid var(--hair);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: left;
+  transition: border-color 0.14s, background 0.14s, transform 0.1s;
+}
+.bm-ic-chip:hover {
+  border-color: var(--ink);
+}
+.bm-ic-chip.active.g-bull_breakout { border-color: var(--bm-bull); background: var(--bm-bull-bg); box-shadow: inset 0 0 0 1px var(--bm-bull); }
+.bm-ic-chip.active.g-bear_breakdown { border-color: var(--bm-bear); background: var(--bm-bear-bg); box-shadow: inset 0 0 0 1px var(--bm-bear); }
+.bm-ic-chip.active.g-compression_coil { border-color: var(--bm-coil); background: var(--bm-coil-bg); box-shadow: inset 0 0 0 1px var(--bm-coil); }
+.bm-ic-chip.active.g-range_envelope { border-color: var(--bm-range); background: var(--bm-range-bg); box-shadow: inset 0 0 0 1px var(--bm-range); }
+.bm-ic-chip .nm { font-weight: 600; }
+.bm-ic-chip .tgt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 600; }
+.bm-ic-chip.g-bull_breakout .tgt { color: var(--bm-bull); }
+.bm-ic-chip.g-bear_breakdown .tgt { color: var(--bm-bear); }
+.bm-ic-chip.g-compression_coil .tgt { color: var(--bm-coil); }
+.bm-ic-chip.g-range_envelope .tgt { color: var(--bm-range); }
+.bm-ic-chip .sub { color: var(--soft); font-size: 10.5px; }
+
+/* Selected pattern detail strip */
+.bm-ic-detail {
+  padding: 7px 10px;
+  background: var(--tint);
+  border-top: 1px solid var(--hair);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink);
+  display: none;
+}
+.bm-ic-detail.show { display: block; }
+.bm-ic-detail-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: baseline;
+}
+.bm-ic-detail-row strong { color: var(--ink); }
+.bm-ic-detail .muted { font-size: 11.5px; color: var(--soft); margin-top: 2px; }
+
+/* Fullscreen modal expansion (keeps exact live canvas state) */
+.bm-ic-host.bm-ic-expanded {
+  position: fixed;
+  inset: 14px;
+  z-index: 1050;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  border: 2px solid var(--red);
+  overflow: hidden;
+}
+.bm-ic-host.bm-ic-expanded .bm-ic-stage {
+  flex: 1 1 auto;
+  height: auto !important;
+  min-height: 360px;
+}
+.bm-ic-host.bm-ic-expanded .bm-ic-chips {
+  max-height: 160px;
+  overflow-y: auto;
+}
+.bm-ic-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1040;
+  background: rgba(11, 21, 40, 0.82);
+  display: none;
+}
+.bm-ic-backdrop.show { display: block; }
+
+/* Pattern table thesis group header rows + focus button */
+.tbl-patterns tr.thesis-grp-row td {
+  font-family: "IM FELL English SC", Georgia, serif;
+  font-size: 0.84rem;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  padding: 5px 8px;
+  border-top: 1.2px solid var(--hair);
+}
+.tbl-patterns tr.thesis-grp-row.g-bull_breakout td { background: var(--bm-bull-bg); color: var(--bm-bull); border-left: 3px solid var(--bm-bull); }
+.tbl-patterns tr.thesis-grp-row.g-bear_breakdown td { background: var(--bm-bear-bg); color: var(--bm-bear); border-left: 3px solid var(--bm-bear); }
+.tbl-patterns tr.thesis-grp-row.g-compression_coil td { background: var(--bm-coil-bg); color: var(--bm-coil); border-left: 3px solid var(--bm-coil); }
+.tbl-patterns tr.thesis-grp-row.g-range_envelope td { background: var(--bm-range-bg); color: var(--bm-range); border-left: 3px solid var(--bm-range); }
+
+.bm-focus-btn {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 7px;
+  border-radius: 2px;
+  border: 1px solid var(--hair);
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 10.5px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+.bm-focus-btn:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+@media (max-width: 720px) {
+  .bm-ic-stage { height: 360px; }
+  .bm-ic-stage.is-ratio { height: 320px; }
+  .bm-ic-hud .hint { display: none; }
+  .bm-ic-host.bm-ic-expanded { inset: 6px; }
+}
+
+@media print {
+  .bm-ic-live,
+  .bm-ic-backdrop,
+  .bm-focus-btn {
+    display: none !important;
+  }
+  .bm-ic-host.bm-ic-active > .bm-ic-static {
+    display: block !important;
+  }
+  .bm-ic-host {
+    border: 0 !important;
+    margin: 0.7rem 0 !important;
+  }
+}
