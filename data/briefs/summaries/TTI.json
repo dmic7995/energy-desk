@@ -13,7 +13,7 @@
   "primary_commodity": "WTI",
   "compiled_date": "2026-12-05",
   "price": 6.32,
-  "price_date": "2026-12-05",
+  "price_date": "2026-12-04",
   "currency": "USD",
   "financial_currency": "USD",
   "market_cap": 938077504.0,
@@ -57,7 +57,23 @@
     "latest_pv": 3800,
     "pending": false
   },
-  "returns": {},
+  "returns": {
+    "close": 6.32,
+    "date": "2026-12-04",
+    "1d": -4.242424242424237,
+    "1w": 0.4769475357710773,
+    "1m": 2.265372168284796,
+    "3m": -8.538350217076696,
+    "6m": -31.969860064585564,
+    "1y": -26.9364161849711,
+    "5y": 126.52329749103943,
+    "ytd": -35.44433094994892,
+    "hi52": 12.54,
+    "lo52": 4.87,
+    "hi52_date": "2026-02-04",
+    "lo52_date": "2026-10-22",
+    "1y_real_cpi": -29.414259696103763
+  },
   "quarterly_financials": [
     {
       "qkey": "2026Q3",
@@ -630,15 +646,237 @@
     }
   },
   "technicals": {
-    "tri_peak_latest_top": null,
-    "tri_peak_latest_bottom": null,
+    "close": 6.32,
+    "sma50": 5.944600000000001,
+    "sma200": 8.098400000000014,
+    "rsi14": 53.01442875089843,
+    "rsi_ma14": 54.24346828263152,
+    "macd": 0.1422920703859445,
+    "macd_signal": 0.10429557734066841,
+    "macd_hist": 0.03799649304527608,
+    "tenkan": 6.21,
+    "kijun": 6.1899999999999995,
+    "span_a": 5.5375,
+    "span_b": 6.785,
+    "cloud_posture": "Inside Kumo (equilibrium / transition)",
+    "tri_peak_latest_top": {
+      "structure": "tri_peak_top",
+      "subtype": "Ascending Tri-Peak (Three Drives Up)",
+      "peaks": [
+        {
+          "type": "H",
+          "idx": 153,
+          "date": "2026-10-28",
+          "price": 6.1
+        },
+        {
+          "type": "H",
+          "idx": 169,
+          "date": "2026-11-19",
+          "price": 6.59
+        },
+        {
+          "type": "H",
+          "idx": 176,
+          "date": "2026-12-01",
+          "price": 6.87
+        }
+      ],
+      "troughs": [
+        {
+          "type": "L",
+          "idx": 156,
+          "date": "2026-11-02",
+          "price": 5.51
+        },
+        {
+          "type": "L",
+          "idx": 172,
+          "date": "2026-11-24",
+          "price": 5.55
+        }
+      ],
+      "neckline": 5.51,
+      "peak_extreme": 6.87,
+      "measured_downside_target": 4.15,
+      "breakout_state": "intact_above_neckline"
+    },
+    "tri_peak_latest_bottom": {
+      "structure": "tri_peak_bottom",
+      "subtype": "Mixed Tri-Peak Base",
+      "troughs": [
+        {
+          "type": "L",
+          "idx": 149,
+          "date": "2026-10-22",
+          "price": 4.87
+        },
+        {
+          "type": "L",
+          "idx": 156,
+          "date": "2026-11-02",
+          "price": 5.51
+        },
+        {
+          "type": "L",
+          "idx": 172,
+          "date": "2026-11-24",
+          "price": 5.55
+        }
+      ],
+      "peaks": [
+        {
+          "type": "H",
+          "idx": 153,
+          "date": "2026-10-28",
+          "price": 6.1
+        },
+        {
+          "type": "H",
+          "idx": 169,
+          "date": "2026-11-19",
+          "price": 6.59
+        }
+      ],
+      "neckline": 6.59,
+      "trough_extreme": 4.87,
+      "measured_upside_target": 8.31,
+      "breakout_state": "base_forming_below_neckline"
+    },
     "ta_signals": [],
-    "ta_trend": null
+    "ta_trend": {
+      "bias": "neutral",
+      "above_sma20": true,
+      "above_sma50": true,
+      "above_sma100": false,
+      "above_sma200": false,
+      "sma20": 6.229,
+      "sma50": 5.9446,
+      "sma100": 6.7205,
+      "sma200": 8.0984,
+      "ema21": 6.223,
+      "dist_sma200_pct": -21.96,
+      "recent_cross": {
+        "type": "death_cross",
+        "date": "2026-08-13"
+      }
+    }
   },
   "tabula_pattern_projections": {
-    "nominal": [],
-    "etf_ratio": [],
-    "gold_ratio": []
+    "nominal": [
+      {
+        "pattern": "Descending Channel",
+        "bias": "Bearish",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.76); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline $4.90",
+        "projection": "Upper rail $6.46 (+2.3%); Mid $4.90",
+        "projection_num": 6.4644,
+        "invalidation": "Lower rail $3.34"
+      },
+      {
+        "pattern": "Converging Wedge / Triangle",
+        "bias": "Compression Squeeze",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper $6.96 / Lower $4.90",
+        "projection": "Breakout $7.56 | Breakdown $4.30",
+        "projection_num": 7.5575,
+        "invalidation": "Lower rail $4.90"
+      },
+      {
+        "pattern": "Tri-Peak Base: Mixed Tri-Peak Base",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline $6.59",
+        "projection": "$8.31 (+31.5%)",
+        "projection_num": 8.31,
+        "invalidation": "Base extreme $4.87"
+      },
+      {
+        "pattern": "Tri-Peak Top: Ascending Tri-Peak (Three Drives Up)",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline $5.51",
+        "projection": "$4.15 (-34.3%)",
+        "projection_num": 4.15,
+        "invalidation": "Peak cap $6.87"
+      }
+    ],
+    "etf_ratio": [
+      {
+        "pattern": "Descending Channel",
+        "bias": "Bearish",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.61); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline 0.01310x",
+        "projection": "Upper rail 0.01840x (+5.0%) ($6.44 @ $350 \u00b7 $6.62 @ $360 \u00b7 $7.36 @ $400); Mid 0.01310x",
+        "projection_num": 0.0184,
+        "invalidation": "Lower rail 0.00780x ($2.73 @ $350 \u00b7 $2.81 @ $360 \u00b7 $3.12 @ $400)"
+      },
+      {
+        "pattern": "Symmetrical Triangle",
+        "bias": "Compression Squeeze",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper 0.01807x / Lower 0.01823x",
+        "projection": "Breakout 0.01951x ($6.83 @ $350 \u00b7 $7.02 @ $360 \u00b7 $7.80 @ $400) | Breakdown 0.01678x",
+        "projection_num": 0.01951,
+        "invalidation": "Lower rail 0.01823x"
+      },
+      {
+        "pattern": "Tri-Peak Base: Ascending Accumulation Tri-Peak Base",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline 0.01850x",
+        "projection": "0.02370x (+35.2%) ($8.29 @ $350 \u00b7 $8.53 @ $360 \u00b7 $9.48 @ $400)",
+        "projection_num": 0.0237,
+        "invalidation": "Base extreme 0.01340x"
+      },
+      {
+        "pattern": "Tri-Peak Top: Mixed Tri-Peak Top",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline 0.01420x",
+        "projection": "0.00990x (-43.5%) ($3.47 @ $350 \u00b7 $3.56 @ $360 \u00b7 $3.96 @ $400)",
+        "projection_num": 0.0099,
+        "invalidation": "Peak cap 0.01850x"
+      }
+    ],
+    "gold_ratio": [
+      {
+        "pattern": "Descending Channel",
+        "bias": "Bearish",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.56); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline 0.00130 oz",
+        "projection": "Upper rail 0.00180 oz (+8.8%) ($6.30 @ $3,500 \u00b7 $6.84 @ $3,800 \u00b7 $7.20 @ $4,000); Mid 0.00130 oz",
+        "projection_num": 0.0018,
+        "invalidation": "Lower rail 0.00070 oz ($2.45 @ $3,500 \u00b7 $2.66 @ $3,800 \u00b7 $2.80 @ $4,000)"
+      },
+      {
+        "pattern": "Rising Wedge",
+        "bias": "Bearish Breakdown Bias",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper 0.00189 oz / Lower 0.00170 oz",
+        "projection": "Breakout 0.00206 oz ($7.21 @ $3,500 \u00b7 $7.83 @ $3,800 \u00b7 $8.24 @ $4,000) | Breakdown 0.00154 oz",
+        "projection_num": 0.00206,
+        "invalidation": "Lower rail 0.00170 oz"
+      },
+      {
+        "pattern": "Tri-Peak Base: Mixed Tri-Peak Base",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline 0.00170 oz",
+        "projection": "0.00220 oz (+33.0%) ($7.70 @ $3,500 \u00b7 $8.36 @ $3,800 \u00b7 $8.80 @ $4,000)",
+        "projection_num": 0.0022,
+        "invalidation": "Base extreme 0.00130 oz"
+      },
+      {
+        "pattern": "Tri-Peak Top: Ascending Tri-Peak (Three Drives Up)",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline 0.00160 oz",
+        "projection": "0.00130 oz (-21.4%) ($4.55 @ $3,500 \u00b7 $4.94 @ $3,800 \u00b7 $5.20 @ $4,000)",
+        "projection_num": 0.0013,
+        "invalidation": "Peak cap 0.00180 oz"
+      }
+    ]
   },
   "hard_asset_and_ratios": {
     "px_div_gold": 0.0016544069526975736,
@@ -656,13 +894,247 @@
     "rf_pct": 5.0220003,
     "etf_tk": "OIH",
     "peer_tk": "SLB",
-    "gold_stats": {},
-    "wti_stats": {},
+    "gold_stats": {
+      "n": 252,
+      "start_date": "2025-12-04",
+      "end_date": "2026-12-04",
+      "corr": 0.14795965093831323,
+      "stock_chg_pct": -28.50678733031674,
+      "bench_chg_pct": -10.834315342917744,
+      "rel_spread_pct": -17.672471987398996,
+      "ratio_now": 0.0016704992995533001,
+      "ratio_med": 0.0019567489198125112,
+      "ratio_min": 0.0012595851061272564,
+      "ratio_max": 0.002817598851172349,
+      "ratio_chg_pct": -19.81981303162158,
+      "ratio_cv": 0.18764220570206397,
+      "stock_cv": 0.21623479333582044,
+      "bench_cv": 0.08668899529777
+    },
+    "wti_stats": {
+      "n": 252,
+      "start_date": "2025-12-04",
+      "end_date": "2026-12-04",
+      "corr": -0.03605975450713949,
+      "stock_chg_pct": -28.50678733031674,
+      "bench_chg_pct": 39.34975699681582,
+      "rel_spread_pct": -67.85654432713255,
+      "ratio_now": 0.07600721587492483,
+      "ratio_med": 0.1002557372808103,
+      "ratio_min": 0.05054987459000579,
+      "ratio_max": 0.20131401617250672,
+      "ratio_chg_pct": -48.69512928442574,
+      "ratio_cv": 0.36680821317320306,
+      "stock_cv": 0.21623479333582044,
+      "bench_cv": 0.18048637236304632
+    },
     "ng_stats": {},
-    "etf_stats": {},
+    "etf_stats": {
+      "n": 252,
+      "start_date": "2025-12-04",
+      "end_date": "2026-12-04",
+      "corr": 0.4810117543558257,
+      "stock_chg_pct": -28.50678733031674,
+      "bench_chg_pct": 17.342356998763584,
+      "rel_spread_pct": -45.849144329080325,
+      "ratio_now": 0.017524401064773737,
+      "ratio_med": 0.022053497827580978,
+      "ratio_min": 0.013369781312127236,
+      "ratio_max": 0.0355221325507459,
+      "ratio_chg_pct": -39.07297032525384,
+      "ratio_cv": 0.2599984522327163,
+      "stock_cv": 0.21623479333582044,
+      "bench_cv": 0.10496717225168067
+    },
     "peer_stats": {},
-    "gold_scenario_matrix": null,
-    "etf_scenario_matrix": null,
+    "gold_scenario_matrix": {
+      "benchmark": "Gold (oz)",
+      "spot_benchmark": 3820.1,
+      "scenarios": {
+        "spot": 3820.1,
+        "below": 3500.0,
+        "nearest": 3800.0,
+        "above": 4000.0
+      },
+      "columns": [
+        {
+          "label": "Below (500-step)",
+          "bench_price": 3500.0
+        },
+        {
+          "label": "Nearest (100-step)",
+          "bench_price": 3800.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 3820.1
+        },
+        {
+          "label": "Above (500-step)",
+          "bench_price": 4000.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.00126,
+          "implied": {
+            "Below (500-step)": 4.41,
+            "Nearest (100-step)": 4.79,
+            "Spot": 4.81,
+            "Above (500-step)": 5.04
+          },
+          "implied_by_price": {
+            "$3,500": 4.41,
+            "$3,800": 4.79,
+            "$3,820.1": 4.81,
+            "$4,000": 5.04
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.00196,
+          "implied": {
+            "Below (500-step)": 6.85,
+            "Nearest (100-step)": 7.44,
+            "Spot": 7.47,
+            "Above (500-step)": 7.83
+          },
+          "implied_by_price": {
+            "$3,500": 6.85,
+            "$3,800": 7.44,
+            "$3,820.1": 7.47,
+            "$4,000": 7.83
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.00165,
+          "implied": {
+            "Below (500-step)": 5.79,
+            "Nearest (100-step)": 6.29,
+            "Spot": 6.32,
+            "Above (500-step)": 6.62
+          },
+          "implied_by_price": {
+            "$3,500": 5.79,
+            "$3,800": 6.29,
+            "$3,820.1": 6.32,
+            "$4,000": 6.62
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.00282,
+          "implied": {
+            "Below (500-step)": 9.86,
+            "Nearest (100-step)": 10.71,
+            "Spot": 10.76,
+            "Above (500-step)": 11.27
+          },
+          "implied_by_price": {
+            "$3,500": 9.86,
+            "$3,800": 10.71,
+            "$3,820.1": 10.76,
+            "$4,000": 11.27
+          }
+        }
+      ]
+    },
+    "etf_scenario_matrix": {
+      "benchmark": "OIH",
+      "spot_benchmark": 360.64,
+      "scenarios": {
+        "spot": 360.64,
+        "below": 350.0,
+        "nearest": 360.0,
+        "above": 400.0
+      },
+      "columns": [
+        {
+          "label": "Below (50-step)",
+          "bench_price": 350.0
+        },
+        {
+          "label": "Nearest (10-step)",
+          "bench_price": 360.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 360.64
+        },
+        {
+          "label": "Above (50-step)",
+          "bench_price": 400.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.01337,
+          "implied": {
+            "Below (50-step)": 4.68,
+            "Nearest (10-step)": 4.81,
+            "Spot": 4.82,
+            "Above (50-step)": 5.35
+          },
+          "implied_by_price": {
+            "$350": 4.68,
+            "$360": 4.81,
+            "$360.64": 4.82,
+            "$400": 5.35
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.02205,
+          "implied": {
+            "Below (50-step)": 7.72,
+            "Nearest (10-step)": 7.94,
+            "Spot": 7.95,
+            "Above (50-step)": 8.82
+          },
+          "implied_by_price": {
+            "$350": 7.72,
+            "$360": 7.94,
+            "$360.64": 7.95,
+            "$400": 8.82
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.01752,
+          "implied": {
+            "Below (50-step)": 6.13,
+            "Nearest (10-step)": 6.31,
+            "Spot": 6.32,
+            "Above (50-step)": 7.01
+          },
+          "implied_by_price": {
+            "$350": 6.13,
+            "$360": 6.31,
+            "$360.64": 6.32,
+            "$400": 7.01
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.03552,
+          "implied": {
+            "Below (50-step)": 12.43,
+            "Nearest (10-step)": 12.79,
+            "Spot": 12.81,
+            "Above (50-step)": 14.21
+          },
+          "implied_by_price": {
+            "$350": 12.43,
+            "$360": 12.79,
+            "$360.64": 12.81,
+            "$400": 14.21
+          }
+        }
+      ]
+    },
     "peer_scenario_matrix": null
   },
   "consensus_and_peers": {
@@ -713,6 +1185,36 @@
   ],
   "recent_events": [
     {
+      "date": "\u2014",
+      "kind": "Corporate IR Release",
+      "title": "TETRA TECHNOLOGIES, INC. REPORTS STRONG THIRD-QUARTER 2026 RESULTS",
+      "src": "Company Website"
+    },
+    {
+      "date": "\u2014",
+      "kind": "Corporate IR Release",
+      "title": "TETRA TECHNOLOGIES, INC. ANNOUNCES DATE FOR THIRD QUARTER 2026 EARNINGS CONFERENCE CALL",
+      "src": "Company Website"
+    },
+    {
+      "date": "\u2014",
+      "kind": "Corporate IR Release",
+      "title": "TETRA TECHNOLOGIES, INC. TO PARTICIPATE IN UPCOMING INVESTOR CONFERENCES",
+      "src": "Company Website"
+    },
+    {
+      "date": "\u2014",
+      "kind": "Corporate IR Release",
+      "title": "TETRA TECHNOLOGIES, INC. REPORTS STRONG SECOND-QUARTER 2026 RESULTS",
+      "src": "Company Website"
+    },
+    {
+      "date": "\u2014",
+      "kind": "Corporate IR Release",
+      "title": "TETRA TECHNOLOGIES, INC. ANNOUNCES DATE FOR SECOND QUARTER 2026 EARNINGS CONFERENCE CALL",
+      "src": "Company Website"
+    },
+    {
       "date": "2026-12-04",
       "kind": "Insider Form 4",
       "title": "Form 4 insider transaction report (0001660437-26-000006)",
@@ -729,36 +1231,6 @@
       "kind": "Company / Market News",
       "title": "Should You Buy Albemarle Stock For Its Cash?",
       "src": "Trefis"
-    },
-    {
-      "date": "2026-11-04",
-      "kind": "Company / Market News",
-      "title": "Tetra Technologies Inc (TTI) (Q3 2026) Earnings Call Highlights: Record Q3 Revenue of $168 ...",
-      "src": "GuruFocus.com"
-    },
-    {
-      "date": "2026-11-04",
-      "kind": "Company / Market News",
-      "title": "What Tetra Technologies (TTI) Said on Its Q3 Earnings Call",
-      "src": "MarketBeat"
-    },
-    {
-      "date": "2026-11-03",
-      "kind": "Company / Market News",
-      "title": "TETRA (TTI) Q3 2026 Earnings Call Transcript",
-      "src": "Motley Fool"
-    },
-    {
-      "date": "2026-11-03",
-      "kind": "Company / Market News",
-      "title": "Tetra Technologies: Q3 Earnings Snapshot",
-      "src": "Associated Press"
-    },
-    {
-      "date": "2026-11-02",
-      "kind": "Corporate Filing",
-      "title": "SEC Form 10-Q (period 2026-09-30): 10-Q",
-      "src": "SEC EDGAR"
     }
   ],
   "project_context_2024_2026": {
@@ -874,5 +1346,161 @@
     "Form 8-K (2026-06-15, period 2026-06-12)",
     "Form 10-K (2026-02-25, period 2025-12-31)"
   ],
+  "corporate_website_intel": {
+    "website": "https://onetetra.com",
+    "status": "ok",
+    "pages_fetched": 5,
+    "operations_facts": [
+      {
+        "text": "Our Water and Flowback Services Division provides oil and gas operators with comprehensive water management services. The division also provides frac flowback, production well testing, offshore rig cooling, and other associated services and early production facilities (EPFs) in many of the major oil and gas producing regions in the United States, Mexico and ",
+        "url": "https://onetetra.com/about-tetra/",
+        "category": "about"
+      },
+      {
+        "text": "Our Completion Fluids and Products Division manufactures and markets clear brine fluids, additives, and associated products and services to the oil and gas industry for use in well drilling, completion and workover operations in the United States and in certain countries in Latin America, Europe, Asia, the Middle East and Africa. The division also markets li",
+        "url": "https://onetetra.com/about-tetra/",
+        "category": "about"
+      },
+      {
+        "text": "Founded in 1981 and headquartered in Spring, Texas , TETRA is a global company with employees and operations on six continents. Our products and services are delivered through two business divisions \u2014 Completion Fluids & Products and Water & Flowback Services.",
+        "url": "https://onetetra.com/about-tetra/",
+        "category": "about"
+      },
+      {
+        "text": "Production Testing & Flowback Services Surface Well Testing Frac Flowback and Sand Management Frac Plug / Sleeve Drillout",
+        "url": "https://onetetra.com/",
+        "category": "homepage"
+      },
+      {
+        "text": "Completion Fluids and Additives Multi\u2011Use Completion Fluid Systems",
+        "url": "https://onetetra.com/",
+        "category": "homepage"
+      },
+      {
+        "text": "Contact + Western Hemisphere Service Centers + Argentina Arkansas, USA Eastern Hemisphere Service Centers + Europe Supplier Relations",
+        "url": "https://onetetra.com/",
+        "category": "homepage"
+      },
+      {
+        "text": "TETRA TECHNOLOGIES, INC. REPORTS STRONG THIRD-QUARTER 2026 RESULTS November 2, 2026 \u2013 5:00 pm",
+        "url": "https://onetetra.com/",
+        "category": "homepage"
+      },
+      {
+        "text": "TETRA TECHNOLOGIES, INC. ANNOUNCES DATE FOR THIRD QUARTER 2026 EARNINGS CONFERENCE CALL September 30, 2026 \u2013 1:14 pm",
+        "url": "https://onetetra.com/",
+        "category": "homepage"
+      }
+    ],
+    "press_releases": [
+      {
+        "date": "",
+        "title": "TETRA TECHNOLOGIES, INC. REPORTS STRONG THIRD-QUARTER 2026 RESULTS",
+        "url": "https://ir.onetetra.com/news/news-details/2026/TETRA-TECHNOLOGIES-INC--REPORTS-STRONG-THIRD-QUARTER-2026-RESULTS/default.aspx",
+        "page": "homepage"
+      },
+      {
+        "date": "",
+        "title": "TETRA TECHNOLOGIES, INC. ANNOUNCES DATE FOR THIRD QUARTER 2026 EARNINGS CONFERENCE CALL",
+        "url": "https://ir.onetetra.com/news/news-details/2026/TETRA-TECHNOLOGIES-INC--ANNOUNCES-DATE-FOR-THIRD-QUARTER-2026-EARNINGS-CONFERENCE-CALL/default.aspx",
+        "page": "homepage"
+      },
+      {
+        "date": "",
+        "title": "TETRA TECHNOLOGIES, INC. TO PARTICIPATE IN UPCOMING INVESTOR CONFERENCES",
+        "url": "https://ir.onetetra.com/news/news-details/2026/TETRA-TECHNOLOGIES-INC--TO-PARTICIPATE-IN-UPCOMING-INVESTOR-CONFERENCES-adaac69b3/default.aspx",
+        "page": "homepage"
+      },
+      {
+        "date": "",
+        "title": "TETRA TECHNOLOGIES, INC. REPORTS STRONG SECOND-QUARTER 2026 RESULTS",
+        "url": "https://ir.onetetra.com/news/news-details/2026/TETRA-TECHNOLOGIES-INC--REPORTS-STRONG-SECOND-QUARTER-2026-RESULTS/default.aspx",
+        "page": "homepage"
+      },
+      {
+        "date": "",
+        "title": "TETRA TECHNOLOGIES, INC. ANNOUNCES DATE FOR SECOND QUARTER 2026 EARNINGS CONFERENCE CALL",
+        "url": "https://ir.onetetra.com/news/news-details/2026/TETRA-TECHNOLOGIES-INC--ANNOUNCES-DATE-FOR-SECOND-QUARTER-2026-EARNINGS-CONFERENCE-CALL/default.aspx",
+        "page": "homepage"
+      }
+    ]
+  },
+  "nuntii_and_news_intel": {
+    "news_source_excerpts": [
+      {
+        "date": "2026-11-12",
+        "source": "Insider Monkey",
+        "title": "TETRA Technologies (TTI): Water Margins Expand as Desalination Projects Await Commercial Progress",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/tetra-technologies-tti-water-margins-175205799.html",
+        "excerpt": "We just published the list of the 10 Best Water Recycling Stocks to Buy and TETRA Technologies, Inc. (NYSE:TTI) ranked 7th on this list. Why Is Water Recycling Becoming an Investment Opportunity? Water recycling stocks offer exposure to companies that treat used water so it can serve another purpose, from industrial co"
+      },
+      {
+        "date": "2026-11-07",
+        "source": "Trefis",
+        "title": "Should You Buy Albemarle Stock For Its Cash?",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/buy-albemarle-stock-cash-000127993.html",
+        "excerpt": "For questions about this article or underlying research, email help@trefis.com."
+      },
+      {
+        "date": "2026-11-04",
+        "source": "GuruFocus.com",
+        "title": "Tetra Technologies Inc (TTI) (Q3 2026) Earnings Call Highlights: Record Q3 Revenue of $168 ...",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/tetra-technologies-inc-tti-q3-130426139.html",
+        "excerpt": "Tetra Technologies Inc (TTI) posts its strongest third-quarter revenue in a decade, but flat adjusted EBITDA and margin pressures from third-party bromine purchases temper the outlook."
+      },
+      {
+        "date": "2026-11-04",
+        "source": "MarketBeat",
+        "title": "What Tetra Technologies (TTI) Said on Its Q3 Earnings Call",
+        "url": "https://finance.yahoo.com/energy/articles/tetra-technologies-tti-said-q3-121458020.html",
+        "excerpt": "Tetra Technologies (NYSE:TTI) reported third-quarter 2026 revenue of $168 million, up 10% from a year earlier and the company\u2019s highest third-quarter revenue level in a decade, as international activity, industrial chemicals and production testing growth offset lower deepwater completion activity in"
+      }
+    ],
+    "nuntii_ticker_hits": [],
+    "nuntii_sector_context": [
+      {
+        "date": "2026-12-04",
+        "source": "OilPrice / Baker Hughes, 4 Dec",
+        "title": "U.S. oil and gas rig count holds flat at 607",
+        "why": "Flat rig counts point to steady, disciplined U.S. activity rather than a near-term ramp for oilfield services.",
+        "url": "https://oilprice.com/Energy/Crude-Oil/US-Oil-Gas-Rig-Count-Still-Stuck-in-the-Mud.html"
+      },
+      {
+        "date": "2026-12-04",
+        "source": "Rigzone, 4 Dec",
+        "title": "Chevron to curb U.S. shale spending while raising overseas investment",
+        "why": "Reinforces tight 2027 U.S. shale capex budgets affecting pressure pumpers, completion services and Permian land income.",
+        "url": "https://www.rigzone.com/news/chevron_to_raise_overseas_upstream_investment_curb_us_shale_spending-04-dec-2026-185242-article/?rss=true"
+      },
+      {
+        "date": "2026-12-04",
+        "source": "Rigzone, 4 Dec",
+        "title": "Shell deploys water injection in Gulf of America to boost recovery",
+        "why": "Sustained brownfield offshore work in the Gulf supports offshore service vessel utilization.",
+        "url": "https://www.rigzone.com/news/shell_uses_water_injection_at_goa_asset_to_boost_recovery-04-dec-2026-185243-article/?rss=true"
+      },
+      {
+        "date": "2026-12-04",
+        "source": "OilPrice",
+        "title": "U.S. Oil, Gas Rig Count Still Stuck in the Mud",
+        "why": "OilPrice \u00b7 The total number of active drilling rigs for oil and gas in the United States stayed the same for the second week in a row, according to new data that Baker Hug",
+        "url": "https://oilprice.com/Energy/Crude-Oil/US-Oil-Gas-Rig-Count-Still-Stuck-in-the-Mud.html"
+      },
+      {
+        "date": "2026-12-01",
+        "source": "gCaptain, 1 Dec",
+        "title": "Transocean closes its Valaris acquisition",
+        "why": "VAL ceases to trade standalone; exposure to offshore drilling now runs through Transocean.",
+        "url": "https://gcaptain.com/transocean-closes-valaris-acquisition-creating-16-5-billion-offshore-drilling-giant/"
+      },
+      {
+        "date": "2026-11-30",
+        "source": "Rigzone, 30 Nov",
+        "title": "US rig count flat at 607; North America down two to 836",
+        "why": "A flat US count signals activity plateauing, neutral for HP rig demand and LBRT frac work.",
+        "url": "https://www.rigzone.com/news/north_america_breaks_rig_addition_streak_bh_shows-30-nov-2026-185200-article/?rss=true"
+      }
+    ]
+  },
   "ppi_workbook_rel": "data/workbooks/xlsx/TTI_PPI_Reconciliation.xlsx"
 }

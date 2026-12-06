@@ -13,7 +13,7 @@
   "primary_commodity": "NG",
   "compiled_date": "2026-12-05",
   "price": 35.57,
-  "price_date": "2026-12-05",
+  "price_date": "2026-12-04",
   "currency": "USD",
   "financial_currency": "USD",
   "market_cap": 5081570816.0,
@@ -57,7 +57,23 @@
     "latest_pv": 3615,
     "pending": false
   },
-  "returns": {},
+  "returns": {
+    "close": 35.57,
+    "date": "2026-12-04",
+    "1d": -1.6860143725815346,
+    "1w": -1.6860143725815346,
+    "1m": -1.0019482326746432,
+    "3m": -5.121365697519343,
+    "6m": 5.894611491515311,
+    "1y": -11.933646942312459,
+    "5y": 150.4929577464789,
+    "ytd": -2.4410312671420797,
+    "hi52": 43.62,
+    "lo52": 30.78,
+    "hi52_date": "2026-03-06",
+    "lo52_date": "2026-10-01",
+    "1y_real_cpi": -14.920287209309912
+  },
   "quarterly_financials": [
     {
       "qkey": "2026Q3",
@@ -630,40 +646,614 @@
     }
   },
   "technicals": {
-    "tri_peak_latest_top": null,
-    "tri_peak_latest_bottom": null,
+    "close": 35.57,
+    "sma50": 35.24999999999992,
+    "sma200": 36.134250000000016,
+    "rsi14": 48.104825692601516,
+    "rsi_ma14": 49.84917530340022,
+    "macd": 0.1235744626621198,
+    "macd_signal": 0.09982719466251944,
+    "macd_hist": 0.023747267999600363,
+    "tenkan": 35.575,
+    "kijun": 35.795,
+    "span_a": 35.825,
+    "span_b": 34.89,
+    "cloud_posture": "Inside Kumo (equilibrium / transition)",
+    "tri_peak_latest_top": {
+      "structure": "tri_peak_top",
+      "subtype": "Mixed Tri-Peak Top",
+      "peaks": [
+        {
+          "type": "H",
+          "idx": 153,
+          "date": "2026-10-28",
+          "price": 39.0
+        },
+        {
+          "type": "H",
+          "idx": 163,
+          "date": "2026-11-11",
+          "price": 37.43
+        },
+        {
+          "type": "H",
+          "idx": 176,
+          "date": "2026-12-01",
+          "price": 37.6
+        }
+      ],
+      "troughs": [
+        {
+          "type": "L",
+          "idx": 161,
+          "date": "2026-11-09",
+          "price": 34.88
+        },
+        {
+          "type": "L",
+          "idx": 171,
+          "date": "2026-11-23",
+          "price": 33.55
+        }
+      ],
+      "neckline": 33.55,
+      "peak_extreme": 39.0,
+      "measured_downside_target": 28.1,
+      "breakout_state": "intact_above_neckline"
+    },
+    "tri_peak_latest_bottom": {
+      "structure": "tri_peak_bottom",
+      "subtype": "Mixed Tri-Peak Base",
+      "troughs": [
+        {
+          "type": "L",
+          "idx": 149,
+          "date": "2026-10-22",
+          "price": 34.66
+        },
+        {
+          "type": "L",
+          "idx": 161,
+          "date": "2026-11-09",
+          "price": 34.88
+        },
+        {
+          "type": "L",
+          "idx": 171,
+          "date": "2026-11-23",
+          "price": 33.55
+        }
+      ],
+      "peaks": [
+        {
+          "type": "H",
+          "idx": 153,
+          "date": "2026-10-28",
+          "price": 39.0
+        },
+        {
+          "type": "H",
+          "idx": 163,
+          "date": "2026-11-11",
+          "price": 37.43
+        }
+      ],
+      "neckline": 39.0,
+      "trough_extreme": 33.55,
+      "measured_upside_target": 44.45,
+      "breakout_state": "base_forming_below_neckline"
+    },
     "ta_signals": [],
-    "ta_trend": null
+    "ta_trend": {
+      "bias": "neutral",
+      "above_sma20": false,
+      "above_sma50": true,
+      "above_sma100": true,
+      "above_sma200": false,
+      "sma20": 35.8985,
+      "sma50": 35.25,
+      "sma100": 35.237,
+      "sma200": 36.1343,
+      "ema21": 35.9435,
+      "dist_sma200_pct": -1.56,
+      "recent_cross": {
+        "type": "death_cross",
+        "date": "2026-06-16"
+      }
+    }
   },
   "tabula_pattern_projections": {
-    "nominal": [],
-    "etf_ratio": [],
-    "gold_ratio": []
+    "nominal": [
+      {
+        "pattern": "Range / Mean-Reversion Band",
+        "bias": "Range-Bound",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.19); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline $36.14",
+        "projection": "Upper rail $39.16 (+10.1%); Mid $36.14",
+        "projection_num": 39.1602,
+        "invalidation": "Lower rail $33.13"
+      },
+      {
+        "pattern": "Double Top (M-Distribution)",
+        "bias": "Bearish",
+        "relevance": "Failed retest across twin swing highs (2026-11-18 & 2026-12-01); break below neckline activates downside measured move.",
+        "trigger": "Neckline $33.55",
+        "projection": "$29.50 (-17.1%)",
+        "projection_num": 29.5,
+        "invalidation": "Peak cap $37.60"
+      },
+      {
+        "pattern": "Converging Wedge / Triangle",
+        "bias": "Compression Squeeze",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper $37.64 / Lower $35.52",
+        "projection": "Breakout $39.48 | Breakdown $33.67",
+        "projection_num": 39.47923,
+        "invalidation": "Lower rail $35.52"
+      },
+      {
+        "pattern": "Tri-Peak Base: Mixed Tri-Peak Base",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline $39.00",
+        "projection": "$44.45 (+25.0%)",
+        "projection_num": 44.45,
+        "invalidation": "Base extreme $33.55"
+      },
+      {
+        "pattern": "Tri-Peak Top: Mixed Tri-Peak Top",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline $33.55",
+        "projection": "$28.10 (-21.0%)",
+        "projection_num": 28.1,
+        "invalidation": "Peak cap $39.00"
+      }
+    ],
+    "etf_ratio": [
+      {
+        "pattern": "Range / Mean-Reversion Band",
+        "bias": "Range-Bound",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.10); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline 0.1884x",
+        "projection": "Upper rail 0.2140x (+3.2%) ($34.24 @ $160 \u00b7 $36.38 @ $170 \u00b7 $38.52 @ $180); Mid 0.1884x",
+        "projection_num": 0.214,
+        "invalidation": "Lower rail 0.1628x ($26.05 @ $160 \u00b7 $27.68 @ $170 \u00b7 $29.30 @ $180)"
+      },
+      {
+        "pattern": "Symmetrical Triangle",
+        "bias": "Compression Squeeze",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper 0.2099x / Lower 0.2120x",
+        "projection": "Breakout 0.2230x ($35.67 @ $160 \u00b7 $37.90 @ $170 \u00b7 $40.13 @ $180) | Breakdown 0.1989x",
+        "projection_num": 0.22296,
+        "invalidation": "Lower rail 0.2120x"
+      },
+      {
+        "pattern": "Tri-Peak Base: Ascending Accumulation Tri-Peak Base",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline 0.2136x",
+        "projection": "0.2431x (+17.2%) ($38.90 @ $160 \u00b7 $41.33 @ $170 \u00b7 $43.76 @ $180)",
+        "projection_num": 0.2431,
+        "invalidation": "Base extreme 0.1840x"
+      },
+      {
+        "pattern": "Tri-Peak Top: Triple Top / Level Tri-Peak",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline 0.1978x",
+        "projection": "0.1815x (-12.5%) ($29.04 @ $160 \u00b7 $30.86 @ $170 \u00b7 $32.67 @ $180)",
+        "projection_num": 0.1815,
+        "invalidation": "Peak cap 0.2142x"
+      }
+    ],
+    "gold_ratio": [
+      {
+        "pattern": "Range / Mean-Reversion Band",
+        "bias": "Range-Bound",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.41); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline 0.00920 oz",
+        "projection": "Upper rail 0.01020 oz (+9.5%) ($35.70 @ $3,500 \u00b7 $38.76 @ $3,800 \u00b7 $40.80 @ $4,000); Mid 0.00920 oz",
+        "projection_num": 0.0102,
+        "invalidation": "Lower rail 0.00810 oz ($28.35 @ $3,500 \u00b7 $30.78 @ $3,800 \u00b7 $32.40 @ $4,000)"
+      },
+      {
+        "pattern": "Rising Wedge",
+        "bias": "Bearish Breakdown Bias",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper 0.01041 oz / Lower 0.01035 oz",
+        "projection": "Breakout 0.01074 oz ($37.59 @ $3,500 \u00b7 $40.81 @ $3,800 \u00b7 $42.96 @ $4,000) | Breakdown 0.01002 oz",
+        "projection_num": 0.01074,
+        "invalidation": "Lower rail 0.01035 oz"
+      },
+      {
+        "pattern": "Tri-Peak Base: Mixed Tri-Peak Base",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline 0.00960 oz",
+        "projection": "0.01180 oz (+26.7%) ($41.30 @ $3,500 \u00b7 $44.84 @ $3,800 \u00b7 $47.20 @ $4,000)",
+        "projection_num": 0.0118,
+        "invalidation": "Base extreme 0.00740 oz"
+      },
+      {
+        "pattern": "Tri-Peak Top: Ascending Tri-Peak (Three Drives Up)",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline 0.00740 oz",
+        "projection": "0.00470 oz (-49.5%) ($16.45 @ $3,500 \u00b7 $17.86 @ $3,800 \u00b7 $18.80 @ $4,000)",
+        "projection_num": 0.0047,
+        "invalidation": "Peak cap 0.01020 oz"
+      }
+    ]
   },
   "hard_asset_and_ratios": {
     "px_div_gold": 0.009311274573964032,
     "px_div_silver": 0.7649462365591397,
     "px_div_wti": 0.4281930901649212,
     "px_div_etf": 0.20736897335743018,
-    "px_div_peer": 0.6960861056751467,
+    "px_div_peer": 0.7244399185336049,
     "gold_spot": 3820.1,
     "silver_spot": 46.5,
     "wti_spot": 83.07,
     "brent_spot": 91.44,
     "ng_spot": 3.553,
     "etf_spot": 171.53,
-    "peer_spot": 51.1,
+    "peer_spot": 49.1,
     "rf_pct": 5.0220003,
     "etf_tk": "XOP",
     "peer_tk": "RRC",
-    "gold_stats": {},
-    "wti_stats": {},
+    "gold_stats": {
+      "n": 252,
+      "start_date": "2025-12-04",
+      "end_date": "2026-12-04",
+      "corr": -0.06759602662394959,
+      "stock_chg_pct": -11.933646942312459,
+      "bench_chg_pct": -10.834315342917744,
+      "rel_spread_pct": -1.0993315993947146,
+      "ratio_now": 0.009401844950175773,
+      "ratio_med": 0.008138396660699838,
+      "ratio_min": 0.006925484576514065,
+      "ratio_max": 0.010229622074592718,
+      "ratio_chg_pct": -1.2329088299187774,
+      "ratio_cv": 0.07648369510246336,
+      "stock_cv": 0.07136597769841652,
+      "bench_cv": 0.08668899529777
+    },
+    "wti_stats": {
+      "n": 252,
+      "start_date": "2025-12-04",
+      "end_date": "2026-12-04",
+      "corr": 0.2604198182997948,
+      "stock_chg_pct": -11.933646942312459,
+      "bench_chg_pct": 39.34975699681582,
+      "rel_spread_pct": -51.28340393912828,
+      "ratio_now": 0.42778111846061334,
+      "ratio_med": 0.4212183399240683,
+      "ratio_min": 0.3279162512462612,
+      "ratio_max": 0.7008210742387957,
+      "ratio_chg_pct": -36.80193280875266,
+      "ratio_cv": 0.2267362327795932,
+      "stock_cv": 0.07136597769841652,
+      "bench_cv": 0.18048637236304632
+    },
     "ng_stats": {},
-    "etf_stats": {},
-    "peer_stats": {},
-    "gold_scenario_matrix": null,
-    "etf_scenario_matrix": null,
-    "peer_scenario_matrix": null
+    "etf_stats": {
+      "n": 252,
+      "start_date": "2025-12-04",
+      "end_date": "2026-12-04",
+      "corr": 0.5075492840814982,
+      "stock_chg_pct": -11.933646942312459,
+      "bench_chg_pct": 25.6814185228605,
+      "rel_spread_pct": -37.61506546517296,
+      "ratio_now": 0.20736897335743018,
+      "ratio_med": 0.2112384084998631,
+      "ratio_min": 0.1703347212458768,
+      "ratio_max": 0.30366062774919855,
+      "ratio_chg_pct": -29.92889952012363,
+      "ratio_cv": 0.1650073397777854,
+      "stock_cv": 0.07136597769841652,
+      "bench_cv": 0.12324826025554937
+    },
+    "peer_stats": {
+      "n": 252,
+      "start_date": "2025-12-04",
+      "end_date": "2026-12-04",
+      "corr": 0.68162874922016,
+      "stock_chg_pct": -11.933646942312459,
+      "bench_chg_pct": 23.739919354838722,
+      "rel_spread_pct": -35.67356629715118,
+      "ratio_now": 0.7244399185336049,
+      "ratio_med": 0.8909196617336153,
+      "ratio_min": 0.6772819848176264,
+      "ratio_max": 1.1071330212062793,
+      "ratio_chg_pct": -28.829472722422768,
+      "ratio_cv": 0.11600915567335608,
+      "stock_cv": 0.07136597769841652,
+      "bench_cv": 0.1175500925449858
+    },
+    "gold_scenario_matrix": {
+      "benchmark": "Gold (oz)",
+      "spot_benchmark": 3820.1,
+      "scenarios": {
+        "spot": 3820.1,
+        "below": 3500.0,
+        "nearest": 3800.0,
+        "above": 4000.0
+      },
+      "columns": [
+        {
+          "label": "Below (500-step)",
+          "bench_price": 3500.0
+        },
+        {
+          "label": "Nearest (100-step)",
+          "bench_price": 3800.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 3820.1
+        },
+        {
+          "label": "Above (500-step)",
+          "bench_price": 4000.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.00693,
+          "implied": {
+            "Below (500-step)": 24.24,
+            "Nearest (100-step)": 26.32,
+            "Spot": 26.46,
+            "Above (500-step)": 27.7
+          },
+          "implied_by_price": {
+            "$3,500": 24.24,
+            "$3,800": 26.32,
+            "$3,820.1": 26.46,
+            "$4,000": 27.7
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.00814,
+          "implied": {
+            "Below (500-step)": 28.48,
+            "Nearest (100-step)": 30.93,
+            "Spot": 31.09,
+            "Above (500-step)": 32.55
+          },
+          "implied_by_price": {
+            "$3,500": 28.48,
+            "$3,800": 30.93,
+            "$3,820.1": 31.09,
+            "$4,000": 32.55
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.00931,
+          "implied": {
+            "Below (500-step)": 32.59,
+            "Nearest (100-step)": 35.38,
+            "Spot": 35.57,
+            "Above (500-step)": 37.25
+          },
+          "implied_by_price": {
+            "$3,500": 32.59,
+            "$3,800": 35.38,
+            "$3,820.1": 35.57,
+            "$4,000": 37.25
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.01023,
+          "implied": {
+            "Below (500-step)": 35.8,
+            "Nearest (100-step)": 38.87,
+            "Spot": 39.08,
+            "Above (500-step)": 40.92
+          },
+          "implied_by_price": {
+            "$3,500": 35.8,
+            "$3,800": 38.87,
+            "$3,820.1": 39.08,
+            "$4,000": 40.92
+          }
+        }
+      ]
+    },
+    "etf_scenario_matrix": {
+      "benchmark": "XOP",
+      "spot_benchmark": 171.53,
+      "scenarios": {
+        "spot": 171.53,
+        "below": 160.0,
+        "nearest": 170.0,
+        "above": 180.0
+      },
+      "columns": [
+        {
+          "label": "Below (20-step)",
+          "bench_price": 160.0
+        },
+        {
+          "label": "Nearest (5-step)",
+          "bench_price": 170.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 171.53
+        },
+        {
+          "label": "Above (20-step)",
+          "bench_price": 180.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.17033,
+          "implied": {
+            "Below (20-step)": 27.25,
+            "Nearest (5-step)": 28.96,
+            "Spot": 29.22,
+            "Above (20-step)": 30.66
+          },
+          "implied_by_price": {
+            "$160": 27.25,
+            "$170": 28.96,
+            "$171.53": 29.22,
+            "$180": 30.66
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.21124,
+          "implied": {
+            "Below (20-step)": 33.8,
+            "Nearest (5-step)": 35.91,
+            "Spot": 36.23,
+            "Above (20-step)": 38.02
+          },
+          "implied_by_price": {
+            "$160": 33.8,
+            "$170": 35.91,
+            "$171.53": 36.23,
+            "$180": 38.02
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.20737,
+          "implied": {
+            "Below (20-step)": 33.18,
+            "Nearest (5-step)": 35.25,
+            "Spot": 35.57,
+            "Above (20-step)": 37.33
+          },
+          "implied_by_price": {
+            "$160": 33.18,
+            "$170": 35.25,
+            "$171.53": 35.57,
+            "$180": 37.33
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.30366,
+          "implied": {
+            "Below (20-step)": 48.59,
+            "Nearest (5-step)": 51.62,
+            "Spot": 52.09,
+            "Above (20-step)": 54.66
+          },
+          "implied_by_price": {
+            "$160": 48.59,
+            "$170": 51.62,
+            "$171.53": 52.09,
+            "$180": 54.66
+          }
+        }
+      ]
+    },
+    "peer_scenario_matrix": {
+      "benchmark": "RRC",
+      "spot_benchmark": 49.1,
+      "scenarios": {
+        "spot": 49.1,
+        "below": 45.0,
+        "nearest": 49.0,
+        "above": 50.0
+      },
+      "columns": [
+        {
+          "label": "Below (5-step)",
+          "bench_price": 45.0
+        },
+        {
+          "label": "Nearest (1-step)",
+          "bench_price": 49.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 49.1
+        },
+        {
+          "label": "Above (5-step)",
+          "bench_price": 50.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.67728,
+          "implied": {
+            "Below (5-step)": 30.48,
+            "Nearest (1-step)": 33.19,
+            "Spot": 33.25,
+            "Above (5-step)": 33.86
+          },
+          "implied_by_price": {
+            "$45": 30.48,
+            "$49": 33.19,
+            "$49.1": 33.25,
+            "$50": 33.86
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.89092,
+          "implied": {
+            "Below (5-step)": 40.09,
+            "Nearest (1-step)": 43.66,
+            "Spot": 43.74,
+            "Above (5-step)": 44.55
+          },
+          "implied_by_price": {
+            "$45": 40.09,
+            "$49": 43.66,
+            "$49.1": 43.74,
+            "$50": 44.55
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.72444,
+          "implied": {
+            "Below (5-step)": 32.6,
+            "Nearest (1-step)": 35.5,
+            "Spot": 35.57,
+            "Above (5-step)": 36.22
+          },
+          "implied_by_price": {
+            "$45": 32.6,
+            "$49": 35.5,
+            "$49.1": 35.57,
+            "$50": 36.22
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 1.10713,
+          "implied": {
+            "Below (5-step)": 49.82,
+            "Nearest (1-step)": 54.25,
+            "Spot": 54.36,
+            "Above (5-step)": 55.36
+          },
+          "implied_by_price": {
+            "$45": 49.82,
+            "$49": 54.25,
+            "$49.1": 54.36,
+            "$50": 55.36
+          }
+        }
+      ]
+    }
   },
   "consensus_and_peers": {
     "recommendation_key": "hold",
@@ -871,5 +1461,120 @@
     "Form 10-K (2026-02-10, period 2025-12-31)",
     "Form 10-K (2025-02-11, period 2024-12-31)"
   ],
+  "corporate_website_intel": {
+    "website": "https://www.cnx.com",
+    "status": "ok",
+    "pages_fetched": 6,
+    "operations_facts": [
+      {
+        "text": "1 Million+ Net Acres of Opportunity in the Marcellus and Utica shales",
+        "url": "https://www.cnx.com/about-us/",
+        "category": "about"
+      },
+      {
+        "text": "CNX is a premier, ultra-low carbon intensive natural gas development, production, midstream, and technology company centered in Appalachia\u2014one of the most energy abundant regions in the world.",
+        "url": "https://www.cnx.com/about-us/",
+        "category": "about"
+      },
+      {
+        "text": "For 160 years we have been at the forefront of Appalachia\u2019s energy and economic evolution, and today, we continue to lead the industry and embrace our role as a regional innovator. With our substantial asset base, leading core operational competencies, technology development and innovation, and astute capital allocation methodologies, we responsibly develop ",
+        "url": "https://www.cnx.com/about-us/",
+        "category": "about"
+      },
+      {
+        "text": "Our low cost and low emission natural gas from the Marcellus and Utica shales is helping to meet the world\u2019s growing energy demand and catalyzing environmental progress.",
+        "url": "https://www.cnx.com/about-us/",
+        "category": "about"
+      },
+      {
+        "text": "Operated assets primarily include the Marcellus and Utica shale in Pennsylvania, Ohio, and West Virginia, and waste coal mine methane capture and coal bed methane operations in Virginia, Pennsylvania, and West Virginia.",
+        "url": "https://www.cnx.com/about-us/",
+        "category": "about"
+      },
+      {
+        "text": "For 160 years, CNX has been a cornerstone of the communities where we operate. We bolster the local economy by responsibly developing affordable energy, hiring local businesses, employing a local workforce, and providing family-sustaining wages.",
+        "url": "https://www.cnx.com/about-us/",
+        "category": "about"
+      }
+    ],
+    "press_releases": []
+  },
+  "nuntii_and_news_intel": {
+    "news_source_excerpts": [
+      {
+        "date": "2026-12-05",
+        "source": "Simply Wall St.",
+        "title": "Top 3 Energy Stocks To Watch In December 2026",
+        "url": "https://finance.yahoo.com/energy/articles/top-3-energy-stocks-watch-131319068.html",
+        "excerpt": "Energy security is back in the spotlight after the Iran war disrupted key shipping routes and Qatar\u2019s energy minister described 2026 as a year of \u201cbillions and billions\u201d in lost opportunities. When supply routes look fragile, companies that find, move, and refine oil and gas often grab investor attention. This article "
+      },
+      {
+        "date": "2026-12-04",
+        "source": "Zacks",
+        "title": "Magnolia Oil & Gas Corp (MGY) Down 3.4% Since Last Earnings Report: Can It Rebound?",
+        "url": "https://finance.yahoo.com/energy/articles/magnolia-oil-gas-corp-mgy-153023570.html",
+        "excerpt": "Magnolia Oil & Gas Corp (MGY) reported earnings 30 days ago. What's next for the stock? We take a look at earnings estimates for some clues."
+      },
+      {
+        "date": "2026-12-04",
+        "source": "Motley Fool",
+        "title": "CNX Resources: 3 Key Takeaways for Long-Term Investors",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/cnx-resources-3-key-takeaways-021815127.html",
+        "excerpt": "Management's shift to deeper Utica reserves by 2030 signals a long-term bet beyond current market pressures."
+      },
+      {
+        "date": "2026-12-03",
+        "source": "Zacks",
+        "title": "SM Energy (SM) Down 1.3% Since Last Earnings Report: Can It Rebound?",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/sm-energy-sm-down-1-153020874.html",
+        "excerpt": "SM Energy (SM) reported earnings 30 days ago. What's next for the stock? We take a look at earnings estimates for some clues."
+      }
+    ],
+    "nuntii_ticker_hits": [],
+    "nuntii_sector_context": [
+      {
+        "date": "2026-12-03",
+        "source": "OilPrice, 3 Dec",
+        "title": "TTF gives back about 4.5%",
+        "why": "Even after the drop, European gas stays far above Henry Hub, keeping Cheniere export margins wide.",
+        "url": "https://oilprice.com/Latest-Energy-News/World-News/European-Gas-Prices-Tumble-45-as-LNG-Flows-Rise.html"
+      },
+      {
+        "date": "2026-11-29",
+        "source": "OilPrice, 29 Nov",
+        "title": "Qatar LNG recovery lags",
+        "why": "Tight LNG supports US export margins.",
+        "url": "https://oilprice.com/Energy/Energy-General/Qatars-LNG-Recovery-Falls-Short-as-Winter-Gas-Demand-Rises.html"
+      },
+      {
+        "date": "2026-11-26",
+        "source": "Zacks",
+        "title": "Can Rising LNG Exports Unlock Appalachian Natural Gas Growth?",
+        "why": "Zacks (Fincept)",
+        "url": "https://finance.yahoo.com/energy/articles/rising-lng-exports-unlock-appalachian-170100650.html"
+      },
+      {
+        "date": "2026-12-03",
+        "source": "EIA, 3 Dec",
+        "title": "US gas generation sets a summer record",
+        "why": "Rising power-sector gas demand underpins Appalachian gas volumes and pricing for AR, RRC and EQT.",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=68564"
+      },
+      {
+        "date": "2026-12-04",
+        "source": "gCaptain, 4 Dec",
+        "title": "LNG producers bet on floating export plants in rush to market",
+        "why": "Faster FLNG additions bear on medium-term liquefaction supply competition alongside Cheniere\u2019s Gulf Coast expansions.",
+        "url": "https://gcaptain.com/lng-producers-bet-on-floating-export-plants-in-rush-to-market/"
+      },
+      {
+        "date": "2026-12-01",
+        "source": "OilPrice, 1 Dec",
+        "title": "LNG stays tight this winter before a supply wave",
+        "why": "Near-term tightness supports Cheniere's spot-exposed margins, while the later glut caps long-run pricing.",
+        "url": "https://oilprice.com/Energy/Natural-Gas/LNG-Glut-Is-Coming-But-Not-For-A-Few-Years.html"
+      }
+    ]
+  },
   "ppi_workbook_rel": "data/workbooks/xlsx/CNX_PPI_Reconciliation.xlsx"
 }

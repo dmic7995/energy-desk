@@ -40,6 +40,7 @@ PUBLIC_DIR_ALLOWLIST = [
     "data/briefs/html",
     "data/briefs/charts",
     "data/briefs/data",
+    "data/briefs/corp_intel",
 ]
 
 

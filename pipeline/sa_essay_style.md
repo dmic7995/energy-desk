@@ -17,10 +17,10 @@ Distilled directly from Daniel Michael's published Seeking Alpha articles in `/U
 ## <Company Name> (<TICKER>):
 
 [Paragraph 1 — Corporate Introduction]
-Introduce the company: headquarters, listing/exchange, core subsector, exact assets/fleet/basins/segments/services owned and operated, how it generates revenue (spot vs. contracted/fee-based exposure), and its structural cost profile.
+Introduce the company: headquarters, listing/exchange, core subsector, exact assets/fleet/basins/segments/services owned and operated (incorporating direct operational facts from `corporate_website_intel` that do not appear in headline news), how it generates revenue (spot vs. contracted/fee-based exposure), and its structural cost profile.
 
 [Paragraph 2 — 2026 Projects & How They Are Going]
-Detail concrete 2026 operational projects, acquisitions/divestitures, field/basin/well/fleet developments, royalty relief, capex programs, contracts, and credit-facility actions from `project_context_2024_2026['2026']` and SEC 10-Q/8-K filings — explaining how execution is progressing.
+Detail concrete 2026 operational projects, acquisitions/divestitures, field/basin/well/fleet developments, royalty relief, capex programs, contracts, and credit-facility actions from `project_context_2024_2026['2026']`, `corporate_website_intel`, `nuntii_and_news_intel` (Nuntii wire + full-text news-source excerpts), and SEC 10-Q/8-K filings — explaining how execution is progressing.
 
 [Paragraph 3 — 2025 Projects & How They Went]
 Detail 2025 operational and strategic milestones from `project_context_2024_2026['2025']` paired with FY2025 execution: asset sales/acquisitions, drilling/fleet/refining programs, capex deployed, FCF generation, debt issuance/retirement, and shareholder returns (strictly distinguishing buybacks/dividends from debt reduction).
@@ -63,7 +63,7 @@ Interpret the Stock ÷ Gold (and Stock ÷ Silver for refiners, or Stock ÷ WTI/H
 ## Conclusions and Outlook
 
 [Paragraph 1 — Integrated Outlook & Measured Price Target / Target Range]
-Synthesize the 2024–2026 projects, real vs. nominal fundamentals (including Fincept FCFE DCF / normalized-beta cross-check, Piotroski F, Altman Z/Z'', and Beneish M), and technical/ratio architecture into a clear **outlook** (constructive, neutral/range-bound, or cautious) and a **measured price target or price target range** anchored explicitly to the nominal pattern projections, ETF/hard-asset ratio scenarios, and valuation bounds, alongside the exact technical/ratio invalidation line.
+Synthesize the 2024–2026 projects, official corporate website operational details, current Nuntii energy wire & news-source catalysts, real vs. nominal fundamentals (including Fincept FCFE DCF / normalized-beta cross-check, Piotroski F, Altman Z/Z'', and Beneish M), and technical/ratio architecture into a clear **outlook** (constructive, neutral/range-bound, or cautious) and a **measured price target or price target range** anchored explicitly to the nominal pattern projections, ETF/hard-asset ratio scenarios, and valuation bounds, alongside the exact technical/ratio invalidation line.
 
 [Paragraph 2 — Street & Analyst Cross-Check + Undercovered Context]
 Compare this outlook and price target range directly against Wall Street sell-side consensus (`recommendation_key`, analyst count, Street low/mean/high targets, recent earnings surprise streak, short interest) and peer multiples (`P/E`, `EV/EBITDA`, `P/B` vs. medians) — stating plainly whether Street analysts fall in line with or diverge from our expectations and why. Close with a concise note on Seeking Alpha Undercovered persistence (`undercovered_archive`, `$65` payout tier) and any data-integrity caveats from `audit_flags`.

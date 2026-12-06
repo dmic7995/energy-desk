@@ -33,17 +33,19 @@ for BATCH in "${BATCHES[@]}"; do
   # 1. Pull Fincept fundamentals, SEC XBRL, QuantStats, 5Y bars, macro deflators
   "$PY" pipeline/fincept_brief_prep.py --tickers $BATCH 2>&1 | tee -a "$LOG" || true
 
-  # 2. Extract 2024-2026 operational project milestones from SEC 10-K/10-Q/8-K filings
+  # 2. Extract 2024-2026 operational project milestones from SEC 10-K/10-Q/8-K filings & corporate website / Nuntii intel
   "$PY" pipeline/sec_project_context.py --tickers $BATCH 2>&1 | tee -a "$LOG" || true
+  "$PY" pipeline/corp_website_intel.py --tickers $BATCH 2>&1 | tee -a "$LOG" || true
 
   # 3. Render quarterly visual-first Mensura HTML dossiers (with Tabula patterns + projections)
-  #    AND automatically build Dual-Base PPI Reconciliation Excel workbooks (.xlsx)
+  #    AND automatically build Dual-Base PPI Reconciliation Excel workbooks (.xlsx) + sync to Tabula Mercatuum
   "$PY" pipeline/render_mensura_brief.py --tickers $BATCH 2>&1 | tee -a "$LOG" || true
   "$PY" pipeline/stocklist.py 2>&1 | tee -a "$LOG" || true
+  "$PY" pipeline/tabula_brief_sync.py --tickers $BATCH --no-benchmarks 2>&1 | tee -a "$LOG" || true
 
   # 4. Commit & push batch so W11 Site Publish deploys dossiers, workbooks & prices live
   git pull --rebase --autostash origin main 2>&1 | tee -a "$LOG" || true
-  git add data/briefs/ data/workbooks/xlsx/ data/fincept/macro_deflators.json data/bars/ data/stocks.json data/_ready/ || true
+  git add data/briefs/ data/workbooks/xlsx/ data/fincept/macro_deflators.json data/bars/ data/stocks.json data/manifest.json data/summary.json data/setups.json data/_ready/ || true
   if ! git diff --cached --quiet; then
     git commit -m "data(briefs): Fincept data, Tabula charts, SEC projects & PPI workbooks batch $IDX/$TOTAL ($BATCH)" 2>&1 | tee -a "$LOG" || true
     git push origin main 2>&1 | tee -a "$LOG" || true

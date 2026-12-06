@@ -1942,11 +1942,25 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         if isinstance(n, dict) and tk_u in [str(x).upper() for x in (n.get("tickers") or [])]:
             add_chron(n.get("ts", ""), "Desk Wire", n.get("summary") or n.get("text", ""), n.get("tier") or n.get("handle") or "Wire", "[S]", n.get("url", ""))
 
+    # Load Public Nuntii, Deep News-Source Excerpts & Official Corporate Website Intel
+    corp_intel = load_json_safe(REPO_ROOT / "data" / "briefs" / "corp_intel" / f"{safe_tk}.json", {})
+    corp_site = (corp_intel.get("corporate_website") or {}) if isinstance(corp_intel, dict) else {}
+    corp_ops_facts = [x for x in (corp_site.get("operations_facts") or []) if isinstance(x, dict) and x.get("text")]
+    corp_prs = [x for x in (corp_site.get("press_releases") or []) if isinstance(x, dict) and x.get("title")]
+    news_excerpts = [x for x in (corp_intel.get("news_source_excerpts") or []) if isinstance(x, dict) and x.get("excerpt")]
+    nuntii_hits = [x for x in (corp_intel.get("nuntii_ticker_hits") or []) if isinstance(x, dict) and x.get("title")]
+    nuntii_sector = [x for x in (corp_intel.get("nuntii_sector_context") or []) if isinstance(x, dict) and x.get("title")]
+
+    for nh in nuntii_hits[:10]:
+        add_chron(nh.get("date", ""), "Nuntii Wire", nh.get("title", ""), nh.get("source", "Nuntii"), "[N]", nh.get("url", ""))
+    for pr in corp_prs[:6]:
+        add_chron(pr.get("date", ""), "Corporate IR Release", pr.get("title", ""), "Company Website", "[IR]", pr.get("url", ""))
+
     chron.sort(key=lambda x: x["date"], reverse=True)
     chron_html = ""
     if chron:
         c_rows = []
-        for it in chron[:26]:
+        for it in chron[:30]:
             ttl = f'<a href="{esc(it["url"])}" target="_blank" rel="noopener">{esc(it["title"])}</a>' if it["url"] else esc(it["title"])
             c_rows.append(
                 f'<tr><td>{esc(it["date"])}</td><td><span class="muted">{esc(it["kind"])}</span></td>'
@@ -1958,6 +1972,73 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         )
     else:
         chron_html = f'<p>No recent company filings or news captured; run <code>fincept_brief_prep.py --tickers {esc(tk_u)}</code>.</p>'
+
+    # Render Corporate Website Operations & IR Card for §II
+    corp_site_html = ""
+    if corp_ops_facts or corp_prs:
+        cs_parts: List[str] = []
+        if corp_ops_facts:
+            flis = "".join(
+                f'<li><span class="muted">[{esc(f.get("category", "site").title())}]</span> '
+                f'{esc(f.get("text", ""))}'
+                + (f' <a href="{esc(f["url"])}" target="_blank" rel="noopener">source ↗</a>' if f.get("url") else "")
+                + '</li>'
+                for f in corp_ops_facts[:7]
+            )
+            cs_parts.append(f'<h4>Direct Operations, Asset &amp; Project Disclosures from Corporate Site</h4><ul class="clean">{flis}</ul>')
+        if corp_prs:
+            plis = "".join(
+                f'<li>'
+                + (f'<span class="muted">{esc(pr["date"])} · </span>' if pr.get("date") else "")
+                + (f'<a href="{esc(pr["url"])}" target="_blank" rel="noopener">{esc(pr["title"])}</a>' if pr.get("url") else esc(pr["title"]))
+                + ' <span class="tk">[IR]</span></li>'
+                for pr in corp_prs[:6]
+            )
+            cs_parts.append(f'<h4>Recent Corporate Website Newsroom &amp; IR Releases</h4><ul class="clean">{plis}</ul>')
+        pages_n = len(corp_site.get("pages_fetched") or [])
+        site_u = corp_site.get("website") or profile.get("website") or ""
+        site_hdr = f'<a href="{esc(site_u)}" target="_blank" rel="noopener">{esc(site_u)}</a>' if site_u else "Corporate Website"
+        corp_site_html = (
+            f'<div class="exemplum"><h3>Corporate Website Investigation &amp; Investor Relations <span class="tk">[IR]</span></h3>'
+            f'<p class="cap">Direct crawl of {site_hdr} ({pages_n} page(s) inspected for operational/asset/project details not captured in generic news feeds).</p>'
+            f'{"".join(cs_parts)}</div>'
+        )
+
+    # Render Nuntii Wire & Deep News-Source Intelligence Panel for §X
+    nuntii_news_html = ""
+    nn_blocks: List[str] = []
+    if news_excerpts:
+        ex_lis = "".join(
+            f'<li><strong>{esc(ex.get("source") or "News Source")}</strong>'
+            + (f' <span class="muted">({esc(ex["date"])})</span>' if ex.get("date") else "")
+            + f': <a href="{esc(ex.get("url", ""))}" target="_blank" rel="noopener">{esc(ex.get("title", ""))}</a>'
+            + f'<br><span class="muted">{esc(ex.get("excerpt", ""))}</span></li>'
+            for ex in news_excerpts[:4]
+        )
+        nn_blocks.append(f'<h4>Deep News-Source Article Excerpts (Full-Text Context Beyond Headlines)</h4><ul class="clean">{ex_lis}</ul>')
+    if nuntii_hits:
+        nh_lis = "".join(
+            f'<li><span class="muted">{esc(nh.get("date", ""))} · {esc(nh.get("source", "Nuntii"))}</span> '
+            + (f'<a href="{esc(nh["url"])}" target="_blank" rel="noopener">{esc(nh["title"])}</a>' if nh.get("url") else esc(nh["title"]))
+            + (f' — {esc(nh["why"])}' if nh.get("why") else (f' — {esc(nh["summary"])}' if nh.get("summary") else ""))
+            + ' <span class="tk">[N]</span></li>'
+            for nh in nuntii_hits[:6]
+        )
+        nn_blocks.append(f'<h4>Nuntii &amp; Energy Desk Company-Specific Wire Intelligence</h4><ul class="clean">{nh_lis}</ul>')
+    if nuntii_sector:
+        ns_lis = "".join(
+            f'<li><span class="muted">{esc(ns.get("date", ""))} · {esc(ns.get("source", "Nuntii"))}</span> '
+            + (f'<a href="{esc(ns["url"])}" target="_blank" rel="noopener">{esc(ns["title"])}</a>' if ns.get("url") else esc(ns["title"]))
+            + (f'<br><span class="muted"><em>Desk read:</em> {esc(ns["why"])}</span>' if ns.get("why") else "")
+            + ' <span class="tk">[N]</span></li>'
+            for ns in nuntii_sector[:6]
+        )
+        nn_blocks.append(f'<h4>Nuntii Subsector &amp; Commodity Macro Backdrop ({esc(sub["label"])})</h4><ul class="clean">{ns_lis}</ul>')
+    if nn_blocks:
+        nuntii_news_html = (
+            f'<div class="exemplum"><h3>Nuntii Energy Wire &amp; Deep News-Source Synthesis <span class="tk">[N]</span></h3>'
+            f'{"".join(nn_blocks)}</div>'
+        )
 
     # ══════════════════════════════════════════════════════════════════════════
     # §11. WHAT WOULD BREAK THIS (FALSIFICATION) & RATIOS WORTH RUNNING NEXT
@@ -2196,6 +2277,24 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         ],
         "project_context_2024_2026": proj_ctx.get("by_year") if isinstance(proj_ctx, dict) else {},
         "project_filings_read": proj_ctx.get("filings_read") if isinstance(proj_ctx, dict) else [],
+        "corporate_website_intel": {
+            "website": corp_site.get("website") or profile.get("website"),
+            "status": corp_site.get("status"),
+            "pages_fetched": len(corp_site.get("pages_fetched") or []),
+            "operations_facts": corp_ops_facts[:8],
+            "press_releases": corp_prs[:6],
+        },
+        "nuntii_and_news_intel": {
+            "news_source_excerpts": news_excerpts[:4],
+            "nuntii_ticker_hits": [
+                {"date": x.get("date"), "source": x.get("source"), "title": x.get("title"), "summary": x.get("summary"), "why": x.get("why"), "url": x.get("url")}
+                for x in nuntii_hits[:6]
+            ],
+            "nuntii_sector_context": [
+                {"date": x.get("date"), "source": x.get("source"), "title": x.get("title"), "why": x.get("why"), "url": x.get("url")}
+                for x in nuntii_sector[:6]
+            ],
+        },
         "ppi_workbook_rel": f"data/workbooks/xlsx/{safe_tk}_PPI_Reconciliation.xlsx",
     }
     (summaries_dir / f"{safe_tk}.json").write_text(json.dumps(summary_payload, indent=2, default=str) + "\n", encoding="utf-8")
@@ -2380,7 +2479,7 @@ code{{font-size:8.8pt}}
 
   <h2>0. Verification &amp; Data-Integrity Audit<em>Primary SEC XBRL cross-checks, CAPM beta sanity check, and methodology guards before reading any headline number.</em></h2>
   {audit_html}
-  <p class="cap"><b>Provenance Tags:</b> <code>[V]</code> SEC EDGAR primary filing / XBRL · <code>[F]</code> Fincept Terminal scripts · <code>[T]</code> Tabula Mercatuum / TA engine · <code>[M]</code> Memoria Proton Mail letter · <code>[S]</code> secondary wire.</p>
+  <p class="cap"><b>Provenance Tags:</b> <code>[V]</code> SEC EDGAR primary filing / XBRL · <code>[IR]</code> official corporate website / IR · <code>[F]</code> Fincept Terminal scripts · <code>[T]</code> Tabula Mercatuum / TA engine · <code>[N]</code> Nuntii energy wire · <code>[M]</code> Memoria letter · <code>[S]</code> secondary wire.</p>
 
   <h2>I. The Short Version<em>Tight synthesis of price posture, real (deflated) fundamentals, capital allocation, forensic quality, and the invalidation line.</em></h2>
   <div class="optio">
@@ -2401,6 +2500,7 @@ code{{font-size:8.8pt}}
     </tbody>
   </table></div>
   {projects_timeline_html}
+  {corp_site_html}
 
   <h2>III. Where Every Dollar of Revenue Went ({esc(sankey_lbl or 'Quarterly')})<em>Quarterly revenue-to-net-income Sankey flow; raw multi-quarter schedules live in the accompanying PPI Reconciliation workbook (.xlsx).</em></h2>
   {sankey_svg}
@@ -2457,8 +2557,9 @@ code{{font-size:8.8pt}}
   {peer_ev_svg}
   {earn_rows_html}
 
-  <h2>X. Everything That Actually Happened, Newest First<em>Unified reverse-chronological log separating primary SEC EDGAR filings and Form 4s from Memoria letters and market news.</em></h2>
+  <h2>X. Everything That Actually Happened, Newest First<em>Unified reverse-chronological log integrating primary SEC EDGAR filings, official corporate IR releases, Nuntii wire intelligence, and deep news-source excerpts.</em></h2>
   {chron_html}
+  {nuntii_news_html}
 
   <h2>XI. What Would Break This &amp; Ratios Worth Running Next<em>Checkable falsification triggers and highest-ROI follow-up ratios for {esc(sub['label'])}.</em></h2>
   <div class="optio">

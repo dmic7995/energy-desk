@@ -13,7 +13,7 @@
   "primary_commodity": "NG",
   "compiled_date": "2026-12-05",
   "price": 7.88,
-  "price_date": "2026-12-05",
+  "price_date": "2026-12-04",
   "currency": "CAD",
   "financial_currency": "CAD",
   "market_cap": 1396674944.0,
@@ -57,7 +57,23 @@
     "latest_pv": 1338,
     "pending": false
   },
-  "returns": {},
+  "returns": {
+    "close": 7.88,
+    "date": "2026-12-04",
+    "1d": 7.650273224043702,
+    "1w": 10.67415730337078,
+    "1m": 6.0565275908479155,
+    "3m": 22.360248447204967,
+    "6m": 11.773049645390078,
+    "1y": 185.50724637681162,
+    "5y": 153.37620578778134,
+    "ytd": 220.3252032520325,
+    "hi52": 9.9,
+    "lo52": 2.23,
+    "hi52_date": "2026-10-23",
+    "lo52_date": "2025-12-18",
+    "1y_real_cpi": 175.82468988454966
+  },
   "quarterly_financials": [
     {
       "qkey": "2026Q3",
@@ -600,40 +616,602 @@
     }
   },
   "technicals": {
-    "tri_peak_latest_top": null,
-    "tri_peak_latest_bottom": null,
+    "close": 7.88,
+    "sma50": 7.980999999999992,
+    "sma200": 6.386450000000034,
+    "rsi14": 53.133251266451964,
+    "rsi_ma14": 42.13371223108943,
+    "macd": -0.21677644549734243,
+    "macd_signal": -0.21938618349457087,
+    "macd_hist": 0.0026097379972284396,
+    "tenkan": 7.465,
+    "kijun": 8.21,
+    "span_a": 8.5825,
+    "span_b": 7.855,
+    "cloud_posture": "Inside Kumo (equilibrium / transition)",
+    "tri_peak_latest_top": {
+      "structure": "tri_peak_top",
+      "subtype": "Crowned / Head-and-Shoulders Tri-Peak",
+      "peaks": [
+        {
+          "type": "H",
+          "idx": 131,
+          "date": "2026-09-28",
+          "price": 7.11
+        },
+        {
+          "type": "H",
+          "idx": 149,
+          "date": "2026-10-23",
+          "price": 9.9
+        },
+        {
+          "type": "H",
+          "idx": 164,
+          "date": "2026-11-13",
+          "price": 8.83
+        }
+      ],
+      "troughs": [
+        {
+          "type": "L",
+          "idx": 135,
+          "date": "2026-10-02",
+          "price": 6.66
+        },
+        {
+          "type": "L",
+          "idx": 161,
+          "date": "2026-11-10",
+          "price": 7.03
+        }
+      ],
+      "neckline": 6.66,
+      "peak_extreme": 9.9,
+      "measured_downside_target": 3.42,
+      "breakout_state": "intact_above_neckline"
+    },
+    "tri_peak_latest_bottom": {
+      "structure": "tri_peak_bottom",
+      "subtype": "Mixed Tri-Peak Base",
+      "troughs": [
+        {
+          "type": "L",
+          "idx": 135,
+          "date": "2026-10-02",
+          "price": 6.66
+        },
+        {
+          "type": "L",
+          "idx": 161,
+          "date": "2026-11-10",
+          "price": 7.03
+        },
+        {
+          "type": "L",
+          "idx": 172,
+          "date": "2026-11-25",
+          "price": 6.93
+        }
+      ],
+      "peaks": [
+        {
+          "type": "H",
+          "idx": 149,
+          "date": "2026-10-23",
+          "price": 9.9
+        },
+        {
+          "type": "H",
+          "idx": 164,
+          "date": "2026-11-13",
+          "price": 8.83
+        }
+      ],
+      "neckline": 9.9,
+      "trough_extreme": 6.66,
+      "measured_upside_target": 13.14,
+      "breakout_state": "base_forming_below_neckline"
+    },
     "ta_signals": [],
-    "ta_trend": null
+    "ta_trend": {
+      "bias": "neutral",
+      "above_sma20": true,
+      "above_sma50": false,
+      "above_sma100": true,
+      "above_sma200": true,
+      "sma20": 7.6675,
+      "sma50": 7.981,
+      "sma100": 7.0495,
+      "sma200": 6.3865,
+      "ema21": 7.6429,
+      "dist_sma200_pct": 23.39,
+      "recent_cross": null
+    }
   },
   "tabula_pattern_projections": {
-    "nominal": [],
-    "etf_ratio": [],
-    "gold_ratio": []
+    "nominal": [
+      {
+        "pattern": "Ascending Channel",
+        "bias": "Bullish",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.65); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline $8.52",
+        "projection": "Upper rail $10.00 (+26.9%); Mid $8.52",
+        "projection_num": 10.0021,
+        "invalidation": "Lower rail $7.04"
+      },
+      {
+        "pattern": "Symmetrical Triangle",
+        "bias": "Compression Squeeze",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper $7.44 / Lower $7.06",
+        "projection": "Breakout $9.10 | Breakdown $5.40",
+        "projection_num": 9.10364,
+        "invalidation": "Lower rail $7.06"
+      },
+      {
+        "pattern": "Tri-Peak Base: Mixed Tri-Peak Base",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline $9.90",
+        "projection": "$13.14 (+66.8%)",
+        "projection_num": 13.14,
+        "invalidation": "Base extreme $6.66"
+      },
+      {
+        "pattern": "Tri-Peak Top: Crowned / Head-and-Shoulders Tri-Peak",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline $6.66",
+        "projection": "$3.42 (-56.6%)",
+        "projection_num": 3.42,
+        "invalidation": "Peak cap $9.90"
+      }
+    ],
+    "etf_ratio": [
+      {
+        "pattern": "Ascending Channel",
+        "bias": "Bullish",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.51); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline 0.04450x",
+        "projection": "Upper rail 0.0519x (+13.0%) ($8.30 @ $160 \u00b7 $8.82 @ $170 \u00b7 $9.34 @ $180); Mid 0.04450x",
+        "projection_num": 0.0519,
+        "invalidation": "Lower rail 0.03710x ($5.94 @ $160 \u00b7 $6.31 @ $170 \u00b7 $6.68 @ $180)"
+      },
+      {
+        "pattern": "Falling Wedge",
+        "bias": "Bullish Breakout Bias",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper 0.03693x / Lower 0.03981x",
+        "projection": "Breakout 0.03778x ($6.04 @ $160 \u00b7 $6.42 @ $170 \u00b7 $6.80 @ $180) | Breakdown 0.03897x",
+        "projection_num": 0.03778,
+        "invalidation": "Lower rail 0.03981x"
+      },
+      {
+        "pattern": "Tri-Peak Base: Ascending Accumulation Tri-Peak Base",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline 0.04840x",
+        "projection": "0.0631x (+37.4%) ($10.10 @ $160 \u00b7 $10.73 @ $170 \u00b7 $11.36 @ $180)",
+        "projection_num": 0.0631,
+        "invalidation": "Base extreme 0.03380x"
+      },
+      {
+        "pattern": "Tri-Peak Top: Mixed Tri-Peak Top",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline 0.03710x",
+        "projection": "0.02570x (-44.1%) ($4.11 @ $160 \u00b7 $4.37 @ $170 \u00b7 $4.63 @ $180)",
+        "projection_num": 0.0257,
+        "invalidation": "Peak cap 0.04840x"
+      }
+    ],
+    "gold_ratio": [
+      {
+        "pattern": "Ascending Channel",
+        "bias": "Bullish",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.70); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline 0.00220 oz",
+        "projection": "Upper rail 0.00250 oz (+21.2%) ($8.75 @ $3,500 \u00b7 $9.50 @ $3,800 \u00b7 $10.00 @ $4,000); Mid 0.00220 oz",
+        "projection_num": 0.0025,
+        "invalidation": "Lower rail 0.00180 oz ($6.30 @ $3,500 \u00b7 $6.84 @ $3,800 \u00b7 $7.20 @ $4,000)"
+      },
+      {
+        "pattern": "Symmetrical Triangle",
+        "bias": "Compression Squeeze",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper 0.00188 oz / Lower 0.00194 oz",
+        "projection": "Breakout 0.00219 oz ($7.67 @ $3,500 \u00b7 $8.32 @ $3,800 \u00b7 $8.76 @ $4,000) | Breakdown 0.00164 oz",
+        "projection_num": 0.00219,
+        "invalidation": "Lower rail 0.00194 oz"
+      },
+      {
+        "pattern": "Tri-Peak Base: Ascending Accumulation Tri-Peak Base",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline 0.00240 oz",
+        "projection": "0.00340 oz (+64.8%) ($11.90 @ $3,500 \u00b7 $12.92 @ $3,800 \u00b7 $13.60 @ $4,000)",
+        "projection_num": 0.0034,
+        "invalidation": "Base extreme 0.00150 oz"
+      },
+      {
+        "pattern": "Tri-Peak Top: Crowned / Head-and-Shoulders Tri-Peak",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline 0.00150 oz",
+        "projection": "0.00060 oz (-70.9%) ($2.10 @ $3,500 \u00b7 $2.28 @ $3,800 \u00b7 $2.40 @ $4,000)",
+        "projection_num": 0.0006,
+        "invalidation": "Peak cap 0.00240 oz"
+      }
+    ]
   },
   "hard_asset_and_ratios": {
     "px_div_gold": 0.0020627732258317846,
     "px_div_silver": 0.16946236559139785,
     "px_div_wti": 0.09485975683158783,
     "px_div_etf": 0.045939485804232495,
-    "px_div_peer": 0.15420743639921722,
+    "px_div_peer": 0.1604887983706721,
     "gold_spot": 3820.1,
     "silver_spot": 46.5,
     "wti_spot": 83.07,
     "brent_spot": 91.44,
     "ng_spot": 3.553,
     "etf_spot": 171.53,
-    "peer_spot": 51.1,
+    "peer_spot": 49.1,
     "rf_pct": 5.0220003,
     "etf_tk": "XOP",
     "peer_tk": "RRC",
-    "gold_stats": {},
-    "wti_stats": {},
+    "gold_stats": {
+      "n": 252,
+      "start_date": "2025-11-28",
+      "end_date": "2026-12-04",
+      "corr": -0.1279463490118747,
+      "stock_chg_pct": 197.35849056603774,
+      "bench_chg_pct": -11.083691743636736,
+      "rel_spread_pct": 208.44218230967448,
+      "ratio_now": 0.002082837734253165,
+      "ratio_med": 0.0013454034479040606,
+      "ratio_min": 0.0005152349649107221,
+      "ratio_max": 0.00243768557099728,
+      "ratio_chg_pct": 234.42514247070912,
+      "ratio_cv": 0.39542030337414846,
+      "stock_cv": 0.3450754701569703,
+      "bench_cv": 0.08735816215370136
+    },
+    "wti_stats": {
+      "n": 252,
+      "start_date": "2025-11-28",
+      "end_date": "2026-12-04",
+      "corr": 0.5976724975006857,
+      "stock_chg_pct": 197.35849056603774,
+      "bench_chg_pct": 42.015371477369776,
+      "rel_spread_pct": 155.34311908866798,
+      "ratio_now": 0.09476849067949489,
+      "ratio_med": 0.06762055415074786,
+      "ratio_min": 0.03904189089374275,
+      "ratio_max": 0.09778681120144535,
+      "ratio_chg_pct": 109.38472185978965,
+      "ratio_cv": 0.23885537566670834,
+      "stock_cv": 0.3450754701569703,
+      "bench_cv": 0.18229779741541105
+    },
     "ng_stats": {},
-    "etf_stats": {},
-    "peer_stats": {},
-    "gold_scenario_matrix": null,
-    "etf_scenario_matrix": null,
-    "peer_scenario_matrix": null
+    "etf_stats": {
+      "n": 252,
+      "start_date": "2025-11-26",
+      "end_date": "2026-12-04",
+      "corr": 0.643520703869586,
+      "stock_chg_pct": 201.91570881226056,
+      "bench_chg_pct": 30.26275820170108,
+      "rel_spread_pct": 171.6529506105595,
+      "ratio_now": 0.045939485804232495,
+      "ratio_med": 0.03372637676834982,
+      "ratio_min": 0.01798704932448637,
+      "ratio_max": 0.048440676285388465,
+      "ratio_chg_pct": 131.7743866169094,
+      "ratio_cv": 0.26464360001475,
+      "stock_cv": 0.3473653799345057,
+      "bench_cv": 0.12507761510243953
+    },
+    "peer_stats": {
+      "n": 252,
+      "start_date": "2025-11-26",
+      "end_date": "2026-12-04",
+      "corr": 0.3037081926999129,
+      "stock_chg_pct": 201.91570881226056,
+      "bench_chg_pct": 27.665106604264178,
+      "rel_spread_pct": 174.2506022079964,
+      "ratio_now": 0.1604887983706721,
+      "ratio_med": 0.14555100173921376,
+      "ratio_min": 0.06512663512385193,
+      "ratio_max": 0.21891010712622266,
+      "ratio_chg_pct": 136.4903902427605,
+      "ratio_cv": 0.29764077341374034,
+      "stock_cv": 0.3473653799345057,
+      "bench_cv": 0.11726120312782717
+    },
+    "gold_scenario_matrix": {
+      "benchmark": "Gold (oz)",
+      "spot_benchmark": 3820.1,
+      "scenarios": {
+        "spot": 3820.1,
+        "below": 3500.0,
+        "nearest": 3800.0,
+        "above": 4000.0
+      },
+      "columns": [
+        {
+          "label": "Below (500-step)",
+          "bench_price": 3500.0
+        },
+        {
+          "label": "Nearest (100-step)",
+          "bench_price": 3800.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 3820.1
+        },
+        {
+          "label": "Above (500-step)",
+          "bench_price": 4000.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.00052,
+          "implied": {
+            "Below (500-step)": 1.8,
+            "Nearest (100-step)": 1.96,
+            "Spot": 1.97,
+            "Above (500-step)": 2.06
+          },
+          "implied_by_price": {
+            "$3,500": 1.8,
+            "$3,800": 1.96,
+            "$3,820.1": 1.97,
+            "$4,000": 2.06
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.00135,
+          "implied": {
+            "Below (500-step)": 4.71,
+            "Nearest (100-step)": 5.11,
+            "Spot": 5.14,
+            "Above (500-step)": 5.38
+          },
+          "implied_by_price": {
+            "$3,500": 4.71,
+            "$3,800": 5.11,
+            "$3,820.1": 5.14,
+            "$4,000": 5.38
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.00206,
+          "implied": {
+            "Below (500-step)": 7.22,
+            "Nearest (100-step)": 7.84,
+            "Spot": 7.88,
+            "Above (500-step)": 8.25
+          },
+          "implied_by_price": {
+            "$3,500": 7.22,
+            "$3,800": 7.84,
+            "$3,820.1": 7.88,
+            "$4,000": 8.25
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.00244,
+          "implied": {
+            "Below (500-step)": 8.53,
+            "Nearest (100-step)": 9.26,
+            "Spot": 9.31,
+            "Above (500-step)": 9.75
+          },
+          "implied_by_price": {
+            "$3,500": 8.53,
+            "$3,800": 9.26,
+            "$3,820.1": 9.31,
+            "$4,000": 9.75
+          }
+        }
+      ]
+    },
+    "etf_scenario_matrix": {
+      "benchmark": "XOP",
+      "spot_benchmark": 171.53,
+      "scenarios": {
+        "spot": 171.53,
+        "below": 160.0,
+        "nearest": 170.0,
+        "above": 180.0
+      },
+      "columns": [
+        {
+          "label": "Below (20-step)",
+          "bench_price": 160.0
+        },
+        {
+          "label": "Nearest (5-step)",
+          "bench_price": 170.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 171.53
+        },
+        {
+          "label": "Above (20-step)",
+          "bench_price": 180.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.01799,
+          "implied": {
+            "Below (20-step)": 2.88,
+            "Nearest (5-step)": 3.06,
+            "Spot": 3.09,
+            "Above (20-step)": 3.24
+          },
+          "implied_by_price": {
+            "$160": 2.88,
+            "$170": 3.06,
+            "$171.53": 3.09,
+            "$180": 3.24
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.03373,
+          "implied": {
+            "Below (20-step)": 5.4,
+            "Nearest (5-step)": 5.73,
+            "Spot": 5.79,
+            "Above (20-step)": 6.07
+          },
+          "implied_by_price": {
+            "$160": 5.4,
+            "$170": 5.73,
+            "$171.53": 5.79,
+            "$180": 6.07
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.04594,
+          "implied": {
+            "Below (20-step)": 7.35,
+            "Nearest (5-step)": 7.81,
+            "Spot": 7.88,
+            "Above (20-step)": 8.27
+          },
+          "implied_by_price": {
+            "$160": 7.35,
+            "$170": 7.81,
+            "$171.53": 7.88,
+            "$180": 8.27
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.04844,
+          "implied": {
+            "Below (20-step)": 7.75,
+            "Nearest (5-step)": 8.23,
+            "Spot": 8.31,
+            "Above (20-step)": 8.72
+          },
+          "implied_by_price": {
+            "$160": 7.75,
+            "$170": 8.23,
+            "$171.53": 8.31,
+            "$180": 8.72
+          }
+        }
+      ]
+    },
+    "peer_scenario_matrix": {
+      "benchmark": "RRC",
+      "spot_benchmark": 49.1,
+      "scenarios": {
+        "spot": 49.1,
+        "below": 45.0,
+        "nearest": 49.0,
+        "above": 50.0
+      },
+      "columns": [
+        {
+          "label": "Below (5-step)",
+          "bench_price": 45.0
+        },
+        {
+          "label": "Nearest (1-step)",
+          "bench_price": 49.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 49.1
+        },
+        {
+          "label": "Above (5-step)",
+          "bench_price": 50.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.06513,
+          "implied": {
+            "Below (5-step)": 2.93,
+            "Nearest (1-step)": 3.19,
+            "Spot": 3.2,
+            "Above (5-step)": 3.26
+          },
+          "implied_by_price": {
+            "$45": 2.93,
+            "$49": 3.19,
+            "$49.1": 3.2,
+            "$50": 3.26
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.14555,
+          "implied": {
+            "Below (5-step)": 6.55,
+            "Nearest (1-step)": 7.13,
+            "Spot": 7.15,
+            "Above (5-step)": 7.28
+          },
+          "implied_by_price": {
+            "$45": 6.55,
+            "$49": 7.13,
+            "$49.1": 7.15,
+            "$50": 7.28
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.16049,
+          "implied": {
+            "Below (5-step)": 7.22,
+            "Nearest (1-step)": 7.86,
+            "Spot": 7.88,
+            "Above (5-step)": 8.02
+          },
+          "implied_by_price": {
+            "$45": 7.22,
+            "$49": 7.86,
+            "$49.1": 7.88,
+            "$50": 8.02
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.21891,
+          "implied": {
+            "Below (5-step)": 9.85,
+            "Nearest (1-step)": 10.73,
+            "Spot": 10.75,
+            "Above (5-step)": 10.95
+          },
+          "implied_by_price": {
+            "$45": 9.85,
+            "$49": 10.73,
+            "$49.1": 10.75,
+            "$50": 10.95
+          }
+        }
+      ]
+    }
   },
   "consensus_and_peers": {
     "recommendation_key": "buy",
@@ -677,12 +1255,157 @@
       "detail": "Revenue deflated by PCU211211 (PPI: Oil &amp; Gas Extraction \u2014 Natural Gas / Total (NAICS 211)); EPS/Net Income deflated by CPIAUCSL (purchasing power \u2014 never industry PPI). Vintage: 2026-12-04. Any 2020 pandemic troughs are flagged, not smoothed."
     }
   ],
-  "recent_events": [],
+  "recent_events": [
+    {
+      "date": "\u2014",
+      "kind": "Corporate IR Release",
+      "title": "Bloomberg Canadian Finance Conference: Scott Sanborn on Energy M&A and Growth",
+      "src": "Company Website"
+    },
+    {
+      "date": "August 6, 2026",
+      "kind": "Corporate IR Release",
+      "title": "Saturn Oil & Gas Inc. Announces Completion of the Offer for the Common Shares of Burgess Creek Exploration Inc. and Mandatory Extension Peri",
+      "src": "Company Website"
+    },
+    {
+      "date": "2026-12-04",
+      "kind": "Nuntii Wire",
+      "title": "Earth\u2019s Ores Beat Most Asteroids, a New Space Mining Report Finds",
+      "src": "OilPrice"
+    }
+  ],
   "project_context_2024_2026": {
     "2026": [],
     "2025": [],
     "2024": []
   },
   "project_filings_read": [],
+  "corporate_website_intel": {
+    "website": "https://www.saturnoil.com",
+    "status": "ok",
+    "pages_fetched": 6,
+    "operations_facts": [
+      {
+        "text": "In the Cardium at Brazeau (West and East Pembina) and Lochend, Saturn is drilling longer lateral wells to improve reservoir access and capital efficiencies while minimizing our surface footprint. Additionally, the Montney oil window at Kaybob strengthens Saturn\u2019s portfolio with highly economic, de-risked development opportunities with fast payback drilling l",
+        "url": "https://saturnoil.com/operations/",
+        "category": "operations"
+      },
+      {
+        "text": "Saturn Oil & Gas Inc. Announces 2025 Results and Reserves, With $110 Million of Debt Repayment, Record Q4 Production Ahead of Guidance and 50% Free Funds Flow Yield",
+        "url": "https://saturnoil.com/news-media/news-releases/",
+        "category": "news"
+      },
+      {
+        "text": "Saturn Oil & Gas Inc. Announces Fully-Funded 2024 Corporate Guidance Highlighted By $180 Million of Debt Reduction While Maintaining Production and a $50 Million Bought Deal Private Placement Financing Led By Strategic U.S. Institutional Investors",
+        "url": "https://saturnoil.com/news-media/news-releases/",
+        "category": "news"
+      },
+      {
+        "text": "Saturn Oil & Gas Inc. Announces Acquisition of Ridgeback Resources Inc. Expanding Production to Approximately 30,000 boe/d and Bought Deal Financing including Strategic Lead Orders from GMT Capital Corp. and Libra Advisors, LLC",
+        "url": "https://saturnoil.com/news-media/news-releases/",
+        "category": "news"
+      },
+      {
+        "text": "Saturn Oil & Gas Inc. Announces Accretive Viking Light Oil Acquisition in Saskatchewan Expanding Current Production Over 50%, Bought Deal Financing, Revised Guidance and Three Year Strategic Plan",
+        "url": "https://saturnoil.com/news-media/news-releases/",
+        "category": "news"
+      },
+      {
+        "text": "Saturn Oil & Gas Inc. Announces Fully Funded 2022 Capital Program Which Underpins 15% Production Growth and Annual Guidance Highlighted by Organic Free Funds Flow that Supports 45% Reduction in Net Debt",
+        "url": "https://saturnoil.com/news-media/news-releases/",
+        "category": "news"
+      },
+      {
+        "text": "Our growth has been supported by an acquisition strategy that targets highly accretive, complementary opportunities. Saturn has assembled an attractive portfolio of free-cash flowing, low-decline operated assets in Southeast Saskatchewan, West Central Saskatchewan and Central Alberta, providing a deep inventory of long-term economic drilling opportunities ac",
+        "url": "https://saturnoil.com/",
+        "category": "homepage"
+      },
+      {
+        "text": "Saturn\u2019s development in the Viking formation at Kindersley, Herschel, and Plato leverages our large inventory of de-risked drilling locations to drive predictable production rates and stable cash flows. In Battrum, the Company is targeting development of the Lower Shaunavon formation, and waterflooding in the Viking to maintain reservoir pressure and improve",
+        "url": "https://saturnoil.com/operations/",
+        "category": "operations"
+      }
+    ],
+    "press_releases": [
+      {
+        "date": "",
+        "title": "Bloomberg Canadian Finance Conference: Scott Sanborn on Energy M&A and Growth",
+        "url": "https://www.bloomberg.com/news/videos/2026-09-29/baytex-energy-saturn-oil-on-canada-s-energy-growth-video",
+        "page": "news"
+      },
+      {
+        "date": "August 6, 2026",
+        "title": "Saturn Oil & Gas Inc. Announces Completion of the Offer for the Common Shares of Burgess Creek Exploration Inc. and Mandatory Extension Period to August 6, 2026",
+        "url": "https://saturnoil.com/news-release/saturn-oil-gas-inc-announces-completion-of-the-offer-for-the-common-shares-of-burgess-creek-exploration-inc-and-mandatory-extension-period-to-august-6-2026/",
+        "page": "news"
+      }
+    ]
+  },
+  "nuntii_and_news_intel": {
+    "news_source_excerpts": [
+      {
+        "date": "2026-12-04",
+        "source": "OilPrice",
+        "title": "Earth\u2019s Ores Beat Most Asteroids, a New Space Mining Report Finds",
+        "url": "https://oilprice.com/Metals/Commodities/Earths-Ores-Beat-Most-Asteroids-a-New-Space-Mining-Report-Finds.html",
+        "excerpt": "What I Cover My focus spans the global energy landscape and the technologies reshaping it, specifically focusing on oil and gas, renewables, and tech-driven market\u2026 Interlune, a Seattle startup that has yet to land anything on the Moon, says it holds nearly $500 million in binding agreements to sell helium-3, an isotope it plans to scoop out of lunar soil. Most of the buyers, according to the company's July release , make the refrigerators that keep quantum computers cold. Asteroid mining, by contrast, has yet to reach commercial production, and a report"
+      }
+    ],
+    "nuntii_ticker_hits": [
+      {
+        "date": "2026-12-04",
+        "source": "OilPrice",
+        "title": "Earth\u2019s Ores Beat Most Asteroids, a New Space Mining Report Finds",
+        "summary": "Interlune, a Seattle startup that has yet to land anything on the Moon, says it holds nearly $500 million in binding agreements to sell helium-3, an isotope it plans to scoop out of lunar soil. Most of the buyers, according to the company's July release, make",
+        "why": "OilPrice \u00b7 Interlune, a Seattle startup that has yet to land anything on the Moon, says it holds nearly $500 million in binding agreements to sell helium-3, an isotope it",
+        "url": "https://oilprice.com/Metals/Commodities/Earths-Ores-Beat-Most-Asteroids-a-New-Space-Mining-Report-Finds.html"
+      }
+    ],
+    "nuntii_sector_context": [
+      {
+        "date": "2026-12-03",
+        "source": "OilPrice, 3 Dec",
+        "title": "TTF gives back about 4.5%",
+        "why": "Even after the drop, European gas stays far above Henry Hub, keeping Cheniere export margins wide.",
+        "url": "https://oilprice.com/Latest-Energy-News/World-News/European-Gas-Prices-Tumble-45-as-LNG-Flows-Rise.html"
+      },
+      {
+        "date": "2026-11-29",
+        "source": "OilPrice, 29 Nov",
+        "title": "Qatar LNG recovery lags",
+        "why": "Tight LNG supports US export margins.",
+        "url": "https://oilprice.com/Energy/Energy-General/Qatars-LNG-Recovery-Falls-Short-as-Winter-Gas-Demand-Rises.html"
+      },
+      {
+        "date": "2026-11-26",
+        "source": "Zacks",
+        "title": "Can Rising LNG Exports Unlock Appalachian Natural Gas Growth?",
+        "why": "Zacks (Fincept)",
+        "url": "https://finance.yahoo.com/energy/articles/rising-lng-exports-unlock-appalachian-170100650.html"
+      },
+      {
+        "date": "2026-12-03",
+        "source": "EIA, 3 Dec",
+        "title": "US gas generation sets a summer record",
+        "why": "Rising power-sector gas demand underpins Appalachian gas volumes and pricing for AR, RRC and EQT.",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=68564"
+      },
+      {
+        "date": "2026-12-04",
+        "source": "gCaptain, 4 Dec",
+        "title": "LNG producers bet on floating export plants in rush to market",
+        "why": "Faster FLNG additions bear on medium-term liquefaction supply competition alongside Cheniere\u2019s Gulf Coast expansions.",
+        "url": "https://gcaptain.com/lng-producers-bet-on-floating-export-plants-in-rush-to-market/"
+      },
+      {
+        "date": "2026-12-01",
+        "source": "OilPrice, 1 Dec",
+        "title": "LNG stays tight this winter before a supply wave",
+        "why": "Near-term tightness supports Cheniere's spot-exposed margins, while the later glut caps long-run pricing.",
+        "url": "https://oilprice.com/Energy/Natural-Gas/LNG-Glut-Is-Coming-But-Not-For-A-Few-Years.html"
+      }
+    ]
+  },
   "ppi_workbook_rel": "data/workbooks/xlsx/SOIL_CA_PPI_Reconciliation.xlsx"
 }

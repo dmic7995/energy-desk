@@ -13,7 +13,7 @@
   "primary_commodity": "NG",
   "compiled_date": "2026-12-05",
   "price": 29.32,
-  "price_date": "2026-12-05",
+  "price_date": "2026-12-04",
   "currency": "USD",
   "financial_currency": "USD",
   "market_cap": 1491869056.0,
@@ -57,7 +57,23 @@
     "latest_pv": 3045,
     "pending": false
   },
-  "returns": {},
+  "returns": {
+    "close": 29.32,
+    "date": "2026-12-04",
+    "1d": -3.1704095112285335,
+    "1w": 4.976727533118508,
+    "1m": 2.9133029133029176,
+    "3m": -14.218841427735518,
+    "6m": 2.985598876009843,
+    "1y": 61.54269972451792,
+    "5y": 219.0424374319913,
+    "ytd": 66.68561682774303,
+    "hi52": 37.0,
+    "lo52": 16.25,
+    "hi52_date": "2026-09-15",
+    "lo52_date": "2025-12-16",
+    "1y_real_cpi": 56.06421770402725
+  },
   "quarterly_financials": [
     {
       "qkey": "2026Q2",
@@ -432,15 +448,234 @@
     }
   },
   "technicals": {
-    "tri_peak_latest_top": null,
-    "tri_peak_latest_bottom": null,
+    "close": 29.32,
+    "sma50": 31.4868,
+    "sma200": 28.092050000000118,
+    "rsi14": 46.03902795594351,
+    "rsi_ma14": 39.94293949900661,
+    "macd": -0.6912064768910682,
+    "macd_signal": -0.8662424148205715,
+    "macd_hist": 0.17503593792950334,
+    "tenkan": 28.735,
+    "kijun": 29.91,
+    "span_a": 33.459999999999994,
+    "span_b": 33.86,
+    "cloud_posture": "Below Kumo (bearish)",
+    "tri_peak_latest_top": {
+      "structure": "tri_peak_top",
+      "subtype": "Mixed Tri-Peak Top",
+      "peaks": [
+        {
+          "type": "H",
+          "idx": 122,
+          "date": "2026-09-15",
+          "price": 37.0
+        },
+        {
+          "type": "H",
+          "idx": 130,
+          "date": "2026-09-25",
+          "price": 33.9
+        },
+        {
+          "type": "H",
+          "idx": 142,
+          "date": "2026-10-13",
+          "price": 36.1
+        }
+      ],
+      "troughs": [
+        {
+          "type": "L",
+          "idx": 127,
+          "date": "2026-09-22",
+          "price": 32.0
+        },
+        {
+          "type": "L",
+          "idx": 134,
+          "date": "2026-10-01",
+          "price": 30.72
+        }
+      ],
+      "neckline": 30.72,
+      "peak_extreme": 37.0,
+      "measured_downside_target": 24.44,
+      "breakout_state": "breakdown_confirmed"
+    },
+    "tri_peak_latest_bottom": {
+      "structure": "tri_peak_bottom",
+      "subtype": "Descending Tri-Peak Base (Three Drives Down)",
+      "troughs": [
+        {
+          "type": "L",
+          "idx": 127,
+          "date": "2026-09-22",
+          "price": 32.0
+        },
+        {
+          "type": "L",
+          "idx": 134,
+          "date": "2026-10-01",
+          "price": 30.72
+        },
+        {
+          "type": "L",
+          "idx": 176,
+          "date": "2026-12-01",
+          "price": 26.32
+        }
+      ],
+      "peaks": [
+        {
+          "type": "H",
+          "idx": 130,
+          "date": "2026-09-25",
+          "price": 33.9
+        },
+        {
+          "type": "H",
+          "idx": 142,
+          "date": "2026-10-13",
+          "price": 36.1
+        }
+      ],
+      "neckline": 36.1,
+      "trough_extreme": 26.32,
+      "measured_upside_target": 45.88,
+      "breakout_state": "base_forming_below_neckline"
+    },
     "ta_signals": [],
-    "ta_trend": null
+    "ta_trend": {
+      "bias": "neutral",
+      "above_sma20": false,
+      "above_sma50": false,
+      "above_sma100": false,
+      "above_sma200": true,
+      "sma20": 29.6035,
+      "sma50": 31.4868,
+      "sma100": 32.0604,
+      "sma200": 28.0921,
+      "ema21": 29.7093,
+      "dist_sma200_pct": 4.37,
+      "recent_cross": null
+    }
   },
   "tabula_pattern_projections": {
-    "nominal": [],
-    "etf_ratio": [],
-    "gold_ratio": []
+    "nominal": [
+      {
+        "pattern": "Range / Mean-Reversion Band",
+        "bias": "Range-Bound",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.15); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline $33.16",
+        "projection": "Upper rail $39.15 (+33.5%); Mid $33.16",
+        "projection_num": 39.1463,
+        "invalidation": "Lower rail $27.16"
+      },
+      {
+        "pattern": "Converging Wedge / Triangle",
+        "bias": "Compression Squeeze",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper $31.61 / Lower $25.55",
+        "projection": "Breakout $31.82 | Breakdown $25.34",
+        "projection_num": 31.822,
+        "invalidation": "Lower rail $25.55"
+      },
+      {
+        "pattern": "Tri-Peak Base: Descending Tri-Peak Base (Three Drives Down)",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline $36.10",
+        "projection": "$45.88 (+56.5%)",
+        "projection_num": 45.88,
+        "invalidation": "Base extreme $26.32"
+      },
+      {
+        "pattern": "Tri-Peak Top: Mixed Tri-Peak Top",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (breakdown confirmed); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline $30.72",
+        "projection": "$24.44 (-16.6%)",
+        "projection_num": 24.44,
+        "invalidation": "Peak cap $37.00"
+      }
+    ],
+    "etf_ratio": [
+      {
+        "pattern": "Range / Mean-Reversion Band",
+        "bias": "Range-Bound",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.00); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline 0.1733x",
+        "projection": "Upper rail 0.1921x (+12.4%) ($30.74 @ $160 \u00b7 $32.66 @ $170 \u00b7 $34.58 @ $180); Mid 0.1733x",
+        "projection_num": 0.1921,
+        "invalidation": "Lower rail 0.1544x ($24.70 @ $160 \u00b7 $26.25 @ $170 \u00b7 $27.79 @ $180)"
+      },
+      {
+        "pattern": "Falling Wedge",
+        "bias": "Bullish Breakout Bias",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper 0.1755x / Lower 0.1554x",
+        "projection": "Breakout 0.1906x ($30.49 @ $160 \u00b7 $32.40 @ $170 \u00b7 $34.30 @ $180) | Breakdown 0.1403x",
+        "projection_num": 0.19057,
+        "invalidation": "Lower rail 0.1554x"
+      },
+      {
+        "pattern": "Tri-Peak Base: Mixed Tri-Peak Base",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline 0.1807x",
+        "projection": "0.2155x (+26.1%) ($34.48 @ $160 \u00b7 $36.63 @ $170 \u00b7 $38.79 @ $180)",
+        "projection_num": 0.2155,
+        "invalidation": "Base extreme 0.1458x"
+      },
+      {
+        "pattern": "Tri-Peak Top: Mixed Tri-Peak Top",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline 0.1458x",
+        "projection": "0.1082x (-36.7%) ($17.31 @ $160 \u00b7 $18.39 @ $170 \u00b7 $19.48 @ $180)",
+        "projection_num": 0.1082,
+        "invalidation": "Peak cap 0.1835x"
+      }
+    ],
+    "gold_ratio": [
+      {
+        "pattern": "Ascending Channel",
+        "bias": "Bullish",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.58); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline 0.00830 oz",
+        "projection": "Upper rail 0.00920 oz (+19.9%) ($32.20 @ $3,500 \u00b7 $34.96 @ $3,800 \u00b7 $36.80 @ $4,000); Mid 0.00830 oz",
+        "projection_num": 0.0092,
+        "invalidation": "Lower rail 0.00750 oz ($26.25 @ $3,500 \u00b7 $28.50 @ $3,800 \u00b7 $30.00 @ $4,000)"
+      },
+      {
+        "pattern": "Falling Wedge",
+        "bias": "Bullish Breakout Bias",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper 0.00828 oz / Lower 0.00700 oz",
+        "projection": "Breakout 0.00855 oz ($29.93 @ $3,500 \u00b7 $32.49 @ $3,800 \u00b7 $34.20 @ $4,000) | Breakdown 0.00673 oz",
+        "projection_num": 0.00855,
+        "invalidation": "Lower rail 0.00700 oz"
+      },
+      {
+        "pattern": "Tri-Peak Base: Inverted Crown / Inverse-H&S Tri-Peak Base",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline 0.00840 oz",
+        "projection": "0.00990 oz (+29.0%) ($34.65 @ $3,500 \u00b7 $37.62 @ $3,800 \u00b7 $39.60 @ $4,000)",
+        "projection_num": 0.0099,
+        "invalidation": "Base extreme 0.00690 oz"
+      },
+      {
+        "pattern": "Tri-Peak Top: Triple Top / Level Tri-Peak",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline 0.00690 oz",
+        "projection": "0.00530 oz (-30.9%) ($18.55 @ $3,500 \u00b7 $20.14 @ $3,800 \u00b7 $21.20 @ $4,000)",
+        "projection_num": 0.0053,
+        "invalidation": "Peak cap 0.00850 oz"
+      }
+    ]
   },
   "hard_asset_and_ratios": {
     "px_div_gold": 0.0076751917489070965,
@@ -458,14 +693,357 @@
     "rf_pct": 5.0220003,
     "etf_tk": "XOP",
     "peer_tk": "LNG",
-    "gold_stats": {},
-    "wti_stats": {},
+    "gold_stats": {
+      "n": 252,
+      "start_date": "2025-12-04",
+      "end_date": "2026-12-04",
+      "corr": -0.0037731363543969517,
+      "stock_chg_pct": 58.74390904168925,
+      "bench_chg_pct": -10.834315342917744,
+      "rel_spread_pct": 69.578224384607,
+      "ratio_now": 0.007749848016282082,
+      "ratio_med": 0.006256248020226064,
+      "ratio_min": 0.00348601083032491,
+      "ratio_max": 0.008507135016465422,
+      "ratio_chg_pct": 78.03251290246278,
+      "ratio_cv": 0.27864315144385793,
+      "stock_cv": 0.23071655753900722,
+      "bench_cv": 0.08668899529777
+    },
+    "wti_stats": {
+      "n": 252,
+      "start_date": "2025-12-04",
+      "end_date": "2026-12-04",
+      "corr": 0.35305353705049,
+      "stock_chg_pct": 58.74390904168925,
+      "bench_chg_pct": 39.34975699681582,
+      "rel_spread_pct": 19.39415204487343,
+      "ratio_now": 0.3526157546602525,
+      "ratio_med": 0.3156295355587808,
+      "ratio_min": 0.19203873050026896,
+      "ratio_max": 0.4590534432331827,
+      "ratio_chg_pct": 13.917607366417272,
+      "ratio_cv": 0.17124684535687515,
+      "stock_cv": 0.23071655753900722,
+      "bench_cv": 0.18048637236304632
+    },
     "ng_stats": {},
-    "etf_stats": {},
-    "peer_stats": {},
-    "gold_scenario_matrix": null,
-    "etf_scenario_matrix": null,
-    "peer_scenario_matrix": null
+    "etf_stats": {
+      "n": 252,
+      "start_date": "2025-12-04",
+      "end_date": "2026-12-04",
+      "corr": 0.4483279800545458,
+      "stock_chg_pct": 58.74390904168925,
+      "bench_chg_pct": 25.6814185228605,
+      "rel_spread_pct": 33.06249051882875,
+      "ratio_now": 0.17093219844925087,
+      "ratio_med": 0.1630774061243882,
+      "ratio_min": 0.11675700090334236,
+      "ratio_max": 0.20903202373025004,
+      "ratio_chg_pct": 26.306586054974336,
+      "ratio_cv": 0.14368180038127054,
+      "stock_cv": 0.23071655753900722,
+      "bench_cv": 0.12324826025554937
+    },
+    "peer_stats": {
+      "n": 252,
+      "start_date": "2025-11-26",
+      "end_date": "2026-11-27",
+      "corr": 0.19174612424006168,
+      "stock_chg_pct": 58.06451612903225,
+      "bench_chg_pct": 48.22877690849896,
+      "rel_spread_pct": 9.835739220533291,
+      "ratio_now": 0.09156176239181746,
+      "ratio_med": 0.10077683006563065,
+      "ratio_min": 0.07315459610027857,
+      "ratio_max": 0.13553933113518607,
+      "ratio_chg_pct": 6.635512635043073,
+      "ratio_cv": 0.164557273282426,
+      "stock_cv": 0.23619587986582477,
+      "bench_cv": 0.13169176803020652
+    },
+    "gold_scenario_matrix": {
+      "benchmark": "Gold (oz)",
+      "spot_benchmark": 3820.1,
+      "scenarios": {
+        "spot": 3820.1,
+        "below": 3500.0,
+        "nearest": 3800.0,
+        "above": 4000.0
+      },
+      "columns": [
+        {
+          "label": "Below (500-step)",
+          "bench_price": 3500.0
+        },
+        {
+          "label": "Nearest (100-step)",
+          "bench_price": 3800.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 3820.1
+        },
+        {
+          "label": "Above (500-step)",
+          "bench_price": 4000.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.00349,
+          "implied": {
+            "Below (500-step)": 12.2,
+            "Nearest (100-step)": 13.25,
+            "Spot": 13.32,
+            "Above (500-step)": 13.94
+          },
+          "implied_by_price": {
+            "$3,500": 12.2,
+            "$3,800": 13.25,
+            "$3,820.1": 13.32,
+            "$4,000": 13.94
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.00626,
+          "implied": {
+            "Below (500-step)": 21.9,
+            "Nearest (100-step)": 23.77,
+            "Spot": 23.9,
+            "Above (500-step)": 25.02
+          },
+          "implied_by_price": {
+            "$3,500": 21.9,
+            "$3,800": 23.77,
+            "$3,820.1": 23.9,
+            "$4,000": 25.02
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.00768,
+          "implied": {
+            "Below (500-step)": 26.86,
+            "Nearest (100-step)": 29.17,
+            "Spot": 29.32,
+            "Above (500-step)": 30.7
+          },
+          "implied_by_price": {
+            "$3,500": 26.86,
+            "$3,800": 29.17,
+            "$3,820.1": 29.32,
+            "$4,000": 30.7
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.00851,
+          "implied": {
+            "Below (500-step)": 29.77,
+            "Nearest (100-step)": 32.33,
+            "Spot": 32.5,
+            "Above (500-step)": 34.03
+          },
+          "implied_by_price": {
+            "$3,500": 29.77,
+            "$3,800": 32.33,
+            "$3,820.1": 32.5,
+            "$4,000": 34.03
+          }
+        }
+      ]
+    },
+    "etf_scenario_matrix": {
+      "benchmark": "XOP",
+      "spot_benchmark": 171.53,
+      "scenarios": {
+        "spot": 171.53,
+        "below": 160.0,
+        "nearest": 170.0,
+        "above": 180.0
+      },
+      "columns": [
+        {
+          "label": "Below (20-step)",
+          "bench_price": 160.0
+        },
+        {
+          "label": "Nearest (5-step)",
+          "bench_price": 170.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 171.53
+        },
+        {
+          "label": "Above (20-step)",
+          "bench_price": 180.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.11676,
+          "implied": {
+            "Below (20-step)": 18.68,
+            "Nearest (5-step)": 19.85,
+            "Spot": 20.03,
+            "Above (20-step)": 21.02
+          },
+          "implied_by_price": {
+            "$160": 18.68,
+            "$170": 19.85,
+            "$171.53": 20.03,
+            "$180": 21.02
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.16308,
+          "implied": {
+            "Below (20-step)": 26.09,
+            "Nearest (5-step)": 27.72,
+            "Spot": 27.97,
+            "Above (20-step)": 29.35
+          },
+          "implied_by_price": {
+            "$160": 26.09,
+            "$170": 27.72,
+            "$171.53": 27.97,
+            "$180": 29.35
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.17093,
+          "implied": {
+            "Below (20-step)": 27.35,
+            "Nearest (5-step)": 29.06,
+            "Spot": 29.32,
+            "Above (20-step)": 30.77
+          },
+          "implied_by_price": {
+            "$160": 27.35,
+            "$170": 29.06,
+            "$171.53": 29.32,
+            "$180": 30.77
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.20903,
+          "implied": {
+            "Below (20-step)": 33.45,
+            "Nearest (5-step)": 35.54,
+            "Spot": 35.86,
+            "Above (20-step)": 37.63
+          },
+          "implied_by_price": {
+            "$160": 33.45,
+            "$170": 35.54,
+            "$171.53": 35.86,
+            "$180": 37.63
+          }
+        }
+      ]
+    },
+    "peer_scenario_matrix": {
+      "benchmark": "LNG",
+      "spot_benchmark": 305.04,
+      "scenarios": {
+        "spot": 305.04,
+        "below": 300.0,
+        "nearest": 310.0,
+        "above": 350.0
+      },
+      "columns": [
+        {
+          "label": "Below (50-step)",
+          "bench_price": 300.0
+        },
+        {
+          "label": "Nearest (10-step)",
+          "bench_price": 310.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 305.04
+        },
+        {
+          "label": "Above (50-step)",
+          "bench_price": 350.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.07315,
+          "implied": {
+            "Below (50-step)": 21.95,
+            "Nearest (10-step)": 22.68,
+            "Spot": 22.32,
+            "Above (50-step)": 25.6
+          },
+          "implied_by_price": {
+            "$300": 21.95,
+            "$310": 22.68,
+            "$305.04": 22.32,
+            "$350": 25.6
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.10078,
+          "implied": {
+            "Below (50-step)": 30.23,
+            "Nearest (10-step)": 31.24,
+            "Spot": 30.74,
+            "Above (50-step)": 35.27
+          },
+          "implied_by_price": {
+            "$300": 30.23,
+            "$310": 31.24,
+            "$305.04": 30.74,
+            "$350": 35.27
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.09612,
+          "implied": {
+            "Below (50-step)": 28.84,
+            "Nearest (10-step)": 29.8,
+            "Spot": 29.32,
+            "Above (50-step)": 33.64
+          },
+          "implied_by_price": {
+            "$300": 28.84,
+            "$310": 29.8,
+            "$305.04": 29.32,
+            "$350": 33.64
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.13554,
+          "implied": {
+            "Below (50-step)": 40.66,
+            "Nearest (10-step)": 42.02,
+            "Spot": 41.34,
+            "Above (50-step)": 47.44
+          },
+          "implied_by_price": {
+            "$300": 40.66,
+            "$310": 42.02,
+            "$305.04": 41.34,
+            "$350": 47.44
+          }
+        }
+      ]
+    }
   },
   "consensus_and_peers": {
     "recommendation_key": "none",
@@ -515,6 +1093,42 @@
   ],
   "recent_events": [
     {
+      "date": "September 18, 20",
+      "kind": "Corporate IR Release",
+      "title": "September 18, 2026 Permian Basin Royalty Trust Announces September Cash Distribution",
+      "src": "Company Website"
+    },
+    {
+      "date": "October 23, 2026",
+      "kind": "Corporate IR Release",
+      "title": "October 23, 2026 Permian Basin Royalty Trust Announces Date And Meeting Date For Special Meeting To Consider SoftVest Proposals",
+      "src": "Company Website"
+    },
+    {
+      "date": "October 20, 2026",
+      "kind": "Corporate IR Release",
+      "title": "October 20, 2026 Permian Basin Royalty Trust Announces October Cash Distribution",
+      "src": "Company Website"
+    },
+    {
+      "date": "November 19, 202",
+      "kind": "Corporate IR Release",
+      "title": "November 19, 2026 Permian Basin Royalty Trust Announces November Cash Distribution",
+      "src": "Company Website"
+    },
+    {
+      "date": "December 2, 2026",
+      "kind": "Corporate IR Release",
+      "title": "December 2, 2026 Permian Basin Royalty Trust Announces Termination and Liquidation of the Trust",
+      "src": "Company Website"
+    },
+    {
+      "date": "August 21, 2026",
+      "kind": "Corporate IR Release",
+      "title": "August 21, 2026 Permian Basin Royalty Trust Announces August Cash Distribution",
+      "src": "Company Website"
+    },
+    {
       "date": "2026-12-04",
       "kind": "Company / Market News",
       "title": "Permian Basin Royalty Trust (PBT) Stock Looks Above Fair Value Following Its 284% Run",
@@ -525,42 +1139,6 @@
       "kind": "Insider Form 4",
       "title": "Form 4 insider transaction report (0001213900-26-126618)",
       "src": "SEC EDGAR"
-    },
-    {
-      "date": "2026-12-03",
-      "kind": "Insider Form 4",
-      "title": "Form 4 insider transaction report (0001213900-26-126617)",
-      "src": "SEC EDGAR"
-    },
-    {
-      "date": "2026-12-02",
-      "kind": "Insider Form 4",
-      "title": "Form 4 insider transaction report (0001104659-26-133962)",
-      "src": "SEC EDGAR"
-    },
-    {
-      "date": "2026-12-02",
-      "kind": "Company / Market News",
-      "title": "PERMIAN BASIN ROYALTY TRUST ANNOUNCES TERMINATION AND LIQUIDATION OF THE TRUST",
-      "src": "PR Newswire"
-    },
-    {
-      "date": "2026-12-01",
-      "kind": "Insider Form 4",
-      "title": "Form 4 insider transaction report (0001213900-26-125260)",
-      "src": "SEC EDGAR"
-    },
-    {
-      "date": "2026-12-01",
-      "kind": "Company / Market News",
-      "title": "Vinson and Elkins Advises Blackbeard on $2.3 Billion Permian Basin Deal",
-      "src": "Exec Edge"
-    },
-    {
-      "date": "2026-12-01",
-      "kind": "Company / Market News",
-      "title": "PBT Land and Minerals Completes Combination of Permian Basin Royalty Trust With US Land Guild",
-      "src": "MT Newswires"
     }
   ],
   "project_context_2024_2026": {
@@ -604,5 +1182,176 @@
   "project_filings_read": [
     "Form 10-Q (2026-11-20, period 2026-09-30)"
   ],
+  "corporate_website_intel": {
+    "website": "https://www.pbt-permian.com",
+    "status": "ok",
+    "pages_fetched": 2,
+    "operations_facts": [
+      {
+        "text": "The Permian Basin Royalty Trust\u2019s (the \u201cTrust\u201d) principal assets are comprised of a 75% net overriding royalty interest carved out by Southland Royalty Company (\u201cSouthland\u201d) from its fee mineral interest in the Waddell Ranch properties in Crane County, Texas (\u201cWaddell Ranch properties\u201d), and a 95% net overriding royalty interest carved out by Southland from ",
+        "url": "https://pbt-permian.com/",
+        "category": "homepage"
+      },
+      {
+        "text": "November 19, 2026 Argent Trust Company, as Trustee of the Permian Basin Royalty Trust (NYSE: PBT) (\u201cPermian\u201d) today declared a cash distribution to the holders of its units of beneficial interest of\u2026",
+        "url": "https://pbt-permian.com/",
+        "category": "homepage"
+      },
+      {
+        "text": "2nd Quarter 2026 For the quarter ended June 30, 2026, royalty income received by the Trust amounted to $4,158,812 compared to royalty income of $3,089,889 during the\u2026",
+        "url": "https://pbt-permian.com/",
+        "category": "homepage"
+      },
+      {
+        "text": "BROG notified the Trust, that on November 1, 2019, the Waddell Ranch properties (as defined herein on page 11) that are subject to the Net Overriding Royalty Conveyance (Permian Basin Royalty Trust \u2014 Waddell Ranch) dated November 1, 1980 (the \u201cWaddell Ranch Conveyance\u201d), were sold to Blackbeard Operating, LLC (\u201cBlackbeard\u201d) of Fort Worth, Texas. Blackbeard b",
+        "url": "https://pbt-permian.com/",
+        "category": "homepage"
+      },
+      {
+        "text": "\u00a9 2025 | The Trustee for Permian Basin Royalty Trust is Argent Trust Company . Sitemap Agency Creative",
+        "url": "https://pbt-permian.com/",
+        "category": "homepage"
+      },
+      {
+        "text": "December 2, 2026 Permian Basin Royalty Trust Announces Termination and Liquidation of the Trust",
+        "url": "https://pbt-permian.com/news-releases/",
+        "category": "news"
+      },
+      {
+        "text": "November 19, 2026 Permian Basin Royalty Trust Announces November Cash Distribution",
+        "url": "https://pbt-permian.com/news-releases/",
+        "category": "news"
+      },
+      {
+        "text": "October 23, 2026 Permian Basin Royalty Trust Announces Date And Meeting Date For Special Meeting To Consider SoftVest Proposals",
+        "url": "https://pbt-permian.com/news-releases/",
+        "category": "news"
+      }
+    ],
+    "press_releases": [
+      {
+        "date": "December 2, 2026",
+        "title": "December 2, 2026 Permian Basin Royalty Trust Announces Termination and Liquidation of the Trust",
+        "url": "https://pbt-permian.com/wp-content/uploads/2026/12/Permian-Basin-Press-Release-December-2026-Termination.pdf",
+        "page": "news"
+      },
+      {
+        "date": "November 19, 2026",
+        "title": "November 19, 2026 Permian Basin Royalty Trust Announces November Cash Distribution",
+        "url": "https://pbt-permian.com/wp-content/uploads/2026/11/November-2026-PR-PBT.pdf",
+        "page": "news"
+      },
+      {
+        "date": "October 23, 2026",
+        "title": "October 23, 2026 Permian Basin Royalty Trust Announces Date And Meeting Date For Special Meeting To Consider SoftVest Proposals",
+        "url": "https://pbt-permian.com/wp-content/uploads/2026/10/2026-Press-Release-Regarding-Record-and-Meeting-Dates-for-Special-Meeting-Final.pdf",
+        "page": "news"
+      },
+      {
+        "date": "October 20, 2026",
+        "title": "October 20, 2026 Permian Basin Royalty Trust Announces October Cash Distribution",
+        "url": "https://pbt-permian.com/wp-content/uploads/2026/10/October-2026-PR-PBT.pdf",
+        "page": "news"
+      },
+      {
+        "date": "September 18, 2026",
+        "title": "September 18, 2026 Permian Basin Royalty Trust Announces September Cash Distribution",
+        "url": "https://pbt-permian.com/wp-content/uploads/2026/09/September-2026-PR-PBT.pdf",
+        "page": "news"
+      },
+      {
+        "date": "August 21, 2026",
+        "title": "August 21, 2026 Permian Basin Royalty Trust Announces August Cash Distribution",
+        "url": "https://pbt-permian.com/wp-content/uploads/2026/08/August-2026-PR-PBT-1.pdf",
+        "page": "news"
+      }
+    ]
+  },
+  "nuntii_and_news_intel": {
+    "news_source_excerpts": [
+      {
+        "date": "2026-12-03",
+        "source": "Rigzone",
+        "title": "ExxonMobil Says Growth Plans Next Year Hinge on Hormuz Reopening",
+        "url": "https://www.rigzone.com/news/exxonmobil_says_growth_plans_next_year_hinge_on_hormuz_reopening-03-dec-2026-185231-article/?rss=true",
+        "excerpt": "ExxonMobil Holdings Corp has said its production outlook for 2027 hinges on the recovery of shipping through the Strait of Hormuz. The United States oil major expects upstream production to increase to about five million barrels of oil equivalent per day (MMboepd) next year, including two MMboepd from the U.S.' Permian Basin. However, a footnote to its 2027 guidance statement said the projection assumes that the waterway connecting the Persian Gulf with the Gulf of Oman will remain fully open throughout 2027. U.S. Energy Information Administration data, "
+      },
+      {
+        "date": "2026-12-04",
+        "source": "Simply Wall St.",
+        "title": "Permian Basin Royalty Trust (PBT) Stock Looks Above Fair Value Following Its 284% Run",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/permian-basin-royalty-trust-pbt-181340089.html",
+        "excerpt": "Permian Basin Royalty Trust has delivered very strong long term returns, and now sits in a very different position after converting into PBT Land and Minerals, Inc. The question is whether the earnings that support this new corporate structure are enough to justify where the stock trades today. Over the past 5 years th"
+      },
+      {
+        "date": "2026-12-02",
+        "source": "PR Newswire",
+        "title": "PERMIAN BASIN ROYALTY TRUST ANNOUNCES TERMINATION AND LIQUIDATION OF THE TRUST",
+        "url": "https://finance.yahoo.com/energy/articles/permian-basin-royalty-trust-announces-140000507.html",
+        "excerpt": "Argent Trust Company, as trustee (\"Trustee\") of the Permian Basin Royalty Trust (NYSE: PBT) (\"Permian\" or the \"Trust\"), today announced the consummation of the transactions contemplated by the Combination Agreement, dated as of July 28, 2026 (the \"Combination Agreement\"), by and among PBT Land and Minerals, Inc. (\"New "
+      },
+      {
+        "date": "2026-12-01",
+        "source": "Exec Edge",
+        "title": "Vinson and Elkins Advises Blackbeard on $2.3 Billion Permian Basin Deal",
+        "url": "https://finance.yahoo.com/energy/articles/vinson-elkins-advises-blackbeard-2-221127853.html",
+        "excerpt": "By Jarrett Banks Vinson and Elkins advised Blackbeard Holdings and its affiliates on a $2.3 billion deal that combined Permian Basin Royalty Trust, US Land Guild and mineral interests and land operations contributed by Blackbeard. The combined company, PBT Land and Minerals Inc. (NYSE: PBT), said the deal closed Tuesda"
+      }
+    ],
+    "nuntii_ticker_hits": [
+      {
+        "date": "2026-12-03",
+        "source": "Rigzone",
+        "title": "ExxonMobil Says Growth Plans Next Year Hinge on Hormuz Reopening",
+        "summary": "The United States oil major expects upstream production to increase to about five million barrels of oil equivalent per day next year, including two MMboepd from the U.S.' Permian Basin.",
+        "why": "Rigzone \u00b7 The United States oil major expects upstream production to increase to about five million barrels of oil equivalent per day next year, including two MMboepd fro",
+        "url": "https://www.rigzone.com/news/exxonmobil_says_growth_plans_next_year_hinge_on_hormuz_reopening-03-dec-2026-185231-article/?rss=true"
+      }
+    ],
+    "nuntii_sector_context": [
+      {
+        "date": "2026-12-03",
+        "source": "OilPrice, 3 Dec",
+        "title": "TTF gives back about 4.5%",
+        "why": "Even after the drop, European gas stays far above Henry Hub, keeping Cheniere export margins wide.",
+        "url": "https://oilprice.com/Latest-Energy-News/World-News/European-Gas-Prices-Tumble-45-as-LNG-Flows-Rise.html"
+      },
+      {
+        "date": "2026-11-29",
+        "source": "OilPrice, 29 Nov",
+        "title": "Qatar LNG recovery lags",
+        "why": "Tight LNG supports US export margins.",
+        "url": "https://oilprice.com/Energy/Energy-General/Qatars-LNG-Recovery-Falls-Short-as-Winter-Gas-Demand-Rises.html"
+      },
+      {
+        "date": "2026-11-26",
+        "source": "Zacks",
+        "title": "Can Rising LNG Exports Unlock Appalachian Natural Gas Growth?",
+        "why": "Zacks (Fincept)",
+        "url": "https://finance.yahoo.com/energy/articles/rising-lng-exports-unlock-appalachian-170100650.html"
+      },
+      {
+        "date": "2026-12-03",
+        "source": "EIA, 3 Dec",
+        "title": "US gas generation sets a summer record",
+        "why": "Rising power-sector gas demand underpins Appalachian gas volumes and pricing for AR, RRC and EQT.",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=68564"
+      },
+      {
+        "date": "2026-12-04",
+        "source": "gCaptain, 4 Dec",
+        "title": "LNG producers bet on floating export plants in rush to market",
+        "why": "Faster FLNG additions bear on medium-term liquefaction supply competition alongside Cheniere\u2019s Gulf Coast expansions.",
+        "url": "https://gcaptain.com/lng-producers-bet-on-floating-export-plants-in-rush-to-market/"
+      },
+      {
+        "date": "2026-12-01",
+        "source": "OilPrice, 1 Dec",
+        "title": "LNG stays tight this winter before a supply wave",
+        "why": "Near-term tightness supports Cheniere's spot-exposed margins, while the later glut caps long-run pricing.",
+        "url": "https://oilprice.com/Energy/Natural-Gas/LNG-Glut-Is-Coming-But-Not-For-A-Few-Years.html"
+      }
+    ]
+  },
   "ppi_workbook_rel": "data/workbooks/xlsx/PBT_PPI_Reconciliation.xlsx"
 }

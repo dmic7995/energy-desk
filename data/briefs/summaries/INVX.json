@@ -13,7 +13,7 @@
   "primary_commodity": "WTI",
   "compiled_date": "2026-12-05",
   "price": 23.83,
-  "price_date": "2026-12-05",
+  "price_date": "2026-12-04",
   "currency": "USD",
   "financial_currency": "USD",
   "market_cap": 1670671360.0,
@@ -57,7 +57,23 @@
     "latest_pv": 1599,
     "pending": false
   },
-  "returns": {},
+  "returns": {
+    "close": 23.83,
+    "date": "2026-12-04",
+    "1d": -2.1756978653530434,
+    "1w": -2.0148026315789602,
+    "1m": -6.8776865963266935,
+    "3m": -20.751579647489194,
+    "6m": -11.048898842851818,
+    "1y": -0.8322929671244372,
+    "5y": 23.2161323681489,
+    "ytd": 4.609306409130798,
+    "hi52": 33.71,
+    "lo52": 20.94,
+    "hi52_date": "2026-08-04",
+    "lo52_date": "2025-12-18",
+    "1y_real_cpi": -4.195419254597499
+  },
   "quarterly_financials": [
     {
       "qkey": "2026Q3",
@@ -630,15 +646,237 @@
     }
   },
   "technicals": {
-    "tri_peak_latest_top": null,
-    "tri_peak_latest_bottom": null,
+    "close": 23.83,
+    "sma50": 26.483400000000188,
+    "sma200": 27.096799999999984,
+    "rsi14": 42.520201585767076,
+    "rsi_ma14": 37.80596684895064,
+    "macd": -0.7850738668295669,
+    "macd_signal": -0.9878102568197954,
+    "macd_hist": 0.20273638999022847,
+    "tenkan": 23.665,
+    "kijun": 26.375,
+    "span_a": 29.060000000000002,
+    "span_b": 29.14,
+    "cloud_posture": "Below Kumo (bearish)",
+    "tri_peak_latest_top": {
+      "structure": "tri_peak_top",
+      "subtype": "Crowned / Head-and-Shoulders Tri-Peak",
+      "peaks": [
+        {
+          "type": "H",
+          "idx": 142,
+          "date": "2026-10-13",
+          "price": 29.02
+        },
+        {
+          "type": "H",
+          "idx": 152,
+          "date": "2026-10-27",
+          "price": 31.32
+        },
+        {
+          "type": "H",
+          "idx": 176,
+          "date": "2026-12-01",
+          "price": 24.9
+        }
+      ],
+      "troughs": [
+        {
+          "type": "L",
+          "idx": 144,
+          "date": "2026-10-15",
+          "price": 26.89
+        },
+        {
+          "type": "L",
+          "idx": 170,
+          "date": "2026-11-20",
+          "price": 22.26
+        }
+      ],
+      "neckline": 22.26,
+      "peak_extreme": 31.32,
+      "measured_downside_target": 13.2,
+      "breakout_state": "intact_above_neckline"
+    },
+    "tri_peak_latest_bottom": {
+      "structure": "tri_peak_bottom",
+      "subtype": "Mixed Tri-Peak Base",
+      "troughs": [
+        {
+          "type": "L",
+          "idx": 138,
+          "date": "2026-10-07",
+          "price": 26.71
+        },
+        {
+          "type": "L",
+          "idx": 144,
+          "date": "2026-10-15",
+          "price": 26.89
+        },
+        {
+          "type": "L",
+          "idx": 170,
+          "date": "2026-11-20",
+          "price": 22.26
+        }
+      ],
+      "peaks": [
+        {
+          "type": "H",
+          "idx": 142,
+          "date": "2026-10-13",
+          "price": 29.02
+        },
+        {
+          "type": "H",
+          "idx": 152,
+          "date": "2026-10-27",
+          "price": 31.32
+        }
+      ],
+      "neckline": 31.32,
+      "trough_extreme": 22.26,
+      "measured_upside_target": 40.38,
+      "breakout_state": "base_forming_below_neckline"
+    },
     "ta_signals": [],
-    "ta_trend": null
+    "ta_trend": {
+      "bias": "bearish",
+      "above_sma20": false,
+      "above_sma50": false,
+      "above_sma100": false,
+      "above_sma200": false,
+      "sma20": 24.1175,
+      "sma50": 26.4834,
+      "sma100": 27.6706,
+      "sma200": 27.0968,
+      "ema21": 24.5376,
+      "dist_sma200_pct": -12.06,
+      "recent_cross": {
+        "type": "death_cross",
+        "date": "2026-11-24"
+      }
+    }
   },
   "tabula_pattern_projections": {
-    "nominal": [],
-    "etf_ratio": [],
-    "gold_ratio": []
+    "nominal": [
+      {
+        "pattern": "Range / Mean-Reversion Band",
+        "bias": "Range-Bound",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.01); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline $26.76",
+        "projection": "Upper rail $31.42 (+31.8%); Mid $26.76",
+        "projection_num": 31.4169,
+        "invalidation": "Lower rail $22.11"
+      },
+      {
+        "pattern": "Rising Wedge",
+        "bias": "Bearish Breakdown Bias",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper $25.08 / Lower $22.77",
+        "projection": "Breakout $27.29 | Breakdown $20.56",
+        "projection_num": 27.29429,
+        "invalidation": "Lower rail $22.77"
+      },
+      {
+        "pattern": "Tri-Peak Base: Mixed Tri-Peak Base",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline $31.32",
+        "projection": "$40.38 (+69.5%)",
+        "projection_num": 40.38,
+        "invalidation": "Base extreme $22.26"
+      },
+      {
+        "pattern": "Tri-Peak Top: Crowned / Head-and-Shoulders Tri-Peak",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline $22.26",
+        "projection": "$13.20 (-44.6%)",
+        "projection_num": 13.2,
+        "invalidation": "Peak cap $31.32"
+      }
+    ],
+    "etf_ratio": [
+      {
+        "pattern": "Range / Mean-Reversion Band",
+        "bias": "Range-Bound",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.01); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline 0.0709x",
+        "projection": "Upper rail 0.0770x (+16.5%) ($26.95 @ $350 \u00b7 $27.72 @ $360 \u00b7 $30.80 @ $400); Mid 0.0709x",
+        "projection_num": 0.077,
+        "invalidation": "Lower rail 0.0648x ($22.68 @ $350 \u00b7 $23.33 @ $360 \u00b7 $25.92 @ $400)"
+      },
+      {
+        "pattern": "Falling Wedge",
+        "bias": "Bullish Breakout Bias",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper 0.0667x / Lower 0.0642x",
+        "projection": "Breakout 0.0668x ($23.38 @ $350 \u00b7 $24.04 @ $360 \u00b7 $26.72 @ $400) | Breakdown 0.0641x",
+        "projection_num": 0.06679,
+        "invalidation": "Lower rail 0.0642x"
+      },
+      {
+        "pattern": "Tri-Peak Base: Mixed Tri-Peak Base",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline 0.0762x",
+        "projection": "0.0858x (+29.8%) ($30.03 @ $350 \u00b7 $30.89 @ $360 \u00b7 $34.32 @ $400)",
+        "projection_num": 0.0858,
+        "invalidation": "Base extreme 0.0665x"
+      },
+      {
+        "pattern": "Tri-Peak Top: Descending / Distribution Tri-Peak",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (breakdown confirmed); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline 0.0665x",
+        "projection": "0.0569x (-13.9%) ($19.91 @ $350 \u00b7 $20.48 @ $360 \u00b7 $22.76 @ $400)",
+        "projection_num": 0.0569,
+        "invalidation": "Peak cap 0.0762x"
+      }
+    ],
+    "gold_ratio": [
+      {
+        "pattern": "Range / Mean-Reversion Band",
+        "bias": "Range-Bound",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.08); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline 0.00670 oz",
+        "projection": "Upper rail 0.00750 oz (+20.2%) ($26.25 @ $3,500 \u00b7 $28.50 @ $3,800 \u00b7 $30.00 @ $4,000); Mid 0.00670 oz",
+        "projection_num": 0.0075,
+        "invalidation": "Lower rail 0.00600 oz ($21.00 @ $3,500 \u00b7 $22.80 @ $3,800 \u00b7 $24.00 @ $4,000)"
+      },
+      {
+        "pattern": "Rising Wedge",
+        "bias": "Bearish Breakdown Bias",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper 0.00688 oz / Lower 0.00676 oz",
+        "projection": "Breakout 0.00713 oz ($24.96 @ $3,500 \u00b7 $27.09 @ $3,800 \u00b7 $28.52 @ $4,000) | Breakdown 0.00652 oz",
+        "projection_num": 0.00713,
+        "invalidation": "Lower rail 0.00676 oz"
+      },
+      {
+        "pattern": "Tri-Peak Base: Inverted Crown / Inverse-H&S Tri-Peak Base",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline 0.00760 oz",
+        "projection": "0.00930 oz (+49.1%) ($32.55 @ $3,500 \u00b7 $35.34 @ $3,800 \u00b7 $37.20 @ $4,000)",
+        "projection_num": 0.0093,
+        "invalidation": "Base extreme 0.00590 oz"
+      },
+      {
+        "pattern": "Tri-Peak Top: Mixed Tri-Peak Top",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline 0.00590 oz",
+        "projection": "0.00420 oz (-32.7%) ($14.70 @ $3,500 \u00b7 $15.96 @ $3,800 \u00b7 $16.80 @ $4,000)",
+        "projection_num": 0.0042,
+        "invalidation": "Peak cap 0.00760 oz"
+      }
+    ]
   },
   "hard_asset_and_ratios": {
     "px_div_gold": 0.006238056595377084,
@@ -656,13 +894,247 @@
     "rf_pct": 5.0220003,
     "etf_tk": "OIH",
     "peer_tk": "SLB",
-    "gold_stats": {},
-    "wti_stats": {},
+    "gold_stats": {
+      "n": 252,
+      "start_date": "2025-12-04",
+      "end_date": "2026-12-04",
+      "corr": 0.13538613385151074,
+      "stock_chg_pct": 0.9745762711864225,
+      "bench_chg_pct": -10.834315342917744,
+      "rel_spread_pct": 11.808891614104166,
+      "ratio_now": 0.006298733909549863,
+      "ratio_med": 0.006116045646566378,
+      "ratio_min": 0.004707557844629131,
+      "ratio_max": 0.007640013743680361,
+      "ratio_chg_pct": 13.243762619576561,
+      "ratio_cv": 0.11951301520033822,
+      "stock_cv": 0.09087338857139189,
+      "bench_cv": 0.08668899529777
+    },
+    "wti_stats": {
+      "n": 252,
+      "start_date": "2025-12-04",
+      "end_date": "2026-12-04",
+      "corr": 0.13944323657867827,
+      "stock_chg_pct": 0.9745762711864225,
+      "bench_chg_pct": 39.34975699681582,
+      "rel_spread_pct": -38.3751807256294,
+      "ratio_now": 0.2865904990980156,
+      "ratio_med": 0.3119191791843246,
+      "ratio_min": 0.21929352698583468,
+      "ratio_max": 0.4471109752369306,
+      "ratio_chg_pct": -27.538749656022922,
+      "ratio_cv": 0.1557129373382518,
+      "stock_cv": 0.09087338857139189,
+      "bench_cv": 0.18048637236304632
+    },
     "ng_stats": {},
-    "etf_stats": {},
+    "etf_stats": {
+      "n": 252,
+      "start_date": "2025-12-04",
+      "end_date": "2026-12-04",
+      "corr": 0.7271506680284036,
+      "stock_chg_pct": 0.9745762711864225,
+      "bench_chg_pct": 17.342356998763584,
+      "rel_spread_pct": -16.367780727577163,
+      "ratio_now": 0.06607697426796806,
+      "ratio_med": 0.06881443894505515,
+      "ratio_min": 0.059641661166923314,
+      "ratio_max": 0.08065791151345149,
+      "ratio_chg_pct": -13.948740374926693,
+      "ratio_cv": 0.06583640617194761,
+      "stock_cv": 0.09087338857139189,
+      "bench_cv": 0.10496717225168067
+    },
     "peer_stats": {},
-    "gold_scenario_matrix": null,
-    "etf_scenario_matrix": null,
+    "gold_scenario_matrix": {
+      "benchmark": "Gold (oz)",
+      "spot_benchmark": 3820.1,
+      "scenarios": {
+        "spot": 3820.1,
+        "below": 3500.0,
+        "nearest": 3800.0,
+        "above": 4000.0
+      },
+      "columns": [
+        {
+          "label": "Below (500-step)",
+          "bench_price": 3500.0
+        },
+        {
+          "label": "Nearest (100-step)",
+          "bench_price": 3800.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 3820.1
+        },
+        {
+          "label": "Above (500-step)",
+          "bench_price": 4000.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.00471,
+          "implied": {
+            "Below (500-step)": 16.48,
+            "Nearest (100-step)": 17.89,
+            "Spot": 17.98,
+            "Above (500-step)": 18.83
+          },
+          "implied_by_price": {
+            "$3,500": 16.48,
+            "$3,800": 17.89,
+            "$3,820.1": 17.98,
+            "$4,000": 18.83
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.00612,
+          "implied": {
+            "Below (500-step)": 21.41,
+            "Nearest (100-step)": 23.24,
+            "Spot": 23.36,
+            "Above (500-step)": 24.46
+          },
+          "implied_by_price": {
+            "$3,500": 21.41,
+            "$3,800": 23.24,
+            "$3,820.1": 23.36,
+            "$4,000": 24.46
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.00624,
+          "implied": {
+            "Below (500-step)": 21.83,
+            "Nearest (100-step)": 23.7,
+            "Spot": 23.83,
+            "Above (500-step)": 24.95
+          },
+          "implied_by_price": {
+            "$3,500": 21.83,
+            "$3,800": 23.7,
+            "$3,820.1": 23.83,
+            "$4,000": 24.95
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.00764,
+          "implied": {
+            "Below (500-step)": 26.74,
+            "Nearest (100-step)": 29.03,
+            "Spot": 29.19,
+            "Above (500-step)": 30.56
+          },
+          "implied_by_price": {
+            "$3,500": 26.74,
+            "$3,800": 29.03,
+            "$3,820.1": 29.19,
+            "$4,000": 30.56
+          }
+        }
+      ]
+    },
+    "etf_scenario_matrix": {
+      "benchmark": "OIH",
+      "spot_benchmark": 360.64,
+      "scenarios": {
+        "spot": 360.64,
+        "below": 350.0,
+        "nearest": 360.0,
+        "above": 400.0
+      },
+      "columns": [
+        {
+          "label": "Below (50-step)",
+          "bench_price": 350.0
+        },
+        {
+          "label": "Nearest (10-step)",
+          "bench_price": 360.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 360.64
+        },
+        {
+          "label": "Above (50-step)",
+          "bench_price": 400.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.05964,
+          "implied": {
+            "Below (50-step)": 20.87,
+            "Nearest (10-step)": 21.47,
+            "Spot": 21.51,
+            "Above (50-step)": 23.86
+          },
+          "implied_by_price": {
+            "$350": 20.87,
+            "$360": 21.47,
+            "$360.64": 21.51,
+            "$400": 23.86
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.06881,
+          "implied": {
+            "Below (50-step)": 24.09,
+            "Nearest (10-step)": 24.77,
+            "Spot": 24.82,
+            "Above (50-step)": 27.53
+          },
+          "implied_by_price": {
+            "$350": 24.09,
+            "$360": 24.77,
+            "$360.64": 24.82,
+            "$400": 27.53
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.06608,
+          "implied": {
+            "Below (50-step)": 23.13,
+            "Nearest (10-step)": 23.79,
+            "Spot": 23.83,
+            "Above (50-step)": 26.43
+          },
+          "implied_by_price": {
+            "$350": 23.13,
+            "$360": 23.79,
+            "$360.64": 23.83,
+            "$400": 26.43
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.08066,
+          "implied": {
+            "Below (50-step)": 28.23,
+            "Nearest (10-step)": 29.04,
+            "Spot": 29.09,
+            "Above (50-step)": 32.26
+          },
+          "implied_by_price": {
+            "$350": 28.23,
+            "$360": 29.04,
+            "$360.64": 29.09,
+            "$400": 32.26
+          }
+        }
+      ]
+    },
     "peer_scenario_matrix": null
   },
   "consensus_and_peers": {
@@ -874,5 +1346,130 @@
     "Form 8-K (2026-06-15, period 2026-06-15)",
     "Form 10-K (2026-02-24, period 2025-12-31)"
   ],
+  "corporate_website_intel": {
+    "website": "https://www.innovex-inc.com",
+    "status": "ok",
+    "pages_fetched": 5,
+    "operations_facts": [
+      {
+        "text": "The Alpha Wellhead System sets the stage for success throughout the life of your well. Build a partnership that begins with the Wellhead ... Show More and continues throughout the life of your well with multiple collaboration opportunities and seamless transitions cross the drilling, construction, completion, and production phases of the well. Show Less",
+        "url": "https://www.innovex-inc.com/resources/media/",
+        "category": "news"
+      },
+      {
+        "text": "Innovex International, Inc (NYSE: INVX) is a Houston-based company established in 2024 following the merger of Dril-Quip, Inc and Innovex Downhole Solutions. Innovex designs and manufactures products to support upstream onshore and offshore activities worldwide.",
+        "url": "https://www.innovex-inc.com/our-company/who-we-are/",
+        "category": "about"
+      },
+      {
+        "text": "and innovative product integration ensures seamless transitions from one well phase to the next, driving efficiency, lowering cost, and reducing the rig site service footprint for the customer.",
+        "url": "https://www.innovex-inc.com/our-company/who-we-are/",
+        "category": "about"
+      },
+      {
+        "text": "Our dedicated fleet of trucks and equipment, coupled with our strategic positioning of resources, ensures our partners have flexibility ... Show More when planning operations. Innovex\u2019s dual spooling trailers offer the opportunity to run a sing ESP cable and a secondary line simultaneously. Show Less",
+        "url": "https://www.innovex-inc.com/resources/media/",
+        "category": "news"
+      },
+      {
+        "text": "We aim to support the widest array of browsers and assistive technologies as possible, so our users can choose the best fitting tools for them, with as few limitations as possible. Therefore, we have worked very hard to be able to support all major systems that comprise over 95% of the user market share including Google Chrome, Mozilla Firefox, Apple Safari,",
+        "url": "https://www.innovex-inc.com/",
+        "category": "homepage"
+      },
+      {
+        "text": "With locations throughout North America, Latin America, Europe, the Middle East and Asia, no matter where you need us, our team is readily available with technical expertise, conventional and innovative technologies, and ever-present customer service.",
+        "url": "https://www.innovex-inc.com/our-company/who-we-are/",
+        "category": "about"
+      },
+      {
+        "text": "Our comprehensive portfolio extends throughout the lifecycle of the well.",
+        "url": "https://www.innovex-inc.com/",
+        "category": "homepage"
+      },
+      {
+        "text": "Our comprehensive portfolio extends throughout the lifecycle of the well. 01",
+        "url": "https://www.innovex-inc.com/",
+        "category": "homepage"
+      }
+    ],
+    "press_releases": []
+  },
+  "nuntii_and_news_intel": {
+    "news_source_excerpts": [
+      {
+        "date": "2026-11-08",
+        "source": "Simply Wall St.",
+        "title": "What Innovex International (INVX) Contract Win Means For Shareholders",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/innovex-international-invx-contract-win-100938997.html",
+        "excerpt": "Innovex International reported third quarter 2026 sales of US$265.05 million with net income of US$26.29 million, alongside fourth quarter revenue guidance of US$260 million to US$270 million. The recent direct purchase agreement with a major National Oil Company, combined with growth in North America land and Asian of"
+      },
+      {
+        "date": "2026-11-07",
+        "source": "GuruFocus.com",
+        "title": "Innovex International Inc (INVX) (Q3 2026) Earnings Call Highlights: Revenue Climbs 10% as ...",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/innovex-international-inc-invx-q3-171014450.html",
+        "excerpt": "Innovex International Inc (INVX) posted $265 million in Q3 2026 revenue with 21% EBITDA margins, guided Q4 to $260-270 million, and expects roughly 10% growth in 2027 despite Middle East softness."
+      },
+      {
+        "date": "2026-11-01",
+        "source": "Simply Wall St.",
+        "title": "Is Innovex International (INVX) Undervalued After Q3 Earnings And New Revenue Guidance?",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/innovex-international-invx-undervalued-q3-081228886.html",
+        "excerpt": "Q3 earnings reset the conversation around Innovex International Innovex International (INVX) put fresh numbers on the table with third quarter results, reporting higher sales but lower profit and earnings per share compared with the same period last year. The latest Q3 release and new fourth quarter revenue guidance la"
+      },
+      {
+        "date": "2026-10-31",
+        "source": "Simply Wall St.",
+        "title": "Innovex International (INVX) Secures More Than $30 Million Indonesia Subsea Contract",
+        "url": "https://finance.yahoo.com/energy/articles/innovex-international-invx-secures-more-151448370.html",
+        "excerpt": "Innovex International (NYSE:INVX) reported strong Q3 2026 results on 30 October, citing profitable growth from technology and operations investments. The group secured a major subsea wellhead contract in Indonesia, extending its reach in international offshore projects. Further subsea work was awarded through the OneSu"
+      }
+    ],
+    "nuntii_ticker_hits": [],
+    "nuntii_sector_context": [
+      {
+        "date": "2026-12-04",
+        "source": "OilPrice / Baker Hughes, 4 Dec",
+        "title": "U.S. oil and gas rig count holds flat at 607",
+        "why": "Flat rig counts point to steady, disciplined U.S. activity rather than a near-term ramp for oilfield services.",
+        "url": "https://oilprice.com/Energy/Crude-Oil/US-Oil-Gas-Rig-Count-Still-Stuck-in-the-Mud.html"
+      },
+      {
+        "date": "2026-12-04",
+        "source": "Rigzone, 4 Dec",
+        "title": "Chevron to curb U.S. shale spending while raising overseas investment",
+        "why": "Reinforces tight 2027 U.S. shale capex budgets affecting pressure pumpers, completion services and Permian land income.",
+        "url": "https://www.rigzone.com/news/chevron_to_raise_overseas_upstream_investment_curb_us_shale_spending-04-dec-2026-185242-article/?rss=true"
+      },
+      {
+        "date": "2026-12-04",
+        "source": "Rigzone, 4 Dec",
+        "title": "Shell deploys water injection in Gulf of America to boost recovery",
+        "why": "Sustained brownfield offshore work in the Gulf supports offshore service vessel utilization.",
+        "url": "https://www.rigzone.com/news/shell_uses_water_injection_at_goa_asset_to_boost_recovery-04-dec-2026-185243-article/?rss=true"
+      },
+      {
+        "date": "2026-12-04",
+        "source": "OilPrice",
+        "title": "U.S. Oil, Gas Rig Count Still Stuck in the Mud",
+        "why": "OilPrice \u00b7 The total number of active drilling rigs for oil and gas in the United States stayed the same for the second week in a row, according to new data that Baker Hug",
+        "url": "https://oilprice.com/Energy/Crude-Oil/US-Oil-Gas-Rig-Count-Still-Stuck-in-the-Mud.html"
+      },
+      {
+        "date": "2026-12-01",
+        "source": "gCaptain, 1 Dec",
+        "title": "Transocean closes its Valaris acquisition",
+        "why": "VAL ceases to trade standalone; exposure to offshore drilling now runs through Transocean.",
+        "url": "https://gcaptain.com/transocean-closes-valaris-acquisition-creating-16-5-billion-offshore-drilling-giant/"
+      },
+      {
+        "date": "2026-11-30",
+        "source": "Rigzone, 30 Nov",
+        "title": "US rig count flat at 607; North America down two to 836",
+        "why": "A flat US count signals activity plateauing, neutral for HP rig demand and LBRT frac work.",
+        "url": "https://www.rigzone.com/news/north_america_breaks_rig_addition_streak_bh_shows-30-nov-2026-185200-article/?rss=true"
+      }
+    ]
+  },
   "ppi_workbook_rel": "data/workbooks/xlsx/INVX_PPI_Reconciliation.xlsx"
 }

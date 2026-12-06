@@ -13,7 +13,7 @@
   "primary_commodity": "WTI",
   "compiled_date": "2026-12-05",
   "price": 12.43,
-  "price_date": "2026-12-05",
+  "price_date": "2026-12-04",
   "currency": "USD",
   "financial_currency": "USD",
   "market_cap": 1389588224.0,
@@ -57,7 +57,23 @@
     "latest_pv": 1084,
     "pending": false
   },
-  "returns": {},
+  "returns": {
+    "close": 12.43,
+    "date": "2026-12-04",
+    "1d": -1.2708498808578272,
+    "1w": 0.32284100080710587,
+    "1m": -10.317460317460315,
+    "3m": -30.790645879732747,
+    "6m": -19.180754226267883,
+    "1y": -17.02269692923899,
+    "5y": -15.153583617747445,
+    "ytd": -8.870967741935488,
+    "hi52": 19.23,
+    "lo52": 11.47,
+    "hi52_date": "2026-08-20",
+    "lo52_date": "2026-11-25",
+    "1y_real_cpi": -19.836749583782897
+  },
   "quarterly_financials": [
     {
       "qkey": "2026Q3",
@@ -615,15 +631,237 @@
     }
   },
   "technicals": {
-    "tri_peak_latest_top": null,
-    "tri_peak_latest_bottom": null,
+    "close": 12.43,
+    "sma50": 14.70580000000018,
+    "sma200": 16.09869999999996,
+    "rsi14": 39.048586399272054,
+    "rsi_ma14": 35.314208733880925,
+    "macd": -0.6916102462935854,
+    "macd_signal": -0.8456838455648613,
+    "macd_hist": 0.15407359927127595,
+    "tenkan": 12.295,
+    "kijun": 14.600000000000001,
+    "span_a": 16.4825,
+    "span_b": 17.145,
+    "cloud_posture": "Below Kumo (bearish)",
+    "tri_peak_latest_top": {
+      "structure": "tri_peak_top",
+      "subtype": "Descending / Distribution Tri-Peak",
+      "peaks": [
+        {
+          "type": "H",
+          "idx": 153,
+          "date": "2026-10-28",
+          "price": 17.85
+        },
+        {
+          "type": "H",
+          "idx": 163,
+          "date": "2026-11-11",
+          "price": 13.81
+        },
+        {
+          "type": "H",
+          "idx": 175,
+          "date": "2026-11-30",
+          "price": 13.12
+        }
+      ],
+      "troughs": [
+        {
+          "type": "L",
+          "idx": 159,
+          "date": "2026-11-05",
+          "price": 12.43
+        },
+        {
+          "type": "L",
+          "idx": 173,
+          "date": "2026-11-25",
+          "price": 11.47
+        }
+      ],
+      "neckline": 11.47,
+      "peak_extreme": 17.85,
+      "measured_downside_target": 5.09,
+      "breakout_state": "intact_above_neckline"
+    },
+    "tri_peak_latest_bottom": {
+      "structure": "tri_peak_bottom",
+      "subtype": "Descending Tri-Peak Base (Three Drives Down)",
+      "troughs": [
+        {
+          "type": "L",
+          "idx": 144,
+          "date": "2026-10-15",
+          "price": 15.06
+        },
+        {
+          "type": "L",
+          "idx": 159,
+          "date": "2026-11-05",
+          "price": 12.43
+        },
+        {
+          "type": "L",
+          "idx": 173,
+          "date": "2026-11-25",
+          "price": 11.47
+        }
+      ],
+      "peaks": [
+        {
+          "type": "H",
+          "idx": 153,
+          "date": "2026-10-28",
+          "price": 17.85
+        },
+        {
+          "type": "H",
+          "idx": 163,
+          "date": "2026-11-11",
+          "price": 13.81
+        }
+      ],
+      "neckline": 17.85,
+      "trough_extreme": 11.47,
+      "measured_upside_target": 24.23,
+      "breakout_state": "base_forming_below_neckline"
+    },
     "ta_signals": [],
-    "ta_trend": null
+    "ta_trend": {
+      "bias": "bearish",
+      "above_sma20": false,
+      "above_sma50": false,
+      "above_sma100": false,
+      "above_sma200": false,
+      "sma20": 12.6235,
+      "sma50": 14.7058,
+      "sma100": 15.9244,
+      "sma200": 16.0987,
+      "ema21": 12.9912,
+      "dist_sma200_pct": -22.79,
+      "recent_cross": {
+        "type": "death_cross",
+        "date": "2026-11-09"
+      }
+    }
   },
   "tabula_pattern_projections": {
-    "nominal": [],
-    "etf_ratio": [],
-    "gold_ratio": []
+    "nominal": [
+      {
+        "pattern": "Range / Mean-Reversion Band",
+        "bias": "Range-Bound",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.10); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline $14.67",
+        "projection": "Upper rail $18.28 (+47.1%); Mid $14.67",
+        "projection_num": 18.2813,
+        "invalidation": "Lower rail $11.06"
+      },
+      {
+        "pattern": "Converging Wedge / Triangle",
+        "bias": "Compression Squeeze",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper $13.10 / Lower $10.59",
+        "projection": "Breakout $13.20 | Breakdown $10.49",
+        "projection_num": 13.2,
+        "invalidation": "Lower rail $10.59"
+      },
+      {
+        "pattern": "Tri-Peak Base: Descending Tri-Peak Base (Three Drives Down)",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline $17.85",
+        "projection": "$24.23 (+94.9%)",
+        "projection_num": 24.23,
+        "invalidation": "Base extreme $11.47"
+      },
+      {
+        "pattern": "Tri-Peak Top: Descending / Distribution Tri-Peak",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline $11.47",
+        "projection": "$5.09 (-59.1%)",
+        "projection_num": 5.09,
+        "invalidation": "Peak cap $17.85"
+      }
+    ],
+    "etf_ratio": [
+      {
+        "pattern": "Range / Mean-Reversion Band",
+        "bias": "Range-Bound",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.10); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline 0.03870x",
+        "projection": "Upper rail 0.04450x (+29.1%) ($15.57 @ $350 \u00b7 $16.02 @ $360 \u00b7 $17.80 @ $400); Mid 0.03870x",
+        "projection_num": 0.0445,
+        "invalidation": "Lower rail 0.03300x ($11.55 @ $350 \u00b7 $11.88 @ $360 \u00b7 $13.20 @ $400)"
+      },
+      {
+        "pattern": "Falling Wedge",
+        "bias": "Bullish Breakout Bias",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper 0.03443x / Lower 0.03411x",
+        "projection": "Breakout 0.03463x ($12.12 @ $350 \u00b7 $12.47 @ $360 \u00b7 $13.85 @ $400) | Breakdown 0.03392x",
+        "projection_num": 0.03463,
+        "invalidation": "Lower rail 0.03411x"
+      },
+      {
+        "pattern": "Tri-Peak Base: Mixed Tri-Peak Base",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline 0.04300x",
+        "projection": "0.0518x (+50.3%) ($18.13 @ $350 \u00b7 $18.65 @ $360 \u00b7 $20.72 @ $400)",
+        "projection_num": 0.0518,
+        "invalidation": "Base extreme 0.03430x"
+      },
+      {
+        "pattern": "Tri-Peak Top: Triple Top / Level Tri-Peak",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (breakdown confirmed); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline 0.04080x",
+        "projection": "0.03850x (+11.7%) ($13.47 @ $350 \u00b7 $13.86 @ $360 \u00b7 $15.40 @ $400)",
+        "projection_num": 0.0385,
+        "invalidation": "Peak cap 0.04300x"
+      }
+    ],
+    "gold_ratio": [
+      {
+        "pattern": "Range / Mean-Reversion Band",
+        "bias": "Range-Bound",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.03); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline 0.00370 oz",
+        "projection": "Upper rail 0.00430 oz (+32.2%) ($15.05 @ $3,500 \u00b7 $16.34 @ $3,800 \u00b7 $17.20 @ $4,000); Mid 0.00370 oz",
+        "projection_num": 0.0043,
+        "invalidation": "Lower rail 0.00310 oz ($10.85 @ $3,500 \u00b7 $11.78 @ $3,800 \u00b7 $12.40 @ $4,000)"
+      },
+      {
+        "pattern": "Rising Wedge",
+        "bias": "Bearish Breakdown Bias",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper 0.00353 oz / Lower 0.00341 oz",
+        "projection": "Breakout 0.00363 oz ($12.71 @ $3,500 \u00b7 $13.79 @ $3,800 \u00b7 $14.52 @ $4,000) | Breakdown 0.00331 oz",
+        "projection_num": 0.00363,
+        "invalidation": "Lower rail 0.00341 oz"
+      },
+      {
+        "pattern": "Tri-Peak Base: Inverted Crown / Inverse-H&S Tri-Peak Base",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline 0.00440 oz",
+        "projection": "0.00570 oz (+75.2%) ($19.95 @ $3,500 \u00b7 $21.66 @ $3,800 \u00b7 $22.80 @ $4,000)",
+        "projection_num": 0.0057,
+        "invalidation": "Base extreme 0.00310 oz"
+      },
+      {
+        "pattern": "Tri-Peak Top: Mixed Tri-Peak Top",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline 0.00310 oz",
+        "projection": "0.00180 oz (-44.7%) ($6.30 @ $3,500 \u00b7 $6.84 @ $3,800 \u00b7 $7.20 @ $4,000)",
+        "projection_num": 0.0018,
+        "invalidation": "Peak cap 0.00440 oz"
+      }
+    ]
   },
   "hard_asset_and_ratios": {
     "px_div_gold": 0.003253841522473234,
@@ -641,13 +879,247 @@
     "rf_pct": 5.0220003,
     "etf_tk": "OIH",
     "peer_tk": "SLB",
-    "gold_stats": {},
-    "wti_stats": {},
+    "gold_stats": {
+      "n": 252,
+      "start_date": "2025-12-04",
+      "end_date": "2026-12-04",
+      "corr": 0.058291960360173554,
+      "stock_chg_pct": -16.296296296296298,
+      "bench_chg_pct": -10.834315342917744,
+      "rel_spread_pct": -5.4619809533785535,
+      "ratio_now": 0.003285491502127772,
+      "ratio_med": 0.003517090773166127,
+      "ratio_min": 0.002868598923129797,
+      "ratio_max": 0.004426889635538229,
+      "ratio_chg_pct": -6.12565357893512,
+      "ratio_cv": 0.09437219542336751,
+      "stock_cv": 0.10334498630122119,
+      "bench_cv": 0.08668899529777
+    },
+    "wti_stats": {
+      "n": 252,
+      "start_date": "2025-12-04",
+      "end_date": "2026-12-04",
+      "corr": 0.1155760165081375,
+      "stock_chg_pct": -16.296296296296298,
+      "bench_chg_pct": 39.34975699681582,
+      "rel_spread_pct": -55.64605329311212,
+      "ratio_now": 0.14948887552615753,
+      "ratio_med": 0.18546020489335047,
+      "ratio_min": 0.13836627768516313,
+      "ratio_max": 0.27437067072140564,
+      "ratio_chg_pct": -39.932651834034885,
+      "ratio_cv": 0.18546656598804145,
+      "stock_cv": 0.10334498630122119,
+      "bench_cv": 0.18048637236304632
+    },
     "ng_stats": {},
-    "etf_stats": {},
+    "etf_stats": {
+      "n": 252,
+      "start_date": "2025-12-04",
+      "end_date": "2026-12-04",
+      "corr": 0.7438787999168861,
+      "stock_chg_pct": -16.296296296296298,
+      "bench_chg_pct": 17.342356998763584,
+      "rel_spread_pct": -33.63865329505988,
+      "ratio_now": 0.03446650399290151,
+      "ratio_med": 0.04201697383913551,
+      "ratio_min": 0.03430130578834535,
+      "ratio_max": 0.049875770681880933,
+      "ratio_chg_pct": -28.66710210654311,
+      "ratio_cv": 0.0890472160974074,
+      "stock_cv": 0.10334498630122119,
+      "bench_cv": 0.10496717225168067
+    },
     "peer_stats": {},
-    "gold_scenario_matrix": null,
-    "etf_scenario_matrix": null,
+    "gold_scenario_matrix": {
+      "benchmark": "Gold (oz)",
+      "spot_benchmark": 3820.1,
+      "scenarios": {
+        "spot": 3820.1,
+        "below": 3500.0,
+        "nearest": 3800.0,
+        "above": 4000.0
+      },
+      "columns": [
+        {
+          "label": "Below (500-step)",
+          "bench_price": 3500.0
+        },
+        {
+          "label": "Nearest (100-step)",
+          "bench_price": 3800.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 3820.1
+        },
+        {
+          "label": "Above (500-step)",
+          "bench_price": 4000.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.00287,
+          "implied": {
+            "Below (500-step)": 10.04,
+            "Nearest (100-step)": 10.9,
+            "Spot": 10.96,
+            "Above (500-step)": 11.47
+          },
+          "implied_by_price": {
+            "$3,500": 10.04,
+            "$3,800": 10.9,
+            "$3,820.1": 10.96,
+            "$4,000": 11.47
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.00352,
+          "implied": {
+            "Below (500-step)": 12.31,
+            "Nearest (100-step)": 13.36,
+            "Spot": 13.44,
+            "Above (500-step)": 14.07
+          },
+          "implied_by_price": {
+            "$3,500": 12.31,
+            "$3,800": 13.36,
+            "$3,820.1": 13.44,
+            "$4,000": 14.07
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.00325,
+          "implied": {
+            "Below (500-step)": 11.39,
+            "Nearest (100-step)": 12.36,
+            "Spot": 12.43,
+            "Above (500-step)": 13.02
+          },
+          "implied_by_price": {
+            "$3,500": 11.39,
+            "$3,800": 12.36,
+            "$3,820.1": 12.43,
+            "$4,000": 13.02
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.00443,
+          "implied": {
+            "Below (500-step)": 15.49,
+            "Nearest (100-step)": 16.82,
+            "Spot": 16.91,
+            "Above (500-step)": 17.71
+          },
+          "implied_by_price": {
+            "$3,500": 15.49,
+            "$3,800": 16.82,
+            "$3,820.1": 16.91,
+            "$4,000": 17.71
+          }
+        }
+      ]
+    },
+    "etf_scenario_matrix": {
+      "benchmark": "OIH",
+      "spot_benchmark": 360.64,
+      "scenarios": {
+        "spot": 360.64,
+        "below": 350.0,
+        "nearest": 360.0,
+        "above": 400.0
+      },
+      "columns": [
+        {
+          "label": "Below (50-step)",
+          "bench_price": 350.0
+        },
+        {
+          "label": "Nearest (10-step)",
+          "bench_price": 360.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 360.64
+        },
+        {
+          "label": "Above (50-step)",
+          "bench_price": 400.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.0343,
+          "implied": {
+            "Below (50-step)": 12.01,
+            "Nearest (10-step)": 12.35,
+            "Spot": 12.37,
+            "Above (50-step)": 13.72
+          },
+          "implied_by_price": {
+            "$350": 12.01,
+            "$360": 12.35,
+            "$360.64": 12.37,
+            "$400": 13.72
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.04202,
+          "implied": {
+            "Below (50-step)": 14.71,
+            "Nearest (10-step)": 15.13,
+            "Spot": 15.15,
+            "Above (50-step)": 16.81
+          },
+          "implied_by_price": {
+            "$350": 14.71,
+            "$360": 15.13,
+            "$360.64": 15.15,
+            "$400": 16.81
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.03447,
+          "implied": {
+            "Below (50-step)": 12.06,
+            "Nearest (10-step)": 12.41,
+            "Spot": 12.43,
+            "Above (50-step)": 13.79
+          },
+          "implied_by_price": {
+            "$350": 12.06,
+            "$360": 12.41,
+            "$360.64": 12.43,
+            "$400": 13.79
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.04988,
+          "implied": {
+            "Below (50-step)": 17.46,
+            "Nearest (10-step)": 17.96,
+            "Spot": 17.99,
+            "Above (50-step)": 19.95
+          },
+          "implied_by_price": {
+            "$350": 17.46,
+            "$360": 17.96,
+            "$360.64": 17.99,
+            "$400": 19.95
+          }
+        }
+      ]
+    },
     "peer_scenario_matrix": null
   },
   "consensus_and_peers": {
@@ -704,6 +1176,30 @@
       "src": "SEC EDGAR"
     },
     {
+      "date": "\u2014",
+      "kind": "Corporate IR Release",
+      "title": "Expro secures its largest-ever Arctic project, supporting job growth in Alaska Multi-year North Slope contract will support workover and flo",
+      "src": "Company Website"
+    },
+    {
+      "date": "\u2014",
+      "kind": "Corporate IR Release",
+      "title": "Expro wins Global OWI Award for well decommissioning innovation Industry recognition highlights Expro's leadership in complex well decommiss",
+      "src": "Company Website"
+    },
+    {
+      "date": "8 September 2026",
+      "kind": "Corporate IR Release",
+      "title": "Expro Launches Velonix\u00ae, Intelligent Automation for Pipeline Pigging Operations 8 September 2026 Advanced digital flow control technology de",
+      "src": "Company Website"
+    },
+    {
+      "date": "3 November 2026",
+      "kind": "Corporate IR Release",
+      "title": "Expro Announces Third Quarter 2026 Results 3 November 2026 Expro Ltd (NYSE: XPRO) (the \u201cCompany\u201d or \u201cExpro\u201d) today reported financial and op",
+      "src": "Company Website"
+    },
+    {
       "date": "2026-11-25",
       "kind": "Company / Market News",
       "title": "Expro wins three-year flow management deal in Alaska",
@@ -720,30 +1216,6 @@
       "kind": "Company / Market News",
       "title": "Expro (XPRO) Stock Fair Value Moves Lower After Guidance Cut And Analyst Target Reset",
       "src": "Simply Wall St."
-    },
-    {
-      "date": "2026-11-08",
-      "kind": "Company / Market News",
-      "title": "Expro (XPRO) Following Earnings Loss And Lowered Guidance Has Valuation Back In Focus",
-      "src": "Simply Wall St."
-    },
-    {
-      "date": "2026-11-05",
-      "kind": "Company / Market News",
-      "title": "Sector Update: Energy Stocks Drop Thursday",
-      "src": "MT Newswires"
-    },
-    {
-      "date": "2026-11-05",
-      "kind": "Company / Market News",
-      "title": "Sector Update: Energy",
-      "src": "MT Newswires"
-    },
-    {
-      "date": "2026-11-05",
-      "kind": "Company / Market News",
-      "title": "Expro Shares Fall After Barclays Downgrade",
-      "src": "MT Newswires"
     }
   ],
   "project_context_2024_2026": {
@@ -808,5 +1280,161 @@
     "Form 10-Q (2026-07-28, period 2026-06-30)",
     "Form 8-K (2026-07-28, period 2026-07-28)"
   ],
+  "corporate_website_intel": {
+    "website": "https://www.expro.com",
+    "status": "ok",
+    "pages_fetched": 6,
+    "operations_facts": [
+      {
+        "text": "What We Do Well Construction Well Flow Management Subsea Well Intervention and Integrity Production Solutions Coretrax What We Do Exploration and Appraisal Development Production and Brownfield Workover and Intervention Well Decommissioning Expro: Your Well Lifecycle Partner Well Construction Efficiency",
+        "url": "https://www.expro.com/",
+        "category": "homepage"
+      },
+      {
+        "text": "The award will see Expro provide integrated well services across Well Construction, Well Flow Management, and Subsea Well Access for a 14-well campaign, with options for additional wells. The work is expected to commence in Q1 2027.",
+        "url": "https://www.expro.com/media-hub/news",
+        "category": "news"
+      },
+      {
+        "text": "Expro supported a client in the development of a complex subsea well. The project included top hole drilling, section drilling, casing running and cementing, reservoir drilling, liner running and cementing, wellbore clean-up, completion running and commissioning, and flow back to clean-up. Our industry-leading technologies and extensive global experience del",
+        "url": "https://www.expro.com/well-lifecycle/development",
+        "category": "operations"
+      },
+      {
+        "text": "Energy services provider Expro Ltd (the \u201cCompany\u201d or \u201cExpro\u201d) (NYSE: XPRO) today announced it has completed the acquisition of Enhanced Drilling, a technology leader in managed pressure drilling (MPD), bringing a differentiated capability into its portfolio and marking a significant step in expanding its offering across the well lifecycle. The total consider",
+        "url": "https://www.expro.com/",
+        "category": "homepage"
+      },
+      {
+        "text": "Our portfolio of ADVANCE Drilling Tools such as the Harmonic Isolation (HI) Tool and the Drill String Torque Reducer (DSTR) enable ROP to be maximized, while the DAV-MX\u2122 and CBI optimize hole cleaning efficiency while drilling, and the HYPR HOLESAVER\u2122 minimizes the consequence of stuck pipe by enabling and maximizing drill string recovery. In addition, propr",
+        "url": "https://www.expro.com/well-lifecycle/development",
+        "category": "operations"
+      },
+      {
+        "text": "With decades of global experience in clean-up and flow back, surface well test, drill stem testing, sampling and fluid analysis, Expro has the technology and expertise to design and complete a comprehensive Well Test to prove the performance or your well. From MegaFlow\u2122 cleanup packages through to our Multi-Phase Flow Meter and Modular Metering Solutions, Ex",
+        "url": "https://www.expro.com/well-lifecycle/development",
+        "category": "operations"
+      },
+      {
+        "text": "The project marked a first for Velonix\u00ae, enabling the safe and successful completion of multiple ILI runs in a hydrogen service pipeline - something the customer had previously been unable to achieve.",
+        "url": "https://www.expro.com/media-hub/news",
+        "category": "news"
+      },
+      {
+        "text": "From optimizing drilling operations to providing critical data for improved production decisions, Expro is your trusted partner for operational efficiency and reliability from ultra deep-water to land well pad we focus on safety, quality and performance.",
+        "url": "https://www.expro.com/well-lifecycle/development",
+        "category": "operations"
+      }
+    ],
+    "press_releases": [
+      {
+        "date": "",
+        "title": "Expro secures its largest-ever Arctic project, supporting job growth in Alaska Multi-year North Slope contract will support workover and flowback operations.",
+        "url": "https://www.expro.com/media-hub/news/expro-secures-its-largest-ever-arctic-project-supporting-job-growth-in-alaska",
+        "page": "homepage"
+      },
+      {
+        "date": "",
+        "title": "Expro wins Global OWI Award for well decommissioning innovation Industry recognition highlights Expro's leadership in complex well decommissioning projects",
+        "url": "https://www.expro.com/media-hub/news/expro-wins-global-owi-award-for-well-decommissioning-innovation",
+        "page": "homepage"
+      },
+      {
+        "date": "20 November 2026",
+        "title": "Expro wins Global OWI Award for well decommissioning innovation 20 November 2026 Industry recognition highlights Expro's leadership in complex well decommissioning projects",
+        "url": "https://www.expro.com/media-hub/news/expro-wins-global-owi-award-for-well-decommissioning-innovation",
+        "page": "news"
+      },
+      {
+        "date": "3 November 2026",
+        "title": "Expro Announces Third Quarter 2026 Results 3 November 2026 Expro Ltd (NYSE: XPRO) (the \u201cCompany\u201d or \u201cExpro\u201d) today reported financial and operational results for the three months ended Septe",
+        "url": "https://www.expro.com/media-hub/news/expro-announces-third-quarter-2026-results",
+        "page": "news"
+      },
+      {
+        "date": "8 September 2026",
+        "title": "Expro Launches Velonix\u00ae, Intelligent Automation for Pipeline Pigging Operations 8 September 2026 Advanced digital flow control technology designed to deliver safer, cleaner and more reliable",
+        "url": "https://www.expro.com/media-hub/news/expro-launches-velonix-intelligent-automation-for-pipeline-pigging-operations",
+        "page": "news"
+      }
+    ]
+  },
+  "nuntii_and_news_intel": {
+    "news_source_excerpts": [
+      {
+        "date": "2026-11-25",
+        "source": "Offshore Technology",
+        "title": "Expro wins three-year flow management deal in Alaska",
+        "url": "https://finance.yahoo.com/news/expro-wins-three-flow-management-104411039.html",
+        "excerpt": "The agreement includes well clean-up, frac flowback, multiphase flow metering and solids management services."
+      },
+      {
+        "date": "2026-11-24",
+        "source": "GuruFocus.com",
+        "title": "Expro Ltd (XPRO) (Q2 2026) Earnings Call Highlights: Strong Cash Flow and Margin Expansion Amid ...",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/expro-ltd-xpro-q2-2026-202536198.html",
+        "excerpt": "At Yahoo Finance, you get free stock quotes, up-to-date news, portfolio management resources, international market data, social interaction and mortgage rates that help you manage your financial life."
+      },
+      {
+        "date": "2026-11-08",
+        "source": "Simply Wall St.",
+        "title": "Expro (XPRO) Stock Fair Value Moves Lower After Guidance Cut And Analyst Target Reset",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/expro-xpro-stock-fair-value-140855394.html",
+        "excerpt": "Expro\u2019s analyst narrative has shifted again, with fresh price targets now clustering in the US$14 to US$16 range instead of the high teens. This change lines up with a cautious tone across recent research, as analysts weigh the latest earnings shortfall, the cut to full year adjusted EBITDA guidance and the gap between"
+      },
+      {
+        "date": "2026-11-08",
+        "source": "Simply Wall St.",
+        "title": "Expro (XPRO) Following Earnings Loss And Lowered Guidance Has Valuation Back In Focus",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/expro-xpro-following-earnings-loss-001839087.html",
+        "excerpt": "Expro (XPRO) just delivered third quarter results that paired higher sales with a swing to a small loss, updated its full year and Q4 revenue guidance, and expanded an active share repurchase plan. Against that backdrop, Expro\u2019s share price has been under pressure in recent weeks, with a 7-day share price return of dow"
+      }
+    ],
+    "nuntii_ticker_hits": [],
+    "nuntii_sector_context": [
+      {
+        "date": "2026-12-04",
+        "source": "OilPrice / Baker Hughes, 4 Dec",
+        "title": "U.S. oil and gas rig count holds flat at 607",
+        "why": "Flat rig counts point to steady, disciplined U.S. activity rather than a near-term ramp for oilfield services.",
+        "url": "https://oilprice.com/Energy/Crude-Oil/US-Oil-Gas-Rig-Count-Still-Stuck-in-the-Mud.html"
+      },
+      {
+        "date": "2026-12-04",
+        "source": "Rigzone, 4 Dec",
+        "title": "Chevron to curb U.S. shale spending while raising overseas investment",
+        "why": "Reinforces tight 2027 U.S. shale capex budgets affecting pressure pumpers, completion services and Permian land income.",
+        "url": "https://www.rigzone.com/news/chevron_to_raise_overseas_upstream_investment_curb_us_shale_spending-04-dec-2026-185242-article/?rss=true"
+      },
+      {
+        "date": "2026-12-04",
+        "source": "Rigzone, 4 Dec",
+        "title": "Shell deploys water injection in Gulf of America to boost recovery",
+        "why": "Sustained brownfield offshore work in the Gulf supports offshore service vessel utilization.",
+        "url": "https://www.rigzone.com/news/shell_uses_water_injection_at_goa_asset_to_boost_recovery-04-dec-2026-185243-article/?rss=true"
+      },
+      {
+        "date": "2026-12-04",
+        "source": "OilPrice",
+        "title": "U.S. Oil, Gas Rig Count Still Stuck in the Mud",
+        "why": "OilPrice \u00b7 The total number of active drilling rigs for oil and gas in the United States stayed the same for the second week in a row, according to new data that Baker Hug",
+        "url": "https://oilprice.com/Energy/Crude-Oil/US-Oil-Gas-Rig-Count-Still-Stuck-in-the-Mud.html"
+      },
+      {
+        "date": "2026-12-01",
+        "source": "gCaptain, 1 Dec",
+        "title": "Transocean closes its Valaris acquisition",
+        "why": "VAL ceases to trade standalone; exposure to offshore drilling now runs through Transocean.",
+        "url": "https://gcaptain.com/transocean-closes-valaris-acquisition-creating-16-5-billion-offshore-drilling-giant/"
+      },
+      {
+        "date": "2026-11-30",
+        "source": "Rigzone, 30 Nov",
+        "title": "US rig count flat at 607; North America down two to 836",
+        "why": "A flat US count signals activity plateauing, neutral for HP rig demand and LBRT frac work.",
+        "url": "https://www.rigzone.com/news/north_america_breaks_rig_addition_streak_bh_shows-30-nov-2026-185200-article/?rss=true"
+      }
+    ]
+  },
   "ppi_workbook_rel": "data/workbooks/xlsx/XPRO_PPI_Reconciliation.xlsx"
 }

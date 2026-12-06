@@ -13,7 +13,7 @@
   "primary_commodity": "WTI",
   "compiled_date": "2026-12-05",
   "price": 3.318,
-  "price_date": "2026-12-05",
+  "price_date": "2026-12-04",
   "currency": "USD",
   "financial_currency": "CAD",
   "market_cap": 223901968.0,
@@ -57,7 +57,23 @@
     "latest_pv": 966,
     "pending": false
   },
-  "returns": {},
+  "returns": {
+    "close": 3.318,
+    "date": "2026-12-04",
+    "1d": -1.543026706231454,
+    "1w": 4.175824175824183,
+    "1m": 2.0923076923077044,
+    "3m": -20.431654676258994,
+    "6m": -18.87530562347188,
+    "1y": 18.796992481203013,
+    "5y": 64.42021803766107,
+    "ytd": 28.70442203258341,
+    "hi52": 4.99,
+    "lo52": 2.2,
+    "hi52_date": "2026-05-05",
+    "lo52_date": "2026-01-07",
+    "1y_real_cpi": 14.768167975320035
+  },
   "quarterly_financials": [
     {
       "qkey": "2026Q3",
@@ -615,15 +631,246 @@
     }
   },
   "technicals": {
-    "tri_peak_latest_top": null,
-    "tri_peak_latest_bottom": null,
+    "close": 3.318,
+    "sma50": 3.5573599999999974,
+    "sma200": 3.7033000000000005,
+    "rsi14": 48.89257953714229,
+    "rsi_ma14": 38.275284596512975,
+    "macd": -0.0884852352371337,
+    "macd_signal": -0.14641034841154502,
+    "macd_hist": 0.05792511317441132,
+    "tenkan": 3.13,
+    "kijun": 3.4699999999999998,
+    "span_a": 3.9450000000000003,
+    "span_b": 4.018000000000001,
+    "cloud_posture": "Below Kumo (bearish)",
+    "tri_peak_latest_top": {
+      "structure": "tri_peak_top",
+      "subtype": "Crowned / Head-and-Shoulders Tri-Peak",
+      "peaks": [
+        {
+          "type": "H",
+          "idx": 145,
+          "date": "2026-10-16",
+          "price": 4.1
+        },
+        {
+          "type": "H",
+          "idx": 151,
+          "date": "2026-10-26",
+          "price": 4.23
+        },
+        {
+          "type": "H",
+          "idx": 163,
+          "date": "2026-11-11",
+          "price": 3.4
+        }
+      ],
+      "troughs": [
+        {
+          "type": "L",
+          "idx": 148,
+          "date": "2026-10-21",
+          "price": 3.95
+        },
+        {
+          "type": "L",
+          "idx": 160,
+          "date": "2026-11-06",
+          "price": 3.08
+        }
+      ],
+      "neckline": 3.08,
+      "peak_extreme": 4.23,
+      "measured_downside_target": 1.93,
+      "breakout_state": "intact_above_neckline"
+    },
+    "tri_peak_latest_bottom": {
+      "structure": "tri_peak_bottom",
+      "subtype": "Descending Tri-Peak Base (Three Drives Down)",
+      "troughs": [
+        {
+          "type": "L",
+          "idx": 148,
+          "date": "2026-10-21",
+          "price": 3.95
+        },
+        {
+          "type": "L",
+          "idx": 160,
+          "date": "2026-11-06",
+          "price": 3.08
+        },
+        {
+          "type": "L",
+          "idx": 173,
+          "date": "2026-11-25",
+          "price": 2.85
+        }
+      ],
+      "peaks": [
+        {
+          "type": "H",
+          "idx": 151,
+          "date": "2026-10-26",
+          "price": 4.23
+        },
+        {
+          "type": "H",
+          "idx": 163,
+          "date": "2026-11-11",
+          "price": 3.4
+        }
+      ],
+      "neckline": 4.23,
+      "trough_extreme": 2.85,
+      "measured_upside_target": 5.61,
+      "breakout_state": "base_forming_below_neckline"
+    },
     "ta_signals": [],
-    "ta_trend": null
+    "ta_trend": {
+      "bias": "bearish",
+      "above_sma20": true,
+      "above_sma50": false,
+      "above_sma100": false,
+      "above_sma200": false,
+      "sma20": 3.197,
+      "sma50": 3.5574,
+      "sma100": 3.6795,
+      "sma200": 3.7033,
+      "ema21": 3.2917,
+      "dist_sma200_pct": -10.4,
+      "recent_cross": {
+        "type": "death_cross",
+        "date": "2026-11-23"
+      }
+    }
   },
   "tabula_pattern_projections": {
-    "nominal": [],
-    "etf_ratio": [],
-    "gold_ratio": []
+    "nominal": [
+      {
+        "pattern": "Range / Mean-Reversion Band",
+        "bias": "Range-Bound",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.04); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline $3.75",
+        "projection": "Upper rail $4.73 (+42.6%); Mid $3.75",
+        "projection_num": 4.7302,
+        "invalidation": "Lower rail $2.77"
+      },
+      {
+        "pattern": "Double Top (M-Distribution)",
+        "bias": "Bearish",
+        "relevance": "Failed retest across twin swing highs (2026-11-17 & 2026-12-03); break below neckline activates downside measured move.",
+        "trigger": "Neckline $2.85",
+        "projection": "$2.29 (-31.0%)",
+        "projection_num": 2.29,
+        "invalidation": "Peak cap $3.41"
+      },
+      {
+        "pattern": "Ascending Triangle",
+        "bias": "Bullish Breakout Bias",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper $3.41 / Lower $3.28",
+        "projection": "Breakout $3.63 | Breakdown $3.06",
+        "projection_num": 3.63067,
+        "invalidation": "Lower rail $3.28"
+      },
+      {
+        "pattern": "Tri-Peak Base: Descending Tri-Peak Base (Three Drives Down)",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline $4.23",
+        "projection": "$5.61 (+69.1%)",
+        "projection_num": 5.61,
+        "invalidation": "Base extreme $2.85"
+      },
+      {
+        "pattern": "Tri-Peak Top: Crowned / Head-and-Shoulders Tri-Peak",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline $3.08",
+        "projection": "$1.93 (-41.8%)",
+        "projection_num": 1.93,
+        "invalidation": "Peak cap $4.23"
+      }
+    ],
+    "etf_ratio": [
+      {
+        "pattern": "Range / Mean-Reversion Band",
+        "bias": "Range-Bound",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.02); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline 0.01950x",
+        "projection": "Upper rail 0.02290x (+18.4%) ($3.66 @ $160 \u00b7 $3.89 @ $170 \u00b7 $4.12 @ $180); Mid 0.01950x",
+        "projection_num": 0.0229,
+        "invalidation": "Lower rail 0.01600x ($2.56 @ $160 \u00b7 $2.72 @ $170 \u00b7 $2.88 @ $180)"
+      },
+      {
+        "pattern": "Rising Wedge",
+        "bias": "Bearish Breakdown Bias",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper 0.01978x / Lower 0.01948x",
+        "projection": "Breakout 0.02001x ($3.20 @ $160 \u00b7 $3.40 @ $170 \u00b7 $3.60 @ $180) | Breakdown 0.01925x",
+        "projection_num": 0.02001,
+        "invalidation": "Lower rail 0.01948x"
+      },
+      {
+        "pattern": "Tri-Peak Base: Descending Tri-Peak Base (Three Drives Down)",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline 0.02050x",
+        "projection": "0.02360x (+22.0%) ($3.78 @ $160 \u00b7 $4.01 @ $170 \u00b7 $4.25 @ $180)",
+        "projection_num": 0.0236,
+        "invalidation": "Base extreme 0.01750x"
+      },
+      {
+        "pattern": "Tri-Peak Top: Mixed Tri-Peak Top",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline 0.01800x",
+        "projection": "0.01550x (-19.9%) ($2.48 @ $160 \u00b7 $2.63 @ $170 \u00b7 $2.79 @ $180)",
+        "projection_num": 0.0155,
+        "invalidation": "Peak cap 0.02050x"
+      }
+    ],
+    "gold_ratio": [
+      {
+        "pattern": "Range / Mean-Reversion Band",
+        "bias": "Range-Bound",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.27); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline 0.00090 oz",
+        "projection": "Upper rail 0.00110 oz (+26.6%) ($3.85 @ $3,500 \u00b7 $4.18 @ $3,800 \u00b7 $4.40 @ $4,000); Mid 0.00090 oz",
+        "projection_num": 0.0011,
+        "invalidation": "Lower rail 0.00080 oz ($2.80 @ $3,500 \u00b7 $3.04 @ $3,800 \u00b7 $3.20 @ $4,000)"
+      },
+      {
+        "pattern": "Converging Wedge / Triangle",
+        "bias": "Compression Squeeze",
+        "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
+        "trigger": "Upper 0.00094 oz / Lower 0.00073 oz",
+        "projection": "Breakout 0.00095 oz ($3.33 @ $3,500 \u00b7 $3.61 @ $3,800 \u00b7 $3.80 @ $4,000) | Breakdown 0.00073 oz",
+        "projection_num": 0.00095,
+        "invalidation": "Lower rail 0.00073 oz"
+      },
+      {
+        "pattern": "Tri-Peak Base: Inverted Crown / Inverse-H&S Tri-Peak Base",
+        "bias": "Bullish Accumulation",
+        "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
+        "trigger": "Neckline 0.00100 oz",
+        "projection": "0.00130 oz (+49.7%) ($4.55 @ $3,500 \u00b7 $4.94 @ $3,800 \u00b7 $5.20 @ $4,000)",
+        "projection_num": 0.0013,
+        "invalidation": "Base extreme 0.00080 oz"
+      },
+      {
+        "pattern": "Tri-Peak Top: Mixed Tri-Peak Top",
+        "bias": "Bearish Exhaustion",
+        "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
+        "trigger": "Neckline 0.00080 oz",
+        "projection": "0.00050 oz (-42.4%) ($1.75 @ $3,500 \u00b7 $1.90 @ $3,800 \u00b7 $2.00 @ $4,000)",
+        "projection_num": 0.0005,
+        "invalidation": "Peak cap 0.00100 oz"
+      }
+    ]
   },
   "hard_asset_and_ratios": {
     "px_div_gold": 0.000868563650166226,
@@ -641,13 +888,247 @@
     "rf_pct": 5.0220003,
     "etf_tk": "XOP",
     "peer_tk": "COP",
-    "gold_stats": {},
-    "wti_stats": {},
+    "gold_stats": {
+      "n": 252,
+      "start_date": "2025-12-04",
+      "end_date": "2026-12-04",
+      "corr": -0.045821021562049834,
+      "stock_chg_pct": 21.094890510948904,
+      "bench_chg_pct": -10.834315342917744,
+      "rel_spread_pct": 31.929205853866648,
+      "ratio_now": 0.0008770121322654825,
+      "ratio_med": 0.0008015659681236129,
+      "ratio_min": 0.00048269100233803454,
+      "ratio_max": 0.001083808688021062,
+      "ratio_chg_pct": 35.80884953293584,
+      "ratio_cv": 0.21172407146436129,
+      "stock_cv": 0.20054987922782114,
+      "bench_cv": 0.08668899529777
+    },
+    "wti_stats": {
+      "n": 252,
+      "start_date": "2025-12-04",
+      "end_date": "2026-12-04",
+      "corr": 0.4693288388743454,
+      "stock_chg_pct": 21.094890510948904,
+      "bench_chg_pct": 39.34975699681582,
+      "rel_spread_pct": -18.254866485866916,
+      "ratio_now": 0.039903788334335534,
+      "ratio_med": 0.040579896486415884,
+      "ratio_min": 0.03223022862734633,
+      "ratio_max": 0.05318171376062485,
+      "ratio_chg_pct": -13.100034674824778,
+      "ratio_cv": 0.09597251852750859,
+      "stock_cv": 0.20054987922782114,
+      "bench_cv": 0.18048637236304632
+    },
     "ng_stats": {},
-    "etf_stats": {},
+    "etf_stats": {
+      "n": 252,
+      "start_date": "2025-12-04",
+      "end_date": "2026-12-04",
+      "corr": 0.6147949071180976,
+      "stock_chg_pct": 21.094890510948904,
+      "bench_chg_pct": 25.6814185228605,
+      "rel_spread_pct": -4.5865280119115965,
+      "ratio_now": 0.01934355506325424,
+      "ratio_med": 0.019977153307881967,
+      "ratio_min": 0.016824544040718224,
+      "ratio_max": 0.029085872576177285,
+      "ratio_chg_pct": -3.6493286484329035,
+      "ratio_cv": 0.12620016545680798,
+      "stock_cv": 0.20054987922782114,
+      "bench_cv": 0.12324826025554937
+    },
     "peer_stats": {},
-    "gold_scenario_matrix": null,
-    "etf_scenario_matrix": null,
+    "gold_scenario_matrix": {
+      "benchmark": "Gold (oz)",
+      "spot_benchmark": 3820.1,
+      "scenarios": {
+        "spot": 3820.1,
+        "below": 3500.0,
+        "nearest": 3800.0,
+        "above": 4000.0
+      },
+      "columns": [
+        {
+          "label": "Below (500-step)",
+          "bench_price": 3500.0
+        },
+        {
+          "label": "Nearest (100-step)",
+          "bench_price": 3800.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 3820.1
+        },
+        {
+          "label": "Above (500-step)",
+          "bench_price": 4000.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.00048,
+          "implied": {
+            "Below (500-step)": 1.69,
+            "Nearest (100-step)": 1.83,
+            "Spot": 1.84,
+            "Above (500-step)": 1.93
+          },
+          "implied_by_price": {
+            "$3,500": 1.69,
+            "$3,800": 1.83,
+            "$3,820.1": 1.84,
+            "$4,000": 1.93
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.0008,
+          "implied": {
+            "Below (500-step)": 2.81,
+            "Nearest (100-step)": 3.05,
+            "Spot": 3.06,
+            "Above (500-step)": 3.21
+          },
+          "implied_by_price": {
+            "$3,500": 2.81,
+            "$3,800": 3.05,
+            "$3,820.1": 3.06,
+            "$4,000": 3.21
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.00087,
+          "implied": {
+            "Below (500-step)": 3.04,
+            "Nearest (100-step)": 3.3,
+            "Spot": 3.32,
+            "Above (500-step)": 3.47
+          },
+          "implied_by_price": {
+            "$3,500": 3.04,
+            "$3,800": 3.3,
+            "$3,820.1": 3.32,
+            "$4,000": 3.47
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.00108,
+          "implied": {
+            "Below (500-step)": 3.79,
+            "Nearest (100-step)": 4.12,
+            "Spot": 4.14,
+            "Above (500-step)": 4.34
+          },
+          "implied_by_price": {
+            "$3,500": 3.79,
+            "$3,800": 4.12,
+            "$3,820.1": 4.14,
+            "$4,000": 4.34
+          }
+        }
+      ]
+    },
+    "etf_scenario_matrix": {
+      "benchmark": "XOP",
+      "spot_benchmark": 171.53,
+      "scenarios": {
+        "spot": 171.53,
+        "below": 160.0,
+        "nearest": 170.0,
+        "above": 180.0
+      },
+      "columns": [
+        {
+          "label": "Below (20-step)",
+          "bench_price": 160.0
+        },
+        {
+          "label": "Nearest (5-step)",
+          "bench_price": 170.0
+        },
+        {
+          "label": "Spot",
+          "bench_price": 171.53
+        },
+        {
+          "label": "Above (20-step)",
+          "bench_price": 180.0
+        }
+      ],
+      "rows": [
+        {
+          "boundary": "1Y Ratio Floor (Support)",
+          "ratio": 0.01682,
+          "implied": {
+            "Below (20-step)": 2.69,
+            "Nearest (5-step)": 2.86,
+            "Spot": 2.89,
+            "Above (20-step)": 3.03
+          },
+          "implied_by_price": {
+            "$160": 2.69,
+            "$170": 2.86,
+            "$171.53": 2.89,
+            "$180": 3.03
+          }
+        },
+        {
+          "boundary": "1Y Ratio Median (Fair Anchor)",
+          "ratio": 0.01998,
+          "implied": {
+            "Below (20-step)": 3.2,
+            "Nearest (5-step)": 3.4,
+            "Spot": 3.43,
+            "Above (20-step)": 3.6
+          },
+          "implied_by_price": {
+            "$160": 3.2,
+            "$170": 3.4,
+            "$171.53": 3.43,
+            "$180": 3.6
+          }
+        },
+        {
+          "boundary": "Current Spot Ratio",
+          "ratio": 0.01934,
+          "implied": {
+            "Below (20-step)": 3.09,
+            "Nearest (5-step)": 3.29,
+            "Spot": 3.32,
+            "Above (20-step)": 3.48
+          },
+          "implied_by_price": {
+            "$160": 3.09,
+            "$170": 3.29,
+            "$171.53": 3.32,
+            "$180": 3.48
+          }
+        },
+        {
+          "boundary": "1Y Ratio High (Breakout Trigger)",
+          "ratio": 0.02909,
+          "implied": {
+            "Below (20-step)": 4.65,
+            "Nearest (5-step)": 4.94,
+            "Spot": 4.99,
+            "Above (20-step)": 5.24
+          },
+          "implied_by_price": {
+            "$160": 4.65,
+            "$170": 4.94,
+            "$171.53": 4.99,
+            "$180": 5.24
+          }
+        }
+      ]
+    },
     "peer_scenario_matrix": null
   },
   "consensus_and_peers": {
@@ -698,6 +1179,12 @@
   ],
   "recent_events": [
     {
+      "date": "2026-12-04",
+      "kind": "Nuntii Wire",
+      "title": "Iran\u2019s Revolutionary Guards Say Three Oil Tankers Hit Naval Mines in Strait of Hormuz",
+      "src": "gCaptain"
+    },
+    {
       "date": "2026-11-09",
       "kind": "Company / Market News",
       "title": "Journey Announces Third Quarter 2026 Financial and Operating Results; Expands 2026 Capital Program",
@@ -725,5 +1212,132 @@
     "2024": []
   },
   "project_filings_read": [],
+  "corporate_website_intel": {
+    "website": "https://www.journeyenergy.ca",
+    "status": "ok",
+    "pages_fetched": 5,
+    "operations_facts": [
+      {
+        "text": "JOURNEY ANNOUNCES EXPANSION TO 2026 CAPITAL PROGRAM, INCREASED DUVERNAY DRILLING, AND PROVIDES UPDATED 2026 PRODUCTION GUIDANCE - Calgary, Alberta--(Newsfile Corp. - June 16, 2026) - Journey Energy Inc. (TSX: JOY) (OTCQX: JRNGF) (\"Journey\" or the \"Company\") is pleased to announce it has expanded its 2026 capital program and now anticipates participating in 1",
+        "url": "https://www.journeyenergy.ca/news/",
+        "category": "news"
+      },
+      {
+        "text": "JOURNEY ENERGY INC. ANNOUNCES YEAR-END 2025 RESERVES, ACHIEVES RECORD NET ASSET VALUE OF $1 BILLION OR $14.17 PER FULLY DILUTED SHARE - Calgary, Alberta--(Newsfile Corp. - February 24, 2026) - Journey Energy Inc. (TSX: JOY) (OTCQX: JRNGF) (\"Journey\" or the \"Company\") is pleased to report its year-end 2025 oil and gas reserves evaluation. 2025 Reserve Report ",
+        "url": "https://www.journeyenergy.ca/news/",
+        "category": "news"
+      },
+      {
+        "text": "JOURNEY ENERGY INC. PROVIDES ENCOURAGING RESULTS FROM ITS FIRST THREE 2025 DUVERNAY WELLS - Calgary, Alberta--(Newsfile Corp. - July 7, 2025) - Journey Energy Inc. (TSX: JOY) (OTCQX: JRNGF) (\"Journey\" or the \"Company\") is pleased to provide an update on its Duvernay Joint Venture (the \"Joint Venture\") operations, including initial results from the 2025 capit",
+        "url": "https://www.journeyenergy.ca/news/",
+        "category": "news"
+      },
+      {
+        "text": "JOURNEY ENERGY INC. GENERATES $19.6 MILLION IN ADJUSTED FUNDS FLOW IN THE FIRST QUARTER OF 2025 - Calgary, Alberta--(Newsfile Corp. - May 8, 2025) - Journey Energy Inc. (TSX: JOY) (OTCQX: JRNGF) (\"Journey\" or the \"Company\") announces its financial results for the first quarter of 2025. The complete set of financial statements and management discussion and an",
+        "url": "https://www.journeyenergy.ca/news/",
+        "category": "news"
+      },
+      {
+        "text": "JOURNEY ENERGY INC. REPORTS ITS FIRST QUARTER 2026 FINANCIAL AND OPERATING RESULTS - Calgary, Alberta--(Newsfile Corp. - May 7, 2026) - Journey Energy Inc. (TSX: JOY) (OTCQX: JRNGF) (\"Journey\" or the \"Company\") announces its financial results for the first quarter of 2026. The complete set of financial statements and management discussion and analysis for th",
+        "url": "https://www.journeyenergy.ca/news/",
+        "category": "news"
+      },
+      {
+        "text": "JOURNEY GENERATES $18.5 MILLION OF NET INCOME IN THE SECOND QUARTER OF 2026 - Calgary, Alberta--(Newsfile Corp. - August 6, 2026) - Journey Energy Inc. (TSX: JOY) (OTCQX: JRNGF) (\"Journey\" or the \"Company\") is pleased to announce its financial and operating results for the three and six month periods ending June 30, 2026. The complete set of financial statem",
+        "url": "https://www.journeyenergy.ca/news/",
+        "category": "news"
+      },
+      {
+        "text": "JOURNEY POSTS $25.9 MILLION OF NET INCOME AND $71.0 MILLION OF ADJUSTED FUNDS FLOW FOR 2025 - Calgary, Alberta--(Newsfile Corp. - March 11, 2026) - Journey Energy Inc. (TSX: JOY) (OTCQX: JRNGF) (\"Journey\" or the \"Company\") is pleased to announce its financial and operating results for the three and twelve month periods ending December 31, 2025. The complete ",
+        "url": "https://www.journeyenergy.ca/news/",
+        "category": "news"
+      },
+      {
+        "text": "JOURNEY POSTS $5.1 MILLION OF NET INCOME FOR 2024 AND $51.7 MILLION OF ADJUSTED FUNDS FLOW - Calgary, Alberta--(Newsfile Corp. - March 12, 2025) - Journey Energy Inc. (TSX: JOY) (OTCQX: JRNGF) (\"Journey\" or the \"Company\") is pleased to announce its financial and operating results for the three and twelve month periods ending December 31, 2024. The complete s",
+        "url": "https://www.journeyenergy.ca/news/",
+        "category": "news"
+      }
+    ],
+    "press_releases": []
+  },
+  "nuntii_and_news_intel": {
+    "news_source_excerpts": [
+      {
+        "date": "2026-12-04",
+        "source": "gCaptain",
+        "title": "Iran\u2019s Revolutionary Guards Say Three Oil Tankers Hit Naval Mines in Strait of Hormuz",
+        "url": "https://gcaptain.com/irans-revolutionary-guards-say-three-oil-tankers-hit-naval-mines-in-strait-of-hormuz/",
+        "excerpt": "Essential news coupled with the finest maritime content sourced from across the globe. Smoke rises from a vessel in the Strait of Hormuz, as seen from Musandam, Oman, December 2, 2026. REUTERS/Stringer REFILE - QUALITY REPEAT TPX IMAGES OF THE DAY Dec 4 (Reuters) \u2013 Iran\u2019s Revolutionary Guards navy said on Friday that three oil tankers had struck naval mines in the Strait of Hormuz since Thursday night, causing explosions and fires that prevented them from continuing their journey, Iranian state TV reported."
+      },
+      {
+        "date": "2026-11-09",
+        "source": "TMX Newsfile",
+        "title": "Journey Announces Third Quarter 2026 Financial and Operating Results; Expands 2026 Capital Program",
+        "url": "https://finance.yahoo.com/energy/articles/journey-announces-third-quarter-2026-232600950.html",
+        "excerpt": "Calgary, Alberta--(Newsfile Corp. - November 9, 2026) - Journey Energy Inc. (TSX: JOY) (OTCQX: JRNGF) (\"Journey\" or the \"Company\") is pleased to announce its financial and operating results for the three and nine month periods ending September 30, 2026. The complete set of financial statements and management discussion"
+      },
+      {
+        "date": "2026-09-11",
+        "source": "TMX Newsfile",
+        "title": "Journey Energy Announces Purchase of Strategic Infrastructure and Posts Updated Corporate Presentation",
+        "url": "https://finance.yahoo.com/energy/articles/journey-energy-announces-purchase-strategic-201200716.html",
+        "excerpt": "Calgary, Alberta--(Newsfile Corp. - September 11, 2026) - Journey Energy Inc. (TSX: JOY) (OTCQX: JRNGF) (\"Journey\" or the \"Company\") is pleased to announce that it has closed the acquisition of a private company (\"PrivateCo\"), for total consideration of $8.0 million subject to customary closing adjustments. PrivateCo's"
+      }
+    ],
+    "nuntii_ticker_hits": [
+      {
+        "date": "2026-12-04",
+        "source": "gCaptain",
+        "title": "Iran\u2019s Revolutionary Guards Say Three Oil Tankers Hit Naval Mines in Strait of Hormuz",
+        "summary": "Iran's Revolutionary Guards navy said on Friday that three oil tankers had struck naval mines in the Strait of Hormuz since Thursday night, causing explosions and fires that prevented them from continuing their journey, Iranian state TV reported.",
+        "why": "gCaptain \u00b7 Iran's Revolutionary Guards navy said on Friday that three oil tankers had struck naval mines in the Strait of Hormuz since Thursday night, causing explosions a",
+        "url": "https://gcaptain.com/irans-revolutionary-guards-say-three-oil-tankers-hit-naval-mines-in-strait-of-hormuz/"
+      }
+    ],
+    "nuntii_sector_context": [
+      {
+        "date": "2026-12-03",
+        "source": "Rigzone",
+        "title": "ExxonMobil Says Growth Plans Next Year Hinge on Hormuz Reopening",
+        "why": "Rigzone \u00b7 The United States oil major expects upstream production to increase to about five million barrels of oil equivalent per day next year, including two MMboepd fro",
+        "url": "https://www.rigzone.com/news/exxonmobil_says_growth_plans_next_year_hinge_on_hormuz_reopening-03-dec-2026-185231-article/?rss=true"
+      },
+      {
+        "date": "2026-12-04",
+        "source": "Rigzone, 4 Dec",
+        "title": "Oil ends week lower amid broader market selloff",
+        "why": "Softer benchmark crude (WTI 83.15, Brent 91.63) tests upstream realizations while lowering feedstock costs for refiners.",
+        "url": "https://www.rigzone.com/news/wire/oil_ends_week_lower_amid_market_slump-04-dec-2026-185247-article/?rss=true"
+      },
+      {
+        "date": "2026-12-03",
+        "source": "Reuters, 3 Dec",
+        "title": "Brent falls about $2 on a US crude build",
+        "why": "A softer crude tape with elevated product cracks favours refiners over upstream names.",
+        "url": "https://www.reuters.com/business/energy/oil-rises-third-day-gulf-shipping-attacks-increase-supply-worries-2026-12-03/"
+      },
+      {
+        "date": "2026-12-01",
+        "source": "Rigzone, 1 Dec",
+        "title": "February Brent jumps toward $95 on Gulf attacks",
+        "why": "Renewed war-risk premium supports crude-tanker earnings for FRO and realized prices for oil-weighted names.",
+        "url": "https://www.rigzone.com/news/wire/oil_surges_as_middle_east_risks_intensify-01-dec-2026-185213-article/?rss=true"
+      },
+      {
+        "date": "2026-12-01",
+        "source": "OilPrice, 1 Dec",
+        "title": "Iraq asks oil majors for more despite its quota fight",
+        "why": "Adds to the 2027 oversupply narrative weighing on crude prices.",
+        "url": "https://oilprice.com/Latest-Energy-News/World-News/Iraq-Asks-Oil-Majors-For-More-Despite-OPEC-Fight.html"
+      },
+      {
+        "date": "2026-12-02",
+        "source": "Reuters, 2 Dec",
+        "title": "Oil extends gains as Hormuz tanker attacks continue",
+        "why": "Mine strikes in Hormuz lift tanker risk premia for FRO and keep crude and product prices volatile for the refiners.",
+        "url": "https://www.reuters.com/business/energy/oil-prices-extend-gains-shipping-attacks-strait-hormuz-2026-12-02/"
+      }
+    ]
+  },
   "ppi_workbook_rel": "data/workbooks/xlsx/JRNGF_PPI_Reconciliation.xlsx"
 }

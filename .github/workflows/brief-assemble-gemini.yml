@@ -71,16 +71,18 @@ jobs:
       - name: Synthesize Mercatuum pattern charts
         run: |
           python pipeline/pattern_charts.py --tickers "${{ steps.resolve.outputs.ticker }}" || true
-      - name: Extract 2024-2026 SEC project context & render Mensura dossier + PPI workbook
+      - name: Extract 2024-2026 SEC project context, corporate site/Nuntii intel, Tabula sync & render Mensura dossier + PPI workbook
         run: |
           python pipeline/sec_project_context.py --tickers "${{ steps.resolve.outputs.ticker }}" || true
+          python pipeline/corp_website_intel.py --tickers "${{ steps.resolve.outputs.ticker }}" || true
           python pipeline/render_mensura_brief.py --tickers "${{ steps.resolve.outputs.ticker }}"
           python pipeline/stocklist.py
-      - name: Commit brief, PPI workbook, data & charts to main
+          python pipeline/tabula_brief_sync.py --tickers "${{ steps.resolve.outputs.ticker }}" --no-benchmarks || true
+      - name: Commit brief, PPI workbook, Tabula sync, data & charts to main
         run: |
           git config user.name "energy-desk-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/briefs/ data/workbooks/xlsx/ data/fincept/macro_deflators.json data/bars/ data/stocks.json data/_ready/ || true
+          git add data/briefs/ data/workbooks/xlsx/ data/fincept/macro_deflators.json data/bars/ data/stocks.json data/manifest.json data/summary.json data/setups.json data/_ready/ || true
           git diff --cached --quiet || (git commit -m "data(briefs): Mensura brief + Fincept data for ${{ steps.resolve.outputs.ticker }}" && git push) || true
       - name: Comment live brief link on GitHub Issue
         if: github.event_name == 'issues'

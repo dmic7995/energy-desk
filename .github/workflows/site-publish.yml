@@ -9,9 +9,11 @@ on:
       - 'data/fincept/**'
       - 'data/news/**'
       - 'data/undercovered/**'
+      - 'data/manifest.json'
       - 'data/summary.json'
       - 'data/stocks.json'
       - 'data/setups.json'
+      - 'data/bars/**'
       - '.github/workflows/site-publish.yml'
   workflow_run:
     workflows: ['W10 Site Build', 'W9 Undercovered Screen', 'W8 Brief Assemble (Gemini)']
@@ -38,6 +40,8 @@ jobs:
           python-version: '3.12'
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Refresh Tabula intraday bars (60m / 30m)
+        run: python pipeline/mercatus.py intraday --out . || true
       - name: Build allowlisted site
         run: python site/build.py
       - name: Upload GitHub Pages artifact

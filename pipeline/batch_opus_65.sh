@@ -52,8 +52,9 @@ for BATCH in "${BATCHES[@]}"; do
     echo "  -> Reusing fresh Fincept data (<36h old) for: $BATCH" | tee -a "$LOG"
   fi
 
-  # 1b. Extract 2024-2026 operational project milestones from SEC 10-K/10-Q/8-K filings
+  # 1b. Extract 2024-2026 operational project milestones from SEC 10-K/10-Q/8-K filings & corporate website / Nuntii intel
   "$PY" pipeline/sec_project_context.py --tickers $BATCH 2>&1 | tee -a "$LOG" || true
+  "$PY" pipeline/corp_website_intel.py --tickers $BATCH 2>&1 | tee -a "$LOG" || true
 
   # 2. Initial Mensura render + export compact summary JSONs + build PPI Reconciliation .xlsx workbooks
   "$PY" pipeline/render_mensura_brief.py --tickers $BATCH 2>&1 | tee -a "$LOG" || true
@@ -65,13 +66,14 @@ for BATCH in "${BATCHES[@]}"; do
   #    Part D (Headline/Short/Falsif.)  -> claude-opus-5-5-medium (fallback: gemini-4-neon-high)
   "$PY" pipeline/multi_model_brief_builder.py --tickers $BATCH 2>&1 | tee -a "$LOG" || true
 
-  # 4. Re-render Mensura HTML dossiers with assembled Seeking Alpha essay + .folio double-rule border
+  # 4. Re-render Mensura HTML dossiers with assembled Seeking Alpha essay + .folio double-rule border & Tabula sync
   "$PY" pipeline/render_mensura_brief.py --tickers $BATCH 2>&1 | tee -a "$LOG" || true
   "$PY" pipeline/stocklist.py 2>&1 | tee -a "$LOG" || true
+  "$PY" pipeline/tabula_brief_sync.py --tickers $BATCH --no-benchmarks 2>&1 | tee -a "$LOG" || true
 
   # 5. Commit & push batch so W11 Site Publish deploys each batch + PPI .xlsx workbooks live
   git pull --rebase --autostash origin main 2>&1 | tee -a "$LOG" || true
-  git add data/briefs/ data/workbooks/xlsx/ data/fincept/macro_deflators.json data/bars/ data/stocks.json data/_ready/ || true
+  git add data/briefs/ data/workbooks/xlsx/ data/fincept/macro_deflators.json data/bars/ data/stocks.json data/manifest.json data/summary.json data/setups.json data/_ready/ || true
   if ! git diff --cached --quiet; then
     git commit -m "data(briefs): multi-model SA Mensura briefs batch $IDX/$TOTAL ($BATCH)" 2>&1 | tee -a "$LOG" || true
     git push origin main 2>&1 | tee -a "$LOG" || true
