@@ -44,6 +44,7 @@ from pipeline.fincept_valuation import (
     compute_dual_deflator_audit,
     is_mining_or_non_energy,
 )
+from pipeline.news_synthesis import build_news_and_developments_synthesis
 try:
     from pipeline.build_ppi_workbook import build_ppi_workbook
 except Exception:
@@ -861,6 +862,9 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
 
     fincept_global_news = (load_json_safe(REPO_ROOT / "data" / "news" / "fincept_news.json", {}).get("items") or [])
     feed_news = load_json_safe(REPO_ROOT / "data" / "news" / "feed.json", [])
+    developments_all = load_json_safe(REPO_ROOT / "data" / "news" / "developments.json", [])
+    if not isinstance(developments_all, list):
+        developments_all = []
 
     company_name = str(profile.get("companyName") or info.get("company_name") or stock_meta.get("name") or corp_snap.get("name") or tk_u)
     sector = str(profile.get("sector") or info.get("sector") or "Energy")
@@ -896,7 +900,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     # Technical analysis, Ichimoku, Tri-Peak Fractals, Mercatuum Patterns
     ta_info = basic_ta.analyze_series(tk_u, s_key, bars, universe=sub["label"], name=company_name) if len(bars) >= 30 else None
     tech_snap = mc.compute_technical_snapshot(bars) if len(bars) >= 35 else {}
-    tp_result = tri_peak_fractals.detect_tri_peaks(bars, window=180, span=3) if len(bars) >= 40 else None
+    tp_result = tri_peak_fractals.detect_tri_peaks(bars, window=130, span=3) if len(bars) >= 40 else None
     tp_svg = tri_peak_fractals.render_tri_peak_svg(tk_u, tp_result) if tp_result and (tp_result.get("latest_top") or tp_result.get("latest_bottom")) else ""
 
     pat_chart_meta = None
@@ -2285,72 +2289,32 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     else:
         chron_html = f'<p>No recent company filings or news captured; run <code>fincept_brief_prep.py --tickers {esc(tk_u)}</code>.</p>'
 
-    # Render Corporate Website Operations & IR Card for §II
-    corp_site_html = ""
-    if corp_ops_facts or corp_prs:
-        cs_parts: List[str] = []
-        if corp_ops_facts:
-            flis = "".join(
-                f'<li><span class="muted">[{esc(f.get("category", "site").title())}]</span> '
-                f'{esc(f.get("text", ""))}'
-                + (f' <a href="{esc(f["url"])}" target="_blank" rel="noopener">source ↗</a>' if f.get("url") else "")
-                + '</li>'
-                for f in corp_ops_facts[:7]
-            )
-            cs_parts.append(f'<h4>Direct Operations, Asset &amp; Project Disclosures from Corporate Site</h4><ul class="clean">{flis}</ul>')
-        if corp_prs:
-            plis = "".join(
-                f'<li>'
-                + (f'<span class="muted">{esc(pr["date"])} · </span>' if pr.get("date") else "")
-                + (f'<a href="{esc(pr["url"])}" target="_blank" rel="noopener">{esc(pr["title"])}</a>' if pr.get("url") else esc(pr["title"]))
-                + ' <span class="tk">[IR]</span></li>'
-                for pr in corp_prs[:6]
-            )
-            cs_parts.append(f'<h4>Recent Corporate Website Newsroom &amp; IR Releases</h4><ul class="clean">{plis}</ul>')
-        pages_n = len(corp_site.get("pages_fetched") or [])
-        site_u = corp_site.get("website") or profile.get("website") or ""
-        site_hdr = f'<a href="{esc(site_u)}" target="_blank" rel="noopener">{esc(site_u)}</a>' if site_u else "Corporate Website"
-        corp_site_html = (
-            f'<div class="exemplum"><h3>Corporate Website Investigation &amp; Investor Relations <span class="tk">[IR]</span></h3>'
-            f'<p class="cap">Direct crawl of {site_hdr} ({pages_n} page(s) inspected for operational/asset/project details not captured in generic news feeds).</p>'
-            f'{"".join(cs_parts)}</div>'
-        )
-
-    # Render Nuntii Wire & Deep News-Source Intelligence Panel for §X
-    nuntii_news_html = ""
-    nn_blocks: List[str] = []
-    if news_excerpts:
-        ex_lis = "".join(
-            f'<li><strong>{esc(ex.get("source") or "News Source")}</strong>'
-            + (f' <span class="muted">({esc(ex["date"])})</span>' if ex.get("date") else "")
-            + f': <a href="{esc(ex.get("url", ""))}" target="_blank" rel="noopener">{esc(ex.get("title", ""))}</a>'
-            + f'<br><span class="muted">{esc(ex.get("excerpt", ""))}</span></li>'
-            for ex in news_excerpts[:4]
-        )
-        nn_blocks.append(f'<h4>Deep News-Source Article Excerpts (Full-Text Context Beyond Headlines)</h4><ul class="clean">{ex_lis}</ul>')
-    if nuntii_hits:
-        nh_lis = "".join(
-            f'<li><span class="muted">{esc(nh.get("date", ""))} · {esc(nh.get("source", "Nuntii"))}</span> '
-            + (f'<a href="{esc(nh["url"])}" target="_blank" rel="noopener">{esc(nh["title"])}</a>' if nh.get("url") else esc(nh["title"]))
-            + (f' — {esc(nh["why"])}' if nh.get("why") else (f' — {esc(nh["summary"])}' if nh.get("summary") else ""))
-            + ' <span class="tk">[N]</span></li>'
-            for nh in nuntii_hits[:6]
-        )
-        nn_blocks.append(f'<h4>Nuntii &amp; Energy Desk Company-Specific Wire Intelligence</h4><ul class="clean">{nh_lis}</ul>')
-    if nuntii_sector:
-        ns_lis = "".join(
-            f'<li><span class="muted">{esc(ns.get("date", ""))} · {esc(ns.get("source", "Nuntii"))}</span> '
-            + (f'<a href="{esc(ns["url"])}" target="_blank" rel="noopener">{esc(ns["title"])}</a>' if ns.get("url") else esc(ns["title"]))
-            + (f'<br><span class="muted"><em>Desk read:</em> {esc(ns["why"])}</span>' if ns.get("why") else "")
-            + ' <span class="tk">[N]</span></li>'
-            for ns in nuntii_sector[:6]
-        )
-        nn_blocks.append(f'<h4>Nuntii Subsector &amp; Commodity Macro Backdrop ({esc(sub["label"])})</h4><ul class="clean">{ns_lis}</ul>')
-    if nn_blocks:
-        nuntii_news_html = (
-            f'<div class="exemplum"><h3>Nuntii Energy Wire &amp; Deep News-Source Synthesis <span class="tk">[N]</span></h3>'
-            f'{"".join(nn_blocks)}</div>'
-        )
+    # Build coherent, citation-linked synthesis of public news, developments.json, Nuntii & corporate website
+    latest_q_cf = next((q for q in q_fins if q.get("operating_cash_flow") is not None), None) or (fys[0] if fys else {})
+    news_synth = build_news_and_developments_synthesis(
+        tk_u=tk_u,
+        company_name=company_name,
+        sub=sub,
+        corp_intel=corp_intel if isinstance(corp_intel, dict) else {},
+        developments=developments_all,
+        fincept_ticker_news=fincept_ticker_news,
+        fincept_global_news=fincept_global_news,
+        feed_news=feed_news if isinstance(feed_news, list) else [],
+        sec_filings=sec_filings,
+        px=px,
+        rets=rets,
+        dstats=dstats,
+        ppi_sid=ppi_sid,
+        pe_ttm=pe_ttm,
+        med_pe=med_pe,
+        ev_ebitda=ev_ebitda,
+        med_ev=med_ev,
+        fcf_latest=num(latest_q_cf.get("fcf")) if isinstance(latest_q_cf, dict) else None,
+        ocf_latest=num(latest_q_cf.get("operating_cash_flow")) if isinstance(latest_q_cf, dict) else None,
+        rev_latest=num(latest_q_cf.get("revenue")) if isinstance(latest_q_cf, dict) else None,
+    )
+    corp_site_html = news_synth["ops_intel_html"]
+    nuntii_news_html = news_synth["dev_arc_html"] + news_synth["sources_register_html"]
 
     # ══════════════════════════════════════════════════════════════════════════
     # §11. WHAT WOULD BREAK THIS (FALSIFICATION) & RATIOS WORTH RUNNING NEXT
@@ -2799,8 +2763,9 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
   --paper:#F7F0DE; --surface:#FDFAF2; --ink:#22190F; --soft:#5A4E3E; --grey:#9C9077;
   --hair:#D9CBAE; --red:#A11A1E; --red-hover:#7F1418; --tint:#F1E3CF; --azure:#1E4E8C;
   --gold:#A97C36; --up:#1B6E41; --down:#A11A1E;
-  --bm-font-size:11.1pt; --bm-line-height:1.45; --bm-max-width:6.8in;
+  --bm-font-size:11.6pt; --bm-line-height:1.48; --bm-max-width:9.0in;
 }}
+:root[data-wide="1"]{{ --bm-max-width:12.6in; }}
 :root[data-theme="nocturne"]{{
   --paper:#0B1528; --surface:#12213D; --ink:#EEF4FC; --soft:#A8C0DC; --grey:#7F9BBF;
   --hair:#274470; --red:#DFB668; --red-hover:#C89C4B; --tint:#12213D; --azure:#56A8DC;
@@ -2819,7 +2784,12 @@ body{{font:var(--bm-font-size)/var(--bm-line-height) "EB Garamond",Garamond,Geor
 :root[data-theme="nocturne"] .folio::before{{border-color:var(--azure)}}
 main{{position:relative;z-index:1;max-width:100%;margin:0 auto;padding:.52in .56in .62in}}
 .rh{{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:9pt/1.2 "IM FELL English SC",serif;letter-spacing:.06em;text-transform:lowercase;color:var(--soft);margin-bottom:.24in}}
-.toolbar{{display:flex;justify-content:flex-end;gap:8px;margin-bottom:.1in}}
+.toolbar{{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:.12in}}
+.zoom-grp{{display:inline-flex;align-items:center;gap:4px;margin-right:auto}}
+.zoom-lbl{{font:400 8.4pt/1.2 "IM FELL English SC",serif;color:var(--soft);min-width:34px;text-align:center}}
+a.cite{{font-size:.76em;vertical-align:super;line-height:0;color:var(--red);font-weight:600;text-decoration:none;padding:0 1.5px}}
+a.cite:hover{{text-decoration:underline}}
+tr:target td{{background:var(--tint);transition:background .4s}}
 .btn{{font:400 8.8pt/1.2 "IM FELL English SC",serif;letter-spacing:.05em;padding:4px 10px;border:1px solid var(--red);background:transparent;color:var(--red);cursor:pointer;border-radius:2px;text-decoration:none}}
 .btn:hover{{background:var(--red);color:var(--paper)}}
 .mast{{text-align:center;margin-bottom:.22in}}
@@ -2876,8 +2846,21 @@ tr.median-row td{{border-top:1px solid var(--ink);color:var(--soft)}}
 .badge-warn{{background:rgba(161,26,30,.14);color:var(--down);border:.6px solid var(--down)}}
 .badge-info{{background:rgba(30,78,140,.13);color:var(--azure);border:.6px solid var(--azure)}}
 .cap{{font-size:9pt;line-height:1.34;margin:.04in 0 .11in;color:var(--soft);text-align:left}}.cap b{{font:400 9pt "IM FELL English SC",serif;color:var(--red)}}
-.chart-box{{margin:.12in 0;padding:8px 8px 3px;background:var(--surface);border:1px solid var(--hair);break-inside:avoid}}
+.chart-box{{position:relative;margin:.14in 0;padding:10px 10px 4px;background:var(--surface);border:1px solid var(--hair);break-inside:avoid;cursor:zoom-in;transition:border-color .15s}}
+.chart-box:hover{{border-color:var(--red)}}
+.chart-box::after{{content:"Click to zoom ⊕";position:absolute;right:8px;bottom:6px;font:400 7.6pt/1 "IM FELL English SC",serif;color:var(--soft);background:var(--paper);border:.6px solid var(--hair);padding:2px 6px;border-radius:2px;opacity:.0;pointer-events:none;transition:opacity .15s}}
+.chart-box:hover::after{{opacity:.92}}
 .chart-box svg{{display:block;width:100%;height:auto}}
+.cz-modal{{position:fixed;inset:0;z-index:999;background:rgba(12,18,30,.86);display:none;flex-direction:column;padding:16px}}
+.cz-modal.open{{display:flex}}
+.cz-bar{{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;color:#EEF4FC;font:400 9.5pt/1.2 "IM FELL English SC",serif}}
+.cz-bar .cz-btns{{display:flex;gap:6px;align-items:center}}
+.cz-bar button{{font:400 8.8pt/1.2 "IM FELL English SC",serif;padding:4px 10px;border:1px solid #DFB668;background:rgba(18,33,61,.9);color:#EEF4FC;cursor:pointer;border-radius:2px}}
+.cz-bar button:hover{{background:#DFB668;color:#0B1528}}
+.cz-stage{{flex:1;overflow:hidden;position:relative;background:var(--surface);border:1.5px solid var(--red);cursor:grab;display:flex;align-items:center;justify-content:center}}
+.cz-stage.drag{{cursor:grabbing}}
+.cz-inner{{transform-origin:center center;transition:transform .06s linear;width:min(94vw,1280px);padding:14px}}
+.cz-inner svg{{display:block;width:100%;height:auto}}
 ul.clean{{margin:.06in 0;padding-left:.22in}} ul.clean li{{margin:.05in 0;text-align:justify}}
 ol.items{{list-style:none;padding:0;margin:.05in 0;counter-reset:n}}
 ol.items li{{counter-increment:n;position:relative;padding-left:.3in;margin:.07in 0;break-inside:avoid;text-align:justify}}
@@ -2885,13 +2868,19 @@ ol.items li::before{{content:counter(n,lower-roman)".";position:absolute;left:0;
 code{{font-size:8.8pt}}
 .fin{{text-align:center;margin-top:.32in;font-size:16pt;color:var(--red)}}
 @media (max-width:640px){{body{{padding:8px}}.folio{{border-width:1.8px}}.folio::before{{inset:4px}}.folio>i{{width:6px;height:6px}}.folio>i:nth-child(1){{top:-4px;left:-4px}}.folio>i:nth-child(2){{top:-4px;right:-4px}}.folio>i:nth-child(3){{bottom:-4px;left:-4px}}.folio>i:nth-child(4){{bottom:-4px;right:-4px}}.kpi-grid{{grid-template-columns:repeat(2,minmax(0,1fr))}}main{{padding:22px 16px 28px}}.mast h1{{font-size:23pt}}}}
-@media print{{body{{padding:0}}.toolbar{{display:none}}.folio{{max-width:none;box-shadow:none;border-width:1.8px}}main{{padding:.34in .38in .42in}}}}
+@media print{{body{{padding:0}}.toolbar,.cz-modal,.chart-box::after{{display:none !important}}.folio{{max-width:none;box-shadow:none;border-width:1.8px}}main{{padding:.34in .38in .42in}}}}
 </style>
 </head>
 <body>
 <div class="folio"><i></i><i></i><i></i><i></i>
 <main data-ticker="{esc(tk_u)}" data-date="{esc(today_str)}" data-subsector="{esc(sub['key'])}">
   <div class="toolbar">
+    <div class="zoom-grp">
+      <button type="button" class="btn" id="zm-out" title="Decrease text zoom">A−</button>
+      <span class="zoom-lbl" id="zm-lbl">100%</span>
+      <button type="button" class="btn" id="zm-in" title="Increase text zoom">A+</button>
+      <button type="button" class="btn" id="wide-btn" title="Toggle wider chart layout">Wide</button>
+    </div>
     <a class="btn" href="{esc(wb_rel_href)}" download>PPI Workbook (.xlsx)</a>
     <button type="button" class="btn" id="theme-btn">Nocturne</button>
     <button type="button" class="btn" onclick="window.print()">Print / PDF</button>
@@ -2922,8 +2911,9 @@ code{{font-size:8.8pt}}
   {audit_html}
   <p class="cap"><b>Provenance Tags:</b> <code>[V]</code> SEC EDGAR primary filing / XBRL · <code>[IR]</code> official corporate website / IR · <code>[F]</code> Fincept Terminal scripts · <code>[T]</code> Tabula Mercatuum / TA engine · <code>[N]</code> Nuntii energy wire · <code>[M]</code> Memoria letter · <code>[S]</code> secondary wire.</p>
 
-  <h2>I. Executive Summary &amp; Analytical Thesis<em>Synthesized posture across operations, real (deflated) cash flows, unified technicals, valuation, and invalidation triggers.</em></h2>
+  <h2>I. Executive Summary &amp; Analytical Thesis<em>Synthesized posture across operations, real (deflated) cash flows, unified technicals, valuation, recent news developments, and invalidation triggers.</em></h2>
   {exec_scorecard_html}
+  {news_synth["exec_intel_html"]}
   {opus_review_html}
 
   <h2>II. Corporate Profile, Revenue Footprint &amp; 2024–2026 Operational Projects<em>Operating assets, reporting structure, 2024–2026 SEC project execution, and direct corporate website disclosures.</em></h2>
@@ -2944,11 +2934,13 @@ code{{font-size:8.8pt}}
   {sankey_svg}
   {cf_sankey_svg}
   {cashflow_narrative_html}
+  {f'<div class="exemplum">{news_synth["financial_intel_html"]}</div>' if news_synth["financial_intel_html"] else ''}
   {cap_alloc_svg}
   {f'<details class="raw-drawer"><summary>Inspect Raw Quarterly Income Statement &amp; Cash-Flow Schedules (full Q1 2018+ workbook in {esc(safe_tk)}_PPI_Reconciliation.xlsx)</summary>{fin_table_html}{cap_alloc_html}</details>' if (fin_table_html or cap_alloc_html) else '<p>No quarterly financial statements available.</p>'}
 
   <h2>IV. Q1 2018+ Dual-Deflator Financial &amp; Cash-Flow Audit<em>Business-model deflator selection ({esc(ppi_sid)}), pre-application cash-flow check, combined Revenue-bars + EPS-lines chart, and OCF/FCF deflation.</em></h2>
   {defl_html or '<p>Insufficient quarterly/deflator data for dual-deflator audit.</p>'}
+  {news_synth["macro_defl_intel_html"]}
 
   <h2>V. Unified Technical Analysis — Nominal Candlesticks, Patterns &amp; Hard-Asset / Sector / Peer Ratios<em>All nominal candlestick structure, Ichimoku/RSI/MACD, classical &amp; Tri-Peak candlestick patterns, and log-scaled weekly ratio candlesticks consolidated in one section.</em></h2>
   <div class="bm-table-wrap"><table>
@@ -2966,6 +2958,7 @@ code{{font-size:8.8pt}}
     </tr></tbody>
   </table></div>
   {ta_narrative_html}
+  {f'<div class="exemplum">{news_synth["ta_catalyst_intel_html"]}</div>' if news_synth["ta_catalyst_intel_html"] else ''}
   <h3>A. Nominal Daily Candlestick Frame, Ichimoku Cloud &amp; Structural Levels</h3>
   {ichi_svg}
   {nom_pat_card}
@@ -2982,6 +2975,7 @@ code{{font-size:8.8pt}}
 
   <h2>VI. Valuation, Forensic Quality, Street Consensus &amp; Peer Comparison<em>Fincept FCFE DCF (with normalized-beta check), Altman Z/Z″, Piotroski F, Beneish M, 3Y QuantStats risk, Street consensus, earnings surprises, and 6-peer matrix.</em></h2>
   {valuation_narrative_html}
+  {f'<div class="exemplum">{news_synth["val_catalyst_intel_html"]}</div>' if news_synth["val_catalyst_intel_html"] else ''}
   {dcf_html}
   {forensic_html}
   {qs_html}
@@ -2990,12 +2984,13 @@ code{{font-size:8.8pt}}
   {peer_ev_svg}
   {earn_rows_html}
 
-  <h2>VII. Everything That Actually Happened — Filings, Corporate Releases, Nuntii &amp; News Sources<em>Reverse-chronological log integrating primary SEC EDGAR filings, official corporate IR releases, public Nuntii wire intelligence, and deep news-source excerpts.</em></h2>
-  {chron_html}
+  <h2>VII. Sources, Citations &amp; Primary Filings Register<em>Numbered public news, Energy Desk development posts, Nuntii wire &amp; corporate website sources linked to in-text citations, plus full SEC EDGAR chronology.</em></h2>
   {nuntii_news_html}
+  <details class="raw-drawer"><summary>Inspect Full Reverse-Chronological SEC EDGAR Filings, Form 4 Insiders &amp; Wire Log ({len(chron)} events)</summary>{chron_html}</details>
 
   <h2>VIII. Conclusions, Falsification Triggers &amp; Source Provenance<em>Integrated analytical outlook, checkable invalidation triggers, highest-ROI follow-up ratios, and full data provenance.</em></h2>
   {outlook_narrative_html}
+  {news_synth["outlook_intel_html"]}
   <div class="optio">
     <h3>Checkable Falsification Criteria — {esc(tk_u)}</h3>
     <ul class="clean">{"".join(f'<li>{x}</li>' for x in break_items)}</ul>
@@ -3009,6 +3004,19 @@ code{{font-size:8.8pt}}
 
   <div class="fin">✠</div>
 </main>
+</div>
+<div class="cz-modal" id="cz-modal" role="dialog" aria-modal="true" aria-label="Chart zoom viewer">
+  <div class="cz-bar">
+    <span id="cz-title">Chart Zoom · Scroll wheel to zoom · Drag to pan</span>
+    <div class="cz-btns">
+      <button type="button" id="cz-out">−</button>
+      <button type="button" id="cz-100">100%</button>
+      <button type="button" id="cz-in">+</button>
+      <button type="button" id="cz-200">200%</button>
+      <button type="button" id="cz-close">Close (Esc)</button>
+    </div>
+  </div>
+  <div class="cz-stage" id="cz-stage"><div class="cz-inner" id="cz-inner"></div></div>
 </div>
 <script>
 (function(){{
@@ -3025,6 +3033,75 @@ code{{font-size:8.8pt}}
   if(btn) btn.addEventListener('click', function(){{
     apply(root.getAttribute('data-theme') === 'nocturne' ? 'mensura' : 'nocturne');
   }});
+
+  // Page Zoom (A- / A+ / Wide toggle)
+  var basePt = 11.6, zmPct = 100, wide = false;
+  try {{
+    var sz = parseInt(localStorage.getItem('mensura-zoom'), 10);
+    if(sz >= 80 && sz <= 145) zmPct = sz;
+    wide = localStorage.getItem('mensura-wide') === '1';
+  }} catch(e) {{}}
+  var zmLbl = document.getElementById('zm-lbl');
+  var wideBtn = document.getElementById('wide-btn');
+  function applyZoom(){{
+    root.style.setProperty('--bm-font-size', (basePt * zmPct / 100).toFixed(2) + 'pt');
+    if(zmLbl) zmLbl.textContent = zmPct + '%';
+    root.setAttribute('data-wide', wide ? '1' : '0');
+    if(wideBtn) wideBtn.textContent = wide ? 'Standard' : 'Wide';
+    try {{
+      localStorage.setItem('mensura-zoom', String(zmPct));
+      localStorage.setItem('mensura-wide', wide ? '1' : '0');
+    }} catch(e) {{}}
+  }}
+  applyZoom();
+  var zOut = document.getElementById('zm-out'), zIn = document.getElementById('zm-in');
+  if(zOut) zOut.addEventListener('click', function(){{ zmPct = Math.max(80, zmPct - 10); applyZoom(); }});
+  if(zIn) zIn.addEventListener('click', function(){{ zmPct = Math.min(140, zmPct + 10); applyZoom(); }});
+  if(wideBtn) wideBtn.addEventListener('click', function(){{ wide = !wide; applyZoom(); }});
+
+  // Interactive Chart Lightbox (click any chart to zoom 60%–400% + wheel zoom + drag pan)
+  var modal = document.getElementById('cz-modal');
+  var stage = document.getElementById('cz-stage');
+  var inner = document.getElementById('cz-inner');
+  var cTitle = document.getElementById('cz-title');
+  var scale = 1, tx = 0, ty = 0, dragging = false, sx = 0, sy = 0;
+  function updTf(){{ inner.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale.toFixed(3) + ')'; }}
+  function openChart(box){{
+    var svg = box.querySelector('svg');
+    if(!svg) return;
+    inner.innerHTML = svg.outerHTML;
+    var lbl = svg.getAttribute('aria-label') || 'Chart Zoom';
+    cTitle.textContent = lbl + ' · Scroll to zoom · Drag to pan';
+    scale = 1.15; tx = 0; ty = 0; updTf();
+    modal.classList.add('open');
+  }}
+  function closeChart(){{ modal.classList.remove('open'); inner.innerHTML = ''; }}
+  document.querySelectorAll('.chart-box').forEach(function(b){{
+    b.addEventListener('click', function(){{ openChart(b); }});
+  }});
+  document.getElementById('cz-in').addEventListener('click', function(){{ scale = Math.min(4, scale * 1.25); updTf(); }});
+  document.getElementById('cz-out').addEventListener('click', function(){{ scale = Math.max(0.6, scale / 1.25); updTf(); }});
+  document.getElementById('cz-100').addEventListener('click', function(){{ scale = 1.0; tx = 0; ty = 0; updTf(); }});
+  document.getElementById('cz-200').addEventListener('click', function(){{ scale = 2.0; tx = 0; ty = 0; updTf(); }});
+  document.getElementById('cz-close').addEventListener('click', closeChart);
+  modal.addEventListener('click', function(e){{ if(e.target === modal) closeChart(); }});
+  document.addEventListener('keydown', function(e){{ if(e.key === 'Escape' && modal.classList.contains('open')) closeChart(); }});
+  stage.addEventListener('wheel', function(e){{
+    e.preventDefault();
+    var f = e.deltaY < 0 ? 1.14 : 0.88;
+    scale = Math.max(0.6, Math.min(4.0, scale * f));
+    updTf();
+  }}, {{ passive: false }});
+  stage.addEventListener('pointerdown', function(e){{
+    dragging = true; sx = e.clientX - tx; sy = e.clientY - ty;
+    stage.classList.add('drag');
+    try {{ stage.setPointerCapture(e.pointerId); }} catch(err) {{}}
+  }});
+  stage.addEventListener('pointermove', function(e){{
+    if(!dragging) return;
+    tx = e.clientX - sx; ty = e.clientY - sy; updTf();
+  }});
+  stage.addEventListener('pointerup', function(){{ dragging = false; stage.classList.remove('drag'); }});
 }})();
 </script>
 </body>

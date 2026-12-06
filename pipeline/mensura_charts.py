@@ -169,7 +169,7 @@ def svg_ichimoku_price_rsi_macd(
         sig_all[idx_pos] = sv
     ichi = _ichimoku(bars)
 
-    start = max(0, len(bars) - min(window, 180))
+    start = max(0, len(bars) - min(window, 115))
     sl_bars = bars[start:]
     n = len(sl_bars)
     sl_close = closes[start:]
@@ -183,14 +183,14 @@ def svg_ichimoku_price_rsi_macd(
     sl_macd = macd_all[start:]
     sl_sig = sig_all[start:]
 
-    W = 680
-    PL, PR = 54, 18
+    W = 860
+    PL, PR = 62, 20
     pw = W - PL - PR
-    # Vertical bands: Price (24..210), RSI (224..282), MACD (296..354), Footer (354..376)
-    P_TOP, P_BOT = 26, 208
-    R_TOP, R_BOT = 224, 280
-    M_TOP, M_BOT = 296, 352
-    H = 374
+    # Vertical bands: Price (30..248), RSI (264..330), MACD (346..408), Footer (408..432)
+    P_TOP, P_BOT = 30, 248
+    R_TOP, R_BOT = 264, 330
+    M_TOP, M_BOT = 346, 408
+    H = 432
 
     def fx(i: int) -> float:
         return PL + (i / max(1, n - 1)) * pw
@@ -278,29 +278,29 @@ def svg_ichimoku_price_rsi_macd(
         col = "var(--up)" if hv >= 0 else "var(--down)"
         macd_bars.append(f'<rect x="{x:.1f}" y="{y1:.1f}" width="{bw:.1f}" height="{max(0.6, y2 - y1):.1f}" fill="{col}" opacity="0.45"/>')
 
-    # OHLC Candlesticks (crisp hollow green up-candles, filled crimson down-candles)
-    cw = max(1.6, min(4.8, (pw / max(1, n)) * 0.68))
+    # OHLC Candlesticks (crisp zoomed-in hollow green up-candles, filled crimson down-candles)
+    cw = max(2.4, min(6.2, (pw / max(1, n)) * 0.72))
     candles_svg: List[str] = []
     for idx_c, b in enumerate(sl_bars):
         cx = fx(idx_c)
         yo, yh, yl, yc = fy_p(b["open"]), fy_p(b["high"]), fy_p(b["low"]), fy_p(b["close"])
         up = b["close"] >= b["open"]
         col = "var(--up)" if up else "var(--down)"
-        candles_svg.append(f'<line x1="{cx:.1f}" y1="{yh:.1f}" x2="{cx:.1f}" y2="{yl:.1f}" stroke="{col}" stroke-width="0.75" opacity="0.9"/>')
+        candles_svg.append(f'<line x1="{cx:.1f}" y1="{yh:.1f}" x2="{cx:.1f}" y2="{yl:.1f}" stroke="{col}" stroke-width="0.95" opacity="0.92"/>')
         top_y = min(yo, yc)
-        bh = max(1.1, abs(yc - yo))
+        bh = max(1.4, abs(yc - yo))
         fill_c = "var(--surface)" if up else col
-        candles_svg.append(f'<rect x="{cx - cw * 0.5:.1f}" y="{top_y:.1f}" width="{cw:.1f}" height="{bh:.1f}" fill="{fill_c}" stroke="{col}" stroke-width="0.75"/>')
+        candles_svg.append(f'<rect x="{cx - cw * 0.5:.1f}" y="{top_y:.1f}" width="{cw:.1f}" height="{bh:.1f}" fill="{fill_c}" stroke="{col}" stroke-width="0.9"/>')
 
     # Date ticks
     ticks = []
     for pos in (0, n // 4, n // 2, (3 * n) // 4, n - 1):
-        ticks.append(f'<text x="{fx(pos):.1f}" y="{H - 4}" text-anchor="middle" font-size="8.2" fill="var(--soft)">{esc(sl_bars[pos]["date"][:7])}</text>')
+        ticks.append(f'<text x="{fx(pos):.1f}" y="{H - 5}" text-anchor="middle" font-size="9.5" fill="var(--soft)">{esc(sl_bars[pos]["date"][:7])}</text>')
 
     return f"""<div class="chart-box">
 <svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(tk)} Ichimoku Candlestick RSI MACD chart">
-  <text x="{PL}" y="15" font-family="IM FELL English SC, serif" font-size="10.8" fill="var(--red)">{esc(tk)} · Daily OHLC Candlesticks, Ichimoku Cloud (9,26,52,26), 50/200-DMA, RSI &amp; MACD</text>
-  <text x="{W - PR}" y="15" text-anchor="end" font-size="8.2" fill="var(--soft)">Close ${sl_close[-1]:,.2f} · Green/Red Candles &amp; Kumo · Gold 50-DMA · Azure 200-DMA</text>
+  <text x="{PL}" y="17" font-family="IM FELL English SC, serif" font-size="12.2" fill="var(--red)">{esc(tk)} · Daily OHLC Candlesticks, Ichimoku Cloud (9,26,52,26), 50/200-DMA, RSI &amp; MACD</text>
+  <text x="{W - PR}" y="17" text-anchor="end" font-size="9.5" fill="var(--soft)">Close ${sl_close[-1]:,.2f} · Green/Red Candles &amp; Kumo · Gold 50-DMA · Azure 200-DMA</text>
   {''.join(grid_p)}
   {''.join(cloud_elems)}
   {''.join(lvl_svg)}
@@ -375,13 +375,13 @@ def svg_ratio_panel(
     when ratio OHLC bars are supplied (matching Tabula Mercatuum ratio candlestick math)."""
     candles: List[Dict[str, Any]] = []
     if ohlc_bars and len(ohlc_bars) >= 15:
-        candles = _resample_weekly_ohlc(ohlc_bars, max_weeks=120) if len(ohlc_bars) > 130 else [
+        candles = _resample_weekly_ohlc(ohlc_bars, max_weeks=92) if len(ohlc_bars) > 105 else [
             b for b in ohlc_bars if b.get("close", 0) > 0 and b.get("low", 0) > 0
         ]
     elif pts and len(pts) >= 15:
         # Synthesize weekly OHLC candlesticks directly from daily ratio closes!
-        pseudo = [{"date": d, "open": v, "high": v, "low": v, "close": v} for d, v in pts[-520:] if v and v > 0]
-        candles = _resample_weekly_ohlc(pseudo, max_weeks=120) if len(pseudo) > 35 else pseudo
+        pseudo = [{"date": d, "open": v, "high": v, "low": v, "close": v} for d, v in pts[-460:] if v and v > 0]
+        candles = _resample_weekly_ohlc(pseudo, max_weeks=92) if len(pseudo) > 35 else pseudo
 
     if len(candles) < 8:
         return ""
@@ -404,8 +404,8 @@ def svg_ratio_panel(
     pad = (t_hi - t_lo) * 0.09 or 0.1
     t_lo, t_hi = t_lo - pad, t_hi + pad
 
-    W, H = 680, 218
-    PL, PR, PT, PB = 58, 18, 26, 24
+    W, H = 860, 268
+    PL, PR, PT, PB = 66, 20, 32, 28
     pw, ph = W - PL - PR, H - PT - PB
 
     def fx(i: int) -> float:
@@ -441,21 +441,21 @@ def svg_ratio_panel(
             f'<text x="{PL + 4}" y="{fy_t + 10:.1f}" font-size="8" fill="var(--up)">1Y Breakout {trigger_val:.4f}</text>'
         )
 
-    cw = max(2.2, min(6.2, (pw / max(1, n)) * 0.68))
+    cw = max(2.8, min(7.4, (pw / max(1, n)) * 0.72))
     candles_svg = []
     for i, b in enumerate(candles):
         cx = fx(i)
         yo, yh, yl, yc = fy(b["open"]), fy(b["high"]), fy(b["low"]), fy(b["close"])
         up = b["close"] >= b["open"]
         col = "var(--up)" if up else "var(--down)"
-        candles_svg.append(f'<line x1="{cx:.1f}" y1="{yh:.1f}" x2="{cx:.1f}" y2="{yl:.1f}" stroke="{col}" stroke-width="0.85" opacity="0.9"/>')
+        candles_svg.append(f'<line x1="{cx:.1f}" y1="{yh:.1f}" x2="{cx:.1f}" y2="{yl:.1f}" stroke="{col}" stroke-width="1.05" opacity="0.92"/>')
         top_y = min(yo, yc)
-        bh = max(1.2, abs(yc - yo))
+        bh = max(1.4, abs(yc - yo))
         fill_c = "var(--surface)" if up else col
-        candles_svg.append(f'<rect x="{cx - cw * 0.5:.1f}" y="{top_y:.1f}" width="{cw:.1f}" height="{bh:.1f}" fill="{fill_c}" stroke="{col}" stroke-width="0.8"/>')
+        candles_svg.append(f'<rect x="{cx - cw * 0.5:.1f}" y="{top_y:.1f}" width="{cw:.1f}" height="{bh:.1f}" fill="{fill_c}" stroke="{col}" stroke-width="0.95"/>')
 
     ticks = [
-        f'<text x="{fx(pos):.1f}" y="{H - 6}" text-anchor="middle" font-size="8.2" fill="var(--soft)">{esc(dates[pos][:7])}</text>'
+        f'<text x="{fx(pos):.1f}" y="{H - 7}" text-anchor="middle" font-size="9.5" fill="var(--soft)">{esc(dates[pos][:7])}</text>'
         for pos in (0, n // 3, (2 * n) // 3, n - 1)
     ]
     fmt_last = f"{last_v:.4f}" if last_v < 1 else f"{last_v:.2f}"
@@ -464,8 +464,8 @@ def svg_ratio_panel(
 
     return f"""<div class="chart-box">
 <svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(title)}">
-  <text x="{PL}" y="15" font-family="IM FELL English SC, serif" font-size="10.5" fill="var(--red)">{esc(title)} ({scale_tag})</text>
-  <text x="{W - PR}" y="15" text-anchor="end" font-size="8.4" fill="var(--soft)">Spot {fmt_last}{esc(unit_suffix)} · Median {fmt_med}{esc(unit_suffix)}</text>
+  <text x="{PL}" y="18" font-family="IM FELL English SC, serif" font-size="12.0" fill="var(--red)">{esc(title)} ({scale_tag})</text>
+  <text x="{W - PR}" y="18" text-anchor="end" font-size="9.6" fill="var(--soft)">Spot {fmt_last}{esc(unit_suffix)} · Median {fmt_med}{esc(unit_suffix)}</text>
   {''.join(grid)}
   <line x1="{PL}" y1="{med_y:.1f}" x2="{W - PR}" y2="{med_y:.1f}" stroke="var(--gold)" stroke-width="1" stroke-dasharray="4 3"/>
   {''.join(extra)}
@@ -510,8 +510,8 @@ def svg_indexed_divergence(
     lo, hi = lo - pad, hi + pad
     n = len(common_dates)
 
-    W, H = 680, 212
-    PL, PR, PT, PB = 48, 18, 28, 24
+    W, H = 860, 250
+    PL, PR, PT, PB = 56, 20, 32, 28
     pw, ph = W - PL - PR, H - PT - PB
 
     def fx(i: int) -> float:
@@ -907,14 +907,14 @@ def svg_three_col_sankey(
     sum_r = sum(v for _, v, _ in r_valid)
     pool_denom = max(float(center_total), sum_l, sum_r)
 
-    W = 720
-    LX, LW = 186, 12
-    CX, CW = 354, 14
-    RX, RW = 522, 12
-    TOP = 46.0
-    gap = 9.0
+    W = 860
+    LX, LW = 228, 14
+    CX, CW = 423, 16
+    RX, RW = 618, 14
+    TOP = 54.0
+    gap = 11.0
     n_max = max(len(l_valid), len(r_valid))
-    avail_h = max(170.0, n_max * 28.0 + 18.0)
+    avail_h = max(195.0, n_max * 32.0 + 22.0)
     usable_l = max(80.0, avail_h - gap * max(0, len(l_valid) - 1))
     usable_r = max(80.0, avail_h - gap * max(0, len(r_valid) - 1))
 
@@ -953,10 +953,10 @@ def svg_three_col_sankey(
         nodes_svg.append(f'<rect x="{LX}" y="{y1_t:.1f}" width="{LW}" height="{lh:.1f}" fill="{col}" rx="1.5"/>')
         pct = (val / sum_l) * 100.0
         mid_y = y1_t + lh * 0.5
-        short_lbl = lbl if len(lbl) <= 24 else lbl[:23] + "…"
+        short_lbl = lbl if len(lbl) <= 30 else lbl[:29] + "…"
         nodes_svg.append(
-            f'<text x="{LX - 6}" y="{mid_y - 1.2:.1f}" text-anchor="end" font-size="8.6" font-weight="600" fill="var(--ink)">{esc(short_lbl)}</text>'
-            f'<text x="{LX - 6}" y="{mid_y + 8.4:.1f}" text-anchor="end" font-size="7.8" fill="var(--soft)">{esc(fmt_usd(val))} ({pct:.1f}%)</text>'
+            f'<text x="{LX - 8}" y="{mid_y - 1.5:.1f}" text-anchor="end" font-size="10.0" font-weight="600" fill="var(--ink)">{esc(short_lbl)}</text>'
+            f'<text x="{LX - 8}" y="{mid_y + 10.0:.1f}" text-anchor="end" font-size="9.0" fill="var(--soft)">{esc(fmt_usd(val))} ({pct:.1f}%)</text>'
         )
         cur_ly += lh + gap
         cur_cl += ch_seg
@@ -977,21 +977,21 @@ def svg_three_col_sankey(
         nodes_svg.append(f'<rect x="{RX}" y="{y2_t:.1f}" width="{RW}" height="{rh:.1f}" fill="{col}" rx="1.5"/>')
         pct = (val / sum_r) * 100.0
         mid_y = y2_t + rh * 0.5
-        short_lbl = lbl if len(lbl) <= 24 else lbl[:23] + "…"
+        short_lbl = lbl if len(lbl) <= 30 else lbl[:29] + "…"
         nodes_svg.append(
-            f'<text x="{RX + RW + 6}" y="{mid_y - 1.2:.1f}" text-anchor="start" font-size="8.6" font-weight="600" fill="var(--ink)">{esc(short_lbl)}</text>'
-            f'<text x="{RX + RW + 6}" y="{mid_y + 8.4:.1f}" text-anchor="start" font-size="7.8" fill="var(--soft)">{esc(fmt_usd(val))} ({pct:.1f}%)</text>'
+            f'<text x="{RX + RW + 8}" y="{mid_y - 1.5:.1f}" text-anchor="start" font-size="10.0" font-weight="600" fill="var(--ink)">{esc(short_lbl)}</text>'
+            f'<text x="{RX + RW + 8}" y="{mid_y + 10.0:.1f}" text-anchor="start" font-size="9.0" fill="var(--soft)">{esc(fmt_usd(val))} ({pct:.1f}%)</text>'
         )
         cur_ry += rh + gap
         cur_cr += ch_seg
 
     return f"""<div class="chart-box">
 <svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(title)}">
-  <text x="12" y="16" font-family="IM FELL English SC, serif" font-size="10.6" fill="var(--red)">{esc(title)}</text>
-  <text x="{W - 12}" y="16" text-anchor="end" font-size="8.1" fill="var(--soft)">{esc(subtitle)}</text>
-  <text x="{LX - 6}" y="33" text-anchor="end" font-family="IM FELL English SC, serif" font-size="8.2" fill="var(--soft)">SOURCES / INFLOWS</text>
-  <text x="{CX + CW * 0.5:.1f}" y="33" text-anchor="middle" font-family="IM FELL English SC, serif" font-size="8.4" fill="var(--ink)">{esc(center_label)}: {esc(fmt_usd(center_total))}</text>
-  <text x="{RX + RW + 6}" y="33" text-anchor="start" font-family="IM FELL English SC, serif" font-size="8.2" fill="var(--soft)">USES / ALLOCATION</text>
+  <text x="14" y="19" font-family="IM FELL English SC, serif" font-size="12.2" fill="var(--red)">{esc(title)}</text>
+  <text x="{W - 14}" y="19" text-anchor="end" font-size="9.4" fill="var(--soft)">{esc(subtitle)}</text>
+  <text x="{LX - 8}" y="38" text-anchor="end" font-family="IM FELL English SC, serif" font-size="9.5" fill="var(--soft)">SOURCES / INFLOWS</text>
+  <text x="{CX + CW * 0.5:.1f}" y="38" text-anchor="middle" font-family="IM FELL English SC, serif" font-size="9.8" fill="var(--ink)">{esc(center_label)}: {esc(fmt_usd(center_total))}</text>
+  <text x="{RX + RW + 8}" y="38" text-anchor="start" font-family="IM FELL English SC, serif" font-size="9.5" fill="var(--soft)">USES / ALLOCATION</text>
   {''.join(ribbons)}
   <rect x="{CX}" y="{c_y0:.1f}" width="{CW}" height="{c_h:.1f}" fill="var(--ink)" rx="1.8"/>
   {''.join(nodes_svg)}
@@ -1042,11 +1042,11 @@ def svg_combo_bars_and_lines(
     else:
         l_lo, l_hi = -1.0, 1.0
 
-    W, H = 720, 276
-    PL, PR, PT, PB = 62, 58, 44, 34
+    W, H = 860, 326
+    PL, PR, PT, PB = 70, 68, 52, 38
     pw, ph = W - PL - PR, H - PT - PB
     slot = pw / max(1, n)
-    bw = max(2.2, min(11.0, slot * 0.36))
+    bw = max(2.8, min(13.5, slot * 0.37))
 
     def cx_of(i: int) -> float:
         return PL + (i + 0.5) * slot
@@ -1130,7 +1130,7 @@ def svg_combo_bars_and_lines(
     step = max(1, (n + 7) // 8)
     tick_idxs = sorted(set(list(range(0, n, step)) + [n - 1]))
     ticks = [
-        f'<text x="{cx_of(i):.1f}" y="{H - 12}" text-anchor="middle" font-size="7.8" fill="var(--soft)">{esc(pts[i]["qkey"])}</text>'
+        f'<text x="{cx_of(i):.1f}" y="{H - 12}" text-anchor="middle" font-size="9.2" fill="var(--soft)">{esc(pts[i]["qkey"])}</text>'
         for i in tick_idxs
     ]
 
@@ -1142,17 +1142,17 @@ def svg_combo_bars_and_lines(
 
     return f"""<div class="chart-box">
 <svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(title)}">
-  <text x="{PL}" y="15" font-family="IM FELL English SC, serif" font-size="10.6" fill="var(--red)">{esc(title)}</text>
-  <rect x="{PL}" y="23" width="8" height="8" fill="var(--azure)" fill-opacity="0.55" stroke="var(--azure)" stroke-width="0.6"/>
-  <text x="{PL + 12}" y="30" font-size="7.9" fill="var(--ink)">{esc(bar_nom_lbl)} ({esc(last_bn)})</text>
-  <rect x="{PL + 138}" y="23" width="8" height="8" fill="var(--red)" fill-opacity="0.82"/>
-  <text x="{PL + 150}" y="30" font-size="7.9" fill="var(--ink)">{esc(bar_real_lbl)} ({esc(last_br)})</text>
-  <line x1="{PL + 298}" y1="27" x2="{PL + 314}" y2="27" stroke="var(--ink)" stroke-width="2"/>
-  <circle cx="{PL + 306}" cy="27" r="2.2" fill="var(--ink)"/>
-  <text x="{PL + 319}" y="30" font-size="7.9" fill="var(--ink)">{esc(line_nom_lbl)} ({esc(last_ln)})</text>
-  <line x1="{PL + 444}" y1="27" x2="{PL + 460}" y2="27" stroke="var(--up)" stroke-width="2.1" stroke-dasharray="4 2"/>
-  <circle cx="{PL + 452}" cy="27" r="2.3" fill="var(--surface)" stroke="var(--up)" stroke-width="1.2"/>
-  <text x="{PL + 465}" y="30" font-size="7.9" fill="var(--up)">{esc(line_real_lbl)} ({esc(last_lr)})</text>
+  <text x="{PL}" y="18" font-family="IM FELL English SC, serif" font-size="12.0" fill="var(--red)">{esc(title)}</text>
+  <rect x="{PL}" y="27" width="9" height="9" fill="var(--azure)" fill-opacity="0.55" stroke="var(--azure)" stroke-width="0.6"/>
+  <text x="{PL + 13}" y="35" font-size="9.2" fill="var(--ink)">{esc(bar_nom_lbl)} ({esc(last_bn)})</text>
+  <rect x="{PL + 178}" y="27" width="9" height="9" fill="var(--red)" fill-opacity="0.82"/>
+  <text x="{PL + 191}" y="35" font-size="9.2" fill="var(--ink)">{esc(bar_real_lbl)} ({esc(last_br)})</text>
+  <line x1="{PL + 372}" y1="31.5" x2="{PL + 390}" y2="31.5" stroke="var(--ink)" stroke-width="2.1"/>
+  <circle cx="{PL + 381}" cy="31.5" r="2.5" fill="var(--ink)"/>
+  <text x="{PL + 395}" y="35" font-size="9.2" fill="var(--ink)">{esc(line_nom_lbl)} ({esc(last_ln)})</text>
+  <line x1="{PL + 556}" y1="31.5" x2="{PL + 574}" y2="31.5" stroke="var(--up)" stroke-width="2.2" stroke-dasharray="4 2"/>
+  <circle cx="{PL + 565}" cy="31.5" r="2.6" fill="var(--surface)" stroke="var(--up)" stroke-width="1.3"/>
+  <text x="{PL + 579}" y="35" font-size="9.2" fill="var(--up)">{esc(line_real_lbl)} ({esc(last_lr)})</text>
   {art_band}
   {''.join(grid)}
   {l_zero_svg}

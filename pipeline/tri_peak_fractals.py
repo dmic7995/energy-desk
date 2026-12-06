@@ -197,8 +197,8 @@ def detect_tri_peaks(bars: list[dict], window: int = 180, span: int = 3) -> dict
 
 
 def render_tri_peak_svg(ticker: str, result: dict) -> str:
-    width, height = 920, 500
-    pad_l, pad_r, pad_t, pad_b = 64, 28, 56, 68
+    width, height = 860, 390
+    pad_l, pad_r, pad_t, pad_b = 62, 24, 46, 54
     plot_w = width - pad_l - pad_r
     plot_h = height - pad_t - pad_b
 
@@ -227,10 +227,10 @@ def render_tri_peak_svg(ticker: str, result: dict) -> str:
         return pad_t + (1.0 - (val - p_min) / (p_max - p_min)) * plot_h
 
     svg = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-label="{ticker} Tri-Peak Fractal Candlestick Chart">',
         f'<rect width="100%" height="100%" fill="{PALETTE["paper"]}"/>',
-        f'<rect x="10" y="10" width="{width-20}" height="{height-20}" fill="none" stroke="{PALETTE["bear_peak"]}" stroke-width="1.5"/>',
-        f'<text x="{pad_l}" y="34" font-family="EB Garamond, Georgia, serif" font-size="20" font-weight="600" fill="{PALETTE["price_line"]}">{ticker} — Tri-Peak Fractal Structure ({bars[0]["date"]} to {bars[-1]["date"]})</text>',
+        f'<rect x="8" y="8" width="{width-16}" height="{height-16}" fill="none" stroke="{PALETTE["bear_peak"]}" stroke-width="1.3"/>',
+        f'<text x="{pad_l}" y="30" font-family="EB Garamond, Georgia, serif" font-size="17" font-weight="600" fill="{PALETTE["price_line"]}">{ticker} — Tri-Peak Fractal Candlesticks ({bars[0]["date"]} to {bars[-1]["date"]})</text>',
     ]
 
     for t in range(5):
@@ -266,18 +266,18 @@ def render_tri_peak_svg(ticker: str, result: dict) -> str:
             svg.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="5" fill="{PALETTE["bull_trough"]}"/>')
             svg.append(f'<text x="{cx:.1f}" y="{cy+15:.1f}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="{PALETTE["bull_trough"]}">B{idx_k} ({tr["price"]:.2f})</text>')
 
-    # Render OHLC candlesticks (green up, crimson down) so structure is visible on real candles
-    cw = max(1.8, min(6.0, (plot_w / max(1, n)) * 0.68))
+    # Render OHLC candlesticks (green up, crimson down) with zoomed-in crisp proportions
+    cw = max(2.4, min(6.8, (plot_w / max(1, n)) * 0.72))
     for i, b in enumerate(bars):
         cx = x_pos(i)
         yo, yh, yl, yc = y_pos(b["open"]), y_pos(b["high"]), y_pos(b["low"]), y_pos(b["close"])
         up = b["close"] >= b["open"]
         col = PALETTE["bull_trough"] if up else PALETTE["bear_peak"]
-        svg.append(f'<line x1="{cx:.1f}" y1="{yh:.1f}" x2="{cx:.1f}" y2="{yl:.1f}" stroke="{col}" stroke-width="0.9" opacity="0.88"/>')
+        svg.append(f'<line x1="{cx:.1f}" y1="{yh:.1f}" x2="{cx:.1f}" y2="{yl:.1f}" stroke="{col}" stroke-width="1.0" opacity="0.9"/>')
         top_y = min(yo, yc)
-        bh = max(1.2, abs(yc - yo))
+        bh = max(1.4, abs(yc - yo))
         fill_c = PALETTE["paper"] if up else col
-        svg.append(f'<rect x="{cx - cw * 0.5:.1f}" y="{top_y:.1f}" width="{cw:.1f}" height="{bh:.1f}" fill="{fill_c}" stroke="{col}" stroke-width="0.85"/>')
+        svg.append(f'<rect x="{cx - cw * 0.5:.1f}" y="{top_y:.1f}" width="{cw:.1f}" height="{bh:.1f}" fill="{fill_c}" stroke="{col}" stroke-width="0.95"/>')
 
     summary_bits = []
     if top_pat:
