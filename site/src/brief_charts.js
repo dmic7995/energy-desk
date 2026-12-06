@@ -332,6 +332,10 @@
       expanded: false
     };
 
+    this._defaultSub = { rsi: !!this.state.ind.rsi, macd: !!this.state.ind.macd };
+    this._hiddenByDbl = { rsi: false, macd: false };
+    this._collapsedInd = null;
+
     this.bars = [];
     this.indData = {};
     this.view = { i0: 0, n: 120 };
@@ -415,8 +419,8 @@
     mkGroup([
       { label: 'Ichi', id: 'ind-ichi', title: 'Toggle Ichimoku Cloud', onClick: function () { self.state.ind.ichi = !self.state.ind.ichi; self.syncButtons(); self.draw(); } },
       { label: 'MA', id: 'ind-ma', title: 'Toggle 50 & 200 SMA', onClick: function () { self.state.ind.ma = !self.state.ind.ma; self.syncButtons(); self.draw(); } },
-      { label: 'RSI', id: 'ind-rsi', title: 'Toggle RSI(14) panel', onClick: function () { self.state.ind.rsi = !self.state.ind.rsi; self.syncButtons(); self.draw(); } },
-      { label: 'MACD', id: 'ind-macd', title: 'Toggle MACD(12,26,9) panel', onClick: function () { self.state.ind.macd = !self.state.ind.macd; self.syncButtons(); self.draw(); } }
+      { label: 'RSI', id: 'ind-rsi', title: 'Toggle RSI(14) panel (or double-click RSI pane)', onClick: function () { self.toggleSubpane('rsi'); } },
+      { label: 'MACD', id: 'ind-macd', title: 'Toggle MACD(12,26,9) panel (or double-click MACD pane)', onClick: function () { self.toggleSubpane('macd'); } }
     ]);
 
     mkGroup([
@@ -505,13 +509,19 @@
     live.appendChild(hud);
     this.hudEl = hud;
 
-    // 4. Canvas stage
+    // 4. Canvas stage + restore tray for hidden RSI/MACD panes
     var stage = document.createElement('div');
     stage.className = 'bm-ic-stage' + (this.isRatio ? ' is-ratio' : '');
     var canvas = document.createElement('canvas');
     stage.appendChild(canvas);
+    var restoreTray = document.createElement('div');
+    restoreTray.className = 'bm-ic-restore';
+    restoreTray.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    restoreTray.addEventListener('dblclick', function (e) { e.stopPropagation(); });
+    stage.appendChild(restoreTray);
     live.appendChild(stage);
     this.stageEl = stage;
+    this.restoreEl = restoreTray;
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
 
@@ -564,6 +574,76 @@
       p.classList.toggle('on', !!on);
     });
     this.stageEl.classList.toggle('is-draw', st.tool !== 'cursor');
+    this.syncStageHeight();
+  };
+
+  BriefChart.prototype.toggleSubpane = function (which, forceVal, fromDbl) {
+    var next = forceVal === undefined ? !this.state.ind[which] : !!forceVal;
+    this.state.ind[which] = next;
+    if (next) {
+      this._hiddenByDbl[which] = false;
+      if (this._collapsedInd) {
+        this._collapsedInd[which] = false;
+        if (!this._collapsedInd.rsi && !this._collapsedInd.macd) this._collapsedInd = null;
+      }
+    } else if (fromDbl) {
+      this._hiddenByDbl[which] = true;
+    }
+    this.syncButtons();
+    this.draw();
+  };
+
+  BriefChart.prototype.syncStageHeight = function () {
+    if (!this.stageEl) return;
+    var subCnt = (this.state.ind.rsi ? 1 : 0) + (this.state.ind.macd ? 1 : 0);
+    this.stageEl.classList.toggle('has-1-sub', subCnt === 1);
+    this.stageEl.classList.toggle('has-2-sub', subCnt === 2);
+
+    if (!this.restoreEl) return;
+    var self = this;
+    var canRestoreRsi = !this.state.ind.rsi && (this._hiddenByDbl.rsi || (this._collapsedInd && this._collapsedInd.rsi) || this._defaultSub.rsi);
+    var canRestoreMacd = !this.state.ind.macd && (this._hiddenByDbl.macd || (this._collapsedInd && this._collapsedInd.macd) || this._defaultSub.macd);
+    this.restoreEl.innerHTML = '';
+    if (!canRestoreRsi && !canRestoreMacd) {
+      this.restoreEl.classList.remove('show');
+      return;
+    }
+    if (canRestoreRsi && canRestoreMacd) {
+      var bothBtn = document.createElement('button');
+      bothBtn.type = 'button';
+      bothBtn.className = 'bm-ic-restore-btn primary';
+      bothBtn.textContent = '+ Restore RSI & MACD';
+      bothBtn.title = 'Click here or double-click the chart to bring back RSI and MACD';
+      bothBtn.addEventListener('click', function () {
+        self.state.ind.rsi = true;
+        self.state.ind.macd = true;
+        self._hiddenByDbl.rsi = false;
+        self._hiddenByDbl.macd = false;
+        self._collapsedInd = null;
+        self.syncButtons();
+        self.draw();
+      });
+      this.restoreEl.appendChild(bothBtn);
+    }
+    if (canRestoreRsi) {
+      var rBtn = document.createElement('button');
+      rBtn.type = 'button';
+      rBtn.className = 'bm-ic-restore-btn';
+      rBtn.textContent = '+ Show RSI';
+      rBtn.title = 'Restore RSI(14) pane';
+      rBtn.addEventListener('click', function () { self.toggleSubpane('rsi', true, false); });
+      this.restoreEl.appendChild(rBtn);
+    }
+    if (canRestoreMacd) {
+      var mBtn = document.createElement('button');
+      mBtn.type = 'button';
+      mBtn.className = 'bm-ic-restore-btn';
+      mBtn.textContent = '+ Show MACD';
+      mBtn.title = 'Restore MACD(12,26,9) pane';
+      mBtn.addEventListener('click', function () { self.toggleSubpane('macd', true, false); });
+      this.restoreEl.appendChild(mBtn);
+    }
+    this.restoreEl.classList.add('show');
   };
 
   BriefChart.prototype.setTool = function (tool) {
@@ -817,34 +897,42 @@
     var showRsi = this.state.ind.rsi;
     var showMacd = this.state.ind.macd;
     var subCount = (showRsi ? 1 : 0) + (showMacd ? 1 : 0);
-    var subH = subCount === 2 ? Math.max(58, Math.floor((H - botAxisH - topPad) * 0.17)) :
-      (subCount === 1 ? Math.max(72, Math.floor((H - botAxisH - topPad) * 0.22)) : 0);
-    var gap = subCount ? 6 : 0;
-    var ph = Math.max(140, H - botAxisH - topPad - subCount * (subH + gap));
+    var subH = subCount === 2 ? Math.max(76, Math.min(104, Math.floor((H - botAxisH - topPad) * 0.145))) :
+      (subCount === 1 ? Math.max(88, Math.min(118, Math.floor((H - botAxisH - topPad) * 0.18))) : 0);
+    var gap = subCount ? 7 : 0;
+    var ph = Math.max(220, H - botAxisH - topPad - subCount * (subH + gap));
 
     var step = pw / this.view.n;
     var iStart = Math.max(0, Math.floor(this.view.i0) - 1);
     var iEnd = Math.min(B.length - 1, Math.ceil(this.view.i0 + this.view.n) + 1);
     var isLog = this.state.scale === 'log';
 
-    // Determine Y bounds
+    // Determine Y bounds — keep candlesticks tall and un-squished on initial view!
     var lo = Infinity, hi = -Infinity;
     for (var i = iStart; i <= iEnd; i++) {
       if (B[i].l < lo) lo = B[i].l;
       if (B[i].h > hi) hi = B[i].h;
     }
+    var pRefLo = lo, pRefHi = hi;
+    var pRefSpan = Math.max(1e-6, pRefHi - pRefLo);
+
     if (this.state.ind.ma) {
       for (var m = iStart; m <= iEnd; m++) {
         var s50 = this.indData.sma50[m], s200 = this.indData.sma200[m];
-        if (s50 != null) { if (s50 < lo) lo = s50; if (s50 > hi) hi = s50; }
-        if (s200 != null) { if (s200 < lo) lo = s200; if (s200 > hi) hi = s200; }
+        if (s50 != null && s50 >= pRefLo - pRefSpan * 0.25 && s50 <= pRefHi + pRefSpan * 0.25) {
+          if (s50 < lo) lo = s50; if (s50 > hi) hi = s50;
+        }
+        if (s200 != null && s200 >= pRefLo - pRefSpan * 0.25 && s200 <= pRefHi + pRefSpan * 0.25) {
+          if (s200 < lo) lo = s200; if (s200 > hi) hi = s200;
+        }
       }
     }
-    // Include active pattern targets & necklines when focused (or within sensible band otherwise)
+    // Include active pattern targets & necklines:
+    // - When a pattern is focused: expand Y to frame its full targets cleanly.
+    // - In overview mode: only pull Y for targets within 22% of visible bars so candles never get squished;
+    //   distant targets still show as pinned ↑/↓ badges along the top/bottom edge (like Tabula).
     var activePats = this.activePatterns();
     var focused = !!this.state.focusedPatId;
-    var pRefLo = lo, pRefHi = hi;
-    var pRefSpan = Math.max(1e-6, pRefHi - pRefLo);
     activePats.forEach(function (p) {
       var cand = [p.trigger_price, p.invalidation_price];
       if (this.state.showTargets) {
@@ -852,7 +940,7 @@
       }
       cand.forEach(function (v) {
         if (v == null || !isFinite(v) || v <= 0) return;
-        if (focused || (v >= pRefLo - pRefSpan * 0.55 && v <= pRefHi + pRefSpan * 0.65)) {
+        if (focused || (v >= pRefLo - pRefSpan * 0.22 && v <= pRefHi + pRefSpan * 0.22)) {
           if (v < lo) lo = v;
           if (v > hi) hi = v;
         }
@@ -862,13 +950,13 @@
     if (!(hi > lo)) { lo *= 0.95; hi *= 1.05; }
     if (isLog) {
       lo = Math.max(lo, 1e-6);
-      var lMin = Math.log(lo), lMax = Math.log(hi), lPad = (lMax - lMin) * 0.08;
+      var lMin = Math.log(lo), lMax = Math.log(hi), lPad = (lMax - lMin) * 0.14;
       if (this.yState.auto) {
         this.yState.lo = Math.exp(lMin - lPad);
         this.yState.hi = Math.exp(lMax + lPad);
       }
     } else {
-      var padY = (hi - lo) * 0.08;
+      var padY = (hi - lo) * 0.14;
       if (this.yState.auto) {
         this.yState.lo = lo - padY;
         this.yState.hi = hi + padY;
@@ -876,8 +964,14 @@
     }
     var yLo = this.yState.lo, yHi = this.yState.hi;
 
+    var rsiTop = null, rsiBot = null, macdTop = null, macdBot = null;
+    var paneY = topPad + ph + gap;
+    if (showRsi) { rsiTop = paneY; rsiBot = paneY + subH; paneY += subH + gap; }
+    if (showMacd) { macdTop = paneY; macdBot = paneY + subH; }
+
     var G = {
       W: W, H: H, pw: pw, ph: ph, top: topPad, bot: topPad + ph,
+      rsiTop: rsiTop, rsiBot: rsiBot, macdTop: macdTop, macdBot: macdBot,
       rightAxisW: rightAxisW, step: step, iStart: iStart, iEnd: iEnd,
       yLo: yLo, yHi: yHi, isLog: isLog, subH: subH, gap: gap
     };
@@ -1020,10 +1114,11 @@
 
     // Automatic Color-Coded Thesis Pattern Overlays + Measured Projections!
     var self = this;
+    var offEdge = { top: 0, bot: 0 };
     activePats.forEach(function (pat) {
       var isHover = self.state.hoverPatId === pat.id;
       var isDim = !!self.state.hoverPatId && !isHover;
-      self.drawPatternOverlay(ctx, pat, C, iToX, pToY, pw, topPad, ph, pills, isHover || focused, isDim);
+      self.drawPatternOverlay(ctx, pat, C, iToX, pToY, pw, topPad, ph, pills, isHover || focused, isDim, offEdge);
     });
 
     // User Custom Tabula Drawings
@@ -1132,7 +1227,7 @@
     ctx.restore();
   };
 
-  BriefChart.prototype.drawPatternOverlay = function (ctx, pat, C, iToX, pToY, pw, topPad, ph, pills, highlight, dim) {
+  BriefChart.prototype.drawPatternOverlay = function (ctx, pat, C, iToX, pToY, pw, topPad, ph, pills, highlight, dim, offEdge) {
     var col = C[pat.group] || C.gold;
     var alpha = dim ? 0.22 : (highlight ? 1.0 : 0.88);
     var lw = highlight ? 2.2 : 1.55;
@@ -1142,6 +1237,7 @@
     var lastIdx = B.length - 1;
     var lastX = iToX(lastIdx);
     var spot = lastIdx >= 0 ? B[lastIdx].c : null;
+    offEdge = offEdge || { top: 0, bot: 0 };
 
     ctx.save();
     ctx.globalAlpha = alpha;
@@ -1151,14 +1247,14 @@
       var yt = pToY(price);
       var pctS = (spot && spot > 0) ? ' ' + fmtPct((price / spot - 1) * 100) : '';
       ctx.save();
-      ctx.strokeStyle = railCol;
-      ctx.lineWidth = highlight ? 1.5 : 1.15;
-      ctx.setLineDash(dash || [4, 3]);
-      ctx.beginPath(); ctx.moveTo(Math.max(0, fromX), yt); ctx.lineTo(pw, yt); ctx.stroke();
-      ctx.setLineDash([]);
+      ctx.font = 'bold 9.5px -apple-system, BlinkMacSystemFont, sans-serif';
       if (yt >= topPad + 10 && yt <= topPad + ph - 8) {
+        ctx.strokeStyle = railCol;
+        ctx.lineWidth = highlight ? 1.5 : 1.15;
+        ctx.setLineDash(dash || [4, 3]);
+        ctx.beginPath(); ctx.moveTo(Math.max(0, fromX), yt); ctx.lineTo(pw, yt); ctx.stroke();
+        ctx.setLineDash([]);
         var tagTxt = labelPrefix + ' ' + fmtShort(price, self.unit) + pctS;
-        ctx.font = 'bold 9.5px -apple-system, BlinkMacSystemFont, sans-serif';
         var tw = ctx.measureText(tagTxt).width + 10;
         var tx = Math.max(4, Math.min(pw - tw - 4, Math.max(fromX + 8, lastX + 6)));
         ctx.fillStyle = hexAlpha(railCol, 0.92);
@@ -1167,6 +1263,28 @@
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         ctx.fillText(tagTxt, tx + 5, yt - 8.2);
+      } else if (yt < topPad + 10 && offEdge.top < 3) {
+        var upTxt = '↑ ' + labelPrefix + ' ' + fmtShort(price, self.unit) + pctS;
+        var uw = ctx.measureText(upTxt).width + 10;
+        var uy = topPad + 4 + offEdge.top * 16;
+        offEdge.top += 1;
+        ctx.fillStyle = hexAlpha(railCol, 0.90);
+        ctx.fillRect(pw - uw - 6, uy, uw, 13.5);
+        ctx.fillStyle = C.dark ? '#0B1528' : '#FFFFFF';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(upTxt, pw - uw - 1, uy + 6.8);
+      } else if (yt > topPad + ph - 8 && offEdge.bot < 3) {
+        var dnTxt = '↓ ' + labelPrefix + ' ' + fmtShort(price, self.unit) + pctS;
+        var dw = ctx.measureText(dnTxt).width + 10;
+        var dy = topPad + ph - 18 - offEdge.bot * 16;
+        offEdge.bot += 1;
+        ctx.fillStyle = hexAlpha(railCol, 0.90);
+        ctx.fillRect(pw - dw - 6, dy, dw, 13.5);
+        ctx.fillStyle = C.dark ? '#0B1528' : '#FFFFFF';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(dnTxt, pw - dw - 1, dy + 6.8);
       }
       ctx.restore();
       if (yt >= topPad && yt <= topPad + ph) {
@@ -1525,7 +1643,7 @@
     ctx.font = 'bold 9.5px -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
-    ctx.fillText('RSI(14) & MA(14)', 6, y0 + 3);
+    ctx.fillText('RSI(14) & MA(14)  ·  double-click pane to hide', 6, y0 + 3);
     ctx.restore();
   };
 
@@ -1565,7 +1683,7 @@
     ctx.font = 'bold 9.5px -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
-    ctx.fillText('MACD(12,26,9)', 6, y0 + 3);
+    ctx.fillText('MACD(12,26,9)  ·  double-click pane to hide', 6, y0 + 3);
     ctx.restore();
   };
 
@@ -1620,7 +1738,7 @@
       parts.push('<span>RSI <b>' + this.indData.rsi[idx].toFixed(1) + '</b></span>');
     }
     var hint = this.state.tool === 'cursor'
-      ? 'Wheel: zoom · Drag: pan · Drag axis: Y-scale · Click pattern chip to isolate'
+      ? 'Wheel: zoom · Drag: pan · Drag axis: Y-scale · Dbl-click pane: hide/restore RSI & MACD'
       : 'Drawing: ' + this.state.tool.toUpperCase() + ' (click chart; Esc for cursor)';
     parts.push('<span class="hint">' + hint + '</span>');
     this.hudEl.innerHTML = parts.join('');
@@ -1769,11 +1887,45 @@
     stage.addEventListener('dblclick', function (e) {
       if (!self.G) return;
       var p = pos(e);
-      if (p[0] > self.G.pw) {
+      var x = p[0], y = p[1];
+      // 1. Double-click right price axis -> re-enable Y auto-fit
+      if (x > self.G.pw) {
         self.yState.auto = true;
         self.draw();
         return;
       }
+      // 2. Double-click inside RSI pane -> hide RSI pane
+      if (self.G.rsiTop != null && y >= self.G.rsiTop && y <= self.G.rsiBot) {
+        self.toggleSubpane('rsi', false, true);
+        return;
+      }
+      // 3. Double-click inside MACD pane -> hide MACD pane
+      if (self.G.macdTop != null && y >= self.G.macdTop && y <= self.G.macdBot) {
+        self.toggleSubpane('macd', false, true);
+        return;
+      }
+      // 4. Double-click inside main price pane -> toggle RSI/MACD focus mode or restore hidden subpanes
+      if (y >= self.G.top && y <= self.G.bot) {
+        if (self.state.ind.rsi || self.state.ind.macd) {
+          self._collapsedInd = { rsi: !!self.state.ind.rsi, macd: !!self.state.ind.macd };
+          self.state.ind.rsi = false;
+          self.state.ind.macd = false;
+          self.syncButtons();
+          self.draw();
+          return;
+        }
+        var restoreRsi = (self._collapsedInd && self._collapsedInd.rsi) || self._hiddenByDbl.rsi;
+        var restoreMacd = (self._collapsedInd && self._collapsedInd.macd) || self._hiddenByDbl.macd;
+        if (restoreRsi || restoreMacd) {
+          if (restoreRsi) { self.state.ind.rsi = true; self._hiddenByDbl.rsi = false; }
+          if (restoreMacd) { self.state.ind.macd = true; self._hiddenByDbl.macd = false; }
+          self._collapsedInd = null;
+          self.syncButtons();
+          self.draw();
+          return;
+        }
+      }
+      // Fallback: reset range & fit
       self.state.focusedPatId = null;
       self.setRange(self.state.range);
       self.renderChips();

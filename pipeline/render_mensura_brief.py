@@ -3253,7 +3253,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IM+FELL+English+SC&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../brief_charts.css?v=20261206a">
+<link rel="stylesheet" href="../../../brief_charts.css?v=20261206b">
 <style>
 :root{{
   --paper:#F7F0DE; --surface:#FDFAF2; --ink:#22190F; --soft:#5A4E3E; --grey:#9C9077;
@@ -3792,7 +3792,7 @@ code{{font-size:.84rem}}
 }})();
 </script>
 <script type="application/json" id="bm-interactive-charts-data">{interactive_charts_json}</script>
-<script defer src="../../../brief_charts.js?v=20261206a"></script>
+<script defer src="../../../brief_charts.js?v=20261206b"></script>
 </body>
 </html>
 """
