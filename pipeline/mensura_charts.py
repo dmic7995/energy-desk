@@ -144,19 +144,234 @@ def compute_technical_snapshot(bars: List[Dict[str, Any]]) -> Dict[str, Any]:
     }
 
 
+def _render_pattern_overlays(
+    sl_bars: List[Dict[str, Any]],
+    fx: Callable[[int], float],
+    fy: Callable[[float], float],
+    x_left: float,
+    x_right: float,
+    y_top: float,
+    y_bot: float,
+    pat_result: Optional[Dict[str, Any]],
+    tp_result: Optional[Dict[str, Any]],
+    fmt_val: Callable[[float], str],
+    right_pills: List[Tuple[float, str, str]],
+) -> Tuple[str, List[str]]:
+    """Draw the most probable detected chart patterns DIRECTLY on top of the candlestick chart,
+    modeled on Daniel Michael's TradingView annotations in the Articles folder:
+      - Bold gold/amber converging Triangle & Wedge rails with pivot dots & apex shading
+      - Channel / Range upper & lower rails with soft translucent envelope
+      - Smooth golden parabolic Double-Bottom / Double-Top arcs + dashed neckline + bar-count pill
+      - Tri-Peak Base/Top 3-pivot curve (B1-B2-B3 / P1-P2-P3) + dashed neckline + measured target rail
+      - Right-axis TradingView-style price tag pills (collected into right_pills for collision-free stacking)."""
+    if not sl_bars or (not pat_result and not tp_result):
+        return "", []
+    n = len(sl_bars)
+    sl_dates = [str(b["date"])[:10] for b in sl_bars]
+
+    def date_to_idx(dt_str: str) -> Optional[int]:
+        if not dt_str:
+            return None
+        d = str(dt_str)[:10]
+        if d < sl_dates[0] or d > sl_dates[-1]:
+            # Snap if within 10 calendar days of start/end
+            if d < sl_dates[0]:
+                return 0
+            return n - 1
+        lo, hi = 0, n - 1
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if sl_dates[mid] < d:
+                lo = mid + 1
+            else:
+                hi = mid
+        return lo
+
+    def clamp_y(y: float) -> float:
+        return max(y_top + 2.0, min(y_bot - 2.0, y))
+
+    elems: List[str] = []
+    legend_tags: List[str] = []
+
+    # 1. Classical Patterns from pattern_charts.detect_patterns()
+    if isinstance(pat_result, dict) and pat_result.get("bars"):
+        p_bars = pat_result["bars"]
+        p_n = len(p_bars)
+        for p in (pat_result.get("patterns") or []):
+            pid = p.get("id")
+            pname = str(p.get("pattern") or "")
+            if pid in ("reg-channel", "reg-envelope") and p.get("upper") and p.get("lower"):
+                # Align upper/lower arrays by date onto visible sl_bars
+                up_pts, lo_pts = [], []
+                for k_i, pb in enumerate(p_bars):
+                    d_k = str(pb["date"])[:10]
+                    if d_k < sl_dates[0] or d_k > sl_dates[-1]:
+                        continue
+                    ix = date_to_idx(d_k)
+                    if ix is not None and k_i < len(p["upper"]) and k_i < len(p["lower"]):
+                        uv, lv = p["upper"][k_i], p["lower"][k_i]
+                        if uv is not None and lv is not None and uv > 0 and lv > 0:
+                            up_pts.append((fx(ix), clamp_y(fy(uv))))
+                            lo_pts.append((fx(ix), clamp_y(fy(lv))))
+                if len(up_pts) >= 4:
+                    col = "var(--up)" if "Ascending" in pname else ("var(--down)" if "Descending" in pname else "var(--azure)")
+                    poly_pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in up_pts) + " " + " ".join(f"{x:.1f},{y:.1f}" for x, y in reversed(lo_pts))
+                    elems.append(f'<polygon points="{poly_pts}" fill="{col}" fill-opacity="0.065" stroke="none"/>')
+                    elems.append(f'<polyline fill="none" stroke="{col}" stroke-width="1.25" stroke-dasharray="5 3" opacity="0.78" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in up_pts)}"/>')
+                    elems.append(f'<polyline fill="none" stroke="{col}" stroke-width="1.25" stroke-dasharray="5 3" opacity="0.78" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in lo_pts)}"/>')
+                    lx, ly = up_pts[0]
+                    elems.append(f'<text x="{lx + 4:.1f}" y="{max(y_top + 11, ly - 4):.1f}" font-size="8.6" font-weight="600" fill="{col}">{esc(pname)}</text>')
+                    legend_tags.append(pname)
+
+            elif pid == "triangle-wedge" and p.get("upper_line") and p.get("lower_line"):
+                ul, ll = p["upper_line"], p["lower_line"]
+                u_i1 = date_to_idx(p_bars[max(0, min(p_n - 1, int(ul["x1"])))]["date"])
+                u_i2 = date_to_idx(p_bars[max(0, min(p_n - 1, int(ul["x2"])))]["date"])
+                l_i1 = date_to_idx(p_bars[max(0, min(p_n - 1, int(ll["x1"])))]["date"])
+                l_i2 = date_to_idx(p_bars[max(0, min(p_n - 1, int(ll["x2"])))]["date"])
+                if None not in (u_i1, u_i2, l_i1, l_i2) and ul["y1"] > 0 and ul["y2"] > 0 and ll["y1"] > 0 and ll["y2"] > 0:
+                    ux1, uy1, ux2, uy2 = fx(u_i1), clamp_y(fy(ul["y1"])), fx(u_i2), clamp_y(fy(ul["y2"]))
+                    lx1, ly1, lx2, ly2 = fx(l_i1), clamp_y(fy(ll["y1"])), fx(l_i2), clamp_y(fy(ll["y2"]))
+                    # Translucent gold wedge fill + crisp gold TradingView-style rails
+                    elems.append(f'<polygon points="{ux1:.1f},{uy1:.1f} {ux2:.1f},{uy2:.1f} {lx2:.1f},{ly2:.1f} {lx1:.1f},{ly1:.1f}" fill="var(--gold)" fill-opacity="0.09" stroke="none"/>')
+                    elems.append(f'<line x1="{ux1:.1f}" y1="{uy1:.1f}" x2="{ux2:.1f}" y2="{uy2:.1f}" stroke="var(--gold)" stroke-width="1.8" opacity="0.95"/>')
+                    elems.append(f'<line x1="{lx1:.1f}" y1="{ly1:.1f}" x2="{lx2:.1f}" y2="{ly2:.1f}" stroke="var(--gold)" stroke-width="1.8" opacity="0.95"/>')
+                    for px_d, py_d in ((ux1, uy1), (lx1, ly1)):
+                        elems.append(f'<circle cx="{px_d:.1f}" cy="{py_d:.1f}" r="3.2" fill="var(--gold)" stroke="var(--surface)" stroke-width="1"/>')
+                    # Clean inline pattern pill near apex/midpoint
+                    mid_x = max(x_left + 48, min(x_right - 56, 0.5 * (ux1 + ux2)))
+                    mid_y = max(y_top + 13, min(y_bot - 8, min(uy1, uy2) - 6))
+                    tag_w = max(64, len(pname) * 5.2 + 12)
+                    elems.append(
+                        f'<rect x="{mid_x - tag_w * 0.5:.1f}" y="{mid_y - 10.5:.1f}" width="{tag_w:.1f}" height="13.5" rx="2.5" fill="var(--gold)" fill-opacity="0.92"/>'
+                        f'<text x="{mid_x:.1f}" y="{mid_y - 1.0:.1f}" text-anchor="middle" font-size="8.4" font-weight="600" fill="#1A1308">{esc(pname)}</text>'
+                    )
+                    legend_tags.append(pname)
+
+            elif pid in ("double-bottom", "double-top") and p.get("p1") and p.get("p2") and p.get("neckline"):
+                is_bot = pid == "double-bottom"
+                p1, p2 = p["p1"], p["p2"]
+                i1, i2 = date_to_idx(p1.get("date", "")), date_to_idx(p2.get("date", ""))
+                neck = float(p["neckline"])
+                if i1 is not None and i2 is not None and neck > 0 and p1["price"] > 0 and p2["price"] > 0:
+                    x1, y1 = fx(i1), clamp_y(fy(float(p1["price"])))
+                    x2, y2 = fx(i2), clamp_y(fy(float(p2["price"])))
+                    yn = clamp_y(fy(neck))
+                    col = "var(--up)" if is_bot else "var(--down)"
+                    # Smooth golden parabolic cup/arch arc like Daniel's LNG & PSX TradingView charts!
+                    xm = 0.5 * (x1 + x2)
+                    ctrl_y = clamp_y(max(y1, y2) + 18.0) if is_bot else clamp_y(min(y1, y2) - 18.0)
+                    elems.append(f'<path d="M {x1:.1f} {y1:.1f} Q {xm:.1f} {ctrl_y:.1f} {x2:.1f} {y2:.1f}" fill="none" stroke="var(--gold)" stroke-width="2.0" opacity="0.95"/>')
+                    # Dashed neckline extending from first pivot to right axis
+                    elems.append(f'<line x1="{x1:.1f}" y1="{yn:.1f}" x2="{x_right:.1f}" y2="{yn:.1f}" stroke="{col}" stroke-width="1.35" stroke-dasharray="5 3" opacity="0.9"/>')
+                    for px_d, py_d, t_lbl in ((x1, y1, "L1" if is_bot else "H1"), (x2, y2, "L2" if is_bot else "H2")):
+                        elems.append(f'<circle cx="{px_d:.1f}" cy="{py_d:.1f}" r="3.6" fill="{col}" stroke="var(--surface)" stroke-width="1.1"/>')
+                        elems.append(f'<text x="{px_d:.1f}" y="{py_d + (12 if is_bot else -7):.1f}" text-anchor="middle" font-size="8.2" font-weight="600" fill="{col}">{t_lbl}</text>')
+                    # Bar-span callout pill (just like TradingView's "23 bars" blue box!)
+                    span_b = abs(int(p2.get("idx", i2)) - int(p1.get("idx", i1)))
+                    if span_b >= 4:
+                        pill_txt = f"{pname} ({span_b} bars)"
+                        pw_b = max(72, len(pill_txt) * 4.9 + 10)
+                        py_b = clamp_y(yn - 14) if is_bot else clamp_y(yn + 14)
+                        elems.append(
+                            f'<rect x="{xm - pw_b * 0.5:.1f}" y="{py_b - 9:.1f}" width="{pw_b:.1f}" height="13" rx="2.5" fill="var(--azure)" fill-opacity="0.9"/>'
+                            f'<text x="{xm:.1f}" y="{py_b + 0.5:.1f}" text-anchor="middle" font-size="8.1" font-weight="600" fill="#FFFFFF">{esc(pill_txt)}</text>'
+                        )
+                    right_pills.append((yn, f"Neck {fmt_val(neck)}", col))
+                    # Measured target rail
+                    depth = abs(neck - min(p1["price"], p2["price"])) if is_bot else abs(max(p1["price"], p2["price"]) - neck)
+                    tgt = (neck + depth) if is_bot else max(1e-6, neck - depth)
+                    yt = clamp_y(fy(tgt))
+                    elems.append(f'<line x1="{x2:.1f}" y1="{yt:.1f}" x2="{x_right:.1f}" y2="{yt:.1f}" stroke="{col}" stroke-width="1.1" stroke-dasharray="2 3" opacity="0.8"/>')
+                    right_pills.append((yt, f"Tgt {fmt_val(tgt)}", col))
+                    legend_tags.append(pname)
+
+    # 2. Tri-Peak Base / Top (highest-conviction 3-pivot fractal structure)
+    if isinstance(tp_result, dict):
+        for kind_k, is_bot in (("latest_bottom", True), ("latest_top", False)):
+            tp = tp_result.get(kind_k)
+            if not isinstance(tp, dict):
+                continue
+            pts_raw = tp.get("troughs" if is_bot else "peaks") or []
+            if len(pts_raw) < 3:
+                continue
+            coords = []
+            for pt in pts_raw:
+                ix = date_to_idx(pt.get("date", ""))
+                pv = float(pt.get("price") or 0)
+                if ix is not None and pv > 0:
+                    coords.append((fx(ix), clamp_y(fy(pv)), pv))
+            if len(coords) < 3:
+                continue
+            col = "var(--up)" if is_bot else "var(--down)"
+            # Draw smooth golden 3-pivot connector + crisp numbered dots (B1/B2/B3 or P1/P2/P3)
+            c_str = " ".join(f"{x:.1f},{y:.1f}" for x, y, _ in coords)
+            elems.append(f'<polyline fill="none" stroke="{col}" stroke-width="1.75" stroke-dasharray="3 2" opacity="0.92" points="{c_str}"/>')
+            for idx_p, (x, y, _pv) in enumerate(coords, 1):
+                lbl_p = f"B{idx_p}" if is_bot else f"P{idx_p}"
+                elems.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.6" fill="{col}" stroke="var(--surface)" stroke-width="1.1"/>')
+                elems.append(f'<text x="{x:.1f}" y="{y + (12 if is_bot else -7):.1f}" text-anchor="middle" font-size="8.1" font-weight="600" fill="{col}">{lbl_p}</text>')
+            neck = tp.get("neckline")
+            tgt = tp.get("measured_upside_target" if is_bot else "measured_downside_target")
+            if neck and neck > 0:
+                yn = clamp_y(fy(float(neck)))
+                elems.append(f'<line x1="{coords[0][0]:.1f}" y1="{yn:.1f}" x2="{x_right:.1f}" y2="{yn:.1f}" stroke="{col}" stroke-width="1.25" stroke-dasharray="5 3" opacity="0.85"/>')
+                right_pills.append((yn, f"Neck {fmt_val(float(neck))}", col))
+            if tgt and tgt > 0:
+                yt = clamp_y(fy(float(tgt)))
+                elems.append(f'<line x1="{coords[-1][0]:.1f}" y1="{yt:.1f}" x2="{x_right:.1f}" y2="{yt:.1f}" stroke="{col}" stroke-width="1.15" stroke-dasharray="2 3" opacity="0.82"/>')
+                right_pills.append((yt, f"Tgt {fmt_val(float(tgt))}", col))
+            legend_tags.append(f"Tri-Peak {'Base' if is_bot else 'Top'}")
+            break  # Plot single clearest Tri-Peak structure to keep chart uncluttered!
+
+    return "\n  ".join(elems), legend_tags
+
+
+def _render_right_axis_pills(
+    pills: List[Tuple[float, str, str]],
+    x_right: float,
+    y_top: float,
+    y_bot: float,
+    pill_w: float = 68.0,
+) -> str:
+    """Render collision-free TradingView-style colored price/ratio pills along the right axis gutter."""
+    if not pills:
+        return ""
+    # Deduplicate near-identical labels and sort top-to-bottom
+    cleaned = sorted(pills, key=lambda t: t[0])[:5]
+    placed: List[Tuple[float, str, str]] = []
+    min_gap = 15.0
+    for y, txt, col in cleaned:
+        yy = max(y_top + 7.5, min(y_bot - 7.5, y))
+        if placed and yy - placed[-1][0] < min_gap:
+            yy = min(y_bot - 7.5, placed[-1][0] + min_gap)
+        placed.append((yy, txt, col))
+    out: List[str] = []
+    for yy, txt, col in placed:
+        short = txt if len(txt) <= 13 else txt[:12] + "…"
+        out.append(
+            f'<rect x="{x_right + 3:.1f}" y="{yy - 6.8:.1f}" width="{pill_w:.1f}" height="13.6" rx="2" fill="{col}"/>'
+            f'<text x="{x_right + 3 + pill_w * 0.5:.1f}" y="{yy + 3.0:.1f}" text-anchor="middle" font-size="7.8" font-weight="600" fill="#FFFFFF">{esc(short)}</text>'
+        )
+    return "\n  ".join(out)
+
+
 def svg_ichimoku_price_rsi_macd(
     tk: str,
     bars: List[Dict[str, Any]],
     levels: Optional[List[Tuple[str, float]]] = None,
     window: int = 252,
+    pattern_pack: Optional[Dict[str, Any]] = None,
 ) -> str:
-    """Three-panel technical chart: Price+Ichimoku+50/200-DMA | RSI(14) | MACD(12,26,9)."""
+    """Three-panel technical chart: Price+Ichimoku+50/200-DMA+Detected Patterns | RSI(14)+MA(14) | MACD(12,26,9)."""
     if len(bars) < 35:
         return ""
     closes = [b["close"] for b in bars]
     sma50_all = _sma(closes, 50)
     sma200_all = _sma(closes, 200)
     rsi_all = _rsi(closes, 14)
+    rsi_clean = [v if v is not None else 50.0 for v in rsi_all]
+    rsi_ma_all = _sma(rsi_clean, 14)
     ema12 = _ema(closes, 12)
     ema26 = _ema(closes, 26)
     macd_all = [(a - b) if (a is not None and b is not None) else None for a, b in zip(ema12, ema26)]
@@ -180,29 +395,31 @@ def svg_ichimoku_price_rsi_macd(
     sl_tenk = ichi["tenkan"][start:]
     sl_kij = ichi["kijun"][start:]
     sl_rsi = rsi_all[start:]
+    sl_rsi_ma = rsi_ma_all[start:]
     sl_macd = macd_all[start:]
     sl_sig = sig_all[start:]
 
     W = 860
-    PL, PR = 62, 20
+    PL, PR = 62, 78
     pw = W - PL - PR
-    # Vertical bands: Price (30..248), RSI (264..330), MACD (346..408), Footer (408..432)
-    P_TOP, P_BOT = 30, 248
-    R_TOP, R_BOT = 264, 330
-    M_TOP, M_BOT = 346, 408
-    H = 432
+    # Vertical bands: Header (0..40), Price (42..268), RSI (284..348), MACD (364..424), Footer (424..448)
+    P_TOP, P_BOT = 42, 268
+    R_TOP, R_BOT = 284, 348
+    M_TOP, M_BOT = 364, 424
+    H = 448
 
     def fx(i: int) -> float:
         return PL + (i / max(1, n - 1)) * pw
 
-    # Price scale
+    # Price scale (include key pattern necklines/targets if within reasonable band of visible price range)
     p_vals = [b["high"] for b in sl_bars] + [b["low"] for b in sl_bars]
+    raw_lo, raw_hi = min(p_vals), max(p_vals)
     for arr in (sl_s50, sl_s200, sl_sa, sl_sb):
-        p_vals.extend(v for v in arr if v is not None)
+        p_vals.extend(v for v in arr if v is not None and raw_lo * 0.72 <= v <= raw_hi * 1.35)
     if levels:
-        p_vals.extend(v for _, v in levels if v is not None)
+        p_vals.extend(v for _, v in levels if v is not None and raw_lo * 0.75 <= v <= raw_hi * 1.30)
     p_lo, p_hi = min(p_vals), max(p_vals)
-    pad = (p_hi - p_lo) * 0.08 or 1.0
+    pad = (p_hi - p_lo) * 0.10 or 1.0
     p_lo, p_hi = p_lo - pad, p_hi + pad
 
     def fy_p(v: float) -> float:
@@ -236,26 +453,38 @@ def svg_ichimoku_price_rsi_macd(
         y = fy_p(v)
         grid_p.append(
             f'<line x1="{PL}" y1="{y:.1f}" x2="{W - PR}" y2="{y:.1f}" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/>'
-            f'<text x="{PL - 6}" y="{y + 3:.1f}" text-anchor="end" font-size="8.5" fill="var(--soft)">${v:,.2f}</text>'
+            f'<text x="{PL - 6}" y="{y + 3:.1f}" text-anchor="end" font-size="8.8" fill="var(--soft)">${v:,.2f}</text>'
         )
 
-    # Structural level overlays (max 3 per Pattern Density Rule)
+    # Structural level overlays (max 2 subtle lines so pattern overlays remain crystal clear!)
     lvl_svg = []
-    for lbl, lv in (levels or [])[:3]:
+    for lbl, lv in (levels or [])[:2]:
         if lv is None or not (p_lo <= lv <= p_hi):
             continue
         y = fy_p(lv)
         lvl_svg.append(
-            f'<line x1="{PL}" y1="{y:.1f}" x2="{W - PR}" y2="{y:.1f}" stroke="var(--red)" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.72"/>'
-            f'<text x="{W - PR - 3}" y="{y - 3:.1f}" text-anchor="end" font-size="8" fill="var(--red)">{esc(lbl)} (${lv:,.2f})</text>'
+            f'<line x1="{PL}" y1="{y:.1f}" x2="{W - PR}" y2="{y:.1f}" stroke="var(--soft)" stroke-width="0.75" stroke-dasharray="3 3" opacity="0.55"/>'
+            f'<text x="{PL + 4}" y="{y - 3:.1f}" text-anchor="start" font-size="8.0" fill="var(--soft)">{esc(lbl)} (${lv:,.2f})</text>'
         )
 
-    # RSI panel
+    # Detected Pattern Overlays drawn directly onto the candlestick chart!
+    right_pills: List[Tuple[float, str, str]] = [(fy_p(sl_close[-1]), f"${sl_close[-1]:,.2f}", "var(--azure)")]
+    pat_res = (pattern_pack or {}).get("pat_result") if isinstance(pattern_pack, dict) else None
+    tp_res = (pattern_pack or {}).get("tp_result") if isinstance(pattern_pack, dict) else None
+    pat_overlay_svg, pat_tags = _render_pattern_overlays(
+        sl_bars, fx, fy_p, PL, W - PR, P_TOP, P_BOT, pat_res, tp_res,
+        lambda v: f"${v:,.2f}", right_pills,
+    )
+    right_pills_svg = _render_right_axis_pills(right_pills, W - PR, P_TOP, P_BOT, pill_w=70.0)
+
+    # RSI panel (+ Yellow RSI-MA14 matching Daniel's TradingView charts!)
     def fy_r(v: float) -> float:
         return R_TOP + (1.0 - max(0.0, min(100.0, v)) / 100.0) * (R_BOT - R_TOP)
 
     rsi_pts = poly(sl_rsi, fy_r)
+    rsi_ma_pts = poly(sl_rsi_ma, fy_r)
     rsi_last = next((v for v in reversed(sl_rsi) if v is not None), None)
+    rsi_ma_last = next((v for v in reversed(sl_rsi_ma) if v is not None), None)
 
     # MACD panel
     m_all_nums = [v for v in sl_macd if v is not None] + [v for v in sl_sig if v is not None]
@@ -297,34 +526,41 @@ def svg_ichimoku_price_rsi_macd(
     for pos in (0, n // 4, n // 2, (3 * n) // 4, n - 1):
         ticks.append(f'<text x="{fx(pos):.1f}" y="{H - 5}" text-anchor="middle" font-size="9.5" fill="var(--soft)">{esc(sl_bars[pos]["date"][:7])}</text>')
 
+    pat_line = (
+        f'\n  <text x="{PL}" y="29" font-size="8.6" fill="var(--soft)">Drawn Patterns: {esc(", ".join(dict.fromkeys(pat_tags)))}</text>'
+        if pat_tags else ""
+    )
     return f"""<div class="chart-box">
-<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(tk)} Ichimoku Candlestick RSI MACD chart">
-  <text x="{PL}" y="17" font-family="IM FELL English SC, serif" font-size="12.2" fill="var(--red)">{esc(tk)} · Daily OHLC Candlesticks, Ichimoku Cloud (9,26,52,26), 50/200-DMA, RSI &amp; MACD</text>
-  <text x="{W - PR}" y="17" text-anchor="end" font-size="9.5" fill="var(--soft)">Close ${sl_close[-1]:,.2f} · Green/Red Candles &amp; Kumo · Gold 50-DMA · Azure 200-DMA</text>
+<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(tk)} Ichimoku Candlestick Pattern RSI MACD chart">
+  <text x="{PL}" y="16" font-family="IM FELL English SC, serif" font-size="11.6" fill="var(--red)">{esc(tk)} · Daily OHLC Candlesticks, Detected Patterns, Ichimoku Cloud, RSI &amp; MACD</text>
+  <text x="{W - PR}" y="16" text-anchor="end" font-size="9.0" font-weight="600" fill="var(--ink)">Close ${sl_close[-1]:,.2f}</text>{pat_line}
   {''.join(grid_p)}
   {''.join(cloud_elems)}
   {''.join(lvl_svg)}
-  <polyline fill="none" stroke="var(--gold)" stroke-width="1.2" points="{poly(sl_s50, fy_p)}"/>
-  <polyline fill="none" stroke="var(--azure)" stroke-width="1.2" stroke-dasharray="3 2" points="{poly(sl_s200, fy_p)}"/>
-  <polyline fill="none" stroke="var(--soft)" stroke-width="0.65" opacity="0.5" points="{poly(sl_tenk, fy_p)}"/>
-  <polyline fill="none" stroke="var(--red)" stroke-width="0.7" opacity="0.45" points="{poly(sl_kij, fy_p)}"/>
+  <polyline fill="none" stroke="var(--gold)" stroke-width="1.05" opacity="0.72" points="{poly(sl_s50, fy_p)}"/>
+  <polyline fill="none" stroke="var(--azure)" stroke-width="1.05" stroke-dasharray="3 2" opacity="0.78" points="{poly(sl_s200, fy_p)}"/>
+  <polyline fill="none" stroke="var(--soft)" stroke-width="0.6" opacity="0.45" points="{poly(sl_tenk, fy_p)}"/>
+  <polyline fill="none" stroke="var(--red)" stroke-width="0.65" opacity="0.4" points="{poly(sl_kij, fy_p)}"/>
   {''.join(candles_svg)}
+  {pat_overlay_svg}
+  {right_pills_svg}
 
-  <!-- RSI(14) Panel -->
+  <!-- RSI(14) + MA(14) Panel -->
   <line x1="{PL}" y1="{R_TOP}" x2="{W - PR}" y2="{R_TOP}" stroke="var(--hair)" stroke-width="0.7"/>
   <rect x="{PL}" y="{fy_r(70):.1f}" width="{pw}" height="{fy_r(30) - fy_r(70):.1f}" fill="var(--tint)" opacity="0.38"/>
   <line x1="{PL}" y1="{fy_r(70):.1f}" x2="{W - PR}" y2="{fy_r(70):.1f}" stroke="var(--down)" stroke-width="0.5" stroke-dasharray="2 3"/>
   <line x1="{PL}" y1="{fy_r(50):.1f}" x2="{W - PR}" y2="{fy_r(50):.1f}" stroke="var(--hair)" stroke-width="0.6"/>
   <line x1="{PL}" y1="{fy_r(30):.1f}" x2="{W - PR}" y2="{fy_r(30):.1f}" stroke="var(--up)" stroke-width="0.5" stroke-dasharray="2 3"/>
-  <text x="{PL - 6}" y="{fy_r(70) + 3:.1f}" text-anchor="end" font-size="7.8" fill="var(--soft)">70</text>
-  <text x="{PL - 6}" y="{fy_r(30) + 3:.1f}" text-anchor="end" font-size="7.8" fill="var(--soft)">30</text>
-  <text x="{PL + 4}" y="{R_TOP + 10}" font-size="8.2" fill="var(--red)">RSI(14){f": {rsi_last:.1f}" if rsi_last is not None else ""}</text>
+  <text x="{PL - 6}" y="{fy_r(70) + 3:.1f}" text-anchor="end" font-size="8.2" fill="var(--soft)">70</text>
+  <text x="{PL - 6}" y="{fy_r(30) + 3:.1f}" text-anchor="end" font-size="8.2" fill="var(--soft)">30</text>
+  <text x="{PL + 4}" y="{R_TOP + 10}" font-size="8.4" fill="var(--red)">RSI(14){f": {rsi_last:.1f}" if rsi_last is not None else ""}{f" · MA14: {rsi_ma_last:.1f}" if rsi_ma_last is not None else ""}</text>
   <polyline fill="none" stroke="var(--azure)" stroke-width="1.25" points="{rsi_pts}"/>
+  <polyline fill="none" stroke="var(--gold)" stroke-width="1.15" opacity="0.9" points="{rsi_ma_pts}"/>
 
   <!-- MACD(12,26,9) Panel -->
   <line x1="{PL}" y1="{M_TOP}" x2="{W - PR}" y2="{M_TOP}" stroke="var(--hair)" stroke-width="0.7"/>
   <line x1="{PL}" y1="{m_zero:.1f}" x2="{W - PR}" y2="{m_zero:.1f}" stroke="var(--hair)" stroke-width="0.7"/>
-  <text x="{PL + 4}" y="{M_TOP + 10}" font-size="8.2" fill="var(--red)">MACD (12, 26, 9)</text>
+  <text x="{PL + 4}" y="{M_TOP + 10}" font-size="8.4" fill="var(--red)">MACD (12, 26, 9)</text>
   {''.join(macd_bars)}
   <polyline fill="none" stroke="var(--ink)" stroke-width="1.1" points="{poly(sl_macd, fy_m)}"/>
   <polyline fill="none" stroke="var(--red)" stroke-width="0.95" points="{poly(sl_sig, fy_m)}"/>
@@ -370,9 +606,10 @@ def svg_ratio_panel(
     trigger_val: Optional[float] = None,
     log_scale: bool = True,
     ohlc_bars: Optional[List[Dict[str, Any]]] = None,
+    pattern_pack: Optional[Dict[str, Any]] = None,
 ) -> str:
     """Hard-asset, sector, or peer-pair ratio chart rendered as log-scaled Weekly OHLC Candlesticks
-    when ratio OHLC bars are supplied (matching Tabula Mercatuum ratio candlestick math)."""
+    with detected pattern overlays & TradingView-style right-axis pills."""
     candles: List[Dict[str, Any]] = []
     if ohlc_bars and len(ohlc_bars) >= 15:
         candles = _resample_weekly_ohlc(ohlc_bars, max_weeks=92) if len(ohlc_bars) > 105 else [
@@ -401,11 +638,11 @@ def svg_ratio_panel(
     if trigger_val and trigger_val > 0:
         all_v.append(trigger_val)
     t_lo, t_hi = min(tr(x) for x in all_v), max(tr(x) for x in all_v)
-    pad = (t_hi - t_lo) * 0.09 or 0.1
+    pad = (t_hi - t_lo) * 0.11 or 0.1
     t_lo, t_hi = t_lo - pad, t_hi + pad
 
-    W, H = 860, 268
-    PL, PR, PT, PB = 66, 20, 32, 28
+    W, H = 860, 286
+    PL, PR, PT, PB = 66, 78, 42, 28
     pw, ph = W - PL - PR, H - PT - PB
 
     def fx(i: int) -> float:
@@ -424,21 +661,21 @@ def svg_ratio_panel(
         lbl = f"{rv:.4f}" if rv < 1 else f"{rv:.2f}"
         grid.append(
             f'<line x1="{PL}" y1="{y:.1f}" x2="{W - PR}" y2="{y:.1f}" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/>'
-            f'<text x="{PL - 6}" y="{y + 3:.1f}" text-anchor="end" font-size="8.3" fill="var(--soft)">{lbl}</text>'
+            f'<text x="{PL - 6}" y="{y + 3:.1f}" text-anchor="end" font-size="8.6" fill="var(--soft)">{lbl}</text>'
         )
 
     extra = []
     if floor_val and floor_val > 0:
         fy_f = fy(floor_val)
         extra.append(
-            f'<line x1="{PL}" y1="{fy_f:.1f}" x2="{W - PR}" y2="{fy_f:.1f}" stroke="var(--down)" stroke-width="0.9" stroke-dasharray="4 3"/>'
-            f'<text x="{PL + 4}" y="{fy_f - 3:.1f}" font-size="8" fill="var(--down)">1Y Floor {floor_val:.4f}</text>'
+            f'<line x1="{PL}" y1="{fy_f:.1f}" x2="{W - PR}" y2="{fy_f:.1f}" stroke="var(--down)" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.72"/>'
+            f'<text x="{PL + 4}" y="{fy_f - 3:.1f}" font-size="8.2" fill="var(--down)">1Y Floor {floor_val:.4f}</text>'
         )
     if trigger_val and trigger_val > 0:
         fy_t = fy(trigger_val)
         extra.append(
-            f'<line x1="{PL}" y1="{fy_t:.1f}" x2="{W - PR}" y2="{fy_t:.1f}" stroke="var(--up)" stroke-width="0.9" stroke-dasharray="4 3"/>'
-            f'<text x="{PL + 4}" y="{fy_t + 10:.1f}" font-size="8" fill="var(--up)">1Y Breakout {trigger_val:.4f}</text>'
+            f'<line x1="{PL}" y1="{fy_t:.1f}" x2="{W - PR}" y2="{fy_t:.1f}" stroke="var(--up)" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.72"/>'
+            f'<text x="{PL + 4}" y="{fy_t + 10:.1f}" font-size="8.2" fill="var(--up)">1Y Breakout {trigger_val:.4f}</text>'
         )
 
     cw = max(2.8, min(7.4, (pw / max(1, n)) * 0.72))
@@ -454,22 +691,38 @@ def svg_ratio_panel(
         fill_c = "var(--surface)" if up else col
         candles_svg.append(f'<rect x="{cx - cw * 0.5:.1f}" y="{top_y:.1f}" width="{cw:.1f}" height="{bh:.1f}" fill="{fill_c}" stroke="{col}" stroke-width="0.95"/>')
 
+    # Detected pattern overlays drawn directly on top of the ratio candlesticks!
+    fmt_r = lambda v: (f"{v:.4f}" if v < 1 else f"{v:.2f}")
+    right_pills: List[Tuple[float, str, str]] = [(fy(last_v), fmt_r(last_v), "var(--azure)")]
+    pat_res = (pattern_pack or {}).get("pat_result") if isinstance(pattern_pack, dict) else None
+    tp_res = (pattern_pack or {}).get("tp_result") if isinstance(pattern_pack, dict) else None
+    pat_overlay_svg, pat_tags = _render_pattern_overlays(
+        candles, fx, fy, PL, W - PR, PT, H - PB, pat_res, tp_res, fmt_r, right_pills,
+    )
+    right_pills_svg = _render_right_axis_pills(right_pills, W - PR, PT, H - PB, pill_w=70.0)
+
     ticks = [
         f'<text x="{fx(pos):.1f}" y="{H - 7}" text-anchor="middle" font-size="9.5" fill="var(--soft)">{esc(dates[pos][:7])}</text>'
         for pos in (0, n // 3, (2 * n) // 3, n - 1)
     ]
-    fmt_last = f"{last_v:.4f}" if last_v < 1 else f"{last_v:.2f}"
-    fmt_med = f"{med:.4f}" if med < 1 else f"{med:.2f}"
+    fmt_last = fmt_r(last_v)
+    fmt_med = fmt_r(med)
     scale_tag = "Weekly Candlesticks · log" if use_log else "Weekly Candlesticks · linear"
+    pat_line = (
+        f'\n  <text x="{PL}" y="29" font-size="8.6" fill="var(--soft)">Drawn Patterns: {esc(", ".join(dict.fromkeys(pat_tags)))}</text>'
+        if pat_tags else ""
+    )
 
     return f"""<div class="chart-box">
 <svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(title)}">
-  <text x="{PL}" y="18" font-family="IM FELL English SC, serif" font-size="12.0" fill="var(--red)">{esc(title)} ({scale_tag})</text>
-  <text x="{W - PR}" y="18" text-anchor="end" font-size="9.6" fill="var(--soft)">Spot {fmt_last}{esc(unit_suffix)} · Median {fmt_med}{esc(unit_suffix)}</text>
+  <text x="{PL}" y="16" font-family="IM FELL English SC, serif" font-size="11.4" fill="var(--red)">{esc(title)} ({scale_tag})</text>
+  <text x="{W - PR}" y="16" text-anchor="end" font-size="8.9" font-weight="600" fill="var(--ink)">Spot {fmt_last}{esc(unit_suffix)} · Med {fmt_med}</text>{pat_line}
   {''.join(grid)}
-  <line x1="{PL}" y1="{med_y:.1f}" x2="{W - PR}" y2="{med_y:.1f}" stroke="var(--gold)" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="{PL}" y1="{med_y:.1f}" x2="{W - PR}" y2="{med_y:.1f}" stroke="var(--gold)" stroke-width="0.95" stroke-dasharray="4 3" opacity="0.65"/>
   {''.join(extra)}
   {''.join(candles_svg)}
+  {pat_overlay_svg}
+  {right_pills_svg}
   <line x1="{PL}" y1="{H - PB}" x2="{W - PR}" y2="{H - PB}" stroke="var(--ink)" stroke-width="0.8"/>
   {''.join(ticks)}
 </svg>

@@ -719,7 +719,7 @@ def build_news_and_developments_synthesis(
 
     sources_register_html = (
         '<h3>Numbered Sources &amp; Public References Register (Linked to In-Text Citations)</h3>'
-        '<div class="bm-table-wrap"><table>'
+        '<div class="bm-table-wrap"><table class="tbl-refs">'
         '<thead><tr><th class="num">Ref</th><th>Date</th><th>Public Source, Development Post &amp; Key Takeaway</th><th>Origin</th></tr></thead>'
         f'<tbody>{"".join(ref_rows)}</tbody></table></div>'
     ) if ref_rows else ""

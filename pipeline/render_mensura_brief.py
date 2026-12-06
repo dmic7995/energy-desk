@@ -475,7 +475,7 @@ def _render_tabula_pattern_card(
         f'<div class="pattern-card">'
         f'<div class="pattern-card-head"><span>Tabula Mercatuum Detected Patterns &amp; Measured Projections — {esc(pack["series"])}</span>'
         f'<a class="btn" href="{esc(tab_href)}" target="_blank" rel="noopener">{esc(tabula_btn_label)}</a></div>'
-        f'<div class="bm-table-wrap"><table><thead><tr>'
+        f'<div class="bm-table-wrap"><table class="tbl-patterns"><thead><tr>'
         f'<th>Detected Pattern</th><th>Analytical Relevance</th><th class="num">Key Trigger / Rail</th><th class="num">Measured Projection</th><th class="num">Invalidation</th>'
         f'</tr></thead><tbody>{"".join(trs)}</tbody></table></div></div>'
     )
@@ -1124,7 +1124,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     ))
 
     audit_html = (
-        '<div class="bm-table-wrap"><table>'
+        '<div class="bm-table-wrap"><table class="tbl-audit">'
         '<thead><tr><th>Audit Check</th><th>Status</th><th>Finding &amp; Analytical Handling</th></tr></thead><tbody>'
         + "".join(f'<tr><td>{esc(a)}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in audit_rows)
         + '</tbody></table></div>'
@@ -1474,7 +1474,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             cells = "".join(f'<td class="num">{fn(v)}</td>' for v in vals)
             b_rows.append(f'<tr><td>{esc(lbl)}</td>{cells}<td class="num">{fmt_pct(chg_v)}</td></tr>')
         fin_table_html = (
-            f'<div class="bm-table-wrap"><table><thead><tr><th>{"Quarterly" if fin_table_is_q else "Annual"} Income Statement ($ Reported)</th>{hdrs}<th class="num">{"QoQ" if fin_table_is_q else "YoY"}</th></tr></thead>'
+            f'<div class="bm-table-wrap"><table class="tbl-fin"><thead><tr><th>{"Quarterly" if fin_table_is_q else "Annual"} Income Statement ($ Reported)</th>{hdrs}<th class="num">{"QoQ" if fin_table_is_q else "YoY"}</th></tr></thead>'
             f'<tbody>{"".join(b_rows)}</tbody></table></div>'
         )
 
@@ -1514,7 +1514,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             cells = "".join(f'<td class="num">{fn_row(y)}</td>' for y in cap_cols)
             cap_rows.append(f'<tr><td>{lbl}</td>{cells}</tr>')
         cap_alloc_html = (
-            f'<div class="bm-table-wrap"><table><thead><tr><th>{"Quarterly" if cap_is_q else "Annual"} Capital Allocation &amp; Balance Sheet</th>{hdrs}</tr></thead>'
+            f'<div class="bm-table-wrap"><table class="tbl-fin"><thead><tr><th>{"Quarterly" if cap_is_q else "Annual"} Capital Allocation &amp; Balance Sheet</th>{hdrs}</tr></thead>'
             f'<tbody>{"".join(cap_rows)}</tbody></table></div>'
         )
         fcf_pts = [(y["qkey"] if cap_is_q else f"FY{y['year']}", y["fcf"], i == 0) for i, y in enumerate(cap_cols) if y.get("fcf") is not None]
@@ -1598,7 +1598,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
 
         three_basis_html = (
             f'<h3>Three-Basis Inflation Reconciliation — Nominal vs. {esc(base_a_q)} (1Q18) vs. {esc(base_ppi_q)} (Latest Release)</h3>'
-            f'<div class="bm-table-wrap"><table><thead><tr>'
+            f'<div class="bm-table-wrap"><table class="tbl-matrix"><thead><tr>'
             f'<th>Metric &amp; Period</th><th>Deflator Basis</th>'
             f'<th class="num">(1) Nominal As-Reported</th>'
             f'<th class="num">(2) 1Q18-Adjusted ({esc(base_a_q)} $)</th>'
@@ -1786,14 +1786,14 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
                 )
             ann_html = (
                 f'<h3>Annual Three-Basis Rollup (Nominal · {esc(base_a_q)} Constant $ · {esc(base_ppi_q)} Constant $)</h3>'
-                f'<div class="bm-table-wrap"><table><thead><tr>'
+                f'<div class="bm-table-wrap"><table class="tbl-fin"><thead><tr>'
                 f'<th>Fiscal Year</th><th class="num">Nom. Rev</th><th class="num">Real Rev ({esc(base_a_q)} $)</th><th class="num">Real Rev ({esc(base_ppi_q)} $)</th>'
                 f'<th class="num">Nom. EPS</th><th class="num">Real EPS ({esc(base_a_q)} $)</th><th class="num">Real EPS ({esc(base_cpi_q)} $)</th>{crack_th}'
                 f'</tr></thead><tbody>{"".join(a_trs)}</tbody></table></div>'
             )
 
         raw_defl_tables = (
-            f'<div class="bm-table-wrap"><table><thead><tr>'
+            f'<div class="bm-table-wrap"><table class="tbl-wide"><thead><tr>'
             f'<th>Qtr</th><th class="num">Nom. Rev</th><th class="num">Rev ({esc(base_a_q)} $)</th><th class="num">Rev ({esc(base_ppi_q)} $)</th>'
             f'<th class="num">Rank</th><th class="num">Nom. EPS</th><th class="num">EPS ({esc(base_a_q)} $)</th><th class="num">EPS ({esc(base_cpi_q)} $)</th>'
             f'<th class="num">Nom. OCF</th><th class="num">OCF ({esc(base_a_q)} $)</th><th class="num">OCF ({esc(base_ppi_q)} $)</th>'
@@ -1866,11 +1866,11 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             f'<p><strong>Inputs ({esc(dcf["fcf_source"])}):</strong> Base FCF {fmt_big_usd(dcf["fcf_base"])}, '
             f'Rf = {dcf["rf"]*100:.2f}% (10Y Treasury), ERP = {dcf["erp"]*100:.1f}%, reported β = {fmt_num(beta, 2)}, '
             f'shares = {fmt_shares(dcf["shares"])}, 10-year linear growth fade to terminal growth. [F]</p>'
-            f'<div class="bm-table-wrap"><table><thead><tr><th>DCF Valuation Model</th><th class="num">Discount (Ke)</th><th class="num">FCF Growth Path</th><th class="num">Implied Value</th><th class="num">vs. Spot</th><th class="num">TV Share</th></tr></thead>'
+            f'<div class="bm-table-wrap"><table class="tbl-matrix"><thead><tr><th>DCF Valuation Model</th><th class="num">Discount (Ke)</th><th class="num">FCF Growth Path</th><th class="num">Implied Value</th><th class="num">vs. Spot</th><th class="num">TV Share</th></tr></thead>'
             f'<tbody>{"".join(c_trs)}</tbody></table></div>'
             + (f'<p>{"; ".join(imp_txt)}.</p>' if imp_txt else "")
             + f'<h3>Discount-Rate × Terminal-Growth Sensitivity ({esc(sens.get("centered_on", "").replace("_", " ").title())})</h3>'
-            f'<div class="bm-table-wrap"><table><thead><tr><th>Cost of Equity \\ Terminal g</th>'
+            f'<div class="bm-table-wrap"><table class="tbl-matrix"><thead><tr><th>Cost of Equity \\ Terminal g</th>'
             + "".join(f'<th class="num">g = {g*100:.1f}%</th>' for g in tg_grid)
             + f'</tr></thead><tbody>{"".join(s_trs)}</tbody></table></div>'
         )
@@ -1911,7 +1911,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     if score_cards:
         forensic_html += (
             '<h3>Credit &amp; Forensic Quality Scores (Fincept Engine)</h3>'
-            '<div class="bm-table-wrap"><table><thead><tr><th>Forensic Model</th><th>Score &amp; Zone</th><th>Diagnostic Reading</th></tr></thead><tbody>'
+            '<div class="bm-table-wrap"><table class="tbl-audit"><thead><tr><th>Forensic Model</th><th>Score &amp; Zone</th><th>Diagnostic Reading</th></tr></thead><tbody>'
             + "".join(f'<tr><td>{esc(a)}</td><td><strong>{esc(b)}</strong></td><td>{esc(c)}</td></tr>' for a, b, c in score_cards)
             + '</tbody></table></div>'
         )
@@ -1927,7 +1927,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             right = p_cells[i + 1].replace("<tr>", "").replace("</tr>", "") if i + 1 < len(p_cells) else "<td></td><td></td>"
             paired.append(f"<tr>{left}{right}</tr>")
         forensic_html += (
-            f'<div class="bm-table-wrap"><table><thead><tr><th>Piotroski Test (FY{esc(piotroski["period"][:4])} vs. FY{esc(piotroski["prior_period"][:4])})</th><th class="num">Result</th><th>Piotroski Test</th><th class="num">Result</th></tr></thead>'
+            f'<div class="bm-table-wrap"><table class="tbl-piotroski"><thead><tr><th>Piotroski Test (FY{esc(piotroski["period"][:4])} vs. FY{esc(piotroski["prior_period"][:4])})</th><th class="num">Result</th><th>Piotroski Test</th><th class="num">Result</th></tr></thead>'
             f'<tbody>{"".join(paired)}</tbody></table></div>'
         )
     if beneish.get("components"):
@@ -2013,7 +2013,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         qs_src = "Fincept <code>quantstats_analysis.py</code>" if (isinstance(qs_spy, dict) and qs_spy.get("performance")) else "Tabula/Fincept 3Y Daily Bars"
         qs_html = f"""
 <h3>Fincept QuantStats 3-Year Risk &amp; Factor Profile</h3>
-<div class="bm-table-wrap"><table>
+<div class="bm-table-wrap"><table class="tbl-qs">
   <thead><tr><th>Return &amp; Risk</th><th class="num">Value</th><th>vs. SPX / SPY (3Y)</th><th class="num">Value</th><th>vs. {esc(etf_tk)} (3Y)</th><th class="num">Value</th></tr></thead>
   <tbody>
     <tr><td>3Y Annualized Return (Total)</td><td class="num">{fmt_pct(perf.get("annualized_return") or perf.get("cagr"), is_ratio=True)} <span class="muted">({fmt_pct_plain(perf.get("total_return"), is_ratio=True, digits=0)})</span></td><td>Realized Beta</td><td class="num">{fmt_num(rel_spy.get("beta"), 2)}</td><td>Realized Beta</td><td class="num">{fmt_num(rel_sec.get("beta"), 2)}</td></tr>
@@ -2029,7 +2029,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             qs_html += f'<p class="cap"><b>Risk Basis:</b> Computed over trailing 3 years via {qs_src}. Daily win rate: {fmt_pct_plain(dist.get("win_rate"), is_ratio=True, signed=False)}. [F/T]</p>'
 
     # ══════════════════════════════════════════════════════════════════════════
-    # §7. MULTI-TIMEFRAME TECHNICAL, ICHIMOKU & FRACTAL FRAME
+    # §7. MULTI-TIMEFRAME TECHNICAL, ICHIMOKU & PATTERN-ANNOTATED CANDLESTICKS
     # ══════════════════════════════════════════════════════════════════════════
     price_levels: List[Tuple[str, float]] = []
     if rets.get("hi52"):
@@ -2039,7 +2039,36 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     if tech_snap.get("kijun"):
         price_levels.append(("Kijun-sen", tech_snap["kijun"]))
 
-    ichi_svg = mc.svg_ichimoku_price_rsi_macd(tk_u, bars, levels=price_levels[:3], window=252)
+    # Compute Scenario Data & Pattern Packs FIRST so detected patterns are drawn DIRECTLY ON the candlestick charts!
+    gold_scenario_data = _build_ratio_scenario_dict("Gold (oz)", gold_spot, px_div_gold, st_gold, near_step=100.0, bracket_step=500.0)
+    etf_spot = etf_bars[-1]["close"] if etf_bars else None
+    px_div_etf = (px / etf_spot) if (px and etf_spot and etf_spot > 0) else None
+    etf_scenario_data = _build_ratio_scenario_dict(etf_tk, etf_spot, px_div_etf, st_etf)
+    peer_spot = peer_bars[-1]["close"] if peer_bars else None
+    px_div_peer = (px / peer_spot) if (px and peer_spot and peer_spot > 0) else None
+    peer_scenario_data = _build_ratio_scenario_dict(peer_tk, peer_spot, px_div_peer, st_peer) if peer_tk else None
+
+    tabula_slug = safe_tk.lower()
+    nom_pat_pack = _summarize_tabula_patterns(f"{tk_u} Nominal", bars, px, unit="$")
+    etf_pat_pack = _summarize_tabula_patterns(
+        f"{tk_u} ÷ {etf_tk}",
+        _ratio_pts_to_bars(etf_ratio_pts),
+        px_div_etf,
+        unit="x",
+        bench_scenarios=(etf_scenario_data or {}).get("scenarios"),
+    )
+    gold_pat_pack = _summarize_tabula_patterns(
+        f"{tk_u} ÷ Gold",
+        _ratio_pts_to_bars(gold_ratio_pts),
+        px_div_gold,
+        unit=" oz",
+        bench_scenarios=(gold_scenario_data or {}).get("scenarios"),
+    )
+    nom_pat_card = _render_tabula_pattern_card(nom_pat_pack, tabula_slug, "-weekly", "Open Nominal in Tabula ↗")
+    etf_pat_card = _render_tabula_pattern_card(etf_pat_pack, tabula_slug, "-weekly", "Open in Tabula ↗")
+    gold_pat_card = _render_tabula_pattern_card(gold_pat_pack, tabula_slug, "-gold-monthly", "Open ÷ Gold in Tabula ↗")
+
+    ichi_svg = mc.svg_ichimoku_price_rsi_macd(tk_u, bars, levels=price_levels[:2], window=252, pattern_pack=nom_pat_pack)
 
     # "What Is Marked, and What Each Mark Is Worth" Table
     marks_rows = []
@@ -2067,7 +2096,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         marks_rows.append(("Tabula Signals", esc(", ".join(ta_info["signals"][:5])), "—", esc(ta_info.get("trend") or "Active automated signal")))
 
     marks_html = (
-        '<div class="bm-table-wrap"><table><thead><tr><th>Marked Structure / Indicator</th><th class="num">Level / Reading</th><th class="num">vs. Spot</th><th>Analytical Role [T]</th></tr></thead><tbody>'
+        '<div class="bm-table-wrap"><table class="tbl-marks"><thead><tr><th>Marked Structure / Indicator</th><th class="num">Level / Reading</th><th class="num">vs. Spot</th><th>Analytical Role [T]</th></tr></thead><tbody>'
         + "".join(f'<tr><td>{esc(a)}</td><td class="num">{b}</td><td class="num">{c}</td><td>{d}</td></tr>' for a, b, c, d in marks_rows)
         + '</tbody></table></div>'
     ) if marks_rows else ""
@@ -2086,18 +2115,10 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         div_series.append(("WTI", "var(--azure)", [(b["date"], b["close"]) for b in wti_bars]))
     divergence_svg = mc.svg_indexed_divergence(f"1-Year Indexed Divergence: {tk_u} vs. Gold &amp; {etf_tk if etf_bars else 'WTI'}", div_series)
 
-    # TK / Gold SVG + Dynamic Gold Scenario Implied Nominal Price Matrix (Below-500, Nearest-100, Spot, Above-500)
+    # TK / Gold SVG (with detected Gold-ratio patterns drawn directly onto candlesticks!)
     gold_floor = st_gold.get("ratio_min")
     gold_trig = st_gold.get("ratio_max")
-    gold_ratio_svg = mc.svg_ratio_panel(f"{tk_u} ÷ Gold Ratio (oz per share)", gold_ratio_pts, " oz", floor_val=gold_floor, trigger_val=gold_trig, log_scale=True, ohlc_bars=gold_ratio_ohlc)
-
-    gold_scenario_data = _build_ratio_scenario_dict("Gold (oz)", gold_spot, px_div_gold, st_gold, near_step=100.0, bracket_step=500.0)
-    etf_spot = etf_bars[-1]["close"] if etf_bars else None
-    px_div_etf = (px / etf_spot) if (px and etf_spot and etf_spot > 0) else None
-    etf_scenario_data = _build_ratio_scenario_dict(etf_tk, etf_spot, px_div_etf, st_etf)
-    peer_spot = peer_bars[-1]["close"] if peer_bars else None
-    px_div_peer = (px / peer_spot) if (px and peer_spot and peer_spot > 0) else None
-    peer_scenario_data = _build_ratio_scenario_dict(peer_tk, peer_spot, px_div_peer, st_peer) if peer_tk else None
+    gold_ratio_svg = mc.svg_ratio_panel(f"{tk_u} ÷ Gold Ratio (oz per share)", gold_ratio_pts, " oz", floor_val=gold_floor, trigger_val=gold_trig, log_scale=True, ohlc_bars=gold_ratio_ohlc, pattern_pack=gold_pat_pack)
 
     def _render_scenario_matrix_html(title: str, sym_label: str, unit_suffix: str, sc_data: Optional[Dict[str, Any]], note: str) -> str:
         if not sc_data:
@@ -2128,7 +2149,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             trs.append(f'<tr{cls}><td>{esc(r["boundary"])}</td><td class="num">{r_fmt}</td>{cells}</tr>')
         return (
             f'<h3>{esc(title)}</h3>'
-            f'<div class="bm-table-wrap"><table><thead><tr><th>Ratio Boundary</th><th class="num">{esc(tk_u)}/{esc(sym_label)}</th>{hdrs}</tr></thead>'
+            f'<div class="bm-table-wrap"><table class="tbl-matrix"><thead><tr><th>Ratio Boundary</th><th class="num">{esc(tk_u)}/{esc(sym_label)}</th>{hdrs}</tr></thead>'
             f'<tbody>{"".join(trs)}</tbody></table></div>'
             f'<p class="cap">{note}</p>'
         )
@@ -2147,30 +2168,9 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         etf_scenario_data,
         f"<b>Reading the Matrix:</b> Translates {esc(tk_u)} ÷ {esc(etf_tk)} ratio boundaries into implied nominal share prices across clean {esc(etf_tk)} price levels below, near, and above spot.",
     )
-    etf_ratio_svg = mc.svg_ratio_panel(f"{tk_u} ÷ {etf_tk} Sector Relative Ratio", etf_ratio_pts, "x", floor_val=st_etf.get("ratio_min"), trigger_val=st_etf.get("ratio_max"), log_scale=True, ohlc_bars=etf_ratio_ohlc) if len(etf_ratio_pts) >= 20 else ""
+    etf_ratio_svg = mc.svg_ratio_panel(f"{tk_u} ÷ {etf_tk} Sector Relative Ratio", etf_ratio_pts, "x", floor_val=st_etf.get("ratio_min"), trigger_val=st_etf.get("ratio_max"), log_scale=True, ohlc_bars=etf_ratio_ohlc, pattern_pack=etf_pat_pack) if len(etf_ratio_pts) >= 20 else ""
     peer_ratio_svg = mc.svg_ratio_panel(f"Primary Peer Pair: {tk_u} ÷ {peer_tk}", peer_ratio_pts, "x", floor_val=st_peer.get("ratio_min"), trigger_val=st_peer.get("ratio_max"), log_scale=True, ohlc_bars=peer_ratio_ohlc) if (peer_tk and len(peer_ratio_pts) >= 20) else ""
     silver_ratio_svg = mc.svg_ratio_panel(f"{tk_u} ÷ Silver Ratio (oz per share — Real Refining Value Lens)", silver_ratio_pts, " oz", log_scale=True, ohlc_bars=silver_ratio_ohlc) if (sub.get("key") == "refining" and len(silver_ratio_pts) >= 20) else ""
-
-    # Tabula Mercatuum Pattern & Measured Projection Packs (Nominal, ETF Ratio, Gold Ratio!)
-    tabula_slug = safe_tk.lower()
-    nom_pat_pack = _summarize_tabula_patterns(f"{tk_u} Nominal", bars, px, unit="$")
-    etf_pat_pack = _summarize_tabula_patterns(
-        f"{tk_u} ÷ {etf_tk}",
-        _ratio_pts_to_bars(etf_ratio_pts),
-        px_div_etf,
-        unit="x",
-        bench_scenarios=(etf_scenario_data or {}).get("scenarios"),
-    )
-    gold_pat_pack = _summarize_tabula_patterns(
-        f"{tk_u} ÷ Gold",
-        _ratio_pts_to_bars(gold_ratio_pts),
-        px_div_gold,
-        unit=" oz",
-        bench_scenarios=(gold_scenario_data or {}).get("scenarios"),
-    )
-    nom_pat_card = _render_tabula_pattern_card(nom_pat_pack, tabula_slug, "-weekly", "Open Nominal in Tabula ↗")
-    etf_pat_card = _render_tabula_pattern_card(etf_pat_pack, tabula_slug, "-weekly", "Open in Tabula ↗")
-    gold_pat_card = _render_tabula_pattern_card(gold_pat_pack, tabula_slug, "-gold-monthly", "Open ÷ Gold in Tabula ↗")
 
     # Secondary ratio charts (all rendered as Weekly OHLC Candlesticks!)
     secondary_ratio_svgs = []
@@ -2210,7 +2210,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         )
     bench_stats_html = (
         '<h3>1-Year Cross-Asset Correlation, Divergence &amp; Ratio Dispersion</h3>'
-        '<div class="bm-table-wrap"><table><thead><tr><th>Benchmark</th><th class="num">Daily Corr.</th><th class="num">Stock 1Y</th><th class="num">Bench 1Y</th><th class="num">Ratio Chg</th><th class="num">Ratio CV</th></tr></thead>'
+        '<div class="bm-table-wrap"><table class="tbl-matrix"><thead><tr><th>Benchmark</th><th class="num">Daily Corr.</th><th class="num">Stock 1Y</th><th class="num">Bench 1Y</th><th class="num">Ratio Chg</th><th class="num">Ratio CV</th></tr></thead>'
         f'<tbody>{"".join(bench_stat_rows)}</tbody></table></div>'
     ) if bench_stat_rows else ""
 
@@ -2278,7 +2278,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             f'<td class="num">{fmt_pct(med_div, signed=False)}</td></tr>'
         )
         peer_html = (
-            '<div class="bm-table-wrap"><table><thead><tr>'
+            '<div class="bm-table-wrap"><table class="tbl-wide"><thead><tr>'
             '<th>Peer</th><th class="num">Price</th><th class="num">Mkt Cap</th><th class="num">P/E</th><th class="num">Fwd P/E</th>'
             '<th class="num">EV/EBITDA</th><th class="num">P/B</th><th class="num">Op Mgn</th><th class="num">ROE</th><th class="num">Div Yld</th>'
             f'</tr></thead><tbody>{"".join(p_rows)}</tbody></table></div>'
@@ -2300,7 +2300,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             )
         earn_rows_html = (
             '<h3>Quarterly Earnings Estimate vs. Actual Surprise Record</h3>'
-            '<div class="bm-table-wrap"><table><thead><tr><th>Report Date</th><th class="num">EPS Est.</th><th class="num">EPS Actual</th><th class="num">Surprise</th><th>Date Basis</th></tr></thead>'
+            '<div class="bm-table-wrap"><table class="tbl-matrix"><thead><tr><th>Report Date</th><th class="num">EPS Est.</th><th class="num">EPS Actual</th><th class="num">Surprise</th><th>Date Basis</th></tr></thead>'
             f'<tbody>{"".join(rows_e)}</tbody></table></div>'
         )
 
@@ -2369,7 +2369,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
                 f'<td>{ttl}</td><td>{esc(it["src"])} <span class="tk">{esc(it["tag"])}</span></td></tr>'
             )
         chron_html = (
-            '<div class="bm-table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Event / Filing</th><th>Source</th></tr></thead>'
+            '<div class="bm-table-wrap"><table class="tbl-chron"><thead><tr><th>Date</th><th>Category</th><th>Event / Filing</th><th>Source</th></tr></thead>'
             f'<tbody>{"".join(c_rows)}</tbody></table></div>'
         )
     else:
@@ -2920,15 +2920,80 @@ a:hover{{text-decoration-color:var(--red)}}
 .raw-drawer[open] summary{{margin-bottom:.55rem}}
 .pattern-card{{margin:.7rem 0 .9rem;padding:.65rem .85rem;background:var(--surface);border:1px solid var(--hair);border-left:3px solid var(--azure)}}
 .pattern-card-head{{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:500 .88rem/1.25 "IM FELL English SC",serif;color:var(--red);margin-bottom:.38rem}}
-.bm-table-wrap{{width:100%;overflow-x:auto}}
-table{{width:100%;border-collapse:collapse;margin:.6rem 0 .4rem;font-size:.88rem;line-height:1.38;font-variant-numeric:tabular-nums lining-nums}}
-thead th{{font:400 .78rem/1.24 "IM FELL English SC",serif;text-align:left;vertical-align:bottom;border-top:1.3px solid var(--ink);border-bottom:.7px solid var(--ink);padding:6px 6px;letter-spacing:.03em}}
-td{{padding:5.5px 6px;vertical-align:top;border-bottom:.45px solid var(--hair)}}
-td:first-child{{color:var(--red)}}
+.bm-table-wrap{{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.55rem 0 .45rem}}
+table{{width:100%;border-collapse:collapse;margin:0;font-size:.86rem;line-height:1.42;font-variant-numeric:tabular-nums lining-nums;table-layout:auto}}
+thead th{{font:500 .76rem/1.26 "IM FELL English SC",serif;text-align:left;vertical-align:bottom;border-top:1.4px solid var(--ink);border-bottom:.8px solid var(--ink);padding:8px 10px;letter-spacing:.035em;background:var(--surface);white-space:normal}}
+td{{padding:7.5px 10px;vertical-align:top;border-bottom:.5px solid var(--hair);text-align:left;hyphens:none;overflow-wrap:break-word}}
+tbody tr:nth-child(even) td{{background:rgba(156,144,119,.06)}}
+td:first-child{{color:var(--red);font-weight:500}}
 th.num,td.num{{text-align:right;white-space:nowrap}}
-tbody tr:last-child td{{border-bottom:1.3px solid var(--ink)}}
-tr.subject-row td{{background:var(--tint);font-weight:600}}
-tr.median-row td{{border-top:1px solid var(--ink);color:var(--soft)}}
+tbody tr:last-child td{{border-bottom:1.4px solid var(--ink)}}
+tr.subject-row td{{background:var(--tint) !important;font-weight:600}}
+tr.median-row td{{border-top:1px solid var(--ink);color:var(--soft);background:rgba(156,144,119,.10) !important}}
+
+/* Balanced Semantic Table Column Proportions — eliminates scrunched & stretched columns */
+table.tbl-audit{{table-layout:fixed}}
+table.tbl-audit th:nth-child(1),table.tbl-audit td:nth-child(1){{width:22%}}
+table.tbl-audit th:nth-child(2),table.tbl-audit td:nth-child(2){{width:15%;white-space:nowrap}}
+table.tbl-audit th:nth-child(3),table.tbl-audit td:nth-child(3){{width:63%}}
+
+table.tbl-kv{{table-layout:fixed}}
+table.tbl-kv th:nth-child(1),table.tbl-kv td:nth-child(1){{width:20%}}
+table.tbl-kv th:nth-child(2),table.tbl-kv td:nth-child(2){{width:30%}}
+table.tbl-kv th:nth-child(3),table.tbl-kv td:nth-child(3){{width:24%}}
+table.tbl-kv th:nth-child(4),table.tbl-kv td:nth-child(4){{width:26%}}
+
+table.tbl-patterns{{table-layout:fixed;min-width:680px}}
+table.tbl-patterns th:nth-child(1),table.tbl-patterns td:nth-child(1){{width:19%}}
+table.tbl-patterns th:nth-child(2),table.tbl-patterns td:nth-child(2){{width:33%}}
+table.tbl-patterns th:nth-child(3),table.tbl-patterns td:nth-child(3){{width:15%;white-space:normal}}
+table.tbl-patterns th:nth-child(4),table.tbl-patterns td:nth-child(4){{width:20%;white-space:normal}}
+table.tbl-patterns th:nth-child(5),table.tbl-patterns td:nth-child(5){{width:13%;white-space:normal}}
+
+table.tbl-marks{{table-layout:fixed;min-width:620px}}
+table.tbl-marks th:nth-child(1),table.tbl-marks td:nth-child(1){{width:23%}}
+table.tbl-marks th:nth-child(2),table.tbl-marks td:nth-child(2){{width:22%;white-space:normal}}
+table.tbl-marks th:nth-child(3),table.tbl-marks td:nth-child(3){{width:13%}}
+table.tbl-marks th:nth-child(4),table.tbl-marks td:nth-child(4){{width:42%}}
+
+table.tbl-piotroski{{table-layout:fixed}}
+table.tbl-piotroski th:nth-child(1),table.tbl-piotroski td:nth-child(1){{width:39%}}
+table.tbl-piotroski th:nth-child(2),table.tbl-piotroski td:nth-child(2){{width:11%}}
+table.tbl-piotroski th:nth-child(3),table.tbl-piotroski td:nth-child(3){{width:39%}}
+table.tbl-piotroski th:nth-child(4),table.tbl-piotroski td:nth-child(4){{width:11%}}
+
+table.tbl-qs{{table-layout:fixed;min-width:660px}}
+table.tbl-qs th:nth-child(1),table.tbl-qs td:nth-child(1){{width:22%}}
+table.tbl-qs th:nth-child(2),table.tbl-qs td:nth-child(2){{width:14%;white-space:normal}}
+table.tbl-qs th:nth-child(3),table.tbl-qs td:nth-child(3){{width:19%}}
+table.tbl-qs th:nth-child(4),table.tbl-qs td:nth-child(4){{width:13%}}
+table.tbl-qs th:nth-child(5),table.tbl-qs td:nth-child(5){{width:19%}}
+table.tbl-qs th:nth-child(6),table.tbl-qs td:nth-child(6){{width:13%}}
+
+table.tbl-refs{{table-layout:fixed;min-width:560px}}
+table.tbl-refs th:nth-child(1),table.tbl-refs td:nth-child(1){{width:7%}}
+table.tbl-refs th:nth-child(2),table.tbl-refs td:nth-child(2){{width:13%;white-space:nowrap}}
+table.tbl-refs th:nth-child(3),table.tbl-refs td:nth-child(3){{width:62%}}
+table.tbl-refs th:nth-child(4),table.tbl-refs td:nth-child(4){{width:18%}}
+
+table.tbl-chron{{table-layout:fixed;min-width:600px}}
+table.tbl-chron th:nth-child(1),table.tbl-chron td:nth-child(1){{width:13%;white-space:nowrap}}
+table.tbl-chron th:nth-child(2),table.tbl-chron td:nth-child(2){{width:16%}}
+table.tbl-chron th:nth-child(3),table.tbl-chron td:nth-child(3){{width:53%}}
+table.tbl-chron th:nth-child(4),table.tbl-chron td:nth-child(4){{width:18%}}
+
+table.tbl-ratios{{table-layout:fixed}}
+table.tbl-ratios th:nth-child(1),table.tbl-ratios td:nth-child(1){{width:28%}}
+table.tbl-ratios th:nth-child(2),table.tbl-ratios td:nth-child(2){{width:72%}}
+
+table.tbl-matrix{{min-width:560px}}
+table.tbl-matrix td:first-child,table.tbl-fin td:first-child{{min-width:170px}}
+table.tbl-fin{{min-width:640px}}
+table.tbl-ret{{table-layout:fixed;min-width:620px}}
+table.tbl-ret th,table.tbl-ret td{{text-align:right;white-space:nowrap;padding:7px 8px}}
+table.tbl-ret th:last-child,table.tbl-ret td:last-child{{width:19%}}
+table.tbl-wide{{min-width:920px;font-size:.82rem}}
+table.tbl-wide th,table.tbl-wide td{{padding:6.5px 8px}}
 .pos{{color:var(--up);font-weight:600}}.neg{{color:var(--down);font-weight:600}}
 .muted{{color:var(--soft);font-size:.82rem}}
 .tk{{display:inline-block;font:400 .76rem/1.2 "IM FELL English SC",serif;color:var(--red);letter-spacing:.04em;margin-left:3px}}
@@ -3009,7 +3074,7 @@ code{{font-size:.84rem}}
 
   <h2>II. Corporate Profile, Revenue Footprint &amp; 2024–2026 Operational Projects<em>Operating assets, reporting structure, 2024–2026 SEC project execution, and direct corporate website disclosures.</em></h2>
   <p class="lead">{esc(description or f"{company_name} ({tk_u}) operates in {sub['label']}.")}</p>
-  <div class="bm-table-wrap"><table>
+  <div class="bm-table-wrap"><table class="tbl-kv">
     <thead><tr><th>Attribute</th><th>Detail</th><th>Market Structure</th><th>Detail</th></tr></thead>
     <tbody>
       <tr><td>Headquarters</td><td>{esc(', '.join(x for x in [profile.get('city'), profile.get('country')] if x) or '—')}</td><td>Shares Outstanding / Float</td><td>{fmt_shares(info.get('shares_outstanding'))} / {fmt_shares(info.get('float_shares'))}</td></tr>
@@ -3034,7 +3099,7 @@ code{{font-size:.84rem}}
   {news_synth["macro_defl_intel_html"]}
 
   <h2>V. Unified Technical Analysis — Nominal Candlesticks, Patterns &amp; Hard-Asset / Sector / Peer Ratios<em>All nominal candlestick structure, Ichimoku/RSI/MACD, classical &amp; Tri-Peak candlestick patterns, and log-scaled weekly ratio candlesticks consolidated in one section.</em></h2>
-  <div class="bm-table-wrap"><table>
+  <div class="bm-table-wrap"><table class="tbl-ret">
     <thead><tr><th>1D</th><th class="num">1W</th><th class="num">1M</th><th class="num">3M</th><th class="num">YTD</th><th class="num">1Y Nom.</th><th class="num">1Y Real (CPI)</th><th class="num">5Y Nom.</th><th class="num">52W Range</th></tr></thead>
     <tbody><tr>
       <td>{fmt_pct(rets.get("1d") if rets.get("1d") is not None else chg_1d)}</td>
@@ -3087,7 +3152,7 @@ code{{font-size:.84rem}}
     <ul class="clean">{"".join(f'<li>{x}</li>' for x in break_items)}</ul>
   </div>
   <h3>Ratios Worth Running Next (Ordered by Analytical ROI)</h3>
-  <div class="bm-table-wrap"><table>
+  <div class="bm-table-wrap"><table class="tbl-ratios">
     <thead><tr><th>Ratio</th><th>What It Isolates</th></tr></thead>
     <tbody>{next_ratios_rows}</tbody>
   </table></div>
