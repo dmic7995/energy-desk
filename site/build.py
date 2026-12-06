@@ -30,6 +30,7 @@ PUBLIC_DATA_ALLOWLIST = [
     "data/recon/recon.json",
     "data/recon/cashflow.json",
     "data/undercovered/history.json",
+    "data/mining_expansion_plan.json",
     "data/runs/task-runs.jsonl",
 ]
 
@@ -41,6 +42,7 @@ PUBLIC_DIR_ALLOWLIST = [
     "data/briefs/charts",
     "data/briefs/data",
     "data/briefs/corp_intel",
+    "data/briefs/quarterly",
 ]
 
 

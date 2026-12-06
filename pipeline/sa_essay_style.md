@@ -40,8 +40,8 @@ Analyze the latest quarterly earnings release (`quarterly_financials[0]` vs. pri
 
 {{CHART:DEFLATOR}}
 
-[Paragraph 2 — Quarterly Earnings in Nominal vs. Inflation-Adjusted Bases]
-Interpret the Nominal vs. Real Revenue (`ppi_series`) and Nominal vs. Real EPS (`CPIAUCSL`) trend charts shown above rather than reciting walls of raw numbers (noting that all raw quarterly & annual nominal/real figures with live dual-base Excel formulas live in the accompanying `<SAFE_TK>_PPI_Reconciliation.xlsx` workbook): highlight exact ordinal rank shifts (`nominal #X -> real #Y`), CV volatility compression, whether earnings strength is real or price-level illusion, an explicit honest deflator-fit caveat for this specific business, and any 2020 artifact zone.
+[Paragraph 2 — Quarterly Revenue & Cash Flows (Q1 2018+) in Nominal vs. Inflation-Adjusted Bases]
+First state clearly WHICH exact deflator was chosen (`ppi_series`, native BLS NAICS/WPU or custom weighted composite `deflator_components`), WHY it matches what the company sells (`deflator_rationale`), and the pre-application check against its quarterly cash-flow basis (`cash_flow_basis_check`). Then interpret the Q1 2018+ Nominal vs. Real Revenue (`ppi_series`), Nominal vs. Real Operating Cash Flow (OCF under both `ppi_series` and `CPIAUCSL`), and Nominal vs. Real EPS (`CPIAUCSL`) trend charts shown above rather than reciting walls of raw numbers (pointing to `<SAFE_TK>_PPI_Reconciliation.xlsx` for the full raw Q1 2018+ live-formula schedules): highlight ordinal rank shifts, CV volatility compression on both Revenue and OCF, whether cash-flow strength is real or price-level illusion, any honest deflator-fit caveat, and any 2020 artifact zone.
 
 ## Technical Analysis
 

@@ -71,8 +71,10 @@ jobs:
       - name: Synthesize Mercatuum pattern charts
         run: |
           python pipeline/pattern_charts.py --tickers "${{ steps.resolve.outputs.ticker }}" || true
-      - name: Extract 2024-2026 SEC project context, corporate site/Nuntii intel, Tabula sync & render Mensura dossier + PPI workbook
+      - name: Extract Q1 2018+ quarterly history, 2024-2026 SEC project context, corporate site/Nuntii intel, Tabula sync & render Mensura dossier + PPI workbook
         run: |
+          python pipeline/fincept_macro.py --refresh || true
+          python pipeline/quarterly_history_2018.py --tickers "${{ steps.resolve.outputs.ticker }}" || true
           python pipeline/sec_project_context.py --tickers "${{ steps.resolve.outputs.ticker }}" || true
           python pipeline/corp_website_intel.py --tickers "${{ steps.resolve.outputs.ticker }}" || true
           python pipeline/render_mensura_brief.py --tickers "${{ steps.resolve.outputs.ticker }}"

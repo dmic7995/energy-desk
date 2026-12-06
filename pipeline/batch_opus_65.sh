@@ -19,7 +19,7 @@ BATCHES=(
   "TTI NBR CNX BKV"
   "TK TBN TGS ESOA"
   "VTOL INVX REX HMH"
-  "ANNA XPRO PNRG LODE"
+  "ANNA XPRO PNRG"
   "VLERF SGY:CA GEI:CA SOIL:CA"
   "RGSI:CA TWMIF PCCYF JRNGF"
 )
@@ -52,7 +52,8 @@ for BATCH in "${BATCHES[@]}"; do
     echo "  -> Reusing fresh Fincept data (<36h old) for: $BATCH" | tee -a "$LOG"
   fi
 
-  # 1b. Extract 2024-2026 operational project milestones from SEC 10-K/10-Q/8-K filings & corporate website / Nuntii intel
+  # 1b. Extract Q1 2018+ quarterly history, 2024-2026 SEC project milestones & corporate website / Nuntii intel
+  "$PY" pipeline/quarterly_history_2018.py --tickers $BATCH 2>&1 | tee -a "$LOG" || true
   "$PY" pipeline/sec_project_context.py --tickers $BATCH 2>&1 | tee -a "$LOG" || true
   "$PY" pipeline/corp_website_intel.py --tickers $BATCH 2>&1 | tee -a "$LOG" || true
 

@@ -1,0 +1,22 @@
+{
+  "plan_version": "1.0",
+  "status": "deferred_for_future_expansion",
+  "policy": "Energy Desk currently covers Energy stocks exclusively (36 active Energy briefs). Mining, precious metals, and non-energy materials stocks are queued here for a dedicated future Mining expansion phase with mining-specific NAICS PPI deflators.",
+  "deferred_tickers": [
+    {
+      "ticker": "LODE",
+      "name": "Comstock Inc.",
+      "sector": "Basic Materials",
+      "industry": "Other Precious Metals & Mining",
+      "reason": "Primarily Nevada precious metals mining (Lucerne & Spring Valley projects), metals recycling, and early-stage lignocellulosic biomass R&D rather than an operating hydrocarbon/energy producer.",
+      "planned_deflator": "CUSTOM_PRECIOUS_MINING (PCU212221212221 Gold Ore + PCU212222212222 Silver Ore)"
+    }
+  ],
+  "planned_mining_deflators": {
+    "gold_miners": "PCU212221212221 (PPI: Gold Ore Mining)",
+    "silver_miners": "PCU212222212222 (PPI: Silver Ore Mining)",
+    "copper_base_metals": "PCU212230212230 (PPI: Copper, Nickel, Lead, and Zinc Mining)",
+    "uranium_nuclear_fuel": "WPU0543 / UxC U3O8 Spot Index (custom composite)",
+    "lithium_battery_minerals": "PCU325180325180 (Other Basic Inorganic Chemicals) + Spot Lithium Carbonate proxy"
+  }
+}

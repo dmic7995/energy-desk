@@ -42,6 +42,7 @@ from pipeline.fincept_valuation import (
     build_valuation_bundle,
     classify_subsector,
     compute_dual_deflator_audit,
+    is_mining_or_non_energy,
 )
 try:
     from pipeline.build_ppi_workbook import build_ppi_workbook
@@ -867,10 +868,13 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     exchange = str(events.get("full_exchange_name") or profile.get("exchange") or info.get("exchange") or "")
     description = str(profile.get("description") or info.get("description") or "")
 
-    sub = fincept.get("subsector") if isinstance(fincept.get("subsector"), dict) else classify_subsector(tk_u, industry, description)
-    ppi_sid = sub.get("ppi_series") or "PCU21112111"
-    ppi_monthly = (macro_series.get(ppi_sid) or {}).get("monthly") or {}
-    ext_ppi_monthly = (macro_series.get("PCU21112111") or {}).get("monthly") or {}
+    sub = classify_subsector(tk_u, industry, description)
+    ppi_sid = sub.get("ppi_series") or "WPU0561"
+    ppi_meta = macro_series.get(ppi_sid) or {}
+    ppi_monthly = ppi_meta.get("monthly") or {}
+    ext_ppi_monthly = (macro_series.get("WPU0561") or macro_series.get("PCU21112111") or {}).get("monthly") or {}
+    q_hist_doc = load_json_safe(REPO_ROOT / "data" / "briefs" / "quarterly" / f"{safe_tk}.json", {})
+    q_hist_rows = q_hist_doc.get("quarterly") if isinstance(q_hist_doc, dict) else []
 
     # 2. Load daily bars (Stock, Gold, Silver, WTI, Brent, NG, Sector ETF, Primary Peer)
     bars_dir = REPO_ROOT / "data" / "bars"
@@ -927,7 +931,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     graham = val_bundle["graham_number"]
     graham_vs_px = val_bundle["graham_vs_price_pct"]
 
-    # Dual-deflator real financial audit
+    # Dual-deflator real financial & cash-flow audit (Q1 2018+ standalone quarterly history)
     defl_audit = compute_dual_deflator_audit(
         financials,
         sec_xbrl.get("quarterly") or [],
@@ -935,6 +939,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         cpi_map,
         ext_ppi_monthly,
         sub.get("key", "oil_ep"),
+        quarterly_history=q_hist_rows,
     )
 
     # Hard-asset & pair ratios
@@ -1330,65 +1335,106 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     defl_html = ""
     defl_svg = ""
     defl_lines_svg = ""
+    defl_ocf_svg = ""
     defl_eps_svg = ""
     wb_rel_href = f"../../workbooks/xlsx/{safe_tk}_PPI_Reconciliation.xlsx"
     if defl_audit.get("ok") and defl_audit.get("quarterly"):
         q_all = defl_audit["quarterly"]
-        q_rows = q_all[-12:]
+        q_rows = q_all
         base_ppi_q = dstats.get("base_ppi_q") or "Latest"
         base_cpi_q = dstats.get("base_cpi_q") or "Latest"
         is_ref = sub.get("key") == "refining"
         crack_th = '<th class="num">Crack Proxy</th>' if is_ref else ""
 
+        comp_list = ppi_meta.get("components") or []
+        comp_html = ""
+        if comp_list:
+            comp_bits = [
+                f'<code>{esc(c["series"])}</code> ({int(round(c["weight"]*100))}% — {esc(c["label"])})'
+                if c.get("window") is None
+                else f'<code>{esc(c["series"])}</code> [{esc(c["window"])}] ({esc(c["label"])})'
+                for c in comp_list
+            ]
+            comp_html = f'<br><strong>Custom / Spliced Construction:</strong> {" + ".join(comp_bits)} (normalized to 2018-01 = 100 before blending).'
+        cov_span = q_hist_doc.get("coverage_note") or f"{q_all[0]['qkey']}–{q_all[-1]['qkey']} ({len(q_all)} quarters)"
+        defl_audit_card = (
+            f'<div class="optio">'
+            f'<h3>Business-Model Deflator Selection &amp; Cash-Flow Basis Audit — {esc(tk_u)}</h3>'
+            f'<p><strong>Deflator Applied:</strong> <code>{esc(ppi_sid)}</code> — {esc(sub.get("ppi_name"))} '
+            f'<span class="tk">[{esc(sub.get("deflator_type") or "BLS PPI")}]</span>{comp_html}</p>'
+            f'<p><strong>Why This Deflator Fits {esc(company_name)}:</strong> {esc(sub.get("deflator_rationale") or "")}</p>'
+            f'<p><strong>Quarterly Cash-Flow Basis Check (Before Applying to OCF &amp; FCF):</strong> {esc(sub.get("cash_flow_basis_check") or "")}</p>'
+            f'<p class="cap"><strong>Quarterly Data Window:</strong> {esc(cov_span)} · '
+            f'Revenue quarters: <strong>{dstats.get("n_ranked", 0)}</strong> · '
+            f'Operating Cash Flow (OCF) quarters: <strong>{dstats.get("n_ocf_ranked", 0)}</strong> · '
+            f'Free Cash Flow (FCF) quarters: <strong>{dstats.get("n_fcf_valid", 0)}</strong> · BLS vintage {esc(macro_vintage)}.</p>'
+            f'</div>'
+        )
+
         t_qrows = []
         for r in reversed(q_rows):
             flag_20 = ' <span class="badge-warn">2020</span>' if r.get("is_2020_artifact") else ""
             rk_txt = f"#{r['nom_rev_rank']} → #{r['real_rev_rank']}" if (r.get("nom_rev_rank") and r.get("real_rev_rank")) else "—"
-            var_txt = "—"
-            if r.get("rev_var_pct") is not None:
-                var_txt = f"{r['rev_var_pct']:+.1f}%"
             crack_td = f'<td class="num">{fmt_num(r.get("crack_proxy"), 3)}</td>' if is_ref else ""
             t_qrows.append(
                 f'<tr><td>{esc(r["qkey"])}{flag_20}</td>'
                 f'<td class="num">{fmt_big_usd(r.get("rev_best"))}</td>'
-                f'<td class="num">{fmt_num(r.get("ppi_idx"), 1)}</td>'
                 f'<td class="num"><strong>{fmt_big_usd(r.get("real_rev"))}</strong></td>'
                 f'<td class="num">{rk_txt}</td>'
-                f'<td class="num">{fmt_money(r.get("eps_best"))}</td>'
-                f'<td class="num">{fmt_num(r.get("cpi_idx"), 1)}</td>'
-                f'<td class="num"><strong>{fmt_money(r.get("real_eps_cpi"))}</strong></td>'
+                f'<td class="num">{fmt_big_usd(r.get("ocf_best"))}</td>'
+                f'<td class="num"><strong>{fmt_big_usd(r.get("real_ocf_ppi"))}</strong></td>'
+                f'<td class="num">{fmt_big_usd(r.get("real_ocf_cpi"))}</td>'
+                f'<td class="num">{fmt_big_usd(r.get("fcf_best"))}</td>'
+                f'<td class="num"><strong>{fmt_big_usd(r.get("real_fcf_ppi"))}</strong></td>'
+                f'<td class="num">{fmt_money(r.get("real_eps_cpi"))}</td>'
                 f'{crack_td}'
-                f'<td><span class="muted">{esc(r.get("rev_source", "—"))}{f" ({var_txt})" if var_txt != "—" else ""}</span></td></tr>'
+                f'<td><span class="muted">{esc(r.get("ocf_source") or r.get("rev_source", "—"))}</span></td></tr>'
             )
 
-        cv_box = ""
+        cv_parts = []
         if dstats.get("cv_ratio") and dstats.get("cv_nominal") is not None and dstats.get("cv_real") is not None:
             mm_nom = f' (max/min {dstats["nom_max_min"]:.2f}×)' if dstats.get("nom_max_min") is not None else ""
             mm_real = f' (max/min {dstats["real_max_min"]:.2f}×)' if dstats.get("real_max_min") is not None else ""
-            cv_box = (
-                f'<div class="exemplum"><strong>Volatility Compression Audit (Window = {dstats["n_ranked"]} Quarters):</strong> '
-                f'Nominal revenue CV = <strong>{dstats["cv_nominal"]:.3f}</strong>{mm_nom} vs. '
-                f'PPI-deflated real revenue CV = <strong>{dstats["cv_real"]:.3f}</strong>{mm_real} — '
-                f'deflation removes <strong>{dstats["cv_ratio"]:.2f}×</strong> of apparent top-line swing, isolating underlying physical volume/throughput from commodity price noise.</div>'
+            cv_parts.append(
+                f'<strong>Revenue Volatility Compression ({dstats["n_ranked"]} Qtrs, {q_all[0]["qkey"]}–{q_all[-1]["qkey"]}):</strong> '
+                f'Nominal Rev CV = <strong>{dstats["cv_nominal"]:.3f}</strong>{mm_nom} vs. '
+                f'<code>{esc(ppi_sid)}</code>-deflated Real Rev CV = <strong>{dstats["cv_real"]:.3f}</strong>{mm_real} '
+                f'(<strong>{dstats["cv_ratio"]:.2f}×</strong> compression).'
             )
+        if dstats.get("ocf_cv_ratio_ppi") and dstats.get("ocf_cv_nominal") is not None and dstats.get("ocf_cv_real_ppi") is not None:
+            cv_parts.append(
+                f'<strong>Operating Cash Flow Compression ({dstats["n_ocf_ranked"]} Qtrs):</strong> '
+                f'Nominal OCF CV = <strong>{dstats["ocf_cv_nominal"]:.3f}</strong> vs. '
+                f'Real OCF (<code>{esc(ppi_sid)}</code>) CV = <strong>{dstats["ocf_cv_real_ppi"]:.3f}</strong> '
+                f'(<strong>{dstats["ocf_cv_ratio_ppi"]:.2f}×</strong> compression; avg real OCF = <strong>{fmt_big_usd(dstats.get("ocf_mean_real_ppi"))}</strong>/qtr).'
+            )
+        cv_box = f'<div class="exemplum">{"<br>".join(cv_parts)}</div>' if cv_parts else ""
 
         defl_lines_svg = mc.svg_nominal_vs_real_lines(
-            f"{tk_u} Quarterly Revenue: Nominal vs. {ppi_sid}-Deflated Real ({base_ppi_q} $)",
+            f"{tk_u} Quarterly Revenue ({q_all[0]['qkey']}–{q_all[-1]['qkey']}): Nominal vs. {ppi_sid}-Deflated Real ({base_ppi_q} $)",
             q_all,
             "rev_best",
             "real_rev",
             fmt_big_usd,
             real_label=f"Real ({ppi_sid})",
         )
+        defl_ocf_svg = mc.svg_nominal_vs_real_lines(
+            f"{tk_u} Quarterly Operating Cash Flow ({q_all[0]['qkey']}–{q_all[-1]['qkey']}): Nominal vs. {ppi_sid}-Deflated Real ({base_ppi_q} $)",
+            q_all,
+            "ocf_best",
+            "real_ocf_ppi",
+            fmt_big_usd,
+            real_label=f"Real OCF ({ppi_sid})",
+        )
         defl_eps_svg = mc.svg_nominal_vs_real_lines(
-            f"{tk_u} Quarterly Diluted EPS: Nominal vs. CPIAUCSL-Deflated Real ({base_cpi_q} $)",
+            f"{tk_u} Quarterly Diluted EPS ({q_all[0]['qkey']}–{q_all[-1]['qkey']}): Nominal vs. CPIAUCSL-Deflated Real ({base_cpi_q} $)",
             q_all,
             "eps_best",
             "real_eps_cpi",
             fmt_money,
-            real_label="Real (CPI)",
+            real_label="Real EPS (CPI)",
         )
-        defl_svg = defl_lines_svg + defl_eps_svg
+        defl_svg = defl_audit_card + defl_lines_svg + defl_ocf_svg + defl_eps_svg
 
         # Annual rollup
         ann_rows = defl_audit.get("annual") or []
@@ -1411,29 +1457,30 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             ann_html = (
                 f'<h3>Annual Dual-Deflator Rollup (Constant FY{esc(base_ay)} Dollars)</h3>'
                 f'<div class="bm-table-wrap"><table><thead><tr>'
-                f'<th>Fiscal Year</th><th class="num">Nom. Rev</th><th class="num">PPI Avg</th><th class="num">Real Rev ({esc(base_ay)}$)</th>'
+                f'<th>Fiscal Year</th><th class="num">Nom. Rev</th><th class="num">Defl. Avg</th><th class="num">Real Rev ({esc(base_ay)}$)</th>'
                 f'<th class="num">Nom. EPS</th><th class="num">CPI Avg</th><th class="num">Real EPS ({esc(base_ay)}$)</th>{crack_th}'
                 f'</tr></thead><tbody>{"".join(a_trs)}</tbody></table></div>'
             )
 
         raw_defl_tables = (
             f'<div class="bm-table-wrap"><table><thead><tr>'
-            f'<th>Qtr</th><th class="num">Nom. Rev</th><th class="num">PPI ({esc(base_ppi_q)}=100)</th><th class="num">Real Rev</th>'
-            f'<th class="num">Rank (Nom→Real)</th><th class="num">Nom. EPS</th><th class="num">CPI ({esc(base_cpi_q)}=100)</th>'
+            f'<th>Qtr</th><th class="num">Nom. Rev</th><th class="num">Real Rev ({esc(ppi_sid)})</th>'
+            f'<th class="num">Rev Rank</th><th class="num">Nom. OCF</th><th class="num">Real OCF ({esc(ppi_sid)})</th>'
+            f'<th class="num">Real OCF (CPI)</th><th class="num">Nom. FCF</th><th class="num">Real FCF ({esc(ppi_sid)})</th>'
             f'<th class="num">Real EPS (CPI)</th>{crack_th}<th>Provenance</th>'
             f'</tr></thead><tbody>{"".join(t_qrows)}</tbody></table></div>'
             + ann_html
         )
 
         defl_html = (
-            cv_box
+            defl_audit_card
+            + cv_box
             + defl_lines_svg
+            + defl_ocf_svg
             + defl_eps_svg
-            + f'<p class="cap"><b>Accompanying PPI Reconciliation Spreadsheet:</b> All raw quarterly &amp; annual nominal/deflated numbers, live dual-base formulas, SEC verification log, and ratio scenario matrices are in <a href="{esc(wb_rel_href)}" download><strong>{esc(safe_tk)}_PPI_Reconciliation.xlsx ↗</strong></a>.</p>'
-            + f'<details class="raw-drawer"><summary>Inspect Raw Quarterly &amp; Annual Deflator Schedules (full live-formula workbook in .xlsx)</summary>{raw_defl_tables}</details>'
-            + f'<p class="cap"><b>Deflator Methodology &amp; Caveat:</b> Revenue deflated by quarterly-average <code>{esc(ppi_sid)}</code> ({esc(sub["ppi_name"])}) as a real-activity proxy; '
-            f'EPS deflated strictly by <code>CPIAUCSL</code> (general purchasing power — never industry PPI). '
-            f'{esc(sub["ppi_caveat"])} Series vintage: {esc(macro_vintage)}.</p>'
+            + f'<p class="cap"><b>Accompanying PPI Reconciliation Spreadsheet ({esc(q_all[0]["qkey"])}–{esc(q_all[-1]["qkey"])}):</b> All {len(q_all)} quarters of raw nominal/deflated Revenue, OCF, FCF &amp; EPS, live dual-base formulas, SEC verification log, and ratio scenario matrices live in <a href="{esc(wb_rel_href)}" download><strong>{esc(safe_tk)}_PPI_Reconciliation.xlsx ↗</strong></a>.</p>'
+            + f'<details class="raw-drawer"><summary>Inspect All {len(q_all)} Quarters ({esc(q_all[0]["qkey"])}–{esc(q_all[-1]["qkey"])}) Raw &amp; Deflated Cash-Flow / Revenue Schedules</summary>{raw_defl_tables}</details>'
+            + f'<p class="cap"><b>Deflator Methodology &amp; Caveat:</b> {esc(sub["ppi_caveat"])} Series vintage: {esc(macro_vintage)}.</p>'
         )
 
     # ══════════════════════════════════════════════════════════════════════════
@@ -2118,6 +2165,19 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         "subsector": sub.get("label"),
         "ppi_series": ppi_sid,
         "ppi_name": sub.get("ppi_name"),
+        "deflator_type": sub.get("deflator_type"),
+        "deflator_components": ppi_meta.get("components") or [{"series": ppi_sid, "weight": 1.0, "label": sub.get("ppi_name")}],
+        "deflator_rationale": sub.get("deflator_rationale"),
+        "cash_flow_basis_check": sub.get("cash_flow_basis_check"),
+        "quarterly_coverage": {
+            "start_q": q_hist_doc.get("start_q") or dstats.get("start_q"),
+            "end_q": q_hist_doc.get("end_q") or dstats.get("end_q"),
+            "n_quarters": q_hist_doc.get("n_quarters") or dstats.get("n_quarters"),
+            "n_ocf_quarters": q_hist_doc.get("n_ocf_quarters") or dstats.get("n_ocf_ranked"),
+            "n_fcf_quarters": q_hist_doc.get("n_fcf_quarters") or dstats.get("n_fcf_valid"),
+            "sources": q_hist_doc.get("sources") or [],
+            "coverage_note": q_hist_doc.get("coverage_note") or "",
+        },
         "ppi_caveat": sub.get("ppi_caveat"),
         "dominant_cost_hint": sub.get("dominant_cost_hint"),
         "primary_commodity": sub.get("primary_commodity"),
@@ -2652,7 +2712,8 @@ def rebuild_briefs_index(html_dir: Path) -> Dict[str, Any]:
 def main() -> int:
     p = argparse.ArgumentParser(description="Render Mensura × Seeking Alpha HTML stock dossiers from Fincept + Tabula + SEC + FRED.")
     p.add_argument("--tickers", nargs="+", help="One or more tickers")
-    p.add_argument("--all", action="store_true", help="Render all tickers that have data/briefs/data/<TK>.json")
+    p.add_argument("--all", action="store_true", help="Render all Energy tickers that have data/briefs/data/<TK>.json")
+    p.add_argument("--allow-mining", action="store_true", help="Include mining/precious-metals tickers (deferred by default)")
     args = p.parse_args()
 
     data_dir = REPO_ROOT / "data" / "briefs" / "data"
@@ -2670,13 +2731,28 @@ def main() -> int:
     else:
         p.error("Provide --tickers <TK ...> or --all")
 
+    if not args.allow_mining:
+        filtered: List[str] = []
+        for tk in tickers:
+            dp = data_dir / f"{tk.replace(':', '_')}.json"
+            prof = ((load_json_safe(dp, {}).get("fincept") or {}).get("profile") or {}) if dp.exists() else {}
+            if is_mining_or_non_energy(tk, prof.get("sector", ""), prof.get("industry", "")):
+                print(f"  [energy-only] Skipping mining ticker {tk} (deferred in data/mining_expansion_plan.json)", flush=True)
+                continue
+            filtered.append(tk)
+        tickers = filtered
+
     macro_doc = load_json_safe(REPO_ROOT / "data" / "fincept" / "macro_deflators.json", {})
     if not macro_doc:
         macro_doc = get_macro_deflators(force_refresh=False)
 
     idx_path = REPO_ROOT / "data" / "briefs" / "index.json"
     idx_doc = load_json_safe(idx_path, {"briefs": []})
-    by_tk = {str(x.get("ticker", "")).upper(): x for x in (idx_doc.get("briefs") or []) if isinstance(x, dict)}
+    by_tk = {
+        str(x.get("ticker", "")).upper(): x
+        for x in (idx_doc.get("briefs") or [])
+        if isinstance(x, dict) and (args.allow_mining or not is_mining_or_non_energy(str(x.get("ticker", ""))))
+    }
 
     total = len(tickers)
     for i, tk in enumerate(tickers, 1):

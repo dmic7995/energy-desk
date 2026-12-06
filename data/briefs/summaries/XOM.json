@@ -6,9 +6,36 @@
   "sector": "Energy",
   "industry": "Oil & Gas Integrated",
   "subsector": "Integrated Oil & Gas",
-  "ppi_series": "PCU21112111",
-  "ppi_name": "PPI: Crude Petroleum Extraction (NAICS 211120)",
-  "ppi_caveat": "Integrated majors span upstream, refining, and chemicals; Crude Extraction PPI deflates upstream output prices while refining/chemicals follow separate margin cycles.",
+  "ppi_series": "CUSTOM_INTEGRATED_OG",
+  "ppi_name": "Custom Integrated Oil & Refining PPI (65% WPU0561 Crude + 35% PCU324110324110 Refining)",
+  "deflator_type": "Custom Weighted Composite PPI",
+  "deflator_components": [
+    {
+      "series": "WPU0561",
+      "weight": 0.65,
+      "label": "Crude Petroleum Domestic (WPU0561)"
+    },
+    {
+      "series": "PCU324110324110",
+      "weight": 0.35,
+      "label": "Petroleum Refineries (NAICS 324110)"
+    }
+  ],
+  "deflator_rationale": "Integrated majors generate cash flows across both upstream crude/gas production and downstream refining/marketing. A 65% Crude Petroleum (WPU0561) + 35% Petroleum Refineries (NAICS 324110) composite (rebased 2018-01=100) avoids the single-segment distortion of using pure extraction or pure refining PPI alone.",
+  "cash_flow_basis_check": "PRE-APPLICATION CHECK: Upstream crude realizations drive ~60-70% of consolidated OCF while downstream refining/chemicals act as a counter-cyclical cushion when crude falls. Deflating quarterly OCF/FCF by the 65/35 Integrated Composite isolates real cross-cycle cash generation, cross-checked against CPIAUCSL for real dividend/buyback purchasing power.",
+  "quarterly_coverage": {
+    "start_q": "2018Q1",
+    "end_q": "2026Q3",
+    "n_quarters": 35,
+    "n_ocf_quarters": 35,
+    "n_fcf_quarters": 35,
+    "sources": [
+      "SEC EDGAR XBRL (0000034088+0002115436)",
+      "Fincept/Yahoo [F]"
+    ],
+    "coverage_note": "Full Q1 2018+ standalone quarterly history (2018Q1\u20132026Q3, 35 quarters)."
+  },
+  "ppi_caveat": "Integrated majors also carry petrochemicals and LNG marketing exposure; FX/RMB reporting (e.g., PetroChina) introduces currency translation variance vs. US BLS series.",
   "dominant_cost_hint": "crude & product purchases plus upstream production/operating costs",
   "primary_commodity": "BRENT",
   "compiled_date": "2026-12-05",
@@ -355,41 +382,66 @@
   ],
   "dual_deflator": {
     "ok": true,
-    "macro_vintage": "2026-12-04",
+    "macro_vintage": "2026-12-06",
     "stats": {
-      "n_quarters": 7,
-      "n_ranked": 6,
+      "start_q": "2018Q1",
+      "end_q": "2026Q3",
+      "n_quarters": 35,
+      "n_ranked": 35,
+      "n_ocf_ranked": 35,
+      "n_fcf_valid": 35,
       "base_ppi_q": "2026Q3",
       "base_cpi_q": "2026Q3",
-      "cv_nominal": 0.17906045822560496,
-      "cv_real": 0.11198748372819577,
-      "cv_ratio": 1.5989327759180807,
-      "nom_max_min": 1.4495058658903783,
-      "real_max_min": 1.3956719091939942
+      "cv_nominal": 0.24872075091240267,
+      "cv_real": 0.07493360892288888,
+      "cv_ratio": 3.3192148955263994,
+      "nom_max_min": 3.594417077175698,
+      "real_max_min": 1.3901593781841317,
+      "ocf_cv_nominal": 0.4785680041011225,
+      "ocf_cv_real_ppi": 0.31197140094845077,
+      "ocf_cv_ratio_ppi": 1.534012421158437,
+      "ocf_mean_nominal": 12159857142.857143,
+      "ocf_mean_real_ppi": 16212774629.048372,
+      "ocf_mean_real_cpi": 13829927425.662922
     },
     "recent_quarters": [
       {
-        "qkey": "2025Q1",
-        "rev": null,
-        "ppi_idx": 96.49935471249206,
-        "real_rev": null,
-        "nom_rev_rank": null,
-        "real_rev_rank": null,
-        "eps": null,
-        "cpi_idx": 95.53278271842686,
-        "real_eps_cpi": null,
+        "qkey": "2024Q4",
+        "rev": 83426000000.0,
+        "ppi_idx": 69.3284039498705,
+        "real_rev": 120334516946.79582,
+        "nom_rev_rank": 14,
+        "real_rev_rank": 5,
+        "eps": 1.7199999999999998,
+        "cpi_idx": 94.66938186399692,
+        "real_eps_cpi": 1.8168492981933386,
         "is_2020_artifact": false,
         "crack_proxy": null,
-        "rev_source": "\u2014",
+        "rev_source": "SEC [V]",
+        "rev_var_pct": null
+      },
+      {
+        "qkey": "2025Q1",
+        "rev": 83130000000.0,
+        "ppi_idx": 72.32151604289493,
+        "real_rev": 114945046161.22041,
+        "nom_rev_rank": 15,
+        "real_rev_rank": 12,
+        "eps": 1.76,
+        "cpi_idx": 95.53278271842686,
+        "real_eps_cpi": 1.8422995226543548,
+        "is_2020_artifact": false,
+        "crack_proxy": null,
+        "rev_source": "SEC [V]",
         "rev_var_pct": null
       },
       {
         "qkey": "2025Q2",
         "rev": 81506000000.0,
-        "ppi_idx": 81.9526179109093,
-        "real_rev": 99455029110.36372,
-        "nom_rev_rank": 5,
-        "real_rev_rank": 5,
+        "ppi_idx": 66.66660386663953,
+        "real_rev": 122259115168.13625,
+        "nom_rev_rank": 18,
+        "real_rev_rank": 3,
         "eps": 1.64,
         "cpi_idx": 95.92471208342553,
         "real_eps_cpi": 1.7096741437948701,
@@ -401,10 +453,10 @@
       {
         "qkey": "2025Q3",
         "rev": 85294000000.0,
-        "ppi_idx": 80.06093154903711,
-        "real_rev": 106536357184.10002,
-        "nom_rev_rank": 3,
-        "real_rev_rank": 3,
+        "ppi_idx": 68.10702715556906,
+        "real_rev": 125235241592.87222,
+        "nom_rev_rank": 10,
+        "real_rev_rank": 2,
         "eps": 1.76,
         "cpi_idx": 96.65713756003036,
         "real_eps_cpi": 1.820869150927344,
@@ -415,41 +467,41 @@
       },
       {
         "qkey": "2025Q4",
-        "rev": 80039000000.0,
-        "ppi_idx": 78.7741430613449,
-        "real_rev": 101605675275.54073,
-        "nom_rev_rank": 6,
-        "real_rev_rank": 4,
-        "eps": 1.53,
+        "rev": 82308000000.0,
+        "ppi_idx": 62.56484102801132,
+        "real_rev": 131556316051.61333,
+        "nom_rev_rank": 17,
+        "real_rev_rank": 1,
+        "eps": 1.54,
         "cpi_idx": 97.34849617539936,
-        "real_eps_cpi": 1.5716729688800692,
+        "real_eps_cpi": 1.5819453412256907,
         "is_2020_artifact": false,
         "crack_proxy": null,
-        "rev_source": "Fincept [F]",
-        "rev_var_pct": null
+        "rev_source": "SEC [V]",
+        "rev_var_pct": -2.756718666472275
       },
       {
         "qkey": "2026Q1",
-        "rev": 83161000000.0,
-        "ppi_idx": 102.56395288296787,
-        "real_rev": 81082093330.4824,
-        "nom_rev_rank": 4,
-        "real_rev_rank": 6,
+        "rev": 85138000000.0,
+        "ppi_idx": 73.87255111294208,
+        "real_rev": 115249844113.05145,
+        "nom_rev_rank": 11,
+        "real_rev_rank": 11,
         "eps": 1.0,
         "cpi_idx": 98.1160079023805,
         "real_eps_cpi": 1.019201679092916,
         "is_2020_artifact": false,
         "crack_proxy": null,
-        "rev_source": "Fincept [F]",
-        "rev_var_pct": null
+        "rev_source": "SEC [V]",
+        "rev_var_pct": -2.322112335267448
       },
       {
         "qkey": "2026Q2",
         "rev": 116017000000.0,
-        "ppi_idx": 105.5630409607684,
-        "real_rev": 109903048400.35512,
+        "ppi_idx": 103.54223553024573,
+        "real_rev": 112047996072.20212,
         "nom_rev_rank": 1,
-        "real_rev_rank": 2,
+        "real_rev_rank": 16,
         "eps": 3.48,
         "cpi_idx": 99.57258567723441,
         "real_eps_cpi": 3.4949378650067966,
@@ -464,7 +516,7 @@
         "ppi_idx": 100.0,
         "real_rev": 113164000000.0,
         "nom_rev_rank": 2,
-        "real_rev_rank": 1,
+        "real_rev_rank": 14,
         "eps": 3.72,
         "cpi_idx": 100.0,
         "real_eps_cpi": 3.72,
@@ -480,7 +532,7 @@
         "revenue": 323905000000.0,
         "eps_diluted": 6.7,
         "net_income": 28844000000.0,
-        "ppi_avg": 178.15108333333333,
+        "ppi_avg": 107.348675,
         "cpi_avg": 321.9619090909091,
         "real_rev": 323905000000.0,
         "real_eps_cpi": 6.7,
@@ -491,9 +543,9 @@
         "revenue": 339247000000.0,
         "eps_diluted": 7.84,
         "net_income": 33680000000.0,
-        "ppi_avg": 186.21016666666665,
+        "ppi_avg": 120.46531666666665,
         "cpi_avg": 313.6981666666667,
-        "real_rev": 324564558689.06195,
+        "real_rev": 302308722173.49146,
         "real_eps_cpi": 8.046528910559124,
         "crack_proxy": null
       },
@@ -502,9 +554,9 @@
         "revenue": 334697000000.0,
         "eps_diluted": 8.89,
         "net_income": 36010000000.0,
-        "ppi_avg": 197.97625000000002,
+        "ppi_avg": 128.16515833333332,
         "cpi_avg": 304.70300000000003,
-        "real_rev": 301180738287.6313,
+        "real_rev": 280335778800.58276,
         "real_eps_cpi": 9.393545097416768,
         "crack_proxy": null
       },
@@ -513,9 +565,9 @@
         "revenue": 398675000000.0,
         "eps_diluted": 13.26,
         "net_income": 55740000000.0,
-        "ppi_avg": 296.19141666666667,
+        "ppi_avg": 157.61749166666667,
         "cpi_avg": 292.62641666666667,
-        "real_rev": 239792172059.62247,
+        "real_rev": 271525910944.79312,
         "real_eps_cpi": 14.589301140944343,
         "crack_proxy": null
       },
@@ -524,7 +576,7 @@
         "revenue": null,
         "eps_diluted": null,
         "net_income": null,
-        "ppi_avg": 197.60058333333333,
+        "ppi_avg": 109.22599166666667,
         "cpi_avg": 270.97341666666665,
         "real_rev": null,
         "real_eps_cpi": null,
@@ -536,55 +588,55 @@
     "dcf": {
       "ok": true,
       "fcf_base": 42964000000.0,
-      "ke_default": 0.057270003,
-      "ke_norm": 0.087720003,
+      "ke_default": 0.05005,
+      "ke_norm": 0.0805,
       "beta_norm": 0.75,
       "beta_flag": true,
       "bear": {
         "ok": true,
-        "per_share": 117.88286196382656,
-        "enterprise_value": 480870416285.7952,
-        "equity_value": 480870416285.7952,
-        "pv_fcf": 223845968853.31323,
-        "pv_terminal": 257024447432.482,
-        "terminal_fraction": 0.5344983569954632,
-        "discount": 0.072270003,
+        "per_share": 133.7691470594476,
+        "enterprise_value": 545674106999.63525,
+        "equity_value": 545674106999.63525,
+        "pv_fcf": 231015831749.01254,
+        "pv_terminal": 314658275250.6227,
+        "terminal_fraction": 0.57664138945635,
+        "discount": 0.06505,
         "growth": -0.09,
         "terminal_growth": 0.015
       },
       "base": {
         "ok": true,
-        "per_share": 237.12675402569687,
-        "enterprise_value": 967292777094.49,
-        "equity_value": 967292777094.49,
-        "pv_fcf": 279804856821.0402,
-        "pv_terminal": 687487920273.4498,
-        "terminal_fraction": 0.7107340575192702,
-        "discount": 0.057270003,
+        "per_share": 303.4859329864165,
+        "enterprise_value": 1237986629276.4702,
+        "equity_value": 1237986629276.4702,
+        "pv_fcf": 289533967282.05457,
+        "pv_terminal": 948452661994.4156,
+        "terminal_fraction": 0.766125125720243,
+        "discount": 0.05005,
         "growth": -0.05,
         "terminal_growth": 0.025
       },
       "bull": {
         "ok": true,
-        "per_share": 520.4645109090663,
-        "enterprise_value": 2123090514205.7463,
-        "equity_value": 2123090514205.7463,
-        "pv_fcf": 341000366095.4499,
-        "pv_terminal": 1782090148110.2964,
-        "terminal_fraction": 0.8393849137312833,
-        "discount": 0.047270003,
+        "per_share": 891.1774012650567,
+        "enterprise_value": 3635310856826.013,
+        "equity_value": 3635310856826.013,
+        "pv_fcf": 353598750875.8487,
+        "pv_terminal": 3281712105950.1646,
+        "terminal_fraction": 0.9027321830781273,
+        "discount": 0.040049999999999995,
         "growth": -0.010000000000000002,
         "terminal_growth": 0.03
       },
       "normalized_beta_dcf": {
         "ok": true,
-        "per_share": 125.05891341283746,
-        "enterprise_value": 510143126415.8992,
-        "equity_value": 510143126415.8992,
-        "pv_fcf": 243858581960.56784,
-        "pv_terminal": 266284544455.3313,
-        "terminal_fraction": 0.5219800692526438,
-        "discount": 0.087720003,
+        "per_share": 140.55419299830265,
+        "enterprise_value": 573351818676.9839,
+        "equity_value": 573351818676.9839,
+        "pv_fcf": 251702609949.82703,
+        "pv_terminal": 321649208727.15686,
+        "terminal_fraction": 0.5609979741049156,
+        "discount": 0.0805,
         "growth": -0.05,
         "terminal_growth": 0.025
       }
@@ -821,7 +873,7 @@
         "bias": "Bullish",
         "relevance": "120-bar linear regression structure (R\u00b2=0.79); upper rail marks swing resistance and lower rail defines structural trend support.",
         "trigger": "Midline 0.04430 oz",
-        "projection": "Upper rail 0.04790 oz (+13.4%) ($167.65 @ $3,500 \u00b7 $182.02 @ $3,800 \u00b7 $191.60 @ $4,000); Mid 0.04430 oz",
+        "projection": "Upper rail 0.04790 oz (+12.3%) ($167.65 @ $3,500 \u00b7 $182.02 @ $3,800 \u00b7 $191.60 @ $4,000); Mid 0.04430 oz",
         "projection_num": 0.0479,
         "invalidation": "Lower rail 0.04070 oz ($142.45 @ $3,500 \u00b7 $154.66 @ $3,800 \u00b7 $162.80 @ $4,000)"
       },
@@ -839,7 +891,7 @@
         "bias": "Bullish Accumulation",
         "relevance": "Three-trough fractal base (base forming below neckline); clearing the neckline projects base depth above resistance.",
         "trigger": "Neckline 0.04770 oz",
-        "projection": "0.0596 oz (+41.1%) ($208.60 @ $3,500 \u00b7 $226.48 @ $3,800 \u00b7 $238.40 @ $4,000)",
+        "projection": "0.0596 oz (+39.7%) ($208.60 @ $3,500 \u00b7 $226.48 @ $3,800 \u00b7 $238.40 @ $4,000)",
         "projection_num": 0.0596,
         "invalidation": "Base extreme 0.03590 oz"
       },
@@ -848,26 +900,26 @@
         "bias": "Bearish Exhaustion",
         "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
         "trigger": "Neckline 0.03980 oz",
-        "projection": "0.03180 oz (-24.7%) ($111.30 @ $3,500 \u00b7 $120.84 @ $3,800 \u00b7 $127.20 @ $4,000)",
+        "projection": "0.03180 oz (-25.4%) ($111.30 @ $3,500 \u00b7 $120.84 @ $3,800 \u00b7 $127.20 @ $4,000)",
         "projection_num": 0.0318,
         "invalidation": "Peak cap 0.04770 oz"
       }
     ]
   },
   "hard_asset_and_ratios": {
-    "px_div_gold": 0.042242349676710034,
-    "px_div_silver": 3.470322580645161,
-    "px_div_wti": 1.9425785482123512,
+    "px_div_gold": 0.042653239235587975,
+    "px_div_silver": 3.532386226823983,
+    "px_div_wti": 1.9407095610342753,
     "px_div_etf": 2.5650929899856942,
     "px_div_peer": null,
-    "gold_spot": 3820.1,
-    "silver_spot": 46.5,
-    "wti_spot": 83.07,
-    "brent_spot": 91.44,
-    "ng_spot": 3.553,
+    "gold_spot": 3783.3,
+    "silver_spot": 45.683,
+    "wti_spot": 83.15,
+    "brent_spot": 91.63,
+    "ng_spot": null,
     "etf_spot": 62.91,
     "peer_spot": null,
-    "rf_pct": 5.0220003,
+    "rf_pct": null,
     "etf_tk": "XLE",
     "peer_tk": "CVX",
     "gold_stats": {
@@ -925,9 +977,9 @@
     "peer_stats": {},
     "gold_scenario_matrix": {
       "benchmark": "Gold (oz)",
-      "spot_benchmark": 3820.1,
+      "spot_benchmark": 3783.3,
       "scenarios": {
-        "spot": 3820.1,
+        "spot": 3783.3,
         "below": 3500.0,
         "nearest": 3800.0,
         "above": 4000.0
@@ -943,7 +995,7 @@
         },
         {
           "label": "Spot",
-          "bench_price": 3820.1
+          "bench_price": 3783.3
         },
         {
           "label": "Above (500-step)",
@@ -957,13 +1009,13 @@
           "implied": {
             "Below (500-step)": 88.45,
             "Nearest (100-step)": 96.03,
-            "Spot": 96.54,
+            "Spot": 95.61,
             "Above (500-step)": 101.08
           },
           "implied_by_price": {
             "$3,500": 88.45,
             "$3,800": 96.03,
-            "$3,820.1": 96.54,
+            "$3,783.3": 95.61,
             "$4,000": 101.08
           }
         },
@@ -973,30 +1025,30 @@
           "implied": {
             "Below (500-step)": 118.01,
             "Nearest (100-step)": 128.12,
-            "Spot": 128.8,
+            "Spot": 127.56,
             "Above (500-step)": 134.86
           },
           "implied_by_price": {
             "$3,500": 118.01,
             "$3,800": 128.12,
-            "$3,820.1": 128.8,
+            "$3,783.3": 127.56,
             "$4,000": 134.86
           }
         },
         {
           "boundary": "Current Spot Ratio",
-          "ratio": 0.04224,
+          "ratio": 0.04265,
           "implied": {
-            "Below (500-step)": 147.85,
-            "Nearest (100-step)": 160.52,
+            "Below (500-step)": 149.29,
+            "Nearest (100-step)": 162.08,
             "Spot": 161.37,
-            "Above (500-step)": 168.97
+            "Above (500-step)": 170.61
           },
           "implied_by_price": {
-            "$3,500": 147.85,
-            "$3,800": 160.52,
-            "$3,820.1": 161.37,
-            "$4,000": 168.97
+            "$3,500": 149.29,
+            "$3,800": 162.08,
+            "$3,783.3": 161.37,
+            "$4,000": 170.61
           }
         },
         {
@@ -1005,13 +1057,13 @@
           "implied": {
             "Below (500-step)": 167.04,
             "Nearest (100-step)": 181.36,
-            "Spot": 182.31,
+            "Spot": 180.56,
             "Above (500-step)": 190.9
           },
           "implied_by_price": {
             "$3,500": 167.04,
             "$3,800": 181.36,
-            "$3,820.1": 182.31,
+            "$3,783.3": 180.56,
             "$4,000": 190.9
           }
         }
@@ -1144,11 +1196,11 @@
   "audit_flags": [
     {
       "check": "CAPM Beta Distortion",
-      "detail": "Reported beta is 0.14, producing a low default cost of equity of 5.73% (DCF $237.13). At a normalized energy beta of 0.75 (8.77% discount rate), implied value drops to $125.06. Treat low-beta DCF upside with caution."
+      "detail": "Reported beta is 0.14, producing a low default cost of equity of 5.00% (DCF $303.49). At a normalized energy beta of 0.75 (8.05% discount rate), implied value drops to $140.55. Treat low-beta DCF upside with caution."
     },
     {
       "check": "SEC XBRL vs. Vendor",
-      "detail": "Cross-checked 7 quarters against SEC CIK 0002115436. Detected >2% revenue variance in 2 quarter(s) and >$0.05 EPS variance in 0 quarter(s); table prioritizes primary SEC filings [V] where available."
+      "detail": "Cross-checked 35 quarters against SEC CIK 0002115436. Detected >2% revenue variance in 4 quarter(s) and >$0.05 EPS variance in 0 quarter(s); table prioritizes primary SEC filings [V] where available."
     },
     {
       "check": "Next Earnings Date",
@@ -1156,7 +1208,7 @@
     },
     {
       "check": "Deflator Vintage & 2020 Rule",
-      "detail": "Revenue deflated by PCU21112111 (PPI: Crude Petroleum Extraction (NAICS 211120)); EPS/Net Income deflated by CPIAUCSL (purchasing power \u2014 never industry PPI). Vintage: 2026-12-04. Any 2020 pandemic troughs are flagged, not smoothed."
+      "detail": "Revenue deflated by CUSTOM_INTEGRATED_OG (Custom Integrated Oil &amp; Refining PPI (65% WPU0561 Crude + 35% PCU324110324110 Refining)); EPS/Net Income deflated by CPIAUCSL (purchasing power \u2014 never industry PPI). Vintage: 2026-12-06. Any 2020 pandemic troughs are flagged, not smoothed."
     }
   ],
   "recent_events": [
