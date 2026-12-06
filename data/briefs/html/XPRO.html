@@ -12,9 +12,9 @@
   --paper:#F7F0DE; --surface:#FDFAF2; --ink:#22190F; --soft:#5A4E3E; --grey:#9C9077;
   --hair:#D9CBAE; --red:#A11A1E; --red-hover:#7F1418; --tint:#F1E3CF; --azure:#1E4E8C;
   --gold:#A97C36; --up:#1B6E41; --down:#A11A1E;
-  --bm-font-size:11.6pt; --bm-line-height:1.48; --bm-max-width:9.0in;
+  --bm-root-px:20px; --bm-line-height:1.54; --bm-max-width:min(92vw, 1180px);
 }
-:root[data-wide="1"]{ --bm-max-width:12.6in; }
+:root[data-wide="1"]{ --bm-max-width:min(96vw, 1680px); }
 :root[data-theme="nocturne"]{
   --paper:#0B1528; --surface:#12213D; --ink:#EEF4FC; --soft:#A8C0DC; --grey:#7F9BBF;
   --hair:#274470; --red:#DFB668; --red-hover:#C89C4B; --tint:#12213D; --azure:#56A8DC;
@@ -22,111 +22,113 @@
 }
 @page{size:Letter;margin:.45in}
 *{box-sizing:border-box}
+html{font-size:var(--bm-root-px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);overflow-x:clip}
 :root[data-theme="nocturne"] body{background:radial-gradient(ellipse 82% 42% at 50% 0%,#182D52 0%,#0B1528 68%) fixed;background-color:#0B1528}
-body{font:var(--bm-font-size)/var(--bm-line-height) "EB Garamond",Garamond,Georgia,serif;font-variant-numeric:oldstyle-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:clamp(14px,2.4vw,30px) clamp(10px,2.2vw,26px)}
-.folio{position:relative;max-width:calc(var(--bm-max-width) + 1.16in);margin:0 auto;background:var(--paper);border:2.2px solid var(--red);box-shadow:0 2px 24px rgba(34,25,15,.08)}
+body{font:1rem/var(--bm-line-height) "EB Garamond",Garamond,Georgia,serif;font-variant-numeric:oldstyle-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:clamp(10px,2vw,28px) clamp(8px,2vw,26px)}
+.folio{position:relative;max-width:var(--bm-max-width);margin:0 auto;background:var(--paper);border:2.2px solid var(--red);box-shadow:0 2px 24px rgba(34,25,15,.08)}
 .folio::before{content:"";position:absolute;inset:5px;border:.85px solid var(--red);pointer-events:none;z-index:0}
 .folio>i{position:absolute;width:8px;height:8px;background:var(--red);transform:rotate(45deg);pointer-events:none;z-index:2}
 .folio>i:nth-child(1){top:-5px;left:-5px}.folio>i:nth-child(2){top:-5px;right:-5px}.folio>i:nth-child(3){bottom:-5px;left:-5px}.folio>i:nth-child(4){bottom:-5px;right:-5px}
 :root[data-theme="nocturne"] .folio{background:rgba(11,21,40,.92);box-shadow:0 6px 32px rgba(0,0,0,.42)}
 :root[data-theme="nocturne"] .folio::before{border-color:var(--azure)}
-main{position:relative;z-index:1;max-width:100%;margin:0 auto;padding:.52in .56in .62in}
-.rh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:9pt/1.2 "IM FELL English SC",serif;letter-spacing:.06em;text-transform:lowercase;color:var(--soft);margin-bottom:.24in}
-.toolbar{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:.12in}
-.zoom-grp{display:inline-flex;align-items:center;gap:4px;margin-right:auto}
-.zoom-lbl{font:400 8.4pt/1.2 "IM FELL English SC",serif;color:var(--soft);min-width:34px;text-align:center}
+main{position:relative;z-index:1;max-width:100%;margin:0 auto;padding:clamp(22px,3.2vw,48px) clamp(18px,3.6vw,54px) clamp(28px,4vw,56px)}
+.rh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;font:.82rem/1.25 "IM FELL English SC",serif;letter-spacing:.06em;text-transform:lowercase;color:var(--soft);margin-bottom:1.1rem}
+.toolbar{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:.75rem}
+.zoom-grp{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;margin-right:auto}
+.zoom-lbl{font:400 .76rem/1.2 "IM FELL English SC",serif;color:var(--soft);padding:3px 7px;border:1px dashed var(--hair);border-radius:2px;cursor:pointer;white-space:nowrap}
+.zoom-lbl:hover{border-color:var(--red);color:var(--red)}
 a.cite{font-size:.76em;vertical-align:super;line-height:0;color:var(--red);font-weight:600;text-decoration:none;padding:0 1.5px}
 a.cite:hover{text-decoration:underline}
 tr:target td{background:var(--tint);transition:background .4s}
-.btn{font:400 8.8pt/1.2 "IM FELL English SC",serif;letter-spacing:.05em;padding:4px 10px;border:1px solid var(--red);background:transparent;color:var(--red);cursor:pointer;border-radius:2px;text-decoration:none}
+.btn{font:400 .8rem/1.2 "IM FELL English SC",serif;letter-spacing:.05em;padding:5px 11px;border:1px solid var(--red);background:transparent;color:var(--red);cursor:pointer;border-radius:2px;text-decoration:none}
 .btn:hover{background:var(--red);color:var(--paper)}
-.mast{text-align:center;margin-bottom:.22in}
-.mast h1{font:400 33pt/1.08 "UnifrakturMaguntia",serif;color:var(--ink);margin:.06in 0 .04in}
+.mast{text-align:center;margin-bottom:1.25rem}
+.mast h1{font:400 clamp(1.85rem, 3.2vw, 2.85rem)/1.08 "UnifrakturMaguntia",serif;color:var(--ink);margin:.35rem 0 .25rem}
 .mast h1 .ini{color:var(--red)}
-.mast .sub{font:400 11pt/1.3 "IM FELL English SC",serif;color:var(--soft);letter-spacing:.05em}
-.mast .date{color:var(--red);font-size:9.8pt;margin-top:.04in}
-.epi{font-style:italic;text-align:center;font-size:10.1pt;line-height:1.36;margin:.1in auto 0;max-width:5.4in}
-.epi span{display:block;font:normal 8.6pt/1.3 "IM FELL English SC",serif;color:var(--red);margin-top:2px}
-.tape{text-align:center;font-size:9pt;color:var(--soft);border-top:.6px solid var(--hair);border-bottom:.6px solid var(--hair);padding:5px 0;margin:.12in 0}
-h2{font:500 14.8pt/1.22 "EB Garamond",serif;color:var(--red);margin:.3in 0 .06in;border-bottom:.7px solid var(--hair);padding-bottom:3px;break-after:avoid}
-h2 em{display:block;font:italic 10.2pt/1.28 "EB Garamond",serif;color:var(--soft);margin-top:1px}
-h3{font:400 10.8pt/1.26 "IM FELL English SC",serif;color:var(--red);letter-spacing:.04em;margin:.18in 0 .05in;break-after:avoid}
+.mast .sub{font:400 .98rem/1.32 "IM FELL English SC",serif;color:var(--soft);letter-spacing:.05em}
+.mast .date{color:var(--red);font-size:.88rem;margin-top:.25rem}
+.epi{font-style:italic;text-align:center;font-size:.94rem;line-height:1.4;margin:.55rem auto 0;max-width:44ch}
+.epi span{display:block;font:normal .8rem/1.3 "IM FELL English SC",serif;color:var(--red);margin-top:3px}
+.tape{text-align:center;font-size:.86rem;color:var(--soft);border-top:.7px solid var(--hair);border-bottom:.7px solid var(--hair);padding:6px 0;margin:.75rem 0}
+h2{font:500 1.38rem/1.24 "EB Garamond",serif;color:var(--red);margin:1.7rem 0 .4rem;border-bottom:.8px solid var(--hair);padding-bottom:4px;break-after:avoid}
+h2 em{display:block;font:italic .94rem/1.32 "EB Garamond",serif;color:var(--soft);margin-top:2px}
+h3{font:400 1.02rem/1.28 "IM FELL English SC",serif;color:var(--red);letter-spacing:.04em;margin:1.1rem 0 .35rem;break-after:avoid}
 .lead{text-align:justify;hyphens:auto}
-.lead::first-letter{float:left;font:400 36pt/.82 "UnifrakturMaguntia",serif;color:var(--red);padding:.04in .07in 0 0}
-p{margin:.07in 0;text-align:justify;hyphens:auto}
+.lead::first-letter{float:left;font:400 3.1rem/.82 "UnifrakturMaguntia",serif;color:var(--red);padding:.22rem .38rem 0 0}
+p{margin:.48rem 0;text-align:justify;hyphens:auto}
 a{color:inherit;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:2px}
 a:hover{text-decoration-color:var(--red)}
-.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:.14in 0}
-.kpi{background:var(--surface);border:1px solid var(--hair);padding:7px 9px}
-.kpi .kl{display:block;font:400 8.1pt/1.2 "IM FELL English SC",serif;color:var(--soft);letter-spacing:.04em}
-.kpi .kv{display:block;font:600 12.2pt/1.25 "EB Garamond",serif;color:var(--ink);font-variant-numeric:tabular-nums lining-nums;margin-top:2px}
-.kpi .ks{display:block;font-size:8.4pt;color:var(--grey);margin-top:1px}
-.optio{border:3.2px double var(--red);padding:.12in .15in;margin:.14in 0;break-inside:avoid;background:var(--surface)}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:.85rem 0}
+.kpi{background:var(--surface);border:1px solid var(--hair);padding:9px 11px}
+.kpi .kl{display:block;font:400 .76rem/1.22 "IM FELL English SC",serif;color:var(--soft);letter-spacing:.04em}
+.kpi .kv{display:block;font:600 1.14rem/1.25 "EB Garamond",serif;color:var(--ink);font-variant-numeric:tabular-nums lining-nums;margin-top:2px}
+.kpi .ks{display:block;font-size:.8rem;color:var(--grey);margin-top:2px}
+.optio{border:3.2px double var(--red);padding:.8rem 1rem;margin:.9rem 0;break-inside:avoid;background:var(--surface)}
 :root[data-theme="nocturne"] .optio{border-color:var(--gold)}
-.optio h3{margin:0 0 .05in;font-size:10.4pt}
-.exemplum{background:var(--tint);padding:.1in .14in;margin:.12in 0;border-left:2.6px solid var(--red);font-size:10.3pt}
-.sa-essay{background:var(--surface);border-top:2.2px solid var(--red);border-bottom:2.2px solid var(--red);padding:.16in .18in .14in;margin:.16in 0}
-.sa-kicker{font:400 8.2pt/1.2 "IM FELL English SC",serif;letter-spacing:.08em;color:var(--red);text-transform:lowercase;margin-bottom:.06in}
-.sa-headline{font:600 17pt/1.2 "EB Garamond",serif;color:var(--ink);margin:.02in 0 .06in}
-.sa-deck{font:italic 11.2pt/1.36 "EB Garamond",serif;color:var(--soft);margin:0 0 .12in;text-align:left}
-.sa-essay h3{font:500 11.4pt/1.25 "IM FELL English SC",serif;color:var(--red);margin:.16in 0 .05in;border-bottom:.5px solid var(--hair);padding-bottom:2px}
-.sa-essay h4{font:600 10.4pt/1.25 "EB Garamond",serif;color:var(--ink);margin:.1in 0 .03in}
-.sa-figure{margin:.14in 0}
-.raw-drawer{margin:.1in 0 .14in;padding:.06in .12in;background:var(--surface);border:1px solid var(--hair)}
-.raw-drawer summary{cursor:pointer;font:400 8.8pt/1.3 "IM FELL English SC",serif;letter-spacing:.04em;color:var(--red)}
-.raw-drawer[open] summary{margin-bottom:.08in}
-.pattern-card{margin:.1in 0 .14in;padding:.09in .12in;background:var(--surface);border:1px solid var(--hair);border-left:2.8px solid var(--azure)}
-.pattern-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:500 9.4pt/1.25 "IM FELL English SC",serif;color:var(--red);margin-bottom:.05in}
+.optio h3{margin:0 0 .35rem;font-size:.98rem}
+.exemplum{background:var(--tint);padding:.72rem .95rem;margin:.8rem 0;border-left:3px solid var(--red);font-size:.96rem;line-height:1.52}
+.sa-essay{background:var(--surface);border-top:2.2px solid var(--red);border-bottom:2.2px solid var(--red);padding:1rem 1.15rem .9rem;margin:1rem 0}
+.sa-kicker{font:400 .78rem/1.24 "IM FELL English SC",serif;letter-spacing:.08em;color:var(--red);text-transform:lowercase;margin-bottom:.4rem}
+.sa-headline{font:600 1.52rem/1.2 "EB Garamond",serif;color:var(--ink);margin:.15rem 0 .4rem}
+.sa-deck{font:italic 1.04rem/1.38 "EB Garamond",serif;color:var(--soft);margin:0 0 .75rem;text-align:left}
+.sa-essay h3{font:500 1.06rem/1.26 "IM FELL English SC",serif;color:var(--red);margin:1rem 0 .35rem;border-bottom:.5px solid var(--hair);padding-bottom:3px}
+.sa-essay h4{font:600 .98rem/1.28 "EB Garamond",serif;color:var(--ink);margin:.65rem 0 .25rem}
+.sa-figure{margin:.85rem 0}
+.raw-drawer{margin:.7rem 0 .9rem;padding:.45rem .8rem;background:var(--surface);border:1px solid var(--hair)}
+.raw-drawer summary{cursor:pointer;font:400 .84rem/1.3 "IM FELL English SC",serif;letter-spacing:.04em;color:var(--red)}
+.raw-drawer[open] summary{margin-bottom:.55rem}
+.pattern-card{margin:.7rem 0 .9rem;padding:.65rem .85rem;background:var(--surface);border:1px solid var(--hair);border-left:3px solid var(--azure)}
+.pattern-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:500 .88rem/1.25 "IM FELL English SC",serif;color:var(--red);margin-bottom:.38rem}
 .bm-table-wrap{width:100%;overflow-x:auto}
-table{width:100%;border-collapse:collapse;margin:.09in 0 .05in;font-size:9.3pt;line-height:1.3;font-variant-numeric:tabular-nums lining-nums}
-thead th{font:400 8.3pt/1.22 "IM FELL English SC",serif;text-align:left;vertical-align:bottom;border-top:1.3px solid var(--ink);border-bottom:.6px solid var(--ink);padding:4.5px 4.5px;letter-spacing:.03em}
-td{padding:4.2px 4.5px;vertical-align:top;border-bottom:.4px solid var(--hair)}
+table{width:100%;border-collapse:collapse;margin:.6rem 0 .4rem;font-size:.88rem;line-height:1.38;font-variant-numeric:tabular-nums lining-nums}
+thead th{font:400 .78rem/1.24 "IM FELL English SC",serif;text-align:left;vertical-align:bottom;border-top:1.3px solid var(--ink);border-bottom:.7px solid var(--ink);padding:6px 6px;letter-spacing:.03em}
+td{padding:5.5px 6px;vertical-align:top;border-bottom:.45px solid var(--hair)}
 td:first-child{color:var(--red)}
 th.num,td.num{text-align:right;white-space:nowrap}
 tbody tr:last-child td{border-bottom:1.3px solid var(--ink)}
 tr.subject-row td{background:var(--tint);font-weight:600}
 tr.median-row td{border-top:1px solid var(--ink);color:var(--soft)}
 .pos{color:var(--up);font-weight:600}.neg{color:var(--down);font-weight:600}
-.muted{color:var(--soft);font-size:8.4pt}
-.tk{display:inline-block;font:400 8pt/1.2 "IM FELL English SC",serif;color:var(--red);letter-spacing:.04em;margin-left:3px}
-.badge-ok,.badge-warn,.badge-info{display:inline-block;font:600 7.6pt/1.15 "IM FELL English SC",serif;padding:1px 5px;border-radius:2px;letter-spacing:.04em}
+.muted{color:var(--soft);font-size:.82rem}
+.tk{display:inline-block;font:400 .76rem/1.2 "IM FELL English SC",serif;color:var(--red);letter-spacing:.04em;margin-left:3px}
+.badge-ok,.badge-warn,.badge-info{display:inline-block;font:600 .72rem/1.15 "IM FELL English SC",serif;padding:2px 6px;border-radius:2px;letter-spacing:.04em}
 .badge-ok{background:rgba(27,110,65,.14);color:var(--up);border:.6px solid var(--up)}
 .badge-warn{background:rgba(161,26,30,.14);color:var(--down);border:.6px solid var(--down)}
 .badge-info{background:rgba(30,78,140,.13);color:var(--azure);border:.6px solid var(--azure)}
-.cap{font-size:9pt;line-height:1.34;margin:.04in 0 .11in;color:var(--soft);text-align:left}.cap b{font:400 9pt "IM FELL English SC",serif;color:var(--red)}
-.chart-box{position:relative;margin:.14in 0;padding:10px 10px 4px;background:var(--surface);border:1px solid var(--hair);break-inside:avoid;cursor:zoom-in;transition:border-color .15s}
+.cap{font-size:.86rem;line-height:1.4;margin:.3rem 0 .7rem;color:var(--soft);text-align:left}.cap b{font:400 .86rem "IM FELL English SC",serif;color:var(--red)}
+.chart-box{position:relative;margin:.9rem 0;padding:10px 10px 4px;background:var(--surface);border:1px solid var(--hair);break-inside:avoid;cursor:zoom-in;transition:border-color .15s}
 .chart-box:hover{border-color:var(--red)}
-.chart-box::after{content:"Click to zoom ⊕";position:absolute;right:8px;bottom:6px;font:400 7.6pt/1 "IM FELL English SC",serif;color:var(--soft);background:var(--paper);border:.6px solid var(--hair);padding:2px 6px;border-radius:2px;opacity:.0;pointer-events:none;transition:opacity .15s}
+.chart-box::after{content:"Click to zoom ⊕";position:absolute;right:8px;bottom:6px;font:400 .72rem/1 "IM FELL English SC",serif;color:var(--soft);background:var(--paper);border:.6px solid var(--hair);padding:3px 7px;border-radius:2px;opacity:.0;pointer-events:none;transition:opacity .15s}
 .chart-box:hover::after{opacity:.92}
 .chart-box svg{display:block;width:100%;height:auto}
-.cz-modal{position:fixed;inset:0;z-index:999;background:rgba(12,18,30,.86);display:none;flex-direction:column;padding:16px}
+.cz-modal{position:fixed;inset:0;z-index:999;background:rgba(12,18,30,.88);display:none;flex-direction:column;padding:16px}
 .cz-modal.open{display:flex}
-.cz-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;color:#EEF4FC;font:400 9.5pt/1.2 "IM FELL English SC",serif}
+.cz-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;color:#EEF4FC;font:400 .88rem/1.2 "IM FELL English SC",serif}
 .cz-bar .cz-btns{display:flex;gap:6px;align-items:center}
-.cz-bar button{font:400 8.8pt/1.2 "IM FELL English SC",serif;padding:4px 10px;border:1px solid #DFB668;background:rgba(18,33,61,.9);color:#EEF4FC;cursor:pointer;border-radius:2px}
+.cz-bar button{font:400 .82rem/1.2 "IM FELL English SC",serif;padding:5px 11px;border:1px solid #DFB668;background:rgba(18,33,61,.9);color:#EEF4FC;cursor:pointer;border-radius:2px}
 .cz-bar button:hover{background:#DFB668;color:#0B1528}
 .cz-stage{flex:1;overflow:hidden;position:relative;background:var(--surface);border:1.5px solid var(--red);cursor:grab;display:flex;align-items:center;justify-content:center}
 .cz-stage.drag{cursor:grabbing}
-.cz-inner{transform-origin:center center;transition:transform .06s linear;width:min(94vw,1280px);padding:14px}
+.cz-inner{transform-origin:center center;transition:transform .06s linear;width:min(94vw,1440px);padding:14px}
 .cz-inner svg{display:block;width:100%;height:auto}
-ul.clean{margin:.06in 0;padding-left:.22in} ul.clean li{margin:.05in 0;text-align:justify}
-ol.items{list-style:none;padding:0;margin:.05in 0;counter-reset:n}
-ol.items li{counter-increment:n;position:relative;padding-left:.3in;margin:.07in 0;break-inside:avoid;text-align:justify}
-ol.items li::before{content:counter(n,lower-roman)".";position:absolute;left:0;top:.03em;width:.24in;text-align:right;color:var(--grey);font-size:9.3pt}
-code{font-size:8.8pt}
-.fin{text-align:center;margin-top:.32in;font-size:16pt;color:var(--red)}
-@media (max-width:640px){body{padding:8px}.folio{border-width:1.8px}.folio::before{inset:4px}.folio>i{width:6px;height:6px}.folio>i:nth-child(1){top:-4px;left:-4px}.folio>i:nth-child(2){top:-4px;right:-4px}.folio>i:nth-child(3){bottom:-4px;left:-4px}.folio>i:nth-child(4){bottom:-4px;right:-4px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:22px 16px 28px}.mast h1{font-size:23pt}}
-@media print{body{padding:0}.toolbar,.cz-modal,.chart-box::after{display:none !important}.folio{max-width:none;box-shadow:none;border-width:1.8px}main{padding:.34in .38in .42in}}
+ul.clean{margin:.4rem 0;padding-left:1.35rem} ul.clean li{margin:.35rem 0;text-align:justify}
+ol.items{list-style:none;padding:0;margin:.35rem 0;counter-reset:n}
+ol.items li{counter-increment:n;position:relative;padding-left:1.9rem;margin:.45rem 0;break-inside:avoid;text-align:justify}
+ol.items li::before{content:counter(n,lower-roman)".";position:absolute;left:0;top:.06em;width:1.45rem;text-align:right;color:var(--grey);font-size:.86rem}
+code{font-size:.84rem}
+.fin{text-align:center;margin-top:1.8rem;font-size:1.45rem;color:var(--red)}
+@media (max-width:720px){body{padding:6px}.folio{border-width:1.8px}.folio::before{inset:4px}.folio>i{width:6px;height:6px}.folio>i:nth-child(1){top:-4px;left:-4px}.folio>i:nth-child(2){top:-4px;right:-4px}.folio>i:nth-child(3){bottom:-4px;left:-4px}.folio>i:nth-child(4){bottom:-4px;right:-4px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:18px 14px 24px}}
+@media print{html{font-size:11pt !important}body{padding:0}.toolbar,.cz-modal,.chart-box::after{display:none !important}.folio{max-width:none !important;box-shadow:none;border-width:1.8px}main{padding:.34in .38in .42in}}
 </style>
 </head>
 <body>
 <div class="folio"><i></i><i></i><i></i><i></i>
-<main data-ticker="XPRO" data-date="2026-12-05" data-subsector="oilfield_services">
+<main data-ticker="XPRO" data-date="2026-12-06" data-subsector="oilfield_services">
   <div class="toolbar">
     <div class="zoom-grp">
       <button type="button" class="btn" id="zm-out" title="Decrease text zoom">A−</button>
-      <span class="zoom-lbl" id="zm-lbl">100%</span>
+      <span class="zoom-lbl" id="zm-lbl" title="Click to reset to Auto resolution calibration">Auto</span>
       <button type="button" class="btn" id="zm-in" title="Increase text zoom">A+</button>
       <button type="button" class="btn" id="wide-btn" title="Toggle wider chart layout">Wide</button>
     </div>
@@ -137,13 +139,13 @@ code{font-size:8.8pt}
   </div>
   <div class="rh">
     <span>dmic7995 · energy desk — mensura equity dossier</span>
-    <span>XPRO · Oilfield &amp; Offshore Services · 5 December 2026</span>
+    <span>XPRO · Oilfield &amp; Offshore Services · 6 December 2026</span>
   </div>
   <header class="mast">
     <svg width="88" height="14" viewBox="0 0 88 14"><line x1="0" y1="7" x2="36" y2="7" stroke="var(--red)" stroke-width=".8"/><circle cx="44" cy="7" r="2.8" fill="var(--red)"/><line x1="52" y1="7" x2="88" y2="7" stroke="var(--red)" stroke-width=".8"/></svg>
     <h1><span class="ini">E</span>xpro Ltd</h1>
     <div class="sub">XPRO · NYSE · Oilfield &amp; Offshore Services (Oil &amp; Gas Equipment &amp; Services)</div>
-    <div class="date">Compiled 5 December 2026 · Spot as of 2026-12-04 · Fincept Terminal · SEC EDGAR XBRL · FRED/BLS (2026-12-06) · Tabula Mercatuum</div>
+    <div class="date">Compiled 6 December 2026 · Spot as of 2026-12-04 · Fincept Terminal · SEC EDGAR XBRL · FRED/BLS (2026-12-06) · Tabula Mercatuum</div>
     <p class="epi" id="epi-q">Sed omnia in mensura, et numero, et pondere disposuisti.<span id="epi-r">Sap. xi. 21</span></p>
   </header>
 
@@ -794,29 +796,107 @@ code{font-size:8.8pt}
     apply(root.getAttribute('data-theme') === 'nocturne' ? 'mensura' : 'nocturne');
   });
 
-  // Page Zoom (A- / A+ / Wide toggle)
-  var basePt = 11.6, zmPct = 100, wide = false;
+  // Automatic Resolution, Viewport, Device & Browser Adaptive Typography + User Zoom Override
+  var zmPct = 100, wide = false;
   try {
-    var sz = parseInt(localStorage.getItem('mensura-zoom'), 10);
-    if(sz >= 80 && sz <= 145) zmPct = sz;
+    var sz = parseInt(localStorage.getItem('mensura-zoom-v2'), 10);
+    if(sz >= 80 && sz <= 160) zmPct = sz;
     wide = localStorage.getItem('mensura-wide') === '1';
   } catch(e) {}
   var zmLbl = document.getElementById('zm-lbl');
   var wideBtn = document.getElementById('wide-btn');
+
+  function detectEnvironment(){
+    var ua = navigator.userAgent || '';
+    var vw = window.innerWidth || document.documentElement.clientWidth || 1280;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    var sw = (window.screen && window.screen.width) || vw;
+    var sh = (window.screen && window.screen.height) || vh;
+    var dpr = Math.max(1, Math.min(4, window.devicePixelRatio || 1));
+    var physW = Math.round(Math.max(sw, vw) * dpr);
+    var isTouch = (navigator.maxTouchPoints || 0) > 0 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+
+    // Detect Browser Engine (Safari/WebKit renders Garamond noticeably smaller & thinner than Blink/Gecko)
+    var browser = 'Chrome', browserFactor = 1.00;
+    if(/Edg\//i.test(ua)){ browser = 'Edge'; browserFactor = 1.01; }
+    else if(/Firefox|FxiOS/i.test(ua)){ browser = 'Firefox'; browserFactor = 1.03; }
+    else if(/Safari/i.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR/i.test(ua)){
+      browser = /iPhone|iPad|iPod/i.test(ua) || (isTouch && /Mac/i.test(ua)) ? 'iOS Safari' : 'Safari';
+      browserFactor = (browser === 'iOS Safari') ? 1.05 : 1.07;
+    }
+
+    // Detect Device Class + Resolution Tier
+    var device = 'Desktop', basePx = 21.0, autoWidth = 'min(92vw, 1180px)';
+    var isIPad = /iPad/i.test(ua) || (/Macintosh/i.test(ua) && isTouch);
+    var isPhone = (/iPhone|iPod|Android.*Mobile|Mobile/i.test(ua) && !isIPad) || (vw < 600);
+    if(isPhone){
+      device = 'Mobile';
+      basePx = vw < 390 ? 17.0 : 18.0;
+      autoWidth = '98vw';
+    } else if(isIPad || (isTouch && vw < 1100) || (vw >= 600 && vw < 1024)){
+      device = 'Tablet';
+      basePx = 19.5;
+      autoWidth = 'min(95vw, 960px)';
+    } else if(vw >= 2560 || physW >= 3600){
+      device = '4K/Ultrawide';
+      basePx = 24.5;
+      autoWidth = 'min(88vw, 1460px)';
+    } else if(vw >= 1920 || physW >= 2560){
+      device = 'HiDPI/QHD';
+      basePx = 22.8;
+      autoWidth = 'min(90vw, 1320px)';
+    } else if(vw >= 1440){
+      device = 'Desktop';
+      basePx = 21.5;
+      autoWidth = 'min(91vw, 1220px)';
+    } else {
+      device = 'Laptop';
+      basePx = 20.2;
+      autoWidth = 'min(93vw, 1120px)';
+    }
+
+    // High-DPI Retina refinement (thin Garamond stems need a gentle size lift on >= 2x displays)
+    var dprFactor = (!isPhone && dpr >= 2.0) ? 1.03 : 1.00;
+    // Viewport-aspect adjustment when browser window is narrower than screen (split-screen / tiled window)
+    var splitFactor = (!isPhone && vw < 1180 && sw >= 1440) ? 0.96 : 1.00;
+
+    var autoPx = Math.max(16.5, Math.min(28.0, basePx * browserFactor * dprFactor * splitFactor));
+    return {
+      vw: vw, vh: vh, sw: sw, sh: sh, dpr: dpr, physW: physW,
+      device: device, browser: browser, autoPx: autoPx, autoWidth: autoWidth
+    };
+  }
+
   function applyZoom(){
-    root.style.setProperty('--bm-font-size', (basePt * zmPct / 100).toFixed(2) + 'pt');
-    if(zmLbl) zmLbl.textContent = zmPct + '%';
+    var env = detectEnvironment();
+    var finalPx = Math.max(14.0, Math.min(38.0, env.autoPx * (zmPct / 100)));
+    root.style.setProperty('--bm-root-px', finalPx.toFixed(2) + 'px');
+    root.style.setProperty('--bm-max-width', wide ? 'min(96vw, 1680px)' : env.autoWidth);
+    root.setAttribute('data-device', env.device.toLowerCase());
+    root.setAttribute('data-browser', env.browser.toLowerCase());
     root.setAttribute('data-wide', wide ? '1' : '0');
+    if(zmLbl){
+      var tag = (zmPct === 100) ? ('Auto ' + Math.round(finalPx) + 'px') : (zmPct + '% · ' + Math.round(finalPx) + 'px');
+      zmLbl.textContent = tag + ' · ' + env.device + ' · ' + env.browser;
+      zmLbl.title = 'Viewport ' + env.vw + '×' + env.vh + ' (Screen ' + env.sw + '×' + env.sh + ' @' + env.dpr.toFixed(1) + 'x) — click to reset to Auto 100%';
+    }
     if(wideBtn) wideBtn.textContent = wide ? 'Standard' : 'Wide';
     try {
-      localStorage.setItem('mensura-zoom', String(zmPct));
+      localStorage.setItem('mensura-zoom-v2', String(zmPct));
       localStorage.setItem('mensura-wide', wide ? '1' : '0');
     } catch(e) {}
   }
   applyZoom();
+  var resizeTimer = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(applyZoom, 120);
+  });
+  window.addEventListener('orientationchange', function(){ setTimeout(applyZoom, 150); });
+  if(zmLbl) zmLbl.addEventListener('click', function(){ zmPct = 100; applyZoom(); });
   var zOut = document.getElementById('zm-out'), zIn = document.getElementById('zm-in');
   if(zOut) zOut.addEventListener('click', function(){ zmPct = Math.max(80, zmPct - 10); applyZoom(); });
-  if(zIn) zIn.addEventListener('click', function(){ zmPct = Math.min(140, zmPct + 10); applyZoom(); });
+  if(zIn) zIn.addEventListener('click', function(){ zmPct = Math.min(160, zmPct + 10); applyZoom(); });
   if(wideBtn) wideBtn.addEventListener('click', function(){ wide = !wide; applyZoom(); });
 
   // Interactive Chart Lightbox (click any chart to zoom 60%–400% + wheel zoom + drag pan)
