@@ -169,7 +169,7 @@ def svg_ichimoku_price_rsi_macd(
         sig_all[idx_pos] = sv
     ichi = _ichimoku(bars)
 
-    start = max(0, len(bars) - window)
+    start = max(0, len(bars) - min(window, 180))
     sl_bars = bars[start:]
     n = len(sl_bars)
     sl_close = closes[start:]
@@ -278,24 +278,37 @@ def svg_ichimoku_price_rsi_macd(
         col = "var(--up)" if hv >= 0 else "var(--down)"
         macd_bars.append(f'<rect x="{x:.1f}" y="{y1:.1f}" width="{bw:.1f}" height="{max(0.6, y2 - y1):.1f}" fill="{col}" opacity="0.45"/>')
 
+    # OHLC Candlesticks (crisp hollow green up-candles, filled crimson down-candles)
+    cw = max(1.6, min(4.8, (pw / max(1, n)) * 0.68))
+    candles_svg: List[str] = []
+    for idx_c, b in enumerate(sl_bars):
+        cx = fx(idx_c)
+        yo, yh, yl, yc = fy_p(b["open"]), fy_p(b["high"]), fy_p(b["low"]), fy_p(b["close"])
+        up = b["close"] >= b["open"]
+        col = "var(--up)" if up else "var(--down)"
+        candles_svg.append(f'<line x1="{cx:.1f}" y1="{yh:.1f}" x2="{cx:.1f}" y2="{yl:.1f}" stroke="{col}" stroke-width="0.75" opacity="0.9"/>')
+        top_y = min(yo, yc)
+        bh = max(1.1, abs(yc - yo))
+        fill_c = "var(--surface)" if up else col
+        candles_svg.append(f'<rect x="{cx - cw * 0.5:.1f}" y="{top_y:.1f}" width="{cw:.1f}" height="{bh:.1f}" fill="{fill_c}" stroke="{col}" stroke-width="0.75"/>')
+
     # Date ticks
     ticks = []
     for pos in (0, n // 4, n // 2, (3 * n) // 4, n - 1):
         ticks.append(f'<text x="{fx(pos):.1f}" y="{H - 4}" text-anchor="middle" font-size="8.2" fill="var(--soft)">{esc(sl_bars[pos]["date"][:7])}</text>')
 
     return f"""<div class="chart-box">
-<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(tk)} Ichimoku RSI MACD chart">
-  <text x="{PL}" y="15" font-family="IM FELL English SC, serif" font-size="10.8" fill="var(--red)">{esc(tk)} · Daily Price, Ichimoku Cloud (9,26,52,26), 50/200-DMA, RSI &amp; MACD</text>
-  <text x="{W - PR}" y="15" text-anchor="end" font-size="8.2" fill="var(--soft)">Close ${sl_close[-1]:,.2f} · Green/Red Kumo · Gold 50-DMA · Azure 200-DMA</text>
+<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(tk)} Ichimoku Candlestick RSI MACD chart">
+  <text x="{PL}" y="15" font-family="IM FELL English SC, serif" font-size="10.8" fill="var(--red)">{esc(tk)} · Daily OHLC Candlesticks, Ichimoku Cloud (9,26,52,26), 50/200-DMA, RSI &amp; MACD</text>
+  <text x="{W - PR}" y="15" text-anchor="end" font-size="8.2" fill="var(--soft)">Close ${sl_close[-1]:,.2f} · Green/Red Candles &amp; Kumo · Gold 50-DMA · Azure 200-DMA</text>
   {''.join(grid_p)}
   {''.join(cloud_elems)}
   {''.join(lvl_svg)}
-  <polyline fill="none" stroke="var(--gold)" stroke-width="1.15" points="{poly(sl_s50, fy_p)}"/>
-  <polyline fill="none" stroke="var(--azure)" stroke-width="1.15" stroke-dasharray="3 2" points="{poly(sl_s200, fy_p)}"/>
-  <polyline fill="none" stroke="var(--soft)" stroke-width="0.7" opacity="0.55" points="{poly(sl_tenk, fy_p)}"/>
-  <polyline fill="none" stroke="var(--red)" stroke-width="0.75" opacity="0.5" points="{poly(sl_kij, fy_p)}"/>
-  <polyline fill="none" stroke="var(--ink)" stroke-width="1.65" points="{poly(sl_close, fy_p)}"/>
-  <circle cx="{fx(n-1):.1f}" cy="{fy_p(sl_close[-1]):.1f}" r="3.1" fill="var(--red)"/>
+  <polyline fill="none" stroke="var(--gold)" stroke-width="1.2" points="{poly(sl_s50, fy_p)}"/>
+  <polyline fill="none" stroke="var(--azure)" stroke-width="1.2" stroke-dasharray="3 2" points="{poly(sl_s200, fy_p)}"/>
+  <polyline fill="none" stroke="var(--soft)" stroke-width="0.65" opacity="0.5" points="{poly(sl_tenk, fy_p)}"/>
+  <polyline fill="none" stroke="var(--red)" stroke-width="0.7" opacity="0.45" points="{poly(sl_kij, fy_p)}"/>
+  {''.join(candles_svg)}
 
   <!-- RSI(14) Panel -->
   <line x1="{PL}" y1="{R_TOP}" x2="{W - PR}" y2="{R_TOP}" stroke="var(--hair)" stroke-width="0.7"/>
@@ -322,6 +335,33 @@ def svg_ichimoku_price_rsi_macd(
 </div>"""
 
 
+def _resample_weekly_ohlc(ohlc_bars: List[Dict[str, Any]], max_weeks: int = 120) -> List[Dict[str, Any]]:
+    """Resample daily OHLC bars into clean ISO-week OHLC candlesticks for crisp ratio rendering."""
+    import datetime as _dt
+    buckets: Dict[Tuple[int, int], Dict[str, Any]] = {}
+    order: List[Tuple[int, int]] = []
+    for b in ohlc_bars:
+        try:
+            d = _dt.date.fromisoformat(str(b["date"])[:10])
+            wk = (d.isocalendar()[0], d.isocalendar()[1])
+        except Exception:
+            continue
+        o, h, l, c = float(b["open"]), float(b["high"]), float(b["low"]), float(b["close"])
+        if c <= 0 or l <= 0:
+            continue
+        if wk not in buckets:
+            buckets[wk] = {"date": str(b["date"])[:10], "open": o, "high": max(h, o, c), "low": min(l, o, c), "close": c}
+            order.append(wk)
+        else:
+            cur = buckets[wk]
+            cur["high"] = max(cur["high"], h, o, c)
+            cur["low"] = min(cur["low"], l, o, c)
+            cur["close"] = c
+            cur["date"] = str(b["date"])[:10]
+    out = [buckets[wk] for wk in order]
+    return out[-max_weeks:] if len(out) > max_weeks else out
+
+
 def svg_ratio_panel(
     title: str,
     pts: List[Tuple[str, float]],
@@ -329,22 +369,33 @@ def svg_ratio_panel(
     floor_val: Optional[float] = None,
     trigger_val: Optional[float] = None,
     log_scale: bool = True,
+    ohlc_bars: Optional[List[Dict[str, Any]]] = None,
 ) -> str:
-    """Hard-asset, sector, or peer-pair ratio chart (log-scaled by default per Daniel's mechanics note)."""
-    if len(pts) < 15:
-        return ""
-    sl = pts[-380:]
-    vals = [v for _, v in sl if v > 0]
-    if len(vals) < 15:
-        return ""
-    dates = [d for d, v in sl if v > 0]
-    med = statistics.median(vals)
-    last_v = vals[-1]
-    n = len(vals)
+    """Hard-asset, sector, or peer-pair ratio chart rendered as log-scaled Weekly OHLC Candlesticks
+    when ratio OHLC bars are supplied (matching Tabula Mercatuum ratio candlestick math)."""
+    candles: List[Dict[str, Any]] = []
+    if ohlc_bars and len(ohlc_bars) >= 15:
+        candles = _resample_weekly_ohlc(ohlc_bars, max_weeks=120) if len(ohlc_bars) > 130 else [
+            b for b in ohlc_bars if b.get("close", 0) > 0 and b.get("low", 0) > 0
+        ]
+    elif pts and len(pts) >= 15:
+        # Synthesize weekly OHLC candlesticks directly from daily ratio closes!
+        pseudo = [{"date": d, "open": v, "high": v, "low": v, "close": v} for d, v in pts[-520:] if v and v > 0]
+        candles = _resample_weekly_ohlc(pseudo, max_weeks=120) if len(pseudo) > 35 else pseudo
 
-    use_log = log_scale and min(vals) > 0
+    if len(candles) < 8:
+        return ""
+    closes = [b["close"] for b in candles]
+    highs = [b["high"] for b in candles]
+    lows = [b["low"] for b in candles]
+    dates = [b["date"] for b in candles]
+    med = statistics.median(closes)
+    last_v = closes[-1]
+    n = len(candles)
+
+    use_log = log_scale and min(lows) > 0
     tr = (lambda x: math.log(x)) if use_log else (lambda x: x)
-    all_v = list(vals) + [med]
+    all_v = list(highs) + list(lows) + [med]
     if floor_val and floor_val > 0:
         all_v.append(floor_val)
     if trigger_val and trigger_val > 0:
@@ -353,8 +404,8 @@ def svg_ratio_panel(
     pad = (t_hi - t_lo) * 0.09 or 0.1
     t_lo, t_hi = t_lo - pad, t_hi + pad
 
-    W, H = 680, 200
-    PL, PR, PT, PB = 58, 18, 24, 24
+    W, H = 680, 218
+    PL, PR, PT, PB = 58, 18, 26, 24
     pw, ph = W - PL - PR, H - PT - PB
 
     def fx(i: int) -> float:
@@ -363,7 +414,6 @@ def svg_ratio_panel(
     def fy(v: float) -> float:
         return PT + (1.0 - (tr(v) - t_lo) / (t_hi - t_lo)) * ph
 
-    poly = " ".join(f"{fx(i):.1f},{fy(v):.1f}" for i, v in enumerate(vals))
     med_y = fy(med)
 
     grid = []
@@ -382,22 +432,35 @@ def svg_ratio_panel(
         fy_f = fy(floor_val)
         extra.append(
             f'<line x1="{PL}" y1="{fy_f:.1f}" x2="{W - PR}" y2="{fy_f:.1f}" stroke="var(--down)" stroke-width="0.9" stroke-dasharray="4 3"/>'
-            f'<text x="{PL + 4}" y="{fy_f - 3:.1f}" font-size="8" fill="var(--down)">Range Floor {floor_val:.4f}</text>'
+            f'<text x="{PL + 4}" y="{fy_f - 3:.1f}" font-size="8" fill="var(--down)">1Y Floor {floor_val:.4f}</text>'
         )
     if trigger_val and trigger_val > 0:
         fy_t = fy(trigger_val)
         extra.append(
             f'<line x1="{PL}" y1="{fy_t:.1f}" x2="{W - PR}" y2="{fy_t:.1f}" stroke="var(--up)" stroke-width="0.9" stroke-dasharray="4 3"/>'
-            f'<text x="{PL + 4}" y="{fy_t + 10:.1f}" font-size="8" fill="var(--up)">Breakout Trigger {trigger_val:.4f}</text>'
+            f'<text x="{PL + 4}" y="{fy_t + 10:.1f}" font-size="8" fill="var(--up)">1Y Breakout {trigger_val:.4f}</text>'
         )
+
+    cw = max(2.2, min(6.2, (pw / max(1, n)) * 0.68))
+    candles_svg = []
+    for i, b in enumerate(candles):
+        cx = fx(i)
+        yo, yh, yl, yc = fy(b["open"]), fy(b["high"]), fy(b["low"]), fy(b["close"])
+        up = b["close"] >= b["open"]
+        col = "var(--up)" if up else "var(--down)"
+        candles_svg.append(f'<line x1="{cx:.1f}" y1="{yh:.1f}" x2="{cx:.1f}" y2="{yl:.1f}" stroke="{col}" stroke-width="0.85" opacity="0.9"/>')
+        top_y = min(yo, yc)
+        bh = max(1.2, abs(yc - yo))
+        fill_c = "var(--surface)" if up else col
+        candles_svg.append(f'<rect x="{cx - cw * 0.5:.1f}" y="{top_y:.1f}" width="{cw:.1f}" height="{bh:.1f}" fill="{fill_c}" stroke="{col}" stroke-width="0.8"/>')
 
     ticks = [
         f'<text x="{fx(pos):.1f}" y="{H - 6}" text-anchor="middle" font-size="8.2" fill="var(--soft)">{esc(dates[pos][:7])}</text>'
-        for pos in (0, n // 2, n - 1)
+        for pos in (0, n // 3, (2 * n) // 3, n - 1)
     ]
     fmt_last = f"{last_v:.4f}" if last_v < 1 else f"{last_v:.2f}"
     fmt_med = f"{med:.4f}" if med < 1 else f"{med:.2f}"
-    scale_tag = "log scale" if use_log else "linear"
+    scale_tag = "Weekly Candlesticks · log" if use_log else "Weekly Candlesticks · linear"
 
     return f"""<div class="chart-box">
 <svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(title)}">
@@ -406,8 +469,7 @@ def svg_ratio_panel(
   {''.join(grid)}
   <line x1="{PL}" y1="{med_y:.1f}" x2="{W - PR}" y2="{med_y:.1f}" stroke="var(--gold)" stroke-width="1" stroke-dasharray="4 3"/>
   {''.join(extra)}
-  <polyline fill="none" stroke="var(--azure)" stroke-width="1.65" points="{poly}"/>
-  <circle cx="{fx(n - 1):.1f}" cy="{fy(last_v):.1f}" r="3.1" fill="var(--red)"/>
+  {''.join(candles_svg)}
   <line x1="{PL}" y1="{H - PB}" x2="{W - PR}" y2="{H - PB}" stroke="var(--ink)" stroke-width="0.8"/>
   {''.join(ticks)}
 </svg>
@@ -820,5 +882,285 @@ def svg_capital_allocation_bars(
   {''.join(grid)}
   {''.join(bars_svg)}
   <line x1="{PL}" y1="{zy:.1f}" x2="{W - PR}" y2="{zy:.1f}" stroke="var(--ink)" stroke-width="0.9"/>
+</svg>
+</div>"""
+
+
+def svg_three_col_sankey(
+    title: str,
+    subtitle: str,
+    left_nodes: List[Tuple[str, float, str]],
+    center_label: str,
+    center_total: float,
+    right_nodes: List[Tuple[str, float, str]],
+    fmt_usd: Callable[[Optional[float]], str],
+) -> str:
+    """Comprehensive 3-column inline SVG Sankey diagram:
+       LEFT (Where Revenue / Cash Comes From) -> CENTER (Total Pool) -> RIGHT (Where Every Dollar Goes).
+    All inflows and outflows scale cleanly to the central pool with zero label overlap."""
+    l_valid = [(lbl, abs(float(v)), col) for lbl, v, col in left_nodes if v is not None and abs(float(v)) > 0]
+    r_valid = [(lbl, abs(float(v)), col) for lbl, v, col in right_nodes if v is not None and abs(float(v)) > 0]
+    if not l_valid or not r_valid or not center_total or center_total <= 0:
+        return ""
+
+    sum_l = sum(v for _, v, _ in l_valid)
+    sum_r = sum(v for _, v, _ in r_valid)
+    pool_denom = max(float(center_total), sum_l, sum_r)
+
+    W = 720
+    LX, LW = 186, 12
+    CX, CW = 354, 14
+    RX, RW = 522, 12
+    TOP = 46.0
+    gap = 9.0
+    n_max = max(len(l_valid), len(r_valid))
+    avail_h = max(170.0, n_max * 28.0 + 18.0)
+    usable_l = max(80.0, avail_h - gap * max(0, len(l_valid) - 1))
+    usable_r = max(80.0, avail_h - gap * max(0, len(r_valid) - 1))
+
+    # Center bar height
+    c_h = max(56.0, min(avail_h * 0.86, (float(center_total) / pool_denom) * min(usable_l, usable_r)))
+    c_y0 = TOP + (avail_h - c_h) * 0.5
+
+    # Compute left node positions
+    l_heights = [max(10.0, (v / sum_l) * usable_l * 0.86) for _, v, _ in l_valid]
+    tot_lh = sum(l_heights) + gap * max(0, len(l_valid) - 1)
+    cur_ly = TOP + max(0.0, (avail_h - tot_lh) * 0.5)
+
+    # Compute right node positions
+    r_heights = [max(10.0, (v / sum_r) * usable_r * 0.86) for _, v, _ in r_valid]
+    tot_rh = sum(r_heights) + gap * max(0, len(r_valid) - 1)
+    cur_ry = TOP + max(0.0, (avail_h - tot_rh) * 0.5)
+
+    H = int(max(TOP + avail_h + 24, cur_ly + tot_lh + 24, cur_ry + tot_rh + 24))
+
+    ribbons: List[str] = []
+    nodes_svg: List[str] = []
+
+    # Left -> Center ribbons & left labels
+    cur_cl = c_y0
+    mx_l = 0.5 * (LX + LW + CX)
+    for (lbl, val, col), lh in zip(l_valid, l_heights):
+        ch_seg = max(2.5, (val / sum_l) * c_h)
+        y1_t, y1_b = cur_ly, cur_ly + lh
+        y2_t, y2_b = cur_cl, cur_cl + ch_seg
+        x1, x2 = LX + LW, CX
+        d = (
+            f"M {x1:.1f} {y1_t:.1f} C {mx_l:.1f} {y1_t:.1f}, {mx_l:.1f} {y2_t:.1f}, {x2:.1f} {y2_t:.1f} "
+            f"L {x2:.1f} {y2_b:.1f} C {mx_l:.1f} {y2_b:.1f}, {mx_l:.1f} {y1_b:.1f}, {x1:.1f} {y1_b:.1f} Z"
+        )
+        ribbons.append(f'<path d="{d}" fill="{col}" fill-opacity="0.28" stroke="{col}" stroke-opacity="0.48" stroke-width="0.6"/>')
+        nodes_svg.append(f'<rect x="{LX}" y="{y1_t:.1f}" width="{LW}" height="{lh:.1f}" fill="{col}" rx="1.5"/>')
+        pct = (val / sum_l) * 100.0
+        mid_y = y1_t + lh * 0.5
+        short_lbl = lbl if len(lbl) <= 24 else lbl[:23] + "…"
+        nodes_svg.append(
+            f'<text x="{LX - 6}" y="{mid_y - 1.2:.1f}" text-anchor="end" font-size="8.6" font-weight="600" fill="var(--ink)">{esc(short_lbl)}</text>'
+            f'<text x="{LX - 6}" y="{mid_y + 8.4:.1f}" text-anchor="end" font-size="7.8" fill="var(--soft)">{esc(fmt_usd(val))} ({pct:.1f}%)</text>'
+        )
+        cur_ly += lh + gap
+        cur_cl += ch_seg
+
+    # Center -> Right ribbons & right labels
+    cur_cr = c_y0
+    mx_r = 0.5 * (CX + CW + RX)
+    for (lbl, val, col), rh in zip(r_valid, r_heights):
+        ch_seg = max(2.5, (val / sum_r) * c_h)
+        y1_t, y1_b = cur_cr, cur_cr + ch_seg
+        y2_t, y2_b = cur_ry, cur_ry + rh
+        x1, x2 = CX + CW, RX
+        d = (
+            f"M {x1:.1f} {y1_t:.1f} C {mx_r:.1f} {y1_t:.1f}, {mx_r:.1f} {y2_t:.1f}, {x2:.1f} {y2_t:.1f} "
+            f"L {x2:.1f} {y2_b:.1f} C {mx_r:.1f} {y2_b:.1f}, {mx_r:.1f} {y1_b:.1f}, {x1:.1f} {y1_b:.1f} Z"
+        )
+        ribbons.append(f'<path d="{d}" fill="{col}" fill-opacity="0.28" stroke="{col}" stroke-opacity="0.48" stroke-width="0.6"/>')
+        nodes_svg.append(f'<rect x="{RX}" y="{y2_t:.1f}" width="{RW}" height="{rh:.1f}" fill="{col}" rx="1.5"/>')
+        pct = (val / sum_r) * 100.0
+        mid_y = y2_t + rh * 0.5
+        short_lbl = lbl if len(lbl) <= 24 else lbl[:23] + "…"
+        nodes_svg.append(
+            f'<text x="{RX + RW + 6}" y="{mid_y - 1.2:.1f}" text-anchor="start" font-size="8.6" font-weight="600" fill="var(--ink)">{esc(short_lbl)}</text>'
+            f'<text x="{RX + RW + 6}" y="{mid_y + 8.4:.1f}" text-anchor="start" font-size="7.8" fill="var(--soft)">{esc(fmt_usd(val))} ({pct:.1f}%)</text>'
+        )
+        cur_ry += rh + gap
+        cur_cr += ch_seg
+
+    return f"""<div class="chart-box">
+<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(title)}">
+  <text x="12" y="16" font-family="IM FELL English SC, serif" font-size="10.6" fill="var(--red)">{esc(title)}</text>
+  <text x="{W - 12}" y="16" text-anchor="end" font-size="8.1" fill="var(--soft)">{esc(subtitle)}</text>
+  <text x="{LX - 6}" y="33" text-anchor="end" font-family="IM FELL English SC, serif" font-size="8.2" fill="var(--soft)">SOURCES / INFLOWS</text>
+  <text x="{CX + CW * 0.5:.1f}" y="33" text-anchor="middle" font-family="IM FELL English SC, serif" font-size="8.4" fill="var(--ink)">{esc(center_label)}: {esc(fmt_usd(center_total))}</text>
+  <text x="{RX + RW + 6}" y="33" text-anchor="start" font-family="IM FELL English SC, serif" font-size="8.2" fill="var(--soft)">USES / ALLOCATION</text>
+  {''.join(ribbons)}
+  <rect x="{CX}" y="{c_y0:.1f}" width="{CW}" height="{c_h:.1f}" fill="var(--ink)" rx="1.8"/>
+  {''.join(nodes_svg)}
+</svg>
+</div>"""
+
+
+def svg_combo_bars_and_lines(
+    title: str,
+    rows: List[Dict[str, Any]],
+    bar_nom_key: str,
+    bar_real_key: str,
+    line_nom_key: str,
+    line_real_key: str,
+    fmt_left: Callable[[Optional[float]], str],
+    fmt_right: Callable[[Optional[float]], str],
+    bar_nom_lbl: str = "Nom Rev",
+    bar_real_lbl: str = "Real Rev",
+    line_nom_lbl: str = "Nom EPS",
+    line_real_lbl: str = "Real EPS (CPI)",
+) -> str:
+    """Dual-axis institutional financial combo chart over full Q1 2018+ quarterly history:
+      - Left Y-Axis: Grouped vertical BARS for Nominal & Inflation-Adjusted Revenue (or OCF)
+      - Right Y-Axis: Overlaid dual LINES with markers for Nominal & Inflation-Adjusted EPS (or FCF)
+      - Highlights 2020 pandemic PPI artifact zone and prints exact latest figures in the legend."""
+    pts = [
+        r for r in rows
+        if (r.get(bar_nom_key) is not None and r.get(bar_real_key) is not None)
+        or (r.get(line_nom_key) is not None and r.get(line_real_key) is not None)
+    ]
+    if len(pts) < 2:
+        return ""
+    n = len(pts)
+
+    bar_vals = [float(r[k]) for r in pts for k in (bar_nom_key, bar_real_key) if r.get(k) is not None]
+    line_vals = [float(r[k]) for r in pts for k in (line_nom_key, line_real_key) if r.get(k) is not None]
+    if not bar_vals:
+        return ""
+
+    b_lo = min(0.0, min(bar_vals) * 1.15)
+    b_hi = max(1.0, max(bar_vals) * 1.18)
+
+    has_lines = len(line_vals) >= 2
+    if has_lines:
+        l_lo_raw, l_hi_raw = min(line_vals), max(line_vals)
+        l_pad = (l_hi_raw - l_lo_raw) * 0.16 or max(abs(l_hi_raw) * 0.2, 0.5)
+        l_lo, l_hi = l_lo_raw - l_pad, l_hi_raw + l_pad
+    else:
+        l_lo, l_hi = -1.0, 1.0
+
+    W, H = 720, 276
+    PL, PR, PT, PB = 62, 58, 44, 34
+    pw, ph = W - PL - PR, H - PT - PB
+    slot = pw / max(1, n)
+    bw = max(2.2, min(11.0, slot * 0.36))
+
+    def cx_of(i: int) -> float:
+        return PL + (i + 0.5) * slot
+
+    def fy_bar(v: float) -> float:
+        return PT + (1.0 - (v - b_lo) / (b_hi - b_lo)) * ph
+
+    def fy_line(v: float) -> float:
+        return PT + (1.0 - (v - l_lo) / (l_hi - l_lo)) * ph
+
+    b_zero = fy_bar(0.0)
+
+    # 2020 pandemic artifact shading
+    art_idx = [i for i, r in enumerate(pts) if r.get("is_2020_artifact")]
+    art_band = ""
+    if art_idx:
+        ax0 = cx_of(art_idx[0]) - slot * 0.5
+        ax1 = cx_of(art_idx[-1]) + slot * 0.5
+        art_band = (
+            f'<rect x="{ax0:.1f}" y="{PT}" width="{max(6.0, ax1 - ax0):.1f}" height="{ph}" fill="var(--gold)" fill-opacity="0.11"/>'
+            f'<text x="{(ax0 + ax1) * 0.5:.1f}" y="{PT + 10}" text-anchor="middle" font-size="7.4" fill="var(--gold)">2020 PPI Artifact</text>'
+        )
+
+    # Left & right grids
+    grid = []
+    for k in range(5):
+        frac = k / 4.0
+        bv = b_lo + (b_hi - b_lo) * frac
+        y = fy_bar(bv)
+        grid.append(
+            f'<line x1="{PL}" y1="{y:.1f}" x2="{W - PR}" y2="{y:.1f}" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/>'
+            f'<text x="{PL - 6}" y="{y + 3:.1f}" text-anchor="end" font-size="8.0" fill="var(--soft)">{esc(fmt_left(bv))}</text>'
+        )
+        if has_lines:
+            lv = l_lo + (l_hi - l_lo) * frac
+            grid.append(
+                f'<text x="{W - PR + 6}" y="{y + 3:.1f}" text-anchor="start" font-size="8.0" fill="var(--up)">{esc(fmt_right(lv))}</text>'
+            )
+
+    l_zero_svg = ""
+    if has_lines and l_lo < 0 < l_hi:
+        ly0 = fy_line(0.0)
+        l_zero_svg = f'<line x1="{PL}" y1="{ly0:.1f}" x2="{W - PR}" y2="{ly0:.1f}" stroke="var(--up)" stroke-width="0.7" stroke-dasharray="4 3" opacity="0.5"/>'
+
+    # Grouped vertical bars (Nominal azure + Real crimson)
+    bars_svg: List[str] = []
+    for i, r in enumerate(pts):
+        cx = cx_of(i)
+        bn = r.get(bar_nom_key)
+        br = r.get(bar_real_key)
+        if bn is not None:
+            yn = fy_bar(float(bn))
+            bars_svg.append(
+                f'<rect x="{cx - bw - 0.6:.1f}" y="{min(yn, b_zero):.1f}" width="{bw:.1f}" '
+                f'height="{max(1.2, abs(yn - b_zero)):.1f}" fill="var(--azure)" fill-opacity="0.50" stroke="var(--azure)" stroke-width="0.55" rx="0.8"/>'
+            )
+        if br is not None:
+            yr = fy_bar(float(br))
+            bars_svg.append(
+                f'<rect x="{cx + 0.6:.1f}" y="{min(yr, b_zero):.1f}" width="{bw:.1f}" '
+                f'height="{max(1.2, abs(yr - b_zero)):.1f}" fill="var(--red)" fill-opacity="0.80" stroke="var(--red)" stroke-width="0.55" rx="0.8"/>'
+            )
+
+    # Dual overlaid lines (Nominal ink + Real green) with circle markers
+    lines_svg: List[str] = []
+    if has_lines:
+        nom_pts = [(cx_of(i), fy_line(float(r[line_nom_key]))) for i, r in enumerate(pts) if r.get(line_nom_key) is not None]
+        real_pts = [(cx_of(i), fy_line(float(r[line_real_key]))) for i, r in enumerate(pts) if r.get(line_real_key) is not None]
+        if len(nom_pts) >= 2:
+            pstr = " ".join(f"{x:.1f},{y:.1f}" for x, y in nom_pts)
+            lines_svg.append(f'<polyline fill="none" stroke="var(--ink)" stroke-width="1.85" points="{pstr}"/>')
+            for x, y in nom_pts:
+                lines_svg.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.2" fill="var(--ink)"/>')
+        if len(real_pts) >= 2:
+            pstr = " ".join(f"{x:.1f},{y:.1f}" for x, y in real_pts)
+            lines_svg.append(f'<polyline fill="none" stroke="var(--up)" stroke-width="2.1" stroke-dasharray="5 2" points="{pstr}"/>')
+            for x, y in real_pts:
+                lines_svg.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.4" fill="var(--surface)" stroke="var(--up)" stroke-width="1.3"/>')
+
+    # Clean x-axis ticks (every ~4 quarters + latest)
+    step = max(1, (n + 7) // 8)
+    tick_idxs = sorted(set(list(range(0, n, step)) + [n - 1]))
+    ticks = [
+        f'<text x="{cx_of(i):.1f}" y="{H - 12}" text-anchor="middle" font-size="7.8" fill="var(--soft)">{esc(pts[i]["qkey"])}</text>'
+        for i in tick_idxs
+    ]
+
+    # Latest values for top legend
+    last_bn = next((fmt_left(r[bar_nom_key]) for r in reversed(pts) if r.get(bar_nom_key) is not None), "—")
+    last_br = next((fmt_left(r[bar_real_key]) for r in reversed(pts) if r.get(bar_real_key) is not None), "—")
+    last_ln = next((fmt_right(r[line_nom_key]) for r in reversed(pts) if r.get(line_nom_key) is not None), "—")
+    last_lr = next((fmt_right(r[line_real_key]) for r in reversed(pts) if r.get(line_real_key) is not None), "—")
+
+    return f"""<div class="chart-box">
+<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(title)}">
+  <text x="{PL}" y="15" font-family="IM FELL English SC, serif" font-size="10.6" fill="var(--red)">{esc(title)}</text>
+  <rect x="{PL}" y="23" width="8" height="8" fill="var(--azure)" fill-opacity="0.55" stroke="var(--azure)" stroke-width="0.6"/>
+  <text x="{PL + 12}" y="30" font-size="7.9" fill="var(--ink)">{esc(bar_nom_lbl)} ({esc(last_bn)})</text>
+  <rect x="{PL + 138}" y="23" width="8" height="8" fill="var(--red)" fill-opacity="0.82"/>
+  <text x="{PL + 150}" y="30" font-size="7.9" fill="var(--ink)">{esc(bar_real_lbl)} ({esc(last_br)})</text>
+  <line x1="{PL + 298}" y1="27" x2="{PL + 314}" y2="27" stroke="var(--ink)" stroke-width="2"/>
+  <circle cx="{PL + 306}" cy="27" r="2.2" fill="var(--ink)"/>
+  <text x="{PL + 319}" y="30" font-size="7.9" fill="var(--ink)">{esc(line_nom_lbl)} ({esc(last_ln)})</text>
+  <line x1="{PL + 444}" y1="27" x2="{PL + 460}" y2="27" stroke="var(--up)" stroke-width="2.1" stroke-dasharray="4 2"/>
+  <circle cx="{PL + 452}" cy="27" r="2.3" fill="var(--surface)" stroke="var(--up)" stroke-width="1.2"/>
+  <text x="{PL + 465}" y="30" font-size="7.9" fill="var(--up)">{esc(line_real_lbl)} ({esc(last_lr)})</text>
+  {art_band}
+  {''.join(grid)}
+  {l_zero_svg}
+  {''.join(bars_svg)}
+  {''.join(lines_svg)}
+  <line x1="{PL}" y1="{b_zero:.1f}" x2="{W - PR}" y2="{b_zero:.1f}" stroke="var(--ink)" stroke-width="0.9"/>
+  <line x1="{PL}" y1="{PT}" x2="{PL}" y2="{PT + ph}" stroke="var(--hair)" stroke-width="0.8"/>
+  <line x1="{W - PR}" y1="{PT}" x2="{W - PR}" y2="{PT + ph}" stroke="var(--up)" stroke-width="0.8" opacity="0.6"/>
+  {''.join(ticks)}
 </svg>
 </div>"""

@@ -931,6 +931,22 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     graham = val_bundle["graham_number"]
     graham_vs_px = val_bundle["graham_vs_price_pct"]
 
+    # Backfill missing quarterly EPS (e.g. Canadian TSX tickers reporting net_income without eps_diluted)
+    qf_by_qk = {str(r.get("qkey") or ""): r for r in q_fins if r.get("qkey")}
+    sh_fallback = num(info.get("shares_outstanding")) or (num(fys[0].get("shares")) if fys else None)
+    q_hist_enriched: List[Dict[str, Any]] = []
+    for qr in (q_hist_rows or []):
+        row_c = dict(qr)
+        if row_c.get("eps_diluted") is None:
+            m_qf = qf_by_qk.get(str(row_c.get("qkey") or ""))
+            if m_qf and m_qf.get("eps_diluted") is not None:
+                row_c["eps_diluted"] = m_qf["eps_diluted"]
+            elif row_c.get("net_income") is not None:
+                sh_q = num(row_c.get("shares")) or (num(m_qf.get("shares")) if m_qf else None) or sh_fallback
+                if sh_q and sh_q > 0:
+                    row_c["eps_diluted"] = round(float(row_c["net_income"]) / float(sh_q), 4)
+        q_hist_enriched.append(row_c)
+
     # Dual-deflator real financial & cash-flow audit (Q1 2018+ standalone quarterly history)
     defl_audit = compute_dual_deflator_audit(
         financials,
@@ -939,23 +955,38 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         cpi_map,
         ext_ppi_monthly,
         sub.get("key", "oil_ep"),
-        quarterly_history=q_hist_rows,
+        quarterly_history=q_hist_enriched,
     )
 
-    # Hard-asset & pair ratios
-    gold_by_d = {b["date"]: b["close"] for b in gold_bars if b["close"] > 0}
-    silver_by_d = {b["date"]: b["close"] for b in silver_bars if b["close"] > 0}
-    wti_by_d = {b["date"]: b["close"] for b in wti_bars if b["close"] > 0}
-    ng_by_d = {b["date"]: b["close"] for b in ng_bars if b["close"] > 0}
-    etf_by_d = {b["date"]: b["close"] for b in etf_bars if b["close"] > 0}
-    peer_by_d = {b["date"]: b["close"] for b in peer_bars if b["close"] > 0}
+    # Hard-asset & pair ratios (both close tuples and true OHLC ratio bars for Weekly Candlesticks!)
+    def _build_ratio_ohlc(s_bars: List[Dict[str, Any]], b_bars: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        bm = {b["date"]: b for b in b_bars if b.get("close", 0) > 0 and b.get("open", 0) > 0 and b.get("high", 0) > 0 and b.get("low", 0) > 0}
+        out_r: List[Dict[str, Any]] = []
+        for s in s_bars:
+            b = bm.get(s["date"])
+            if not b or s.get("close", 0) <= 0 or s.get("open", 0) <= 0:
+                continue
+            ro = s["open"] / b["open"]
+            rc = s["close"] / b["close"]
+            rh = max(ro, rc, s["high"] / b["high"])
+            rl = min(ro, rc, s["low"] / b["low"])
+            if rl > 0 and rc > 0:
+                out_r.append({"date": s["date"], "open": ro, "high": rh, "low": rl, "close": rc})
+        return out_r
 
-    gold_ratio_pts = [(b["date"], b["close"] / gold_by_d[b["date"]]) for b in bars if b["date"] in gold_by_d]
-    silver_ratio_pts = [(b["date"], b["close"] / silver_by_d[b["date"]]) for b in bars if b["date"] in silver_by_d]
-    wti_ratio_pts = [(b["date"], b["close"] / wti_by_d[b["date"]]) for b in bars if b["date"] in wti_by_d]
-    ng_ratio_pts = [(b["date"], b["close"] / ng_by_d[b["date"]]) for b in bars if b["date"] in ng_by_d]
-    etf_ratio_pts = [(b["date"], b["close"] / etf_by_d[b["date"]]) for b in bars if b["date"] in etf_by_d]
-    peer_ratio_pts = [(b["date"], b["close"] / peer_by_d[b["date"]]) for b in bars if b["date"] in peer_by_d]
+    gold_ratio_ohlc = _build_ratio_ohlc(bars, gold_bars)
+    silver_ratio_ohlc = _build_ratio_ohlc(bars, silver_bars)
+    wti_ratio_ohlc = _build_ratio_ohlc(bars, wti_bars)
+    ng_ratio_ohlc = _build_ratio_ohlc(bars, ng_bars)
+    etf_ratio_ohlc = _build_ratio_ohlc(bars, etf_bars)
+    peer_ratio_ohlc = _build_ratio_ohlc(bars, peer_bars)
+
+    gold_ratio_pts = [(r["date"], r["close"]) for r in gold_ratio_ohlc]
+    silver_ratio_pts = [(r["date"], r["close"]) for r in silver_ratio_ohlc]
+    wti_ratio_pts = [(r["date"], r["close"]) for r in wti_ratio_ohlc]
+    ng_ratio_pts = [(r["date"], r["close"]) for r in ng_ratio_ohlc]
+    etf_ratio_pts = [(r["date"], r["close"]) for r in etf_ratio_ohlc]
+    peer_ratio_pts = [(r["date"], r["close"]) for r in peer_ratio_ohlc]
 
     gold_spot = num((bench_quotes.get("GC=F") or {}).get("price")) or (gold_bars[-1]["close"] if gold_bars else None)
     silver_spot = num((bench_quotes.get("SI=F") or {}).get("price")) or (silver_bars[-1]["close"] if silver_bars else None)
@@ -1166,7 +1197,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         if tech_snap.get("rsi14") is not None:
             t_parts.append(f"RSI(14) {tech_snap['rsi14']:.1f}")
         if tp_result:
-            t_parts.append(f"Tri-Peak Fractals {len(tp_result.get('tops', []))}T/{len(tp_result.get('bottoms', []))}B")
+            t_parts.append(f"Tri-Peak Fractals {tp_result.get('top_count', 0)}T/{tp_result.get('bottom_count', 0)}B")
         short_bullets.append("<strong>Technical Frame:</strong> " + "; ".join(t_parts) + ". <em>[T]</em>")
 
     # Falsification line
@@ -1179,16 +1210,47 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         short_bullets.append("<strong>Checkable Invalidation Line:</strong> Structural posture weakens on " + " or ".join(fals_parts) + ".")
 
     # ══════════════════════════════════════════════════════════════════════════
-    # §3. WHERE EVERY DOLLAR OF REVENUE WENT (QUARTERLY-FIRST SANKEY + FINANCIALS)
+    # §3. COMPREHENSIVE REVENUE & CASH-FLOW ANALYTICS (3-COL SANKEYS + PROSE)
     # ══════════════════════════════════════════════════════════════════════════
     sankey_svg = ""
+    cf_sankey_svg = ""
     cost_anatomy_html = ""
-    # Prefer latest quarter for Sankey (quarterly-first!), fall back to latest FY if missing
+    cashflow_narrative_html = ""
+
+    # Subsector-accurate operating revenue source labels (never generic placeholders)
+    _REV_SOURCE_LABELS = {
+        "refining": "Refined Product & Marketing Sales",
+        "integrated": "Upstream Crude/Gas & Refining Sales",
+        "oil_ep": "Crude Oil, Condensate & Gas Production",
+        "gas_ep": "Natural Gas Production & Sales",
+        "gas_ngl_ep": "Natural Gas & NGL Production Sales",
+        "royalty_oil_gas": "Oil & Gas Net-Profits Royalty Proceeds",
+        "royalty_gas": "Natural Gas Mineral & Royalty Proceeds",
+        "contract_drilling": "Contract Rig Day-Rate & Equipment Rev.",
+        "oilfield_services": "Oilfield Services & Engineered Tools",
+        "chem_ofs": "Completion Brine Fluids & Water Services",
+        "offshore_aviation": "Offshore Helicopter & SAR Aviation Fees",
+        "crude_midstream": "Crude Terminals, Storage & Marketing",
+        "gas_storage_pipe": "Gas Storage & Regulated Pipeline Fees",
+        "gas_pipe_ngl": "Gas Pipeline Tariffs & NGL Liquids",
+        "midstream_refining": "Gas Processing & Refining Product Sales",
+        "water_midstream": "Produced-Water Gathering & Disposal Fees",
+        "surface_land_water": "Permian Surface Easements & Water Royalties",
+        "pipe_construction": "Pipeline & Utility Construction Contracts",
+        "ethanol_biofuels": "Ethanol, Distillers Grains & Corn Oil",
+        "midstream_lng": "Fee-Based Midstream & LNG Tolling",
+        "tankers": "Crude Oil Tanker Voyage & Charter TCE",
+    }
+    primary_rev_lbl = _REV_SOURCE_LABELS.get(sub.get("key", "oil_ep"), f"{sub.get('label', 'Operating')} Revenue")
+
     sankey_src = next((q for q in q_fins if q.get("revenue") and q["revenue"] > 0), None)
     sankey_lbl = sankey_src["qkey"] if sankey_src else (f"FY{fys[0]['year']}" if fys else "")
     if sankey_src is None and fys:
         sankey_src = fys[0]
 
+    rev0 = None
+    branches: List[Tuple[str, float, str]] = []
+    int0 = tax0 = ni0 = None
     if sankey_src:
         rev0 = sankey_src.get("revenue")
         if rev0 and rev0 > 0:
@@ -1200,7 +1262,20 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             int0 = sankey_src.get("interest_expense")
             tax0 = sankey_src.get("tax_provision")
             ni0 = sankey_src.get("net_income")
-            branches: List[Tuple[str, float, str]] = []
+            eq_inc0 = sankey_src.get("equity_income")
+            oth_non0 = sankey_src.get("other_non_op")
+
+            # Left inflows: where revenue & income came from
+            rev_left: List[Tuple[str, float, str]] = [(primary_rev_lbl, rev0, "var(--azure)")]
+            total_inflow_rev = rev0
+            if eq_inc0 and eq_inc0 > 0:
+                rev_left.append(("Equity Affiliate Income", eq_inc0, "var(--up)"))
+                total_inflow_rev += eq_inc0
+            if oth_non0 and oth_non0 > 0:
+                rev_left.append(("Other / Interest Income", oth_non0, "var(--gold)"))
+                total_inflow_rev += oth_non0
+
+            branches = []
             accounted = 0.0
             if cor0 and cor0 > 0:
                 branches.append(("Cost of Revenue / Feedstock", cor0, "var(--down)"))
@@ -1209,7 +1284,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
                 branches.append(("SG&A Expense", sga0, "var(--gold)"))
                 accounted += sga0
             if ot0 and ot0 > 0:
-                branches.append(("Production / Excise / Other Taxes", ot0, "var(--grey)"))
+                branches.append(("Production / Excise Taxes", ot0, "var(--grey)"))
                 accounted += ot0
             if rd0 and rd0 > 0:
                 branches.append(("R&D / Exploration", rd0, "var(--azure)"))
@@ -1226,23 +1301,147 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             if ni0 is not None and ni0 > 0:
                 branches.append(("Net Income (to Equity)", ni0, "var(--up)"))
                 accounted += ni0
-            rem = rev0 - accounted
-            if rem > rev0 * 0.015:
-                branches.append(("D&A / Other OpEx & Net Non-Op", rem, "var(--soft)"))
+            rem = total_inflow_rev - accounted
+            if rem > total_inflow_rev * 0.015:
+                branches.append(("D&A / Non-Op Residual", rem, "var(--soft)"))
 
-            sankey_svg = mc.svg_revenue_sankey(tk_u, sankey_lbl, rev0, branches, fmt_big_usd)
+            sankey_svg = mc.svg_three_col_sankey(
+                f"{tk_u} · Revenue Sources & Income Waterfall ({sankey_lbl})",
+                f"Total Revenue {fmt_big_usd(rev0)} · Where revenue came from & where every dollar went",
+                rev_left,
+                "Total Revenue",
+                total_inflow_rev,
+                branches,
+                fmt_big_usd,
+            )
 
+    # Diagram B: Comprehensive 3-Column Cash Flow Sources-to-Uses Sankey (runs even for pre-revenue developers!)
+    cf_src = next((q for q in q_fins if q.get("operating_cash_flow") is not None), None)
+    cf_lbl = cf_src["qkey"] if cf_src else (f"FY{fys[0]['year']}" if fys else sankey_lbl)
+    if cf_src is None and fys:
+        cf_src = fys[0]
+    if cf_src is not None:
+        ocf_c = num(cf_src.get("operating_cash_flow"))
+        ni_c = num(cf_src.get("net_income"))
+        dep_c = num(cf_src.get("depreciation"))
+        cap_c = abs(num(cf_src.get("capex")) or 0.0)
+        div_c = abs(num(cf_src.get("dividends_paid")) or 0.0)
+        buy_c = abs(num(cf_src.get("buybacks")) or 0.0)
+        dr_c = abs(num(cf_src.get("debt_repaid")) or 0.0)
+        di_c = abs(num(cf_src.get("debt_issued")) or 0.0)
+        fcf_c = num(cf_src.get("fcf"))
+        if fcf_c is None and ocf_c is not None:
+            fcf_c = ocf_c - cap_c
+
+        cf_left: List[Tuple[str, float, str]] = []
+        cf_right: List[Tuple[str, float, str]] = []
+
+        if ocf_c is not None and ocf_c > 0:
+            # Decompose Operating Cash Flow into Net Income + D&A Add-Back + Working Capital/Non-Cash!
+            if ni_c is not None and dep_c is not None and dep_c > 0:
+                if ni_c > 0:
+                    cf_left.append(("GAAP Net Income", ni_c, "var(--up)"))
+                cf_left.append(("D&A / Depletion Add-Back", dep_c, "var(--azure)"))
+                wc_res = ocf_c - (max(0.0, ni_c) + dep_c)
+                if wc_res > ocf_c * 0.02:
+                    cf_left.append(("Working Cap & Non-Cash", wc_res, "var(--gold)"))
+                elif wc_res < -ocf_c * 0.02:
+                    cf_right.append(("Working Cap / Loss Absorb", abs(wc_res), "var(--soft)"))
+            else:
+                cf_left.append(("Operating Cash Flow (OCF)", ocf_c, "var(--azure)"))
+        elif ocf_c is not None and ocf_c < 0:
+            cf_right.append(("Operating Cash Burn", abs(ocf_c), "var(--down)"))
+
+        if di_c > 0:
+            cf_left.append(("Debt Issued [Financing]", di_c, "var(--gold)"))
+        if cap_c > 0:
+            cf_right.append(("CapEx / Field & Plant", cap_c, "var(--red)"))
+        if div_c > 0:
+            cf_right.append(("Dividends [Equity]", div_c, "var(--up)"))
+        if buy_c > 0:
+            cf_right.append(("Buybacks [Equity]", buy_c, "var(--up)"))
+        if dr_c > 0:
+            cf_right.append(("Debt Repaid [Creditors]", dr_c, "var(--grey)"))
+
+        sum_in = sum(v for _, v, _ in cf_left)
+        sum_out = sum(v for _, v, _ in cf_right)
+        if sum_in > sum_out + 1e3:
+            cf_right.append(("Net Cash Added / Other", sum_in - sum_out, "var(--azure)"))
+        elif sum_out > sum_in + 1e3:
+            cf_left.append(("Cash Draw / Equity & Asset Funding", sum_out - sum_in, "var(--soft)"))
+
+        pool_cf = max(sum(v for _, v, _ in cf_left), sum(v for _, v, _ in cf_right))
+        if pool_cf > 0 and cf_left and cf_right:
+            cf_sankey_svg = mc.svg_three_col_sankey(
+                f"{tk_u} · Comprehensive Cash Flow Sources & Uses ({cf_lbl})",
+                f"OCF {fmt_big_usd(ocf_c)} · CapEx {fmt_big_usd(cap_c)} · FCF {fmt_big_usd(fcf_c)} · Total Cash Pool {fmt_big_usd(pool_cf)}",
+                cf_left,
+                "Cash Pool",
+                pool_cf,
+                cf_right,
+                fmt_big_usd,
+            )
+
+        # Comprehensive Written Cash-Flow Analytics Narrative (3 rich paragraphs!)
+        if rev0 and rev0 > 0:
             cost_only = [(l, v) for l, v, _ in branches if "Net Income" not in l]
-            if cost_only:
-                dom_lbl, dom_val = max(cost_only, key=lambda x: x[1])
-                cost_anatomy_html = (
-                    f'<div class="exemplum"><strong>Dominant Cost Driver ({esc(sankey_lbl)} · {esc(sub["label"])}):</strong> '
-                    f'<strong>{esc(dom_lbl)}</strong> absorbed <strong>{fmt_big_usd(dom_val)}</strong> '
-                    f'(<strong>{dom_val/rev0*100:.1f}%</strong> of {esc(sankey_lbl)} revenue; subsector core exposure: {esc(sub["dominant_cost_hint"])}). '
-                    + (f'Reconciled D&amp;A was {fmt_big_usd(sankey_src["depreciation"])} ({sankey_src["depreciation"]/rev0*100:.1f}% of revenue). ' if sankey_src.get("depreciation") else "")
-                    + (f'Net margin landed at <strong>{ni0/rev0*100:.1f}%</strong> ({fmt_big_usd(ni0)}).' if ni0 is not None else "")
-                    + '</div>'
-                )
+            dom_lbl, dom_val = max(cost_only, key=lambda x: x[1]) if cost_only else ("Operating Costs", 0.0)
+            q_prev = q_fins[1] if len(q_fins) >= 2 else None
+            rev_qoq = ((rev0 / q_prev["revenue"] - 1.0) * 100.0) if (q_prev and q_prev.get("revenue") and q_prev["revenue"] > 0) else None
+            p1_rev = (
+                f"<p><strong>Where Revenue Comes From ({esc(sankey_lbl)}):</strong> {esc(company_name)} generated <strong>{fmt_big_usd(rev0)}</strong> "
+                f"in {esc(sankey_lbl)} revenue"
+                + (f" ({rev_qoq:+.1f}% QoQ vs. {esc(q_prev['qkey'])})" if rev_qoq is not None else "")
+                + f", primarily derived from <strong>{esc(primary_rev_lbl.lower())}</strong> within the {esc(sub['label'])} segment. "
+                f"Across the income statement, <strong>{esc(dom_lbl)}</strong> represented the single largest absorption at <strong>{fmt_big_usd(dom_val)}</strong> "
+                f"(<strong>{dom_val / rev0 * 100:.1f}%</strong> of revenue; structural exposure centered on {esc(sub['dominant_cost_hint'])})."
+                + (f" After {fmt_big_usd(int0)} in interest and {fmt_big_usd(tax0)} in income taxes, " if (int0 or tax0) else " ")
+                + (f"GAAP net income closed at <strong>{fmt_big_usd(ni0)}</strong> ({ni0 / rev0 * 100:.1f}% net margin)." if ni0 is not None else "")
+                + "</p>"
+            )
+        else:
+            p1_rev = (
+                f"<p><strong>Where Revenue Comes From ({esc(cf_lbl)}):</strong> {esc(company_name)} is currently in a pre-commercial / development phase "
+                f"within {esc(sub['label'])} (reporting zero commercial revenue in {esc(cf_lbl)} while funding appraisal, drilling, and infrastructure build-out ahead of first commercial sales)."
+                + "</p>"
+            )
+        ocf_margin = (ocf_c / rev0 * 100.0) if (ocf_c is not None and rev0 and rev0 > 0) else None
+        ocf_ni_conv = (ocf_c / ni_c) if (ocf_c is not None and ni_c is not None and ni_c > 0) else None
+        p2_conv = (
+            f"<p><strong>Earnings-to-Cash Conversion Quality ({esc(cf_lbl)}):</strong> Operating cash flow totaled <strong>{fmt_big_usd(ocf_c)}</strong>"
+            + (f" (<strong>{ocf_margin:.1f}%</strong> OCF margin)" if ocf_margin is not None else "")
+            + ". Bridging from accounting profit to cash generation, "
+            + (f"GAAP net income of {fmt_big_usd(ni_c)} was augmented by <strong>{fmt_big_usd(dep_c)}</strong> in non-cash depreciation, depletion, and amortization (D&amp;A)" if (ni_c is not None and dep_c is not None) else "operating cash inflows reflect underlying cash receipts net of working-capital movements")
+            + (f", yielding a cash-conversion ratio of <strong>{ocf_ni_conv:.2f}×</strong> net income" if ocf_ni_conv is not None else "")
+            + ". "
+            + (
+                "Cash generation exceeded GAAP earnings, confirming high earnings quality backed by substantial non-cash DD&amp;A shields."
+                if (ocf_c is not None and ni_c is not None and ocf_c > ni_c)
+                else "Operating cash trailed GAAP profit in the period, warranting close attention to working-capital absorption and receivable/payable timing."
+                if (ocf_c is not None and ni_c is not None)
+                else ""
+            )
+            + "</p>"
+        )
+        eq_ret_c = div_c + buy_c
+        capex_ratio = (cap_c / ocf_c * 100.0) if (ocf_c and ocf_c > 0) else None
+        p3_alloc = (
+            f"<p><strong>Cash Sources, Reinvestment &amp; Capital Allocation Discipline ({esc(cf_lbl)}):</strong> "
+            f"Total period cash sources reached <strong>{fmt_big_usd(pool_cf)}</strong>"
+            + (f" (operating inflows plus {fmt_big_usd(di_c)} in debt issuance)" if di_c > 0 else " (funded via operating cash and balance-sheet / financing liquidity without net new debt issuance)" if (ocf_c is None or ocf_c <= 0) else " (internally funded without net new debt issuance)")
+            + f". Capital expenditures absorbed <strong>{fmt_big_usd(cap_c)}</strong>"
+            + (f" ({capex_ratio:.1f}% of OCF)" if capex_ratio is not None else "")
+            + f", leaving <strong>{fmt_big_usd(fcf_c)}</strong> in standalone Free Cash Flow. "
+            f"Strictly separating shareholder distributions from creditor obligations, direct <strong>equity returns totaled {fmt_big_usd(eq_ret_c)}</strong> "
+            f"(dividends {fmt_big_usd(div_c)} + share repurchases {fmt_big_usd(buy_c)}), while <strong>creditor debt repayments totaled {fmt_big_usd(dr_c)}</strong>. "
+            + (
+                f"Balance-sheet liquidity stood at {fmt_big_usd(cf_src.get('cash'))} in cash against {fmt_big_usd(cf_src.get('total_debt'))} in total debt (net debt {fmt_big_usd(cf_src.get('net_debt'))})."
+                if (cf_src.get("cash") is not None or cf_src.get("total_debt") is not None)
+                else ""
+            )
+            + "</p>"
+        )
+        cashflow_narrative_html = f'<div class="exemplum">{p1_rev}{p2_conv}{p3_alloc}</div>'
 
     # Quarterly Income Statement table (fallback to annual only if quarterly unavailable)
     fin_table_html = ""
@@ -1410,31 +1609,74 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             )
         cv_box = f'<div class="exemplum">{"<br>".join(cv_parts)}</div>' if cv_parts else ""
 
-        defl_lines_svg = mc.svg_nominal_vs_real_lines(
-            f"{tk_u} Quarterly Revenue ({q_all[0]['qkey']}–{q_all[-1]['qkey']}): Nominal vs. {ppi_sid}-Deflated Real ({base_ppi_q} $)",
+        # Combined Financial Combo Chart: Grouped Bars (Nominal & Real Revenue) + Dual Lines (Nominal & Real EPS)
+        defl_combo_rev_eps = mc.svg_combo_bars_and_lines(
+            f"{tk_u} Quarterly Revenue (Bars) & Diluted EPS (Lines): Nominal vs. Deflated Real ({q_all[0]['qkey']}–{q_all[-1]['qkey']})",
             q_all,
             "rev_best",
             "real_rev",
+            "eps_best",
+            "real_eps_cpi",
             fmt_big_usd,
-            real_label=f"Real ({ppi_sid})",
+            fmt_money,
+            bar_nom_lbl="Nom Rev",
+            bar_real_lbl=f"Real Rev ({ppi_sid})",
+            line_nom_lbl="Nom EPS",
+            line_real_lbl="Real EPS (CPI)",
         )
-        defl_ocf_svg = mc.svg_nominal_vs_real_lines(
-            f"{tk_u} Quarterly Operating Cash Flow ({q_all[0]['qkey']}–{q_all[-1]['qkey']}): Nominal vs. {ppi_sid}-Deflated Real ({base_ppi_q} $)",
+        # Matching Cash-Flow Combo Chart: Grouped Bars (Nominal & Real OCF) + Dual Lines (Nominal & Real FCF)
+        defl_combo_ocf_fcf = mc.svg_combo_bars_and_lines(
+            f"{tk_u} Quarterly Operating Cash Flow (Bars) & Free Cash Flow (Lines): Nominal vs. {ppi_sid}-Deflated Real ({q_all[0]['qkey']}–{q_all[-1]['qkey']})",
             q_all,
             "ocf_best",
             "real_ocf_ppi",
+            "fcf_best",
+            "real_fcf_ppi",
             fmt_big_usd,
-            real_label=f"Real OCF ({ppi_sid})",
+            fmt_big_usd,
+            bar_nom_lbl="Nom OCF",
+            bar_real_lbl=f"Real OCF ({ppi_sid})",
+            line_nom_lbl="Nom FCF",
+            line_real_lbl=f"Real FCF ({ppi_sid})",
         )
-        defl_eps_svg = mc.svg_nominal_vs_real_lines(
-            f"{tk_u} Quarterly Diluted EPS ({q_all[0]['qkey']}–{q_all[-1]['qkey']}): Nominal vs. CPIAUCSL-Deflated Real ({base_cpi_q} $)",
-            q_all,
-            "eps_best",
-            "real_eps_cpi",
-            fmt_money,
-            real_label="Real EPS (CPI)",
-        )
-        defl_svg = defl_audit_card + defl_lines_svg + defl_ocf_svg + defl_eps_svg
+        defl_svg = defl_audit_card + defl_combo_rev_eps + defl_combo_ocf_fcf
+
+        # Comprehensive written Deflator & Real-vs-Nominal Cash-Flow Narrative
+        q_last_rk = next((q for q in reversed(q_all) if q.get("nom_rev_rank") is not None), None)
+        q_last_ocf = next((q for q in reversed(q_all) if q.get("ocf_best") is not None and q.get("real_ocf_ppi") is not None), None)
+        defl_prose_bits = []
+        if q_last_rk:
+            rk_shift = q_last_rk["nom_rev_rank"] - q_last_rk["real_rev_rank"]
+            rk_read = (
+                f"improves {rk_shift} places in constant-dollar terms, indicating real underlying physical activity is stronger than nominal headlines suggest"
+                if rk_shift > 0
+                else f"slips {abs(rk_shift)} places once stripped of price-level inflation, signaling that nominal revenue gains relied heavily on commodity or selling-price tailwinds"
+                if rk_shift < 0
+                else "holds the exact same ordinal rank in both nominal and real terms"
+            )
+            defl_prose_bits.append(
+                f"Over the {len(q_all)}-quarter reconciliation window ({esc(q_all[0]['qkey'])}–{esc(q_all[-1]['qkey'])}), "
+                f"applying <code>{esc(ppi_sid)}</code> to revenue and <code>CPIAUCSL</code> to diluted EPS demonstrates how inflation reshapes the fundamental trajectory. "
+                f"The latest reconciled quarter ({esc(q_last_rk['qkey'])}) posted nominal revenue of <strong>{fmt_big_usd(q_last_rk['rev_best'])}</strong> "
+                f"(<strong>{fmt_big_usd(q_last_rk['real_rev'])}</strong> in constant {esc(base_ppi_q)} dollars), ranking <strong>#{q_last_rk['nom_rev_rank']} nominal</strong> "
+                f"versus <strong>#{q_last_rk['real_rev_rank']} real</strong> out of {dstats.get('n_ranked', len(q_all))} quarters — meaning performance {rk_read}."
+            )
+        if q_last_ocf:
+            defl_prose_bits.append(
+                f"On a cash-flow basis, {esc(q_last_ocf['qkey'])} Operating Cash Flow stood at <strong>{fmt_big_usd(q_last_ocf['ocf_best'])}</strong> nominal "
+                f"(<strong>{fmt_big_usd(q_last_ocf['real_ocf_ppi'])}</strong> deflated by {esc(ppi_sid)}; <strong>{fmt_big_usd(q_last_ocf.get('real_ocf_cpi'))}</strong> in CPI purchasing power)"
+                + (
+                    f", against a multi-year window mean of {fmt_big_usd(dstats.get('ocf_mean_real_ppi'))}/quarter in constant {esc(base_ppi_q)} terms"
+                    if dstats.get("ocf_mean_real_ppi") is not None
+                    else ""
+                )
+                + (
+                    f" with Free Cash Flow at {fmt_big_usd(q_last_ocf.get('fcf_best'))} nominal ({fmt_big_usd(q_last_ocf.get('real_fcf_ppi'))} real)."
+                    if q_last_ocf.get("fcf_best") is not None
+                    else "."
+                )
+            )
+        defl_prose_html = f'<p>{" ".join(defl_prose_bits)}</p>' if defl_prose_bits else ""
 
         # Annual rollup
         ann_rows = defl_audit.get("annual") or []
@@ -1474,10 +1716,10 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
 
         defl_html = (
             defl_audit_card
+            + defl_combo_rev_eps
+            + defl_combo_ocf_fcf
             + cv_box
-            + defl_lines_svg
-            + defl_ocf_svg
-            + defl_eps_svg
+            + defl_prose_html
             + f'<p class="cap"><b>Accompanying PPI Reconciliation Spreadsheet ({esc(q_all[0]["qkey"])}–{esc(q_all[-1]["qkey"])}):</b> All {len(q_all)} quarters of raw nominal/deflated Revenue, OCF, FCF &amp; EPS, live dual-base formulas, SEC verification log, and ratio scenario matrices live in <a href="{esc(wb_rel_href)}" download><strong>{esc(safe_tk)}_PPI_Reconciliation.xlsx ↗</strong></a>.</p>'
             + f'<details class="raw-drawer"><summary>Inspect All {len(q_all)} Quarters ({esc(q_all[0]["qkey"])}–{esc(q_all[-1]["qkey"])}) Raw &amp; Deflated Cash-Flow / Revenue Schedules</summary>{raw_defl_tables}</details>'
             + f'<p class="cap"><b>Deflator Methodology &amp; Caveat:</b> {esc(sub["ppi_caveat"])} Series vintage: {esc(macro_vintage)}.</p>'
@@ -1757,7 +1999,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     # TK / Gold SVG + Dynamic Gold Scenario Implied Nominal Price Matrix (Below-500, Nearest-100, Spot, Above-500)
     gold_floor = st_gold.get("ratio_min")
     gold_trig = st_gold.get("ratio_max")
-    gold_ratio_svg = mc.svg_ratio_panel(f"{tk_u} ÷ Gold Ratio (oz per share)", gold_ratio_pts, " oz", floor_val=gold_floor, trigger_val=gold_trig, log_scale=True)
+    gold_ratio_svg = mc.svg_ratio_panel(f"{tk_u} ÷ Gold Ratio (oz per share)", gold_ratio_pts, " oz", floor_val=gold_floor, trigger_val=gold_trig, log_scale=True, ohlc_bars=gold_ratio_ohlc)
 
     gold_scenario_data = _build_ratio_scenario_dict("Gold (oz)", gold_spot, px_div_gold, st_gold, near_step=100.0, bracket_step=500.0)
     etf_spot = etf_bars[-1]["close"] if etf_bars else None
@@ -1815,24 +2057,47 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         etf_scenario_data,
         f"<b>Reading the Matrix:</b> Translates {esc(tk_u)} ÷ {esc(etf_tk)} ratio boundaries into implied nominal share prices across clean {esc(etf_tk)} price levels below, near, and above spot.",
     )
-    etf_ratio_svg = mc.svg_ratio_panel(f"{tk_u} ÷ {etf_tk} Sector Relative Ratio", etf_ratio_pts, "x", floor_val=st_etf.get("ratio_min"), trigger_val=st_etf.get("ratio_max"), log_scale=True) if len(etf_ratio_pts) >= 20 else ""
-    peer_ratio_svg = mc.svg_ratio_panel(f"Primary Peer Pair: {tk_u} ÷ {peer_tk}", peer_ratio_pts, "x", floor_val=st_peer.get("ratio_min"), trigger_val=st_peer.get("ratio_max"), log_scale=True) if (peer_tk and len(peer_ratio_pts) >= 20) else ""
-    silver_ratio_svg = mc.svg_ratio_panel(f"{tk_u} ÷ Silver Ratio (oz per share — Real Refining Value Lens)", silver_ratio_pts, " oz", log_scale=True) if (sub.get("key") == "refining" and len(silver_ratio_pts) >= 20) else ""
+    etf_ratio_svg = mc.svg_ratio_panel(f"{tk_u} ÷ {etf_tk} Sector Relative Ratio", etf_ratio_pts, "x", floor_val=st_etf.get("ratio_min"), trigger_val=st_etf.get("ratio_max"), log_scale=True, ohlc_bars=etf_ratio_ohlc) if len(etf_ratio_pts) >= 20 else ""
+    peer_ratio_svg = mc.svg_ratio_panel(f"Primary Peer Pair: {tk_u} ÷ {peer_tk}", peer_ratio_pts, "x", floor_val=st_peer.get("ratio_min"), trigger_val=st_peer.get("ratio_max"), log_scale=True, ohlc_bars=peer_ratio_ohlc) if (peer_tk and len(peer_ratio_pts) >= 20) else ""
+    silver_ratio_svg = mc.svg_ratio_panel(f"{tk_u} ÷ Silver Ratio (oz per share — Real Refining Value Lens)", silver_ratio_pts, " oz", log_scale=True, ohlc_bars=silver_ratio_ohlc) if (sub.get("key") == "refining" and len(silver_ratio_pts) >= 20) else ""
 
-    # Secondary ratio charts: Primary Peer Pair + Silver (for refiners) or Primary Commodity / Sector ETF
+    # Tabula Mercatuum Pattern & Measured Projection Packs (Nominal, ETF Ratio, Gold Ratio!)
+    tabula_slug = safe_tk.lower()
+    nom_pat_pack = _summarize_tabula_patterns(f"{tk_u} Nominal", bars, px, unit="$")
+    etf_pat_pack = _summarize_tabula_patterns(
+        f"{tk_u} ÷ {etf_tk}",
+        _ratio_pts_to_bars(etf_ratio_pts),
+        px_div_etf,
+        unit="x",
+        bench_scenarios=(etf_scenario_data or {}).get("scenarios"),
+    )
+    gold_pat_pack = _summarize_tabula_patterns(
+        f"{tk_u} ÷ Gold",
+        _ratio_pts_to_bars(gold_ratio_pts),
+        px_div_gold,
+        unit=" oz",
+        bench_scenarios=(gold_scenario_data or {}).get("scenarios"),
+    )
+    nom_pat_card = _render_tabula_pattern_card(nom_pat_pack, tabula_slug, "-weekly", "Open Nominal in Tabula ↗")
+    etf_pat_card = _render_tabula_pattern_card(etf_pat_pack, tabula_slug, "-weekly", "Open in Tabula ↗")
+    gold_pat_card = _render_tabula_pattern_card(gold_pat_pack, tabula_slug, "-gold-monthly", "Open ÷ Gold in Tabula ↗")
+
+    # Secondary ratio charts (all rendered as Weekly OHLC Candlesticks!)
     secondary_ratio_svgs = []
+    if etf_ratio_svg:
+        secondary_ratio_svgs.append(etf_ratio_svg)
+    if etf_pat_card:
+        secondary_ratio_svgs.append(etf_pat_card)
+    if etf_matrix_html:
+        secondary_ratio_svgs.append(etf_matrix_html)
     if peer_ratio_svg:
         secondary_ratio_svgs.append(peer_ratio_svg)
     if silver_ratio_svg:
         secondary_ratio_svgs.append(silver_ratio_svg)
     elif sub.get("primary_commodity") == "NG" and len(ng_ratio_pts) >= 20:
-        secondary_ratio_svgs.append(mc.svg_ratio_panel(f"{tk_u} ÷ Henry Hub Natural Gas Ratio", ng_ratio_pts, " MMBtu", log_scale=True))
+        secondary_ratio_svgs.append(mc.svg_ratio_panel(f"{tk_u} ÷ Henry Hub Natural Gas Ratio", ng_ratio_pts, " MMBtu", log_scale=True, ohlc_bars=ng_ratio_ohlc))
     elif len(wti_ratio_pts) >= 20:
-        secondary_ratio_svgs.append(mc.svg_ratio_panel(f"{tk_u} ÷ WTI Crude Ratio (barrels per share)", wti_ratio_pts, " bbl", log_scale=True))
-    if etf_ratio_svg:
-        secondary_ratio_svgs.append(etf_ratio_svg)
-    if etf_matrix_html:
-        secondary_ratio_svgs.append(etf_matrix_html)
+        secondary_ratio_svgs.append(mc.svg_ratio_panel(f"{tk_u} ÷ WTI Crude Ratio (barrels per share)", wti_ratio_pts, " bbl", log_scale=True, ohlc_bars=wti_ratio_ohlc))
 
     # Commodity & Benchmark Statistical Table (Correlation, CV, Relative Spread)
     bench_stat_rows = []
@@ -2109,27 +2374,6 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         for r_name, r_why in (sub.get("key_ratios_next") or [])
     )
 
-    # Tabula Mercatuum Pattern & Measured Projection Packs (Nominal, ETF Ratio, Gold Ratio!)
-    tabula_slug = safe_tk.lower()
-    nom_pat_pack = _summarize_tabula_patterns(f"{tk_u} Nominal", bars, px, unit="$")
-    etf_pat_pack = _summarize_tabula_patterns(
-        f"{tk_u} ÷ {etf_tk}",
-        _ratio_pts_to_bars(etf_ratio_pts),
-        px_div_etf,
-        unit="x",
-        bench_scenarios=(etf_scenario_data or {}).get("scenarios"),
-    )
-    gold_pat_pack = _summarize_tabula_patterns(
-        f"{tk_u} ÷ Gold",
-        _ratio_pts_to_bars(gold_ratio_pts),
-        px_div_gold,
-        unit=" oz",
-        bench_scenarios=(gold_scenario_data or {}).get("scenarios"),
-    )
-    nom_pat_card = _render_tabula_pattern_card(nom_pat_pack, tabula_slug, "-weekly", "Open Nominal in Tabula ↗")
-    etf_pat_card = _render_tabula_pattern_card(etf_pat_pack, tabula_slug, "-weekly", "Open in Tabula ↗")
-    gold_pat_card = _render_tabula_pattern_card(gold_pat_pack, tabula_slug, "-gold-monthly", "Open ÷ Gold in Tabula ↗")
-
     # Render 2024-2026 SEC Operational Projects Timeline Card for §II
     proj_ctx = load_json_safe(REPO_ROOT / "data" / "briefs" / "projects" / f"{safe_tk}.json", {})
     proj_by_yr = proj_ctx.get("by_year") if isinstance(proj_ctx, dict) else {}
@@ -2367,27 +2611,156 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
             print(f"  [warn] PPI workbook build failed for {tk_u}: {_wb_err}", flush=True)
 
     # ══════════════════════════════════════════════════════════════════════════
-    # ASSEMBLE FULL MENSURA, NUMERUS, PONDUS HTML DOCUMENT
+    # COMPREHENSIVE WRITTEN ANALYTICAL NARRATIVES (UNIFIED TA, VALUATION, OUTLOOK)
     # ══════════════════════════════════════════════════════════════════════════
-    # Optional Seeking Alpha Analytical Essay (data/briefs/opus_reviews/<TK>.md)
-    essay_chart_slots = {
-        "SANKEY": sankey_svg,
-        "DEFLATOR": defl_svg,
-        "NOMINAL_TA": (
-            ichi_svg
-            + (f'<div class="chart-box">{pat_svg_inline}</div>' if pat_svg_inline else "")
-            + (f'<div class="chart-box">{tp_svg}</div>' if tp_svg else "")
-            + nom_pat_card
-        ),
-        "ETF_PEER_RATIO": etf_ratio_svg + etf_pat_card + etf_matrix_html + peer_ratio_svg,
-        "HARD_ASSET_RATIO": gold_ratio_svg + gold_pat_card + gold_matrix_html + silver_ratio_svg,
-    }
+    # 1. Unified Technical & Ratio Analysis Narrative (§V)
+    ta_paras: List[str] = []
+    if tech_snap and px:
+        s50, s200 = tech_snap.get("sma50"), tech_snap.get("sma200")
+        rsi_v = tech_snap.get("rsi14")
+        macd_h = tech_snap.get("macd_hist")
+        p_nom_txt = (
+            f"<strong>Nominal Candlestick &amp; Momentum Structure:</strong> {esc(company_name)} ({esc(tk_u)}) last closed at "
+            f"<strong>{fmt_money(px)}</strong> on {esc(px_date)}"
+            + (f" ({fmt_pct(rets.get('1y'))} over 1Y nominal, {fmt_pct(rets.get('1y_real_cpi'))} real CPI-adjusted; 52-week range {fmt_money(rets.get('lo52'))}–{fmt_money(rets.get('hi52'))})" if rets.get("1y") is not None else "")
+            + ". "
+            + (f"On the daily OHLC candlestick frame, price sits <strong>{esc(tech_snap['cloud_posture'])}</strong>" if tech_snap.get("cloud_posture") else "On the daily OHLC candlestick frame")
+            + (f", trading {((px / s50 - 1) * 100):+.1f}% relative to its 50-DMA ({fmt_money(s50)})" if s50 else "")
+            + (f" and {((px / s200 - 1) * 100):+.1f}% relative to its 200-DMA ({fmt_money(s200)})" if s200 else "")
+            + ". "
+            + (
+                f"Momentum gauges register RSI(14) at <strong>{rsi_v:.1f}</strong>"
+                + (" (overbought territory)" if rsi_v >= 70 else " (oversold territory)" if rsi_v <= 30 else " (neutral/constructive zone)")
+                if rsi_v is not None
+                else ""
+            )
+            + (
+                f" with a {'positive/building' if macd_h >= 0 else 'negative/contracting'} MACD histogram ({macd_h:+.3f})."
+                if macd_h is not None
+                else "."
+            )
+        )
+        nom_pats = nom_pat_pack.get("patterns") or []
+        if nom_pats:
+            p_bits = [
+                f"<em>{esc(pt.get('pattern') or '')}</em> ({esc(pt.get('bias') or '')}; target <strong>{esc(pt.get('projection') or '—')}</strong>, invalidation {esc(pt.get('invalidation') or '—')})"
+                for pt in nom_pats[:3]
+            ]
+            p_nom_txt += " Active structural patterns detected on the candlestick series include " + "; ".join(p_bits) + "."
+        ta_paras.append(f"<p>{p_nom_txt}</p>")
+
+    # Ratio & Hard-Asset Written Technical Paragraph
+    ratio_bits: List[str] = []
+    if px_div_gold and gold_spot and st_gold:
+        g_pos = (
+            "near the upper end of its 1-year hard-asset band"
+            if (st_gold.get("ratio_max") and st_gold.get("ratio_min") and (px_div_gold - st_gold["ratio_min"]) / max(1e-9, st_gold["ratio_max"] - st_gold["ratio_min"]) >= 0.65)
+            else "compressed toward the lower third of its 1-year hard-asset band"
+            if (st_gold.get("ratio_max") and st_gold.get("ratio_min") and (px_div_gold - st_gold["ratio_min"]) / max(1e-9, st_gold["ratio_max"] - st_gold["ratio_min"]) <= 0.35)
+            else "mid-range inside its 1-year hard-asset band"
+        )
+        g_pats = gold_pat_pack.get("patterns") or []
+        g_pat_str = (
+            f" Ratio pattern scanner flags <em>{esc(g_pats[0].get('pattern') or '')}</em> ({esc(g_pats[0].get('bias') or '')}; target {esc(g_pats[0].get('projection') or '—')}, invalidation {esc(g_pats[0].get('invalidation') or '—')})."
+            if g_pats
+            else ""
+        )
+        ratio_bits.append(
+            f"<strong>Hard-Asset &amp; Relative-Strength Ratio Candlesticks:</strong> Measured in physical gold, {esc(tk_u)} trades at "
+            f"<strong>{px_div_gold:.4f} oz Au</strong> (spot gold {fmt_money(gold_spot, 0)}/oz), sitting {g_pos} "
+            f"({st_gold.get('ratio_min', 0):.4f}–{st_gold.get('ratio_max', 0):.4f} oz; 1Y ratio change {fmt_pct(st_gold.get('ratio_chg_pct'))})."
+            + g_pat_str
+        )
+    if px_div_etf and st_etf:
+        ratio_bits.append(
+            f"Against its sector benchmark <strong>{esc(etf_tk)}</strong>, the stock-to-ETF ratio stands at <strong>{px_div_etf:.4f}×</strong> "
+            f"(1Y relative change {fmt_pct(st_etf.get('ratio_chg_pct'))}, daily correlation {fmt_num(st_etf.get('corr'), 2)})"
+            + (
+                f", while versus primary peer <strong>{esc(peer_tk)}</strong> the pair ratio shifted {fmt_pct(st_peer.get('ratio_chg_pct'))} over the past year."
+                if (peer_tk and st_peer)
+                else "."
+            )
+        )
+    if ratio_bits:
+        ta_paras.append(f'<p>{" ".join(ratio_bits)}</p>')
+    ta_narrative_html = f'<div class="exemplum">{"".join(ta_paras)}</div>' if ta_paras else ""
+
+    # 2. Valuation, Forensic Quality & Street Cross-Check Narrative (§VI)
+    val_paras: List[str] = []
+    v_line = f"<strong>Valuation &amp; Forensic Cross-Check:</strong> At {fmt_money(px)} ({fmt_big_usd(mcap)} market cap), {esc(tk_u)} trades at "
+    mult_bits = []
+    if pe_ttm is not None:
+        mult_bits.append(f"{fmt_x(pe_ttm)} trailing P/E" + (f" (peer median {fmt_x(med_pe)})" if med_pe else ""))
+    if ev_ebitda is not None:
+        mult_bits.append(f"{fmt_x(ev_ebitda)} EV/EBITDA" + (f" (peer median {fmt_x(med_ev)})" if med_ev else ""))
+    if pb is not None:
+        mult_bits.append(f"{fmt_x(pb, 2)} P/B" + (f" (peer median {fmt_x(med_pb, 2)})" if med_pb else ""))
+    v_line += (", ".join(mult_bits) if mult_bits else "non-standard earnings multiples due to cyclical or negative trailing earnings") + ". "
+    if dcf.get("ok"):
+        dcf_ref = (dcf.get("normalized_beta_dcf") if dcf.get("beta_flag") else dcf.get("base")) or {}
+        if dcf_ref.get("per_share"):
+            v_line += (
+                f"Our Fincept FCFE DCF anchor (using {'normalized β=0.75 to correct low-beta CAPM distortion' if dcf.get('beta_flag') else 'market CAPM'} "
+                f"on {esc(dcf.get('fcf_source', 'FCF'))}) indicates <strong>{fmt_money(dcf_ref['per_share'])}</strong>/share. "
+            )
+    foren_bits = []
+    if piotroski.get("ok"):
+        foren_bits.append(f"Piotroski F-Score is <strong>{piotroski['score']}/9</strong> ({esc(piotroski['zone'])})")
+    if altman.get("ok"):
+        foren_bits.append(f"Altman Z-Score is <strong>{altman['z']:.2f}</strong> ({esc(altman['z_zone'])})")
+    elif altman.get("z2_ok"):
+        foren_bits.append(f"Altman Z″-Score is <strong>{altman['z2']:.2f}</strong> ({esc(altman['z2_zone'])})")
+    if beneish.get("ok"):
+        foren_bits.append(f"Beneish M-Score is <strong>{beneish['m']:.2f}</strong> ({esc(beneish['zone'])})")
+    if foren_bits:
+        v_line += "Forensic accounting screens show " + ", ".join(foren_bits) + ". "
+    if t_mean is not None and px:
+        v_line += (
+            f"Sell-side coverage ({int(n_analysts) if n_analysts else 'thin'} analysts) carries a consensus mean target of "
+            f"<strong>{fmt_money(t_mean)}</strong> ({((t_mean / px - 1) * 100):+.1f}% vs. spot; range {fmt_money(t_lo)}–{fmt_money(t_hi)})."
+        )
+    val_paras.append(f"<p>{v_line}</p>")
+    valuation_narrative_html = f'<div class="exemplum">{"".join(val_paras)}</div>'
+
+    # 3. Integrated Conclusions & Outlook Narrative (§VIII)
+    out_bits: List[str] = []
+    if px and tech_snap:
+        above_200 = bool(tech_snap.get("sma200") and px > tech_snap["sma200"])
+        f_strong = bool(piotroski.get("ok") and piotroski["score"] >= 6)
+        posture_word = (
+            "constructive"
+            if (above_200 and f_strong)
+            else "cautious / wait-for-confirmation"
+            if (not above_200 and piotroski.get("ok") and piotroski["score"] <= 4)
+            else "balanced / range-bound pending structural breakout"
+        )
+        out_bits.append(
+            f"Synthesizing {esc(company_name)}'s 2024–2026 operational execution, Q1 2018+ {esc(ppi_sid)}-deflated revenue and cash-flow record, "
+            f"and unified nominal/ratio candlestick structure points to a <strong>{posture_word}</strong> analytical posture at {fmt_money(px)}."
+        )
+    if dstats.get("cv_ratio") and dstats.get("ocf_cv_ratio_ppi"):
+        out_bits.append(
+            f"Deflation removes {dstats['cv_ratio']:.2f}× of nominal revenue noise and {dstats['ocf_cv_ratio_ppi']:.2f}× of OCF volatility, "
+            f"anchoring fundamental judgment on real per-unit cash generation rather than headline commodity swings."
+        )
+    if t_mean and px:
+        out_bits.append(
+            f"Against Wall Street's {fmt_money(t_mean)} mean target ({((t_mean / px - 1) * 100):+.1f}% vs. spot), "
+            f"investors should enforce the explicit technical and hard-asset falsification triggers below rather than relying on nominal consensus multiples alone."
+        )
+    outlook_narrative_html = f'<p>{" ".join(out_bits)}</p>' if out_bits else ""
+
+    # ══════════════════════════════════════════════════════════════════════════
+    # ASSEMBLE FULL MENSURA, NUMERUS, PONDUS HTML DOCUMENT (DEDUPLICATED 8-SECTION)
+    # ══════════════════════════════════════════════════════════════════════════
+    # Optional Seeking Alpha Analytical Essay (pure prose — chart_slots={} avoids duplicating
+    # canonical charts & pattern cards that appear once in §III–§V!)
     opus_review_html = ""
     opus_md_path = REPO_ROOT / "data" / "briefs" / "opus_reviews" / f"{safe_tk}.md"
     if opus_md_path.exists():
         raw_op = opus_md_path.read_text(encoding="utf-8").strip()
         if raw_op:
-            essay_body = render_sa_essay_markdown(raw_op, chart_slots=essay_chart_slots)
+            essay_body = render_sa_essay_markdown(raw_op, chart_slots={})
             meta_op = load_json_safe(REPO_ROOT / "data" / "briefs" / "opus_reviews" / f"{safe_tk}.meta.json", {})
             model_labels = [x for x in (meta_op.get("labels") or []) if isinstance(x, str) and x.strip()]
             if model_labels:
@@ -2396,10 +2769,18 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
                 model_badge = "Claude Opus 5.5"
             opus_review_html = (
                 f'<section class="sa-essay">'
-                f'<div class="sa-kicker">Seeking Alpha Analytical Essay Draft · {esc(model_badge)} · Modeled on M&amp;T Research Group</div>'
+                f'<div class="sa-kicker">Seeking Alpha Analytical Essay Draft · {esc(model_badge)} · Modeled on M&amp;T Research Group (Supporting Charts &amp; Tables in §III–§VI Below)</div>'
                 f'{essay_body}'
                 f'</section>'
             )
+
+    # Render Executive Scorecard ONLY when no full Seeking Alpha essay is present (eliminates duplicate summary!)
+    exec_scorecard_html = "" if opus_review_html else (
+        f'<div class="optio">'
+        f'<h3>Executive Scorecard — {esc(tk_u)} ({esc(sub["label"])})</h3>'
+        f'<ol class="items">{"".join(f"<li>{b}</li>" for b in short_bullets)}</ol>'
+        f'</div>'
+    )
 
     title_initial = esc(company_name[:1])
     title_rest = esc(company_name[1:])
@@ -2541,14 +2922,11 @@ code{{font-size:8.8pt}}
   {audit_html}
   <p class="cap"><b>Provenance Tags:</b> <code>[V]</code> SEC EDGAR primary filing / XBRL · <code>[IR]</code> official corporate website / IR · <code>[F]</code> Fincept Terminal scripts · <code>[T]</code> Tabula Mercatuum / TA engine · <code>[N]</code> Nuntii energy wire · <code>[M]</code> Memoria letter · <code>[S]</code> secondary wire.</p>
 
-  <h2>I. The Short Version<em>Tight synthesis of price posture, real (deflated) fundamentals, capital allocation, forensic quality, and the invalidation line.</em></h2>
-  <div class="optio">
-    <h3>Executive Scorecard — {esc(tk_u)} ({esc(sub['label'])})</h3>
-    <ol class="items">{"".join(f'<li>{b}</li>' for b in short_bullets)}</ol>
-  </div>
+  <h2>I. Executive Summary &amp; Analytical Thesis<em>Synthesized posture across operations, real (deflated) cash flows, unified technicals, valuation, and invalidation triggers.</em></h2>
+  {exec_scorecard_html}
   {opus_review_html}
 
-  <h2>II. Corporate Profile &amp; Ownership Footprint<em>Operating footprint, reporting structure, and market-microstructure ownership data from Fincept Terminal.</em></h2>
+  <h2>II. Corporate Profile, Revenue Footprint &amp; 2024–2026 Operational Projects<em>Operating assets, reporting structure, 2024–2026 SEC project execution, and direct corporate website disclosures.</em></h2>
   <p class="lead">{esc(description or f"{company_name} ({tk_u}) operates in {sub['label']}.")}</p>
   <div class="bm-table-wrap"><table>
     <thead><tr><th>Attribute</th><th>Detail</th><th>Market Structure</th><th>Detail</th></tr></thead>
@@ -2562,25 +2940,17 @@ code{{font-size:8.8pt}}
   {projects_timeline_html}
   {corp_site_html}
 
-  <h2>III. Where Every Dollar of Revenue Went ({esc(sankey_lbl or 'Quarterly')})<em>Quarterly revenue-to-net-income Sankey flow; raw multi-quarter schedules live in the accompanying PPI Reconciliation workbook (.xlsx).</em></h2>
+  <h2>III. Comprehensive Revenue &amp; Cash-Flow Analytics ({esc(sankey_lbl or 'Quarterly')})<em>Where revenue and cash come from, earnings-to-OCF conversion, CapEx reinvestment, and equity returns vs. creditor debt paydown.</em></h2>
   {sankey_svg}
-  {cost_anatomy_html}
-  {f'<details class="raw-drawer"><summary>Inspect Raw Quarterly Income Statement (full figures in {esc(safe_tk)}_PPI_Reconciliation.xlsx)</summary>{fin_table_html}</details>' if fin_table_html else '<p>No quarterly income statement available.</p>'}
-
-  <h2>IV. What {esc(company_name)} Did With the Money (Quarterly Cash Flow &amp; Capital Allocation)<em>Quarterly cash generation, CapEx, equity returns (buybacks + dividends), and creditor debt paydown.</em></h2>
+  {cf_sankey_svg}
+  {cashflow_narrative_html}
   {cap_alloc_svg}
-  {fcf_bars_svg}
-  {f'<details class="raw-drawer"><summary>Inspect Raw Quarterly Cash Flow &amp; Balance Sheet Table (full figures in {esc(safe_tk)}_PPI_Reconciliation.xlsx)</summary>{cap_alloc_html}</details>' if cap_alloc_html else '<p>No quarterly cash flow statement available.</p>'}
+  {f'<details class="raw-drawer"><summary>Inspect Raw Quarterly Income Statement &amp; Cash-Flow Schedules (full Q1 2018+ workbook in {esc(safe_tk)}_PPI_Reconciliation.xlsx)</summary>{fin_table_html}{cap_alloc_html}</details>' if (fin_table_html or cap_alloc_html) else '<p>No quarterly financial statements available.</p>'}
 
-  <h2>V. Dual-Deflator Real Financial Audit (Nominal vs. Real)<em>Revenue deflated by {esc(ppi_sid)} ({esc(sub['ppi_name'])}) for real activity; EPS deflated strictly by CPIAUCSL for purchasing power.</em></h2>
+  <h2>IV. Q1 2018+ Dual-Deflator Financial &amp; Cash-Flow Audit<em>Business-model deflator selection ({esc(ppi_sid)}), pre-application cash-flow check, combined Revenue-bars + EPS-lines chart, and OCF/FCF deflation.</em></h2>
   {defl_html or '<p>Insufficient quarterly/deflator data for dual-deflator audit.</p>'}
 
-  <h2>VI. Fincept Valuation, DCF Sensitivity, Forensic Scores &amp; Risk<em>Fincept FCFE DCF (with normalized-beta cross-check), Altman Z/Z″, Piotroski 9-test grid, Beneish M, and 3-year QuantStats profile.</em></h2>
-  {dcf_html}
-  {forensic_html}
-  {qs_html}
-
-  <h2>VII. Multi-Timeframe Technical, Ichimoku &amp; Fractal Frame<em>Nominal daily trend, Ichimoku Cloud (9,26,52,26), RSI(14), MACD(12,26,9), Tri-Peak Fractals, and Mercatuum classical patterns.</em></h2>
+  <h2>V. Unified Technical Analysis — Nominal Candlesticks, Patterns &amp; Hard-Asset / Sector / Peer Ratios<em>All nominal candlestick structure, Ichimoku/RSI/MACD, classical &amp; Tri-Peak candlestick patterns, and log-scaled weekly ratio candlesticks consolidated in one section.</em></h2>
   <div class="bm-table-wrap"><table>
     <thead><tr><th>1D</th><th class="num">1W</th><th class="num">1M</th><th class="num">3M</th><th class="num">YTD</th><th class="num">1Y Nom.</th><th class="num">1Y Real (CPI)</th><th class="num">5Y Nom.</th><th class="num">52W Range</th></tr></thead>
     <tbody><tr>
@@ -2595,33 +2965,37 @@ code{{font-size:8.8pt}}
       <td class="num">{fmt_money(rets.get("lo52"))} – {fmt_money(rets.get("hi52"))}</td>
     </tr></tbody>
   </table></div>
+  {ta_narrative_html}
+  <h3>A. Nominal Daily Candlestick Frame, Ichimoku Cloud &amp; Structural Levels</h3>
   {ichi_svg}
   {nom_pat_card}
-  <h3>What Is Marked, and What Each Mark Is Worth</h3>
   {marks_html}
-  {f'<h3>Tri-Peak Fractal Scanner (180-Day Window)</h3><div class="chart-box">{tp_svg}</div>' if tp_svg else ''}
-  {f'<h3>Mercatuum Classical Pattern Synthesizer (120-Day Window)</h3><div class="chart-box">{pat_svg_inline}</div>' if pat_svg_inline else ''}
-
-  <h2>VIII. Hard-Asset, Sector &amp; Peer-Pair Ratios<em>Single-axis indexed divergence (base = 100), log-scaled hard-asset ratios, Tabula pattern projections, Gold scenario implied nominal matrix, and cross-asset dispersion.</em></h2>
+  {f'<h3>B. Classical Pattern &amp; Tri-Peak Fractal Candlestick Scanners</h3><div class="chart-box">{pat_svg_inline}</div>' if pat_svg_inline else ''}
+  {f'<div class="chart-box">{tp_svg}</div>' if tp_svg else ''}
+  <h3>C. Hard-Asset, Sector ETF &amp; Primary Peer Ratio Candlesticks &amp; Scenario Matrices</h3>
   {divergence_svg}
   {gold_ratio_svg}
   {gold_pat_card}
   {gold_matrix_html}
-  {etf_pat_card}
   {"".join(secondary_ratio_svgs)}
   {bench_stats_html}
 
-  <h2>IX. What Everyone Else Expects &amp; Peer Valuation Matrix<em>Sell-side consensus expectations, quarterly earnings surprise record, and six-peer multiple comparison.</em></h2>
+  <h2>VI. Valuation, Forensic Quality, Street Consensus &amp; Peer Comparison<em>Fincept FCFE DCF (with normalized-beta check), Altman Z/Z″, Piotroski F, Beneish M, 3Y QuantStats risk, Street consensus, earnings surprises, and 6-peer matrix.</em></h2>
+  {valuation_narrative_html}
+  {dcf_html}
+  {forensic_html}
+  {qs_html}
   {consensus_html}
   {peer_html or '<p>No peer comparison table on file.</p>'}
   {peer_ev_svg}
   {earn_rows_html}
 
-  <h2>X. Everything That Actually Happened, Newest First<em>Unified reverse-chronological log integrating primary SEC EDGAR filings, official corporate IR releases, Nuntii wire intelligence, and deep news-source excerpts.</em></h2>
+  <h2>VII. Everything That Actually Happened — Filings, Corporate Releases, Nuntii &amp; News Sources<em>Reverse-chronological log integrating primary SEC EDGAR filings, official corporate IR releases, public Nuntii wire intelligence, and deep news-source excerpts.</em></h2>
   {chron_html}
   {nuntii_news_html}
 
-  <h2>XI. What Would Break This &amp; Ratios Worth Running Next<em>Checkable falsification triggers and highest-ROI follow-up ratios for {esc(sub['label'])}.</em></h2>
+  <h2>VIII. Conclusions, Falsification Triggers &amp; Source Provenance<em>Integrated analytical outlook, checkable invalidation triggers, highest-ROI follow-up ratios, and full data provenance.</em></h2>
+  {outlook_narrative_html}
   <div class="optio">
     <h3>Checkable Falsification Criteria — {esc(tk_u)}</h3>
     <ul class="clean">{"".join(f'<li>{x}</li>' for x in break_items)}</ul>
@@ -2631,12 +3005,7 @@ code{{font-size:8.8pt}}
     <thead><tr><th>Ratio</th><th>What It Isolates</th></tr></thead>
     <tbody>{next_ratios_rows}</tbody>
   </table></div>
-  <p class="cap"><b>Charting Mechanics Note:</b> Plot multi-year ratio series on a <em>log scale</em>; when comparing price against a commodity or index, rebase both to <em>100 on a single y-axis</em> (never dual y-axes); compute quarterly deflators as <em>simple averages of monthly BLS/FRED prints</em>; always keep nominal alongside deflated figures.</p>
-
-  <h2>XII. Method, Caveats &amp; Source Provenance<em>Complete audit trail of Fincept scripts, SEC EDGAR identifiers, FRED/BLS series vintages, and research boundaries.</em></h2>
-  <p class="cap"><b>Fincept Terminal Modules Executed:</b> <code>yfinance_data.py</code> (company_profile, info, financial_ratios, financials [annual/quarterly/TTM], news, historical_period, batch_quotes), <code>equity_research_data.py</code> (events, peers_suggest, peers_compare, risk_free), <code>sec_data.py</code> (company_filings, insider_trading), <code>sec_xbrl_data.py</code> (facts), <code>Analytics/financial_analysis_cli.py</code> (analyze_quality, analyze_comprehensive), <code>quantstats_analysis.py</code> (3Y risk &amp; capture vs. SPY &amp; {esc(etf_tk)}), plus Fincept C++ parity valuation/forensic scoring (<code>EquityValuationModels.cpp</code>).<br>
-  <b>Deflators &amp; Benchmarks:</b> <code>CPIAUCSL</code>, <code>M2SL</code>, <code>{esc(ppi_sid)}</code>{', <code>PCU21112111</code>' if sub['key']=='refining' else ''} (FRED/BLS vintage {esc(macro_vintage)}).<br>
-  <b>Editorial Standard:</b> Analytical research dossier and arithmetic cross-check only — not investment advice, a buy/sell recommendation, or a price target. All figures derived directly from cited sources without fabrication.</p>
+  <p class="cap"><b>Charting &amp; Provenance Standard:</b> Nominal and multi-year ratio series are rendered as OHLC candlesticks (log-scaled on ratios); indexed comparisons rebase to 100 on a single y-axis; quarterly deflators use simple monthly averages of BLS/FRED prints (<code>CPIAUCSL</code>, <code>{esc(ppi_sid)}</code>, vintage {esc(macro_vintage)}). Fincept Terminal modules: <code>yfinance_data.py</code>, <code>equity_research_data.py</code>, <code>sec_data.py</code>, <code>sec_xbrl_data.py</code>, <code>financial_analysis_cli.py</code>, <code>quantstats_analysis.py</code>, plus C++ parity valuation/forensics. Analytical dossier only — not investment advice.</p>
 
   <div class="fin">✠</div>
 </main>
