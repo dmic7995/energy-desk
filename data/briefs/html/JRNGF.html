@@ -2,7 +2,7 @@
 <html lang="en" data-theme="mensura">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Journey Energy Inc. (JRNGF) — Mensura Stock Dossier (December 2026)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,9 +12,12 @@
   --paper:#F7F0DE; --surface:#FDFAF2; --ink:#22190F; --soft:#5A4E3E; --grey:#9C9077;
   --hair:#D9CBAE; --red:#A11A1E; --red-hover:#7F1418; --tint:#F1E3CF; --azure:#1E4E8C;
   --gold:#A97C36; --up:#1B6E41; --down:#A11A1E;
-  --bm-root-px:20px; --bm-line-height:1.54; --bm-max-width:min(92vw, 1180px);
+  --bm-root-px:21px; --bm-line-height:1.54; --bm-max-width:100%;
+  --bm-body-pad-y:8px; --bm-body-pad-x:10px;
+  --bm-main-pad-y:24px; --bm-main-pad-x:28px;
+  --bm-chart-pad:8px;
 }
-:root[data-wide="1"]{ --bm-max-width:min(96vw, 1680px); }
+:root[data-centered="1"]{ --bm-max-width:min(94vw, 1080px); }
 :root[data-theme="nocturne"]{
   --paper:#0B1528; --surface:#12213D; --ink:#EEF4FC; --soft:#A8C0DC; --grey:#7F9BBF;
   --hair:#274470; --red:#DFB668; --red-hover:#C89C4B; --tint:#12213D; --azure:#56A8DC;
@@ -23,16 +26,16 @@
 @page{size:Letter;margin:.45in}
 *{box-sizing:border-box}
 html{font-size:var(--bm-root-px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
-html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);overflow-x:clip}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);overflow-x:clip;min-height:100dvh}
 :root[data-theme="nocturne"] body{background:radial-gradient(ellipse 82% 42% at 50% 0%,#182D52 0%,#0B1528 68%) fixed;background-color:#0B1528}
-body{font:1rem/var(--bm-line-height) "EB Garamond",Garamond,Georgia,serif;font-variant-numeric:oldstyle-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:clamp(10px,2vw,28px) clamp(8px,2vw,26px)}
-.folio{position:relative;max-width:var(--bm-max-width);margin:0 auto;background:var(--paper);border:2.2px solid var(--red);box-shadow:0 2px 24px rgba(34,25,15,.08)}
+body{font:1rem/var(--bm-line-height) "EB Garamond",Garamond,Georgia,serif;font-variant-numeric:oldstyle-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:max(var(--bm-body-pad-y), env(safe-area-inset-top, 0px)) max(var(--bm-body-pad-x), env(safe-area-inset-right, 0px)) max(var(--bm-body-pad-y), env(safe-area-inset-bottom, 0px)) max(var(--bm-body-pad-x), env(safe-area-inset-left, 0px))}
+.folio{position:relative;width:100%;max-width:var(--bm-max-width);min-height:calc(100dvh - 2 * var(--bm-body-pad-y));margin:0 auto;background:var(--paper);border:2.2px solid var(--red);box-shadow:0 2px 24px rgba(34,25,15,.08)}
 .folio::before{content:"";position:absolute;inset:5px;border:.85px solid var(--red);pointer-events:none;z-index:0}
 .folio>i{position:absolute;width:8px;height:8px;background:var(--red);transform:rotate(45deg);pointer-events:none;z-index:2}
 .folio>i:nth-child(1){top:-5px;left:-5px}.folio>i:nth-child(2){top:-5px;right:-5px}.folio>i:nth-child(3){bottom:-5px;left:-5px}.folio>i:nth-child(4){bottom:-5px;right:-5px}
 :root[data-theme="nocturne"] .folio{background:rgba(11,21,40,.92);box-shadow:0 6px 32px rgba(0,0,0,.42)}
 :root[data-theme="nocturne"] .folio::before{border-color:var(--azure)}
-main{position:relative;z-index:1;max-width:100%;margin:0 auto;padding:clamp(22px,3.2vw,48px) clamp(18px,3.6vw,54px) clamp(28px,4vw,56px)}
+main{position:relative;z-index:1;width:100%;max-width:100%;margin:0 auto;padding:var(--bm-main-pad-y) var(--bm-main-pad-x) calc(var(--bm-main-pad-y) + 10px)}
 .rh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;font:.82rem/1.25 "IM FELL English SC",serif;letter-spacing:.06em;text-transform:lowercase;color:var(--soft);margin-bottom:1.1rem}
 .toolbar{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:.75rem}
 .zoom-grp{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;margin-right:auto}
@@ -97,7 +100,7 @@ tr.median-row td{border-top:1px solid var(--ink);color:var(--soft)}
 .badge-warn{background:rgba(161,26,30,.14);color:var(--down);border:.6px solid var(--down)}
 .badge-info{background:rgba(30,78,140,.13);color:var(--azure);border:.6px solid var(--azure)}
 .cap{font-size:.86rem;line-height:1.4;margin:.3rem 0 .7rem;color:var(--soft);text-align:left}.cap b{font:400 .86rem "IM FELL English SC",serif;color:var(--red)}
-.chart-box{position:relative;margin:.9rem 0;padding:10px 10px 4px;background:var(--surface);border:1px solid var(--hair);break-inside:avoid;cursor:zoom-in;transition:border-color .15s}
+.chart-box{position:relative;margin:.85rem 0;padding:var(--bm-chart-pad) var(--bm-chart-pad) 4px;background:var(--surface);border:1px solid var(--hair);break-inside:avoid;cursor:zoom-in;transition:border-color .15s}
 .chart-box:hover{border-color:var(--red)}
 .chart-box::after{content:"Click to zoom ⊕";position:absolute;right:8px;bottom:6px;font:400 .72rem/1 "IM FELL English SC",serif;color:var(--soft);background:var(--paper);border:.6px solid var(--hair);padding:3px 7px;border-radius:2px;opacity:.0;pointer-events:none;transition:opacity .15s}
 .chart-box:hover::after{opacity:.92}
@@ -118,7 +121,7 @@ ol.items li{counter-increment:n;position:relative;padding-left:1.9rem;margin:.45
 ol.items li::before{content:counter(n,lower-roman)".";position:absolute;left:0;top:.06em;width:1.45rem;text-align:right;color:var(--grey);font-size:.86rem}
 code{font-size:.84rem}
 .fin{text-align:center;margin-top:1.8rem;font-size:1.45rem;color:var(--red)}
-@media (max-width:720px){body{padding:6px}.folio{border-width:1.8px}.folio::before{inset:4px}.folio>i{width:6px;height:6px}.folio>i:nth-child(1){top:-4px;left:-4px}.folio>i:nth-child(2){top:-4px;right:-4px}.folio>i:nth-child(3){bottom:-4px;left:-4px}.folio>i:nth-child(4){bottom:-4px;right:-4px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:18px 14px 24px}}
+@media (max-width:720px){.folio{border-width:1.6px}.folio::before{inset:3px}.folio>i{width:6px;height:6px}.folio>i:nth-child(1){top:-4px;left:-4px}.folio>i:nth-child(2){top:-4px;right:-4px}.folio>i:nth-child(3){bottom:-4px;left:-4px}.folio>i:nth-child(4){bottom:-4px;right:-4px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{html{font-size:11pt !important}body{padding:0}.toolbar,.cz-modal,.chart-box::after{display:none !important}.folio{max-width:none !important;box-shadow:none;border-width:1.8px}main{padding:.34in .38in .42in}}
 </style>
 </head>
@@ -130,7 +133,7 @@ code{font-size:.84rem}
       <button type="button" class="btn" id="zm-out" title="Decrease text zoom">A−</button>
       <span class="zoom-lbl" id="zm-lbl" title="Click to reset to Auto resolution calibration">Auto</span>
       <button type="button" class="btn" id="zm-in" title="Increase text zoom">A+</button>
-      <button type="button" class="btn" id="wide-btn" title="Toggle wider chart layout">Wide</button>
+      <button type="button" class="btn" id="wide-btn" title="Toggle between full Safari window fit and centered reading column">Centered</button>
     </div>
     <a class="btn" href="../../workbooks/xlsx/JRNGF_PPI_Reconciliation.xlsx" download>PPI Workbook (.xlsx)</a>
     <button type="button" class="btn" id="theme-btn">Nocturne</button>
@@ -809,27 +812,31 @@ code{font-size:.84rem}
     apply(root.getAttribute('data-theme') === 'nocturne' ? 'mensura' : 'nocturne');
   });
 
-  // Automatic Resolution, Viewport, Device & Browser Adaptive Typography + User Zoom Override
-  var zmPct = 100, wide = false;
+  // Automatic Resolution, Safari Window Area, Device & Browser Calibration + User Zoom Override
+  // Explicitly tuned for: 2020 MacBook Pro 13" Retina (2560x1600), 2021 iPad Pro (11"/12.9"), iPhone 12 Pro Max (428x926@3x)
+  var zmPct = 100, centered = false;
   try {
-    var sz = parseInt(localStorage.getItem('mensura-zoom-v2'), 10);
+    var sz = parseInt(localStorage.getItem('mensura-zoom-v3'), 10);
     if(sz >= 80 && sz <= 160) zmPct = sz;
-    wide = localStorage.getItem('mensura-wide') === '1';
+    centered = localStorage.getItem('mensura-centered') === '1';
   } catch(e) {}
   var zmLbl = document.getElementById('zm-lbl');
   var wideBtn = document.getElementById('wide-btn');
 
   function detectEnvironment(){
     var ua = navigator.userAgent || '';
-    var vw = window.innerWidth || document.documentElement.clientWidth || 1280;
-    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    var vv = window.visualViewport;
+    var vw = Math.round((vv && vv.width) || window.innerWidth || document.documentElement.clientWidth || 1440);
+    var vh = Math.round((vv && vv.height) || window.innerHeight || document.documentElement.clientHeight || 900);
     var sw = (window.screen && window.screen.width) || vw;
     var sh = (window.screen && window.screen.height) || vh;
     var dpr = Math.max(1, Math.min(4, window.devicePixelRatio || 1));
-    var physW = Math.round(Math.max(sw, vw) * dpr);
+    var sMax = Math.max(sw, sh), sMin = Math.min(sw, sh);
+    var physMax = Math.round(sMax * dpr), physMin = Math.round(sMin * dpr);
+    var isLandscape = vw > vh;
     var isTouch = (navigator.maxTouchPoints || 0) > 0 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 
-    // Detect Browser Engine (Safari/WebKit renders Garamond noticeably smaller & thinner than Blink/Gecko)
+    // Detect Browser Engine (Safari/WebKit renders EB Garamond thinner/smaller than Blink/Gecko)
     var browser = 'Chrome', browserFactor = 1.00;
     if(/Edg\//i.test(ua)){ browser = 'Edge'; browserFactor = 1.01; }
     else if(/Firefox|FxiOS/i.test(ua)){ browser = 'Firefox'; browserFactor = 1.03; }
@@ -838,45 +845,76 @@ code{font-size:.84rem}
       browserFactor = (browser === 'iOS Safari') ? 1.05 : 1.07;
     }
 
-    // Detect Device Class + Resolution Tier
-    var device = 'Desktop', basePx = 21.0, autoWidth = 'min(92vw, 1180px)';
+    // Detect exact Apple hardware & generic device profiles, matching areal extent to the live Safari window!
+    var isIPhone = /iPhone|iPod/i.test(ua);
     var isIPad = /iPad/i.test(ua) || (/Macintosh/i.test(ua) && isTouch);
-    var isPhone = (/iPhone|iPod|Android.*Mobile|Mobile/i.test(ua) && !isIPad) || (vw < 600);
+    var isMac = /Macintosh|Mac OS X/i.test(ua) && !isIPhone && !isIPad;
+    var isPhone = isIPhone || (/Android.*Mobile|Mobile/i.test(ua) && !isIPad) || (vw < 600 && isTouch);
+
+    var device = 'Desktop', basePx = 21.5;
+    var autoWidth = '100%';
+    var bodyPadY = 8, bodyPadX = 10, mainPadY = 24, mainPadX = 28, chartPad = 8;
+
+    // 1. iPhone 12 Pro Max (428x926 @ 3x, physical 2778x1284) & other iPhones/Phones
     if(isPhone){
-      device = 'Mobile';
-      basePx = vw < 390 ? 17.0 : 18.0;
-      autoWidth = '98vw';
-    } else if(isIPad || (isTouch && vw < 1100) || (vw >= 600 && vw < 1024)){
-      device = 'Tablet';
-      basePx = 19.5;
-      autoWidth = 'min(95vw, 960px)';
-    } else if(vw >= 2560 || physW >= 3600){
+      var is12ProMax = isIPhone && ((sMin >= 420 && sMin <= 440 && sMax >= 920) || (physMax >= 2700 && physMax <= 2850));
+      device = is12ProMax ? 'iPhone 12 Pro Max' : (isIPhone ? 'iPhone' : 'Mobile');
+      basePx = is12ProMax ? (isLandscape ? 18.8 : 18.2) : (vw < 390 ? 16.8 : 17.8);
+      autoWidth = '100%';
+      bodyPadY = 4; bodyPadX = 4;
+      mainPadY = 14; mainPadX = isLandscape ? 18 : 12;
+      chartPad = 4;
+    }
+    // 2. 2021 iPad Pro (11": 834x1194@2x -> 2388x1668; 12.9": 1024x1366@2x -> 2732x2048; portrait, landscape & Split View)
+    else if(isIPad || (isTouch && vw < 1200) || (vw >= 600 && vw < 1024 && isTouch)){
+      var isIPadPro129 = isIPad && (sMax >= 1360 || physMax >= 2700);
+      var isIPadPro11 = isIPad && (sMax >= 1180 && sMax < 1360);
+      device = isIPadPro129 ? 'iPad Pro 12.9"' : (isIPadPro11 ? 'iPad Pro 11"' : 'iPad / Tablet');
+      var splitView = vw < sMin * 0.85;
+      basePx = splitView ? 19.0 : (isLandscape ? 21.6 : 20.6);
+      autoWidth = '100%';
+      bodyPadY = 6; bodyPadX = 8;
+      mainPadY = 20; mainPadX = splitView ? 16 : (isLandscape ? 26 : 20);
+      chartPad = 7;
+    }
+    // 3. 2020 13" MacBook Pro Retina (2560x1600 native -> 1280x800 / 1440x900 / 1680x1050 @ 2x)
+    else if(isMac && dpr >= 1.8 && Math.abs((sMax / Math.max(1, sMin)) - 1.6) < 0.06 && sMax <= 1800){
+      device = 'MacBook Pro Retina (2560×1600)';
+      basePx = vw >= 1400 ? 22.4 : (vw >= 1200 ? 21.4 : 20.0);
+      autoWidth = '100%';
+      bodyPadY = 8; bodyPadX = 10;
+      mainPadY = 24; mainPadX = vw >= 1200 ? 30 : 20;
+      chartPad = 8;
+    }
+    // 4. 4K / Ultrawide Monitors
+    else if(vw >= 2200 || physMax >= 3600){
       device = '4K/Ultrawide';
       basePx = 24.5;
-      autoWidth = 'min(88vw, 1460px)';
-    } else if(vw >= 1920 || physW >= 2560){
-      device = 'HiDPI/QHD';
-      basePx = 22.8;
-      autoWidth = 'min(90vw, 1320px)';
-    } else if(vw >= 1440){
-      device = 'Desktop';
-      basePx = 21.5;
-      autoWidth = 'min(91vw, 1220px)';
-    } else {
-      device = 'Laptop';
-      basePx = 20.2;
-      autoWidth = 'min(93vw, 1120px)';
+      autoWidth = 'min(96vw, 1840px)';
+      bodyPadY = 12; bodyPadX = 14;
+      mainPadY = 30; mainPadX = 38;
+      chartPad = 10;
+    }
+    // 5. Standard Desktop / External QHD / Laptop
+    else {
+      device = vw >= 1600 ? 'Desktop QHD' : (vw >= 1360 ? 'Desktop' : 'Laptop');
+      basePx = vw >= 1600 ? 22.8 : (vw >= 1360 ? 21.5 : 20.2);
+      autoWidth = '100%';
+      bodyPadY = 8; bodyPadX = 10;
+      mainPadY = 24; mainPadX = vw >= 1200 ? 28 : 18;
+      chartPad = 8;
     }
 
-    // High-DPI Retina refinement (thin Garamond stems need a gentle size lift on >= 2x displays)
     var dprFactor = (!isPhone && dpr >= 2.0) ? 1.03 : 1.00;
-    // Viewport-aspect adjustment when browser window is narrower than screen (split-screen / tiled window)
-    var splitFactor = (!isPhone && vw < 1180 && sw >= 1440) ? 0.96 : 1.00;
+    var narrowDesktopFactor = (!isPhone && !isIPad && vw < 1050) ? 0.94 : 1.00;
+    var autoPx = Math.max(16.5, Math.min(28.0, basePx * browserFactor * dprFactor * narrowDesktopFactor));
 
-    var autoPx = Math.max(16.5, Math.min(28.0, basePx * browserFactor * dprFactor * splitFactor));
     return {
-      vw: vw, vh: vh, sw: sw, sh: sh, dpr: dpr, physW: physW,
-      device: device, browser: browser, autoPx: autoPx, autoWidth: autoWidth
+      vw: vw, vh: vh, sw: sw, sh: sh, dpr: dpr, physMax: physMax, physMin: physMin,
+      isLandscape: isLandscape, device: device, browser: browser,
+      autoPx: autoPx, autoWidth: autoWidth,
+      bodyPadY: bodyPadY, bodyPadX: bodyPadX,
+      mainPadY: mainPadY, mainPadX: mainPadX, chartPad: chartPad
     };
   }
 
@@ -884,33 +922,40 @@ code{font-size:.84rem}
     var env = detectEnvironment();
     var finalPx = Math.max(14.0, Math.min(38.0, env.autoPx * (zmPct / 100)));
     root.style.setProperty('--bm-root-px', finalPx.toFixed(2) + 'px');
-    root.style.setProperty('--bm-max-width', wide ? 'min(96vw, 1680px)' : env.autoWidth);
+    root.style.setProperty('--bm-max-width', centered ? 'min(94vw, 1080px)' : env.autoWidth);
+    root.style.setProperty('--bm-body-pad-y', env.bodyPadY + 'px');
+    root.style.setProperty('--bm-body-pad-x', env.bodyPadX + 'px');
+    root.style.setProperty('--bm-main-pad-y', env.mainPadY + 'px');
+    root.style.setProperty('--bm-main-pad-x', env.mainPadX + 'px');
+    root.style.setProperty('--bm-chart-pad', env.chartPad + 'px');
     root.setAttribute('data-device', env.device.toLowerCase());
     root.setAttribute('data-browser', env.browser.toLowerCase());
-    root.setAttribute('data-wide', wide ? '1' : '0');
+    root.setAttribute('data-centered', centered ? '1' : '0');
     if(zmLbl){
       var tag = (zmPct === 100) ? ('Auto ' + Math.round(finalPx) + 'px') : (zmPct + '% · ' + Math.round(finalPx) + 'px');
-      zmLbl.textContent = tag + ' · ' + env.device + ' · ' + env.browser;
-      zmLbl.title = 'Viewport ' + env.vw + '×' + env.vh + ' (Screen ' + env.sw + '×' + env.sh + ' @' + env.dpr.toFixed(1) + 'x) — click to reset to Auto 100%';
+      zmLbl.textContent = tag + ' · ' + env.device + ' (' + env.vw + '×' + env.vh + ') · ' + env.browser;
+      zmLbl.title = 'Safari/Browser Window ' + env.vw + '×' + env.vh + ' · Screen ' + env.sw + '×' + env.sh + ' @' + env.dpr.toFixed(1) + 'x (' + env.physMax + '×' + env.physMin + 'px) — click to reset to Auto 100%';
     }
-    if(wideBtn) wideBtn.textContent = wide ? 'Standard' : 'Wide';
+    if(wideBtn) wideBtn.textContent = centered ? 'Fit Window' : 'Centered';
     try {
-      localStorage.setItem('mensura-zoom-v2', String(zmPct));
-      localStorage.setItem('mensura-wide', wide ? '1' : '0');
+      localStorage.setItem('mensura-zoom-v3', String(zmPct));
+      localStorage.setItem('mensura-centered', centered ? '1' : '0');
     } catch(e) {}
   }
   applyZoom();
   var resizeTimer = null;
-  window.addEventListener('resize', function(){
+  function schedZoom(){
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(applyZoom, 120);
-  });
-  window.addEventListener('orientationchange', function(){ setTimeout(applyZoom, 150); });
+    resizeTimer = setTimeout(applyZoom, 100);
+  }
+  window.addEventListener('resize', schedZoom);
+  window.addEventListener('orientationchange', function(){ setTimeout(applyZoom, 160); });
+  if(window.visualViewport) window.visualViewport.addEventListener('resize', schedZoom);
   if(zmLbl) zmLbl.addEventListener('click', function(){ zmPct = 100; applyZoom(); });
   var zOut = document.getElementById('zm-out'), zIn = document.getElementById('zm-in');
   if(zOut) zOut.addEventListener('click', function(){ zmPct = Math.max(80, zmPct - 10); applyZoom(); });
   if(zIn) zIn.addEventListener('click', function(){ zmPct = Math.min(160, zmPct + 10); applyZoom(); });
-  if(wideBtn) wideBtn.addEventListener('click', function(){ wide = !wide; applyZoom(); });
+  if(wideBtn) wideBtn.addEventListener('click', function(){ centered = !centered; applyZoom(); });
 
   // Interactive Chart Lightbox (click any chart to zoom 60%–400% + wheel zoom + drag pan)
   var modal = document.getElementById('cz-modal');
