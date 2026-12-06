@@ -7,3 +7,7 @@
 5. **No Investment Advice:** No price targets and no buy/sell language in news rows. Brief drafts use **only** numbers present in `data/`.
 6. **Covered Tickers:** `PSX`, `VLO`, `AR`, `RRC`, `WMB`, `MPLX`, `PARR`, `LNG`, `AMPY`, `APA`, `HOS`, `FRO`, `AETUF`, `TTE`, `NESR`, `ALVOF`, `HP`, plus active queue tickers in `data/coverage/queue.json`.
 7. **Hand-off:** Write output files, write the stage ready flag to `data/_ready/<stage>/<YYYY-MM-DD>.json`, and stop.
+
+## Local models (agy)
+
+agy can call the `local-models` MCP server: GLM-OCR (`ocr`), Qwen3-Embedding (`semantic_rank`, `embed_file`) and FinBERT (`sentiment`), running locally on the Mac's CPU. Read **docs/local-models.md** before using them; its rules apply here.
