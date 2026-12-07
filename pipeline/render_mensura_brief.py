@@ -45,6 +45,7 @@ from pipeline.fincept_valuation import (
     is_mining_or_non_energy,
 )
 from pipeline.news_synthesis import build_news_and_developments_synthesis
+from pipeline.company_profile_enricher import build_corporate_profile_intro
 try:
     from pipeline.build_ppi_workbook import build_ppi_workbook
 except Exception:
@@ -2846,6 +2847,35 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
                 f'{"".join(yr_blocks)}</div>'
             )
 
+    # Synthesize comprehensive multi-source Corporate Profile introduction (§II)
+    enriched_profile = load_json_safe(REPO_ROOT / "data" / "briefs" / "profiles" / f"{safe_tk}.json", {})
+    _rev_q_vals = [num(q.get("revenue")) for q in q_fins[:4] if num(q.get("revenue")) is not None]
+    _latest_rev_ttm = (
+        sum(_rev_q_vals) if len(_rev_q_vals) == 4
+        else ((sum(_rev_q_vals) * (4.0 / len(_rev_q_vals))) if _rev_q_vals else (num(fys[0].get("revenue")) if fys else None))
+    )
+    _latest_q_lbl = str(q_fins[0].get("qkey") or q_fins[0].get("period_end") or "") if q_fins else ""
+    profile_intro = build_corporate_profile_intro(
+        tk_u=tk_u,
+        company_name=company_name,
+        sub=sub,
+        profile=profile,
+        info=info,
+        corp_snap=corp_snap,
+        corp_intel=corp_intel if isinstance(corp_intel, dict) else {},
+        projects=proj_ctx if isinstance(proj_ctx, dict) else {},
+        sec_xbrl=sec_xbrl if isinstance(sec_xbrl, dict) else {},
+        enriched=enriched_profile,
+        latest_rev_ttm=_latest_rev_ttm,
+        latest_q_label=_latest_q_lbl,
+        exchange=exchange,
+    )
+    _prof_hq = profile_intro.get("hq") or ", ".join(x for x in [profile.get("city"), profile.get("country")] if x) or "—"
+    _prof_emp = profile_intro.get("employees") or profile.get("employees")
+    _prof_web = profile_intro.get("website") or profile.get("website") or ""
+    _prof_ceo = profile_intro.get("ceo") or "—"
+    _prof_founded = profile_intro.get("founded") or "—"
+
     # Export compact verified summary JSON + build accompanying PPI Reconciliation Excel Workbook
     uc_status = load_undercovered_status(tk_u)
     summaries_dir = REPO_ROOT / "data" / "briefs" / "summaries"
@@ -3322,6 +3352,7 @@ a:hover{{text-decoration-color:var(--red)}}
 .sa-kicker{{font:400 .78rem/1.24 "IM FELL English SC",serif;letter-spacing:.08em;color:var(--red);text-transform:lowercase;margin-bottom:.4rem}}
 .sa-headline{{font:600 1.52rem/1.2 "EB Garamond",serif;color:var(--ink);margin:.15rem 0 .4rem}}
 .sa-deck{{font:italic 1.04rem/1.38 "EB Garamond",serif;color:var(--soft);margin:0 0 .75rem;text-align:left}}
+.profile-sources{{font-size:.82rem;line-height:1.4;color:var(--soft);margin:-.35rem 0 .75rem;text-align:left}}
 .sa-essay h3{{font:500 1.06rem/1.26 "IM FELL English SC",serif;color:var(--red);margin:1rem 0 .35rem;border-bottom:.5px solid var(--hair);padding-bottom:3px}}
 .sa-essay h4{{font:600 .98rem/1.28 "EB Garamond",serif;color:var(--ink);margin:.65rem 0 .25rem}}
 .sa-figure{{margin:.85rem 0}}
@@ -3483,14 +3514,16 @@ code{{font-size:.84rem}}
   {opus_review_html}
 
   <h2>II. Corporate Profile, Revenue Footprint &amp; 2024–2026 Operational Projects<em>Operating assets, reporting structure, 2024–2026 SEC project execution, and direct corporate website disclosures.</em></h2>
-  <p class="lead">{esc(description or f"{company_name} ({tk_u}) operates in {sub['label']}.")}</p>
+  <p class="lead">{esc(profile_intro["paragraph"])}</p>
+  <p class="profile-sources"><strong>Profile Sources Synthesized:</strong> {esc(", ".join(profile_intro["sources"]))}.</p>
   <div class="bm-table-wrap"><table class="tbl-kv">
     <thead><tr><th>Attribute</th><th>Detail</th><th>Market Structure</th><th>Detail</th></tr></thead>
     <tbody>
-      <tr><td>Headquarters</td><td>{esc(', '.join(x for x in [profile.get('city'), profile.get('country')] if x) or '—')}</td><td>Shares Outstanding / Float</td><td>{fmt_shares(info.get('shares_outstanding'))} / {fmt_shares(info.get('float_shares'))}</td></tr>
+      <tr><td>Headquarters</td><td>{esc(_prof_hq)}</td><td>Shares Outstanding / Float</td><td>{fmt_shares(info.get('shares_outstanding'))} / {fmt_shares(info.get('float_shares'))}</td></tr>
       <tr><td>Subsector / Industry</td><td>{esc(sub['label'])} · {esc(industry or sector)}</td><td>Institutional / Insider Held</td><td>{fmt_pct_plain(info.get('held_percent_institutions'), is_ratio=True, signed=False)} / {fmt_pct_plain(info.get('held_percent_insiders'), is_ratio=True, signed=False)}</td></tr>
-      <tr><td>Employees / SEC CIK</td><td>{f"{int(profile['employees']):,}" if num(profile.get('employees')) else '—'} / {esc(sec_xbrl.get('cik') or '—')}</td><td>Short % Float / Days to Cover</td><td>{fmt_pct_plain(info.get('short_percent_of_float'), is_ratio=True, signed=False)} / {fmt_num(info.get('short_ratio'), 1)}</td></tr>
-      <tr><td>Website</td><td>{f'<a href="{esc(profile["website"])}" target="_blank" rel="noopener">{esc(profile["website"])}</a>' if profile.get('website') else '—'}</td><td>Next Earnings (Unconfirmed)</td><td><strong>{esc(fmt_date(next_earn))}</strong></td></tr>
+      <tr><td>Chief Executive / Founded</td><td>{esc(_prof_ceo)} / {esc(_prof_founded)}</td><td>Short % Float / Days to Cover</td><td>{fmt_pct_plain(info.get('short_percent_of_float'), is_ratio=True, signed=False)} / {fmt_num(info.get('short_ratio'), 1)}</td></tr>
+      <tr><td>Employees / SEC CIK</td><td>{f"{int(_prof_emp):,}" if num(_prof_emp) else '—'} / {esc(sec_xbrl.get('cik') or '—')}</td><td>Next Earnings (Unconfirmed)</td><td><strong>{esc(fmt_date(next_earn))}</strong></td></tr>
+      <tr><td>Website</td><td colspan="3">{f'<a href="{esc(_prof_web)}" target="_blank" rel="noopener">{esc(_prof_web)}</a>' if _prof_web else '—'}</td></tr>
     </tbody>
   </table></div>
   {projects_timeline_html}
