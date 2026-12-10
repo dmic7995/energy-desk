@@ -126,10 +126,16 @@ def quarterize(c: Dict[tuple, Dict[str, Any]]) -> Dict[str, Dict[str, Dict[str, 
         vals = [q.get(x, {}).get(fld) for x in qs]
         if all(vals):
             tot = sum(x["value"] for x in vals)
-            ok = abs(tot - v["value"]) <= 0.02 * max(abs(v["value"]), 1.0)
+            fy, note = v["value"], "ok"
+            # A 12M column printed without its unit line reads 1,000x or 1,000,000x too small;
+            # rescale it only by an exact power of 1,000. The 2 % tolerance itself is unchanged.
+            for k in (1e3, 1e6):
+                if fy and abs(tot - fy * k) <= 0.02 * abs(fy * k) and abs(tot - fy) > 0.02 * max(abs(fy), 1.0):
+                    fy, note = fy * k, f"ok (12M figure rescaled x{int(k):,})"
+            ok = abs(tot - fy) <= 0.02 * max(abs(fy), 1.0)
             for x in qs:
                 if ok:
-                    q[x][fld]["fy_check"] = "ok"
+                    q[x][fld]["fy_check"] = note
                 else:  # the year does not tie out: reject all four quarters for this field
                     REJECTED.append({"field": fld, "quarter": x, "value": q[x][fld]["value"], "reason": f"FY{qk[:4]} quarters sum {tot:,.0f} vs 12M {v['value']:,.0f}"})
                     q[x].pop(fld)
