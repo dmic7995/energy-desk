@@ -96,7 +96,8 @@ def days(s, e):
     return (date.fromisoformat(e) - date.fromisoformat(s)).days
 
 
-def run(tk: str):
+def run(tk: str, replace=()):
+    """replace: quarters whose stored value is replaced (old value kept under "corrections")."""
     p = QDIR / f"{tk}.json"
     doc = json.loads(p.read_text())
     rows = {r["qkey"]: r for r in doc["quarterly"]}
@@ -107,6 +108,7 @@ def run(tk: str):
     for field, (elements, member, note) in RULES[tk].items():
         want = sorted(set(miss.get("fcf" if field == "capex" else field, [])))
         want = [q for q in want if q in rows and rows[q].get(field) is None]
+        want = sorted(set(want) | {q for q in replace if q in rows})
         if not want:
             continue
         lo, hi = want[0][:4] + "-01-01", str(int(want[-1][:4]) + 2) + "-03-31"
@@ -149,7 +151,15 @@ def run(tk: str):
                 continue
             v, el, url, n = got
             r = rows[qk]
-            r[field] = abs(v) if field == "capex" else v
+            new = abs(v) if field == "capex" else v
+            if r.get(field) is not None:
+                if abs(r[field] - new) <= 0.005 * max(abs(new), 1e-9):
+                    continue
+                doc.setdefault("corrections", []).append({"qkey": qk, "field": field, "old": r[field], "new": new,
+                                                          "reason": f"replaced from filing instances ({note})", "on": "2026-12-10"})
+                if field == "capex" and r.get("operating_cash_flow") is not None:
+                    r["fcf"] = None  # recomputed below from the corrected capex
+            r[field] = new
             r[field + "_xbrl"] = {"tag": el, "url": url, "how": how, "note": note,
                                   "src": f"SEC XBRL instance [{'V' if n >= 2 else 'S'}]"}
             if field == "capex" and r.get("fcf") is None and r.get("operating_cash_flow") is not None:
@@ -161,8 +171,13 @@ def run(tk: str):
 
 
 if __name__ == "__main__":
-    for tk in sys.argv[1:]:
-        rep = run(tk)
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("tickers", nargs="+")
+    ap.add_argument("--replace", default="", help="comma-separated quarters to re-read and replace, e.g. 2019Q1,2019Q2")
+    a = ap.parse_args()
+    for tk in a.tickers:
+        rep = run(tk, [q for q in a.replace.split(",") if q])
         print(tk, len([x for x in rep if not x.startswith("skip")]), "filled")
         for x in rep:
             print("  ", x)
