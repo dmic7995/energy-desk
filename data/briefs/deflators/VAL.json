@@ -1,0 +1,44 @@
+{
+ "ticker": "VAL",
+ "sic": "1381",
+ "pool": [
+  "PCU213111213111"
+ ],
+ "candidates": [
+  {
+   "series": "CPIAUCSL",
+   "title": "CPI-U All Urban Consumers SA (BLS CUSR0000SA0 / FRED CPIAUCSL)",
+   "r2": 0.016,
+   "beta": -13.55,
+   "n": 27
+  },
+  {
+   "series": "PCU213111213111",
+   "title": "PPI: Drilling Oil & Gas Wells (NAICS 213111)",
+   "r2": 0.003,
+   "beta": 1.64,
+   "n": 27
+  }
+ ],
+ "n_obs": 27,
+ "generic": {
+  "series": "PCU213111213111",
+  "r2": 0.003,
+  "beta": 1.64,
+  "n": 27
+ },
+ "method": "generic industry index",
+ "series_id": "PCU213111213111",
+ "components": [
+  {
+   "series": "PCU213111213111",
+   "weight": 1.0
+  }
+ ],
+ "r2": 0.003,
+ "beta": 1.64,
+ "why": "A fitted composite does not explain revenue clearly better (R\u00b2 0.00 vs 0.00), so the generic industry index stays.",
+ "flags": [
+  "Weak price pass-through (fee-based or contracted revenue): the real series mainly reflects the industry price level, not the company's prices. Read alongside the CPI basis."
+ ]
+}

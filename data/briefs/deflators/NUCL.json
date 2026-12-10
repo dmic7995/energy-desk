@@ -1,0 +1,45 @@
+{
+ "ticker": "NUCL",
+ "sic": "1090",
+ "pool": [
+  "CPIAUCSL"
+ ],
+ "candidates": [
+  {
+   "series": "CPIAUCSL",
+   "title": "CPI-U All Urban Consumers SA (BLS CUSR0000SA0 / FRED CPIAUCSL)",
+   "r2": 0.0,
+   "beta": 0.0,
+   "n": 0
+  },
+  {
+   "series": "CPIAUCSL",
+   "title": "CPI-U All Urban Consumers SA (BLS CUSR0000SA0 / FRED CPIAUCSL)",
+   "r2": 0.0,
+   "beta": 0.0,
+   "n": 0
+  }
+ ],
+ "n_obs": 0,
+ "generic": {
+  "series": "CPIAUCSL",
+  "r2": 0.0,
+  "beta": 0.0,
+  "n": 0
+ },
+ "method": "generic industry index",
+ "series_id": "CPIAUCSL",
+ "components": [
+  {
+   "series": "CPIAUCSL",
+   "weight": 1.0
+  }
+ ],
+ "r2": 0.0,
+ "beta": 0.0,
+ "why": "Too little history to fit (0 year-on-year quarters).",
+ "flags": [
+  "No output-price index for this company's industry is in the deflator set (e.g. uranium/metals): CPI is used; add the BLS series for its product before relying on a 'real revenue' reading.",
+  "Weak price pass-through (fee-based or contracted revenue): the real series mainly reflects the industry price level, not the company's prices. Read alongside the CPI basis."
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "ticker": "HP",
+ "sic": "1381",
+ "pool": [
+  "PCU213111213111"
+ ],
+ "candidates": [
+  {
+   "series": "PCU213111213111",
+   "title": "PPI: Drilling Oil & Gas Wells (NAICS 213111)",
+   "r2": 0.6,
+   "beta": 4.84,
+   "n": 31
+  },
+  {
+   "series": "CPIAUCSL",
+   "title": "CPI-U All Urban Consumers SA (BLS CUSR0000SA0 / FRED CPIAUCSL)",
+   "r2": 0.527,
+   "beta": 15.38,
+   "n": 30
+  }
+ ],
+ "n_obs": 31,
+ "generic": {
+  "series": "PCU213111213111",
+  "r2": 0.6,
+  "beta": 4.84,
+  "n": 31
+ },
+ "method": "generic industry index",
+ "series_id": "PCU213111213111",
+ "components": [
+  {
+   "series": "PCU213111213111",
+   "weight": 1.0
+  }
+ ],
+ "r2": 0.6,
+ "beta": 4.84,
+ "why": "A fitted composite does not explain revenue clearly better (R\u00b2 0.60 vs 0.60), so the generic industry index stays.",
+ "flags": [
+  "Pass-through beta 4.84: revenue swings much more than the price index (operating or hedging leverage)."
+ ]
+}

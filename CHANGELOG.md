@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-10 — 6-K backfill, corporate actions, recent listings, fitted deflators
+- `pipeline/sec_6k_quarterly.py` + `financial_tables.py`: foreign filers' quarterly numbers read from 6-K earnings releases (FRO, STNG, DHT, EC, TTE, TK, NESR); values verified across two filings where possible and tied to full-year totals, failing years rejected; PetroChina's read but not used.
+- `pipeline/corporate_actions.py`: mergers/acquisitions/renames/delistings from SEC filings and desk news; confirmed deals in `data/briefs/corp_actions/verified_notes.json` (EQT–RRC, Transocean–VAL, TPL–EROK, TBN–Falcon, XPRO, KLXE).
+- `pipeline/prospectus_finder.py`: recent listings' offering documents, evidenced earliest public quarter, thesis excerpts and investor decks (`research/tickers/<TK>/thesis_sources.md`); SPAC shells flagged.
+- `pipeline/deflator_fit.py` + `build_workbooks_sec.py`: own-industry output-price deflators, custom-fitted composites where they clearly beat the generic index; 21 new workbooks; review of existing ones in `data/briefs/deflators/_review.md` (not rebuilt).
+
 ## 2026-11-29 — Tracker page code export
 - Exported the Energy coverage tracker's page code verbatim (`index.html`, `lib.js`, `brief.js`) to `site/src/tracker/legacy/` with `MANIFEST.json` checksums, as the reference source for the §2.11 standalone port.
 

@@ -1,0 +1,74 @@
+{
+ "ticker": "PARR",
+ "sic": "1311",
+ "pool": [
+  "WPU0561",
+  "PCU211211",
+  "WPU0532",
+  "PCU21112111",
+  "PCU324110324110"
+ ],
+ "candidates": [
+  {
+   "series": "WPU0561",
+   "title": "PPI: Crude Petroleum Domestic Production (BLS WPU0561)",
+   "r2": 0.6,
+   "beta": 0.87,
+   "n": 31
+  },
+  {
+   "series": "PCU324110324110",
+   "title": "PPI: Petroleum Refineries (NAICS 324110)",
+   "r2": 0.535,
+   "beta": 0.9,
+   "n": 31
+  },
+  {
+   "series": "CPIAUCSL",
+   "title": "CPI-U All Urban Consumers SA (BLS CUSR0000SA0 / FRED CPIAUCSL)",
+   "r2": 0.347,
+   "beta": 11.91,
+   "n": 30
+  },
+  {
+   "series": "PCU21112111",
+   "title": "PPI: Oil & Gas Extraction Blended (BLS PCU2111--2111-- / FRED PCU21112111)",
+   "r2": 0.343,
+   "beta": 0.62,
+   "n": 31
+  },
+  {
+   "series": "WPU0532",
+   "title": "PPI: Natural Gas Liquids / LPG (BLS WPU0532)",
+   "r2": 0.165,
+   "beta": 0.36,
+   "n": 31
+  },
+  {
+   "series": "PCU211211",
+   "title": "PPI: Natural Gas Wellhead Commodity (BLS WPU0531)",
+   "r2": 0.059,
+   "beta": 0.17,
+   "n": 31
+  }
+ ],
+ "n_obs": 31,
+ "generic": {
+  "series": "PCU324110324110",
+  "r2": 0.535,
+  "beta": 0.9,
+  "n": 31
+ },
+ "method": "generic industry index",
+ "series_id": "PCU324110324110",
+ "components": [
+  {
+   "series": "PCU324110324110",
+   "weight": 1.0
+  }
+ ],
+ "r2": 0.535,
+ "beta": 0.9,
+ "why": "A fitted composite does not explain revenue clearly better (R\u00b2 0.60 vs 0.54), so the generic industry index stays.",
+ "flags": []
+}

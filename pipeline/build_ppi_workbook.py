@@ -115,6 +115,7 @@ def build_ppi_workbook(
     macro_doc: Optional[Dict[str, Any]] = None,
     summary_doc: Optional[Dict[str, Any]] = None,
     out_dir: Optional[Path] = None,
+    deflator_override: Optional[Dict[str, Any]] = None,
 ) -> Optional[Path]:
     tk_u = ticker.strip().upper()
     safe_tk = tk_u.replace(":", "_")
@@ -141,6 +142,8 @@ def build_ppi_workbook(
     industry = str(profile.get("industry") or info.get("industry") or "")
     description = str(profile.get("description") or info.get("description") or "")
     sub = classify_subsector(tk_u, industry, description)
+    if deflator_override:  # fitted or confirmed choice from pipeline/deflator_fit.py
+        sub = {**sub, **{k: v for k, v in deflator_override.items() if v is not None}}
     ppi_sid = sub.get("ppi_series") or "WPU0561"
     is_refining = sub.get("key") == "refining"
 

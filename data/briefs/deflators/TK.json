@@ -1,0 +1,58 @@
+{
+ "ticker": "TK",
+ "sic": "4412",
+ "pool": [
+  "PCU483111483111",
+  "PCU324110324110",
+  "WPU0561"
+ ],
+ "candidates": [
+  {
+   "series": "PCU483111483111",
+   "title": "PPI: Deep Sea Freight Transportation (NAICS 483111)",
+   "r2": 0.196,
+   "beta": 1.08,
+   "n": 24
+  },
+  {
+   "series": "CPIAUCSL",
+   "title": "CPI-U All Urban Consumers SA (BLS CUSR0000SA0 / FRED CPIAUCSL)",
+   "r2": 0.06,
+   "beta": 3.93,
+   "n": 23
+  },
+  {
+   "series": "WPU0561",
+   "title": "PPI: Crude Petroleum Domestic Production (BLS WPU0561)",
+   "r2": 0.009,
+   "beta": -0.07,
+   "n": 24
+  },
+  {
+   "series": "PCU324110324110",
+   "title": "PPI: Petroleum Refineries (NAICS 324110)",
+   "r2": 0.002,
+   "beta": 0.04,
+   "n": 24
+  }
+ ],
+ "n_obs": 24,
+ "generic": {
+  "series": "PCU483111483111",
+  "r2": 0.196,
+  "beta": 1.08,
+  "n": 24
+ },
+ "method": "generic industry index",
+ "series_id": "PCU483111483111",
+ "components": [
+  {
+   "series": "PCU483111483111",
+   "weight": 1.0
+  }
+ ],
+ "r2": 0.196,
+ "beta": 1.08,
+ "why": "A fitted composite does not explain revenue clearly better (R\u00b2 0.20 vs 0.20), so the generic industry index stays.",
+ "flags": []
+}

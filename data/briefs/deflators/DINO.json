@@ -1,0 +1,66 @@
+{
+ "ticker": "DINO",
+ "sic": "4610",
+ "pool": [
+  "PCU486110486110",
+  "CUSTOM_GAS_PIPE_SPLICED",
+  "WPU0532",
+  "PCU324110324110"
+ ],
+ "candidates": [
+  {
+   "series": "CPIAUCSL",
+   "title": "CPI-U All Urban Consumers SA (BLS CUSR0000SA0 / FRED CPIAUCSL)",
+   "r2": 0.485,
+   "beta": 15.56,
+   "n": 30
+  },
+  {
+   "series": "PCU324110324110",
+   "title": "PPI: Petroleum Refineries (NAICS 324110)",
+   "r2": 0.458,
+   "beta": 1.08,
+   "n": 31
+  },
+  {
+   "series": "WPU0532",
+   "title": "PPI: Natural Gas Liquids / LPG (BLS WPU0532)",
+   "r2": 0.329,
+   "beta": 0.66,
+   "n": 31
+  },
+  {
+   "series": "CUSTOM_GAS_PIPE_SPLICED",
+   "title": "Spliced Gas Pipeline & Storage PPI (PCU486210486210 2022-05+ spliced onto PCU221210221210 2017-01..2022-04)",
+   "r2": 0.265,
+   "beta": 2.47,
+   "n": 31
+  },
+  {
+   "series": "PCU486110486110",
+   "title": "PPI: Pipeline Transportation of Crude Oil (NAICS 486110)",
+   "r2": 0.0,
+   "beta": -0.01,
+   "n": 31
+  }
+ ],
+ "n_obs": 31,
+ "generic": {
+  "series": "PCU324110324110",
+  "r2": 0.458,
+  "beta": 1.08,
+  "n": 31
+ },
+ "method": "generic industry index",
+ "series_id": "PCU324110324110",
+ "components": [
+  {
+   "series": "PCU324110324110",
+   "weight": 1.0
+  }
+ ],
+ "r2": 0.458,
+ "beta": 1.08,
+ "why": "A fitted composite does not explain revenue clearly better (R\u00b2 0.49 vs 0.46), so the generic industry index stays.",
+ "flags": []
+}

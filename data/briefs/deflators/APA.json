@@ -1,0 +1,66 @@
+{
+ "ticker": "APA",
+ "sic": "1311",
+ "pool": [
+  "WPU0561",
+  "PCU211211",
+  "WPU0532",
+  "PCU21112111"
+ ],
+ "candidates": [
+  {
+   "series": "WPU0561",
+   "title": "PPI: Crude Petroleum Domestic Production (BLS WPU0561)",
+   "r2": 0.798,
+   "beta": 0.91,
+   "n": 8
+  },
+  {
+   "series": "PCU21112111",
+   "title": "PPI: Oil & Gas Extraction Blended (BLS PCU2111--2111-- / FRED PCU21112111)",
+   "r2": 0.797,
+   "beta": 1.39,
+   "n": 8
+  },
+  {
+   "series": "CPIAUCSL",
+   "title": "CPI-U All Urban Consumers SA (BLS CUSR0000SA0 / FRED CPIAUCSL)",
+   "r2": 0.616,
+   "beta": 39.06,
+   "n": 8
+  },
+  {
+   "series": "WPU0532",
+   "title": "PPI: Natural Gas Liquids / LPG (BLS WPU0532)",
+   "r2": 0.283,
+   "beta": 0.57,
+   "n": 8
+  },
+  {
+   "series": "PCU211211",
+   "title": "PPI: Natural Gas Wellhead Commodity (BLS WPU0531)",
+   "r2": 0.043,
+   "beta": 0.24,
+   "n": 8
+  }
+ ],
+ "n_obs": 8,
+ "generic": {
+  "series": "WPU0561",
+  "r2": 0.798,
+  "beta": 0.91,
+  "n": 8
+ },
+ "method": "generic industry index",
+ "series_id": "WPU0561",
+ "components": [
+  {
+   "series": "WPU0561",
+   "weight": 1.0
+  }
+ ],
+ "r2": 0.798,
+ "beta": 0.91,
+ "why": "Too little history to fit (8 year-on-year quarters).",
+ "flags": []
+}

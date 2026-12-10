@@ -1,0 +1,74 @@
+{
+ "ticker": "TTE",
+ "sic": "1311",
+ "pool": [
+  "WPU0561",
+  "PCU211211",
+  "WPU0532",
+  "PCU21112111",
+  "CUSTOM_INTEGRATED_OG"
+ ],
+ "candidates": [
+  {
+   "series": "CUSTOM_INTEGRATED_OG",
+   "title": "Custom Integrated Oil & Refining PPI (65% WPU0561 Crude + 35% PCU324110324110 Refining, 2018-01=100)",
+   "r2": 0.173,
+   "beta": 2.08,
+   "n": 31
+  },
+  {
+   "series": "WPU0561",
+   "title": "PPI: Crude Petroleum Domestic Production (BLS WPU0561)",
+   "r2": 0.146,
+   "beta": 1.83,
+   "n": 31
+  },
+  {
+   "series": "PCU21112111",
+   "title": "PPI: Oil & Gas Extraction Blended (BLS PCU2111--2111-- / FRED PCU21112111)",
+   "r2": 0.077,
+   "beta": 1.26,
+   "n": 31
+  },
+  {
+   "series": "WPU0532",
+   "title": "PPI: Natural Gas Liquids / LPG (BLS WPU0532)",
+   "r2": 0.069,
+   "beta": 0.99,
+   "n": 31
+  },
+  {
+   "series": "CPIAUCSL",
+   "title": "CPI-U All Urban Consumers SA (BLS CUSR0000SA0 / FRED CPIAUCSL)",
+   "r2": 0.012,
+   "beta": 9.37,
+   "n": 30
+  },
+  {
+   "series": "PCU211211",
+   "title": "PPI: Natural Gas Wellhead Commodity (BLS WPU0531)",
+   "r2": 0.001,
+   "beta": 0.11,
+   "n": 31
+  }
+ ],
+ "n_obs": 31,
+ "generic": {
+  "series": "CUSTOM_INTEGRATED_OG",
+  "r2": 0.173,
+  "beta": 2.08,
+  "n": 31
+ },
+ "method": "generic industry index",
+ "series_id": "CUSTOM_INTEGRATED_OG",
+ "components": [
+  {
+   "series": "CUSTOM_INTEGRATED_OG",
+   "weight": 1.0
+  }
+ ],
+ "r2": 0.173,
+ "beta": 2.08,
+ "why": "A fitted composite does not explain revenue clearly better (R\u00b2 0.17 vs 0.17), so the generic industry index stays.",
+ "flags": []
+}

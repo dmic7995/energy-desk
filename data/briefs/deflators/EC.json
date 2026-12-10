@@ -1,0 +1,77 @@
+{
+ "ticker": "EC",
+ "sic": "1311",
+ "pool": [
+  "WPU0561",
+  "PCU211211",
+  "WPU0532",
+  "PCU21112111",
+  "CUSTOM_INTEGRATED_OG"
+ ],
+ "candidates": [
+  {
+   "series": "CPIAUCSL",
+   "title": "CPI-U All Urban Consumers SA (BLS CUSR0000SA0 / FRED CPIAUCSL)",
+   "r2": 0.21,
+   "beta": 16.6,
+   "n": 30
+  },
+  {
+   "series": "WPU0561",
+   "title": "PPI: Crude Petroleum Domestic Production (BLS WPU0561)",
+   "r2": 0.046,
+   "beta": 1.49,
+   "n": 31
+  },
+  {
+   "series": "CUSTOM_INTEGRATED_OG",
+   "title": "Custom Integrated Oil & Refining PPI (65% WPU0561 Crude + 35% PCU324110324110 Refining, 2018-01=100)",
+   "r2": 0.04,
+   "beta": 1.45,
+   "n": 31
+  },
+  {
+   "series": "WPU0532",
+   "title": "PPI: Natural Gas Liquids / LPG (BLS WPU0532)",
+   "r2": 0.034,
+   "beta": 1.01,
+   "n": 31
+  },
+  {
+   "series": "PCU21112111",
+   "title": "PPI: Oil & Gas Extraction Blended (BLS PCU2111--2111-- / FRED PCU21112111)",
+   "r2": 0.029,
+   "beta": 1.11,
+   "n": 31
+  },
+  {
+   "series": "PCU211211",
+   "title": "PPI: Natural Gas Wellhead Commodity (BLS WPU0531)",
+   "r2": 0.0,
+   "beta": 0.06,
+   "n": 31
+  }
+ ],
+ "n_obs": 31,
+ "generic": {
+  "series": "CUSTOM_INTEGRATED_OG",
+  "r2": 0.04,
+  "beta": 1.45,
+  "n": 31
+ },
+ "method": "generic industry index",
+ "series_id": "CUSTOM_INTEGRATED_OG",
+ "components": [
+  {
+   "series": "CUSTOM_INTEGRATED_OG",
+   "weight": 1.0
+  }
+ ],
+ "r2": 0.04,
+ "beta": 1.45,
+ "why": "A fitted composite does not explain revenue clearly better (R\u00b2 0.05 vs 0.04), so the generic industry index stays.",
+ "flags": [
+  "Reported in COP: the PPIs are US-dollar indices, so deflating COP figures mixes in exchange-rate moves (this also weakens the fit). Convert to USD at quarterly average rates first, or use the home-country PPI; the CPI basis has the same caveat.",
+  "Weak price pass-through (fee-based or contracted revenue): the real series mainly reflects the industry price level, not the company's prices. Read alongside the CPI basis."
+ ]
+}

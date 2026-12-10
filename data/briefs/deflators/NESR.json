@@ -1,0 +1,52 @@
+{
+ "ticker": "NESR",
+ "sic": "1389",
+ "pool": [
+  "PCU213112213112",
+  "PCU213111213111"
+ ],
+ "candidates": [
+  {
+   "series": "CPIAUCSL",
+   "title": "CPI-U All Urban Consumers SA (BLS CUSR0000SA0 / FRED CPIAUCSL)",
+   "r2": 0.037,
+   "beta": 28.55,
+   "n": 20
+  },
+  {
+   "series": "PCU213111213111",
+   "title": "PPI: Drilling Oil & Gas Wells (NAICS 213111)",
+   "r2": 0.009,
+   "beta": -5.06,
+   "n": 21
+  },
+  {
+   "series": "PCU213112213112",
+   "title": "PPI: Support Activities for Oil & Gas Operations (NAICS 213112)",
+   "r2": 0.001,
+   "beta": 1.54,
+   "n": 21
+  }
+ ],
+ "n_obs": 21,
+ "generic": {
+  "series": "PCU213112213112",
+  "r2": 0.001,
+  "beta": 1.54,
+  "n": 21
+ },
+ "method": "confirmed",
+ "series_id": "PCU213112213112",
+ "components": [
+  {
+   "series": "PCU213112213112",
+   "weight": 1.0
+  }
+ ],
+ "r2": 0.001,
+ "beta": 1.54,
+ "why": "Confirmed in the methodology notes for NESR.",
+ "flags": [
+  "Weak price pass-through (fee-based or contracted revenue): the real series mainly reflects the industry price level, not the company's prices. Read alongside the CPI basis."
+ ]
+}

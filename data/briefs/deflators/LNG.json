@@ -1,0 +1,52 @@
+{
+ "ticker": "LNG",
+ "sic": "4924",
+ "pool": [
+  "PCU221210221210",
+  "CUSTOM_GAS_PIPE_SPLICED"
+ ],
+ "candidates": [
+  {
+   "series": "PCU221210221210",
+   "title": "PPI: Natural Gas Distribution (NAICS 221210)",
+   "r2": 0.735,
+   "beta": 3.06,
+   "n": 31
+  },
+  {
+   "series": "CUSTOM_GAS_PIPE_SPLICED",
+   "title": "Spliced Gas Pipeline & Storage PPI (PCU486210486210 2022-05+ spliced onto PCU221210221210 2017-01..2022-04)",
+   "r2": 0.443,
+   "beta": 2.69,
+   "n": 31
+  },
+  {
+   "series": "CPIAUCSL",
+   "title": "CPI-U All Urban Consumers SA (BLS CUSR0000SA0 / FRED CPIAUCSL)",
+   "r2": 0.271,
+   "beta": 11.52,
+   "n": 30
+  }
+ ],
+ "n_obs": 31,
+ "generic": {
+  "series": "CUSTOM_GAS_PIPE_SPLICED",
+  "r2": 0.443,
+  "beta": 2.69,
+  "n": 31
+ },
+ "method": "fitted (single index)",
+ "series_id": "PCU221210221210",
+ "components": [
+  {
+   "series": "PCU221210221210",
+   "weight": 1.0
+  }
+ ],
+ "r2": 0.735,
+ "beta": 3.06,
+ "why": "Of the company's own output-price indices, PPI: Natural Gas Distribution (NAICS 221210) explains its revenue changes best (R\u00b2 0.74 vs 0.44 for the generic index).",
+ "flags": [
+  "Pass-through beta 3.06: revenue swings much more than the price index (operating or hedging leverage)."
+ ]
+}

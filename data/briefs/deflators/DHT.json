@@ -1,0 +1,45 @@
+{
+ "ticker": "DHT",
+ "sic": "4412",
+ "pool": [
+  "PCU483111483111"
+ ],
+ "candidates": [
+  {
+   "series": "CPIAUCSL",
+   "title": "CPI-U All Urban Consumers SA (BLS CUSR0000SA0 / FRED CPIAUCSL)",
+   "r2": 0.09,
+   "beta": -27.01,
+   "n": 24
+  },
+  {
+   "series": "PCU483111483111",
+   "title": "PPI: Deep Sea Freight Transportation (NAICS 483111)",
+   "r2": 0.044,
+   "beta": -3.13,
+   "n": 25
+  }
+ ],
+ "n_obs": 25,
+ "generic": {
+  "series": "PCU483111483111",
+  "r2": 0.044,
+  "beta": -3.13,
+  "n": 25
+ },
+ "method": "generic industry index",
+ "series_id": "PCU483111483111",
+ "components": [
+  {
+   "series": "PCU483111483111",
+   "weight": 1.0
+  }
+ ],
+ "r2": 0.044,
+ "beta": -3.13,
+ "why": "A fitted composite does not explain revenue clearly better (R\u00b2 0.00 vs 0.04), so the generic industry index stays.",
+ "flags": [
+  "Weak price pass-through (fee-based or contracted revenue): the real series mainly reflects the industry price level, not the company's prices. Read alongside the CPI basis.",
+  "Pass-through beta -3.13: revenue swings much more than the price index (operating or hedging leverage)."
+ ]
+}
