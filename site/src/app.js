@@ -732,6 +732,45 @@
     else if (added.length && $('#uc-hist-msg')) $('#uc-hist-msg').textContent = `Archived: ${added.join(', ')}`;
   }
 
+  /* ---------- full lists: every sector, parsed from the archived raw CSV on demand ---------- */
+  const UC_FULL = new Map();      // date -> rows (all sectors)
+  const UC_FULL_PENDING = new Map();
+  const UC_NO_SECTOR = '(No sector listed)';
+  function fullRowsFor(snap) {
+    if (!snap) return null;
+    if (snap.source !== 'github') return snap.rows;            // local uploads already hold every row
+    if (UC_FULL.has(snap.date)) return UC_FULL.get(snap.date);
+    if (!UC_FULL_PENDING.has(snap.date)) {
+      UC_FULL_PENDING.set(snap.date, fetch('./data/undercovered/raw/' + encodeURIComponent(snap.file), { cache: 'no-cache' })
+        .then((r) => (r.ok ? r.text() : Promise.reject(new Error('HTTP ' + r.status))))
+        .then((txt) => { const p = parseUndercoveredCSV(snap.file, txt, snap.date); UC_FULL.set(snap.date, p && p.rows ? p.rows : snap.rows); })
+        .catch(() => { UC_FULL.set(snap.date, snap.rows); })
+        .finally(() => { UC_FULL_PENDING.delete(snap.date); renderUndercovered(); }));
+    }
+    return null;
+  }
+  const sectorOf = (r) => (r.sector && r.sector.trim()) || UC_NO_SECTOR;
+  function fillSectorControls(rows, loading) {
+    const sel = $('#uc-scope'); const ind = $('#uc-industry'); if (!sel) return;
+    const prev = sel.value; const prevInd = ind ? ind.value : '';
+    const counts = new Map(); (rows || []).forEach((r) => counts.set(sectorOf(r), (counts.get(sectorOf(r)) || 0) + 1));
+    const secs = [...counts.keys()].sort((a, b) => (a === UC_NO_SECTOR) - (b === UC_NO_SECTOR) || a.localeCompare(b));
+    const opt = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
+    let html = opt('energy', 'Energy & Covered Only') + opt('all', 'All Sectors' + (rows ? ` (${rows.length})` : ''));
+    if (secs.length) html += '<optgroup label="GICS sector">' + secs.map((x) => opt('sec:' + x, `${x} (${counts.get(x)})`)).join('') + '</optgroup>';
+    else if (loading) html += '<optgroup label="GICS sector"><option disabled>Loading every sector…</option></optgroup>';
+    sel.innerHTML = html;
+    sel.value = [...sel.options].some((o) => o.value === prev) ? prev : (prev.startsWith('sec:') ? prev : 'energy');
+    if (prev.startsWith('sec:') && sel.value !== prev) { sel.insertAdjacentHTML('beforeend', opt(prev, prev.slice(4) + ' (0)')); sel.value = prev; }
+    if (!ind) return;
+    const sec = sel.value.startsWith('sec:') ? sel.value.slice(4) : null;
+    ind.hidden = !sec;
+    if (!sec) { ind.value = ''; return; }
+    const ic = new Map(); (rows || []).filter((r) => sectorOf(r) === sec).forEach((r) => { const k = r.industry || '(No industry listed)'; ic.set(k, (ic.get(k) || 0) + 1); });
+    ind.innerHTML = opt('', `All industries in ${sec}`) + [...ic.keys()].sort().map((k) => opt(k, `${k} (${ic.get(k)})`)).join('');
+    ind.value = [...ind.options].some((o) => o.value === prevInd) ? prevInd : '';
+  }
+
   function renderUndercovered() {
     const covM = deskStockMap();
     const wrap = $('#uc-table-wrap');
@@ -781,7 +820,24 @@
         activeLabel = `${activeSnap.file} (${activeSnap.date})`;
       }
 
-      const scope = $('#uc-scope').value;
+      let scope = $('#uc-scope').value;
+      let ucLoading = false;
+      if (scope !== 'energy') {
+        const snaps = choice === 'all' ? enriched : [activeSnap];
+        const full = snaps.map(fullRowsFor);
+        if (full.every(Boolean)) {
+          if (choice === 'all') {
+            const byTk = new Map();
+            snaps.forEach((s, i) => full[i].forEach((r) => byTk.set(r.ticker, { ...r, _listDate: s.date })));
+            displayRows = [...byTk.values()];
+          } else displayRows = full[0];
+        } else ucLoading = true;
+      }
+      const optSnap = activeSnap || enriched[enriched.length - 1];
+      const optRows = scope === 'energy' ? fullRowsFor(optSnap) : (ucLoading ? null : displayRows); // energy view: list sectors from the chosen (or latest) list
+      fillSectorControls(optRows, ucLoading || !optRows);
+      scope = $('#uc-scope').value;
+      const indF = scope.startsWith('sec:') && $('#uc-industry') ? $('#uc-industry').value : '';
       const covF = $('#uc-cov').value;
       const hidePend = $('#uc-hide-pending').checked;
       const hideExcl = $('#uc-hide-excl').checked;
@@ -794,6 +850,8 @@
         return { r, cov, isEnergy, isExcl };
       }).filter(({ r, cov, isEnergy, isExcl }) => {
         if (scope === 'energy' && !isEnergy && !cov) return false;
+        if (scope.startsWith('sec:') && sectorOf(r) !== scope.slice(4)) return false;
+        if (indF && (r.industry || '(No industry listed)') !== indF) return false;
         if (covF === 'new' && cov) return false;
         if (covF === 'covered' && !cov) return false;
         if (hidePend && r.pending) return false;
@@ -816,7 +874,9 @@
         (trendApp.get(b.r.ticker) || 0) - (trendApp.get(a.r.ticker) || 0)
       );
 
-      summary.textContent = `Archive holds ${enriched.length} dated list(s) · Screening ${activeLabel}: ${filtered.length} of ${displayRows.length} stocks matched (ranked by Energy Desk priority cascade).`;
+      summary.textContent = ucLoading
+        ? `Loading every sector from ${choice === 'all' ? 'all archived lists' : activeLabel}…`
+        : `Archive holds ${enriched.length} dated list(s) · Screening ${activeLabel}${scope.startsWith('sec:') ? ' · ' + scope.slice(4) + (indF ? ' › ' + indF : '') : ''}: ${filtered.length} of ${displayRows.length} stocks matched (ranked by Energy Desk priority cascade)${filtered.length > 400 ? ' · showing the first 400' : ''}.`;
       wrap.hidden = false;
       clearBtn.hidden = !STATE.ucLocal.length;
       expBtn.hidden = false;
@@ -1085,7 +1145,7 @@
     });
   }
 
-  ['#uc-snap-select', '#uc-scope', '#uc-cov', '#uc-hide-pending', '#uc-hide-excl'].forEach((s) => {
+  ['#uc-snap-select', '#uc-scope', '#uc-industry', '#uc-cov', '#uc-hide-pending', '#uc-hide-excl'].forEach((s) => {
     if ($(s)) $(s).addEventListener('change', renderUndercovered);
   });
   $('#uc-search').addEventListener('input', renderUndercovered);

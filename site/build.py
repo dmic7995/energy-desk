@@ -35,6 +35,7 @@ PUBLIC_DATA_ALLOWLIST = [
 ]
 
 PUBLIC_DIR_ALLOWLIST = [
+    "data/undercovered/raw",  # full lists, so the sector filter can show every GICS sector
     "data/bars",
     "data/intraday",  # present in Actions cache / local builds when rebuilt nightly
     "data/briefs/pdf",
