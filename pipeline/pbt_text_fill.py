@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Permian Basin Royalty Trust (CIK 319654) quarters from 10-Q / 10-K text, 2018Q1-2021Q3.
+"""Permian Basin Royalty Trust (CIK 319654) quarters from 10-Q / 10-K text, 2018Q1 onward (empty cells only).
 
 The trust reports on a modified cash basis with no cash-flow statement and no XBRL tags the
 history builder can use. From the "Statements of Distributable Income":
@@ -50,10 +50,8 @@ def statement(t: str, head: str):
 def main():
     doc = json.loads(P.read_text())
     sub = sec.submissions(CIK)
-    q3m, nine, fy, q4_check = defaultdict(list), {}, {}, {}
+    q3m, nine, fy, q4_check, dist_fy = defaultdict(list), {}, {}, {}, {}
     for f in sec.forms(sub, ["10-Q", "10-K"], "2018-04-01"):
-        if f["filingDate"] > "2022-12-31":
-            continue
         url = sec.filing_url(CIK, f["accessionNumber"], f["primaryDocument"])
         t = sec.html_text(sec.get(url) or "")
         t = re.sub(r"\s+", " ", t)
@@ -73,6 +71,7 @@ def main():
             # From 2021 the 10-K drops Item 6; MD&A states the year's totals in text.
             for m in re.finditer(r"Distributable income for (\d{4}) was \$([\d,]+)", t):
                 y = int(m.group(1))
+                dist_fy.setdefault(y, (num(m.group(2)), url))
                 rv = re.search(r"Year Ended December 31, Royalt(?:y income|ies).{0,200}?(\d{4}) \d{4} \d{4} Total Revenue \$ ([\d,]+)", t, re.I)
                 if y not in fy and rv and int(rv.group(1)) == y:
                     fy[y] = (num(rv.group(2)), num(m.group(2)), url)
@@ -87,7 +86,7 @@ def main():
                 rows[qk] = {"qkey": qk, "end": f"{y}-{ends[q]}", "revenue": None}
     filled = []
     for qk, r in sorted(rows.items()):
-        if not ("2018Q1" <= qk <= "2021Q3") or r.get("revenue") is not None:
+        if qk < "2018Q1" or all(r.get(k) is not None for k in ("revenue", "operating_cash_flow", "fcf")):
             continue
         y, q = int(qk[:4]), int(qk[-1])
         if q < 4 and q3m.get(qk):
@@ -104,10 +103,20 @@ def main():
             if chk is not None and tag == "S":
                 print(f"  {qk}: derived royalty {rv:,.0f} differs from the 10-K's stated Q4 {chk:,.0f}; using the stated figure")
                 rv = chk
+        elif q == 4 and y in dist_fy and y in nine and y in q4_check:
+            # 10-K without a royalty-total table: Q4 royalty is stated in MD&A; Q4 distributable = year minus nine months
+            rv, dv = q4_check[y], dist_fy[y][0] - nine[y][1]
+            url, tag, how = dist_fy[y][1], "S", "Q4 royalty stated in 10-K MD&A; distributable = 10-K year minus Q3 10-Q nine months"
         else:
             continue
-        r["revenue"], r["operating_cash_flow"], r["fcf"] = rv, dv, dv
-        r["source"] = r["rev_source"] = f"SEC 10-Q text [{tag}]"
+        if r.get("revenue") is None:
+            r["revenue"] = rv
+            r["source"] = r["rev_source"] = f"SEC 10-Q text [{tag}]"
+        elif abs(r["revenue"] - rv) > 0.005 * rv:
+            print(f"  {qk}: stored revenue {r['revenue']:,.0f} vs 10-Q royalty income {rv:,.0f} (kept stored value)")
+        for k in ("operating_cash_flow", "fcf"):
+            if r.get(k) is None:
+                r[k] = dv
         r["text_source"] = {"src": f"SEC 10-Q text [{tag}]", "url": url, "how": how,
                             "rows": "Royalty income; Distributable income (Statements of Distributable Income)"}
         filled.append(f"{qk} {rv / 1e6:.2f}/{dv / 1e6:.2f}M [{tag}]")
