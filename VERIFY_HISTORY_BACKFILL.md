@@ -23,7 +23,7 @@ change was done before it was; it is done now, in `923171f`.
 
 ## 2. Coverage, before and after
 
-`python pipeline/check_history_2018.py`: **21 of 62 complete before, 29 of 62 after.**
+`python pipeline/check_history_2018.py`: **21 of 62 complete before, 29 of 62 after** (APA, PSX and VLO remain complete after the corrections).
 The newly complete tickers are APA, KLXE, MPLX, NC, PSX, TTE, VLO and VTOL.
 
 | Ticker | Filled this pass | Method and source tag |
@@ -90,18 +90,29 @@ The newly complete tickers are APA, KLXE, MPLX, NC, PSX, TTE, VLO and VTOL.
 | DHT | 2020Q1 | revenue | 21,162,000.00 | 6-K EX-99 table (SEC 6-K [S]) | reported 3M | https://www.sec.gov/Archives/edgar/data/1331284/000095015721000491/ex99-1.htm |
 | DHT | 2023Q1 | revenue | 132,568.00 | 6-K EX-99 table (SEC 6-K [V]) | reported 3M | https://www.sec.gov/Archives/edgar/data/1331284/000095015724000760/ex99-1.htm |
 
-## 4. Rejected data and items for Daniel's review (nothing deleted or overwritten)
+## 4. Review items: resolved 2026-12-10 at Daniel's request
 
-- **2% full-year check (`rejected_by_fy_check` in `data/briefs/sec6k/*.json`).** These years were rejected and left empty:
-  - DHT: revenue FY2021 and FY2022 (for example FY2022 quarters sum to 166.5M against a 12M figure of 454.1K); capex FY2017.
-  - TK: net income FY2023; revenue FY2020 and FY2021.
-- **`data/briefs/sec6k/_review_scale.json` (new).** It lists 22 stored 6-K values that are smaller than 1/200 of their ticker's median, so the "in thousands" line was probably missed: 20 for DHT and 2 for EC.
-  - **DHT's revenue series from 2019Q2 on mixes scales** (for example 2022Q1 = 76,400). These values come from the earlier pass (`d1e0506`) and were not changed.
-- **`data/briefs/quarterly/_review_VLO_capex.json` (new).** Eight stored VLO capex values disagree with the instance sums. For example, stored 2019Q1 = $1M against an instance sum of $463M, and stored 2020Q3 = 0 against $407M. These were not overwritten.
-- **APA definition break.** 2021Q1 onward is "total revenues and other". Earlier quarters came from company-facts and may use the contract-revenue tag (2018Q1 = 1,700M is `RevenueFromContractWithCustomerExcludingAssessedTax`, against 1,733M total). See `revenue_basis_note` in `APA.json`.
-- **APA 2025Q1 and 2025Q2 are both 2,612M.** Each figure appears in two separate filings. Check one 10-Q by eye.
-- **PBT.** The stored StockAnalysis revenue for 2023Q3, 2024Q1, 2024Q3 and 2024Q4 differs from the 10-Q royalty income by 0.6–1%. It was kept, and the differences are printed by `pbt_text_fill.py`.
-- **PSX.** The capex basis above includes investments in affiliates.
+Every replaced value is kept with its old figure under `corrections` in the ticker's JSON.
+
+- **DHT revenue.** All quarters were re-read by `pipeline/dht_revenue_fill.py` from the "USD in thousands" reconciliation table of each 6-K release (row: Shipping revenues).
+  - 24 quarters were corrected. The old series mixed that table with the "USD mill." highlights table (for example, 2022Q1 76,400 is now $76.4M).
+  - Most quarters appear in up to five releases; the figure most of them print is used.
+  - Every year ties to the release's full-year column within 2%.
+- **VLO capex.** The 8 values were replaced from the filing instances: the sum of the `ConsolidatedEntitiesAxis` members (excluding VIEs + DGD + other VIEs). For example, 2019Q1 went from $1M to $463M. FCF was recomputed. Each year 2018–2022 now ties to the 10-K.
+- **PSX capex.** No change was possible or needed.
+  - PSX reports one line, *Capital expenditures and investments*, in every filing, and gives no PP&E-only figure.
+  - All 35 stored quarters equal that line, and 2018–2022 tie to the 10-K.
+  - The basis is recorded in `capex_basis_note` in `PSX.json`.
+- **APA revenue.** One definition throughout: the REVENUES AND OTHER total of the income statement.
+  - 2018Q1–2020Q4 now come from Apache Corporation's own 10-Qs (Q4 = 10-K year minus Q1–Q3): `apa_instance_fill.py --apache-era`.
+  - 2021Q1 on come from APA Corporation (`apa:RevenuesAndOther`).
+  - For example, 2018Q1 changed from 1,700M (contract revenue) to 1,742M.
+- **NC deflator.** NC is now confirmed on coal: `PCU21212121` (BLS `PCU2121--2121--`, coal mining), with commodity `WPU051` added as well.
+  - **Not yet applied.** The series is not in `macro_deflators.json`, and BLS's public API refused requests from this machine on 2026-12-10 (daily limit reached).
+  - `deflator_fit.py` now stops with a clear message instead of using another index. Until the series lands, NC's workbook keeps `WPU0561`.
+  - To finish, run `python pipeline/fincept_macro.py`, then `python pipeline/build_workbooks_sec.py NC` (without `--keep-deflator`).
+  - The BLS series IDs could not be checked against BLS today.
+- **Still open.** EC has 2 values smaller than 1/200 of its median in `data/briefs/sec6k/_review_scale.json`. TK's rejected years are listed in `rejected_by_fy_check`.
 
 ## 5. Deflators
 
