@@ -114,12 +114,65 @@ def main():
         r["revenue_xbrl"] = {"tag": rec["tag"], "url": rec["url"], "how": how,
                              "src": f"SEC 10-Q XBRL instance [{'V' if rec['n'] >= 2 else 'S'}]"}
         filled.append(f"{qk}={rec['value'] / 1e6:,.0f}M {rec['tag'].split(':')[1]} [{'V' if rec['n'] >= 2 else 'S'}]")
-    doc["revenue_basis_note"] = ("2021Q1+ revenue from each filing's XBRL instance (undimensioned us-gaap:Revenues, else "
-                                 "apa:RevenuesAndOther). Earlier quarters come from company-facts and may use the "
-                                 "contract-revenue tag; compare definitions before reading a trend across 2021.")
+    doc.setdefault("revenue_basis_note", "2021Q1+ revenue is the REVENUES AND OTHER total (apa:RevenuesAndOther); run --apache-era for 2018-2020 on the same basis.")
     P.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
     print(f"APA filled {len(filled)}: " + "; ".join(filled))
 
 
+def apache_era():
+    """2018Q1-2020Q4 on the same basis: the REVENUES AND OTHER block total of Apache Corporation
+    (CIK 6769), the issuer before the 2021 holding-company reorganization.
+    Q1-Q3 = the total line of the quarter's own 10-Q (us-gaap:Revenues; us-gaap:OilAndGasRevenue in
+    2018Q1, before the ASC 606 presentation); Q4 = the year's own 10-K total minus those three.
+    Replaces the earlier contract-revenue figures; each old value is kept under "corrections"."""
+    import xbrl_instance_fill as xi
+    cik = "0000006769"
+    q3, fy = {}, {}
+    for f in sec.forms(sec.submissions(cik), ["10-Q", "10-K"], "2018-04-01"):
+        if f["filingDate"] > "2021-03-31":
+            continue
+        h = xi.instance_doc(cik, f) or ""
+        url = sec.filing_url(cik, f["accessionNumber"], f["primaryDocument"])
+        for el in ("us-gaap:Revenues", "us-gaap:OilAndGasRevenue"):
+            got = xi.parse(h, [el], None)
+            if not got:
+                continue
+            for _, st, en, v in got:
+                n = xi.days(st, en)
+                if f["form"] == "10-Q" and 80 <= n <= 100 and st[:4] == f["filingDate"][:4]:
+                    q3[_date_to_qkey(en)] = (v, el, url)        # the quarter's own 10-Q only
+                if f["form"] == "10-K" and n > 350 and int(en[:4]) == int(f["filingDate"][:4]) - 1:
+                    fy[en[:4]] = (v, el, url)                    # the year's own 10-K only
+            break
+    doc = json.loads(P.read_text())
+    rows = {r["qkey"]: r for r in doc["quarterly"]}
+    out = []
+    for y in ("2018", "2019", "2020"):
+        parts = [q3.get(f"{y}Q{i}") for i in (1, 2, 3)]
+        vals = {f"{y}Q{i}": parts[i - 1] for i in (1, 2, 3)}
+        if all(parts) and y in fy:
+            vals[f"{y}Q4"] = (fy[y][0] - sum(p[0] for p in parts), fy[y][1], fy[y][2])
+        for qk, rec in vals.items():
+            if not rec or qk not in rows:
+                continue
+            r = rows[qk]
+            how = "10-K year minus own 10-Q Q1-Q3" if qk.endswith("Q4") else "own 10-Q, 3 months"
+            if r.get("revenue") is not None and abs(r["revenue"] - rec[0]) > 0.0005 * abs(rec[0]):
+                doc.setdefault("corrections", []).append({"qkey": qk, "field": "revenue", "old": r["revenue"], "new": rec[0], "on": "2026-12-10",
+                                                          "reason": "restated to the REVENUES AND OTHER total used from 2021Q1, so the series has one definition"})
+            r["revenue"] = rec[0]
+            r["revenue_xbrl"] = {"tag": rec[1], "url": rec[2], "how": how, "src": "SEC 10-Q XBRL instance [S]"}
+            out.append(f"{qk}={rec[0] / 1e6:,.0f}M")
+    doc["revenue_basis_note"] = ("Revenue is the REVENUES AND OTHER total of the income statement in every quarter: Apache Corporation "
+                                 "(CIK 6769) filings for 2018Q1-2020Q4, APA Corporation (CIK 1841666) filings from 2021Q1 "
+                                 "(apa:RevenuesAndOther). It includes derivative gains/losses, divestiture gains and other income.")
+    P.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+    print("APA 2018-2020 on the REVENUES AND OTHER basis: " + "; ".join(out))
+
+
 if __name__ == "__main__":
-    main()
+    import sys as _s
+    if "--apache-era" in _s.argv:
+        apache_era()
+    else:
+        main()
