@@ -47,6 +47,9 @@ BLS_DEFLATOR_MAP: Dict[str, Tuple[str, str]] = {
     "PCU325193325193": ("PCU325193325193", "PPI: Ethyl Alcohol / Ethanol Manufacturing (NAICS 325193)"),
     "PCU325180325180": ("PCU325180325180", "PPI: Other Basic Inorganic Chemicals (NAICS 325180)"),
     "PCU481211481211": ("PCU481211481211", "PPI: Nonscheduled Chartered Air Transportation (NAICS 481211)"),
+    # Coal: NACCO (NC) mines lignite under contracts priced per ton, so its own output price is coal.
+    "PCU21212121": ("PCU2121--2121--", "PPI: Coal Mining (BLS PCU2121--2121-- / NAICS 2121)"),
+    "WPU051": ("WPU051", "PPI: Coal (BLS commodity WPU051)"),
     "PCU531120531120": ("PCU531120531120", "PPI: Lessors of Nonresidential Buildings / Surface Leasing (NAICS 531120)"),
 }
 
