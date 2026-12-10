@@ -1,859 +1,1082 @@
 {
- "ticker": "DHT",
- "safe_ticker": "DHT",
- "company_name": "DHT",
- "currency": "USD",
- "ciks": [
-  "0001331284"
- ],
- "sources": [
-  "SEC 6-K earnings releases (EX-99)",
-  "SEC EDGAR XBRL (0001331284)",
-  "StockAnalysis (stocks/dht)"
- ],
- "collected_at": "2026-12-10T19:02:41Z",
- "start_q": "2018Q1",
- "end_q": "2026Q3",
- "n_quarters": 35,
- "n_rev_quarters": 14,
- "n_ocf_quarters": 25,
- "n_fcf_quarters": 25,
- "coverage_note": "Post-2018 IPO / SEC reporting start (2018Q3\u20132026Q3, 27 quarters available from earliest SEC filing).",
- "quarterly": [
-  {
-   "qkey": "2018Q1",
-   "end": null,
-   "source": "SEC 6-K",
-   "eps_diluted": -0.06,
-   "eps_diluted_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719000583/ex99-1.htm",
-    "filed": "2019-05-13",
-    "currency": "USD"
-   },
-   "operating_cash_flow": 17375.0,
-   "operating_cash_flow_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719000583/ex99-1.htm",
-    "filed": "2019-05-13",
-    "currency": "USD"
-   },
-   "capex": 1715.0,
-   "capex_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719000583/ex99-1.htm",
-    "filed": "2019-05-13",
-    "currency": "USD",
-    "fy_check": "ok"
-   },
-   "fcf": 15660.0,
-   "revenue": 79911000.0,
-   "revenue_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719000583/ex99-1.htm",
-    "filed": "2019-05-13",
-    "currency": "USD",
-    "fy_check": "ok (12M figure rescaled x1,000)"
-   }
-  },
-  {
-   "qkey": "2018Q2",
-   "end": null,
-   "source": "SEC 6-K",
-   "eps_diluted": -0.2,
-   "eps_diluted_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719000865/ex99-1.htm",
-    "filed": "2019-08-08",
-    "currency": "USD"
-   },
-   "operating_cash_flow": 12657.0,
-   "operating_cash_flow_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719000865/ex99-1.htm",
-    "filed": "2019-08-08",
-    "currency": "USD"
-   },
-   "capex": 6.0,
-   "capex_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719000865/ex99-1.htm",
-    "filed": "2019-08-08",
-    "currency": "USD",
-    "fy_check": "ok"
-   },
-   "fcf": 12651.0,
-   "revenue": 67233000.0,
-   "revenue_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719000865/ex99-1.htm",
-    "filed": "2019-08-08",
-    "currency": "USD",
-    "fy_check": "ok (12M figure rescaled x1,000)"
-   }
-  },
-  {
-   "qkey": "2018Q3",
-   "end": "2018-09-30",
-   "source": "SEC XBRL [V]",
-   "net_income": -21475000.0,
-   "eps_diluted": -0.15,
-   "capex": 1000.0,
-   "dividends_paid": 2872000.0,
-   "revenue": 90177000.0,
-   "revenue_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719001219/ex99-1.htm",
-    "filed": "2019-10-25",
-    "currency": "USD",
-    "fy_check": "ok (12M figure rescaled x1,000)"
-   }
-  },
-  {
-   "qkey": "2018Q4",
-   "end": "2018-12-31",
-   "source": "SEC XBRL Q4-derived [V]",
-   "net_income": 11983000.0,
-   "eps_diluted": 0.07999999999999996,
-   "capex": 172000.0,
-   "dividends_paid": 20102000.0,
-   "operating_cash_flow": 28319.0,
-   "operating_cash_flow_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000168/ex99-1.htm",
-    "filed": "2020-02-07",
-    "currency": "USD"
-   },
-   "fcf": -143681.0,
-   "revenue": 138620000.0,
-   "revenue_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000168/ex99-1.htm",
-    "filed": "2020-02-07",
-    "currency": "USD",
-    "fy_check": "ok (12M figure rescaled x1,000)"
-   }
-  },
-  {
-   "qkey": "2019Q1",
-   "end": null,
-   "source": "SEC 6-K",
-   "eps_diluted": 0.12,
-   "eps_diluted_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000586/ex99-1.htm",
-    "filed": "2020-05-06",
-    "currency": "USD"
-   },
-   "operating_cash_flow": 36685.0,
-   "operating_cash_flow_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000586/ex99-1.htm",
-    "filed": "2020-05-06",
-    "currency": "USD",
-    "fy_check": "ok"
-   },
-   "capex": 1500.0,
-   "capex_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000586/ex99-1.htm",
-    "filed": "2020-05-06",
-    "currency": "USD",
-    "fy_check": "ok"
-   },
-   "fcf": 35185.0,
-   "revenue": 132305000.0,
-   "revenue_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000586/ex99-1.htm",
-    "filed": "2020-05-06",
-    "currency": "USD",
-    "fy_check": "ok (12M figure rescaled x1,000)"
-   }
-  },
-  {
-   "qkey": "2019Q2",
-   "end": null,
-   "source": "SEC 6-K",
-   "eps_diluted": -0.07,
-   "eps_diluted_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000995/ex99-1.htm",
-    "filed": "2020-08-11",
-    "currency": "USD"
-   },
-   "operating_cash_flow": 47648.0,
-   "operating_cash_flow_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000995/ex99-1.htm",
-    "filed": "2020-08-11",
-    "currency": "USD",
-    "fy_check": "ok"
-   },
-   "capex": 17834.0,
-   "capex_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000995/ex99-1.htm",
-    "filed": "2020-08-11",
-    "currency": "USD",
-    "fy_check": "ok"
-   },
-   "revenue": 9718000.0,
-   "revenue_6k": {
-    "tag": "SEC 6-K [S]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000995/ex99-1.htm",
-    "filed": "2020-08-11",
-    "currency": "USD"
-   },
-   "fcf": 29814.0
-  },
-  {
-   "qkey": "2019Q3",
-   "end": "2019-09-30",
-   "source": "SEC XBRL [V]",
-   "revenue": 104740000.0,
-   "rev_source": "SEC XBRL [V]",
-   "operating_income": 6331000.0,
-   "net_income": -9387000.0,
-   "eps_diluted": -0.07,
-   "operating_cash_flow": 21764000.0,
-   "ocf_source": "SEC XBRL [V]",
-   "capex": 35000.0,
-   "dividends_paid": 2848000.0,
-   "fcf": 21729000.0
-  },
-  {
-   "qkey": "2019Q4",
-   "end": "2019-12-31",
-   "source": "SEC XBRL Q4-derived [V]",
-   "revenue": 191835000.0,
-   "rev_source": "SEC XBRL Q4-derived [V]",
-   "operating_income": 85634000.0,
-   "net_income": 75857000.0,
-   "eps_diluted": 0.53,
-   "operating_cash_flow": 49859000.0,
-   "ocf_source": "SEC XBRL Q4-derived [V]",
-   "capex": 32000.0,
-   "dividends_paid": 7340000.0,
-   "fcf": 49827000.0
-  },
-  {
-   "qkey": "2020Q1",
-   "end": null,
-   "source": "SEC 6-K",
-   "eps_diluted": 0.44,
-   "eps_diluted_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015721000491/ex99-1.htm",
-    "filed": "2021-05-05",
-    "currency": "USD"
-   },
-   "operating_cash_flow": 130662.0,
-   "operating_cash_flow_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015721000491/ex99-1.htm",
-    "filed": "2021-05-05",
-    "currency": "USD",
-    "fy_check": "ok"
-   },
-   "capex": 2769.0,
-   "capex_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015721000491/ex99-1.htm",
-    "filed": "2021-05-05",
-    "currency": "USD",
-    "fy_check": "ok"
-   },
-   "revenue": 21162000.0,
-   "revenue_6k": {
-    "tag": "SEC 6-K [S]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015721000491/ex99-1.htm",
-    "filed": "2021-05-05",
-    "currency": "USD"
-   },
-   "fcf": 127893.0
-  },
-  {
-   "qkey": "2020Q2",
-   "end": null,
-   "source": "SEC 6-K",
-   "eps_diluted": 0.81,
-   "eps_diluted_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015721000827/ex99-1.htm",
-    "filed": "2021-08-09",
-    "currency": "USD"
-   },
-   "operating_cash_flow": 186578.0,
-   "operating_cash_flow_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015721000827/ex99-1.htm",
-    "filed": "2021-08-09",
-    "currency": "USD",
-    "fy_check": "ok"
-   },
-   "capex": 9648.0,
-   "capex_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015721000827/ex99-1.htm",
-    "filed": "2021-08-09",
-    "currency": "USD",
-    "fy_check": "ok"
-   },
-   "revenue": 46640000.0,
-   "revenue_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015721000827/ex99-1.htm",
-    "filed": "2021-08-09",
-    "currency": "USD"
-   },
-   "fcf": 176930.0
-  },
-  {
-   "qkey": "2020Q3",
-   "end": "2020-09-30",
-   "source": "SEC XBRL [V]",
-   "revenue": 142196000.0,
-   "rev_source": "SEC XBRL [V]",
-   "operating_income": 56889000.0,
-   "net_income": 50669000.0,
-   "eps_diluted": 0.31,
-   "operating_cash_flow": 131278000.0,
-   "ocf_source": "SEC XBRL [V]",
-   "capex": 46000.0,
-   "dividends_paid": 81983000.0,
-   "fcf": 131232000.0
-  },
-  {
-   "qkey": "2020Q4",
-   "end": "2020-12-31",
-   "source": "SEC XBRL Q4-derived [V]",
-   "revenue": 90993000.0,
-   "rev_source": "SEC XBRL Q4-derived [V]",
-   "operating_income": 11439000.0,
-   "net_income": 7619000.0,
-   "eps_diluted": 0.050000000000000044,
-   "operating_cash_flow": 81353000.0,
-   "ocf_source": "SEC XBRL Q4-derived [V]",
-   "capex": 44000.0,
-   "dividends_paid": 34160000.0,
-   "fcf": 81309000.0
-  },
-  {
-   "qkey": "2021Q1",
-   "end": null,
-   "source": "SEC 6-K",
-   "eps_diluted": 0.07,
-   "eps_diluted_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015722000559/ex99-1.htm",
-    "filed": "2022-05-10",
-    "currency": "USD"
-   },
-   "operating_cash_flow": 10870.0,
-   "operating_cash_flow_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015722000559/ex99-1.htm",
-    "filed": "2022-05-10",
-    "currency": "USD"
-   },
-   "capex": 141133.0,
-   "capex_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015722000559/ex99-1.htm",
-    "filed": "2022-05-10",
-    "currency": "USD"
-   },
-   "revenue": 56812000.0,
-   "revenue_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015722000559/ex99-1.htm",
-    "filed": "2022-05-10",
-    "currency": "USD"
-   },
-   "fcf": -130263.0
-  },
-  {
-   "qkey": "2021Q2",
-   "end": null,
-   "source": "SEC 6-K",
-   "revenue": 65940.0,
-   "revenue_6k": {
-    "tag": "SEC 6-K [S]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015722000922/ex99-1.htm",
-    "filed": "2022-08-10",
-    "currency": "USD"
-   },
-   "eps_diluted": 0.0,
-   "eps_diluted_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015722000922/ex99-1.htm",
-    "filed": "2022-08-10",
-    "currency": "USD"
-   },
-   "operating_cash_flow": 33926.0,
-   "operating_cash_flow_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015722000922/ex99-1.htm",
-    "filed": "2022-08-10",
-    "currency": "USD"
-   },
-   "capex": 17328.0,
-   "capex_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015722000922/ex99-1.htm",
-    "filed": "2022-08-10",
-    "currency": "USD"
-   },
-   "fcf": 16598.0
-  },
-  {
-   "qkey": "2021Q3",
-   "end": "2021-09-30",
-   "source": "SEC XBRL [V]",
-   "revenue": 59095000.0,
-   "rev_source": "SEC XBRL [V]",
-   "operating_income": -16186000.0,
-   "net_income": -21035000.0,
-   "eps_diluted": -0.13,
-   "operating_cash_flow": -3134000.0,
-   "ocf_source": "SEC XBRL [V]",
-   "capex": 1000.0,
-   "dividends_paid": 3349000.0,
-   "fcf": -3135000.0
-  },
-  {
-   "qkey": "2021Q4",
-   "end": "2021-12-31",
-   "source": "SEC XBRL Q4-derived [V]",
-   "revenue": 83835000.0,
-   "rev_source": "SEC XBRL Q4-derived [V]",
-   "operating_income": -717000.0,
-   "net_income": -2900000.0,
-   "eps_diluted": -0.020000000000000004,
-   "operating_cash_flow": 18901000.0,
-   "ocf_source": "SEC XBRL Q4-derived [V]",
-   "capex": 0.0,
-   "dividends_paid": 3334000.0,
-   "fcf": 18901000.0
-  },
-  {
-   "qkey": "2022Q1",
-   "end": "2022-03-31",
-   "source": "StockAnalysis [F]",
-   "operating_cash_flow": 5719000.0,
-   "ocf_source": "StockAnalysis [F]",
-   "capex": 2343000.0,
-   "fcf": 3376000.0,
-   "revenue": 76400.0,
-   "revenue_6k": {
-    "tag": "SEC 6-K [S]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015723000438/ex99-1.htm",
-    "filed": "2023-05-04",
-    "currency": "USD",
-    "fy_check": "ok"
-   },
-   "eps_diluted": -0.1,
-   "eps_diluted_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015723000438/ex99-1.htm",
-    "filed": "2023-05-04",
-    "currency": "USD"
-   }
-  },
-  {
-   "qkey": "2022Q2",
-   "end": "2022-06-30",
-   "source": "StockAnalysis [F]",
-   "operating_cash_flow": 26449000.0,
-   "ocf_source": "StockAnalysis [F]",
-   "capex": 4546000.0,
-   "fcf": 21903000.0,
-   "revenue": 99913.0,
-   "revenue_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015723000867/ex99-1.htm",
-    "filed": "2023-08-09",
-    "currency": "USD",
-    "fy_check": "ok"
-   },
-   "eps_diluted": 0.06,
-   "eps_diluted_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015723000867/ex99-1.htm",
-    "filed": "2023-08-09",
-    "currency": "USD"
-   }
-  },
-  {
-   "qkey": "2022Q3",
-   "end": "2022-09-30",
-   "source": "SEC XBRL [V]",
-   "revenue": 109938000.0,
-   "rev_source": "SEC XBRL [V]",
-   "operating_income": 12242000.0,
-   "net_income": 7031000.0,
-   "eps_diluted": 0.04,
-   "operating_cash_flow": 5479000.0,
-   "ocf_source": "SEC XBRL [V]",
-   "dividends_paid": 6506000.0,
-   "capex": 2385000.0,
-   "fcf": 3094000.0
-  },
-  {
-   "qkey": "2022Q4",
-   "end": "2022-12-31",
-   "source": "SEC XBRL Q4-derived [V]",
-   "revenue": 167895000.0,
-   "rev_source": "SEC XBRL Q4-derived [V]",
-   "operating_income": 67722000.0,
-   "net_income": 62025000.0,
-   "eps_diluted": 0.37,
-   "operating_cash_flow": 90259000.0,
-   "ocf_source": "SEC XBRL Q4-derived [V]",
-   "dividends_paid": 6507000.0,
-   "capex": 871000.0,
-   "fcf": 89388000.0
-  },
-  {
-   "qkey": "2023Q1",
-   "end": "2023-03-31",
-   "source": "StockAnalysis [F]",
-   "operating_cash_flow": 66455000.0,
-   "ocf_source": "StockAnalysis [F]",
-   "capex": 14864000.0,
-   "fcf": 51591000.0,
-   "revenue": 132568.0,
-   "revenue_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015724000760/ex99-1.htm",
-    "filed": "2024-05-15",
-    "currency": "USD",
-    "fy_check": "ok"
-   },
-   "eps_diluted": 0.23,
-   "eps_diluted_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015724000760/ex99-1.htm",
-    "filed": "2024-05-15",
-    "currency": "USD"
-   }
-  },
-  {
-   "qkey": "2023Q2",
-   "end": "2023-06-30",
-   "source": "StockAnalysis [F]",
-   "operating_cash_flow": 86965000.0,
-   "ocf_source": "StockAnalysis [F]",
-   "capex": 18135000.0,
-   "fcf": 68830000.0,
-   "revenue": 153047.0,
-   "revenue_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015724001094/ex99-1.htm",
-    "filed": "2024-08-13",
-    "currency": "USD",
-    "fy_check": "ok"
-   },
-   "eps_diluted": 0.35,
-   "eps_diluted_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015724001094/ex99-1.htm",
-    "filed": "2024-08-13",
-    "currency": "USD"
-   }
-  },
-  {
-   "qkey": "2023Q3",
-   "end": "2023-09-30",
-   "source": "SEC XBRL [V]",
-   "revenue": 131565000.0,
-   "rev_source": "SEC XBRL [V]",
-   "operating_income": 39093000.0,
-   "net_income": 30759000.0,
-   "eps_diluted": 0.19,
-   "operating_cash_flow": 55723000.0,
-   "ocf_source": "SEC XBRL [V]",
-   "dividends_paid": 56661000.0,
-   "capex": 93032000.0,
-   "fcf": -37309000.0
-  },
-  {
-   "qkey": "2023Q4",
-   "end": "2023-12-31",
-   "source": "SEC XBRL Q4-derived [V]",
-   "revenue": 143376000.0,
-   "rev_source": "SEC XBRL Q4-derived [V]",
-   "operating_income": 44419000.0,
-   "net_income": 35360000.0,
-   "eps_diluted": 0.21999999999999997,
-   "operating_cash_flow": 42267000.0,
-   "ocf_source": "SEC XBRL Q4-derived [V]",
-   "dividends_paid": 30590000.0,
-   "capex": 2202000.0,
-   "fcf": 40065000.0
-  },
-  {
-   "qkey": "2024Q1",
-   "end": "2024-03-31",
-   "source": "StockAnalysis [F]",
-   "operating_cash_flow": 69867000.0,
-   "ocf_source": "StockAnalysis [F]",
-   "capex": 3878000.0,
-   "fcf": 65989000.0,
-   "revenue": 147038.0,
-   "revenue_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015725000373/ex99-1.htm",
-    "filed": "2025-05-07",
-    "currency": "USD"
-   },
-   "eps_diluted": 0.29,
-   "eps_diluted_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015725000373/ex99-1.htm",
-    "filed": "2025-05-07",
-    "currency": "USD"
-   }
-  },
-  {
-   "qkey": "2024Q2",
-   "end": "2024-06-30",
-   "source": "StockAnalysis [F]",
-   "operating_cash_flow": 82857000.0,
-   "ocf_source": "StockAnalysis [F]",
-   "capex": 52271000.0,
-   "fcf": 30586000.0,
-   "revenue": 151236.0,
-   "revenue_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015725000623/ex99-1.htm",
-    "filed": "2025-08-07",
-    "currency": "USD"
-   },
-   "eps_diluted": 0.27,
-   "eps_diluted_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015725000623/ex99-1.htm",
-    "filed": "2025-08-07",
-    "currency": "USD"
-   }
-  },
-  {
-   "qkey": "2024Q3",
-   "end": "2024-09-30",
-   "source": "SEC XBRL [V]",
-   "revenue": 142107000.0,
-   "rev_source": "SEC XBRL [V]",
-   "operating_income": 42270000.0,
-   "net_income": 35206000.0,
-   "eps_diluted": 0.22,
-   "operating_cash_flow": 80144000.0,
-   "ocf_source": "SEC XBRL [V]",
-   "dividends_paid": 43595000.0,
-   "capex": 27891000.0,
-   "fcf": 52253000.0
-  },
-  {
-   "qkey": "2024Q4",
-   "end": "2024-12-31",
-   "source": "SEC XBRL Q4-derived [V]",
-   "revenue": 131391000.0,
-   "rev_source": "SEC XBRL Q4-derived [V]",
-   "operating_income": 60877000.0,
-   "net_income": 54935000.0,
-   "eps_diluted": 0.3400000000000001,
-   "operating_cash_flow": 65786000.0,
-   "ocf_source": "SEC XBRL Q4-derived [V]",
-   "dividends_paid": 35523000.0,
-   "capex": 12992000.0,
-   "fcf": 52794000.0
-  },
-  {
-   "qkey": "2025Q1",
-   "end": "2025-03-31",
-   "source": "StockAnalysis [F]",
-   "operating_cash_flow": 59212000.0,
-   "ocf_source": "StockAnalysis [F]",
-   "capex": 25814000.0,
-   "fcf": 33398000.0,
-   "revenue": 118574.0,
-   "revenue_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000576/ex99-1.htm",
-    "filed": "2026-05-05",
-    "currency": "USD"
-   },
-   "eps_diluted": 0.27,
-   "eps_diluted_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000576/ex99-1.htm",
-    "filed": "2026-05-05",
-    "currency": "USD"
-   }
-  },
-  {
-   "qkey": "2025Q2",
-   "end": "2025-06-30",
-   "source": "StockAnalysis [F]",
-   "operating_cash_flow": 83577000.0,
-   "ocf_source": "StockAnalysis [F]",
-   "capex": 39878000.0,
-   "fcf": 43699000.0,
-   "revenue": 128316.0,
-   "revenue_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000847/ex99-1.htm",
-    "filed": "2026-08-05",
-    "currency": "USD"
-   },
-   "eps_diluted": 0.35,
-   "eps_diluted_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000847/ex99-1.htm",
-    "filed": "2026-08-05",
-    "currency": "USD"
-   }
-  },
-  {
-   "qkey": "2025Q3",
-   "end": "2025-09-30",
-   "source": "SEC XBRL [V]",
-   "revenue": 107348000.0,
-   "rev_source": "SEC XBRL [V]",
-   "operating_income": 47422000.0,
-   "net_income": 44803000.0,
-   "eps_diluted": 0.28,
-   "operating_cash_flow": 60894000.0,
-   "ocf_source": "SEC XBRL [V]",
-   "dividends_paid": 38592000.0,
-   "capex": 38582000.0,
-   "fcf": 22312000.0
-  },
-  {
-   "qkey": "2025Q4",
-   "end": "2025-12-31",
-   "source": "SEC XBRL Q4-derived [V]",
-   "revenue": 144163000.0,
-   "rev_source": "SEC XBRL Q4-derived [V]",
-   "operating_income": 68342000.0,
-   "net_income": 66068000.0,
-   "eps_diluted": 0.41000000000000003,
-   "operating_cash_flow": 72967000.0,
-   "ocf_source": "SEC XBRL Q4-derived [V]",
-   "dividends_paid": 28944000.0,
-   "capex": 205670000.0,
-   "fcf": -132703000.0
-  },
-  {
-   "qkey": "2026Q1",
-   "end": "2026-03-31",
-   "source": "StockAnalysis [F]",
-   "operating_cash_flow": 98739000.0,
-   "ocf_source": "StockAnalysis [F]",
-   "capex": 162986000.0,
-   "fcf": -64247000.0,
-   "revenue": 186476.0,
-   "revenue_6k": {
-    "tag": "SEC 6-K [S]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000576/ex99-1.htm",
-    "filed": "2026-05-05",
-    "currency": "USD"
-   },
-   "eps_diluted": 1.02,
-   "eps_diluted_6k": {
-    "tag": "SEC 6-K [S]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000576/ex99-1.htm",
-    "filed": "2026-05-05",
-    "currency": "USD"
-   }
-  },
-  {
-   "qkey": "2026Q2",
-   "end": "2026-06-30",
-   "source": "StockAnalysis [F]",
-   "operating_cash_flow": 219535000.0,
-   "ocf_source": "StockAnalysis [F]",
-   "capex": 9165000.0,
-   "fcf": 210370000.0,
-   "revenue": 285012.0,
-   "revenue_6k": {
-    "tag": "SEC 6-K [S]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000847/ex99-1.htm",
-    "filed": "2026-08-05",
-    "currency": "USD"
-   },
-   "eps_diluted": 1.23,
-   "eps_diluted_6k": {
-    "tag": "SEC 6-K [S]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000847/ex99-1.htm",
-    "filed": "2026-08-05",
-    "currency": "USD"
-   }
-  },
-  {
-   "qkey": "2026Q3",
-   "end": "2026-09-30",
-   "source": "StockAnalysis [F]",
-   "operating_cash_flow": 171390000.0,
-   "ocf_source": "StockAnalysis [F]",
-   "capex": 95671000.0,
-   "fcf": 75719000.0
-  }
- ]
+  "ticker": "DHT",
+  "safe_ticker": "DHT",
+  "company_name": "DHT",
+  "currency": "USD",
+  "ciks": [
+    "0001331284"
+  ],
+  "sources": [
+    "SEC 6-K earnings releases (EX-99)",
+    "SEC EDGAR XBRL (0001331284)",
+    "StockAnalysis (stocks/dht)"
+  ],
+  "collected_at": "2026-12-10T19:02:41Z",
+  "start_q": "2018Q1",
+  "end_q": "2026Q3",
+  "n_quarters": 35,
+  "n_rev_quarters": 14,
+  "n_ocf_quarters": 25,
+  "n_fcf_quarters": 25,
+  "coverage_note": "Post-2018 IPO / SEC reporting start (2018Q3–2026Q3, 27 quarters available from earliest SEC filing).",
+  "quarterly": [
+    {
+      "qkey": "2018Q1",
+      "end": null,
+      "source": "SEC 6-K",
+      "eps_diluted": -0.06,
+      "eps_diluted_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719000583/ex99-1.htm",
+        "filed": "2019-05-13",
+        "currency": "USD"
+      },
+      "operating_cash_flow": 17375.0,
+      "operating_cash_flow_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719000583/ex99-1.htm",
+        "filed": "2019-05-13",
+        "currency": "USD"
+      },
+      "capex": 1715.0,
+      "capex_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719000583/ex99-1.htm",
+        "filed": "2019-05-13",
+        "currency": "USD",
+        "fy_check": "ok"
+      },
+      "fcf": 15660.0,
+      "revenue": 79911000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719000583/ex99-1.htm",
+        "filed": "2019-05-13",
+        "currency": "USD",
+        "fy_check": "ok (12M figure rescaled x1,000)"
+      }
+    },
+    {
+      "qkey": "2018Q2",
+      "end": null,
+      "source": "SEC 6-K",
+      "eps_diluted": -0.2,
+      "eps_diluted_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719000865/ex99-1.htm",
+        "filed": "2019-08-08",
+        "currency": "USD"
+      },
+      "operating_cash_flow": 12657.0,
+      "operating_cash_flow_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719000865/ex99-1.htm",
+        "filed": "2019-08-08",
+        "currency": "USD"
+      },
+      "capex": 6.0,
+      "capex_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719000865/ex99-1.htm",
+        "filed": "2019-08-08",
+        "currency": "USD",
+        "fy_check": "ok"
+      },
+      "fcf": 12651.0,
+      "revenue": 67233000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719000865/ex99-1.htm",
+        "filed": "2019-08-08",
+        "currency": "USD",
+        "fy_check": "ok (12M figure rescaled x1,000)"
+      }
+    },
+    {
+      "qkey": "2018Q3",
+      "end": "2018-09-30",
+      "source": "SEC XBRL [V]",
+      "net_income": -21475000.0,
+      "eps_diluted": -0.15,
+      "capex": 1000.0,
+      "dividends_paid": 2872000.0,
+      "revenue": 90177000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719001219/ex99-1.htm",
+        "filed": "2019-10-25",
+        "currency": "USD",
+        "fy_check": "ok (12M figure rescaled x1,000)"
+      }
+    },
+    {
+      "qkey": "2018Q4",
+      "end": "2018-12-31",
+      "source": "SEC XBRL Q4-derived [V]",
+      "net_income": 11983000.0,
+      "eps_diluted": 0.07999999999999996,
+      "capex": 172000.0,
+      "dividends_paid": 20102000.0,
+      "operating_cash_flow": 28319.0,
+      "operating_cash_flow_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000168/ex99-1.htm",
+        "filed": "2020-02-07",
+        "currency": "USD"
+      },
+      "fcf": -143681.0,
+      "revenue": 138620000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000168/ex99-1.htm",
+        "filed": "2020-02-07",
+        "currency": "USD",
+        "fy_check": "ok (12M figure rescaled x1,000)"
+      }
+    },
+    {
+      "qkey": "2019Q1",
+      "end": null,
+      "source": "SEC 6-K",
+      "eps_diluted": 0.12,
+      "eps_diluted_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000586/ex99-1.htm",
+        "filed": "2020-05-06",
+        "currency": "USD"
+      },
+      "operating_cash_flow": 36685.0,
+      "operating_cash_flow_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000586/ex99-1.htm",
+        "filed": "2020-05-06",
+        "currency": "USD",
+        "fy_check": "ok"
+      },
+      "capex": 1500.0,
+      "capex_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000586/ex99-1.htm",
+        "filed": "2020-05-06",
+        "currency": "USD",
+        "fy_check": "ok"
+      },
+      "fcf": 35185.0,
+      "revenue": 132305000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000586/ex99-1.htm",
+        "filed": "2020-05-06",
+        "currency": "USD",
+        "fy_check": "ok (12M figure rescaled x1,000)"
+      }
+    },
+    {
+      "qkey": "2019Q2",
+      "end": null,
+      "source": "SEC 6-K",
+      "eps_diluted": -0.07,
+      "eps_diluted_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000995/ex99-1.htm",
+        "filed": "2020-08-11",
+        "currency": "USD"
+      },
+      "operating_cash_flow": 47648.0,
+      "operating_cash_flow_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000995/ex99-1.htm",
+        "filed": "2020-08-11",
+        "currency": "USD",
+        "fy_check": "ok"
+      },
+      "capex": 17834.0,
+      "capex_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000995/ex99-1.htm",
+        "filed": "2020-08-11",
+        "currency": "USD",
+        "fy_check": "ok"
+      },
+      "revenue": 106188000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000995/ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      },
+      "fcf": 29814.0
+    },
+    {
+      "qkey": "2019Q3",
+      "end": "2019-09-30",
+      "source": "SEC XBRL [V]",
+      "revenue": 104740000.0,
+      "rev_source": "SEC XBRL [V]",
+      "operating_income": 6331000.0,
+      "net_income": -9387000.0,
+      "eps_diluted": -0.07,
+      "operating_cash_flow": 21764000.0,
+      "ocf_source": "SEC XBRL [V]",
+      "capex": 35000.0,
+      "dividends_paid": 2848000.0,
+      "fcf": 21729000.0
+    },
+    {
+      "qkey": "2019Q4",
+      "end": "2019-12-31",
+      "source": "SEC XBRL Q4-derived [V]",
+      "revenue": 191835000.0,
+      "rev_source": "SEC XBRL Q4-derived [V]",
+      "operating_income": 85634000.0,
+      "net_income": 75857000.0,
+      "eps_diluted": 0.53,
+      "operating_cash_flow": 49859000.0,
+      "ocf_source": "SEC XBRL Q4-derived [V]",
+      "capex": 32000.0,
+      "dividends_paid": 7340000.0,
+      "fcf": 49827000.0
+    },
+    {
+      "qkey": "2020Q1",
+      "end": null,
+      "source": "SEC 6-K",
+      "eps_diluted": 0.44,
+      "eps_diluted_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015721000491/ex99-1.htm",
+        "filed": "2021-05-05",
+        "currency": "USD"
+      },
+      "operating_cash_flow": 130662.0,
+      "operating_cash_flow_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015721000491/ex99-1.htm",
+        "filed": "2021-05-05",
+        "currency": "USD",
+        "fy_check": "ok"
+      },
+      "capex": 2769.0,
+      "capex_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015721000491/ex99-1.htm",
+        "filed": "2021-05-05",
+        "currency": "USD",
+        "fy_check": "ok"
+      },
+      "revenue": 211908000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015721000491/ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)",
+        "note": "releases differ; the figure most of them print is used"
+      },
+      "fcf": 127893.0
+    },
+    {
+      "qkey": "2020Q2",
+      "end": null,
+      "source": "SEC 6-K",
+      "eps_diluted": 0.81,
+      "eps_diluted_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015721000827/ex99-1.htm",
+        "filed": "2021-08-09",
+        "currency": "USD"
+      },
+      "operating_cash_flow": 186578.0,
+      "operating_cash_flow_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015721000827/ex99-1.htm",
+        "filed": "2021-08-09",
+        "currency": "USD",
+        "fy_check": "ok"
+      },
+      "capex": 9648.0,
+      "capex_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015721000827/ex99-1.htm",
+        "filed": "2021-08-09",
+        "currency": "USD",
+        "fy_check": "ok"
+      },
+      "revenue": 245942000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015721000827/ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      },
+      "fcf": 176930.0
+    },
+    {
+      "qkey": "2020Q3",
+      "end": "2020-09-30",
+      "source": "SEC XBRL [V]",
+      "revenue": 142196000.0,
+      "rev_source": "SEC XBRL [V]",
+      "operating_income": 56889000.0,
+      "net_income": 50669000.0,
+      "eps_diluted": 0.31,
+      "operating_cash_flow": 131278000.0,
+      "ocf_source": "SEC XBRL [V]",
+      "capex": 46000.0,
+      "dividends_paid": 81983000.0,
+      "fcf": 131232000.0
+    },
+    {
+      "qkey": "2020Q4",
+      "end": "2020-12-31",
+      "source": "SEC XBRL Q4-derived [V]",
+      "revenue": 90993000.0,
+      "rev_source": "SEC XBRL Q4-derived [V]",
+      "operating_income": 11439000.0,
+      "net_income": 7619000.0,
+      "eps_diluted": 0.050000000000000044,
+      "operating_cash_flow": 81353000.0,
+      "ocf_source": "SEC XBRL Q4-derived [V]",
+      "capex": 44000.0,
+      "dividends_paid": 34160000.0,
+      "fcf": 81309000.0
+    },
+    {
+      "qkey": "2021Q1",
+      "end": null,
+      "source": "SEC 6-K",
+      "eps_diluted": 0.07,
+      "eps_diluted_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015722000559/ex99-1.htm",
+        "filed": "2022-05-10",
+        "currency": "USD"
+      },
+      "operating_cash_flow": 10870.0,
+      "operating_cash_flow_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015722000559/ex99-1.htm",
+        "filed": "2022-05-10",
+        "currency": "USD"
+      },
+      "capex": 141133.0,
+      "capex_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015722000559/ex99-1.htm",
+        "filed": "2022-05-10",
+        "currency": "USD"
+      },
+      "revenue": 86983000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015722000559/ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      },
+      "fcf": -130263.0
+    },
+    {
+      "qkey": "2021Q2",
+      "end": null,
+      "source": "SEC 6-K",
+      "revenue": 65940000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015722000922/ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      },
+      "eps_diluted": 0.0,
+      "eps_diluted_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015722000922/ex99-1.htm",
+        "filed": "2022-08-10",
+        "currency": "USD"
+      },
+      "operating_cash_flow": 33926.0,
+      "operating_cash_flow_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015722000922/ex99-1.htm",
+        "filed": "2022-08-10",
+        "currency": "USD"
+      },
+      "capex": 17328.0,
+      "capex_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015722000922/ex99-1.htm",
+        "filed": "2022-08-10",
+        "currency": "USD"
+      },
+      "fcf": 16598.0
+    },
+    {
+      "qkey": "2021Q3",
+      "end": "2021-09-30",
+      "source": "SEC XBRL [V]",
+      "revenue": 59095000.0,
+      "rev_source": "SEC XBRL [V]",
+      "operating_income": -16186000.0,
+      "net_income": -21035000.0,
+      "eps_diluted": -0.13,
+      "operating_cash_flow": -3134000.0,
+      "ocf_source": "SEC XBRL [V]",
+      "capex": 1000.0,
+      "dividends_paid": 3349000.0,
+      "fcf": -3135000.0
+    },
+    {
+      "qkey": "2021Q4",
+      "end": "2021-12-31",
+      "source": "SEC XBRL Q4-derived [V]",
+      "revenue": 83835000.0,
+      "rev_source": "SEC XBRL Q4-derived [V]",
+      "operating_income": -717000.0,
+      "net_income": -2900000.0,
+      "eps_diluted": -0.020000000000000004,
+      "operating_cash_flow": 18901000.0,
+      "ocf_source": "SEC XBRL Q4-derived [V]",
+      "capex": 0.0,
+      "dividends_paid": 3334000.0,
+      "fcf": 18901000.0
+    },
+    {
+      "qkey": "2022Q1",
+      "end": "2022-03-31",
+      "source": "StockAnalysis [F]",
+      "operating_cash_flow": 5719000.0,
+      "ocf_source": "StockAnalysis [F]",
+      "capex": 2343000.0,
+      "fcf": 3376000.0,
+      "revenue": 76400000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015723000438/ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      },
+      "eps_diluted": -0.1,
+      "eps_diluted_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015723000438/ex99-1.htm",
+        "filed": "2023-05-04",
+        "currency": "USD"
+      }
+    },
+    {
+      "qkey": "2022Q2",
+      "end": "2022-06-30",
+      "source": "StockAnalysis [F]",
+      "operating_cash_flow": 26449000.0,
+      "ocf_source": "StockAnalysis [F]",
+      "capex": 4546000.0,
+      "fcf": 21903000.0,
+      "revenue": 99233000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015723000867/ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      },
+      "eps_diluted": 0.06,
+      "eps_diluted_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015723000867/ex99-1.htm",
+        "filed": "2023-08-09",
+        "currency": "USD"
+      }
+    },
+    {
+      "qkey": "2022Q3",
+      "end": "2022-09-30",
+      "source": "SEC XBRL [V]",
+      "revenue": 108227000.0,
+      "rev_source": "SEC XBRL [V]",
+      "operating_income": 12242000.0,
+      "net_income": 7031000.0,
+      "eps_diluted": 0.04,
+      "operating_cash_flow": 5479000.0,
+      "ocf_source": "SEC XBRL [V]",
+      "dividends_paid": 6506000.0,
+      "capex": 2385000.0,
+      "fcf": 3094000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000114036123051590/ef20012762_ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      }
+    },
+    {
+      "qkey": "2022Q4",
+      "end": "2022-12-31",
+      "source": "SEC XBRL Q4-derived [V]",
+      "revenue": 166522000.0,
+      "rev_source": "SEC XBRL Q4-derived [V]",
+      "operating_income": 67722000.0,
+      "net_income": 62025000.0,
+      "eps_diluted": 0.37,
+      "operating_cash_flow": 90259000.0,
+      "ocf_source": "SEC XBRL Q4-derived [V]",
+      "dividends_paid": 6507000.0,
+      "capex": 871000.0,
+      "fcf": 89388000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015724000132/ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      }
+    },
+    {
+      "qkey": "2023Q1",
+      "end": "2023-03-31",
+      "source": "StockAnalysis [F]",
+      "operating_cash_flow": 66455000.0,
+      "ocf_source": "StockAnalysis [F]",
+      "capex": 14864000.0,
+      "fcf": 51591000.0,
+      "revenue": 131468000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015724000760/ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      },
+      "eps_diluted": 0.23,
+      "eps_diluted_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015724000760/ex99-1.htm",
+        "filed": "2024-05-15",
+        "currency": "USD"
+      }
+    },
+    {
+      "qkey": "2023Q2",
+      "end": "2023-06-30",
+      "source": "StockAnalysis [F]",
+      "operating_cash_flow": 86965000.0,
+      "ocf_source": "StockAnalysis [F]",
+      "capex": 18135000.0,
+      "fcf": 68830000.0,
+      "revenue": 151993000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015724001094/ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      },
+      "eps_diluted": 0.35,
+      "eps_diluted_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015724001094/ex99-1.htm",
+        "filed": "2024-08-13",
+        "currency": "USD"
+      }
+    },
+    {
+      "qkey": "2023Q3",
+      "end": "2023-09-30",
+      "source": "SEC XBRL [V]",
+      "revenue": 130322000.0,
+      "rev_source": "SEC XBRL [V]",
+      "operating_income": 39093000.0,
+      "net_income": 30759000.0,
+      "eps_diluted": 0.19,
+      "operating_cash_flow": 55723000.0,
+      "ocf_source": "SEC XBRL [V]",
+      "dividends_paid": 56661000.0,
+      "capex": 93032000.0,
+      "fcf": -37309000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000114036124046186/ef20031602_ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      }
+    },
+    {
+      "qkey": "2023Q4",
+      "end": "2023-12-31",
+      "source": "SEC XBRL Q4-derived [V]",
+      "revenue": 142292000.0,
+      "rev_source": "SEC XBRL Q4-derived [V]",
+      "operating_income": 44419000.0,
+      "net_income": 35360000.0,
+      "eps_diluted": 0.21999999999999997,
+      "operating_cash_flow": 42267000.0,
+      "ocf_source": "SEC XBRL Q4-derived [V]",
+      "dividends_paid": 30590000.0,
+      "capex": 2202000.0,
+      "fcf": 40065000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015725000103/ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      }
+    },
+    {
+      "qkey": "2024Q1",
+      "end": "2024-03-31",
+      "source": "StockAnalysis [F]",
+      "operating_cash_flow": 69867000.0,
+      "ocf_source": "StockAnalysis [F]",
+      "capex": 3878000.0,
+      "fcf": 65989000.0,
+      "revenue": 145876000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015725000373/ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      },
+      "eps_diluted": 0.29,
+      "eps_diluted_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015725000373/ex99-1.htm",
+        "filed": "2025-05-07",
+        "currency": "USD"
+      }
+    },
+    {
+      "qkey": "2024Q2",
+      "end": "2024-06-30",
+      "source": "StockAnalysis [F]",
+      "operating_cash_flow": 82857000.0,
+      "ocf_source": "StockAnalysis [F]",
+      "capex": 52271000.0,
+      "fcf": 30586000.0,
+      "revenue": 150066000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015725000623/ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      },
+      "eps_diluted": 0.27,
+      "eps_diluted_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015725000623/ex99-1.htm",
+        "filed": "2025-08-07",
+        "currency": "USD"
+      }
+    },
+    {
+      "qkey": "2024Q3",
+      "end": "2024-09-30",
+      "source": "SEC XBRL [V]",
+      "revenue": 141125000.0,
+      "rev_source": "SEC XBRL [V]",
+      "operating_income": 42270000.0,
+      "net_income": 35206000.0,
+      "eps_diluted": 0.22,
+      "operating_cash_flow": 80144000.0,
+      "ocf_source": "SEC XBRL [V]",
+      "dividends_paid": 43595000.0,
+      "capex": 27891000.0,
+      "fcf": 52253000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000114036125039714/ef20050386_ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      }
+    },
+    {
+      "qkey": "2024Q4",
+      "end": "2024-12-31",
+      "source": "SEC XBRL Q4-derived [V]",
+      "revenue": 130768000.0,
+      "rev_source": "SEC XBRL Q4-derived [V]",
+      "operating_income": 60877000.0,
+      "net_income": 54935000.0,
+      "eps_diluted": 0.3400000000000001,
+      "operating_cash_flow": 65786000.0,
+      "ocf_source": "SEC XBRL Q4-derived [V]",
+      "dividends_paid": 35523000.0,
+      "capex": 12992000.0,
+      "fcf": 52794000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000086/ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      }
+    },
+    {
+      "qkey": "2025Q1",
+      "end": "2025-03-31",
+      "source": "StockAnalysis [F]",
+      "operating_cash_flow": 59212000.0,
+      "ocf_source": "StockAnalysis [F]",
+      "capex": 25814000.0,
+      "fcf": 33398000.0,
+      "revenue": 118165000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000576/ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      },
+      "eps_diluted": 0.27,
+      "eps_diluted_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000576/ex99-1.htm",
+        "filed": "2026-05-05",
+        "currency": "USD"
+      }
+    },
+    {
+      "qkey": "2025Q2",
+      "end": "2025-06-30",
+      "source": "StockAnalysis [F]",
+      "operating_cash_flow": 83577000.0,
+      "ocf_source": "StockAnalysis [F]",
+      "capex": 39878000.0,
+      "fcf": 43699000.0,
+      "revenue": 127950000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000847/ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      },
+      "eps_diluted": 0.35,
+      "eps_diluted_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000847/ex99-1.htm",
+        "filed": "2026-08-05",
+        "currency": "USD"
+      }
+    },
+    {
+      "qkey": "2025Q3",
+      "end": "2025-09-30",
+      "source": "SEC XBRL [V]",
+      "revenue": 107151000.0,
+      "rev_source": "SEC XBRL [V]",
+      "operating_income": 47422000.0,
+      "net_income": 44803000.0,
+      "eps_diluted": 0.28,
+      "operating_cash_flow": 60894000.0,
+      "ocf_source": "SEC XBRL [V]",
+      "dividends_paid": 38592000.0,
+      "capex": 38582000.0,
+      "fcf": 22312000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000114036126042813/ef20080524_ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      }
+    },
+    {
+      "qkey": "2025Q4",
+      "end": "2025-12-31",
+      "source": "SEC XBRL Q4-derived [V]",
+      "revenue": 143931000.0,
+      "rev_source": "SEC XBRL Q4-derived [V]",
+      "operating_income": 68342000.0,
+      "net_income": 66068000.0,
+      "eps_diluted": 0.41000000000000003,
+      "operating_cash_flow": 72967000.0,
+      "ocf_source": "SEC XBRL Q4-derived [V]",
+      "dividends_paid": 28944000.0,
+      "capex": 205670000.0,
+      "fcf": -132703000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000114036126042813/ef20080524_ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      }
+    },
+    {
+      "qkey": "2026Q1",
+      "end": "2026-03-31",
+      "source": "StockAnalysis [F]",
+      "operating_cash_flow": 98739000.0,
+      "ocf_source": "StockAnalysis [F]",
+      "capex": 162986000.0,
+      "fcf": -64247000.0,
+      "revenue": 186285000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000114036126042813/ef20080524_ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      },
+      "eps_diluted": 1.02,
+      "eps_diluted_6k": {
+        "tag": "SEC 6-K [S]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000576/ex99-1.htm",
+        "filed": "2026-05-05",
+        "currency": "USD"
+      }
+    },
+    {
+      "qkey": "2026Q2",
+      "end": "2026-06-30",
+      "source": "StockAnalysis [F]",
+      "operating_cash_flow": 219535000.0,
+      "ocf_source": "StockAnalysis [F]",
+      "capex": 9165000.0,
+      "fcf": 210370000.0,
+      "revenue": 284819000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000114036126042813/ef20080524_ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      },
+      "eps_diluted": 1.23,
+      "eps_diluted_6k": {
+        "tag": "SEC 6-K [S]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000847/ex99-1.htm",
+        "filed": "2026-08-05",
+        "currency": "USD"
+      }
+    },
+    {
+      "qkey": "2026Q3",
+      "end": "2026-09-30",
+      "source": "StockAnalysis [F]",
+      "operating_cash_flow": 171390000.0,
+      "ocf_source": "StockAnalysis [F]",
+      "capex": 95671000.0,
+      "fcf": 75719000.0,
+      "revenue": 332126000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [S]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000114036126042813/ef20080524_ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      }
+    }
+  ],
+  "corrections": [
+    {
+      "qkey": "2019Q2",
+      "field": "revenue",
+      "old": 9718000.0,
+      "new": 106188000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2020Q1",
+      "field": "revenue",
+      "old": 21162000.0,
+      "new": 211908000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2020Q2",
+      "field": "revenue",
+      "old": 46640000.0,
+      "new": 245942000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2021Q1",
+      "field": "revenue",
+      "old": 56812000.0,
+      "new": 86983000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2021Q2",
+      "field": "revenue",
+      "old": 65940.0,
+      "new": 65940000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2022Q1",
+      "field": "revenue",
+      "old": 76400.0,
+      "new": 76400000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2022Q2",
+      "field": "revenue",
+      "old": 99913.0,
+      "new": 99233000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2022Q3",
+      "field": "revenue",
+      "old": 109938000.0,
+      "new": 108227000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2022Q4",
+      "field": "revenue",
+      "old": 167895000.0,
+      "new": 166522000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2023Q1",
+      "field": "revenue",
+      "old": 132568.0,
+      "new": 131468000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2023Q2",
+      "field": "revenue",
+      "old": 153047.0,
+      "new": 151993000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2023Q3",
+      "field": "revenue",
+      "old": 131565000.0,
+      "new": 130322000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2023Q4",
+      "field": "revenue",
+      "old": 143376000.0,
+      "new": 142292000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2024Q1",
+      "field": "revenue",
+      "old": 147038.0,
+      "new": 145876000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2024Q2",
+      "field": "revenue",
+      "old": 151236.0,
+      "new": 150066000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2024Q3",
+      "field": "revenue",
+      "old": 142107000.0,
+      "new": 141125000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2024Q4",
+      "field": "revenue",
+      "old": 131391000.0,
+      "new": 130768000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2025Q1",
+      "field": "revenue",
+      "old": 118574.0,
+      "new": 118165000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2025Q2",
+      "field": "revenue",
+      "old": 128316.0,
+      "new": 127950000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2025Q3",
+      "field": "revenue",
+      "old": 107348000.0,
+      "new": 107151000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2025Q4",
+      "field": "revenue",
+      "old": 144163000.0,
+      "new": 143931000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2026Q1",
+      "field": "revenue",
+      "old": 186476.0,
+      "new": 186285000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    },
+    {
+      "qkey": "2026Q2",
+      "field": "revenue",
+      "old": 285012.0,
+      "new": 284819000.0,
+      "on": "2026-12-10",
+      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
+    }
+  ]
 }
