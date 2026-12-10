@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 import re
 import sys
 import time
@@ -23,7 +24,7 @@ import requests
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SEC_HEADERS = {
-    "User-Agent": "MTResearchGroup contact@mtresearch.io",
+    "User-Agent": os.environ.get("SEC_USER_AGENT", "").strip() or "energy-desk research (set SEC_USER_AGENT)",
     "Accept-Encoding": "gzip, deflate",
 }
 
