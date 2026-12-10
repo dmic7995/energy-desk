@@ -30,6 +30,12 @@ Fixed schema: `chart_id`, `ticker`, `kind`, `tf`, `denom`, `asset_id`, `chart_da
 ## E. Brief Data, Workbooks, Recon, Cashflow
 Preserves the exact shapes written by `prep.py` and `recon_upd.py`.
 
+
+### E.1 Q1 2018 history rule (mandatory)
+Revenue, diluted EPS, operating cash flow and free cash flow, **nominal and inflation-adjusted**, must be present for **every quarter from Q1 2018** through the latest reported quarter, for every ticker. Where a company has no public numbers that far back, the series starts at its **earliest publicly available quarter**, and the history file must say so with evidence:
+`"earliest_public_q": "YYYYQn"` and `"earliest_public_basis": "<first filing or prospectus with numbers: form, date, link>"`. A prospectus (S-1, F-1, 424B) or a foreign filing (20-F/6-K, SEDAR+, HKEX) counts as public. A vendor's short window (e.g. a 5-year free feed) is never a reason to start later.
+Enforced by `pipeline/check_history_2018.py`, which checks `data/briefs/quarterly/<TK>.json`, the workbook's `RAW_Financials` and `PPI_Quarterly` sheets (the adjusted series are live formulas on these), and the deflator series. A brief or article may not present a trend table that starts later than the floor without stating the gap.
+
 ## F. Breve Export (`exports/breve/`)
 - `markets.json`: `data/summary.json` + `data/stocks.json` in the exact shape Breve Gather reads.
 - `wire_since.json`: feed rows since the last brief, newest first.

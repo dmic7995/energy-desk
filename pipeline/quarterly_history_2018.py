@@ -44,6 +44,8 @@ CIK_CHAINS: Dict[str, List[str]] = {
     "XOM": ["0000034088", "0002115436"],
     "CLB": ["0001000229", "0001958086"],
     "XPRO": ["0001575828", "0002126198"],
+    "APA": ["0000006769", "0001841666"],   # Apache Corp -> APA Corp (holding co. reorg, 2021)
+    "DINO": ["0000048039", "0001915657"],  # HollyFrontier -> HF Sinclair (2022)
 }
 
 # StockAnalysis paths for non-US / FPI / Royalty / thin-XBRL tickers
@@ -102,6 +104,9 @@ CONCEPT_TAGS: Dict[str, List[Tuple[str, str]]] = {
     "eps_diluted": [
         ("us-gaap", "EarningsPerShareDiluted"),
         ("us-gaap", "EarningsPerShareBasic"),
+        ("us-gaap", "NetIncomeLossPerOutstandingLimitedPartnershipUnitDilutedNetOfTax"),  # MLPs (e.g. MPLX): per common unit
+        ("us-gaap", "NetIncomeLossPerOutstandingLimitedPartnershipUnitBasicNetOfTax"),
+        ("us-gaap", "IncomeLossFromContinuingOperationsPerDilutedShare"),
         ("ifrs-full", "DilutedEarningsLossPerShare"),
         ("ifrs-full", "BasicEarningsLossPerShare"),
     ],
@@ -601,7 +606,7 @@ def collect_quarterly_for_ticker(tk: str, sec_ticker_map: Dict[str, str]) -> dic
     elif not ciks_loaded:
         coverage_note = f"Non-SEC foreign/Canadian issuer ({currency}); public quarterly feed spans {start_q}–{end_q} ({len(ordered)} quarters; pre-2022 history requires SEDAR+/HKEX PDF filings)."
     else:
-        coverage_note = f"Post-2018 IPO / SEC reporting start ({start_q}–{end_q}, {len(ordered)} quarters available from earliest SEC filing)."
+        coverage_note = f"GAP: history before {start_q} not yet collected ({start_q}–{end_q}, {len(ordered)} quarters). Only a verified earliest_public_q + earliest_public_basis exempts quarters before 2018Q1-equivalent; see pipeline/check_history_2018.py."
 
     payload = {
         "ticker": tk_u,

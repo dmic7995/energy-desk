@@ -14,10 +14,12 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install test deps
-        run: pip install pytest jsonschema
+        run: pip install pytest jsonschema openpyxl
       - name: Run contract tests
         run: pytest pipeline/tests/
       - name: Secret scan (gitleaks)
         uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Q1 2018 history coverage (report only until the backfill is done)
+        run: python pipeline/check_history_2018.py --json history_coverage.json

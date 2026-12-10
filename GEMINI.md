@@ -11,3 +11,6 @@
 ## Local models (agy)
 
 agy can call the `local-models` MCP server: GLM-OCR (`ocr`), Qwen3-Embedding (`semantic_rank`, `embed_file`) and FinBERT (`sentiment`), running locally on the Mac's CPU. Read **docs/local-models.md** before using them; its rules apply here.
+
+
+**History rule (CONTRACTS.md §E.1):** every revenue, EPS, operating and free cash flow series, nominal and adjusted, runs from Q1 2018 or the earliest publicly available quarter. Never start a table later because a source is short; flag the gap instead.
