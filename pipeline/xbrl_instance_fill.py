@@ -33,6 +33,10 @@ RULES = {
                               "us-gaap:NetIncomeLossPerOutstandingLimitedPartnershipUnitDilutedNetOfTax",
                               "us-gaap:NetIncomeLossPerOutstandingLimitedPartnershipUnitBasicAndDilutedNetOfTax"],
                              r"CommonUnits", "per limited-partner common unit (dimension member)")},
+    "VLO": {"capex": (["us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"], ("sum", "ConsolidatedEntitiesAxis"),
+                      "sum of the cash-flow lines 'Capital expenditures (excluding VIEs)' and 'Capital expenditures of VIEs'")},
+    "NC": {"capex": (["nacco:PaymentsToAcquirePropertyPlantAndEquipmentAndMineralRights"], None,
+                     "the company's line 'Expenditures for property, plant and equipment and acquisition of mineral interests'")},
     "PSX": {"capex": (["psx:CapitalExpendituresAndInvestments"], None,
                       "the company's single cash-flow line 'Capital expenditures and investments' (includes investments in affiliates)")},
 }
@@ -51,13 +55,17 @@ def parse(h: str, elements: list, member: str | None):
     for m in re.finditer(r'<xbrli:context id="([^"]+)">(.*?)</xbrli:context>|<context id="([^"]+)">(.*?)</context>', h, re.S):
         cid, body = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
         mems = re.findall(r"explicitMember[^>]*>\s*([^<\s]+)", body)
+        axes = re.findall(r'dimension="([^"]+)"', body)
         s = re.search(r"startDate>([^<]+)", body)
         e = re.search(r"endDate>([^<]+)", body)
         if not (s and e):
             continue
         if member is None and mems:
             continue
-        if member is not None and not (len(mems) == 1 and re.search(member, mems[0])):
+        if isinstance(member, tuple):
+            if not (len(axes) == 1 and member[1] in axes[0]):
+                continue
+        elif member is not None and not (len(mems) == 1 and re.search(member, mems[0])):
             continue
         ctx[cid] = (s.group(1).strip(), e.group(1).strip())
     out = []
@@ -76,6 +84,11 @@ def parse(h: str, elements: list, member: str | None):
                 out.append((el, *ctx[c.group(1)], float(txt) * 10 ** sc * (-1 if 'sign="-"' in a else 1)))
         if out:
             break
+    if isinstance(member, tuple) and out:  # sum the members of one axis per period
+        agg = defaultdict(float)
+        for el, s_, e_, v in out:
+            agg[(el, s_, e_)] += v
+        out = [(el, s_, e_, v) for (el, s_, e_), v in agg.items()]
     return out
 
 
