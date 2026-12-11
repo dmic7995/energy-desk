@@ -1,12 +1,14 @@
-"""Runner tying the 10 micro quant modules to Tabula data and brief outputs."""
+"""Runner tying the 10 micro quant modules to Tabula data and brief outputs,
+with dedicated daily-bar brief section payload (`daily_bar_brief_section`)
+for Volatility Clustering, Regime-Dependent Momentum, and Overnight Effect.
+"""
 from __future__ import annotations
 
 import csv
 import importlib
 import json
-import os
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 QUANT_MODULES = [
     ("01_volatility_clustering", "run_volatility_clustering"),
@@ -29,6 +31,7 @@ def load_bars_csv(csv_path: Path) -> List[Dict[str, Any]]:
         for r in reader:
             if not r.get("date"):
                 continue
+
             def _num(key: str):
                 val = r.get(key)
                 if val is None or str(val).strip() == "":
@@ -37,6 +40,7 @@ def load_bars_csv(csv_path: Path) -> List[Dict[str, Any]]:
                     return float(val)
                 except ValueError:
                     return None
+
             rows.append({
                 "date": str(r["date"]).strip(),
                 "open": _num("open"),
@@ -63,16 +67,69 @@ def load_symbol_bars(bars_dir: Path, symbol: str) -> List[Dict[str, Any]]:
     return []
 
 
+def _load_brief_context_map(repo_root: Path) -> Dict[str, Dict[str, Any]]:
+    """Load optional coverage metadata (group, days_to_catalyst) without mutating source files."""
+    ctx_map: Dict[str, Dict[str, Any]] = {}
+    cov_path = repo_root / "data" / "coverage" / "coverage.json"
+    if cov_path.exists():
+        try:
+            raw = json.loads(cov_path.read_text(encoding="utf-8"))
+            rows = raw if isinstance(raw, list) else raw.get("rows", []) if isinstance(raw, dict) else []
+            for r in rows:
+                tk = str(r.get("ticker", "")).strip().upper()
+                if tk:
+                    ctx_map[tk] = {
+                        "group": r.get("group"),
+                        "days_to_catalyst": r.get("days_to_catalyst"),
+                    }
+        except Exception:
+            pass
+    return ctx_map
+
+
+def build_daily_bar_brief_section(
+    symbol: str,
+    q01: Dict[str, Any],
+    q05: Dict[str, Any],
+    q06: Dict[str, Any],
+) -> Dict[str, Any]:
+    """Assemble a focused brief block for Step 1 daily-bar modules (01, 05, 06)."""
+    cards = [
+        q01.get("brief_card") or {"title": f"{symbol} — Volatility Clustering", "summary": q01.get("brief_summary", "")},
+        q05.get("brief_card") or {"title": f"{symbol} — Regime Momentum", "summary": q05.get("brief_summary", "")},
+        q06.get("brief_card") or {"title": f"{symbol} — Overnight vs. Intraday Split", "summary": q06.get("brief_summary", "")},
+    ]
+    bullets = [
+        s for s in [
+            q01.get("brief_summary", ""),
+            q05.get("brief_summary", ""),
+            q06.get("brief_summary", ""),
+        ] if s
+    ]
+    return {
+        "heading": "Daily-Bar Quant Diagnostics (Volatility, Regime Momentum & Overnight Split)",
+        "sources": [
+            q01.get("paper", ""),
+            q05.get("paper", ""),
+            q06.get("paper", ""),
+        ],
+        "cards": cards,
+        "bullets": bullets,
+    }
+
+
 def run_quants_for_desk(
     repo_root: Path,
     symbols: List[str],
     benchmark_symbol: str = "WTI",
     market_symbol: str = "SPX",
+    brief_context_map: Optional[Dict[str, Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
     """Execute all 10 quant modules using Tabula bars and write brief-ready JSONs."""
     bars_dir = repo_root / "data" / "bars"
     bench_bars = load_symbol_bars(bars_dir, benchmark_symbol)
     mkt_bars = load_symbol_bars(bars_dir, market_symbol)
+    ctx_map = brief_context_map if brief_context_map is not None else _load_brief_context_map(repo_root)
 
     mod_01 = importlib.import_module("pipeline.quants.01_volatility_clustering").run_volatility_clustering
     mod_02 = importlib.import_module("pipeline.quants.02_intraday_seasonality").run_intraday_seasonality
@@ -103,18 +160,22 @@ def run_quants_for_desk(
 
     for sym in symbols:
         b = universe_bars.get(sym, [])
-        q01 = mod_01(b, sym)
+        sym_ctx = ctx_map.get(sym.upper(), {})
+        q01 = mod_01(b, sym, brief_context=sym_ctx)
         q02 = mod_02(b, sym)
         q03 = mod_03(b, bench_bars, sym, benchmark_symbol=benchmark_symbol)
         q04 = mod_04(b, mkt_bars, bench_bars, sym, mkt_label=market_symbol, cmd_label=benchmark_symbol)
-        q05 = mod_05(b, sym)
-        q06 = mod_06(b, sym)
+        q05 = mod_05(b, sym, brief_context=sym_ctx)
+        q06 = mod_06(b, sym, brief_context=sym_ctx)
         q07 = mod_07(b, sym)
         q08 = mod_08(b, sym)
         q10 = mod_10(b, sym)
 
+        daily_section = build_daily_bar_brief_section(sym, q01, q05, q06)
+
         bundle = {
             "symbol": sym,
+            "daily_bar_brief_section": daily_section,
             "modules": {
                 "01_volatility_clustering": q01,
                 "02_intraday_seasonality": q02,
@@ -135,13 +196,17 @@ def run_quants_for_desk(
         brief_rows.append({
             "symbol": sym,
             "vol_regime": q01.get("regime"),
+            "vol_pct": q01.get("vol_percentile"),
             "half_life_days": q03.get("half_life_days"),
             "neutrality": q04.get("neutrality_status"),
             "momentum_regime": q05.get("regime"),
+            "momentum_pct": q05.get("momentum_pct"),
             "overnight_pct": q06.get("cum_overnight_pct"),
             "intraday_pct": q06.get("cum_intraday_pct"),
+            "dominant_session": q06.get("dominant_session"),
             "peak_horizon_days": q07.get("peak_horizon_days"),
             "upper_barrier_pct": q10.get("upper_hit_pct"),
+            "daily_bar_brief_section": daily_section,
             "bullets": [
                 q01.get("brief_summary", ""),
                 q03.get("brief_summary", ""),
