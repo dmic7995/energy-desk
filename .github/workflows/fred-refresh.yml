@@ -1,0 +1,45 @@
+# Fetch FRED series with the registered key (secret FRED_USER_AGENT) and commit the results.
+# Runs when this file or the fetch script changes on the PR branch, or on demand.
+name: FRED refresh
+
+on:
+  push:
+    branches: [claude/history-backfill-finish]
+    paths: [.github/workflows/fred-refresh.yml, pipeline/fetch_fred.py]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fred:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Snapshot deflator series
+        run: python -c "import json;d=json.load(open('data/fincept/macro_deflators.json'));json.dump({k:v for k,v in d['series'].items() if k!='M2SL'},open('/tmp/before.json','w'),sort_keys=True)"
+      - name: Fetch FRED series
+        env:
+          FRED_USER_AGENT: ${{ secrets.FRED_USER_AGENT }}
+        run: python pipeline/fetch_fred.py
+      - name: Check no existing deflator series changed
+        run: |
+          python - <<'EOF'
+          import json
+          d = json.load(open("data/fincept/macro_deflators.json"))
+          after = {k: v for k, v in d["series"].items() if k != "M2SL"}
+          before = json.load(open("/tmp/before.json"))
+          assert json.dumps(after, sort_keys=True) == json.dumps(before, sort_keys=True), "a deflator series changed"
+          print("deflator series unchanged; risk_free_usd =", d["risk_free_usd"])
+          EOF
+      - name: Commit
+        run: |
+          git config user.name "energy-desk bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/fincept/fred_series.json data/fincept/macro_deflators.json
+          git commit -m "data(fred): refresh FRED series; set risk-free rate from DGS10" || echo "nothing to commit"
+          git push
