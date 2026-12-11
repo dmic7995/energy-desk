@@ -1,24 +1,24 @@
-"""Runner tying the 10 micro quant modules to Tabula data and brief outputs."""
+"""Runner tying the micro quant suite to Tabula data and brief outputs.
+
+Supports execution both as a script (`python pipeline/quants/run_quants.py`) and
+as a module (`python -m pipeline.quants.run_quants`), resolves `repo_root` to
+`parents[2]`, processes all tickers in `data/stocks.json`, records tickers with
+missing `data/bars/S_<TK>.csv` / `<TK>.csv` files without fabricating bars, and
+writes a unified brief payload to `data/briefs/quants.json` (plus per-symbol
+files under `data/briefs/quants/` and `exports/breve/quants.json`).
+"""
 from __future__ import annotations
 
 import csv
 import importlib
 import json
 from pathlib import Path
-from typing import Any, Dict, List
+import sys
+from typing import Any, Dict, List, Optional
 
-QUANT_MODULES = [
-    ("01_volatility_clustering", "run_volatility_clustering"),
-    ("02_intraday_seasonality", "run_intraday_seasonality"),
-    ("03_mean_reversion_halflife", "run_mean_reversion_halflife"),
-    ("04_factor_neutrality", "run_factor_neutrality"),
-    ("05_regime_momentum", "run_regime_momentum"),
-    ("06_overnight_effect", "run_overnight_effect"),
-    ("07_signal_decay", "run_signal_decay"),
-    ("08_transaction_cost_sensitivity", "run_transaction_cost_sensitivity"),
-    ("09_cross_sectional_ic", "run_cross_sectional_ic"),
-    ("10_triple_barrier_labels", "run_triple_barrier_labels"),
-]
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 
 def load_bars_csv(csv_path: Path) -> List[Dict[str, Any]]:
@@ -29,7 +29,7 @@ def load_bars_csv(csv_path: Path) -> List[Dict[str, Any]]:
             if not r.get("date"):
                 continue
 
-            def _num(key: str):
+            def _num(key: str) -> Optional[float]:
                 val = r.get(key)
                 if val is None or str(val).strip() == "":
                     return None
@@ -49,51 +49,79 @@ def load_bars_csv(csv_path: Path) -> List[Dict[str, Any]]:
     return rows
 
 
-def _candidate_csv_paths(bars_dir: Path, symbol: str) -> List[Path]:
+def find_symbol_bar_path(bars_dir: Path, symbol: str) -> Optional[Path]:
     clean = symbol.upper().replace(":", "_")
-    return [
-        bars_dir / f"{clean}.csv",
-        bars_dir / f"S_{clean}.csv",
-    ]
+    for candidate in (bars_dir / f"S_{clean}.csv", bars_dir / f"{clean}.csv"):
+        if candidate.exists():
+            return candidate
+    return None
 
 
 def load_symbol_bars(bars_dir: Path, symbol: str) -> List[Dict[str, Any]]:
-    for p in _candidate_csv_paths(bars_dir, symbol):
+    path = find_symbol_bar_path(bars_dir, symbol)
+    return load_bars_csv(path) if path is not None else []
+
+
+def _load_brief_context_map(repo_root: Path) -> Dict[str, Dict[str, Any]]:
+    """Load optional coverage metadata (group, subsector, days_to_catalyst)."""
+    ctx_map: Dict[str, Dict[str, Any]] = {}
+    cov_path = repo_root / "data" / "coverage" / "coverage.json"
+    if cov_path.exists():
+        try:
+            raw = json.loads(cov_path.read_text(encoding="utf-8"))
+            rows = raw if isinstance(raw, list) else raw.get("rows", []) if isinstance(raw, dict) else []
+            for r in rows:
+                tk = str(r.get("ticker", "")).strip().upper()
+                if tk:
+                    ctx_map[tk] = {
+                        "group": r.get("group"),
+                        "subsector": r.get("subsector") or r.get("group") or "energy",
+                        "days_to_catalyst": r.get("days_to_catalyst"),
+                    }
+        except Exception:
+            pass
+    return ctx_map
+
+
+def _load_ff_factors(repo_root: Path) -> Optional[Dict[str, Any]]:
+    """Load optional Fama-French factor series if present in repo; never fabricate."""
+    for rel in ("data/factors/ff3_daily.json", "data/briefs/factors/ff3.json"):
+        p = repo_root / rel
         if p.exists():
-            return load_bars_csv(p)
-    return []
+            try:
+                return json.loads(p.read_text(encoding="utf-8"))
+            except Exception:
+                return None
+    return None
 
 
-def build_section_01_brief_payload(
+def build_daily_bar_brief_section(
     symbol: str,
     q01: Dict[str, Any],
     q05: Dict[str, Any],
     q06: Dict[str, Any],
 ) -> Dict[str, Any]:
-    """Build tailored brief section-01 daily-bar quant output for a ticker/series."""
-    bullets: List[str] = []
-    for mod_out in (q01, q05, q06):
-        b_list = mod_out.get("brief_bullets")
-        if isinstance(b_list, list) and b_list:
-            bullets.extend(str(x) for x in b_list if x)
-        elif mod_out.get("brief_summary"):
-            bullets.append(str(mod_out["brief_summary"]))
-
-    as_of = q01.get("as_of") or q05.get("as_of") or q06.get("as_of")
+    """Assemble a focused brief block for daily-bar modules (01, 05, 06)."""
+    cards = [
+        q01.get("brief_card") or {"title": f"{symbol} — Volatility Clustering", "summary": q01.get("brief_summary", "")},
+        q05.get("brief_card") or {"title": f"{symbol} — Regime Momentum", "summary": q05.get("brief_summary", "")},
+        q06.get("brief_card") or {"title": f"{symbol} — Overnight vs. Intraday Split", "summary": q06.get("brief_summary", "")},
+    ]
+    bullets = [
+        s for s in [
+            q01.get("brief_summary", ""),
+            q05.get("brief_summary", ""),
+            q06.get("brief_summary", ""),
+        ] if s
+    ]
     return {
-        "symbol": symbol,
-        "section": "01_daily_bar_quants",
-        "as_of": as_of,
-        "vol_regime": q01.get("regime"),
-        "vol_percentile": q01.get("vol_percentile"),
-        "annualized_vol_pct": q01.get("annualized_vol_pct"),
-        "momentum_regime": q05.get("regime"),
-        "momentum_63d_pct": q05.get("momentum_pct"),
-        "momentum_20d_pct": q05.get("momentum_20d_pct"),
-        "momentum_126d_pct": q05.get("momentum_126d_pct"),
-        "overnight_pct": q06.get("cum_overnight_pct"),
-        "intraday_pct": q06.get("cum_intraday_pct"),
-        "dominant_session": q06.get("dominant_session"),
+        "heading": "Daily-Bar Quant Diagnostics (Volatility, Regime Momentum & Overnight Split)",
+        "sources": [
+            q01.get("paper", ""),
+            q05.get("paper", ""),
+            q06.get("paper", ""),
+        ],
+        "cards": cards,
         "bullets": bullets,
     }
 
@@ -103,11 +131,14 @@ def run_quants_for_desk(
     symbols: List[str],
     benchmark_symbol: str = "WTI",
     market_symbol: str = "SPX",
+    brief_context_map: Optional[Dict[str, Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
-    """Execute all 10 quant modules using Tabula bars and write brief-ready JSONs."""
+    """Execute quant suite across all supplied symbols and write brief-ready JSONs."""
     bars_dir = repo_root / "data" / "bars"
     bench_bars = load_symbol_bars(bars_dir, benchmark_symbol)
     mkt_bars = load_symbol_bars(bars_dir, market_symbol)
+    ctx_map = brief_context_map if brief_context_map is not None else _load_brief_context_map(repo_root)
+    ff_data = _load_ff_factors(repo_root)
 
     mod_01 = importlib.import_module("pipeline.quants.01_volatility_clustering").run_volatility_clustering
     mod_02 = importlib.import_module("pipeline.quants.02_intraday_seasonality").run_intraday_seasonality
@@ -121,44 +152,67 @@ def run_quants_for_desk(
     mod_10 = importlib.import_module("pipeline.quants.10_triple_barrier_labels").run_triple_barrier_labels
 
     universe_bars: Dict[str, List[Dict[str, Any]]] = {}
+    universe_subsectors: Dict[str, str] = {}
+    missing_bar_tickers: List[str] = []
+
     for sym in symbols:
-        b = load_symbol_bars(bars_dir, sym)
+        tk = str(sym).strip().upper()
+        if not tk:
+            continue
+        b = load_symbol_bars(bars_dir, tk)
         if b:
-            universe_bars[sym] = b
+            universe_bars[tk] = b
+            universe_subsectors[tk] = str((ctx_map.get(tk) or {}).get("subsector") or "energy")
+        else:
+            missing_bar_tickers.append(tk)
 
-    ic_result = mod_09(universe_bars)
+    ic_result = mod_09(universe_bars, subsectors=universe_subsectors)
 
-    out_dir = repo_root / "data" / "briefs" / "quants"
+    briefs_dir = repo_root / "data" / "briefs"
+    out_dir = briefs_dir / "quants"
     out_dir.mkdir(parents=True, exist_ok=True)
-    section01_dir = repo_root / "data" / "briefs" / "section_01"
-    section01_dir.mkdir(parents=True, exist_ok=True)
     breve_dir = repo_root / "exports" / "breve"
     breve_dir.mkdir(parents=True, exist_ok=True)
 
     per_symbol: Dict[str, Any] = {}
-    section_01_map: Dict[str, Any] = {}
     brief_rows: List[Dict[str, Any]] = []
 
     for sym in symbols:
-        b = universe_bars.get(sym, [])
-        q01 = mod_01(b, sym)
-        q02 = mod_02(b, sym)
-        q03 = mod_03(b, bench_bars, sym, benchmark_symbol=benchmark_symbol)
-        q04 = mod_04(b, mkt_bars, bench_bars, sym, mkt_label=market_symbol, cmd_label=benchmark_symbol)
-        q05 = mod_05(b, sym)
-        q06 = mod_06(b, sym)
-        q07 = mod_07(b, sym)
-        q08 = mod_08(b, sym)
-        q10 = mod_10(b, sym)
+        tk = str(sym).strip().upper()
+        if not tk:
+            continue
+        b = universe_bars.get(tk, [])
+        sym_ctx = ctx_map.get(tk, {"subsector": "energy"})
+        q01 = mod_01(b, tk, brief_context=sym_ctx)
+        q02 = mod_02(b, tk)
+        q03 = mod_03(
+            tk,
+            universe_bars,
+            subsectors=universe_subsectors,
+            fallback_benchmark_bars=bench_bars,
+            benchmark_symbol=benchmark_symbol,
+        )
+        q04 = mod_04(
+            b,
+            tk,
+            ff_factors=ff_data,
+            fallback_mkt_bars=mkt_bars,
+            fallback_cmd_bars=bench_bars,
+            mkt_label=market_symbol,
+            cmd_label=benchmark_symbol,
+        )
+        q05 = mod_05(b, tk, brief_context=sym_ctx)
+        q06 = mod_06(b, tk, brief_context=sym_ctx)
+        q07 = mod_07(b, tk)
+        q08 = mod_08(b, tk)
+        q10 = mod_10(b, tk)
 
-        sec01 = build_section_01_brief_payload(sym, q01, q05, q06)
-        section_01_map[sym] = sec01
-        with (section01_dir / f"{sym.replace(':', '_')}.json").open("w", encoding="utf-8") as f:
-            json.dump(sec01, f, indent=2, ensure_ascii=False)
+        daily_section = build_daily_bar_brief_section(tk, q01, q05, q06)
 
         bundle = {
-            "symbol": sym,
-            "section_01_daily_bar_quants": sec01,
+            "symbol": tk,
+            "has_bars": bool(b),
+            "daily_bar_brief_section": daily_section,
             "modules": {
                 "01_volatility_clustering": q01,
                 "02_intraday_seasonality": q02,
@@ -172,68 +226,78 @@ def run_quants_for_desk(
                 "10_triple_barrier_labels": q10,
             },
         }
-        per_symbol[sym] = bundle
-        with (out_dir / f"{sym.replace(':', '_')}.json").open("w", encoding="utf-8") as f:
+        per_symbol[tk] = bundle
+        with (out_dir / f"{tk.replace(':', '_')}.json").open("w", encoding="utf-8") as f:
             json.dump(bundle, f, indent=2, ensure_ascii=False)
 
         brief_rows.append({
-            "symbol": sym,
-            "section_01": sec01,
+            "symbol": tk,
+            "has_bars": bool(b),
             "vol_regime": q01.get("regime"),
+            "vol_pct": q01.get("vol_percentile"),
             "half_life_days": q03.get("half_life_days"),
+            "pair_partner": q03.get("pair_symbol"),
+            "cointegrated": q03.get("cointegrated"),
             "neutrality": q04.get("neutrality_status"),
             "momentum_regime": q05.get("regime"),
+            "momentum_pct": q05.get("momentum_pct"),
             "overnight_pct": q06.get("cum_overnight_pct"),
             "intraday_pct": q06.get("cum_intraday_pct"),
+            "overnight_comparable": q06.get("comparable_to_stock_close_to_open"),
             "peak_horizon_days": q07.get("peak_horizon_days"),
             "upper_barrier_pct": q10.get("upper_hit_pct"),
-            "bullets": sec01["bullets"] + [
+            "daily_bar_brief_section": daily_section,
+            "bullets": [
+                q01.get("brief_summary", ""),
                 q03.get("brief_summary", ""),
                 q04.get("brief_summary", ""),
+                q05.get("brief_summary", ""),
+                q06.get("brief_summary", ""),
                 q07.get("brief_summary", ""),
                 q08.get("brief_summary", ""),
                 q10.get("brief_summary", ""),
             ],
         })
 
-    section01_bundle = {
-        "section": "01_daily_bar_quants",
-        "modules": ["01_volatility_clustering", "05_regime_momentum", "06_overnight_effect"],
-        "by_symbol": section_01_map,
-    }
-    with (breve_dir / "section_01_quants.json").open("w", encoding="utf-8") as f:
-        json.dump(section01_bundle, f, indent=2, ensure_ascii=False)
-
     payload = {
         "benchmark_symbol": benchmark_symbol,
         "market_symbol": market_symbol,
+        "symbols_requested": len(symbols),
+        "symbols_with_bars": len(universe_bars),
+        "missing_bar_tickers": missing_bar_tickers,
         "cross_sectional_ic": ic_result,
-        "section_01_daily_bar_quants": section01_bundle,
         "tickers": brief_rows,
     }
+    unified_out = briefs_dir / "quants.json"
+    with unified_out.open("w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2, ensure_ascii=False)
     with (breve_dir / "quants.json").open("w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
     return {
-        "symbols_processed": len(symbols),
-        "output_dir": str(out_dir),
-        "section_01_dir": str(section01_dir),
+        "repo_root": str(repo_root),
+        "symbols_processed": len(brief_rows),
+        "symbols_with_bars": len(universe_bars),
+        "missing_bar_tickers": missing_bar_tickers,
+        "unified_output": str(unified_out),
+        "per_symbol_dir": str(out_dir),
         "breve_export": str(breve_dir / "quants.json"),
-        "breve_section_01_export": str(breve_dir / "section_01_quants.json"),
     }
 
 
 def main() -> None:
-    repo_root = Path(__file__).resolve().parent.parent
+    repo_root = Path(__file__).resolve().parents[2]
     stocks_file = repo_root / "data" / "stocks.json"
-    symbols: List[str] = ["WTI", "BRENT", "GOLD", "SPX"]
+    symbols: List[str] = []
     if stocks_file.exists():
         data = json.loads(stocks_file.read_text(encoding="utf-8"))
         for item in data.get("stocks", []):
-            tk = item.get("ticker")
+            tk = str(item.get("ticker", "")).strip().upper()
             if tk and tk not in symbols:
                 symbols.append(tk)
-    summary = run_quants_for_desk(repo_root, symbols[:30])
+    if not symbols:
+        symbols = ["WTI", "BRENT", "GOLD", "SPX"]
+    summary = run_quants_for_desk(repo_root, symbols)
     print(json.dumps(summary, indent=2))
 
 
