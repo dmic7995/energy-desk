@@ -1,0 +1,18 @@
+{
+  "ticker": "EOG",
+  "checked_on": "2026-12-11",
+  "rule": "Flagged by pipeline/anomaly_scan.py; explanations by pipeline/anomaly_explain.py",
+  "notes": [
+    {
+      "qkey": "2020Q2",
+      "field": "revenue",
+      "status": "matches filing",
+      "bases": [
+        "adjusted",
+        "nominal"
+      ],
+      "text": "Revenue matches the filing. Context: WTI averaged $29.06 in 2020Q2 against $59.91 a year earlier.",
+      "source": "SEC filing; WTI daily closes, data/bars/WTI.csv"
+    }
+  ]
+}

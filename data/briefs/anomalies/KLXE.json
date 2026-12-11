@@ -1,0 +1,29 @@
+{
+  "ticker": "KLXE",
+  "checked_on": "2026-12-11",
+  "rule": "Flagged by pipeline/anomaly_scan.py; explanations by pipeline/anomaly_explain.py",
+  "notes": [
+    {
+      "qkey": "2019Q4",
+      "field": "eps_diluted",
+      "status": "explained",
+      "bases": [
+        "adjusted",
+        "nominal"
+      ],
+      "text": "Net income for the quarter was $-69.8M and includes goodwill impairment $45.8M (us-gaap:GoodwillImpairmentLoss); asset impairment charges $45.8M (us-gaap:AssetImpairmentCharges).",
+      "source": "SEC XBRL company facts, accession 0001738827-20-000009"
+    },
+    {
+      "qkey": "2020Q2",
+      "field": "eps_diluted",
+      "status": "explained",
+      "bases": [
+        "adjusted",
+        "nominal"
+      ],
+      "text": "Net income for the quarter was $-243.1M and includes asset impairment charges $208.7M (us-gaap:AssetImpairmentCharges); impairment of long-lived assets $141.2M (us-gaap:ImpairmentOfLongLivedAssetsHeldForUse).",
+      "source": "SEC XBRL company facts, accession 0001738827-21-000043"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "ticker": "NESR",
+  "checked_on": "2026-12-11",
+  "rule": "Flagged by pipeline/anomaly_scan.py; explanations by pipeline/anomaly_explain.py",
+  "notes": [
+    {
+      "qkey": "2018Q3",
+      "field": "revenue",
+      "status": "corrected",
+      "text": "Corrected from 145,580.0M to 145.6M: 6-K table in thousands was scaled twice.",
+      "source": "6-K EX-99.1 '(in thousands)' table: https://www.sec.gov/Archives/edgar/data/1698514/000149315219016497/ex99-1.htm"
+    },
+    {
+      "qkey": "2018Q4",
+      "field": "revenue",
+      "status": "corrected",
+      "text": "Corrected from 158,024.0M to 158.0M: 6-K table in thousands was scaled twice.",
+      "source": "6-K EX-99.1 '(in thousands)' table: https://www.sec.gov/Archives/edgar/data/1698514/000149315220002962/ex99-1.htm"
+    },
+    {
+      "qkey": "2021Q4",
+      "field": "eps_diluted",
+      "status": "matches filing",
+      "bases": [
+        "adjusted"
+      ],
+      "text": "EPS matches the filing; no single one-off item is tagged in XBRL for this quarter.",
+      "source": "SEC XBRL company facts"
+    }
+  ]
+}

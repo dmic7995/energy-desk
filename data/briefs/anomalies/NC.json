@@ -1,0 +1,28 @@
+{
+  "ticker": "NC",
+  "checked_on": "2026-12-11",
+  "rule": "Flagged by pipeline/anomaly_scan.py; explanations by pipeline/anomaly_explain.py",
+  "notes": [
+    {
+      "qkey": "2022Q2",
+      "field": "eps_diluted",
+      "status": "explained",
+      "bases": [
+        "nominal"
+      ],
+      "text": "One-off gain: the quarter includes a $14.0M contract termination settlement from GRE (part of a $30.9M pre-tax gain on the Falkirk termination and release of claims agreement recognized in the first half of 2022).",
+      "source": "NACCO 10-Q for the quarter ended 2022-06-30, operating profit bridge and cash flow discussion"
+    },
+    {
+      "qkey": "2023Q4",
+      "field": "eps_diluted",
+      "status": "explained",
+      "bases": [
+        "adjusted",
+        "nominal"
+      ],
+      "text": "Net income for the quarter was $-44.0M and includes asset impairment charges $65.9M (us-gaap:AssetImpairmentCharges).",
+      "source": "SEC XBRL company facts, accession 0000789933-25-000006"
+    }
+  ]
+}
