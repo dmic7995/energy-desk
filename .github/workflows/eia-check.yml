@@ -1,0 +1,32 @@
+# One-shot check that the EIA key (secret EIA_USER_AGENT) works. Prints status only. Remove after it passes.
+name: EIA key check (one-shot)
+
+on:
+  push:
+    branches: [claude/history-backfill-finish]
+    paths: [.github/workflows/eia-check.yml]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query weekly U.S. crude oil stocks (WCESTUS1)
+        env:
+          EIA_KEY: ${{ secrets.EIA_USER_AGENT }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse
+          key = os.environ["EIA_KEY"].strip()
+          assert key, "secret EIA_USER_AGENT is empty"
+          q = urllib.parse.urlencode({"api_key": key, "frequency": "weekly", "data[0]": "value",
+                                      "facets[series][]": "WCESTUS1", "sort[0][column]": "period",
+                                      "sort[0][direction]": "desc", "length": "3"})
+          try:
+              body = json.load(urllib.request.urlopen("https://api.eia.gov/v2/petroleum/stoc/wstk/data/?" + q, timeout=40))
+          except Exception as e:
+              raise SystemExit(f"EIA request failed: {type(e).__name__} {getattr(e, 'code', '')}")
+          rows = body.get("response", {}).get("data", [])
+          assert rows, f"no data returned: {str(body)[:200]}"
+          for r in rows:
+              print(r.get("period"), r.get("series-description"), r.get("value"), r.get("units"))
+          PY

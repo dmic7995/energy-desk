@@ -26,7 +26,7 @@ jobs:
       - name: Refresh pre-market quotes, RSS feeds, and Fincept corporate/news data
         env:
           FINCEPT_SCRIPTS_DIR: ${{ github.workspace }}/.fincept_scripts/fincept-qt/scripts
-          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+          EIA_API_KEY: ${{ secrets.EIA_USER_AGENT || secrets.EIA_API_KEY }}
         run: |
           mkdir -p data/live
           python pipeline/mercatus.py live --stocks data/stocks.json data/lists/*.json --json data/live/quotes.json || true
