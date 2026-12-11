@@ -1,20 +1,24 @@
 """06 — The Overnight Effect (Cooper, Cliff & Gulen, 2008).
 
 Decomposes close-to-close returns into close-to-open (overnight) and
-open-to-close (intraday) components using OHLC bars.
+open-to-close (intraday) components using Tabula OHLC bars for brief reporting.
 """
 from __future__ import annotations
 
 import math
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 
 def run_overnight_effect(
     bars: List[Dict[str, Any]],
     symbol: str,
     window: int = 126,
+    brief_context: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Compare close-to-open (overnight) vs open-to-close (intraday) returns."""
+    ctx = brief_context or {}
+    sub_group = ctx.get("group") or ctx.get("sector_group") or "Energy / Tabula"
+
     valid = [
         b for b in bars
         if b.get("open") is not None and b.get("close") is not None
@@ -26,10 +30,18 @@ def run_overnight_effect(
     if len(valid) < 15:
         return {
             "quant": "overnight_effect",
+            "section_id": "overnight_effect_06",
+            "brief_section": "Technical & Regime Diagnostics",
             "paper": "Cooper, Cliff & Gulen (2008), Return Differences Between Trading and Non-Trading Hours",
             "symbol": symbol,
+            "group": sub_group,
             "status": "insufficient_ohlc",
             "bars_count": len(valid),
+            "brief_card": {
+                "title": f"{symbol} — Overnight vs. Intraday Split",
+                "status": "insufficient_ohlc",
+                "summary": f"{symbol}: insufficient valid OHLC bars ({len(valid)}) for overnight/intraday split.",
+            },
         }
 
     on_rets: List[float] = []
@@ -54,10 +66,19 @@ def run_overnight_effect(
     id_std = math.sqrt(sum((r - (sum(id_rets) / n)) ** 2 for r in id_rets) / max(1, n - 1)) * math.sqrt(252.0) * 100.0
 
     dominant_session = "overnight_close_to_open" if abs(cum_on) >= abs(cum_id) else "intraday_open_to_close"
+    summary_text = (
+        f"{symbol} [{sub_group}] ({n}d to {valid[-1]['date']}): overnight {cum_on:+.2f}% "
+        f"vs. intraday {cum_id:+.2f}% (close-to-close {cum_tot:+.2f}%; dominant: {dominant_session})."
+    )
+
     return {
         "quant": "overnight_effect",
+        "section_id": "overnight_effect_06",
+        "brief_section": "Technical & Regime Diagnostics",
         "paper": "Cooper, Cliff & Gulen (2008), Return Differences Between Trading and Non-Trading Hours",
         "symbol": symbol,
+        "group": sub_group,
+        "status": "ok",
         "as_of": str(valid[-1]["date"]),
         "sessions": n,
         "cum_overnight_pct": round(cum_on, 2),
@@ -66,8 +87,12 @@ def run_overnight_effect(
         "overnight_ann_vol_pct": round(on_std, 2),
         "intraday_ann_vol_pct": round(id_std, 2),
         "dominant_session": dominant_session,
-        "brief_summary": (
-            f"{symbol} ({n}d to {valid[-1]['date']}): overnight {round(cum_on, 2):+.2f}% "
-            f"vs. intraday {round(cum_id, 2):+.2f}% (total {round(cum_tot, 2):+.2f}%)."
-        ),
+        "brief_summary": summary_text,
+        "brief_card": {
+            "title": f"{symbol} — Overnight vs. Intraday Split",
+            "status": "ok",
+            "metric_primary": f"ON {cum_on:+.2f}% / ID {cum_id:+.2f}%",
+            "metric_secondary": f"Tot {cum_tot:+.2f}%",
+            "summary": summary_text,
+        },
     }
