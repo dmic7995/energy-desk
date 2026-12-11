@@ -57,7 +57,7 @@
   }
 
   function showTab(tabId, subId) {
-    if (tabId === 'eia') tabId = 'workbench'; // old #eia links open the workbench tab
+    if (tabId === 'eia') tabId = 'inventories'; // old #eia links open the inventories tab
     $$('.ptab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tabId)));
     $$('.panel').forEach((p) => { p.hidden = p.id !== 'panel-' + tabId; });
     if (tabId === 'markets') {
@@ -2023,7 +2023,7 @@
     const hash = (location.hash || '').slice(1);
     if (hash) {
       const [t, s] = hash.split('?')[0].split('/'); // '?…' carries a shared workbench chart
-      if (['overview', 'markets', 'coverage', 'briefs', 'ops', 'workbench', 'eia'].includes(t)) showTab(t, s);
+      if (['overview', 'markets', 'coverage', 'briefs', 'ops', 'workbench', 'inventories', 'eia'].includes(t)) showTab(t, s);
     }
   }
 
