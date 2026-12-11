@@ -32,8 +32,6 @@ SERIES = {
     "DCOILWTICO": "WTI crude oil spot, Cushing ($/bbl, daily)",
     "DCOILBRENTEU": "Brent crude oil spot ($/bbl, daily)",
     "DHHNGSP": "Henry Hub natural gas spot ($/MMBtu, daily)",
-    "CCUSMA02COM618N": "Colombian pesos per US dollar (monthly average, OECD)",
-    "CCUSMA02ARM618N": "Argentine pesos per US dollar (monthly average, OECD)",
 }
 
 
