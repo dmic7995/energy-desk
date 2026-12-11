@@ -6,6 +6,7 @@
 (() => {
   'use strict';
   const HOST_ID = 'chart-workbench';
+  const INITIAL_HASH = location.hash || ''; // read before tab switching rewrites the address
   const STORE_KEY = 'energyDesk.workbench.recipes.v1';
   const COLORS = ['#9b1c1c', '#1f4e79', '#b7791f', '#2f6f4f', '#6b3fa0', '#4a5568', '#c05621', '#2c7a7b'];
   const EIA_URL = ['./data/eia/inventories_5y.json', '../data/eia/inventories_5y.json'];
@@ -427,11 +428,11 @@
   function exportRecipe() { download(slug() + '.json', new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' })); }
   function copyLink() {
     const code = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
-    const url = `${location.origin}${location.pathname}#eia?wb=${code}`;
+    const url = `${location.origin}${location.pathname}#workbench?wb=${code}`;
     (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => msg('Link copied: it reopens this exact chart.'), () => { window.prompt('Copy this link', url); });
   }
   function readLink() {
-    const m = /[?&]wb=([^&]+)/.exec(location.hash || '');
+    const m = /[?&]wb=([^&]+)/.exec(INITIAL_HASH);
     if (!m) return;
     try { Object.assign(S, JSON.parse(decodeURIComponent(escape(atob(m[1]))))); } catch (_) { /* ignore a broken link */ }
   }
@@ -466,7 +467,7 @@
   }
   // draw when the EIA tab is first shown (a hidden canvas has no size)
   function watch() {
-    const p = document.getElementById('panel-eia');
+    const p = document.getElementById('panel-workbench') || document.getElementById('panel-eia');
     if (!p) { init(); return; }
     if (!p.hidden) { init(); return; }
     const mo = new MutationObserver(() => { if (!p.hidden) { mo.disconnect(); init(); } });
