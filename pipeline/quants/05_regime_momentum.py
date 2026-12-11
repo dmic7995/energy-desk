@@ -38,6 +38,7 @@ def run_regime_momentum(
     symbol: str,
     mom_lookback: int = 63,
     vol_lookback: int = 20,
+    brief_context: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Compute regime-conditioned momentum metrics and brief bullets for one series."""
     filtered = [
