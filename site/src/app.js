@@ -771,6 +771,7 @@
     ind.value = [...ind.options].some((o) => o.value === prevInd) ? prevInd : '';
   }
 
+  const UC_MIN_PAYOUT = 65; // optional screen: current Seeking Alpha payment of at least $65
   function renderUndercovered() {
     const covM = deskStockMap();
     const wrap = $('#uc-table-wrap');
@@ -841,6 +842,7 @@
       const covF = $('#uc-cov').value;
       const hidePend = $('#uc-hide-pending').checked;
       const hideExcl = $('#uc-hide-excl').checked;
+      const minPay = $('#uc-min-pay') && $('#uc-min-pay').checked ? UC_MIN_PAYOUT : null;
       const q = ($('#uc-search').value || '').trim().toLowerCase();
 
       const filtered = displayRows.map((r) => {
@@ -856,6 +858,7 @@
         if (covF === 'covered' && !cov) return false;
         if (hidePend && r.pending) return false;
         if (hideExcl && isExcl && !cov) return false;
+        if (minPay != null && !(r.pay != null && r.pay >= minPay)) return false;
         if (q && !(r.ticker + ' ' + r.name + ' ' + r.industry + ' ' + r.sector).toLowerCase().includes(q)) return false;
         return true;
       });
@@ -876,7 +879,7 @@
 
       summary.textContent = ucLoading
         ? `Loading every sector from ${choice === 'all' ? 'all archived lists' : activeLabel}…`
-        : `Archive holds ${enriched.length} dated list(s) · Screening ${activeLabel}${scope.startsWith('sec:') ? ' · ' + scope.slice(4) + (indF ? ' › ' + indF : '') : ''}: ${filtered.length} of ${displayRows.length} stocks matched (ranked by Energy Desk priority cascade)${filtered.length > 400 ? ' · showing the first 400' : ''}.`;
+        : `Archive holds ${enriched.length} dated list(s) · Screening ${activeLabel}${scope.startsWith('sec:') ? ' · ' + scope.slice(4) + (indF ? ' › ' + indF : '') : ''}${minPay != null ? ' · payout ≥ $' + minPay : ''}: ${filtered.length} of ${displayRows.length} stocks matched (ranked by Energy Desk priority cascade)${filtered.length > 400 ? ' · showing the first 400' : ''}.`;
       wrap.hidden = false;
       clearBtn.hidden = !STATE.ucLocal.length;
       expBtn.hidden = false;
@@ -1145,7 +1148,7 @@
     });
   }
 
-  ['#uc-snap-select', '#uc-scope', '#uc-industry', '#uc-cov', '#uc-hide-pending', '#uc-hide-excl'].forEach((s) => {
+  ['#uc-snap-select', '#uc-scope', '#uc-industry', '#uc-cov', '#uc-hide-pending', '#uc-hide-excl', '#uc-min-pay'].forEach((s) => {
     if ($(s)) $(s).addEventListener('change', renderUndercovered);
   });
   $('#uc-search').addEventListener('input', renderUndercovered);
