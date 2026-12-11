@@ -1,0 +1,455 @@
+{
+  "symbol": "PARR",
+  "has_bars": true,
+  "daily_bar_brief_section": {
+    "heading": "Daily-Bar Quant Diagnostics (Volatility, Regime Momentum & Overnight Split)",
+    "sources": [
+      "Cont (2001), Volatility Clustering in Financial Markets",
+      "Daniel & Moskowitz (2016), Momentum Crashes",
+      "Cooper, Cliff & Gulen (2008), Return Differences Between Trading and Non-Trading Hours"
+    ],
+    "cards": [
+      {
+        "title": "PARR — Volatility Clustering",
+        "summary": "Volatility clustering (PARR, as of 2026-11-27): regime `normal_vol` (20d ann. vol 49.66%, 67.5th pct; 63d ann. vol 53.85%, 71.0th pct; EWMA vol 56.84%). Autocorrelation check (PARR): raw lag-1 0.1898 vs. |r| lag-1 0.3706, lag-5 0.3534, lag-10 0.1331 (r^2 lag-1 0.4374, clustering spread 0.1808; vol term structure: normal_or_flat)."
+      },
+      {
+        "title": "PARR — Regime Momentum",
+        "summary": "Regime momentum (PARR, as of 2026-11-27): `negative_or_choppy` (63d -22.74%, 20d -16.90%, 126d +8.48%; 20d vol 49.66%, 68th pct). Rebound vs. trend context (PARR): last 5 sessions -5.29% (sub-75th pct vol window, history 3578d/141d target)."
+      },
+      {
+        "title": "PARR — Overnight vs. Intraday Split",
+        "status": "ok",
+        "metric_primary": "ON +14.34% / ID -5.12%",
+        "metric_secondary": "Tot +8.48%",
+        "summary": "PARR [Energy / Tabula] (126d to 2026-11-27): overnight +14.34% vs. intraday -5.12% (total +8.48%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      }
+    ],
+    "bullets": [
+      "Volatility clustering (PARR, as of 2026-11-27): regime `normal_vol` (20d ann. vol 49.66%, 67.5th pct; 63d ann. vol 53.85%, 71.0th pct; EWMA vol 56.84%). Autocorrelation check (PARR): raw lag-1 0.1898 vs. |r| lag-1 0.3706, lag-5 0.3534, lag-10 0.1331 (r^2 lag-1 0.4374, clustering spread 0.1808; vol term structure: normal_or_flat).",
+      "Regime momentum (PARR, as of 2026-11-27): `negative_or_choppy` (63d -22.74%, 20d -16.90%, 126d +8.48%; 20d vol 49.66%, 68th pct). Rebound vs. trend context (PARR): last 5 sessions -5.29% (sub-75th pct vol window, history 3578d/141d target).",
+      "PARR [Energy / Tabula] (126d to 2026-11-27): overnight +14.34% vs. intraday -5.12% (total +8.48%). Comparable to stock-market close-to-open vs. open-to-close session split."
+    ]
+  },
+  "modules": {
+    "01_volatility_clustering": {
+      "quant": "volatility_clustering",
+      "section": "01_daily_bar_quants",
+      "paper": "Cont (2001), Volatility Clustering in Financial Markets",
+      "symbol": "PARR",
+      "status": "ok",
+      "as_of": "2026-11-27",
+      "bars_count": 3578,
+      "window": 20,
+      "med_window": 63,
+      "ewma_lambda": 0.94,
+      "regime": "normal_vol",
+      "term_structure": "normal_or_flat",
+      "annualized_vol_pct": 49.66,
+      "med_annualized_vol_pct": 53.85,
+      "ewma_annualized_vol_pct": 56.84,
+      "vol_percentile": 67.51,
+      "med_vol_percentile": 71.01,
+      "autocorr_raw_lag1": 0.1898,
+      "autocorr_abs_lag1": 0.3706,
+      "autocorr_abs_lag5": 0.3534,
+      "autocorr_abs_lag10": 0.1331,
+      "autocorr_sq_lag1": 0.4374,
+      "autocorr_sq_lag5": 0.4218,
+      "abs_minus_raw_lag1": 0.1808,
+      "brief_bullets": [
+        "Volatility clustering (PARR, as of 2026-11-27): regime `normal_vol` (20d ann. vol 49.66%, 67.5th pct; 63d ann. vol 53.85%, 71.0th pct; EWMA vol 56.84%).",
+        "Autocorrelation check (PARR): raw lag-1 0.1898 vs. |r| lag-1 0.3706, lag-5 0.3534, lag-10 0.1331 (r^2 lag-1 0.4374, clustering spread 0.1808; vol term structure: normal_or_flat)."
+      ],
+      "brief_summary": "Volatility clustering (PARR, as of 2026-11-27): regime `normal_vol` (20d ann. vol 49.66%, 67.5th pct; 63d ann. vol 53.85%, 71.0th pct; EWMA vol 56.84%). Autocorrelation check (PARR): raw lag-1 0.1898 vs. |r| lag-1 0.3706, lag-5 0.3534, lag-10 0.1331 (r^2 lag-1 0.4374, clustering spread 0.1808; vol term structure: normal_or_flat)."
+    },
+    "02_intraday_seasonality": {
+      "quant": "intraday_seasonality",
+      "paper": "Andersen & Bollerslev (1997), Intraday Periodicity and Volatility Dynamics",
+      "symbol": "PARR",
+      "status": "needs_intraday_data",
+      "reason": "Bars in dataset are daily only; 30m/60m intraday bars are required.",
+      "buckets": [],
+      "peak_vol_bucket": null,
+      "peak_volume_bucket": null,
+      "brief_summary": "PARR: needs intraday data (only daily bars available)."
+    },
+    "03_mean_reversion_halflife": {
+      "quant": "mean_reversion_halflife",
+      "paper": "Gatev, Goetzmann & Rouwenhorst (2006), Pairs Trading",
+      "symbol": "PARR",
+      "subsector": "energy",
+      "pair_symbol": "PSX",
+      "normalized_distance": 0.1881,
+      "overlap_obs": 252,
+      "adf_t_stat": -1.272,
+      "cointegrated": false,
+      "half_life_days": null,
+      "status": "not_cointegrated",
+      "brief_summary": "PARR / PSX (energy): failed Engle-Granger cointegration (t=-1.27); half-life omitted."
+    },
+    "04_factor_neutrality": {
+      "quant": "factor_neutrality",
+      "paper": "Fama & French (1993), Common Risk Factors in the Returns on Stocks and Bonds",
+      "symbol": "PARR",
+      "status": "missing_ff_factor_data",
+      "reason": "Fama-French MKT/SMB/HML factor series not present in repository; no self-regression performed.",
+      "factor_source": null,
+      "factor_as_of": null,
+      "brief_summary": "PARR: FF3 factor neutrality skipped (missing MKT/SMB/HML factor series)."
+    },
+    "05_regime_momentum": {
+      "quant": "regime_momentum",
+      "section": "01_daily_bar_quants",
+      "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
+      "symbol": "PARR",
+      "status": "ok",
+      "as_of": "2026-11-27",
+      "bars_count": 3578,
+      "mom_lookback_days": 63,
+      "vol_lookback_days": 20,
+      "momentum_pct": -22.74,
+      "momentum_20d_pct": -16.9,
+      "momentum_126d_pct": 8.48,
+      "recent_5d_pct": -5.29,
+      "ann_vol_pct": 49.66,
+      "vol_percentile": 67.5,
+      "regime": "negative_or_choppy",
+      "brief_bullets": [
+        "Regime momentum (PARR, as of 2026-11-27): `negative_or_choppy` (63d -22.74%, 20d -16.90%, 126d +8.48%; 20d vol 49.66%, 68th pct).",
+        "Rebound vs. trend context (PARR): last 5 sessions -5.29% (sub-75th pct vol window, history 3578d/141d target)."
+      ],
+      "brief_summary": "Regime momentum (PARR, as of 2026-11-27): `negative_or_choppy` (63d -22.74%, 20d -16.90%, 126d +8.48%; 20d vol 49.66%, 68th pct). Rebound vs. trend context (PARR): last 5 sessions -5.29% (sub-75th pct vol window, history 3578d/141d target)."
+    },
+    "06_overnight_effect": {
+      "quant": "overnight_effect",
+      "paper": "Cooper, Cliff & Gulen (2008), Return Differences Between Trading and Non-Trading Hours",
+      "symbol": "PARR",
+      "group": "Energy / Tabula",
+      "comparable_to_stock_close_to_open": true,
+      "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "status": "ok",
+      "as_of": "2026-11-27",
+      "sessions": 126,
+      "cum_overnight_pct": 14.34,
+      "cum_intraday_pct": -5.12,
+      "cum_close_to_close_pct": 8.48,
+      "overnight_ann_vol_pct": 26.59,
+      "intraday_ann_vol_pct": 55.05,
+      "dominant_session": "overnight_close_to_open",
+      "brief_summary": "PARR [Energy / Tabula] (126d to 2026-11-27): overnight +14.34% vs. intraday -5.12% (total +8.48%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_card": {
+        "title": "PARR — Overnight vs. Intraday Split",
+        "status": "ok",
+        "metric_primary": "ON +14.34% / ID -5.12%",
+        "metric_secondary": "Tot +8.48%",
+        "summary": "PARR [Energy / Tabula] (126d to 2026-11-27): overnight +14.34% vs. intraday -5.12% (total +8.48%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      }
+    },
+    "07_signal_decay": {
+      "quant": "signal_decay",
+      "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
+      "symbol": "PARR",
+      "as_of": "2026-11-27",
+      "signal_lookback_days": 20,
+      "decay_curve": [
+        {
+          "horizon_days": 1,
+          "signals": 1867,
+          "mean_fwd_return_pct": 0.137,
+          "win_rate_pct": 48.5
+        },
+        {
+          "horizon_days": 5,
+          "signals": 1867,
+          "mean_fwd_return_pct": 0.675,
+          "win_rate_pct": 51.3
+        },
+        {
+          "horizon_days": 20,
+          "signals": 1867,
+          "mean_fwd_return_pct": 2.114,
+          "win_rate_pct": 52.7
+        },
+        {
+          "horizon_days": 60,
+          "signals": 1836,
+          "mean_fwd_return_pct": 6.589,
+          "win_rate_pct": 61.8
+        }
+      ],
+      "peak_horizon_days": 60,
+      "brief_summary": "PARR: peak forward edge at 60d (+6.59%, win rate 61.8%)."
+    },
+    "08_transaction_cost_sensitivity": {
+      "quant": "transaction_cost_sensitivity",
+      "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
+      "symbol": "PARR",
+      "status": "ok",
+      "as_of": "2026-11-27",
+      "real_ohlc_bars": 3472,
+      "excluded_close_only_bars": 106,
+      "observations": 3451,
+      "position_switches": 344,
+      "gross_return_pct": 399.25,
+      "scenarios": [
+        {
+          "cost_bps": 0.0,
+          "net_return_pct": 399.25,
+          "drag_pct_pts": 0.0
+        },
+        {
+          "cost_bps": 10.0,
+          "net_return_pct": 253.77,
+          "drag_pct_pts": -145.47
+        },
+        {
+          "cost_bps": 25.0,
+          "net_return_pct": 110.89,
+          "drag_pct_pts": -288.36
+        },
+        {
+          "cost_bps": 50.0,
+          "net_return_pct": -11.11,
+          "drag_pct_pts": -410.36
+        },
+        {
+          "cost_bps": 100.0,
+          "net_return_pct": -84.31,
+          "drag_pct_pts": -483.56
+        }
+      ],
+      "brief_summary": "PARR (real OHLC n=3472, excl=106): gross +399.25%, 344 switches."
+    },
+    "09_cross_sectional_ic": {
+      "quant": "cross_sectional_ic",
+      "paper": "Cross-Sectional Return Prediction & Time-Varying IC Literature",
+      "universe_type": "energy_only",
+      "universe_size": 53,
+      "energy_tickers": [
+        "ALVOF",
+        "AMPY",
+        "ANNA",
+        "APA",
+        "AR",
+        "BDCO",
+        "BKV",
+        "CLB",
+        "CNX",
+        "CPK",
+        "CRC",
+        "EOG",
+        "EROK",
+        "ESOA",
+        "FRO",
+        "GEI:CA",
+        "HMH",
+        "HOS",
+        "INVX",
+        "JRNGF",
+        "KLXE",
+        "LBRT",
+        "LNG",
+        "MPLX",
+        "NBR",
+        "NC",
+        "NESR",
+        "NUCL",
+        "PARR",
+        "PBT",
+        "PCCYF",
+        "PNRG",
+        "PSX",
+        "REX",
+        "RGSI:CA",
+        "RRC",
+        "SGY:CA",
+        "SOIL:CA",
+        "TBN",
+        "TGS",
+        "TK",
+        "TTE",
+        "TTI",
+        "TVK:CA",
+        "TWMIF",
+        "VLERF",
+        "VLO",
+        "VTOL",
+        "WBI",
+        "WHK",
+        "WMB",
+        "XOM",
+        "XPRO"
+      ],
+      "months_evaluated": 23,
+      "monthly_ics": [
+        {
+          "month": "2024-12",
+          "date": "2024-12-31",
+          "n": 47,
+          "ic": 0.0496
+        },
+        {
+          "month": "2025-01",
+          "date": "2025-01-31",
+          "n": 47,
+          "ic": 0.0875
+        },
+        {
+          "month": "2025-02",
+          "date": "2025-02-28",
+          "n": 47,
+          "ic": -0.0281
+        },
+        {
+          "month": "2025-03",
+          "date": "2025-03-31",
+          "n": 47,
+          "ic": 0.284
+        },
+        {
+          "month": "2025-04",
+          "date": "2025-04-30",
+          "n": 47,
+          "ic": 0.0191
+        },
+        {
+          "month": "2025-05",
+          "date": "2025-05-30",
+          "n": 47,
+          "ic": -0.0189
+        },
+        {
+          "month": "2025-06",
+          "date": "2025-06-30",
+          "n": 47,
+          "ic": 0.0463
+        },
+        {
+          "month": "2025-07",
+          "date": "2025-07-31",
+          "n": 47,
+          "ic": 0.0161
+        },
+        {
+          "month": "2025-08",
+          "date": "2025-08-29",
+          "n": 47,
+          "ic": 0.059
+        },
+        {
+          "month": "2025-09",
+          "date": "2025-09-30",
+          "n": 47,
+          "ic": -0.1397
+        },
+        {
+          "month": "2025-10",
+          "date": "2025-10-31",
+          "n": 48,
+          "ic": -0.0644
+        },
+        {
+          "month": "2025-11",
+          "date": "2025-11-28",
+          "n": 49,
+          "ic": -0.1596
+        },
+        {
+          "month": "2025-12",
+          "date": "2025-12-31",
+          "n": 49,
+          "ic": 0.2404
+        },
+        {
+          "month": "2026-01",
+          "date": "2026-01-30",
+          "n": 49,
+          "ic": 0.0374
+        },
+        {
+          "month": "2026-02",
+          "date": "2026-02-27",
+          "n": 49,
+          "ic": -0.1316
+        },
+        {
+          "month": "2026-03",
+          "date": "2026-03-31",
+          "n": 50,
+          "ic": -0.2866
+        },
+        {
+          "month": "2026-04",
+          "date": "2026-04-30",
+          "n": 50,
+          "ic": 0.0704
+        },
+        {
+          "month": "2026-05",
+          "date": "2026-05-29",
+          "n": 51,
+          "ic": 0.0602
+        },
+        {
+          "month": "2026-06",
+          "date": "2026-06-30",
+          "n": 52,
+          "ic": -0.1553
+        },
+        {
+          "month": "2026-07",
+          "date": "2026-07-31",
+          "n": 53,
+          "ic": 0.1632
+        },
+        {
+          "month": "2026-08",
+          "date": "2026-08-31",
+          "n": 53,
+          "ic": -0.0286
+        },
+        {
+          "month": "2026-09",
+          "date": "2026-09-30",
+          "n": 53,
+          "ic": 0.1692
+        },
+        {
+          "month": "2026-10",
+          "date": "2026-10-30",
+          "n": 36,
+          "ic": -0.0803
+        }
+      ],
+      "mean_ic": 0.0091,
+      "std_ic": 0.1347,
+      "icir": 0.068,
+      "status": "ok",
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=53, 23m): mean +0.0091, std 0.1347, ICIR +0.07."
+    },
+    "10_triple_barrier_labels": {
+      "quant": "triple_barrier_labels",
+      "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
+      "symbol": "PARR",
+      "status": "ok",
+      "as_of": "2026-11-27",
+      "barrier_mode": "rolling_volatility",
+      "vol_window": 20,
+      "upper_vol_mult": 1.5,
+      "lower_vol_mult": 1.5,
+      "avg_upper_barrier_pct": 4.24,
+      "avg_lower_barrier_pct": 4.24,
+      "max_holding_days": 10,
+      "events_labeled": 3556,
+      "counts": {
+        "upper_hit": 1560,
+        "lower_hit": 1435,
+        "vertical_expiry": 561
+      },
+      "upper_hit_pct": 43.9,
+      "lower_hit_pct": 40.4,
+      "brief_summary": "PARR (vol-scaled avg +4.24%/-4.24%, 10d): upper 43.9%, lower 40.4%, expiry 561."
+    }
+  }
+}
