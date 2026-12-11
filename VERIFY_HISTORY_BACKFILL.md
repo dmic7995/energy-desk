@@ -107,11 +107,12 @@ Every replaced value is kept with its old figure under `corrections` in the tick
   - 2018Q1–2020Q4 now come from Apache Corporation's own 10-Qs (Q4 = 10-K year minus Q1–Q3): `apa_instance_fill.py --apache-era`.
   - 2021Q1 on come from APA Corporation (`apa:RevenuesAndOther`).
   - For example, 2018Q1 changed from 1,700M (contract revenue) to 1,742M.
-- **NC deflator.** NC is now confirmed on coal: `PCU21212121` (BLS `PCU2121--2121--`, coal mining), with commodity `WPU051` added as well.
-  - **Not yet applied.** The series is not in `macro_deflators.json`, and BLS's public API refused requests from this machine on 2026-12-10 (daily limit reached).
-  - `deflator_fit.py` now stops with a clear message instead of using another index. Until the series lands, NC's workbook keeps `WPU0561`.
-  - To finish, run `python pipeline/fincept_macro.py`, then `python pipeline/build_workbooks_sec.py NC` (without `--keep-deflator`).
-  - The BLS series IDs could not be checked against BLS today.
+- **NC deflator. Done 2026-12-11.** NC is confirmed on coal: `PCU21212121` (BLS `PCU2121--2121--`, coal mining).
+  - Both coal series (`PCU2121--2121--` and commodity `WPU051`) were fetched with the registered BLS key in GitHub Actions, 2017-01 to 2026-10, 118 months each.
+  - `pipeline/add_bls_series.py` added only those two entries to `macro_deflators.json`. No other series was refetched.
+  - The NC workbook was rebuilt (bot commit `59d2f1c`). The other deflator files and `_review.md` were md5-checked as unchanged.
+  - The fitter flags weak price pass-through, which fits NACCO's fee-based mining contracts: read NC's real series alongside the CPI basis.
+  - The one-shot workflow was removed after it ran.
 - **Still open.** EC has 2 values smaller than 1/200 of its median in `data/briefs/sec6k/_review_scale.json`. TK's rejected years are listed in `rejected_by_fy_check`.
 
 ## 5. Deflators
