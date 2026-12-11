@@ -10,11 +10,13 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install test deps
-        run: pip install pytest jsonschema openpyxl
+        run: pip install -r requirements.txt pytest jsonschema openpyxl
       - name: Run contract tests
         run: pytest pipeline/tests/
       - name: Secret scan (gitleaks)
