@@ -2,7 +2,8 @@
 
 Measures whether large price moves cluster over time via rolling realized
 volatility, absolute/squared return autocorrelation, and variance quantiles
-against Tabula Mercatuum daily bars (`data/bars/*.csv`).
+against Tabula Mercatuum daily bars (`data/bars/*.csv`), with brief-ready
+framing tailored for energy equities and commodities.
 """
 from __future__ import annotations
 
@@ -45,24 +46,36 @@ def run_volatility_clustering(
     symbol: str,
     window: int = 20,
     annualization_days: int = 252,
+    brief_context: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Compute volatility clustering diagnostics for a single series."""
+    """Compute volatility clustering diagnostics and brief payload for a single series."""
     closes = [float(b["close"]) for b in bars if b.get("close") is not None]
     dates = [str(b["date"]) for b in bars if b.get("close") is not None]
+    ctx = brief_context or {}
+    sub_group = ctx.get("group") or ctx.get("sector_group") or "Energy / Tabula"
+    catalyst_days = ctx.get("days_to_catalyst")
+
     if len(closes) < window + 10:
         return {
             "quant": "volatility_clustering",
+            "section_id": "vol_clustering_01",
+            "brief_section": "Technical & Regime Diagnostics",
             "paper": "Cont (2001), Volatility Clustering in Financial Markets",
             "symbol": symbol,
+            "group": sub_group,
             "status": "insufficient_history",
             "bars_count": len(closes),
+            "brief_card": {
+                "title": f"{symbol} — Volatility Clustering",
+                "status": "insufficient_history",
+                "summary": f"{symbol}: insufficient daily bars ({len(closes)}) for {window}d clustering window.",
+            },
         }
 
     rets = _log_returns(closes)
     abs_rets = [abs(r) for r in rets]
     sq_rets = [r * r for r in rets]
 
-    # Rolling annualized realized volatility across return window
     rolling_vol: List[Optional[float]] = []
     for i in range(len(rets)):
         if i + 1 < window:
@@ -96,10 +109,32 @@ def run_volatility_clustering(
     else:
         regime = "normal_vol"
 
+    catalyst_note = ""
+    if catalyst_days is not None:
+        try:
+            d_int = int(catalyst_days)
+            if d_int <= 14 and regime == "low_vol_compression":
+                catalyst_note = f" Coiled ahead of near-term catalyst ({d_int}d)."
+            elif regime == "high_vol_cluster":
+                catalyst_note = f" Active shock/expansion regime (catalyst in {d_int}d)."
+        except (TypeError, ValueError):
+            pass
+
+    vol_str = f"{round(cur_vol * 100.0, 2)}%" if cur_vol is not None else "n/a"
+    ac1_str = f"{round(ac1_abs, 4)}" if ac1_abs is not None else "n/a"
+    summary_text = (
+        f"{symbol} [{sub_group}] ({dates[-1]}): {regime} — realized vol {vol_str} "
+        f"({vol_pct}th pct over {len(valid_vols)} windows), |r| lag-1 autocorr {ac1_str}.{catalyst_note}"
+    )
+
     return {
         "quant": "volatility_clustering",
+        "section_id": "vol_clustering_01",
+        "brief_section": "Technical & Regime Diagnostics",
         "paper": "Cont (2001), Volatility Clustering in Financial Markets",
         "symbol": symbol,
+        "group": sub_group,
+        "status": "ok",
         "as_of": dates[-1] if dates else None,
         "bars_count": len(closes),
         "window": window,
@@ -112,10 +147,12 @@ def run_volatility_clustering(
         "autocorr_sq_lag1": round(ac1_sq, 4) if ac1_sq is not None else None,
         "autocorr_sq_lag5": round(ac5_sq, 4) if ac5_sq is not None else None,
         "abs_minus_raw_lag1": clustering_ratio,
-        "brief_summary": (
-            f"{symbol} ({dates[-1]}): {regime} (realized vol "
-            f"{round(cur_vol * 100.0, 2) if cur_vol is not None else 'n/a'}%, "
-            f"{vol_pct}th pct; |r| lag-1 autocorr "
-            f"{round(ac1_abs, 4) if ac1_abs is not None else 'n/a'})."
-        ),
+        "brief_summary": summary_text,
+        "brief_card": {
+            "title": f"{symbol} — Volatility Clustering ({regime})",
+            "status": "ok",
+            "metric_primary": f"{vol_str} ({vol_pct}th pct)",
+            "metric_secondary": f"|r| ac1={ac1_str}",
+            "summary": summary_text,
+        },
     }
