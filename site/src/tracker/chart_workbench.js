@@ -78,7 +78,7 @@
       for (const [k, s] of Object.entries(eia.series)) {
         if (!s.series || !s.series.length) continue;
         addSeries({ id: 'eia:' + k, label: s.label, group: 'EIA weekly inventories', unit: s.unit, source: 'EIA Open Data API v2', eia: s,
-          load: async () => s.series.map((o) => [o.period, o.value]) });
+          load: async () => (s.history && s.history.length ? s.history : s.series).map((o) => [o.period, o.value]) });
       }
     }
     for (const [f, label] of MARKET) {
@@ -445,7 +445,7 @@
     if (window.Chart && window.ChartZoom) window.Chart.register(window.ChartZoom);
     if (window.Chart && window['chartjs-plugin-annotation']) window.Chart.register(window['chartjs-plugin-annotation']);
     await buildCatalog();
-    S.start = addDays(iso(new Date()), -365 * 5); // default: the 5-year EIA window
+    S.start = addDays(iso(new Date()), -365 * 10); // default: the 10-year EIA history
     readLink();
     S.picks = S.picks.filter((p) => CAT.has(p.id));
     if (!S.picks.length && CAT.size) S.picks = [{ id: [...CAT.keys()][0], axis: 'y' }];
