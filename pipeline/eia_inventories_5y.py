@@ -27,6 +27,9 @@ READY_DIR = REPO_ROOT / "data" / "_ready" / "eia_inventories"
 
 # Each series is pinned to one U.S.-total EIA series ID, so no regional rows are mixed in.
 # The petroleum route was checked with the desk's key on 2026-12-11 (WCESTUS1 returned weekly U.S. data).
+HISTORY_YEARS = 10  # weekly history fetched and kept in "history"
+STATS_YEARS = 5     # window for the 5-year band, averages, percentiles and the "series" array
+
 EIA_SERIES = [
     {"id": "crude_commercial", "label": "US Commercial Crude Oil Stocks (ex-SPR)", "route": "petroleum/stoc/wstk/data/",
      "params": {"frequency": "weekly", "data[0]": "value", "facets[series][]": "WCESTUS1"}, "unit_fallback": "thousand barrels"},
@@ -134,7 +137,14 @@ def _fetch_series(api_key: str, spec: Dict[str, Any], start_date: str, end_date:
         if obs["period"] in by_period and by_period[obs["period"]] != obs["value"]:
             raise ValueError(f"{spec['id']}: more than one value for {obs['period']}; the series filter is not specific enough")
         by_period[obs["period"]] = obs["value"]
-    deduped = [{"period": p, "value": by_period[p]} for p in sorted(by_period.keys())]
+    history = [{"period": p, "value": by_period[p]} for p in sorted(by_period.keys())]
+    # Statistics and the seasonal band use the latest 5 years; the full 10-year history is kept
+    # separately ("history") for longer research charts.
+    if history:
+        cutoff = (datetime.fromisoformat(history[-1]["period"]) - timedelta(days=365 * STATS_YEARS + 7)).date().isoformat()
+        deduped = [x for x in history if x["period"] > cutoff]
+    else:
+        deduped = []
 
     latest = deduped[-1] if deduped else None
     prev = deduped[-2] if len(deduped) >= 2 else None
@@ -191,6 +201,8 @@ def _fetch_series(api_key: str, spec: Dict[str, Any], start_date: str, end_date:
         "route": spec["route"],
         "unit": unit_detected or spec["unit_fallback"],
         "observations_count": len(deduped),
+        "history_count": len(history),
+        "history_start": history[0]["period"] if history else None,
         "latest_period": latest["period"] if latest else None,
         "latest_value": cur_val,
         "wow_delta": wow_delta,
@@ -205,6 +217,7 @@ def _fetch_series(api_key: str, spec: Dict[str, Any], start_date: str, end_date:
         "yoy_pct": yoy_pct,
         "seasonal_bands": seasonal_bands,
         "series": enriched_series,
+        "history": history,
     }
 
 
@@ -216,7 +229,7 @@ def main() -> int:
 
     now_utc = datetime.now(timezone.utc)
     end_dt = now_utc.date()
-    start_dt = end_dt - timedelta(days=365 * 5 + 14)
+    start_dt = end_dt - timedelta(days=365 * HISTORY_YEARS + 14)
     start_str = start_dt.isoformat()
     end_str = end_dt.isoformat()
 
@@ -255,9 +268,10 @@ def main() -> int:
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     output_doc = {
         "generated_at": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "window_start": start_str,
+        "window_start": (end_dt - timedelta(days=365 * STATS_YEARS + 14)).isoformat(),
+        "history_start": start_str,
         "window_end": end_str,
-        "methodology": "Saxo/Kemp-style 5-year seasonal range/mean banding, weekly build/draw, and surplus/deficit analytics",
+        "methodology": "Saxo/Kemp-style 5-year seasonal range/mean banding, weekly build/draw, and surplus/deficit analytics over the latest 5 years; 10 years of weekly history in each series' \"history\"",
         "source": "U.S. Energy Information Administration (EIA) Open Data API v2",
         "series": series_map,
         "errors": errors,
