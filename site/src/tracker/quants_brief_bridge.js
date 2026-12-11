@@ -1,4 +1,4 @@
-/* Attach Tabula quant summaries into website brief views and Breve handoff. */
+/* Attach Tabula quant summaries—prioritizing Section 01 daily-bar quants—into brief views. */
 (() => {
   async function loadQuants() {
     const paths = ['./data/briefs/quants.json', '../exports/breve/quants.json', '../data/briefs/quants.json'];
@@ -11,46 +11,51 @@
     return null;
   }
 
-  function renderQuantPanel(quantData) {
+  function renderSection01(quantData) {
     if (!quantData || !Array.isArray(quantData.tickers)) return;
     const target = document.getElementById('quant-brief-output') || document.querySelector('#briefs .ct-card, .ct-card');
     if (!target) return;
 
-    let box = document.getElementById('tabula-quants-panel');
+    let box = document.getElementById('tabula-section-01-panel');
     if (!box) {
       box = document.createElement('section');
-      box.id = 'tabula-quants-panel';
+      box.id = 'tabula-section-01-panel';
       box.className = 'ct-card';
       target.appendChild(box);
     }
 
-    const ic = quantData.cross_sectional_ic || {};
-    const rowsHtml = quantData.tickers.slice(0, 25).map((t) => (
-      `<tr>
-        <td>${t.symbol}</td>
-        <td>${t.vol_regime || '—'}</td>
-        <td>${t.half_life_days ?? '—'}</td>
-        <td>${t.neutrality || '—'}</td>
-        <td>${t.momentum_regime || '—'}</td>
-        <td>${t.overnight_pct != null ? t.overnight_pct + '%' : '—'} / ${t.intraday_pct != null ? t.intraday_pct + '%' : '—'}</td>
-        <td>${t.upper_barrier_pct != null ? t.upper_barrier_pct + '%' : '—'}</td>
-      </tr>`
-    )).join('');
+    const rowsHtml = quantData.tickers.slice(0, 25).map((t) => {
+      const s01 = t.section_01 || {};
+      const mom63 = s01.momentum_63d_pct != null ? `${Number(s01.momentum_63d_pct) >= 0 ? '+' : ''}${s01.momentum_63d_pct}%` : '—';
+      const sess = (s01.overnight_pct != null && s01.intraday_pct != null)
+        ? `${Number(s01.overnight_pct) >= 0 ? '+' : ''}${s01.overnight_pct}% / ${Number(s01.intraday_pct) >= 0 ? '+' : ''}${s01.intraday_pct}%`
+        : '—';
+      const bullets = Array.isArray(s01.bullets) ? s01.bullets : [];
+      return `
+        <tr>
+          <td><b>${t.symbol}</b></td>
+          <td>${s01.as_of || '—'}</td>
+          <td>${s01.vol_regime || '—'} (${s01.annualized_vol_pct ?? '—'}%)</td>
+          <td>${s01.momentum_regime || '—'} (${mom63})</td>
+          <td>${sess}</td>
+          <td>${bullets.map((b) => `<div>• ${b}</div>`).join('') || '—'}</td>
+        </tr>
+      `;
+    }).join('');
 
     box.innerHTML = `
-      <h2>Tabula Quant Briefs (10 Modules)</h2>
-      <p class="ct-note">Cross-sectional IC (${ic.signal || 'mom_20d'} → ${ic.forward_horizon_days ?? 5}d across ${ic.universe_size ?? 0} symbols): <b>${ic.spearman_ic ?? '—'}</b></p>
+      <h2>Section 1 · Daily-Bar Quant Briefs (Vol Clustering, Regime Momentum, Overnight Effect)</h2>
+      <p class="ct-note">Computed from Tabula daily OHLC bars (<code>data/bars/*.csv</code>) for brief insertion; descriptive analytics only, never buy/sell advice.</p>
       <div class="ct-scroll">
         <table>
           <thead>
             <tr>
               <th>Symbol</th>
-              <th>Vol Cluster</th>
-              <th>Half-Life (d)</th>
-              <th>Factor Check</th>
-              <th>Regime Mom</th>
+              <th>As Of</th>
+              <th>Vol Clustering</th>
+              <th>Regime Momentum</th>
               <th>Overnight / Intraday</th>
-              <th>Triple-Barrier Upper</th>
+              <th>Brief Lines</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -61,6 +66,6 @@
 
   window.addEventListener('DOMContentLoaded', async () => {
     const q = await loadQuants();
-    if (q) renderQuantPanel(q);
+    if (q) renderSection01(q);
   });
 })();
