@@ -43,7 +43,7 @@ BROWSER_HEADERS = {
 }
 
 SEC_HEADERS = {
-    "User-Agent": "EnergyDeskResearch/1.0 (contact@energydesk.local)",
+    "User-Agent": os.environ.get("SEC_USER_AGENT", "").strip() or "EnergyDeskResearch/1.0 (set SEC_USER_AGENT)",
     "Accept": "application/json",
 }
 

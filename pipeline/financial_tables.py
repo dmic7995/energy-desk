@@ -27,7 +27,7 @@ ROWS: Dict[str, List[re.Pattern]] = {
         r"^(net )?revenues?( from contracts with customers)?$",
         r"^(operating |voyage |total voyage |contract drilling )?revenues?,? net$",
         r"^(net )?sales( revenues?)?$", r"^total (voyage|charter|shipping) revenues?",
-        r"^(voyage|time charter|total|vessel|total vessel|charter|contract|service) revenues?$", r"^revenues?$", r"^sales and other operating revenues?",
+        r"^(voyage|time charter|total|vessel|total vessel|charter|contract|service|shipping) revenues?$", r"^revenues?$", r"^sales and other operating revenues?",
     ]],
     "net_income": [re.compile(p, re.I) for p in [
         r"^net (income|profit|earnings|loss|income \(loss\)|\(loss\) income)( for the (period|quarter))?( attributable to (the )?(company|parent|shareholders|stockholders|owners|equity holders|common|[a-z ]+ ltd|[a-z ]+ inc))?$",
@@ -47,11 +47,15 @@ ROWS: Dict[str, List[re.Pattern]] = {
         r"^net cash (provided by|from|generated (by|from)|used in|\(used in\) provided by|provided by \(used in\)) operating activities",
         r"^cash (flows? )?(provided by|from|generated (by|from)) operat",
         r"^net cash (flows? )?from operating activities", r"^cash flow from operations$", r"^cash flows? from operating activities$",
+        r"^net cash (inflow|outflow|inflow \(outflow\)|\(outflow\) inflow) (from|used in|from \(used in\)) operating activities",
+        r"^net operating cash flows?$", r"^net cash flows? (provided by|from|used in) operating activities",
     ]],
     "capex": [re.compile(p, re.I) for p in [
         r"^(purchases?|acquisitions?|additions?|investments?|payments?)( for| of| to| in) (vessels|newbuildings?|property|plant|ppe|fixed assets|drilling rigs|rigs|oil and gas properties|equipment|capital assets)",
         r"^capital expenditures?( \(.*\))?$", r"^(additions to|investments? in) (property|vessels|fixed)",
         r"^(organic )?capex$", r"^purchase of (property|vessels)",
+        r"^intangible assets and property, plant and equipment additions",
+        r"^expenditures? for (vessels|property|equipment)",
     ]],
 }
 

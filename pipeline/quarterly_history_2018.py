@@ -22,6 +22,7 @@ import argparse
 import datetime as dt
 import json
 import math
+import os
 import re
 import sys
 import time
@@ -32,7 +33,12 @@ from typing import Any, Dict, List, Optional, Tuple
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-SEC_HEADERS = {"User-Agent": "MTResearchGroup contact@mtresearch.io", "Accept": "application/json"}
+SEC_HEADERS = {
+    # SEC asks for a descriptive User-Agent with a contact; it comes from the SEC_USER_AGENT
+    # environment variable (a GitHub secret in Actions) and is never written into the repo.
+    "User-Agent": os.environ.get("SEC_USER_AGENT", "").strip() or "energy-desk research (set SEC_USER_AGENT)",
+    "Accept": "application/json",
+}
 WEB_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
                   "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",

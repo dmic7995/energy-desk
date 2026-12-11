@@ -1,0 +1,23 @@
+{
+  "checked_on": "2026-12-10",
+  "rule": "6-K value smaller than 1/200 of the field median for the ticker: the unit line (thousands) was most likely missed. Not changed; listed for review.",
+  "items": [
+    {
+      "ticker": "EC",
+      "qkey": "2025Q4",
+      "field": "revenue",
+      "value": 28819000.0,
+      "field_median": 29669000000000.0,
+      "source": "https://www.sec.gov/Archives/edgar/data/1444406/000129281426000670/ex99-1.htm"
+    },
+    {
+      "ticker": "EC",
+      "qkey": "2018Q4",
+      "field": "operating_cash_flow",
+      "value": 4524000000.0,
+      "field_median": 6122000000000.0,
+      "source": "https://www.sec.gov/Archives/edgar/data/1444406/000129281420000522/exhibit99_1.htm"
+    }
+  ],
+  "status": "Resolved 2026-12-10 for DHT: revenue re-read by pipeline/dht_revenue_fill.py from the USD-in-thousands table; old values in DHT.json corrections. EC items remain open."
+}

@@ -1,0 +1,64 @@
+{
+  "ticker": "EC",
+  "checked_on": "2026-12-11",
+  "rule": "Flagged by pipeline/anomaly_scan.py; explanations by pipeline/anomaly_explain.py",
+  "notes": [
+    {
+      "qkey": "2021Q4",
+      "field": "eps_diluted",
+      "status": "explained",
+      "bases": [
+        "adjusted",
+        "nominal"
+      ],
+      "text": "EPS is in Colombian pesos per share; values in the hundreds are COP, not dollars.",
+      "source": "Ecopetrol filings (6-K/20-F) report in COP"
+    },
+    {
+      "qkey": "2022Q4",
+      "field": "eps_diluted",
+      "status": "explained",
+      "bases": [
+        "adjusted",
+        "nominal"
+      ],
+      "text": "EPS is in Colombian pesos per share; values in the hundreds are COP, not dollars.",
+      "source": "Ecopetrol filings (6-K/20-F) report in COP"
+    },
+    {
+      "qkey": "2023Q3",
+      "field": "eps_diluted",
+      "status": "explained",
+      "bases": [
+        "adjusted",
+        "nominal"
+      ],
+      "text": "EPS is in Colombian pesos per share; values in the hundreds are COP, not dollars.",
+      "source": "Ecopetrol filings (6-K/20-F) report in COP"
+    },
+    {
+      "qkey": "2023Q4",
+      "field": "eps_diluted",
+      "status": "explained",
+      "bases": [
+        "adjusted"
+      ],
+      "text": "EPS is in Colombian pesos per share; values in the hundreds are COP, not dollars.",
+      "source": "Ecopetrol filings (6-K/20-F) report in COP"
+    },
+    {
+      "qkey": "2025Q4",
+      "field": "revenue",
+      "status": "corrected",
+      "text": "Corrected from 28.8M to 28,819,000.0M: stored figure was the billion-COP number scaled as thousands.",
+      "source": "6-K EX-99.1 Appendix Table 1 (Ecopetrol Group), Total sales 4Q 2025 (billion COP): https://www.sec.gov/Archives/edgar/data/1444406/000129281426000670/ex99-1.htm"
+    },
+    {
+      "qkey": "2026Q1",
+      "field": "revenue",
+      "status": "corrected",
+      "text": "Corrected from 903,400.0M to 28,625,000.0M: stored figure was not the total-revenue line.",
+      "source": "6-K EX-99.1 Table 1, Total revenue (billion COP): https://www.sec.gov/Archives/edgar/data/1444406/000129281426003010/ex99-1.htm"
+    }
+  ]
+}

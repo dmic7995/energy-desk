@@ -37,7 +37,7 @@
   "ppi_caveat": "Fixed-wing/jet charter pricing inside NAICS 481211 can diverge slightly from heavy offshore helicopter lease rates (S-92/AW189) and UK/Norwegian FX.",
   "dominant_cost_hint": "aircraft leases, rotorcraft maintenance/power-by-the-hour, pilot labor & aviation fuel",
   "primary_commodity": "BRENT",
-  "compiled_date": "2026-12-06",
+  "compiled_date": "2026-12-11",
   "price": 40.88,
   "price_date": "2026-12-04",
   "currency": "USD",
@@ -260,6 +260,83 @@
       "net_debt": 429449000.0,
       "equity": 1036484000.0,
       "shares": 28920000.0
+    }
+  ],
+  "anomaly_notes": [
+    {
+      "qkey": "2019Q2",
+      "field": "eps_diluted",
+      "status": "explained",
+      "bases": [
+        "adjusted"
+      ],
+      "text": "Net income for the quarter was $-169.2M and includes reorganization items $76.4M (us-gaap:ReorganizationItems).",
+      "source": "SEC XBRL company facts, accession 0001525221-20-000066"
+    },
+    {
+      "qkey": "2019Q2",
+      "field": "revenue",
+      "status": "explained",
+      "bases": [
+        "adjusted",
+        "nominal"
+      ],
+      "text": "Entity change, not a business swing. VTOL is the legal successor of Era Group (CIK 1525221), but Old Bristow was the accounting acquirer in the June 2020 merger. Quarters filed before the merger show Era alone (about $51-60M a quarter), while later filings restate 2019Q2-Q3 as Old Bristow ($333.2M and $318.2M). No single filing gives Old Bristow figures for 2019Q4-2020Q1 on the same basis (Old Bristow's December 2019 quarter is split by its fresh-start date), so those two quarters remain Era-only and the series breaks here. Context: WTI averaged $59.91 in 2019Q2 against $67.91 a year earlier.",
+      "source": "SEC XBRL Revenues, CIK 1525221: Era 10-K filed 2020-03-06; Bristow Group 10-Qs filed 2020-08-07 and 2020-11-05; WTI daily closes, data/bars/WTI.csv"
+    },
+    {
+      "qkey": "2019Q3",
+      "field": "eps_diluted",
+      "status": "explained",
+      "bases": [
+        "adjusted"
+      ],
+      "text": "Net income for the quarter was $-163.0M and includes reorganization items $93.9M (us-gaap:ReorganizationItems); asset impairment charges $62.1M (us-gaap:AssetImpairmentCharges).",
+      "source": "SEC XBRL company facts, accession 0001525221-20-000079"
+    },
+    {
+      "qkey": "2019Q3",
+      "field": "revenue",
+      "status": "explained",
+      "bases": [
+        "adjusted",
+        "nominal"
+      ],
+      "text": "Entity change, not a business swing. VTOL is the legal successor of Era Group (CIK 1525221), but Old Bristow was the accounting acquirer in the June 2020 merger. Quarters filed before the merger show Era alone (about $51-60M a quarter), while later filings restate 2019Q2-Q3 as Old Bristow ($333.2M and $318.2M). No single filing gives Old Bristow figures for 2019Q4-2020Q1 on the same basis (Old Bristow's December 2019 quarter is split by its fresh-start date), so those two quarters remain Era-only and the series breaks here. Context: WTI averaged $56.44 in 2019Q3 against $69.43 a year earlier.",
+      "source": "SEC XBRL Revenues, CIK 1525221: Era 10-K filed 2020-03-06; Bristow Group 10-Qs filed 2020-08-07 and 2020-11-05; WTI daily closes, data/bars/WTI.csv"
+    },
+    {
+      "qkey": "2019Q4",
+      "field": "revenue",
+      "status": "explained",
+      "bases": [
+        "adjusted",
+        "nominal"
+      ],
+      "text": "Entity change, not a business swing. VTOL is the legal successor of Era Group (CIK 1525221), but Old Bristow was the accounting acquirer in the June 2020 merger. Quarters filed before the merger show Era alone (about $51-60M a quarter), while later filings restate 2019Q2-Q3 as Old Bristow ($333.2M and $318.2M). No single filing gives Old Bristow figures for 2019Q4-2020Q1 on the same basis (Old Bristow's December 2019 quarter is split by its fresh-start date), so those two quarters remain Era-only and the series breaks here. Context: WTI averaged $56.87 in 2019Q4 against $59.44 a year earlier.",
+      "source": "SEC XBRL Revenues, CIK 1525221: Era 10-K filed 2020-03-06; Bristow Group 10-Qs filed 2020-08-07 and 2020-11-05; WTI daily closes, data/bars/WTI.csv"
+    },
+    {
+      "qkey": "2020Q1",
+      "field": "revenue",
+      "status": "explained",
+      "bases": [
+        "adjusted",
+        "nominal"
+      ],
+      "text": "Entity change, not a business swing. VTOL is the legal successor of Era Group (CIK 1525221), but Old Bristow was the accounting acquirer in the June 2020 merger. Quarters filed before the merger show Era alone (about $51-60M a quarter), while later filings restate 2019Q2-Q3 as Old Bristow ($333.2M and $318.2M). No single filing gives Old Bristow figures for 2019Q4-2020Q1 on the same basis (Old Bristow's December 2019 quarter is split by its fresh-start date), so those two quarters remain Era-only and the series breaks here. Context: WTI averaged $45.78 in 2020Q1 against $54.90 a year earlier.",
+      "source": "SEC XBRL Revenues, CIK 1525221: Era 10-K filed 2020-03-06; Bristow Group 10-Qs filed 2020-08-07 and 2020-11-05; WTI daily closes, data/bars/WTI.csv"
+    },
+    {
+      "qkey": "2020Q2",
+      "field": "eps_diluted",
+      "status": "explained",
+      "bases": [
+        "adjusted",
+        "nominal"
+      ],
+      "text": "Net income for the quarter was $71.5M and includes bargain purchase gain $75.4M (us-gaap:BusinessCombinationBargainPurchaseGainRecognizedAmount).",
+      "source": "SEC XBRL company facts, accession 0001525221-21-000037"
     }
   ],
   "income_and_capital_fy": [

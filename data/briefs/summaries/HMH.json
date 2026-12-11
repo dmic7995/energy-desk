@@ -25,16 +25,16 @@
     "n_ocf_quarters": 20,
     "n_fcf_quarters": 20,
     "sources": [
+      "Fincept/Yahoo [F]",
       "SEC EDGAR XBRL (0002021880)",
-      "StockAnalysis (stocks/hmh)",
-      "Fincept/Yahoo [F]"
+      "StockAnalysis (stocks/hmh)"
     ],
     "coverage_note": "Post-2018 IPO / SEC reporting start (2021Q4\u20132026Q3, 20 quarters available from earliest SEC filing)."
   },
   "ppi_caveat": "NAICS 213111 weights US land rig day-rates heavily; international JV rigs (e.g., SANAD in Saudi Arabia) and offshore subsea drilling equipment aftermarket cycles can lag US land cycles.",
   "dominant_cost_hint": "rig crew labor, maintenance, mobilization & steel/equipment fabrication",
   "primary_commodity": "WTI",
-  "compiled_date": "2026-12-06",
+  "compiled_date": "2026-12-11",
   "price": 12.74,
   "price_date": "2026-12-04",
   "currency": "USD",
@@ -256,6 +256,41 @@
       "net_debt": 283169000.0,
       "equity": 684944000.0,
       "shares": 10520000.0
+    }
+  ],
+  "anomaly_notes": [
+    {
+      "qkey": "2025Q1",
+      "field": "eps_diluted",
+      "status": "explained",
+      "bases": [
+        "adjusted",
+        "nominal"
+      ],
+      "text": "Per-share figures for these quarters are on the pre-IPO capitalization of 200 shares (weighted diluted shares reported as 200), so EPS in the tens of thousands of dollars is the arithmetic of a tiny share count, not earnings power. Quarters after the share reorganization use about 69.4 million shares.",
+      "source": "HMH Holding 10-Qs filed 2026-05-06 and 2026-08-05 (CIK 2021880), WeightedAverageNumberOfDilutedSharesOutstanding"
+    },
+    {
+      "qkey": "2025Q2",
+      "field": "eps_diluted",
+      "status": "explained",
+      "bases": [
+        "adjusted",
+        "nominal"
+      ],
+      "text": "Per-share figures for these quarters are on the pre-IPO capitalization of 200 shares (weighted diluted shares reported as 200), so EPS in the tens of thousands of dollars is the arithmetic of a tiny share count, not earnings power. Quarters after the share reorganization use about 69.4 million shares.",
+      "source": "HMH Holding 10-Qs filed 2026-05-06 and 2026-08-05 (CIK 2021880), WeightedAverageNumberOfDilutedSharesOutstanding"
+    },
+    {
+      "qkey": "2026Q1",
+      "field": "eps_diluted",
+      "status": "explained",
+      "bases": [
+        "adjusted",
+        "nominal"
+      ],
+      "text": "Per-share figures for these quarters are on the pre-IPO capitalization of 200 shares (weighted diluted shares reported as 200), so EPS in the tens of thousands of dollars is the arithmetic of a tiny share count, not earnings power. Quarters after the share reorganization use about 69.4 million shares.",
+      "source": "HMH Holding 10-Qs filed 2026-05-06 and 2026-08-05 (CIK 2021880), WeightedAverageNumberOfDilutedSharesOutstanding"
     }
   ],
   "income_and_capital_fy": [

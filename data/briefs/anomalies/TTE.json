@@ -1,0 +1,31 @@
+{
+  "ticker": "TTE",
+  "checked_on": "2026-12-11",
+  "rule": "Flagged by pipeline/anomaly_scan.py; explanations by pipeline/anomaly_explain.py",
+  "notes": [
+    {
+      "qkey": "2020Q2",
+      "field": "eps_diluted",
+      "status": "matches filing",
+      "bases": [
+        "adjusted"
+      ],
+      "text": "EPS matches the filing; no single one-off item is tagged in XBRL for this quarter.",
+      "source": "SEC XBRL company facts"
+    },
+    {
+      "qkey": "2026Q2",
+      "field": "revenue",
+      "status": "corrected",
+      "text": "Corrected from 61,771,000.0M to 61,771.0M: 6-K table in millions was scaled twice.",
+      "source": "6-K EX-99.9 income statement, Sales (M$): https://www.sec.gov/Archives/edgar/data/879764/000110465926120831/tm2628570d1_ex99-9.htm"
+    },
+    {
+      "qkey": "2026Q3",
+      "field": "revenue",
+      "status": "corrected",
+      "text": "Corrected from 66,819,000.0M to 66,819.0M: 6-K table in millions was scaled twice.",
+      "source": "6-K EX-99.9 income statement, Sales (M$): https://www.sec.gov/Archives/edgar/data/879764/000110465926120831/tm2628570d1_ex99-9.htm"
+    }
+  ]
+}

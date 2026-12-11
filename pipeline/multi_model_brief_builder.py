@@ -224,6 +224,7 @@ def build_prompt(part: str, tickers: List[str]) -> str:
             + f"\nTask (Part B — Quarterly Financials: Sankey Money Flow + Inflation-Adjusted vs. Nominal Quarterly Context) for tickers: {tk_list} (file stems: {safe_list}).\n"
             "For EACH ticker:\n"
             "1. Read data/briefs/summaries/<SAFE_TK>.json — use `quarterly_financials` (QUARTERLY basis, NOT yearly!) and `dual_deflator`.\n"
+            "   If `anomaly_notes` lists a quarter you mention, give its explanation in one sentence (corrected values: say so); never call such a quarter a trend.\n"
             "2. Write TWO files per ticker (plain prose paragraphs, NO markdown headings, illustrative prose interpreting the embedded quarterly SVG charts — raw multi-quarter schedules live in the accompanying `<SAFE_TK>_PPI_Reconciliation.xlsx` workbook):\n"
             "   a) data/briefs/parts/<SAFE_TK>_partB_p1.md (~135–175 words — Latest Quarterly Earnings & Where Every Dollar Went):\n"
             "      Walk through the latest quarterly earnings release (`quarterly_financials[0]` vs. prior quarters) and interpret the quarterly Sankey revenue waterfall shown above: trace where every dollar of quarterly revenue went (dominant cost line % of revenue, D&A, interest, tax, net income/margin) plus quarterly OCF, CapEx, FCF, and equity returns strictly separated from debt paydown.\n"

@@ -1,0 +1,48 @@
+{
+  "ticker": "TTI",
+  "checked_on": "2026-12-11",
+  "rule": "Flagged by pipeline/anomaly_scan.py; explanations by pipeline/anomaly_explain.py",
+  "notes": [
+    {
+      "qkey": "2018Q1",
+      "field": "revenue",
+      "status": "corrected",
+      "text": "Corrected from 0.0M to 199.4M: stored 0 came from an unused us-gaap:Revenues tag.",
+      "source": "SEC XBRL RevenueFromContractWithCustomerIncludingAssessedTax, 10-Q 0000844965-18-000007"
+    },
+    {
+      "qkey": "2018Q2",
+      "field": "revenue",
+      "status": "corrected",
+      "text": "Corrected from 0.0M to 260.1M: stored 0 came from an unused us-gaap:Revenues tag.",
+      "source": "SEC XBRL RevenueFromContractWithCustomerIncludingAssessedTax, 10-Q 0000844965-18-000012"
+    },
+    {
+      "qkey": "2019Q4",
+      "field": "eps_diluted",
+      "status": "explained",
+      "bases": [
+        "adjusted"
+      ],
+      "text": "Net income for the quarter was $-113.8M and includes impairment of long-lived assets $88.7M (us-gaap:ImpairmentOfLongLivedAssetsHeldForUse).",
+      "source": "SEC XBRL company facts, accession 0000844965-22-000007"
+    },
+    {
+      "qkey": "2019Q4",
+      "field": "revenue",
+      "status": "corrected",
+      "text": "Corrected from -217.2M to 259.5M: year and nine months taken from the same (pre-restatement) vintage.",
+      "source": "SEC XBRL RevenueFromContractWithCustomerIncludingAssessedTax: 10-K 0000844965-20-000002 year minus 10-Q 0000844965-19-000015 nine months"
+    },
+    {
+      "qkey": "2021Q1",
+      "field": "eps_diluted",
+      "status": "explained",
+      "bases": [
+        "adjusted"
+      ],
+      "text": "Net income for the quarter was $108.7M and includes discontinued operations $121.0M (us-gaap:IncomeLossFromDiscontinuedOperationsNetOfTax).",
+      "source": "SEC XBRL company facts, accession 0000844965-22-000019"
+    }
+  ]
+}

@@ -35,3 +35,13 @@ def test_rows():
     assert ft.classify_row("Net cash provided by operating activities")[0] == "operating_cash_flow"
     assert ft.classify_row("Adjusted diluted earnings per share") is None
     assert ft.classify_row("Additions to newbuildings, vessels and equipment")[0] == "capex"
+
+
+def test_rows_6k_cash_flow_labels():
+    from financial_tables import classify_row
+    assert classify_row("Net cash inflow from operating activities")[0] == "operating_cash_flow"
+    assert classify_row("Net operating cash flow")[0] == "operating_cash_flow"
+    assert classify_row("Acquisition of vessels and payments for vessels under construction")[0] == "capex"
+    assert classify_row("Intangible assets and property, plant and equipment additions")[0] == "capex"
+    assert classify_row("Shipping revenues")[0] == "revenue"
+    assert classify_row("Adjusted net cash from operating activities") is None

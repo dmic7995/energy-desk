@@ -73,7 +73,8 @@ KEYWORDS = [  # added to the pool when the business description says so
     (r"ethanol|renewable fuel", "ethanol"), (r"helicopter|aviation", "aviation"), (r"royalt|mineral", "crude"),
     (r"\bgas (producer|production)|dry gas|appalachia|haynesville|marcellus", "gas"), (r"\boil (producer|production)|permian|crude", "crude"),
 ]
-CONFIRMED = {"FRO": "PCU483111483111", "HLX": "PCU213112213112", "HOS": "PCU213112213112", "NESR": "PCU213112213112"}
+CONFIRMED = {"FRO": "PCU483111483111", "HLX": "PCU213112213112", "HOS": "PCU213112213112", "NESR": "PCU213112213112",
+             "NC": "PCU21212121"}  # NC: coal mining is its own output (confirmed 2026-12-10)
 
 
 def monthly(series: Dict[str, Any]) -> Dict[str, float]:
@@ -130,7 +131,8 @@ def fit(tk: str, sic: str = "", text: str = "", industry_default: Optional[str] 
     if industry_default and industry_default not in pool and not industry_default.startswith("WPUIP"):
         pool.append(industry_default)
     pool = [s for s in pool if s in macro]
-    qs = {s: quarterly(monthly(macro[s])) for s in set(pool + ["CPIAUCSL"] + ([CONFIRMED[tk]] if tk in CONFIRMED else []))}
+    confirmed = CONFIRMED.get(tk) if CONFIRMED.get(tk) in macro else None
+    qs = {s: quarterly(monthly(macro[s])) for s in set(pool + ["CPIAUCSL"] + ([confirmed] if confirmed else []))}
     xs = {s: yoy(v) for s, v in qs.items()}
     common = sorted(set(y_all).intersection(*[set(xs[s]) for s in pool])) if pool else []
     y = np.array([y_all[k] for k in common])
@@ -159,8 +161,11 @@ def fit(tk: str, sic: str = "", text: str = "", industry_default: Optional[str] 
     gen = next((c for c in cands if c["series"] == generic), {"r2": 0.0, "beta": 0.0, "n": 0})
     res: Dict[str, Any] = {"ticker": tk, "sic": sic, "pool": pool, "candidates": cands, "n_obs": len(common),
                            "generic": {"series": generic, **{k: gen.get(k) for k in ("r2", "beta", "n")}}}
-    if tk in CONFIRMED:
-        s = CONFIRMED[tk]
+    if tk in CONFIRMED and not confirmed:
+        raise RuntimeError(f"{tk}: confirmed deflator {CONFIRMED[tk]} is not in macro_deflators.json yet; "
+                         "run pipeline/fincept_macro.py first (the workbook keeps its old deflator until then)")
+    if confirmed:
+        s = confirmed
         c = next((c for c in cands if c["series"] == s), None) or {"r2": None, "beta": None}
         res.update(method="confirmed", series_id=s, components=[{"series": s, "weight": 1.0}], r2=c.get("r2"), beta=c.get("beta"),
                    why=f"Confirmed in the methodology notes for {tk}.")

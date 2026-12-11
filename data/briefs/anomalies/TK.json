@@ -1,0 +1,38 @@
+{
+  "ticker": "TK",
+  "checked_on": "2026-12-11",
+  "rule": "Flagged by pipeline/anomaly_scan.py; explanations by pipeline/anomaly_explain.py",
+  "notes": [
+    {
+      "qkey": "2019Q3",
+      "field": "eps_diluted",
+      "status": "explained",
+      "bases": [
+        "nominal"
+      ],
+      "text": "Net income for the quarter was $-198.2M and includes asset impairment charges $-175.8M (us-gaap:AssetImpairmentCharges).",
+      "source": "SEC XBRL company facts, accession 0001628280-20-016782"
+    },
+    {
+      "qkey": "2019Q4",
+      "field": "revenue",
+      "status": "corrected",
+      "text": "Corrected from -100.1M to 562.9M: stored Q4 was the year minus nine months across a change in consolidation, so it was negative.",
+      "source": "Q4 6-K release, consolidated GAAP comparison, three months ended Dec 31 (in thousands): https://www.sec.gov/Archives/edgar/data/911971/000162828020002414/tkcq4-19erdocument.htm"
+    },
+    {
+      "qkey": "2020Q4",
+      "field": "revenue",
+      "status": "corrected",
+      "text": "Corrected from -307.1M to 362.3M: stored Q4 was the year minus nine months across a change in consolidation, so it was negative.",
+      "source": "Q4 6-K release, consolidated GAAP comparison, three months ended Dec 31 (in thousands): https://www.sec.gov/Archives/edgar/data/911971/000162828021003243/tkq4-20erdocument.htm"
+    },
+    {
+      "qkey": "2021Q4",
+      "field": "revenue",
+      "status": "corrected",
+      "text": "Corrected from -322.4M to 196.5M: stored Q4 was the year minus nine months across a change in consolidation, so it was negative. Corrected value is on the 2022 release basis: Teekay LNG is shown as discontinued operations, so 2021Q4 ($196.5M) is not comparable with earlier quarters that consolidated it.",
+      "source": "Q4 6-K release, consolidated GAAP comparison, three months ended Dec 31 (in thousands): https://www.sec.gov/Archives/edgar/data/911971/000162828022005269/tkq4-21erdocument.htm; Teekay Q4 2021 6-K release (filed 2022-03-08), consolidated GAAP comparison"
+    }
+  ]
+}

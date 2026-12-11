@@ -18,7 +18,7 @@
  "n_rev_quarters": 0,
  "n_ocf_quarters": 20,
  "n_fcf_quarters": 20,
- "coverage_note": "Post-2018 IPO / SEC reporting start (2021Q4\u20132026Q3, 20 quarters available from earliest SEC filing).",
+ "coverage_note": "Post-2018 IPO / SEC reporting start (2021Q4–2026Q3, 20 quarters available from earliest SEC filing).",
  "quarterly": [
   {
    "qkey": "2018Q1",
@@ -1002,7 +1002,7 @@
    "ocf_source": "StockAnalysis [F]",
    "capex": 6591000000000.0,
    "fcf": 1704000000000.0,
-   "revenue": 28819000.0,
+   "revenue": 28819000000000.0,
    "revenue_6k": {
     "tag": "SEC 6-K [S]",
     "how": "reported 3M",
@@ -1017,6 +1017,11 @@
     "url": "https://www.sec.gov/Archives/edgar/data/1444406/000129281426000670/ex99-1.htm",
     "filed": "2026-03-05",
     "currency": "COP"
+   },
+   "revenue_fix": {
+    "source": "6-K EX-99.1 Appendix Table 1 (Ecopetrol Group), Total sales 4Q 2025 (billion COP): https://www.sec.gov/Archives/edgar/data/1444406/000129281426000670/ex99-1.htm",
+    "reason": "stored figure was the billion-COP number scaled as thousands",
+    "on": "2026-12-11"
    }
   },
   {
@@ -1035,13 +1040,18 @@
     "filed": "2026-05-13",
     "currency": "COP"
    },
-   "revenue": 903400000000.0,
+   "revenue": 28625000000000.0,
    "revenue_6k": {
     "tag": "SEC 6-K [S]",
     "how": "reported 3M",
     "url": "https://www.sec.gov/Archives/edgar/data/1444406/000129281426003010/ex99-1.htm",
     "filed": "2026-05-13",
     "currency": "COP"
+   },
+   "revenue_fix": {
+    "source": "6-K EX-99.1 Table 1, Total revenue (billion COP): https://www.sec.gov/Archives/edgar/data/1444406/000129281426003010/ex99-1.htm",
+    "reason": "stored figure was not the total-revenue line",
+    "on": "2026-12-11"
    }
   },
   {
@@ -1095,5 +1105,25 @@
    }
   }
  ],
- "currency_note": "Filings report in COP; currency field corrected from USD."
+ "currency_note": "Filings report in COP; currency field corrected from USD.",
+ "corrections": [
+  {
+   "qkey": "2025Q4",
+   "field": "revenue",
+   "old": 28819000.0,
+   "new": 28819000000000.0,
+   "on": "2026-12-11",
+   "reason": "stored figure was the billion-COP number scaled as thousands",
+   "source": "6-K EX-99.1 Appendix Table 1 (Ecopetrol Group), Total sales 4Q 2025 (billion COP): https://www.sec.gov/Archives/edgar/data/1444406/000129281426000670/ex99-1.htm"
+  },
+  {
+   "qkey": "2026Q1",
+   "field": "revenue",
+   "old": 903400000000.0,
+   "new": 28625000000000.0,
+   "on": "2026-12-11",
+   "reason": "stored figure was not the total-revenue line",
+   "source": "6-K EX-99.1 Table 1, Total revenue (billion COP): https://www.sec.gov/Archives/edgar/data/1444406/000129281426003010/ex99-1.htm"
+  }
+ ]
 }

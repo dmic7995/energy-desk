@@ -24,9 +24,9 @@
   "deflator_rationale": "Oil & gas net-profits royalty trusts (e.g., Permian Basin Royalty Trust) own non-operating mineral/royalty interests receiving oil (~70%) and natural gas (~30%) net proceeds directly from wellhead production without drilling capex on their own balance sheet (except operator-deducted Waddell Ranch capital costs).",
   "cash_flow_basis_check": "PRE-APPLICATION CHECK: Because royalty trusts distribute nearly 100% of distributable net profits with minimal corporate overhead, quarterly cash flow maps almost 1:1 to realized commodity price \u00d7 net royalty volume minus operator cost deductions. Deflating by the 70/30 Crude+Gas composite cleanly isolates underlying reserve-depletion / production volume trends; CPIAUCSL measures real unitholder distribution purchasing power.",
   "quarterly_coverage": {
-    "start_q": "2021Q4",
+    "start_q": "2018Q1",
     "end_q": "2026Q3",
-    "n_quarters": 20,
+    "n_quarters": 35,
     "n_ocf_quarters": 4,
     "n_fcf_quarters": 4,
     "sources": [
@@ -34,12 +34,12 @@
       "StockAnalysis (stocks/pbt)",
       "Fincept/Yahoo [F]"
     ],
-    "coverage_note": "Post-2018 IPO / SEC reporting start (2021Q4\u20132026Q3, 20 quarters available from earliest SEC filing)."
+    "coverage_note": "2018Q1-2021Q3 from the trust's own 10-Q/10-K Statements of Distributable Income (royalty income as revenue; distributable income as OCF and FCF); 2021Q4+ as before."
   },
   "ppi_caveat": "Operator capital-cost deductions (e.g., Blackbeard at Waddell Ranch) can temporarily zero out net-profits distributions even when commodity PPI is high.",
   "dominant_cost_hint": "operator-deducted lease operating & development costs (net profits interest)",
   "primary_commodity": "WTI",
-  "compiled_date": "2026-12-06",
+  "compiled_date": "2026-12-11",
   "price": 29.32,
   "price_date": "2026-12-04",
   "currency": "USD",
@@ -232,6 +232,61 @@
       "shares": 46608796.0
     }
   ],
+  "anomaly_notes": [
+    {
+      "qkey": "2022Q3",
+      "field": "revenue",
+      "status": "explained",
+      "bases": [
+        "adjusted",
+        "nominal"
+      ],
+      "text": "Royalty income jumped because the Waddell Ranch properties contributed again in 2022 after paying no royalty through 2021 (excess costs), and prices were far higher: the trust reports average oil and gas prices of $96.49 and $5.56 for the first nine months of 2022 against $58.79 and $2.92 a year earlier. Context: WTI averaged $91.43 in 2022Q3 against $70.52 a year earlier.",
+      "source": "Permian Basin Royalty Trust 10-Q for the quarter ended 2022-09-30 (CIK 319654), Trustee's discussion; WTI daily closes, data/bars/WTI.csv"
+    },
+    {
+      "qkey": "2025Q1",
+      "field": "eps_diluted",
+      "status": "corrected",
+      "text": "Corrected from 0.25 to removed: not the trust's figure: the trust (CIK 319654) reports no EPS; the ticker passed to New PBT on 2026-12-02.",
+      "source": "PBT Land and Minerals 10-Q filed 2026-11-20 (CIK 2142855; 100 shares before closing) and StockAnalysis [F]"
+    },
+    {
+      "qkey": "2025Q1-2026Q3",
+      "field": "eps_diluted",
+      "status": "explained",
+      "text": "The trust reported no EPS. EPS values previously stored for 2025-2026 were removed: the 2026Q3 figure (-$3,108) belonged to PBT Land and Minerals' pre-closing shell (100 shares), and the vendor values could not be tied to the trust's filings. On 2026-12-02 the trust was terminated and each unit exchanged for one Class A share of PBT Land and Minerals, Inc., which now trades as PBT.",
+      "source": "PBT Land and Minerals 10-Q filed 2026-11-20 (CIK 2142855); trust 8-K and 25-NSE filed 2026-12-02 (CIK 319654)"
+    },
+    {
+      "qkey": "2025Q2",
+      "field": "eps_diluted",
+      "status": "corrected",
+      "text": "Corrected from 0.26 to removed: not the trust's figure: the trust (CIK 319654) reports no EPS; the ticker passed to New PBT on 2026-12-02.",
+      "source": "PBT Land and Minerals 10-Q filed 2026-11-20 (CIK 2142855; 100 shares before closing) and StockAnalysis [F]"
+    },
+    {
+      "qkey": "2026Q1",
+      "field": "eps_diluted",
+      "status": "corrected",
+      "text": "Corrected from 0.35 to removed: not the trust's figure: the trust (CIK 319654) reports no EPS; the ticker passed to New PBT on 2026-12-02.",
+      "source": "PBT Land and Minerals 10-Q filed 2026-11-20 (CIK 2142855; 100 shares before closing) and StockAnalysis [F]"
+    },
+    {
+      "qkey": "2026Q2",
+      "field": "eps_diluted",
+      "status": "corrected",
+      "text": "Corrected from 0.35 to removed: not the trust's figure: the trust (CIK 319654) reports no EPS; the ticker passed to New PBT on 2026-12-02.",
+      "source": "PBT Land and Minerals 10-Q filed 2026-11-20 (CIK 2142855; 100 shares before closing) and StockAnalysis [F]"
+    },
+    {
+      "qkey": "2026Q3",
+      "field": "eps_diluted",
+      "status": "corrected",
+      "text": "Corrected from -3,108.00 to removed: not the trust's figure: the trust (CIK 319654) reports no EPS; the ticker passed to New PBT on 2026-12-02.",
+      "source": "PBT Land and Minerals 10-Q filed 2026-11-20 (CIK 2142855; 100 shares before closing) and StockAnalysis [F]"
+    }
+  ],
   "income_and_capital_fy": [
     {
       "year": "2025",
@@ -290,12 +345,12 @@
     "ok": true,
     "macro_vintage": "2026-12-06",
     "stats": {
-      "start_q": "2021Q4",
+      "start_q": "2018Q1",
       "end_q": "2026Q3",
-      "n_quarters": 20,
-      "n_ranked": 20,
-      "n_ocf_ranked": 4,
-      "n_fcf_valid": 4,
+      "n_quarters": 35,
+      "n_ranked": 35,
+      "n_ocf_ranked": 34,
+      "n_fcf_valid": 34,
       "base_a_ppi_q": "2018Q1",
       "base_a_cpi_q": "2018Q1",
       "base_a_ppi": 97.90023333333333,
@@ -304,17 +359,17 @@
       "base_cpi_q": "2026Q3",
       "base_b_ppi": 119.18033333333334,
       "base_b_cpi": 334.414,
-      "cv_nominal": 0.7908070644874805,
-      "cv_real": 0.7243225226529162,
-      "cv_ratio": 1.0917885883087783,
-      "nom_max_min": 11.6955373441566,
-      "real_max_min": 10.128440956262681,
-      "ocf_cv_nominal": 0.47502108062265985,
-      "ocf_cv_real_ppi": 0.37946174106171027,
-      "ocf_cv_ratio_ppi": 1.2518286541709858,
-      "ocf_mean_nominal": 18136750.0,
-      "ocf_mean_real_ppi": 18631292.461485665,
-      "ocf_mean_real_cpi": 18528349.80150132
+      "cv_nominal": 0.8787001850269502,
+      "cv_real": 0.7148825706612776,
+      "cv_ratio": 1.2291531799609254,
+      "nom_max_min": 23.046015497943174,
+      "real_max_min": 10.861934526268428,
+      "ocf_cv_nominal": 0.8685665413284199,
+      "ocf_cv_real_ppi": 0.6851015119506007,
+      "ocf_cv_ratio_ppi": 1.267792474804884,
+      "ocf_mean_nominal": 7707433.44117647,
+      "ocf_mean_real_ppi": 8333191.332429531,
+      "ocf_mean_real_cpi": 8741332.44171912
     },
     "recent_quarters": [
       {
@@ -322,8 +377,8 @@
         "rev": 3816050.0,
         "ppi_idx": 82.05187656800199,
         "real_rev": 4650777.23949114,
-        "nom_rev_rank": 17,
-        "real_rev_rank": 16,
+        "nom_rev_rank": 26,
+        "real_rev_rank": 26,
         "eps": null,
         "cpi_idx": 94.66938186399692,
         "real_eps_cpi": null,
@@ -367,8 +422,8 @@
         "rev": 7273513.0,
         "ppi_idx": 78.8447199062485,
         "real_rev": 9225111.090062441,
-        "nom_rev_rank": 11,
-        "real_rev_rank": 10,
+        "nom_rev_rank": 14,
+        "real_rev_rank": 12,
         "eps": null,
         "cpi_idx": 96.65713756003036,
         "real_eps_cpi": null,
@@ -382,8 +437,8 @@
         "rev": 2677688.0,
         "ppi_idx": 77.02792127336444,
         "real_rev": 3476256.344108199,
-        "nom_rev_rank": 20,
-        "real_rev_rank": 18,
+        "nom_rev_rank": 31,
+        "real_rev_rank": 30,
         "eps": null,
         "cpi_idx": 97.34849617539936,
         "real_eps_cpi": null,
@@ -427,11 +482,11 @@
         "rev": 4977148.0,
         "ppi_idx": 100.0,
         "real_rev": 4977148.0,
-        "nom_rev_rank": 15,
-        "real_rev_rank": 14,
-        "eps": -3108.0,
+        "nom_rev_rank": 22,
+        "real_rev_rank": 24,
+        "eps": -0.0061,
         "cpi_idx": 100.0,
-        "real_eps_cpi": -3108.0,
+        "real_eps_cpi": -0.0061,
         "is_2020_artifact": false,
         "crack_proxy": null,
         "rev_source": "SEC [V]",

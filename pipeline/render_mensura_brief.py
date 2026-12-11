@@ -57,6 +57,34 @@ except Exception:
 def esc(s: Any) -> str:
     return html.escape("" if s is None else str(s), quote=True)
 
+def load_anomaly_notes(safe_tk: str) -> List[Dict[str, Any]]:
+    """Sourced notes for unusual or corrected quarters (pipeline/anomaly_explain.py)."""
+    p = REPO_ROOT / "data" / "briefs" / "anomalies" / f"{safe_tk}.json"
+    try:
+        return json.loads(p.read_text()).get("notes", [])
+    except (OSError, ValueError):
+        return []
+
+
+def render_anomaly_notes_html(safe_tk: str) -> str:
+    notes = load_anomaly_notes(safe_tk)
+    if not notes:
+        return ""
+    label = {"revenue": "Revenue", "eps_diluted": "Diluted EPS"}
+    status = {"corrected": "Corrected", "explained": "Explained", "matches filing": "As filed"}
+    rows = "".join(
+        f"<tr><td>{esc(n.get('qkey'))}</td><td>{esc(label.get(n.get('field'), n.get('field')))}</td>"
+        f"<td>{esc(status.get(n.get('status'), n.get('status')))}</td><td>{esc(n.get('text'))}"
+        f"<div class=\"ct-note\">Source: {esc(n.get('source'))}</div></td></tr>"
+        for n in notes)
+    return ('<div class="exemplum"><h3>Unusual Quarters — Why Revenue or EPS Breaks Its Trend</h3>'
+            '<p class="ct-note">Quarters far outside the company\'s own trend (nominal or inflation-adjusted). '
+            'Values shown wrong by the filing were corrected; the rest are explained from the filing. '
+            'Read the charts above with these in mind.</p>'
+            '<table><thead><tr><th>Quarter</th><th>Series</th><th>Status</th><th>Explanation</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>')
+
+
 
 def num(v: Any) -> Optional[float]:
     try:
@@ -2939,6 +2967,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         "undercovered_archive": uc_status,
         "returns": rets,
         "quarterly_financials": q_fins,
+        "anomaly_notes": load_anomaly_notes(safe_tk),
         "income_and_capital_fy": [
             {
                 "year": y.get("year"),
@@ -3539,6 +3568,7 @@ code{{font-size:.84rem}}
 
   <h2>IV. Q1 2018+ Dual-Deflator Financial &amp; Cash-Flow Audit<em>Business-model deflator selection ({esc(ppi_sid)}), pre-application cash-flow check, combined Revenue-bars + EPS-lines chart, and OCF/FCF deflation.</em></h2>
   {defl_html or '<p>Insufficient quarterly/deflator data for dual-deflator audit.</p>'}
+  {render_anomaly_notes_html(safe_tk)}
   {news_synth["macro_defl_intel_html"]}
 
   <h2>V. Unified Technical Analysis — Nominal Candlesticks, Patterns &amp; Hard-Asset / Sector / Peer Ratios<em>All nominal candlestick structure, Ichimoku/RSI/MACD, classical &amp; Tri-Peak candlestick patterns, and log-scaled weekly ratio candlesticks consolidated in one section.</em></h2>

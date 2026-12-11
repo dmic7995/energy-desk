@@ -24,22 +24,22 @@
   "deflator_rationale": "EagleRock Land (~236,000 Permian surface acres + 70,000-acre Midland Basin water dedication) earns surface-use easements, right-of-way fees, caliche/pore-space royalties, and water-handling royalties \u2014 NOT drilling or hydrocarbon extraction. A 50% Nonresidential Real Estate Leasing (NAICS 531120) + 50% Water Infrastructure Services (CUSR0000SEHG) composite matches its asset-light surface/water tolling basis.",
   "cash_flow_basis_check": "PRE-APPLICATION CHECK: Ultra-high EBITDA/OCF margins with minimal maintenance CapEx mean quarterly OCF closely mirrors surface/water royalty inflows. Deflating by the 50/50 Surface-Leasing+Water composite tests real per-acre monetization growth vs. CPIAUCSL purchasing power.",
   "quarterly_coverage": {
-    "start_q": "2025Q1",
+    "start_q": "2024Q4",
     "end_q": "2026Q3",
-    "n_quarters": 7,
+    "n_quarters": 8,
     "n_ocf_quarters": 7,
     "n_fcf_quarters": 7,
     "sources": [
+      "Fincept/Yahoo [F]",
       "SEC EDGAR XBRL (0002104882)",
-      "StockAnalysis (stocks/erok)",
-      "Fincept/Yahoo [F]"
+      "StockAnalysis (stocks/erok)"
     ],
     "coverage_note": "Post-2018 IPO / SEC reporting start (2025Q1\u20132026Q3, 7 quarters available from earliest SEC filing)."
   },
   "ppi_caveat": "Newly public reporting history (2025\u20132026) provides a shorter quarterly series than legacy operators.",
   "dominant_cost_hint": "corporate G&A & land stewardship (minimal direct field CapEx)",
   "primary_commodity": "WTI",
-  "compiled_date": "2026-12-06",
+  "compiled_date": "2026-12-11",
   "price": 22.57,
   "price_date": "2026-12-04",
   "currency": "USD",
@@ -263,6 +263,15 @@
       "shares": 24960689.0
     }
   ],
+  "anomaly_notes": [
+    {
+      "qkey": "2025Q4",
+      "field": "revenue",
+      "status": "corrected",
+      "text": "Corrected from 93.0M to 23.7M: stored vendor figure matched neither the quarter nor the year.",
+      "source": "424B4 https://www.sec.gov/Archives/edgar/data/2104882/000119312526224302/d37594d424b4.htm predecessor total revenues year 2025 minus SEC XBRL Revenues nine months 2025 (10-Q 0001193125-26-458250)"
+    }
+  ],
   "income_and_capital_fy": [
     {
       "year": "2025",
@@ -321,9 +330,9 @@
     "ok": true,
     "macro_vintage": "2026-12-06",
     "stats": {
-      "start_q": "2025Q1",
+      "start_q": "2024Q4",
       "end_q": "2026Q3",
-      "n_quarters": 7,
+      "n_quarters": 8,
       "n_ranked": 6,
       "n_ocf_ranked": 7,
       "n_fcf_valid": 7,
@@ -348,6 +357,21 @@
       "ocf_mean_real_cpi": -88123.71463214305
     },
     "recent_quarters": [
+      {
+        "qkey": "2024Q4",
+        "rev": null,
+        "ppi_idx": 93.61996014357952,
+        "real_rev": null,
+        "nom_rev_rank": null,
+        "real_rev_rank": null,
+        "eps": null,
+        "cpi_idx": 94.66938186399692,
+        "real_eps_cpi": null,
+        "is_2020_artifact": false,
+        "crack_proxy": null,
+        "rev_source": "SEC prospectus",
+        "rev_var_pct": null
+      },
       {
         "qkey": "2025Q1",
         "rev": null,

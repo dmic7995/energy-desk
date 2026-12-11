@@ -19,7 +19,7 @@
  "n_rev_quarters": 6,
  "n_ocf_quarters": 7,
  "n_fcf_quarters": 7,
- "coverage_note": "Post-2018 IPO / SEC reporting start (2025Q1\u20132026Q3, 7 quarters available from earliest SEC filing).",
+ "coverage_note": "Post-2018 IPO / SEC reporting start (2025Q1–2026Q3, 7 quarters available from earliest SEC filing).",
  "quarterly": [
   {
    "qkey": "2023Q4",
@@ -78,7 +78,7 @@
    "ocf_source": "StockAnalysis [F]",
    "capex": 114756000.0,
    "fcf": -114986000.0,
-   "revenue": -833000.0,
+   "revenue": null,
    "revenue_prospectus": {
     "tag": "SEC prospectus [S]",
     "how": "reported 3M",
@@ -93,6 +93,11 @@
     "url": "https://www.sec.gov/Archives/edgar/data/1921603/000119312526264014/d86452d424b4.htm",
     "filed": "2026-06-09",
     "currency": "USD"
+   },
+   "revenue_fix": {
+    "source": "SEC XBRL Revenues: 6M 2025 = 20,284K and Q2 2025 = 21,117K (10-Q filed 2026-08-13)",
+    "reason": "Q1 had been derived as 6M minus Q2 = -833K; the filer's 6M figure is below its Q2 figure and no standalone Q1 is filed",
+    "on": "2026-12-11"
    }
   },
   {
@@ -203,5 +208,16 @@
   }
  ],
  "earliest_public_q": "2024Q1",
- "earliest_public_basis": "No SEC filing before 2022-04-22; earliest quarter on file is 2024Q1 (source: SEC prospectus); the 424B4 filed 2026-06-09 (https://www.sec.gov/Archives/edgar/data/1921603/000119312526264014/d86452d424b4.htm) shows periods 2023Q4, 2024Q1, 2024Q4, 2025Q1, 2025Q4, 2026Q1, with years before the listing as annual totals only (FY2023, FY2024, FY2025). Scope: SEC filings only; check any earlier foreign exchange listing."
+ "earliest_public_basis": "No SEC filing before 2022-04-22; earliest quarter on file is 2024Q1 (source: SEC prospectus); the 424B4 filed 2026-06-09 (https://www.sec.gov/Archives/edgar/data/1921603/000119312526264014/d86452d424b4.htm) shows periods 2023Q4, 2024Q1, 2024Q4, 2025Q1, 2025Q4, 2026Q1, with years before the listing as annual totals only (FY2023, FY2024, FY2025). Scope: SEC filings only; check any earlier foreign exchange listing.",
+ "corrections": [
+  {
+   "qkey": "2025Q1",
+   "field": "revenue",
+   "old": -833000.0,
+   "new": null,
+   "on": "2026-12-11",
+   "reason": "Q1 had been derived as 6M minus Q2 = -833K; the filer's 6M figure is below its Q2 figure and no standalone Q1 is filed",
+   "source": "SEC XBRL Revenues: 6M 2025 = 20,284K and Q2 2025 = 21,117K (10-Q filed 2026-08-13)"
+  }
+ ]
 }

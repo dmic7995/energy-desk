@@ -19,22 +19,23 @@
   "deflator_rationale": "Pure natural gas mineral/royalty owners (e.g., WhiteHawk Minerals in the Marcellus & Haynesville) collect gross wellhead gas royalties with zero direct drilling CapEx or LOE, making Natural Gas Wellhead PPI (WPU0531) the exact revenue and cash-flow realization basis.",
   "cash_flow_basis_check": "PRE-APPLICATION CHECK: Near-zero CapEx means quarterly OCF \u2248 FCF and tracks gross royalty volumes \u00d7 gas prices minus G&A. Deflating quarterly OCF/FCF by WPU0531 directly tests whether royalty-acreage production volumes are growing or declining; CPIAUCSL gauges real shareholder yield.",
   "quarterly_coverage": {
-    "start_q": "2025Q1",
+    "start_q": "2023Q4",
     "end_q": "2026Q3",
-    "n_quarters": 7,
+    "n_quarters": 10,
     "n_ocf_quarters": 7,
     "n_fcf_quarters": 7,
     "sources": [
+      "Fincept/Yahoo [F]",
+      "SEC 424B4 prospectus (2026-06-09)",
       "SEC EDGAR XBRL (0001921603)",
-      "StockAnalysis (stocks/whk)",
-      "Fincept/Yahoo [F]"
+      "StockAnalysis (stocks/whk)"
     ],
     "coverage_note": "Post-2018 IPO / SEC reporting start (2025Q1\u20132026Q3, 7 quarters available from earliest SEC filing)."
   },
   "ppi_caveat": "Post-IPO reporting history is short; basin basis (Appalachia vs. Haynesville/Henry Hub) creates modest spread vs. national WPU0531.",
   "dominant_cost_hint": "corporate G&A and depletion (zero direct drilling/LOE)",
   "primary_commodity": "NG",
-  "compiled_date": "2026-12-06",
+  "compiled_date": "2026-12-11",
   "price": 25.58,
   "price_date": "2026-12-04",
   "currency": "USD",
@@ -258,6 +259,15 @@
       "shares": 22439000.0
     }
   ],
+  "anomaly_notes": [
+    {
+      "qkey": "2025Q1",
+      "field": "revenue",
+      "status": "corrected",
+      "text": "Corrected from -0.8M to removed: Q1 had been derived as 6M minus Q2 = -833K; the filer's 6M figure is below its Q2 figure and no standalone Q1 is filed.",
+      "source": "SEC XBRL Revenues: 6M 2025 = 20,284K and Q2 2025 = 21,117K (10-Q filed 2026-08-13)"
+    }
+  ],
   "income_and_capital_fy": [
     {
       "year": "2025",
@@ -342,12 +352,12 @@
     "ok": true,
     "macro_vintage": "2026-12-06",
     "stats": {
-      "start_q": "2025Q1",
+      "start_q": "2023Q4",
       "end_q": "2026Q3",
-      "n_quarters": 7,
+      "n_quarters": 10,
       "n_ranked": 6,
-      "n_ocf_ranked": 7,
-      "n_fcf_valid": 7,
+      "n_ocf_ranked": 8,
+      "n_fcf_valid": 8,
       "base_a_ppi_q": "2018Q1",
       "base_a_cpi_q": "2018Q1",
       "base_a_ppi": 110.73333333333333,
@@ -361,14 +371,29 @@
       "cv_ratio": 0.42042847669766387,
       "nom_max_min": 1.376947483070512,
       "real_max_min": 2.4144091365389837,
-      "ocf_cv_nominal": 1.2948477475857887,
-      "ocf_cv_real_ppi": 1.3445246743792016,
-      "ocf_cv_ratio_ppi": 0.9630524245928399,
-      "ocf_mean_nominal": 4380714.285714285,
-      "ocf_mean_real_ppi": 3951566.462248036,
-      "ocf_mean_real_cpi": 4448094.2122751735
+      "ocf_cv_nominal": 1.1718758473382735,
+      "ocf_cv_real_ppi": 1.2073893671278046,
+      "ocf_cv_ratio_ppi": 0.970586522660861,
+      "ocf_mean_nominal": 4488956.375,
+      "ocf_mean_real_ppi": 4086145.4906431786,
+      "ocf_mean_real_cpi": 4597281.2871118765
     },
     "recent_quarters": [
+      {
+        "qkey": "2024Q4",
+        "rev": null,
+        "ppi_idx": 111.98338452946103,
+        "real_rev": null,
+        "nom_rev_rank": null,
+        "real_rev_rank": null,
+        "eps": null,
+        "cpi_idx": 94.66938186399692,
+        "real_eps_cpi": null,
+        "is_2020_artifact": false,
+        "crack_proxy": null,
+        "rev_source": "SEC prospectus",
+        "rev_var_pct": null
+      },
       {
         "qkey": "2025Q1",
         "rev": null,
@@ -376,9 +401,9 @@
         "real_rev": null,
         "nom_rev_rank": null,
         "real_rev_rank": null,
-        "eps": -0.3035,
+        "eps": -1.97,
         "cpi_idx": 95.53278271842686,
-        "real_eps_cpi": -0.3176919915486345,
+        "real_eps_cpi": -2.0621193520619765,
         "is_2020_artifact": false,
         "crack_proxy": null,
         "rev_source": "SEC XBRL [V]",
@@ -436,9 +461,9 @@
         "real_rev": 12457859.547967603,
         "nom_rev_rank": 2,
         "real_rev_rank": 6,
-        "eps": -0.0471,
+        "eps": -0.15,
         "cpi_idx": 98.1160079023805,
-        "real_eps_cpi": -0.048004399085276345,
+        "real_eps_cpi": -0.1528802518639374,
         "is_2020_artifact": false,
         "crack_proxy": null,
         "rev_source": "SEC [V]",
@@ -1587,7 +1612,7 @@
   "audit_flags": [
     {
       "check": "SEC XBRL vs. Vendor",
-      "detail": "Cross-checked 7 quarters against SEC CIK 0001921603. Detected >2% revenue variance in 4 quarter(s) and >$0.05 EPS variance in 1 quarter(s); table prioritizes primary SEC filings [V] where available."
+      "detail": "Cross-checked 10 quarters against SEC CIK 0001921603. Detected >2% revenue variance in 4 quarter(s) and >$0.05 EPS variance in 1 quarter(s); table prioritizes primary SEC filings [V] where available."
     },
     {
       "check": "Next Earnings Date",
