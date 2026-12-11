@@ -162,3 +162,37 @@ A partial run of `corporate_actions.py` rewrites `data/briefs/corp_actions/READM
 4. For every row in section 3, open the URL and confirm the value, the period length and the row or element. Check scale and currency too.
 5. Confirm that the `md5sum` of `data/briefs/deflators/_review.md` matches `main`.
 6. Look at the review files in section 4 and record a decision for each. Nothing in them has been applied.
+
+## 9. Unusual quarters: scan, corrections and brief notes (2026-12-11, at Daniel's request)
+
+- **Scan.** `pipeline/anomaly_scan.py` checks revenue and diluted EPS, nominal and deflated, against each quarter's
+  neighbours (median of up to 4 before and 4 after).
+  - Revenue is flagged when it is at or below zero, or more than 3x / less than 1/3 of that median.
+  - EPS is flagged when it is more than 6 robust deviations from the median and more than $1, or above $100 a share.
+  - Output: `data/briefs/anomalies/_scan.json`.
+- **Corrections.** `pipeline/anomaly_fix.py` re-reads every corrected value from the filing; old values are kept under `corrections`.
+  - VAL revenue: 13 quarters.
+  - MPLX 2021Q4, DINO 2024Q4 (the 10-K tags the full year with a Q4 context), and TTI 2018Q1–Q2 and 2019Q4.
+  - NESR 2018Q3–Q4 and TTE 2026Q2–Q3: 6-K tables were scaled twice.
+  - EC 2025Q4 and 2026Q1.
+  - TK 2019Q4, 2020Q4 and 2021Q4 (from the Q4 6-K releases).
+  - REX EPS 2018Q1–2019Q1: the XBRL values were 1,000x too large.
+  - EROK 2025Q4: predecessor year from the 424B4 minus nine months from the 10-Q.
+  - WHK 2025Q1 set to null: no standalone Q1 is filed, and the filer's 6M figure is below its Q2.
+  - PBT EPS set to null. The ticker passed to PBT Land and Minerals (CIK 2142855) on 2026-12-02, and the trust reports no EPS.
+  - TGS currency label: USD changed to ARS.
+- **Explanations.** `pipeline/anomaly_explain.py` writes `data/briefs/anomalies/<TK>.json` for 31 tickers: 137 notes.
+  - 70 corrected, 58 explained, and 9 that match the filing (COVID-era revenue drops with WTI context, and a few borderline flags on the adjusted series only).
+  - EPS drivers are taken from same-quarter XBRL impairment, gain and reorganization items.
+  - The hand notes (PBT, VTOL, TK, HMH, TGS, EC, CNX, VLO, AMPY, NC, ANNA) each cite the filing they come from.
+- **Briefs.** `render_mensura_brief.py` adds "Unusual Quarters — Why Revenue or EPS Breaks Its Trend" to Section IV and
+  `anomaly_notes` to each summary JSON. The partB prompt tells the writing model to use them.
+  - 20 briefs were re-rendered: AMPY, ANNA, BDCO, CLB, CNX, CRC, EOG, EROK, HMH, PBT, REX, RRC, TGS, TK, TTI, VLO, VTOL, WHK, XOM and XPRO.
+  - 11 tickers with notes have no brief yet (APA, DHT, DINO, EC, KLXE, LBRT, MPLX, NC, NESR, TTE and VAL); their notes appear when their briefs are first rendered.
+- **Not corrected, explained instead.**
+  - VTOL 2019Q4–2020Q1 are Era-only, against Old Bristow for 2019Q2–Q3. No single filing gives Old Bristow quarters on one basis, because of its fresh-start split.
+  - HMH 2025Q1 and 2026Q1 EPS are on 200 pre-IPO shares.
+- **Checks.**
+  - 12 workbooks were rebuilt with `--keep-deflator`; the deflator files and `_review.md` are unchanged.
+  - Tests: 7 passed.
+  - Coverage: 29 of 62 complete.

@@ -33,7 +33,7 @@
   "ppi_caveat": "NAICS 325193 tracks gross ethanol selling prices rather than the ethanol-to-corn crush margin; carbon-capture (45Q/45Z) credits add non-commodity cash-flow upside.",
   "dominant_cost_hint": "corn feedstock, natural gas plant energy & rail logistics",
   "primary_commodity": "WTI",
-  "compiled_date": "2026-12-06",
+  "compiled_date": "2026-12-11",
   "price": 34.38,
   "price_date": "2026-12-04",
   "currency": "USD",
@@ -258,6 +258,54 @@
       "shares": 32944458.0
     }
   ],
+  "anomaly_notes": [
+    {
+      "qkey": "2018Q1",
+      "field": "eps_diluted",
+      "status": "corrected",
+      "text": "Corrected from 2,890.00 to 2.89: XBRL EPS tagged 1,000x too large; matches the 10-Q text and ties to the fiscal-2018 total of $4.91.",
+      "source": "10-Q/10-K text 'Basic and diluted net income per share attributable to REX' (for example $1.45 for the quarter ended 2018-04-30, 10-Q filed 2018-06-04); XBRL accession 0000930413-19-001085"
+    },
+    {
+      "qkey": "2018Q2",
+      "field": "eps_diluted",
+      "status": "corrected",
+      "text": "Corrected from 1,450.00 to 1.45: XBRL EPS tagged 1,000x too large; matches the 10-Q text and ties to the fiscal-2018 total of $4.91.",
+      "source": "10-Q/10-K text 'Basic and diluted net income per share attributable to REX' (for example $1.45 for the quarter ended 2018-04-30, 10-Q filed 2018-06-04); XBRL accession 0000930413-20-000944"
+    },
+    {
+      "qkey": "2018Q3",
+      "field": "eps_diluted",
+      "status": "corrected",
+      "text": "Corrected from 1,430.00 to 1.43: XBRL EPS tagged 1,000x too large; matches the 10-Q text and ties to the fiscal-2018 total of $4.91.",
+      "source": "10-Q/10-K text 'Basic and diluted net income per share attributable to REX' (for example $1.45 for the quarter ended 2018-04-30, 10-Q filed 2018-06-04); XBRL accession 0000930413-20-000944"
+    },
+    {
+      "qkey": "2018Q4",
+      "field": "eps_diluted",
+      "status": "corrected",
+      "text": "Corrected from 1,860.00 to 1.86: XBRL EPS tagged 1,000x too large; matches the 10-Q text and ties to the fiscal-2018 total of $4.91.",
+      "source": "10-Q/10-K text 'Basic and diluted net income per share attributable to REX' (for example $1.45 for the quarter ended 2018-04-30, 10-Q filed 2018-06-04); XBRL accession 0000930413-20-000944"
+    },
+    {
+      "qkey": "2019Q1",
+      "field": "eps_diluted",
+      "status": "corrected",
+      "text": "Corrected from 170.00 to 0.17: XBRL EPS tagged 1,000x too large; matches the 10-Q text and ties to the fiscal-2018 total of $4.91.",
+      "source": "10-Q/10-K text 'Basic and diluted net income per share attributable to REX' (for example $1.45 for the quarter ended 2018-04-30, 10-Q filed 2018-06-04); XBRL accession 0000930413-20-000944"
+    },
+    {
+      "qkey": "2020Q3",
+      "field": "revenue",
+      "status": "matches filing",
+      "bases": [
+        "adjusted",
+        "nominal"
+      ],
+      "text": "Revenue matches the filing. Context: WTI averaged $40.92 in 2020Q3 against $56.44 a year earlier.",
+      "source": "SEC filing; WTI daily closes, data/bars/WTI.csv"
+    }
+  ],
   "income_and_capital_fy": [
     {
       "year": "2026",
@@ -398,8 +446,8 @@
       "end_q": "2026Q4",
       "n_quarters": 36,
       "n_ranked": 36,
-      "n_ocf_ranked": 35,
-      "n_fcf_valid": 35,
+      "n_ocf_ranked": 36,
+      "n_fcf_valid": 36,
       "base_a_ppi_q": "2018Q1",
       "base_a_cpi_q": "2018Q1",
       "base_a_ppi": 149.63333333333333,
@@ -413,12 +461,12 @@
       "cv_ratio": 1.6987740299569491,
       "nom_max_min": 6.124254625146527,
       "real_max_min": 4.036955718098361,
-      "ocf_cv_nominal": 1.3388930784156798,
-      "ocf_cv_real_ppi": 1.3261480027769865,
-      "ocf_cv_ratio_ppi": 1.0096105982228265,
-      "ocf_mean_nominal": 16780600.0,
-      "ocf_mean_real_ppi": 18608286.15347382,
-      "ocf_mean_real_cpi": 18711009.19021132
+      "ocf_cv_nominal": 1.345247350524113,
+      "ocf_cv_real_ppi": 1.3255614219813028,
+      "ocf_cv_ratio_ppi": 1.014851011968488,
+      "ocf_mean_nominal": 16506388.888888888,
+      "ocf_mean_real_ppi": 18378180.53608227,
+      "ocf_mean_real_cpi": 18451032.864189066
     },
     "recent_quarters": [
       {
