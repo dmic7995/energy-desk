@@ -25,63 +25,19 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 OUT_JSON = REPO_ROOT / "data" / "eia" / "inventories_5y.json"
 READY_DIR = REPO_ROOT / "data" / "_ready" / "eia_inventories"
 
+# Each series is pinned to one U.S.-total EIA series ID, so no regional rows are mixed in.
+# The petroleum route was checked with the desk's key on 2026-12-11 (WCESTUS1 returned weekly U.S. data).
 EIA_SERIES = [
-    {
-        "id": "crude_commercial",
-        "label": "US Commercial Crude Oil Stocks (ex-SPR)",
-        "route": "petroleum/stoc/wstl/data/",
-        "params": {
-            "frequency": "weekly",
-            "data[0]": "value",
-            "facets[product][]": "EPC0",
-            "facets[process][]": "SAX",
-        },
-        "unit_fallback": "thousand barrels",
-    },
-    {
-        "id": "crude_spr",
-        "label": "US Strategic Petroleum Reserve (SPR)",
-        "route": "petroleum/stoc/wstl/data/",
-        "params": {
-            "frequency": "weekly",
-            "data[0]": "value",
-            "facets[product][]": "EPC0",
-            "facets[process][]": "SAS",
-        },
-        "unit_fallback": "thousand barrels",
-    },
-    {
-        "id": "gasoline_total",
-        "label": "US Total Motor Gasoline Stocks",
-        "route": "petroleum/stoc/wstl/data/",
-        "params": {
-            "frequency": "weekly",
-            "data[0]": "value",
-            "facets[product][]": "EPM0F",
-        },
-        "unit_fallback": "thousand barrels",
-    },
-    {
-        "id": "distillate_total",
-        "label": "US Distillate Fuel Oil Stocks",
-        "route": "petroleum/stoc/wstl/data/",
-        "params": {
-            "frequency": "weekly",
-            "data[0]": "value",
-            "facets[product][]": "EPD0",
-        },
-        "unit_fallback": "thousand barrels",
-    },
-    {
-        "id": "natural_gas_working",
-        "label": "US Working Natural Gas in Underground Storage",
-        "route": "natural-gas/stor/wkly/data/",
-        "params": {
-            "frequency": "weekly",
-            "data[0]": "value",
-        },
-        "unit_fallback": "Bcf",
-    },
+    {"id": "crude_commercial", "label": "US Commercial Crude Oil Stocks (ex-SPR)", "route": "petroleum/stoc/wstk/data/",
+     "params": {"frequency": "weekly", "data[0]": "value", "facets[series][]": "WCESTUS1"}, "unit_fallback": "thousand barrels"},
+    {"id": "crude_spr", "label": "US Strategic Petroleum Reserve (SPR)", "route": "petroleum/stoc/wstk/data/",
+     "params": {"frequency": "weekly", "data[0]": "value", "facets[series][]": "WCSSTUS1"}, "unit_fallback": "thousand barrels"},
+    {"id": "gasoline_total", "label": "US Total Motor Gasoline Stocks", "route": "petroleum/stoc/wstk/data/",
+     "params": {"frequency": "weekly", "data[0]": "value", "facets[series][]": "WGTSTUS1"}, "unit_fallback": "thousand barrels"},
+    {"id": "distillate_total", "label": "US Distillate Fuel Oil Stocks", "route": "petroleum/stoc/wstk/data/",
+     "params": {"frequency": "weekly", "data[0]": "value", "facets[series][]": "WDISTUS1"}, "unit_fallback": "thousand barrels"},
+    {"id": "natural_gas_working", "label": "US Working Natural Gas in Underground Storage (Lower 48)", "route": "natural-gas/stor/wkly/data/",
+     "params": {"frequency": "weekly", "data[0]": "value", "facets[series][]": "NW2_EPG0_SWO_R48_BCF"}, "unit_fallback": "Bcf"},
 ]
 
 
@@ -175,6 +131,8 @@ def _fetch_series(api_key: str, spec: Dict[str, Any], start_date: str, end_date:
 
     by_period: Dict[str, float] = {}
     for obs in observations:
+        if obs["period"] in by_period and by_period[obs["period"]] != obs["value"]:
+            raise ValueError(f"{spec['id']}: more than one value for {obs['period']}; the series filter is not specific enough")
         by_period[obs["period"]] = obs["value"]
     deduped = [{"period": p, "value": by_period[p]} for p in sorted(by_period.keys())]
 
@@ -251,9 +209,9 @@ def _fetch_series(api_key: str, spec: Dict[str, Any], start_date: str, end_date:
 
 
 def main() -> int:
-    api_key = (os.environ.get("EIA_API_KEY") or "").strip()
+    api_key = (os.environ.get("EIA_API_KEY") or os.environ.get("EIA_USER_AGENT") or "").strip()
     if not api_key:
-        print("ERROR: EIA_API_KEY environment variable is not set.", file=sys.stderr)
+        print("ERROR: set EIA_API_KEY (or EIA_USER_AGENT).", file=sys.stderr)
         return 2
 
     now_utc = datetime.now(timezone.utc)
@@ -269,7 +227,8 @@ def main() -> int:
         try:
             series_map[spec["id"]] = _fetch_series(api_key, spec, start_str, end_str)
         except Exception as exc:
-            errors.append({"id": spec["id"], "error": str(exc)})
+            msg = str(exc)
+            errors.append({"id": spec["id"], "error": msg.replace(api_key, "***") if api_key else msg})
             series_map[spec["id"]] = {
                 "id": spec["id"],
                 "label": spec["label"],
@@ -309,12 +268,13 @@ def main() -> int:
     ready_doc = {
         "stage": "eia_inventories",
         "date": end_str,
+        "tz": "UTC",
         "produced_at": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "produced_by": "eia_inventories_5y",
+        "produced_by": "actions" if os.environ.get("GITHUB_ACTIONS") else "claude",
         "files": ["data/eia/inventories_5y.json"],
-        "series_count": len(series_map),
-        "error_count": len(errors),
-        "ready": len(errors) < len(EIA_SERIES),
+        "rows": {k: v.get("observations_count", 0) for k, v in series_map.items()},
+        "unreachable": [e["id"] for e in errors],
+        "notes": "EIA Open Data API v2, 5-year weekly window",
     }
     (READY_DIR / f"{end_str}.json").write_text(json.dumps(ready_doc, indent=2), encoding="utf-8")
 
