@@ -2024,7 +2024,7 @@
     const hash = (location.hash || '').slice(1);
     if (hash) {
       const [t, s] = hash.split('/');
-      if (['overview', 'markets', 'coverage', 'briefs', 'ops'].includes(t)) showTab(t, s);
+      if (['overview', 'markets', 'coverage', 'briefs', 'ops', 'eia'].includes(t)) showTab(t, s);
     }
   }
 
