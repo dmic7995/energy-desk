@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt scipy numpy
       - name: Snapshot protected files
         run: md5sum data/briefs/deflators/*.json > /tmp/defl.md5
       - name: Add coal series from BLS (registered key)
