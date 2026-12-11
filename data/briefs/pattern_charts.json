@@ -1,6 +1,84 @@
 {
-  "generated_at": "2026-12-05T03:17:49Z",
-  "date": "2026-12-04",
+  "generated_at": "2026-12-11T19:55:36Z",
+  "date": "2026-12-11",
   "source": "Mercatuum daily bars + color-coded pattern synthesizer",
-  "charts": {}
+  "charts": {
+    "TVK:CA": {
+      "ticker": "TVK:CA",
+      "series_key": "S_TVK_CA",
+      "asof": "2026-11-27",
+      "svg_path": "data/briefs/charts/S_TVK_CA_patterns.svg",
+      "replaces_new_capture": true,
+      "palette": {
+        "support_bull": {
+          "label": "Support & Bullish Structure",
+          "stroke": "#1B6E42",
+          "fill": "rgba(27, 110, 66, 0.14)",
+          "dash": ""
+        },
+        "resistance_bear": {
+          "label": "Resistance & Bearish Structure",
+          "stroke": "#A11A1E",
+          "fill": "rgba(161, 26, 30, 0.14)",
+          "dash": "6,3"
+        },
+        "channel_geometry": {
+          "label": "Channels, Wedges & Triangles",
+          "stroke": "#5B21B6",
+          "fill": "rgba(91, 33, 182, 0.08)",
+          "dash": "4,2"
+        },
+        "levels_ma": {
+          "label": "Key Levels & Moving Averages",
+          "stroke": "#A97C36",
+          "fill": "rgba(169, 124, 54, 0.10)",
+          "dash": "2,2"
+        },
+        "regime_momentum": {
+          "label": "Regime, RSI & Breakouts",
+          "stroke": "#1D4ED8",
+          "fill": "rgba(29, 78, 216, 0.10)",
+          "dash": ""
+        }
+      },
+      "patterns": [
+        {
+          "id": "reg-channel",
+          "pattern": "Descending Channel",
+          "category": "resistance_bear",
+          "color_name": "Crimson/Bearish",
+          "stroke": "#A11A1E"
+        },
+        {
+          "id": "triangle-wedge",
+          "pattern": "Converging Wedge / Triangle",
+          "category": "channel_geometry",
+          "color_name": "Violet/Geometry",
+          "stroke": "#5B21B6"
+        }
+      ],
+      "levels": [
+        {
+          "label": "60d Resistance",
+          "price": 123.88,
+          "category": "resistance_bear"
+        },
+        {
+          "label": "60d Support",
+          "price": 100.665,
+          "category": "support_bull"
+        },
+        {
+          "label": "50-SMA",
+          "price": 110.8992,
+          "category": "levels_ma"
+        },
+        {
+          "label": "20-SMA",
+          "price": 108.9,
+          "category": "levels_ma"
+        }
+      ]
+    }
+  }
 }
