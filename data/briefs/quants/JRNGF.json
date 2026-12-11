@@ -1,0 +1,455 @@
+{
+  "symbol": "JRNGF",
+  "has_bars": true,
+  "daily_bar_brief_section": {
+    "heading": "Daily-Bar Quant Diagnostics (Volatility, Regime Momentum & Overnight Split)",
+    "sources": [
+      "Cont (2001), Volatility Clustering in Financial Markets",
+      "Daniel & Moskowitz (2016), Momentum Crashes",
+      "Cooper, Cliff & Gulen (2008), Return Differences Between Trading and Non-Trading Hours"
+    ],
+    "cards": [
+      {
+        "title": "JRNGF — Volatility Clustering",
+        "summary": "Volatility clustering (JRNGF, as of 2026-12-04): regime `normal_vol` (20d ann. vol 48.10%, 48.8th pct; 63d ann. vol 50.49%, 45.4th pct; EWMA vol 52.49%). Autocorrelation check (JRNGF): raw lag-1 -0.0060 vs. |r| lag-1 0.1095, lag-5 -0.0290, lag-10 0.0716 (r^2 lag-1 0.1530, clustering spread 0.1155; vol term structure: normal_or_flat)."
+      },
+      {
+        "title": "JRNGF — Regime Momentum",
+        "summary": "Regime momentum (JRNGF, as of 2026-12-04): `negative_or_choppy` (63d -20.43%, 20d +5.67%, 126d -18.88%; 20d vol 48.10%, 49th pct). Rebound vs. trend context (JRNGF): last 5 sessions +4.18% (sub-75th pct vol window, history 579d/141d target)."
+      },
+      {
+        "title": "JRNGF — Overnight vs. Intraday Split",
+        "status": "ok",
+        "metric_primary": "ON -9.41% / ID -10.44%",
+        "metric_secondary": "Tot -18.88%",
+        "summary": "JRNGF [Energy / Tabula] (126d to 2026-12-04): overnight -9.41% vs. intraday -10.44% (total -18.88%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      }
+    ],
+    "bullets": [
+      "Volatility clustering (JRNGF, as of 2026-12-04): regime `normal_vol` (20d ann. vol 48.10%, 48.8th pct; 63d ann. vol 50.49%, 45.4th pct; EWMA vol 52.49%). Autocorrelation check (JRNGF): raw lag-1 -0.0060 vs. |r| lag-1 0.1095, lag-5 -0.0290, lag-10 0.0716 (r^2 lag-1 0.1530, clustering spread 0.1155; vol term structure: normal_or_flat).",
+      "Regime momentum (JRNGF, as of 2026-12-04): `negative_or_choppy` (63d -20.43%, 20d +5.67%, 126d -18.88%; 20d vol 48.10%, 49th pct). Rebound vs. trend context (JRNGF): last 5 sessions +4.18% (sub-75th pct vol window, history 579d/141d target).",
+      "JRNGF [Energy / Tabula] (126d to 2026-12-04): overnight -9.41% vs. intraday -10.44% (total -18.88%). Comparable to stock-market close-to-open vs. open-to-close session split."
+    ]
+  },
+  "modules": {
+    "01_volatility_clustering": {
+      "quant": "volatility_clustering",
+      "section": "01_daily_bar_quants",
+      "paper": "Cont (2001), Volatility Clustering in Financial Markets",
+      "symbol": "JRNGF",
+      "status": "ok",
+      "as_of": "2026-12-04",
+      "bars_count": 579,
+      "window": 20,
+      "med_window": 63,
+      "ewma_lambda": 0.94,
+      "regime": "normal_vol",
+      "term_structure": "normal_or_flat",
+      "annualized_vol_pct": 48.1,
+      "med_annualized_vol_pct": 50.49,
+      "ewma_annualized_vol_pct": 52.49,
+      "vol_percentile": 48.84,
+      "med_vol_percentile": 45.35,
+      "autocorr_raw_lag1": -0.006,
+      "autocorr_abs_lag1": 0.1095,
+      "autocorr_abs_lag5": -0.029,
+      "autocorr_abs_lag10": 0.0716,
+      "autocorr_sq_lag1": 0.153,
+      "autocorr_sq_lag5": -0.007,
+      "abs_minus_raw_lag1": 0.1155,
+      "brief_bullets": [
+        "Volatility clustering (JRNGF, as of 2026-12-04): regime `normal_vol` (20d ann. vol 48.10%, 48.8th pct; 63d ann. vol 50.49%, 45.4th pct; EWMA vol 52.49%).",
+        "Autocorrelation check (JRNGF): raw lag-1 -0.0060 vs. |r| lag-1 0.1095, lag-5 -0.0290, lag-10 0.0716 (r^2 lag-1 0.1530, clustering spread 0.1155; vol term structure: normal_or_flat)."
+      ],
+      "brief_summary": "Volatility clustering (JRNGF, as of 2026-12-04): regime `normal_vol` (20d ann. vol 48.10%, 48.8th pct; 63d ann. vol 50.49%, 45.4th pct; EWMA vol 52.49%). Autocorrelation check (JRNGF): raw lag-1 -0.0060 vs. |r| lag-1 0.1095, lag-5 -0.0290, lag-10 0.0716 (r^2 lag-1 0.1530, clustering spread 0.1155; vol term structure: normal_or_flat)."
+    },
+    "02_intraday_seasonality": {
+      "quant": "intraday_seasonality",
+      "paper": "Andersen & Bollerslev (1997), Intraday Periodicity and Volatility Dynamics",
+      "symbol": "JRNGF",
+      "status": "needs_intraday_data",
+      "reason": "Bars in dataset are daily only; 30m/60m intraday bars are required.",
+      "buckets": [],
+      "peak_vol_bucket": null,
+      "peak_volume_bucket": null,
+      "brief_summary": "JRNGF: needs intraday data (only daily bars available)."
+    },
+    "03_mean_reversion_halflife": {
+      "quant": "mean_reversion_halflife",
+      "paper": "Gatev, Goetzmann & Rouwenhorst (2006), Pairs Trading",
+      "symbol": "JRNGF",
+      "subsector": "energy",
+      "pair_symbol": "TTE",
+      "normalized_distance": 0.1528,
+      "overlap_obs": 252,
+      "adf_t_stat": -2.899,
+      "cointegrated": false,
+      "half_life_days": null,
+      "status": "not_cointegrated",
+      "brief_summary": "JRNGF / TTE (energy): failed Engle-Granger cointegration (t=-2.90); half-life omitted."
+    },
+    "04_factor_neutrality": {
+      "quant": "factor_neutrality",
+      "paper": "Fama & French (1993), Common Risk Factors in the Returns on Stocks and Bonds",
+      "symbol": "JRNGF",
+      "status": "missing_ff_factor_data",
+      "reason": "Fama-French MKT/SMB/HML factor series not present in repository; no self-regression performed.",
+      "factor_source": null,
+      "factor_as_of": null,
+      "brief_summary": "JRNGF: FF3 factor neutrality skipped (missing MKT/SMB/HML factor series)."
+    },
+    "05_regime_momentum": {
+      "quant": "regime_momentum",
+      "section": "01_daily_bar_quants",
+      "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
+      "symbol": "JRNGF",
+      "status": "ok",
+      "as_of": "2026-12-04",
+      "bars_count": 579,
+      "mom_lookback_days": 63,
+      "vol_lookback_days": 20,
+      "momentum_pct": -20.43,
+      "momentum_20d_pct": 5.67,
+      "momentum_126d_pct": -18.88,
+      "recent_5d_pct": 4.18,
+      "ann_vol_pct": 48.1,
+      "vol_percentile": 48.8,
+      "regime": "negative_or_choppy",
+      "brief_bullets": [
+        "Regime momentum (JRNGF, as of 2026-12-04): `negative_or_choppy` (63d -20.43%, 20d +5.67%, 126d -18.88%; 20d vol 48.10%, 49th pct).",
+        "Rebound vs. trend context (JRNGF): last 5 sessions +4.18% (sub-75th pct vol window, history 579d/141d target)."
+      ],
+      "brief_summary": "Regime momentum (JRNGF, as of 2026-12-04): `negative_or_choppy` (63d -20.43%, 20d +5.67%, 126d -18.88%; 20d vol 48.10%, 49th pct). Rebound vs. trend context (JRNGF): last 5 sessions +4.18% (sub-75th pct vol window, history 579d/141d target)."
+    },
+    "06_overnight_effect": {
+      "quant": "overnight_effect",
+      "paper": "Cooper, Cliff & Gulen (2008), Return Differences Between Trading and Non-Trading Hours",
+      "symbol": "JRNGF",
+      "group": "Energy / Tabula",
+      "comparable_to_stock_close_to_open": true,
+      "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "status": "ok",
+      "as_of": "2026-12-04",
+      "sessions": 126,
+      "cum_overnight_pct": -9.41,
+      "cum_intraday_pct": -10.44,
+      "cum_close_to_close_pct": -18.88,
+      "overnight_ann_vol_pct": 37.02,
+      "intraday_ann_vol_pct": 47.81,
+      "dominant_session": "intraday_open_to_close",
+      "brief_summary": "JRNGF [Energy / Tabula] (126d to 2026-12-04): overnight -9.41% vs. intraday -10.44% (total -18.88%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_card": {
+        "title": "JRNGF — Overnight vs. Intraday Split",
+        "status": "ok",
+        "metric_primary": "ON -9.41% / ID -10.44%",
+        "metric_secondary": "Tot -18.88%",
+        "summary": "JRNGF [Energy / Tabula] (126d to 2026-12-04): overnight -9.41% vs. intraday -10.44% (total -18.88%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      }
+    },
+    "07_signal_decay": {
+      "quant": "signal_decay",
+      "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
+      "symbol": "JRNGF",
+      "as_of": "2026-12-04",
+      "signal_lookback_days": 20,
+      "decay_curve": [
+        {
+          "horizon_days": 1,
+          "signals": 305,
+          "mean_fwd_return_pct": 0.302,
+          "win_rate_pct": 54.8
+        },
+        {
+          "horizon_days": 5,
+          "signals": 304,
+          "mean_fwd_return_pct": 1.267,
+          "win_rate_pct": 54.3
+        },
+        {
+          "horizon_days": 20,
+          "signals": 304,
+          "mean_fwd_return_pct": 4.929,
+          "win_rate_pct": 57.6
+        },
+        {
+          "horizon_days": 60,
+          "signals": 291,
+          "mean_fwd_return_pct": 15.216,
+          "win_rate_pct": 59.5
+        }
+      ],
+      "peak_horizon_days": 60,
+      "brief_summary": "JRNGF: peak forward edge at 60d (+15.22%, win rate 59.5%)."
+    },
+    "08_transaction_cost_sensitivity": {
+      "quant": "transaction_cost_sensitivity",
+      "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
+      "symbol": "JRNGF",
+      "status": "ok",
+      "as_of": "2026-12-04",
+      "real_ohlc_bars": 579,
+      "excluded_close_only_bars": 0,
+      "observations": 558,
+      "position_switches": 45,
+      "gross_return_pct": 111.18,
+      "scenarios": [
+        {
+          "cost_bps": 0.0,
+          "net_return_pct": 111.18,
+          "drag_pct_pts": 0.0
+        },
+        {
+          "cost_bps": 10.0,
+          "net_return_pct": 101.94,
+          "drag_pct_pts": -9.24
+        },
+        {
+          "cost_bps": 25.0,
+          "net_return_pct": 88.81,
+          "drag_pct_pts": -22.37
+        },
+        {
+          "cost_bps": 50.0,
+          "net_return_pct": 68.77,
+          "drag_pct_pts": -42.41
+        },
+        {
+          "cost_bps": 100.0,
+          "net_return_pct": 34.72,
+          "drag_pct_pts": -76.46
+        }
+      ],
+      "brief_summary": "JRNGF (real OHLC n=579, excl=0): gross +111.18%, 45 switches."
+    },
+    "09_cross_sectional_ic": {
+      "quant": "cross_sectional_ic",
+      "paper": "Cross-Sectional Return Prediction & Time-Varying IC Literature",
+      "universe_type": "energy_only",
+      "universe_size": 53,
+      "energy_tickers": [
+        "ALVOF",
+        "AMPY",
+        "ANNA",
+        "APA",
+        "AR",
+        "BDCO",
+        "BKV",
+        "CLB",
+        "CNX",
+        "CPK",
+        "CRC",
+        "EOG",
+        "EROK",
+        "ESOA",
+        "FRO",
+        "GEI:CA",
+        "HMH",
+        "HOS",
+        "INVX",
+        "JRNGF",
+        "KLXE",
+        "LBRT",
+        "LNG",
+        "MPLX",
+        "NBR",
+        "NC",
+        "NESR",
+        "NUCL",
+        "PARR",
+        "PBT",
+        "PCCYF",
+        "PNRG",
+        "PSX",
+        "REX",
+        "RGSI:CA",
+        "RRC",
+        "SGY:CA",
+        "SOIL:CA",
+        "TBN",
+        "TGS",
+        "TK",
+        "TTE",
+        "TTI",
+        "TVK:CA",
+        "TWMIF",
+        "VLERF",
+        "VLO",
+        "VTOL",
+        "WBI",
+        "WHK",
+        "WMB",
+        "XOM",
+        "XPRO"
+      ],
+      "months_evaluated": 23,
+      "monthly_ics": [
+        {
+          "month": "2024-12",
+          "date": "2024-12-31",
+          "n": 47,
+          "ic": 0.0496
+        },
+        {
+          "month": "2025-01",
+          "date": "2025-01-31",
+          "n": 47,
+          "ic": 0.0875
+        },
+        {
+          "month": "2025-02",
+          "date": "2025-02-28",
+          "n": 47,
+          "ic": -0.0281
+        },
+        {
+          "month": "2025-03",
+          "date": "2025-03-31",
+          "n": 47,
+          "ic": 0.284
+        },
+        {
+          "month": "2025-04",
+          "date": "2025-04-30",
+          "n": 47,
+          "ic": 0.0191
+        },
+        {
+          "month": "2025-05",
+          "date": "2025-05-30",
+          "n": 47,
+          "ic": -0.0189
+        },
+        {
+          "month": "2025-06",
+          "date": "2025-06-30",
+          "n": 47,
+          "ic": 0.0463
+        },
+        {
+          "month": "2025-07",
+          "date": "2025-07-31",
+          "n": 47,
+          "ic": 0.0161
+        },
+        {
+          "month": "2025-08",
+          "date": "2025-08-29",
+          "n": 47,
+          "ic": 0.059
+        },
+        {
+          "month": "2025-09",
+          "date": "2025-09-30",
+          "n": 47,
+          "ic": -0.1397
+        },
+        {
+          "month": "2025-10",
+          "date": "2025-10-31",
+          "n": 48,
+          "ic": -0.0644
+        },
+        {
+          "month": "2025-11",
+          "date": "2025-11-28",
+          "n": 49,
+          "ic": -0.1596
+        },
+        {
+          "month": "2025-12",
+          "date": "2025-12-31",
+          "n": 49,
+          "ic": 0.2404
+        },
+        {
+          "month": "2026-01",
+          "date": "2026-01-30",
+          "n": 49,
+          "ic": 0.0374
+        },
+        {
+          "month": "2026-02",
+          "date": "2026-02-27",
+          "n": 49,
+          "ic": -0.1316
+        },
+        {
+          "month": "2026-03",
+          "date": "2026-03-31",
+          "n": 50,
+          "ic": -0.2866
+        },
+        {
+          "month": "2026-04",
+          "date": "2026-04-30",
+          "n": 50,
+          "ic": 0.0704
+        },
+        {
+          "month": "2026-05",
+          "date": "2026-05-29",
+          "n": 51,
+          "ic": 0.0602
+        },
+        {
+          "month": "2026-06",
+          "date": "2026-06-30",
+          "n": 52,
+          "ic": -0.1553
+        },
+        {
+          "month": "2026-07",
+          "date": "2026-07-31",
+          "n": 53,
+          "ic": 0.1632
+        },
+        {
+          "month": "2026-08",
+          "date": "2026-08-31",
+          "n": 53,
+          "ic": -0.0286
+        },
+        {
+          "month": "2026-09",
+          "date": "2026-09-30",
+          "n": 53,
+          "ic": 0.1692
+        },
+        {
+          "month": "2026-10",
+          "date": "2026-10-30",
+          "n": 36,
+          "ic": -0.0803
+        }
+      ],
+      "mean_ic": 0.0091,
+      "std_ic": 0.1347,
+      "icir": 0.068,
+      "status": "ok",
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=53, 23m): mean +0.0091, std 0.1347, ICIR +0.07."
+    },
+    "10_triple_barrier_labels": {
+      "quant": "triple_barrier_labels",
+      "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
+      "symbol": "JRNGF",
+      "status": "ok",
+      "as_of": "2026-12-04",
+      "barrier_mode": "rolling_volatility",
+      "vol_window": 20,
+      "upper_vol_mult": 1.5,
+      "lower_vol_mult": 1.5,
+      "avg_upper_barrier_pct": 4.82,
+      "avg_lower_barrier_pct": 4.82,
+      "max_holding_days": 10,
+      "events_labeled": 558,
+      "counts": {
+        "upper_hit": 274,
+        "lower_hit": 231,
+        "vertical_expiry": 53
+      },
+      "upper_hit_pct": 49.1,
+      "lower_hit_pct": 41.4,
+      "brief_summary": "JRNGF (vol-scaled avg +4.82%/-4.82%, 10d): upper 49.1%, lower 41.4%, expiry 53."
+    }
+  }
+}

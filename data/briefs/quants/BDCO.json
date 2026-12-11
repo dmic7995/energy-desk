@@ -1,0 +1,455 @@
+{
+  "symbol": "BDCO",
+  "has_bars": true,
+  "daily_bar_brief_section": {
+    "heading": "Daily-Bar Quant Diagnostics (Volatility, Regime Momentum & Overnight Split)",
+    "sources": [
+      "Cont (2001), Volatility Clustering in Financial Markets",
+      "Daniel & Moskowitz (2016), Momentum Crashes",
+      "Cooper, Cliff & Gulen (2008), Return Differences Between Trading and Non-Trading Hours"
+    ],
+    "cards": [
+      {
+        "title": "BDCO — Volatility Clustering",
+        "summary": "Volatility clustering (BDCO, as of 2026-12-04): regime `low_vol_compression` (20d ann. vol 58.31%, 17.9th pct; 63d ann. vol 153.19%, 74.7th pct; EWMA vol 85.21%). Autocorrelation check (BDCO): raw lag-1 -0.1324 vs. |r| lag-1 0.2292, lag-5 0.1288, lag-10 0.0675 (r^2 lag-1 0.1353, clustering spread 0.3616; vol term structure: normal_or_flat)."
+      },
+      {
+        "title": "BDCO — Regime Momentum",
+        "summary": "Regime momentum (BDCO, as of 2026-12-04): `negative_or_choppy` (63d -35.19%, 20d -19.93%, 126d +83.20%; 20d vol 58.31%, 18th pct). Rebound vs. trend context (BDCO): last 5 sessions -3.78% (sub-75th pct vol window, history 9231d/141d target)."
+      },
+      {
+        "title": "BDCO — Overnight vs. Intraday Split",
+        "status": "ok",
+        "metric_primary": "ON +26.72% / ID +44.57%",
+        "metric_secondary": "Tot +83.20%",
+        "summary": "BDCO [Energy / Tabula] (126d to 2026-12-04): overnight +26.72% vs. intraday +44.57% (total +83.20%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      }
+    ],
+    "bullets": [
+      "Volatility clustering (BDCO, as of 2026-12-04): regime `low_vol_compression` (20d ann. vol 58.31%, 17.9th pct; 63d ann. vol 153.19%, 74.7th pct; EWMA vol 85.21%). Autocorrelation check (BDCO): raw lag-1 -0.1324 vs. |r| lag-1 0.2292, lag-5 0.1288, lag-10 0.0675 (r^2 lag-1 0.1353, clustering spread 0.3616; vol term structure: normal_or_flat).",
+      "Regime momentum (BDCO, as of 2026-12-04): `negative_or_choppy` (63d -35.19%, 20d -19.93%, 126d +83.20%; 20d vol 58.31%, 18th pct). Rebound vs. trend context (BDCO): last 5 sessions -3.78% (sub-75th pct vol window, history 9231d/141d target).",
+      "BDCO [Energy / Tabula] (126d to 2026-12-04): overnight +26.72% vs. intraday +44.57% (total +83.20%). Comparable to stock-market close-to-open vs. open-to-close session split."
+    ]
+  },
+  "modules": {
+    "01_volatility_clustering": {
+      "quant": "volatility_clustering",
+      "section": "01_daily_bar_quants",
+      "paper": "Cont (2001), Volatility Clustering in Financial Markets",
+      "symbol": "BDCO",
+      "status": "ok",
+      "as_of": "2026-12-04",
+      "bars_count": 9231,
+      "window": 20,
+      "med_window": 63,
+      "ewma_lambda": 0.94,
+      "regime": "low_vol_compression",
+      "term_structure": "normal_or_flat",
+      "annualized_vol_pct": 58.31,
+      "med_annualized_vol_pct": 153.19,
+      "ewma_annualized_vol_pct": 85.21,
+      "vol_percentile": 17.9,
+      "med_vol_percentile": 74.69,
+      "autocorr_raw_lag1": -0.1324,
+      "autocorr_abs_lag1": 0.2292,
+      "autocorr_abs_lag5": 0.1288,
+      "autocorr_abs_lag10": 0.0675,
+      "autocorr_sq_lag1": 0.1353,
+      "autocorr_sq_lag5": 0.1422,
+      "abs_minus_raw_lag1": 0.3616,
+      "brief_bullets": [
+        "Volatility clustering (BDCO, as of 2026-12-04): regime `low_vol_compression` (20d ann. vol 58.31%, 17.9th pct; 63d ann. vol 153.19%, 74.7th pct; EWMA vol 85.21%).",
+        "Autocorrelation check (BDCO): raw lag-1 -0.1324 vs. |r| lag-1 0.2292, lag-5 0.1288, lag-10 0.0675 (r^2 lag-1 0.1353, clustering spread 0.3616; vol term structure: normal_or_flat)."
+      ],
+      "brief_summary": "Volatility clustering (BDCO, as of 2026-12-04): regime `low_vol_compression` (20d ann. vol 58.31%, 17.9th pct; 63d ann. vol 153.19%, 74.7th pct; EWMA vol 85.21%). Autocorrelation check (BDCO): raw lag-1 -0.1324 vs. |r| lag-1 0.2292, lag-5 0.1288, lag-10 0.0675 (r^2 lag-1 0.1353, clustering spread 0.3616; vol term structure: normal_or_flat)."
+    },
+    "02_intraday_seasonality": {
+      "quant": "intraday_seasonality",
+      "paper": "Andersen & Bollerslev (1997), Intraday Periodicity and Volatility Dynamics",
+      "symbol": "BDCO",
+      "status": "needs_intraday_data",
+      "reason": "Bars in dataset are daily only; 30m/60m intraday bars are required.",
+      "buckets": [],
+      "peak_vol_bucket": null,
+      "peak_volume_bucket": null,
+      "brief_summary": "BDCO: needs intraday data (only daily bars available)."
+    },
+    "03_mean_reversion_halflife": {
+      "quant": "mean_reversion_halflife",
+      "paper": "Gatev, Goetzmann & Rouwenhorst (2006), Pairs Trading",
+      "symbol": "BDCO",
+      "subsector": "energy",
+      "pair_symbol": "EROK",
+      "normalized_distance": 1.4665,
+      "overlap_obs": 142,
+      "adf_t_stat": -1.202,
+      "cointegrated": false,
+      "half_life_days": null,
+      "status": "not_cointegrated",
+      "brief_summary": "BDCO / EROK (energy): failed Engle-Granger cointegration (t=-1.20); half-life omitted."
+    },
+    "04_factor_neutrality": {
+      "quant": "factor_neutrality",
+      "paper": "Fama & French (1993), Common Risk Factors in the Returns on Stocks and Bonds",
+      "symbol": "BDCO",
+      "status": "missing_ff_factor_data",
+      "reason": "Fama-French MKT/SMB/HML factor series not present in repository; no self-regression performed.",
+      "factor_source": null,
+      "factor_as_of": null,
+      "brief_summary": "BDCO: FF3 factor neutrality skipped (missing MKT/SMB/HML factor series)."
+    },
+    "05_regime_momentum": {
+      "quant": "regime_momentum",
+      "section": "01_daily_bar_quants",
+      "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
+      "symbol": "BDCO",
+      "status": "ok",
+      "as_of": "2026-12-04",
+      "bars_count": 9231,
+      "mom_lookback_days": 63,
+      "vol_lookback_days": 20,
+      "momentum_pct": -35.19,
+      "momentum_20d_pct": -19.93,
+      "momentum_126d_pct": 83.2,
+      "recent_5d_pct": -3.78,
+      "ann_vol_pct": 58.31,
+      "vol_percentile": 17.9,
+      "regime": "negative_or_choppy",
+      "brief_bullets": [
+        "Regime momentum (BDCO, as of 2026-12-04): `negative_or_choppy` (63d -35.19%, 20d -19.93%, 126d +83.20%; 20d vol 58.31%, 18th pct).",
+        "Rebound vs. trend context (BDCO): last 5 sessions -3.78% (sub-75th pct vol window, history 9231d/141d target)."
+      ],
+      "brief_summary": "Regime momentum (BDCO, as of 2026-12-04): `negative_or_choppy` (63d -35.19%, 20d -19.93%, 126d +83.20%; 20d vol 58.31%, 18th pct). Rebound vs. trend context (BDCO): last 5 sessions -3.78% (sub-75th pct vol window, history 9231d/141d target)."
+    },
+    "06_overnight_effect": {
+      "quant": "overnight_effect",
+      "paper": "Cooper, Cliff & Gulen (2008), Return Differences Between Trading and Non-Trading Hours",
+      "symbol": "BDCO",
+      "group": "Energy / Tabula",
+      "comparable_to_stock_close_to_open": true,
+      "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "status": "ok",
+      "as_of": "2026-12-04",
+      "sessions": 126,
+      "cum_overnight_pct": 26.72,
+      "cum_intraday_pct": 44.57,
+      "cum_close_to_close_pct": 83.2,
+      "overnight_ann_vol_pct": 44.51,
+      "intraday_ann_vol_pct": 114.28,
+      "dominant_session": "intraday_open_to_close",
+      "brief_summary": "BDCO [Energy / Tabula] (126d to 2026-12-04): overnight +26.72% vs. intraday +44.57% (total +83.20%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_card": {
+        "title": "BDCO — Overnight vs. Intraday Split",
+        "status": "ok",
+        "metric_primary": "ON +26.72% / ID +44.57%",
+        "metric_secondary": "Tot +83.20%",
+        "summary": "BDCO [Energy / Tabula] (126d to 2026-12-04): overnight +26.72% vs. intraday +44.57% (total +83.20%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      }
+    },
+    "07_signal_decay": {
+      "quant": "signal_decay",
+      "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
+      "symbol": "BDCO",
+      "as_of": "2026-12-04",
+      "signal_lookback_days": 20,
+      "decay_curve": [
+        {
+          "horizon_days": 1,
+          "signals": 3863,
+          "mean_fwd_return_pct": -0.206,
+          "win_rate_pct": 30.3
+        },
+        {
+          "horizon_days": 5,
+          "signals": 3863,
+          "mean_fwd_return_pct": 0.576,
+          "win_rate_pct": 37.2
+        },
+        {
+          "horizon_days": 20,
+          "signals": 3863,
+          "mean_fwd_return_pct": 3.66,
+          "win_rate_pct": 39.8
+        },
+        {
+          "horizon_days": 60,
+          "signals": 3834,
+          "mean_fwd_return_pct": 7.749,
+          "win_rate_pct": 38.2
+        }
+      ],
+      "peak_horizon_days": 60,
+      "brief_summary": "BDCO: peak forward edge at 60d (+7.75%, win rate 38.2%)."
+    },
+    "08_transaction_cost_sensitivity": {
+      "quant": "transaction_cost_sensitivity",
+      "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
+      "symbol": "BDCO",
+      "status": "ok",
+      "as_of": "2026-12-04",
+      "real_ohlc_bars": 5516,
+      "excluded_close_only_bars": 3715,
+      "observations": 5495,
+      "position_switches": 736,
+      "gross_return_pct": -99.96,
+      "scenarios": [
+        {
+          "cost_bps": 0.0,
+          "net_return_pct": -99.96,
+          "drag_pct_pts": 0.0
+        },
+        {
+          "cost_bps": 10.0,
+          "net_return_pct": -99.98,
+          "drag_pct_pts": -0.02
+        },
+        {
+          "cost_bps": 25.0,
+          "net_return_pct": -99.99,
+          "drag_pct_pts": -0.04
+        },
+        {
+          "cost_bps": 50.0,
+          "net_return_pct": -100.0,
+          "drag_pct_pts": -0.04
+        },
+        {
+          "cost_bps": 100.0,
+          "net_return_pct": -100.0,
+          "drag_pct_pts": -0.04
+        }
+      ],
+      "brief_summary": "BDCO (real OHLC n=5516, excl=3715): gross -99.96%, 736 switches."
+    },
+    "09_cross_sectional_ic": {
+      "quant": "cross_sectional_ic",
+      "paper": "Cross-Sectional Return Prediction & Time-Varying IC Literature",
+      "universe_type": "energy_only",
+      "universe_size": 53,
+      "energy_tickers": [
+        "ALVOF",
+        "AMPY",
+        "ANNA",
+        "APA",
+        "AR",
+        "BDCO",
+        "BKV",
+        "CLB",
+        "CNX",
+        "CPK",
+        "CRC",
+        "EOG",
+        "EROK",
+        "ESOA",
+        "FRO",
+        "GEI:CA",
+        "HMH",
+        "HOS",
+        "INVX",
+        "JRNGF",
+        "KLXE",
+        "LBRT",
+        "LNG",
+        "MPLX",
+        "NBR",
+        "NC",
+        "NESR",
+        "NUCL",
+        "PARR",
+        "PBT",
+        "PCCYF",
+        "PNRG",
+        "PSX",
+        "REX",
+        "RGSI:CA",
+        "RRC",
+        "SGY:CA",
+        "SOIL:CA",
+        "TBN",
+        "TGS",
+        "TK",
+        "TTE",
+        "TTI",
+        "TVK:CA",
+        "TWMIF",
+        "VLERF",
+        "VLO",
+        "VTOL",
+        "WBI",
+        "WHK",
+        "WMB",
+        "XOM",
+        "XPRO"
+      ],
+      "months_evaluated": 23,
+      "monthly_ics": [
+        {
+          "month": "2024-12",
+          "date": "2024-12-31",
+          "n": 47,
+          "ic": 0.0496
+        },
+        {
+          "month": "2025-01",
+          "date": "2025-01-31",
+          "n": 47,
+          "ic": 0.0875
+        },
+        {
+          "month": "2025-02",
+          "date": "2025-02-28",
+          "n": 47,
+          "ic": -0.0281
+        },
+        {
+          "month": "2025-03",
+          "date": "2025-03-31",
+          "n": 47,
+          "ic": 0.284
+        },
+        {
+          "month": "2025-04",
+          "date": "2025-04-30",
+          "n": 47,
+          "ic": 0.0191
+        },
+        {
+          "month": "2025-05",
+          "date": "2025-05-30",
+          "n": 47,
+          "ic": -0.0189
+        },
+        {
+          "month": "2025-06",
+          "date": "2025-06-30",
+          "n": 47,
+          "ic": 0.0463
+        },
+        {
+          "month": "2025-07",
+          "date": "2025-07-31",
+          "n": 47,
+          "ic": 0.0161
+        },
+        {
+          "month": "2025-08",
+          "date": "2025-08-29",
+          "n": 47,
+          "ic": 0.059
+        },
+        {
+          "month": "2025-09",
+          "date": "2025-09-30",
+          "n": 47,
+          "ic": -0.1397
+        },
+        {
+          "month": "2025-10",
+          "date": "2025-10-31",
+          "n": 48,
+          "ic": -0.0644
+        },
+        {
+          "month": "2025-11",
+          "date": "2025-11-28",
+          "n": 49,
+          "ic": -0.1596
+        },
+        {
+          "month": "2025-12",
+          "date": "2025-12-31",
+          "n": 49,
+          "ic": 0.2404
+        },
+        {
+          "month": "2026-01",
+          "date": "2026-01-30",
+          "n": 49,
+          "ic": 0.0374
+        },
+        {
+          "month": "2026-02",
+          "date": "2026-02-27",
+          "n": 49,
+          "ic": -0.1316
+        },
+        {
+          "month": "2026-03",
+          "date": "2026-03-31",
+          "n": 50,
+          "ic": -0.2866
+        },
+        {
+          "month": "2026-04",
+          "date": "2026-04-30",
+          "n": 50,
+          "ic": 0.0704
+        },
+        {
+          "month": "2026-05",
+          "date": "2026-05-29",
+          "n": 51,
+          "ic": 0.0602
+        },
+        {
+          "month": "2026-06",
+          "date": "2026-06-30",
+          "n": 52,
+          "ic": -0.1553
+        },
+        {
+          "month": "2026-07",
+          "date": "2026-07-31",
+          "n": 53,
+          "ic": 0.1632
+        },
+        {
+          "month": "2026-08",
+          "date": "2026-08-31",
+          "n": 53,
+          "ic": -0.0286
+        },
+        {
+          "month": "2026-09",
+          "date": "2026-09-30",
+          "n": 53,
+          "ic": 0.1692
+        },
+        {
+          "month": "2026-10",
+          "date": "2026-10-30",
+          "n": 36,
+          "ic": -0.0803
+        }
+      ],
+      "mean_ic": 0.0091,
+      "std_ic": 0.1347,
+      "icir": 0.068,
+      "status": "ok",
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=53, 23m): mean +0.0091, std 0.1347, ICIR +0.07."
+    },
+    "10_triple_barrier_labels": {
+      "quant": "triple_barrier_labels",
+      "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
+      "symbol": "BDCO",
+      "status": "ok",
+      "as_of": "2026-12-04",
+      "barrier_mode": "rolling_volatility",
+      "vol_window": 20,
+      "upper_vol_mult": 1.5,
+      "lower_vol_mult": 1.5,
+      "avg_upper_barrier_pct": 11.29,
+      "avg_lower_barrier_pct": 11.29,
+      "max_holding_days": 10,
+      "events_labeled": 9128,
+      "counts": {
+        "upper_hit": 3118,
+        "lower_hit": 3489,
+        "vertical_expiry": 2521
+      },
+      "upper_hit_pct": 34.2,
+      "lower_hit_pct": 38.2,
+      "brief_summary": "BDCO (vol-scaled avg +11.29%/-11.29%, 10d): upper 34.2%, lower 38.2%, expiry 2521."
+    }
+  }
+}

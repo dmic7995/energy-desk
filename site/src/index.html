@@ -274,6 +274,7 @@
               </select>
               <label class="chk-label"><input type="checkbox" id="uc-hide-pending" checked> Hide Pending Review</label>
               <label class="chk-label"><input type="checkbox" id="uc-hide-excl" checked> Apply Exclusions</label>
+              <label class="chk-label" title="Show only stocks whose current Seeking Alpha payment is $65 or more"><input type="checkbox" id="uc-min-pay"> Payout ≥ $65</label>
               <input type="search" id="uc-search" placeholder="Search ticker, company, or industry…" aria-label="Search undercovered list">
               <button type="button" id="uc-export-csv" class="btn-sm" hidden>Export Archive CSV</button>
               <button type="button" id="uc-export-json" class="btn-sm" hidden>Export Archive JSON</button>
@@ -494,6 +495,7 @@
 
   <script src="./breve_bridge.js"></script>
   <script src="./app.js"></script>
+  <script src="./tracker/quants_brief_bridge.js"></script>
   <script src="./tracker/eia_inventories_tab.js"></script>
   <script src="./tracker/vendor/chart.umd.min.js"></script>
   <script src="./tracker/vendor/hammer.min.js"></script>

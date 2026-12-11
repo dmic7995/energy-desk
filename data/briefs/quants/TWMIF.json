@@ -1,0 +1,455 @@
+{
+  "symbol": "TWMIF",
+  "has_bars": true,
+  "daily_bar_brief_section": {
+    "heading": "Daily-Bar Quant Diagnostics (Volatility, Regime Momentum & Overnight Split)",
+    "sources": [
+      "Cont (2001), Volatility Clustering in Financial Markets",
+      "Daniel & Moskowitz (2016), Momentum Crashes",
+      "Cooper, Cliff & Gulen (2008), Return Differences Between Trading and Non-Trading Hours"
+    ],
+    "cards": [
+      {
+        "title": "TWMIF — Volatility Clustering",
+        "summary": "Volatility clustering (TWMIF, as of 2026-12-04): regime `high_vol_cluster` (20d ann. vol 76.22%, 85.9th pct; 63d ann. vol 59.91%, 75.4th pct; EWMA vol 62.47%). Autocorrelation check (TWMIF): raw lag-1 0.0038 vs. |r| lag-1 0.1075, lag-5 0.0810, lag-10 0.0446 (r^2 lag-1 0.0361, clustering spread 0.1037; vol term structure: inverted_short_gt_med)."
+      },
+      {
+        "title": "TWMIF — Regime Momentum",
+        "summary": "Regime momentum (TWMIF, as of 2026-12-04): `volatile_trend` (63d +14.26%, 20d +8.29%, 126d +37.61%; 20d vol 76.22%, 86th pct). Rebound vs. trend context (TWMIF): last 5 sessions +7.32% (elevated vol rebound/whipsaw watch, history 2275d/141d target)."
+      },
+      {
+        "title": "TWMIF — Overnight vs. Intraday Split",
+        "status": "ok",
+        "metric_primary": "ON +49.59% / ID -8.01%",
+        "metric_secondary": "Tot +37.61%",
+        "summary": "TWMIF [Energy / Tabula] (126d to 2026-12-04): overnight +49.59% vs. intraday -8.01% (total +37.61%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      }
+    ],
+    "bullets": [
+      "Volatility clustering (TWMIF, as of 2026-12-04): regime `high_vol_cluster` (20d ann. vol 76.22%, 85.9th pct; 63d ann. vol 59.91%, 75.4th pct; EWMA vol 62.47%). Autocorrelation check (TWMIF): raw lag-1 0.0038 vs. |r| lag-1 0.1075, lag-5 0.0810, lag-10 0.0446 (r^2 lag-1 0.0361, clustering spread 0.1037; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (TWMIF, as of 2026-12-04): `volatile_trend` (63d +14.26%, 20d +8.29%, 126d +37.61%; 20d vol 76.22%, 86th pct). Rebound vs. trend context (TWMIF): last 5 sessions +7.32% (elevated vol rebound/whipsaw watch, history 2275d/141d target).",
+      "TWMIF [Energy / Tabula] (126d to 2026-12-04): overnight +49.59% vs. intraday -8.01% (total +37.61%). Comparable to stock-market close-to-open vs. open-to-close session split."
+    ]
+  },
+  "modules": {
+    "01_volatility_clustering": {
+      "quant": "volatility_clustering",
+      "section": "01_daily_bar_quants",
+      "paper": "Cont (2001), Volatility Clustering in Financial Markets",
+      "symbol": "TWMIF",
+      "status": "ok",
+      "as_of": "2026-12-04",
+      "bars_count": 2275,
+      "window": 20,
+      "med_window": 63,
+      "ewma_lambda": 0.94,
+      "regime": "high_vol_cluster",
+      "term_structure": "inverted_short_gt_med",
+      "annualized_vol_pct": 76.22,
+      "med_annualized_vol_pct": 59.91,
+      "ewma_annualized_vol_pct": 62.47,
+      "vol_percentile": 85.94,
+      "med_vol_percentile": 75.36,
+      "autocorr_raw_lag1": 0.0038,
+      "autocorr_abs_lag1": 0.1075,
+      "autocorr_abs_lag5": 0.081,
+      "autocorr_abs_lag10": 0.0446,
+      "autocorr_sq_lag1": 0.0361,
+      "autocorr_sq_lag5": 0.0352,
+      "abs_minus_raw_lag1": 0.1037,
+      "brief_bullets": [
+        "Volatility clustering (TWMIF, as of 2026-12-04): regime `high_vol_cluster` (20d ann. vol 76.22%, 85.9th pct; 63d ann. vol 59.91%, 75.4th pct; EWMA vol 62.47%).",
+        "Autocorrelation check (TWMIF): raw lag-1 0.0038 vs. |r| lag-1 0.1075, lag-5 0.0810, lag-10 0.0446 (r^2 lag-1 0.0361, clustering spread 0.1037; vol term structure: inverted_short_gt_med)."
+      ],
+      "brief_summary": "Volatility clustering (TWMIF, as of 2026-12-04): regime `high_vol_cluster` (20d ann. vol 76.22%, 85.9th pct; 63d ann. vol 59.91%, 75.4th pct; EWMA vol 62.47%). Autocorrelation check (TWMIF): raw lag-1 0.0038 vs. |r| lag-1 0.1075, lag-5 0.0810, lag-10 0.0446 (r^2 lag-1 0.0361, clustering spread 0.1037; vol term structure: inverted_short_gt_med)."
+    },
+    "02_intraday_seasonality": {
+      "quant": "intraday_seasonality",
+      "paper": "Andersen & Bollerslev (1997), Intraday Periodicity and Volatility Dynamics",
+      "symbol": "TWMIF",
+      "status": "needs_intraday_data",
+      "reason": "Bars in dataset are daily only; 30m/60m intraday bars are required.",
+      "buckets": [],
+      "peak_vol_bucket": null,
+      "peak_volume_bucket": null,
+      "brief_summary": "TWMIF: needs intraday data (only daily bars available)."
+    },
+    "03_mean_reversion_halflife": {
+      "quant": "mean_reversion_halflife",
+      "paper": "Gatev, Goetzmann & Rouwenhorst (2006), Pairs Trading",
+      "symbol": "TWMIF",
+      "subsector": "energy",
+      "pair_symbol": "WHK",
+      "normalized_distance": 0.2654,
+      "overlap_obs": 125,
+      "adf_t_stat": -2.386,
+      "cointegrated": false,
+      "half_life_days": null,
+      "status": "not_cointegrated",
+      "brief_summary": "TWMIF / WHK (energy): failed Engle-Granger cointegration (t=-2.39); half-life omitted."
+    },
+    "04_factor_neutrality": {
+      "quant": "factor_neutrality",
+      "paper": "Fama & French (1993), Common Risk Factors in the Returns on Stocks and Bonds",
+      "symbol": "TWMIF",
+      "status": "missing_ff_factor_data",
+      "reason": "Fama-French MKT/SMB/HML factor series not present in repository; no self-regression performed.",
+      "factor_source": null,
+      "factor_as_of": null,
+      "brief_summary": "TWMIF: FF3 factor neutrality skipped (missing MKT/SMB/HML factor series)."
+    },
+    "05_regime_momentum": {
+      "quant": "regime_momentum",
+      "section": "01_daily_bar_quants",
+      "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
+      "symbol": "TWMIF",
+      "status": "ok",
+      "as_of": "2026-12-04",
+      "bars_count": 2275,
+      "mom_lookback_days": 63,
+      "vol_lookback_days": 20,
+      "momentum_pct": 14.26,
+      "momentum_20d_pct": 8.29,
+      "momentum_126d_pct": 37.61,
+      "recent_5d_pct": 7.32,
+      "ann_vol_pct": 76.22,
+      "vol_percentile": 85.9,
+      "regime": "volatile_trend",
+      "brief_bullets": [
+        "Regime momentum (TWMIF, as of 2026-12-04): `volatile_trend` (63d +14.26%, 20d +8.29%, 126d +37.61%; 20d vol 76.22%, 86th pct).",
+        "Rebound vs. trend context (TWMIF): last 5 sessions +7.32% (elevated vol rebound/whipsaw watch, history 2275d/141d target)."
+      ],
+      "brief_summary": "Regime momentum (TWMIF, as of 2026-12-04): `volatile_trend` (63d +14.26%, 20d +8.29%, 126d +37.61%; 20d vol 76.22%, 86th pct). Rebound vs. trend context (TWMIF): last 5 sessions +7.32% (elevated vol rebound/whipsaw watch, history 2275d/141d target)."
+    },
+    "06_overnight_effect": {
+      "quant": "overnight_effect",
+      "paper": "Cooper, Cliff & Gulen (2008), Return Differences Between Trading and Non-Trading Hours",
+      "symbol": "TWMIF",
+      "group": "Energy / Tabula",
+      "comparable_to_stock_close_to_open": true,
+      "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "status": "ok",
+      "as_of": "2026-12-04",
+      "sessions": 126,
+      "cum_overnight_pct": 49.59,
+      "cum_intraday_pct": -8.01,
+      "cum_close_to_close_pct": 37.61,
+      "overnight_ann_vol_pct": 39.85,
+      "intraday_ann_vol_pct": 28.98,
+      "dominant_session": "overnight_close_to_open",
+      "brief_summary": "TWMIF [Energy / Tabula] (126d to 2026-12-04): overnight +49.59% vs. intraday -8.01% (total +37.61%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_card": {
+        "title": "TWMIF — Overnight vs. Intraday Split",
+        "status": "ok",
+        "metric_primary": "ON +49.59% / ID -8.01%",
+        "metric_secondary": "Tot +37.61%",
+        "summary": "TWMIF [Energy / Tabula] (126d to 2026-12-04): overnight +49.59% vs. intraday -8.01% (total +37.61%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      }
+    },
+    "07_signal_decay": {
+      "quant": "signal_decay",
+      "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
+      "symbol": "TWMIF",
+      "as_of": "2026-12-04",
+      "signal_lookback_days": 20,
+      "decay_curve": [
+        {
+          "horizon_days": 1,
+          "signals": 1144,
+          "mean_fwd_return_pct": 0.007,
+          "win_rate_pct": 27.4
+        },
+        {
+          "horizon_days": 5,
+          "signals": 1143,
+          "mean_fwd_return_pct": 0.207,
+          "win_rate_pct": 46.0
+        },
+        {
+          "horizon_days": 20,
+          "signals": 1137,
+          "mean_fwd_return_pct": 1.751,
+          "win_rate_pct": 51.7
+        },
+        {
+          "horizon_days": 60,
+          "signals": 1110,
+          "mean_fwd_return_pct": 8.483,
+          "win_rate_pct": 50.0
+        }
+      ],
+      "peak_horizon_days": 60,
+      "brief_summary": "TWMIF: peak forward edge at 60d (+8.48%, win rate 50.0%)."
+    },
+    "08_transaction_cost_sensitivity": {
+      "quant": "transaction_cost_sensitivity",
+      "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
+      "symbol": "TWMIF",
+      "status": "ok",
+      "as_of": "2026-12-02",
+      "real_ohlc_bars": 873,
+      "excluded_close_only_bars": 1402,
+      "observations": 852,
+      "position_switches": 96,
+      "gross_return_pct": 29.34,
+      "scenarios": [
+        {
+          "cost_bps": 0.0,
+          "net_return_pct": 29.34,
+          "drag_pct_pts": 0.0
+        },
+        {
+          "cost_bps": 10.0,
+          "net_return_pct": 17.38,
+          "drag_pct_pts": -11.96
+        },
+        {
+          "cost_bps": 25.0,
+          "net_return_pct": 1.46,
+          "drag_pct_pts": -27.87
+        },
+        {
+          "cost_bps": 50.0,
+          "net_return_pct": -20.45,
+          "drag_pct_pts": -49.79
+        },
+        {
+          "cost_bps": 100.0,
+          "net_return_pct": -51.2,
+          "drag_pct_pts": -80.54
+        }
+      ],
+      "brief_summary": "TWMIF (real OHLC n=873, excl=1402): gross +29.34%, 96 switches."
+    },
+    "09_cross_sectional_ic": {
+      "quant": "cross_sectional_ic",
+      "paper": "Cross-Sectional Return Prediction & Time-Varying IC Literature",
+      "universe_type": "energy_only",
+      "universe_size": 53,
+      "energy_tickers": [
+        "ALVOF",
+        "AMPY",
+        "ANNA",
+        "APA",
+        "AR",
+        "BDCO",
+        "BKV",
+        "CLB",
+        "CNX",
+        "CPK",
+        "CRC",
+        "EOG",
+        "EROK",
+        "ESOA",
+        "FRO",
+        "GEI:CA",
+        "HMH",
+        "HOS",
+        "INVX",
+        "JRNGF",
+        "KLXE",
+        "LBRT",
+        "LNG",
+        "MPLX",
+        "NBR",
+        "NC",
+        "NESR",
+        "NUCL",
+        "PARR",
+        "PBT",
+        "PCCYF",
+        "PNRG",
+        "PSX",
+        "REX",
+        "RGSI:CA",
+        "RRC",
+        "SGY:CA",
+        "SOIL:CA",
+        "TBN",
+        "TGS",
+        "TK",
+        "TTE",
+        "TTI",
+        "TVK:CA",
+        "TWMIF",
+        "VLERF",
+        "VLO",
+        "VTOL",
+        "WBI",
+        "WHK",
+        "WMB",
+        "XOM",
+        "XPRO"
+      ],
+      "months_evaluated": 23,
+      "monthly_ics": [
+        {
+          "month": "2024-12",
+          "date": "2024-12-31",
+          "n": 47,
+          "ic": 0.0496
+        },
+        {
+          "month": "2025-01",
+          "date": "2025-01-31",
+          "n": 47,
+          "ic": 0.0875
+        },
+        {
+          "month": "2025-02",
+          "date": "2025-02-28",
+          "n": 47,
+          "ic": -0.0281
+        },
+        {
+          "month": "2025-03",
+          "date": "2025-03-31",
+          "n": 47,
+          "ic": 0.284
+        },
+        {
+          "month": "2025-04",
+          "date": "2025-04-30",
+          "n": 47,
+          "ic": 0.0191
+        },
+        {
+          "month": "2025-05",
+          "date": "2025-05-30",
+          "n": 47,
+          "ic": -0.0189
+        },
+        {
+          "month": "2025-06",
+          "date": "2025-06-30",
+          "n": 47,
+          "ic": 0.0463
+        },
+        {
+          "month": "2025-07",
+          "date": "2025-07-31",
+          "n": 47,
+          "ic": 0.0161
+        },
+        {
+          "month": "2025-08",
+          "date": "2025-08-29",
+          "n": 47,
+          "ic": 0.059
+        },
+        {
+          "month": "2025-09",
+          "date": "2025-09-30",
+          "n": 47,
+          "ic": -0.1397
+        },
+        {
+          "month": "2025-10",
+          "date": "2025-10-31",
+          "n": 48,
+          "ic": -0.0644
+        },
+        {
+          "month": "2025-11",
+          "date": "2025-11-28",
+          "n": 49,
+          "ic": -0.1596
+        },
+        {
+          "month": "2025-12",
+          "date": "2025-12-31",
+          "n": 49,
+          "ic": 0.2404
+        },
+        {
+          "month": "2026-01",
+          "date": "2026-01-30",
+          "n": 49,
+          "ic": 0.0374
+        },
+        {
+          "month": "2026-02",
+          "date": "2026-02-27",
+          "n": 49,
+          "ic": -0.1316
+        },
+        {
+          "month": "2026-03",
+          "date": "2026-03-31",
+          "n": 50,
+          "ic": -0.2866
+        },
+        {
+          "month": "2026-04",
+          "date": "2026-04-30",
+          "n": 50,
+          "ic": 0.0704
+        },
+        {
+          "month": "2026-05",
+          "date": "2026-05-29",
+          "n": 51,
+          "ic": 0.0602
+        },
+        {
+          "month": "2026-06",
+          "date": "2026-06-30",
+          "n": 52,
+          "ic": -0.1553
+        },
+        {
+          "month": "2026-07",
+          "date": "2026-07-31",
+          "n": 53,
+          "ic": 0.1632
+        },
+        {
+          "month": "2026-08",
+          "date": "2026-08-31",
+          "n": 53,
+          "ic": -0.0286
+        },
+        {
+          "month": "2026-09",
+          "date": "2026-09-30",
+          "n": 53,
+          "ic": 0.1692
+        },
+        {
+          "month": "2026-10",
+          "date": "2026-10-30",
+          "n": 36,
+          "ic": -0.0803
+        }
+      ],
+      "mean_ic": 0.0091,
+      "std_ic": 0.1347,
+      "icir": 0.068,
+      "status": "ok",
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=53, 23m): mean +0.0091, std 0.1347, ICIR +0.07."
+    },
+    "10_triple_barrier_labels": {
+      "quant": "triple_barrier_labels",
+      "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
+      "symbol": "TWMIF",
+      "status": "ok",
+      "as_of": "2026-12-04",
+      "barrier_mode": "rolling_volatility",
+      "vol_window": 20,
+      "upper_vol_mult": 1.5,
+      "lower_vol_mult": 1.5,
+      "avg_upper_barrier_pct": 5.02,
+      "avg_lower_barrier_pct": 5.02,
+      "max_holding_days": 10,
+      "events_labeled": 2253,
+      "counts": {
+        "upper_hit": 916,
+        "lower_hit": 802,
+        "vertical_expiry": 535
+      },
+      "upper_hit_pct": 40.7,
+      "lower_hit_pct": 35.6,
+      "brief_summary": "TWMIF (vol-scaled avg +5.02%/-5.02%, 10d): upper 40.7%, lower 35.6%, expiry 535."
+    }
+  }
+}

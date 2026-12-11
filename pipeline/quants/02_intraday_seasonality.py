@@ -1,8 +1,7 @@
 """02 — Intraday Seasonality Map (Andersen & Bollerslev, 1997).
 
-Analyzes returns, volume share, and realized range/volatility across time-of-day
-buckets when 30m/60m intraday bars are supplied, and gracefully reports when
-only daily Tabula bars are present on disk.
+Marks daily-only series explicitly as `needs_intraday_data` instead of
+fabricating or returning placeholder intraday metrics.
 """
 from __future__ import annotations
 
@@ -20,32 +19,33 @@ def _parse_bucket(ts_val: str) -> str:
             return f"{dt.hour:02d}:{(dt.minute // 30) * 30:02d}"
         except ValueError:
             continue
-    return s[11:16] if len(s) >= 16 else "daily_close"
+    return s[11:16] if len(s) >= 16 else "unknown"
 
 
 def run_intraday_seasonality(
     bars: List[Dict[str, Any]],
     symbol: str,
 ) -> Dict[str, Any]:
-    """Compute time-of-day seasonality metrics from intraday bars if available."""
-    intraday_bars = [b for b in bars if ":" in str(b.get("date", "")) or "datetime" in b or "ts" in b]
+    """Compute time-of-day seasonality only when intraday bars are present."""
+    intraday_bars = [
+        b for b in bars
+        if ":" in str(b.get("date", "")) or b.get("datetime") or b.get("ts")
+    ]
     if not intraday_bars:
         return {
             "quant": "intraday_seasonality",
             "paper": "Andersen & Bollerslev (1997), Intraday Periodicity and Volatility Dynamics",
             "symbol": symbol,
-            "status": "daily_bars_only",
+            "status": "needs_intraday_data",
+            "reason": "Bars in dataset are daily only; 30m/60m intraday bars are required.",
             "buckets": [],
             "peak_vol_bucket": None,
             "peak_volume_bucket": None,
-            "brief_summary": (
-                f"{symbol}: intraday seasonality map awaits 30m/60m bars "
-                f"(only daily bars found in current dataset)."
-            ),
+            "brief_summary": f"{symbol}: needs intraday data (only daily bars available).",
         }
 
     by_bucket: Dict[str, List[Dict[str, float]]] = defaultdict(list)
-    prev_close: Optional_float = None  # type: ignore[name-defined]
+    prev_close: float | None = None
     total_vol = 0.0
 
     for b in intraday_bars:
@@ -55,12 +55,12 @@ def run_intraday_seasonality(
         h = float(b.get("high") or max(o, float(b.get("close") or o)))
         l = float(b.get("low") or min(o, float(b.get("close") or o)))
         c = float(b.get("close") or o)
-        v = float(b.get("volume") or 0.0)
-        total_vol += max(0.0, v)
+        v = max(0.0, float(b.get("volume") or 0.0))
+        total_vol += v
 
         ret = ((c - prev_close) / prev_close) if (prev_close and prev_close > 0) else ((c - o) / o if o > 0 else 0.0)
         hl_range = ((h - l) / l) if l > 0 else 0.0
-        by_bucket[bucket].append({"ret": ret, "range": hl_range, "vol": max(0.0, v)})
+        by_bucket[bucket].append({"ret": ret, "range": hl_range, "vol": v})
         prev_close = c
 
     buckets_out: List[Dict[str, Any]] = []
@@ -97,8 +97,8 @@ def run_intraday_seasonality(
         "peak_vol_bucket": peak_vol,
         "peak_volume_bucket": peak_vol_share,
         "brief_summary": (
-            f"{symbol}: peak intraday volatility bucket {peak_vol}"
+            f"{symbol}: peak intraday vol bucket {peak_vol}"
             + (f", peak volume bucket {peak_vol_share}" if peak_vol_share else "")
-            + f" across {len(buckets_out)} time buckets."
+            + f" across {len(buckets_out)} buckets."
         ),
     }
