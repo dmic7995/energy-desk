@@ -8,7 +8,7 @@
     "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
     "tz": {"type": "string"},
     "produced_at": {"type": "string"},
-    "produced_by": {"type": "string", "enum": ["actions", "gemini", "claude", "claude-mac"]},
+    "produced_by": {"type": "string", "enum": ["actions", "gemini", "claude", "claude-mac", "fincept_bridge"]},
     "files": {"type": "array", "items": {"type": "string"}},
     "rows": {"type": "object"},
     "unreachable": {"type": "array", "items": {"type": "string"}},
