@@ -373,6 +373,11 @@
           <p class="muted">Plot EIA inventories, commodity and macro prices, FRED series and desk equities together. Transform, smooth, annotate, zoom, then run statistics, correlations, lead/lag and regressions. Save charts in this browser, copy a link, or export PNG, CSV or the chart recipe.</p>
           <div id="chart-workbench"><p class="muted">Loading…</p></div>
         </article>
+        <article class="card">
+          <div class="card-head"><h2>Report-Day Reaction — Inventory Surprise vs Price Move</h2></div>
+          <p class="muted">For each weekly EIA report: the build or draw against the 5-year normal for that week, and how WTI, Brent or Henry Hub moved on the release day (previous close to release-day close).</p>
+          <div id="report-reaction"><p class="muted">Loading…</p></div>
+        </article>
       </section>
 
       <!-- ==================== TAB VI: INVENTORIES ==================== -->
@@ -507,5 +512,6 @@
   <script src="./tracker/vendor/chartjs-plugin-zoom.min.js"></script>
   <script src="./tracker/vendor/chartjs-plugin-annotation.min.js"></script>
   <script src="./tracker/chart_workbench.js"></script>
+  <script src="./tracker/report_reaction.js"></script>
 </body>
 </html>
