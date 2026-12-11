@@ -18,6 +18,7 @@ PUBLIC_DATA_ALLOWLIST = [
     "data/setups.json",
     "data/cpi.csv",
     "data/stocks.json",
+    "data/eia/inventories_5y.json",  # 5-year EIA inventories tab (pipeline/eia_inventories_5y.py)
     "data/exclusions.json",
     "data/live/quotes.json",
     "data/coverage/coverage.json",
