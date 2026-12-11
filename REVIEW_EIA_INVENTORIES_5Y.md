@@ -2,17 +2,17 @@
 
 ## Branch & Scope
 - **Branch:** `feat/eia-inventories-5y-tab` (created from `main` at `59b9b96f731d88b6d273a6b98a09e40e9d87299c`; `main` untouched).
-- **Files Added on Branch:**
-  - `pipeline/eia_inventories_5y.py` — Fetches a rolling 5-year weekly history for commercial crude, SPR, total motor gasoline, distillate fuel oil, and working natural gas storage using `EIA_API_KEY` from the environment (never hardcoding or printing secrets) and writes `data/eia/inventories_5y.json` plus a ready flag under `data/_ready/eia_inventories/`.
-  - `site/src/tracker/eia_inventories_tab.js` — Renders the separate **EIA 5-Year Inventories** tab panel from `data/eia/inventories_5y.json` using safe DOM node creation (`textContent`).
-  - `REVIEW_EIA_INVENTORIES_5Y.md` — This review handoff document.
+- **Files Updated on Branch:**
+  - `pipeline/eia_inventories_5y.py` — Fetches rolling 5-year weekly EIA inventory history via `EIA_API_KEY` from the environment and computes Saxo/Kemp-style analytics: week-of-year 5-year seasonal min/max/median/mean bands, current surplus/deficit vs. seasonal 5-year average (value and %), position within the 5-year seasonal band (`seasonal_band_pct`), week-over-week net build/draw (`wow_delta`), 5-year percentile rank, and year-over-year delta/percentage.
+  - `site/src/tracker/eia_inventories_tab.js` — Renders the dedicated **EIA 5-Year Inventories** tab panel from `data/eia/inventories_5y.json` with an inline SVG seasonal range/mean chart, surplus/deficit & weekly build/draw summary table, and recent weekly observations table using safe DOM creation (`textContent`).
+  - `REVIEW_EIA_INVENTORIES_5Y.md` — Review checklist for independent inspection prior to merging into `main`.
 
 ## What Was Not Executed Here & Why
-- **No Shell or Outbound Network Access:** This session has GitHub MCP file access but no shell tool and no outbound network reachability to `api.eia.gov`, so `data/eia/inventories_5y.json` was not fetched or populated yet.
-- **UI Tab Wiring Pending Review:** A dedicated **EIA 5-Year Inventories** tab/button and script include in the tracker HTML/JS/CSS and `site/build.py` allowlist (`data/eia/inventories_5y.json`) are staged for independent review before wiring into the main build.
+- **No Shell or Outbound Network Access:** This session has GitHub MCP file access but no shell tool and no outbound network access to `api.eia.gov`, so live EIA data has not yet been fetched into `data/eia/inventories_5y.json`.
+- **UI Tab Wiring Pending Review:** The tab trigger button (`#eia-inventories-panel`), script include (`eia_inventories_tab.js`), and `site/build.py` allowlist entry (`data/eia/inventories_5y.json`) remain staged for your independent review before merging into `main`.
 
 ## Independent Reviewer Checklist (Do Not Merge Without Reviewing)
-1. Confirm `EIA_API_KEY` is configured as a repository/Actions secret (and never committed or printed in logs).
-2. Run `EIA_API_KEY="$EIA_API_KEY" python3 pipeline/eia_inventories_5y.py` and verify `data/eia/inventories_5y.json` contains 5 years of weekly observations (`~260` weeks per series) with valid units and non-empty `series`.
-3. Wire the **EIA 5-Year Inventories** tab container (`#eia-inventories-panel`), `eia_inventories_tab.js` script tag, and `"data/eia/inventories_5y.json"` allowlist entry in `site/build.py`, then run `python3 site/build.py` and `python3 -m pytest -q pipeline/tests`.
-4. Verify no secrets, unescaped dynamic HTML, or unintended edits to `data/lists/tradify247.json` or `data/briefs/deflators/_review.md` were introduced.
+1. Confirm `EIA_API_KEY` is stored as a repository/Actions secret (never committed or printed in logs).
+2. Run `EIA_API_KEY="$EIA_API_KEY" python3 pipeline/eia_inventories_5y.py` and verify `data/eia/inventories_5y.json` contains weekly observations across the 5-year window (`~260` weeks per series) with seasonal bands (`seasonal_bands`) and `series` arrays populated.
+3. Wire the `#eia-inventories-panel` tab button/container, `eia_inventories_tab.js`, and `"data/eia/inventories_5y.json"` in `site/build.py`, then run `python3 site/build.py` and `python3 -m pytest -q pipeline/tests`.
+4. Confirm no secrets, unescaped dynamic HTML, or unintended changes to `data/lists/tradify247.json` or `data/briefs/deflators/_review.md` exist before merging into `main`.

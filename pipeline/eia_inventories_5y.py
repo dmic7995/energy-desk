@@ -2,14 +2,18 @@
 """Fetch 5-year EIA petroleum & natural gas inventory history using EIA_API_KEY
 from the environment (never hardcoding or logging secrets).
 
-Reads EIA_API_KEY from the environment and queries EIA API v2 endpoints for
-commercial crude stocks, SPR crude stocks, total motor gasoline, distillate fuel oil,
-and working natural gas in underground storage over a rolling 5-year window.
+Builds Saxo/Kemp-style inventory analytics over the rolling 5-year window:
+- Latest level, 5-year min/max/avg, and 5-year percentile rank
+- Seasonal (week-of-year) historical band (min, max, median, 5-year seasonal mean)
+  and seasonal surplus/deficit vs. the 5-year seasonal average (Bcf / kbbl and %)
+- Week-over-week net build/draw and year-over-year delta/percentage
 """
 from __future__ import annotations
 
+from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 import json
+import math
 import os
 from pathlib import Path
 import sys
@@ -81,6 +85,57 @@ EIA_SERIES = [
 ]
 
 
+def _week_key(period_str: str) -> str:
+    """Return MM-DD or ISO week-of-year key for seasonal (Kemp-style) banding."""
+    s = str(period_str).strip()
+    try:
+        dt = datetime.strptime(s[:10], "%Y-%m-%d").date()
+        iso_wk = dt.isocalendar().week
+        return f"W{iso_wk:02d}"
+    except ValueError:
+        return s[-3:] if len(s) >= 3 else s
+
+
+def _median(vals: List[float]) -> Optional[float]:
+    if not vals:
+        return None
+    s = sorted(vals)
+    mid = len(s) // 2
+    if len(s) % 2 == 1:
+        return s[mid]
+    return (s[mid - 1] + s[mid]) / 2.0
+
+
+def _percentile(vals: List[float], target: Optional[float]) -> Optional[float]:
+    if not vals or target is None:
+        return None
+    leq = sum(1 for v in vals if v <= target)
+    return round((leq / len(vals)) * 100.0, 1)
+
+
+def build_seasonal_bands(deduped: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Compute historical week-of-year min/max/median/mean range across the window."""
+    grouped: Dict[str, List[float]] = defaultdict(list)
+    for pt in deduped:
+        wk = _week_key(pt["period"])
+        grouped[wk].append(float(pt["value"]))
+
+    bands: List[Dict[str, Any]] = []
+    for wk in sorted(grouped.keys()):
+        arr = grouped[wk]
+        avg_v = sum(arr) / len(arr)
+        med_v = _median(arr)
+        bands.append({
+            "week": wk,
+            "obs_years": len(arr),
+            "min": round(min(arr), 2),
+            "max": round(max(arr), 2),
+            "median": round(med_v, 2) if med_v is not None else None,
+            "mean": round(avg_v, 2),
+        })
+    return bands
+
+
 def _fetch_series(api_key: str, spec: Dict[str, Any], start_date: str, end_date: str) -> Dict[str, Any]:
     query: List[tuple[str, str]] = [
         ("api_key", api_key),
@@ -118,13 +173,15 @@ def _fetch_series(api_key: str, spec: Dict[str, Any], start_date: str, end_date:
             unit_detected = str(r["units"]).strip()
         observations.append({"period": period, "value": val})
 
-    # Deduplicate by period preserving last observation
     by_period: Dict[str, float] = {}
     for obs in observations:
         by_period[obs["period"]] = obs["value"]
     deduped = [{"period": p, "value": by_period[p]} for p in sorted(by_period.keys())]
 
     latest = deduped[-1] if deduped else None
+    prev = deduped[-2] if len(deduped) >= 2 else None
+    wow_delta = round(latest["value"] - prev["value"], 2) if (latest and prev) else None
+
     yoy_delta = None
     yoy_pct = None
     if len(deduped) >= 52:
@@ -133,7 +190,43 @@ def _fetch_series(api_key: str, spec: Dict[str, Any], start_date: str, end_date:
             yoy_delta = round(latest["value"] - prev_yr, 2)
             yoy_pct = round(((latest["value"] - prev_yr) / abs(prev_yr)) * 100.0, 2)
 
+    seasonal_bands = build_seasonal_bands(deduped)
+    band_by_wk = {b["week"]: b for b in seasonal_bands}
+
+    seasonal_vs_avg = None
+    seasonal_vs_avg_pct = None
+    seasonal_range_pct = None
+    if latest:
+        wk = _week_key(latest["period"])
+        b_match = band_by_wk.get(wk)
+        if b_match and isinstance(b_match.get("mean"), (int, float)) and b_match["mean"] != 0:
+            mean_val = float(b_match["mean"])
+            seasonal_vs_avg = round(latest["value"] - mean_val, 2)
+            seasonal_vs_avg_pct = round(((latest["value"] - mean_val) / abs(mean_val)) * 100.0, 2)
+            b_min = float(b_match["min"])
+            b_max = float(b_match["max"])
+            if b_max > b_min:
+                seasonal_range_pct = round(((latest["value"] - b_min) / (b_max - b_min)) * 100.0, 1)
+
+    # Enrich each point with seasonal 5y mean & band bounds for chart rendering
+    enriched_series: List[Dict[str, Any]] = []
+    for pt in deduped:
+        wk = _week_key(pt["period"])
+        b_info = band_by_wk.get(wk) or {}
+        s_mean = b_info.get("mean")
+        s_diff = round(pt["value"] - float(s_mean), 2) if isinstance(s_mean, (int, float)) else None
+        enriched_series.append({
+            "period": pt["period"],
+            "week": wk,
+            "value": pt["value"],
+            "seasonal_mean_5y": s_mean,
+            "seasonal_min_5y": b_info.get("min"),
+            "seasonal_max_5y": b_info.get("max"),
+            "seasonal_diff_5y": s_diff,
+        })
+
     vals = [x["value"] for x in deduped]
+    cur_val = latest["value"] if latest else None
     return {
         "id": spec["id"],
         "label": spec["label"],
@@ -141,13 +234,19 @@ def _fetch_series(api_key: str, spec: Dict[str, Any], start_date: str, end_date:
         "unit": unit_detected or spec["unit_fallback"],
         "observations_count": len(deduped),
         "latest_period": latest["period"] if latest else None,
-        "latest_value": latest["value"] if latest else None,
+        "latest_value": cur_val,
+        "wow_delta": wow_delta,
         "min_5y": round(min(vals), 2) if vals else None,
         "max_5y": round(max(vals), 2) if vals else None,
         "avg_5y": round(sum(vals) / len(vals), 2) if vals else None,
+        "percentile_5y": _percentile(vals, cur_val),
+        "seasonal_vs_avg": seasonal_vs_avg,
+        "seasonal_vs_avg_pct": seasonal_vs_avg_pct,
+        "seasonal_band_pct": seasonal_range_pct,
         "yoy_delta": yoy_delta,
         "yoy_pct": yoy_pct,
-        "series": deduped,
+        "seasonal_bands": seasonal_bands,
+        "series": enriched_series,
     }
 
 
@@ -179,11 +278,17 @@ def main() -> int:
                 "observations_count": 0,
                 "latest_period": None,
                 "latest_value": None,
+                "wow_delta": None,
                 "min_5y": None,
                 "max_5y": None,
                 "avg_5y": None,
+                "percentile_5y": None,
+                "seasonal_vs_avg": None,
+                "seasonal_vs_avg_pct": None,
+                "seasonal_band_pct": None,
                 "yoy_delta": None,
                 "yoy_pct": None,
+                "seasonal_bands": [],
                 "series": [],
                 "status": "error",
             }
@@ -193,6 +298,7 @@ def main() -> int:
         "generated_at": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "window_start": start_str,
         "window_end": end_str,
+        "methodology": "Saxo/Kemp-style 5-year seasonal range/mean banding, weekly build/draw, and surplus/deficit analytics",
         "source": "U.S. Energy Information Administration (EIA) Open Data API v2",
         "series": series_map,
         "errors": errors,
