@@ -19,7 +19,7 @@
  "n_rev_quarters": 21,
  "n_ocf_quarters": 17,
  "n_fcf_quarters": 17,
- "coverage_note": "Full Q1 2018+ standalone quarterly history (2018Q1\u20132026Q2, 25 quarters).",
+ "coverage_note": "Full Q1 2018+ standalone quarterly history (2018Q1–2026Q2, 25 quarters).",
  "quarterly": [
   {
    "qkey": "2018Q1",
@@ -230,7 +230,7 @@
    "qkey": "2019Q4",
    "end": "2019-12-31",
    "source": "SEC XBRL Q4-derived [V]",
-   "revenue": -100061000.0,
+   "revenue": 562865000.0,
    "rev_source": "SEC XBRL Q4-derived [V]",
    "cost_of_revenue": 92268000.0,
    "operating_income": -134483000.0,
@@ -240,7 +240,12 @@
    "ocf_source": "SEC XBRL Q4-derived [V]",
    "capex": 87085000.0,
    "dividends_paid": 0.0,
-   "fcf": 40095000.0
+   "fcf": 40095000.0,
+   "revenue_fix": {
+    "source": "Q4 6-K release, consolidated GAAP comparison, three months ended Dec 31 (in thousands): https://www.sec.gov/Archives/edgar/data/911971/000162828020002414/tkcq4-19erdocument.htm",
+    "reason": "stored Q4 was the year minus nine months across a change in consolidation, so it was negative",
+    "on": "2026-12-11"
+   }
   },
   {
    "qkey": "2020Q1",
@@ -326,7 +331,7 @@
    "qkey": "2020Q4",
    "end": "2020-12-31",
    "source": "SEC XBRL Q4-derived [V]",
-   "revenue": -307121000.0,
+   "revenue": 362296000.0,
    "rev_source": "SEC XBRL Q4-derived [V]",
    "cost_of_revenue": 47043000.0,
    "operating_income": -218587000.0,
@@ -337,7 +342,12 @@
    "capex": 2443000.0,
    "dividends_paid": 0.0,
    "buybacks": 15635000.0,
-   "fcf": 87438000.0
+   "fcf": 87438000.0,
+   "revenue_fix": {
+    "source": "Q4 6-K release, consolidated GAAP comparison, three months ended Dec 31 (in thousands): https://www.sec.gov/Archives/edgar/data/911971/000162828021003243/tkq4-20erdocument.htm",
+    "reason": "stored Q4 was the year minus nine months across a change in consolidation, so it was negative",
+    "on": "2026-12-11"
+   }
   },
   {
    "qkey": "2021Q1",
@@ -414,7 +424,7 @@
    "qkey": "2021Q4",
    "end": "2021-12-31",
    "source": "SEC XBRL Q4-derived [V]",
-   "revenue": -322406000.0,
+   "revenue": 196493000.0,
    "rev_source": "SEC XBRL Q4-derived [V]",
    "cost_of_revenue": 75204000.0,
    "operating_income": -238545000.0,
@@ -424,7 +434,12 @@
    "ocf_source": "SEC XBRL Q4-derived [V]",
    "capex": 19059000.0,
    "buybacks": 0.0,
-   "fcf": 14737000.0
+   "fcf": 14737000.0,
+   "revenue_fix": {
+    "source": "Q4 6-K release, consolidated GAAP comparison, three months ended Dec 31 (in thousands): https://www.sec.gov/Archives/edgar/data/911971/000162828022005269/tkq4-21erdocument.htm",
+    "reason": "stored Q4 was the year minus nine months across a change in consolidation, so it was negative",
+    "on": "2026-12-11"
+   }
   },
   {
    "qkey": "2022Q1",
@@ -916,6 +931,35 @@
     "filed": "2026-11-12",
     "currency": "USD"
    }
+  }
+ ],
+ "corrections": [
+  {
+   "qkey": "2021Q4",
+   "field": "revenue",
+   "old": -322406000.0,
+   "new": 196493000.0,
+   "on": "2026-12-11",
+   "reason": "stored Q4 was the year minus nine months across a change in consolidation, so it was negative",
+   "source": "Q4 6-K release, consolidated GAAP comparison, three months ended Dec 31 (in thousands): https://www.sec.gov/Archives/edgar/data/911971/000162828022005269/tkq4-21erdocument.htm"
+  },
+  {
+   "qkey": "2020Q4",
+   "field": "revenue",
+   "old": -307121000.0,
+   "new": 362296000.0,
+   "on": "2026-12-11",
+   "reason": "stored Q4 was the year minus nine months across a change in consolidation, so it was negative",
+   "source": "Q4 6-K release, consolidated GAAP comparison, three months ended Dec 31 (in thousands): https://www.sec.gov/Archives/edgar/data/911971/000162828021003243/tkq4-20erdocument.htm"
+  },
+  {
+   "qkey": "2019Q4",
+   "field": "revenue",
+   "old": -100061000.0,
+   "new": 562865000.0,
+   "on": "2026-12-11",
+   "reason": "stored Q4 was the year minus nine months across a change in consolidation, so it was negative",
+   "source": "Q4 6-K release, consolidated GAAP comparison, three months ended Dec 31 (in thousands): https://www.sec.gov/Archives/edgar/data/911971/000162828020002414/tkcq4-19erdocument.htm"
   }
  ]
 }

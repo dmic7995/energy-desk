@@ -34,7 +34,7 @@
         "filed": "2020-04-01",
         "how": "12M minus 9M"
       },
-      "eps_diluted": 2890,
+      "eps_diluted": 2.89,
       "eps_diluted_xbrl": {
         "tag": "EarningsPerShareBasicAndDiluted",
         "accn": "0000930413-19-001085",
@@ -53,6 +53,11 @@
       "fcf": 2207000,
       "fcf_xbrl": {
         "how": "OCF - capex"
+      },
+      "eps_diluted_fix": {
+        "source": "10-Q/10-K text 'Basic and diluted net income per share attributable to REX' (for example $1.45 for the quarter ended 2018-04-30, 10-Q filed 2018-06-04); XBRL accession 0000930413-19-001085",
+        "reason": "XBRL EPS tagged 1,000x too large; matches the 10-Q text and ties to the fiscal-2018 total of $4.91",
+        "on": "2026-12-11"
       }
     },
     {
@@ -68,13 +73,18 @@
       "capex": 3061000.0,
       "buybacks": 8586000.0,
       "fcf": -6581000.0,
-      "eps_diluted": 1450,
+      "eps_diluted": 1.45,
       "eps_diluted_xbrl": {
         "tag": "EarningsPerShareBasicAndDiluted",
         "accn": "0000930413-20-000944",
         "form": "10-K",
         "filed": "2020-04-01",
         "how": "reported 3M"
+      },
+      "eps_diluted_fix": {
+        "source": "10-Q/10-K text 'Basic and diluted net income per share attributable to REX' (for example $1.45 for the quarter ended 2018-04-30, 10-Q filed 2018-06-04); XBRL accession 0000930413-20-000944",
+        "reason": "XBRL EPS tagged 1,000x too large; matches the 10-Q text and ties to the fiscal-2018 total of $4.91",
+        "on": "2026-12-11"
       }
     },
     {
@@ -90,13 +100,18 @@
       "capex": 2752000.0,
       "buybacks": 8062000.0,
       "fcf": 19015000.0,
-      "eps_diluted": 1430,
+      "eps_diluted": 1.43,
       "eps_diluted_xbrl": {
         "tag": "EarningsPerShareBasicAndDiluted",
         "accn": "0000930413-20-000944",
         "form": "10-K",
         "filed": "2020-04-01",
         "how": "reported 3M"
+      },
+      "eps_diluted_fix": {
+        "source": "10-Q/10-K text 'Basic and diluted net income per share attributable to REX' (for example $1.45 for the quarter ended 2018-04-30, 10-Q filed 2018-06-04); XBRL accession 0000930413-20-000944",
+        "reason": "XBRL EPS tagged 1,000x too large; matches the 10-Q text and ties to the fiscal-2018 total of $4.91",
+        "on": "2026-12-11"
       }
     },
     {
@@ -112,13 +127,18 @@
       "capex": 2141000.0,
       "buybacks": 1771000.0,
       "fcf": 8481000.0,
-      "eps_diluted": 1860,
+      "eps_diluted": 1.86,
       "eps_diluted_xbrl": {
         "tag": "EarningsPerShareBasicAndDiluted",
         "accn": "0000930413-20-000944",
         "form": "10-K",
         "filed": "2020-04-01",
         "how": "reported 3M"
+      },
+      "eps_diluted_fix": {
+        "source": "10-Q/10-K text 'Basic and diluted net income per share attributable to REX' (for example $1.45 for the quarter ended 2018-04-30, 10-Q filed 2018-06-04); XBRL accession 0000930413-20-000944",
+        "reason": "XBRL EPS tagged 1,000x too large; matches the 10-Q text and ties to the fiscal-2018 total of $4.91",
+        "on": "2026-12-11"
       }
     },
     {
@@ -134,13 +154,18 @@
       "capex": 2821000.0,
       "buybacks": 3436000.0,
       "fcf": 16241000.0,
-      "eps_diluted": 170,
+      "eps_diluted": 0.17,
       "eps_diluted_xbrl": {
         "tag": "EarningsPerShareBasicAndDiluted",
         "accn": "0000930413-20-000944",
         "form": "10-K",
         "filed": "2020-04-01",
         "how": "reported 3M"
+      },
+      "eps_diluted_fix": {
+        "source": "10-Q/10-K text 'Basic and diluted net income per share attributable to REX' (for example $1.45 for the quarter ended 2018-04-30, 10-Q filed 2018-06-04); XBRL accession 0000930413-20-000944",
+        "reason": "XBRL EPS tagged 1,000x too large; matches the 10-Q text and ties to the fiscal-2018 total of $4.91",
+        "on": "2026-12-11"
       }
     },
     {
@@ -669,6 +694,53 @@
       "capex": 8412000.0,
       "buybacks": 0.0,
       "fcf": 17492000.0
+    }
+  ],
+  "corrections": [
+    {
+      "qkey": "2018Q1",
+      "field": "eps_diluted",
+      "old": 2890,
+      "new": 2.89,
+      "on": "2026-12-11",
+      "reason": "XBRL EPS tagged 1,000x too large; matches the 10-Q text and ties to the fiscal-2018 total of $4.91",
+      "source": "10-Q/10-K text 'Basic and diluted net income per share attributable to REX' (for example $1.45 for the quarter ended 2018-04-30, 10-Q filed 2018-06-04); XBRL accession 0000930413-19-001085"
+    },
+    {
+      "qkey": "2018Q2",
+      "field": "eps_diluted",
+      "old": 1450,
+      "new": 1.45,
+      "on": "2026-12-11",
+      "reason": "XBRL EPS tagged 1,000x too large; matches the 10-Q text and ties to the fiscal-2018 total of $4.91",
+      "source": "10-Q/10-K text 'Basic and diluted net income per share attributable to REX' (for example $1.45 for the quarter ended 2018-04-30, 10-Q filed 2018-06-04); XBRL accession 0000930413-20-000944"
+    },
+    {
+      "qkey": "2018Q3",
+      "field": "eps_diluted",
+      "old": 1430,
+      "new": 1.43,
+      "on": "2026-12-11",
+      "reason": "XBRL EPS tagged 1,000x too large; matches the 10-Q text and ties to the fiscal-2018 total of $4.91",
+      "source": "10-Q/10-K text 'Basic and diluted net income per share attributable to REX' (for example $1.45 for the quarter ended 2018-04-30, 10-Q filed 2018-06-04); XBRL accession 0000930413-20-000944"
+    },
+    {
+      "qkey": "2018Q4",
+      "field": "eps_diluted",
+      "old": 1860,
+      "new": 1.86,
+      "on": "2026-12-11",
+      "reason": "XBRL EPS tagged 1,000x too large; matches the 10-Q text and ties to the fiscal-2018 total of $4.91",
+      "source": "10-Q/10-K text 'Basic and diluted net income per share attributable to REX' (for example $1.45 for the quarter ended 2018-04-30, 10-Q filed 2018-06-04); XBRL accession 0000930413-20-000944"
+    },
+    {
+      "qkey": "2019Q1",
+      "field": "eps_diluted",
+      "old": 170,
+      "new": 0.17,
+      "on": "2026-12-11",
+      "reason": "XBRL EPS tagged 1,000x too large; matches the 10-Q text and ties to the fiscal-2018 total of $4.91",
+      "source": "10-Q/10-K text 'Basic and diluted net income per share attributable to REX' (for example $1.45 for the quarter ended 2018-04-30, 10-Q filed 2018-06-04); XBRL accession 0000930413-20-000944"
     }
   ]
 }

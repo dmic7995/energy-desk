@@ -2,7 +2,7 @@
  "ticker": "TGS",
  "safe_ticker": "TGS",
  "company_name": "Transportadora de Gas del Sur S.A.",
- "currency": "USD",
+ "currency": "ARS",
  "ciks": [
   "0000931427"
  ],
@@ -18,7 +18,7 @@
  "n_rev_quarters": 20,
  "n_ocf_quarters": 20,
  "n_fcf_quarters": 20,
- "coverage_note": "Post-2018 IPO / SEC reporting start (2021Q4\u20132026Q3, 20 quarters available from earliest SEC filing).",
+ "coverage_note": "Post-2018 IPO / SEC reporting start (2021Q4–2026Q3, 20 quarters available from earliest SEC filing).",
  "quarterly": [
   {
    "qkey": "2021Q4",
@@ -277,6 +277,17 @@
    "operating_income": 208151515000.0,
    "net_income": 110505910000.0,
    "dividends_paid": 0.0
+  }
+ ],
+ "corrections": [
+  {
+   "qkey": "all",
+   "field": "currency",
+   "old": "USD",
+   "new": "ARS",
+   "on": "2026-12-11",
+   "reason": "vendor values are in Argentine pesos (revenue ~ARS 5.2-6.0e11 a quarter); the USD label was wrong",
+   "source": "StockAnalysis [F] values in this file"
   }
  ]
 }

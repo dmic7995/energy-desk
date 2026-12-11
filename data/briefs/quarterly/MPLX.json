@@ -330,7 +330,7 @@
       "qkey": "2021Q4",
       "end": "2021-12-31",
       "source": "SEC XBRL Q4-derived [V]",
-      "revenue": 728000000.0,
+      "revenue": 2734000000,
       "rev_source": "SEC XBRL Q4-derived [V]",
       "cost_of_revenue": 1678000000.0,
       "net_income": 830000000.0,
@@ -339,7 +339,12 @@
       "ocf_source": "SEC XBRL Q4-derived [V]",
       "capex": 155000000.0,
       "buybacks": 165000000.0,
-      "fcf": 1085000000.0
+      "fcf": 1085000000.0,
+      "revenue_fix": {
+        "source": "SEC XBRL Revenues: 10-K 0001552000-22-000007 year minus 10-Q 0001552000-21-000042 nine months",
+        "reason": "Q4 re-derived from total revenues",
+        "on": "2026-12-11"
+      }
     },
     {
       "qkey": "2022Q1",
@@ -644,6 +649,17 @@
       "capex": 795000000.0,
       "buybacks": 50000000.0,
       "fcf": 682000000.0
+    }
+  ],
+  "corrections": [
+    {
+      "qkey": "2021Q4",
+      "field": "revenue",
+      "old": 728000000.0,
+      "new": 2734000000,
+      "on": "2026-12-11",
+      "reason": "Q4 re-derived from total revenues",
+      "source": "SEC XBRL Revenues: 10-K 0001552000-22-000007 year minus 10-Q 0001552000-21-000042 nine months"
     }
   ]
 }

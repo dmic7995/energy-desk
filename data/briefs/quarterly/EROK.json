@@ -18,7 +18,7 @@
  "n_rev_quarters": 6,
  "n_ocf_quarters": 7,
  "n_fcf_quarters": 7,
- "coverage_note": "Post-2018 IPO / SEC reporting start (2025Q1\u20132026Q3, 7 quarters available from earliest SEC filing).",
+ "coverage_note": "Post-2018 IPO / SEC reporting start (2025Q1–2026Q3, 7 quarters available from earliest SEC filing).",
  "quarterly": [
   {
    "qkey": "2024Q4",
@@ -68,7 +68,7 @@
    "qkey": "2025Q4",
    "end": "2025-12-31",
    "source": "Fincept [F]",
-   "revenue": 92978000.0,
+   "revenue": 23713000.0,
    "rev_source": "Fincept [F]",
    "cost_of_revenue": 39236000.0,
    "operating_income": -4312000.0,
@@ -76,7 +76,12 @@
    "operating_cash_flow": 5144000.0,
    "ocf_source": "Fincept [F]",
    "capex": 307000.0,
-   "fcf": 4837000.0
+   "fcf": 4837000.0,
+   "revenue_fix": {
+    "source": "424B4 https://www.sec.gov/Archives/edgar/data/2104882/000119312526224302/d37594d424b4.htm predecessor total revenues year 2025 minus SEC XBRL Revenues nine months 2025 (10-Q 0001193125-26-458250)",
+    "reason": "stored vendor figure matched neither the quarter nor the year",
+    "on": "2026-12-11"
+   }
   },
   {
    "qkey": "2026Q1",
@@ -125,5 +130,16 @@
   }
  ],
  "earliest_public_q": "2025Q1",
- "earliest_public_basis": "No SEC filing before 2026-01-23; earliest quarter on file is 2025Q1 (source: StockAnalysis [F]); the 424B4 filed 2026-05-14 (https://www.sec.gov/Archives/edgar/data/2104882/000119312526224302/d37594d424b4.htm) shows periods 2024Q4, 2025Q4, 2026Q1, with years before the listing as annual totals only (FY2024, FY2025). Scope: SEC filings only; check any earlier foreign exchange listing."
+ "earliest_public_basis": "No SEC filing before 2026-01-23; earliest quarter on file is 2025Q1 (source: StockAnalysis [F]); the 424B4 filed 2026-05-14 (https://www.sec.gov/Archives/edgar/data/2104882/000119312526224302/d37594d424b4.htm) shows periods 2024Q4, 2025Q4, 2026Q1, with years before the listing as annual totals only (FY2024, FY2025). Scope: SEC filings only; check any earlier foreign exchange listing.",
+ "corrections": [
+  {
+   "qkey": "2025Q4",
+   "field": "revenue",
+   "old": 92978000.0,
+   "new": 23713000.0,
+   "on": "2026-12-11",
+   "reason": "stored vendor figure matched neither the quarter nor the year",
+   "source": "424B4 https://www.sec.gov/Archives/edgar/data/2104882/000119312526224302/d37594d424b4.htm predecessor total revenues year 2025 minus SEC XBRL Revenues nine months 2025 (10-Q 0001193125-26-458250)"
+  }
+ ]
 }

@@ -462,11 +462,16 @@
    "operating_income": 2596212.0,
    "cost_of_revenue": 3130000.0,
    "net_income": 11617000.0,
-   "eps_diluted": 0.249245,
+   "eps_diluted": null,
    "operating_cash_flow": 11105000.0,
    "ocf_source": "Fincept [F]",
    "capex": 0.0,
-   "fcf": 11105000.0
+   "fcf": 11105000.0,
+   "eps_diluted_fix": {
+    "source": "PBT Land and Minerals 10-Q filed 2026-11-20 (CIK 2142855; 100 shares before closing) and StockAnalysis [F]",
+    "reason": "not the trust's figure: the trust (CIK 319654) reports no EPS; the ticker passed to New PBT on 2026-12-02",
+    "on": "2026-12-11"
+   }
   },
   {
    "qkey": "2025Q2",
@@ -477,11 +482,16 @@
    "operating_income": 2397255.0,
    "cost_of_revenue": 3652000.0,
    "net_income": 11969000.0,
-   "eps_diluted": 0.256797,
+   "eps_diluted": null,
    "operating_cash_flow": 13855000.0,
    "ocf_source": "Fincept [F]",
    "capex": 0.0,
-   "fcf": 13855000.0
+   "fcf": 13855000.0,
+   "eps_diluted_fix": {
+    "source": "PBT Land and Minerals 10-Q filed 2026-11-20 (CIK 2142855; 100 shares before closing) and StockAnalysis [F]",
+    "reason": "not the trust's figure: the trust (CIK 319654) reports no EPS; the ticker passed to New PBT on 2026-12-02",
+    "on": "2026-12-11"
+   }
   },
   {
    "qkey": "2025Q3",
@@ -516,11 +526,16 @@
    "operating_income": 3026801.0,
    "cost_of_revenue": 5616000.0,
    "net_income": 16534000.0,
-   "eps_diluted": 0.35474,
+   "eps_diluted": null,
    "operating_cash_flow": 17052000.0,
    "ocf_source": "Fincept [F]",
    "capex": 601000.0,
-   "fcf": 16451000.0
+   "fcf": 16451000.0,
+   "eps_diluted_fix": {
+    "source": "PBT Land and Minerals 10-Q filed 2026-11-20 (CIK 2142855; 100 shares before closing) and StockAnalysis [F]",
+    "reason": "not the trust's figure: the trust (CIK 319654) reports no EPS; the ticker passed to New PBT on 2026-12-02",
+    "on": "2026-12-11"
+   }
   },
   {
    "qkey": "2026Q2",
@@ -531,18 +546,23 @@
    "operating_income": 3870562.0,
    "cost_of_revenue": 5843000.0,
    "net_income": 16106000.0,
-   "eps_diluted": 0.345557,
+   "eps_diluted": null,
    "operating_cash_flow": 30535000.0,
    "ocf_source": "Fincept [F]",
    "capex": 19388000.0,
-   "fcf": 11147000.0
+   "fcf": 11147000.0,
+   "eps_diluted_fix": {
+    "source": "PBT Land and Minerals 10-Q filed 2026-11-20 (CIK 2142855; 100 shares before closing) and StockAnalysis [F]",
+    "reason": "not the trust's figure: the trust (CIK 319654) reports no EPS; the ticker passed to New PBT on 2026-12-02",
+    "on": "2026-12-11"
+   }
   },
   {
    "qkey": "2026Q3",
    "end": "2026-09-30",
    "source": "SEC XBRL [V]",
    "net_income": -310795.0,
-   "eps_diluted": -3108.0,
+   "eps_diluted": null,
    "revenue": 4977148.0,
    "rev_source": "StockAnalysis [F]",
    "operating_income": 3815491.0,
@@ -553,8 +573,61 @@
     "url": "https://www.sec.gov/Archives/edgar/data/319654/000119312526453311/pbt_10q_9-30-2026.htm",
     "how": "10-Q three months",
     "rows": "Royalty income; Distributable income (Statements of Distributable Income)"
+   },
+   "eps_diluted_fix": {
+    "source": "PBT Land and Minerals 10-Q filed 2026-11-20 (CIK 2142855; 100 shares before closing) and StockAnalysis [F]",
+    "reason": "not the trust's figure: the trust (CIK 319654) reports no EPS; the ticker passed to New PBT on 2026-12-02",
+    "on": "2026-12-11"
    }
   }
  ],
- "history_note": "Permian Basin Royalty Trust (SEC CIK 0000319654) has filed 10-Qs/10-Ks since well before 2018, so its history is public from Q1 2018. It reports royalty income and distributable income on a modified cash basis with no cash flow statement, so SEC XBRL has no standard revenue/OCF tags: the 2018Q1-2021Q3 quarters must be read from the trust's 10-Q/10-K text (royalty income = revenue; distributable income stands in for OCF; no capex, so FCF = distributable income). The ticker now maps to PBT Land and Minerals, Inc. (2026 conversion)."
+ "history_note": "Permian Basin Royalty Trust (SEC CIK 0000319654) has filed 10-Qs/10-Ks since well before 2018, so its history is public from Q1 2018. It reports royalty income and distributable income on a modified cash basis with no cash flow statement, so SEC XBRL has no standard revenue/OCF tags: the 2018Q1-2021Q3 quarters must be read from the trust's 10-Q/10-K text (royalty income = revenue; distributable income stands in for OCF; no capex, so FCF = distributable income). The ticker now maps to PBT Land and Minerals, Inc. (2026 conversion).",
+ "corrections": [
+  {
+   "qkey": "2025Q1",
+   "field": "eps_diluted",
+   "old": 0.249245,
+   "new": null,
+   "on": "2026-12-11",
+   "reason": "not the trust's figure: the trust (CIK 319654) reports no EPS; the ticker passed to New PBT on 2026-12-02",
+   "source": "PBT Land and Minerals 10-Q filed 2026-11-20 (CIK 2142855; 100 shares before closing) and StockAnalysis [F]"
+  },
+  {
+   "qkey": "2025Q2",
+   "field": "eps_diluted",
+   "old": 0.256797,
+   "new": null,
+   "on": "2026-12-11",
+   "reason": "not the trust's figure: the trust (CIK 319654) reports no EPS; the ticker passed to New PBT on 2026-12-02",
+   "source": "PBT Land and Minerals 10-Q filed 2026-11-20 (CIK 2142855; 100 shares before closing) and StockAnalysis [F]"
+  },
+  {
+   "qkey": "2026Q1",
+   "field": "eps_diluted",
+   "old": 0.35474,
+   "new": null,
+   "on": "2026-12-11",
+   "reason": "not the trust's figure: the trust (CIK 319654) reports no EPS; the ticker passed to New PBT on 2026-12-02",
+   "source": "PBT Land and Minerals 10-Q filed 2026-11-20 (CIK 2142855; 100 shares before closing) and StockAnalysis [F]"
+  },
+  {
+   "qkey": "2026Q2",
+   "field": "eps_diluted",
+   "old": 0.345557,
+   "new": null,
+   "on": "2026-12-11",
+   "reason": "not the trust's figure: the trust (CIK 319654) reports no EPS; the ticker passed to New PBT on 2026-12-02",
+   "source": "PBT Land and Minerals 10-Q filed 2026-11-20 (CIK 2142855; 100 shares before closing) and StockAnalysis [F]"
+  },
+  {
+   "qkey": "2026Q3",
+   "field": "eps_diluted",
+   "old": -3108.0,
+   "new": null,
+   "on": "2026-12-11",
+   "reason": "not the trust's figure: the trust (CIK 319654) reports no EPS; the ticker passed to New PBT on 2026-12-02",
+   "source": "PBT Land and Minerals 10-Q filed 2026-11-20 (CIK 2142855; 100 shares before closing) and StockAnalysis [F]"
+  }
+ ],
+ "entity_note": "Permian Basin Royalty Trust (CIK 319654) through 2026Q3. On 2026-12-02 the trust was terminated and each unit exchanged for one Class A share of PBT Land and Minerals, Inc. (CIK 2142855), which now trades as PBT."
 }
