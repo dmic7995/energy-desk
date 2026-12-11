@@ -404,6 +404,11 @@
           <p class="muted">U.S. commercial crude (ex-SPR), SPR, gasoline, distillate and Lower-48 working gas against their 5-year range and average for the same week, with the weekly build or draw. Source: EIA Open Data API v2 (<code>data/eia/inventories_5y.json</code>).</p>
           <div id="eia-inventories-panel"></div>
         </article>
+        <article class="card">
+          <div class="card-head"><h2>Chart Workbench — Research Charts &amp; Analytics</h2></div>
+          <p class="muted">Plot EIA inventories, commodity and macro prices, FRED series and desk equities together. Transform, smooth, annotate, zoom, then run statistics, correlations, lead/lag and regressions. Save charts in this browser, copy a link, or export PNG, CSV or the chart recipe.</p>
+          <div id="chart-workbench"><p class="muted">Loading…</p></div>
+        </article>
       </section>
     </main>
 
@@ -490,5 +495,10 @@
   <script src="./breve_bridge.js"></script>
   <script src="./app.js"></script>
   <script src="./tracker/eia_inventories_tab.js"></script>
+  <script src="./tracker/vendor/chart.umd.min.js"></script>
+  <script src="./tracker/vendor/hammer.min.js"></script>
+  <script src="./tracker/vendor/chartjs-plugin-zoom.min.js"></script>
+  <script src="./tracker/vendor/chartjs-plugin-annotation.min.js"></script>
+  <script src="./tracker/chart_workbench.js"></script>
 </body>
 </html>
