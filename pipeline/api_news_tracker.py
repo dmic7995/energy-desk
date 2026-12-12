@@ -100,7 +100,7 @@ def week_ending(release: date) -> date:
 
 
 # ---------------------------------------------------------------- parsing
-NUM = r"(\d{1,3}(?:\.\d{1,3})?)\s*(?:million|mln|mn|m)\b\s*(?:barrels?|bbls?)?"
+NUM = r"(\d{1,3}(?:\.\d{1,3})?)\s*(?:million|mln|mn|mm|m)\b\s*(?:barrels?|bbls?)?"
 NEG = r"(draw|drew|fell|fall|falls|fallen|declin\w*|decreas\w*|drop\w*|slid|slump\w*|plung\w*|shed|lower)"
 POS = r"(build|built|rose|rise|rises|risen|increas\w*|gain\w*|climb\w*|jump\w*|add\w*|swell\w*|grew|higher)"
 SERIES_WORDS = [("crude_cushing", r"cushing"), ("gasoline_total", r"gasoline"), ("distillate_total", r"distillate|diesel|heating oil")]
@@ -165,7 +165,7 @@ def from_gdelt(start: datetime, end: datetime) -> List[Dict[str, Any]]:
                 print(f"gdelt: query {i + 1} attempt {attempt + 1} failed (HTTP {code or type(e).__name__})", file=sys.stderr)
                 if code not in (429, 500, 502, 503, 504, None):
                     break
-                time.sleep(15 * (attempt + 1))
+                time.sleep(45 * (attempt + 1))
         print(f"gdelt: query {i + 1}: {len(arts)} articles")
         for a in arts:
             try:
@@ -282,7 +282,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     items = from_gdelt(start, end) + from_rss() + ([] if a.no_x else from_x(start, end))
     new = to_readings(items, overrides)
     if a.debug:  # headline diagnostics for tuning the parser (titles only, truncated)
-        for it in sorted(items, key=lambda i: i["published"])[-60:]:
+        for it in [i for i in sorted(items, key=lambda i: i["published"]) if API_MENTION.search(i["text"]) or "petroleum institute" in i["text"].lower()][-80:]:
             rel = release_for_publish_time(it["published"], overrides)
             print(f"  [{it['origin']}] {it['published']:%Y-%m-%d %H:%M} rel={rel} parsed={parse_text(it['text'])} :: {it['text'][:110]}")
     print(f"items {len(items)} (gdelt {sum(i['origin'] == 'gdelt' for i in items)}, rss {sum(i['origin'] == 'rss' for i in items)}, "
