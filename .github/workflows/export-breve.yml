@@ -1,7 +1,7 @@
 name: W12 Export Breve
 on:
   schedule:
-    - cron: '02 12,13 * * *'
+    - cron: '02 12,13,14,15 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,16 +14,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Timezone gate (08:02 ET)
-        if: github.event_name == 'schedule'
-        run: python pipeline/tz_gate.py --at 08:02 --tz America/New_York --window 15
+      - name: Timezone gate (08:00-12:00 ET, once per day)
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python pipeline/tz_gate.py --between 08:00-12:00 --tz America/New_York --once-per-session data/_state/breve_session.txt --soft
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Install deps
+        if: steps.gate.outputs.ok == 'true'
         run: pip install -r requirements.txt
       - name: Sparse-checkout Fincept Terminal scripts
+        if: steps.gate.outputs.ok == 'true'
         run: |
           git clone --depth 1 --filter=blob:none --sparse https://github.com/Fincept-Corporation/FinceptTerminal.git .fincept_scripts
           git -C .fincept_scripts sparse-checkout set fincept-qt/scripts
       - name: Refresh pre-market quotes, RSS feeds, and Fincept corporate/news data
+        if: steps.gate.outputs.ok == 'true'
         env:
           FINCEPT_SCRIPTS_DIR: ${{ github.workspace }}/.fincept_scripts/fincept-qt/scripts
           EIA_API_KEY: ${{ secrets.EIA_USER_AGENT || secrets.EIA_API_KEY }}
@@ -33,10 +41,14 @@ jobs:
           python pipeline/feeds.py || true
           python pipeline/fincept_tabula_sync.py || true
       - name: Export for Breve Matutinum
-        run: python pipeline/export_breve.py
+        if: steps.gate.outputs.ok == 'true'
+        run: |
+          python pipeline/export_breve.py
+          python pipeline/tz_gate.py --between 08:00-12:00 --tz America/New_York --mark data/_state/breve_session.txt
       - name: Commit
+        if: steps.gate.outputs.ok == 'true'
         run: |
           git config user.name "energy-desk-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/live/ data/fincept/ data/news/fincept_news.json work/ exports/breve/ data/_ready/ || true
+          git add data/_state/ data/live/ data/fincept/ data/news/fincept_news.json work/ exports/breve/ data/_ready/ || true
           git diff --cached --quiet || (git commit -m "data(breve): daily 08:02 ET export + Fincept corporate/news" && git push) || true
