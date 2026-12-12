@@ -1,0 +1,47 @@
+# Free tracker for API (American Petroleum Institute) weekly inventory numbers reported in news headlines
+# (GDELT + RSS) and, once credits are loaded, X posts (secret X_USER_AGENT = X bearer token).
+# API publishes Tuesdays ~4:30 pm ET (Wednesday after a Monday holiday); runs Tue-Thu evenings.
+name: API news tracker
+
+on:
+  schedule:
+    - cron: "40 23 * * 2-4"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Look-back days (GDELT keeps about 90)"
+        default: "4"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: api-news
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Parse API figures from headlines
+        env:
+          X_USER_AGENT: ${{ secrets.X_USER_AGENT }}
+          X_MAX_READS: "50"
+        run: |
+          DAYS="${{ github.event.inputs.days }}"
+          DAYS="${DAYS:-4}"
+          NOX=""
+          # X costs per post read: only Tuesday and Wednesday evenings (Wednesday covers holiday weeks)
+          if [ "$(date -u +%u)" = "4" ] || [ "$DAYS" -gt 7 ]; then NOX="--no-x"; fi
+          python pipeline/api_news_tracker.py --days "$DAYS" $NOX
+      - name: Commit
+        run: |
+          git config user.name "energy-desk bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/api/news
+          git commit -m "data(api-news): headline-reported API inventory figures" || echo "nothing to commit"
+          git -c push.negotiate=true push || (git pull --rebase && git push)
