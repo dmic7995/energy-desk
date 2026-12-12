@@ -64,10 +64,12 @@ def inject_tabula_adapter(dist_tabula_index: str) -> None:
         html = html.replace("<head>", "<head>" + tag, 1)
     else:
         html = tag + "\n" + html
-    # Live tape timeframes (1m/15s/1s/Tick). Must load after the chart script (needs its globals).
-    tape = '<script src="./tape_adapter.js"></script>'
-    if tape not in html:
-        html = html.replace("</body>", tape + "</body>", 1) if "</body>" in html else html + tape
+    # Live tape timeframes (1m/15s/1s/Tick) & TradingView-style drawing tools.
+    # Must load after the inline chart script (they hook its globals without touching index.html).
+    for script in ("./tape_adapter.js", "./drawing_adapter.js"):
+        s_tag = f'<script src="{script}"></script>'
+        if s_tag not in html:
+            html = html.replace("</body>", s_tag + "</body>", 1) if "</body>" in html else html + s_tag
     with open(dist_tabula_index, "w", encoding="utf-8") as f:
         f.write(html)
 
