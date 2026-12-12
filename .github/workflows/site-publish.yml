@@ -14,6 +14,7 @@ on:
       - 'data/stocks.json'
       - 'data/setups.json'
       - 'data/bars/**'
+      - 'data/flow/**'
       - '.github/workflows/site-publish.yml'
   workflow_run:
     workflows: ['W10 Site Build', 'W9 Undercovered Screen', 'W8 Brief Assemble (Gemini)']
