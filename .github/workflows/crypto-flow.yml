@@ -4,9 +4,6 @@ name: W16 Crypto Order Flow
 on:
   schedule:
     - cron: '17 * * * *'
-  push:
-    branches: [feat/btc-tape]
-    paths: [.github/workflows/crypto-flow.yml]
   workflow_dispatch:
 permissions:
   contents: write
