@@ -145,10 +145,10 @@ def _get(url: str, headers: Optional[Dict[str, str]] = None, timeout: int = 40) 
 
 def from_gdelt(start: datetime, end: datetime) -> List[Dict[str, Any]]:
     items = []
-    queries = ['"American Petroleum Institute" crude', '"API" crude inventories barrels', '"API" crude stocks barrels']
+    queries = ['("American Petroleum Institute" OR "API data" OR "API report" OR "API reported") crude']
     for i, q in enumerate(queries):
         if i:
-            time.sleep(6)  # GDELT asks for at most one request every 5 seconds
+            time.sleep(20)  # GDELT asks for at most one request every 5 seconds; shared runners need more
         params = {"query": q + " sourcelang:english", "mode": "artlist", "format": "json", "maxrecords": "250",
                   "startdatetime": start.strftime("%Y%m%d%H%M%S"), "enddatetime": end.strftime("%Y%m%d%H%M%S"), "sort": "datedesc"}
         arts, url = [], "https://api.gdeltproject.org/api/v2/doc/doc?" + urlencode(params)
@@ -273,6 +273,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--days", type=int, default=4, help="look-back window (GDELT keeps about 90 days)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-x", action="store_true", help="skip X even if the secret is set")
+    ap.add_argument("--debug", action="store_true", help="print headlines and what was parsed")
     a = ap.parse_args(argv)
     cfg = json.loads(CONFIG.read_text()) if CONFIG.exists() else {}
     overrides = cfg.get("release_overrides", {})
@@ -280,6 +281,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     start = end - timedelta(days=a.days)
     items = from_gdelt(start, end) + from_rss() + ([] if a.no_x else from_x(start, end))
     new = to_readings(items, overrides)
+    if a.debug:  # headline diagnostics for tuning the parser (titles only, truncated)
+        for it in sorted(items, key=lambda i: i["published"])[-60:]:
+            rel = release_for_publish_time(it["published"], overrides)
+            print(f"  [{it['origin']}] {it['published']:%Y-%m-%d %H:%M} rel={rel} parsed={parse_text(it['text'])} :: {it['text'][:110]}")
     print(f"items {len(items)} (gdelt {sum(i['origin'] == 'gdelt' for i in items)}, rss {sum(i['origin'] == 'rss' for i in items)}, "
           f"x {sum(i['origin'] == 'x' for i in items)}); parsed readings {len(new)}")
     rpath, apath = OUT_DIR / "readings.json", OUT_DIR / "accepted.json"
