@@ -1,4 +1,3 @@
-# rerun: api-only diagnostics
 # Free tracker for API (American Petroleum Institute) weekly inventory numbers reported in news headlines
 # (GDELT + RSS) and, once credits are loaded, X posts (secret X_USER_AGENT = X bearer token).
 # API publishes Tuesdays ~4:30 pm ET (Wednesday after a Monday holiday); runs Tue-Thu evenings.
@@ -7,9 +6,6 @@ name: API news tracker
 on:
   schedule:
     - cron: "40 23 * * 2-4"
-  push:
-    branches: [feat/api-news-tracker]
-    paths: [.github/workflows/api-news.yml]
   workflow_dispatch:
     inputs:
       days:
@@ -37,13 +33,11 @@ jobs:
           X_MAX_READS: "50"
         run: |
           DAYS="${{ github.event.inputs.days }}"
-          if [ "${{ github.event_name }}" = "push" ]; then DAYS=90; fi
           DAYS="${DAYS:-4}"
           NOX=""
           # X costs per post read: only Tuesday and Wednesday evenings (Wednesday covers holiday weeks)
           if [ "$(date -u +%u)" = "4" ] || [ "$DAYS" -gt 7 ]; then NOX="--no-x"; fi
-          DBG=""; if [ "${{ github.event_name }}" = "push" ]; then DBG="--debug"; fi
-          python pipeline/api_news_tracker.py --days "$DAYS" $NOX $DBG
+          python pipeline/api_news_tracker.py --days "$DAYS" $NOX
       - name: Commit
         run: |
           git config user.name "energy-desk bot"
