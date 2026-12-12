@@ -1,23 +1,66 @@
 {
   "_about": "American Petroleum Institute (API) Weekly Statistical Bulletin loader settings. No secrets here: the key goes in the API_WSB_KEY secret and the feed address in API_WSB_URL. Read data/api/README.md.",
   "publish_to_site": false,
+  "publish_news_readings": false,
+  "release_overrides": {},
+  "_release_overrides_help": "Tuesday of the week -> actual API release date, for special holidays on API's published schedule, e.g. {\"2027-01-19\": \"2027-01-20\"}",
   "units_in": "mbbl",
   "release_offset_days": 4,
   "series": {
-    "crude_commercial": {"label": "US Commercial Crude Oil Stocks (API)", "aliases": ["crude", "crude_oil", "crude_stocks"]},
-    "crude_cushing": {"label": "Cushing Crude Oil Stocks (API)", "aliases": ["cushing"]},
-    "gasoline_total": {"label": "US Total Motor Gasoline Stocks (API)", "aliases": ["gasoline", "gasoline_stocks"]},
-    "distillate_total": {"label": "US Distillate Fuel Oil Stocks (API)", "aliases": ["distillate", "distillates"]}
+    "crude_commercial": {
+      "label": "US Commercial Crude Oil Stocks (API)",
+      "aliases": [
+        "crude",
+        "crude_oil",
+        "crude_stocks"
+      ]
+    },
+    "crude_cushing": {
+      "label": "Cushing Crude Oil Stocks (API)",
+      "aliases": [
+        "cushing"
+      ]
+    },
+    "gasoline_total": {
+      "label": "US Total Motor Gasoline Stocks (API)",
+      "aliases": [
+        "gasoline",
+        "gasoline_stocks"
+      ]
+    },
+    "distillate_total": {
+      "label": "US Distillate Fuel Oil Stocks (API)",
+      "aliases": [
+        "distillate",
+        "distillates"
+      ]
+    }
   },
   "http": {
     "auth_header": "Authorization",
     "auth_prefix": "Bearer ",
     "format": "json",
     "records_path": "",
-    "field_map": {"period": "period", "series": "series", "value": "value", "change": "change", "release_date": "release_date", "consensus": "consensus", "units": "units"}
+    "field_map": {
+      "period": "period",
+      "series": "series",
+      "value": "value",
+      "change": "change",
+      "release_date": "release_date",
+      "consensus": "consensus",
+      "units": "units"
+    }
   },
   "db": {
     "table": "api_wsb",
-    "field_map": {"period": "period", "series": "series", "value": "value", "change": "change", "release_date": "release_date", "consensus": "consensus", "units": "units"}
+    "field_map": {
+      "period": "period",
+      "series": "series",
+      "value": "value",
+      "change": "change",
+      "release_date": "release_date",
+      "consensus": "consensus",
+      "units": "units"
+    }
   }
 }
