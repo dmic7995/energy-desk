@@ -172,10 +172,20 @@ def build_developments() -> List[Dict[str, Any]]:
         for e in earns[-2:]:
             if not isinstance(e, dict) or e.get("eps_actual") is None:
                 continue
-            surp = e.get("surprise_pct")
             dt = str(e.get("report_date") or "")[:10]
-            read = "Supports" if (surp is not None and float(surp) > 2.0) else ("Challenges" if (surp is not None and float(surp) < -2.0) else "Neutral")
-            hl = f"Quarterly EPS {e['eps_actual']:.2f} vs. {e.get('eps_estimate', 0):.2f} est." + (f" ({float(surp):+.1f}% surprise)" if surp is not None else "")
+            if not dt:
+                continue  # no report date: cannot place it on the timeline
+            try:
+                actual = float(e["eps_actual"])
+                est = None if e.get("eps_estimate") is None else float(e["eps_estimate"])
+                surp = None if e.get("surprise_pct") is None else float(e["surprise_pct"])
+            except (TypeError, ValueError):
+                print(f"developments: {tk} {dt}: non-numeric earnings fields, skipped", file=sys.stderr)
+                continue
+            read = "Supports" if (surp is not None and surp > 2.0) else ("Challenges" if (surp is not None and surp < -2.0) else "Neutral")
+            # no estimate on file: say so rather than printing a made-up 0.00 consensus
+            hl = f"Quarterly EPS {actual:.2f}" + (f" vs. {est:.2f} est." if est is not None else " (no consensus estimate on file)") \
+                + (f" ({surp:+.1f}% surprise)" if surp is not None else "")
             k = (tk, dt, hl[:60])
             if dt and k not in seen:
                 seen.add(k)

@@ -29,3 +29,13 @@ The key is only ever sent in the auth header. It is never printed or written to 
 ## How the site uses it
 
 In **V. Chart Workbench → Report-Day Reaction**, set **Source → API**. The reaction is measured from the **Tuesday close to the Wednesday open**, the overnight move after API's release and before EIA's report at 10:30. The surprise is measured against the 5-year EIA normal for the week or, where your feed supplies one, against the consensus. The panel also shows how often API and EIA agreed on direction.
+
+## Option 3: free headline tracker (runs automatically)
+
+`pipeline/api_news_tracker.py` reads API's weekly figures from public news headlines. It runs through `.github/workflows/api-news.yml` every Tuesday, Wednesday and Thursday at 23:40 UTC.
+
+- **Sources:** GDELT (free, no key) and the desk's RSS feeds. X posts are added once credits are loaded; the bearer token is in the secret `X_USER_AGENT`. X is read only on Tuesday and Wednesday evenings, up to 50 posts per run, which is about $0.25 a run.
+- **Accuracy rule:** a weekly number is accepted only when two different outlets agree to within 0.15 million barrels. Numbers that disagree go to `conflicts`, and numbers with only one outlet go to `unconfirmed`. The tracker skips headlines about forecasts, EIA, production or exports.
+- **What's stored:** `data/api/news/readings.json` and `accepted.json`, holding only the parsed numbers, outlet, link and time, with no article text.
+- **History:** GDELT keeps about 90 days, so a manual run with `days=90` backfills one quarter at most. Older weeks need the licensed feed or manual entry (Option 1).
+- **On the site:** news figures appear only after you set `"publish_news_readings": true` in `config.json`. Data loaded under Options 1 and 2 takes precedence over news figures for the same week.

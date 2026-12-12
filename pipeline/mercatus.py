@@ -29,10 +29,10 @@ from zoneinfo import ZoneInfo
 START = "1930-01-01"
 P1 = int((dt.datetime(1930, 1, 1, tzinfo=dt.timezone.utc)).timestamp())
 SERIES = [  # key, Yahoo symbol, name, group, unit, decimals, seed
-    ("WTI", "CL=F", "WTI crude", "Energy", "USD/bbl", 2, "eia_wti"),
+    ("WTI", "CL=F", "WTI crude (CL front-month futures)", "Energy", "USD/bbl", 2, "eia_wti"),
     ("BRENT", "BZ=F", "Brent crude", "Energy", "USD/bbl", 2, "eia_brent"),
     ("WCS", None, "Western Canadian Select", "Energy", "USD/bbl", 2, None),
-    ("GOLD", "GC=F", "Gold", "Metals", "USD/oz", 1, "gold"),
+    ("GOLD", "GC=F", "Gold (GC front-month futures)", "Metals", "USD/oz", 1, "gold"),
     ("SILVER", "SI=F", "Silver", "Metals", "USD/oz", 3, None),
     ("PALLADIUM", "PA=F", "Palladium", "Metals", "USD/oz", 1, None),
     ("SPX", "^GSPC", "S&P 500", "Indices", "points", 2, None),

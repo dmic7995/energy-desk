@@ -76,6 +76,7 @@ def run_volatility_clustering(
     med_window: int = 63,
     ewma_lambda: float = 0.94,
     annualization_days: int = 252,
+    brief_context: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Compute volatility clustering diagnostics and brief payload for one series."""
     filtered = [

@@ -18,6 +18,7 @@ PUBLIC_DATA_ALLOWLIST = [
     "data/setups.json",
     "data/cpi.csv",
     "data/stocks.json",
+    "data/briefs/quants.json",  # unified quant brief payload (pipeline/quants/run_quants.py)
     "data/eia/inventories_5y.json",  # 5-year EIA inventories tab (pipeline/eia_inventories_5y.py)
     "data/fincept/fred_series.json",  # FRED series for the chart workbench (FRED terms notice shown on charts)
     "data/exclusions.json",
@@ -39,6 +40,7 @@ PUBLIC_DATA_ALLOWLIST = [
 PUBLIC_DIR_ALLOWLIST = [
     "data/undercovered/raw",  # full lists, so the sector filter can show every GICS sector
     "data/bars",
+    "data/flow",  # Kraken 1-minute buy/sell volume bars for the order-flow zones panel
     "data/intraday",  # present in Actions cache / local builds when rebuilt nightly
     "data/briefs/pdf",
     "data/briefs/html",
@@ -170,6 +172,39 @@ def _brief_quote_for_ticker(tk: str) -> dict:
     return out
 
 
+def publish_api_section(dist):
+    cfg_path = "data/api/config.json"
+    if not os.path.exists(cfg_path):
+        return
+    with open(cfg_path) as f:
+        cfg = json.load(f)
+    doc, rows = None, {}
+    lic = "data/api/private/wsb_weekly.json"
+    if cfg.get("publish_to_site") is True and os.environ.get("API_WSB_PUBLISH") == "1" and os.path.exists(lic):
+        with open(lic) as f:
+            doc = json.load(f)
+        for key, rs in doc.get("series", {}).items():
+            rows.setdefault(key, {}).update({r["period"]: r for r in rs})
+    news = "data/api/news/accepted.json"
+    if cfg.get("publish_news_readings") is True and os.path.exists(news):
+        with open(news) as f:
+            acc = json.load(f)
+        for r in acc.get("accepted", []):  # licensed rows win where both exist
+            rows.setdefault(r["series"], {}).setdefault(r["period"], {
+                "period": r["period"], "release_date": r["release_date"], "value": None, "change": r["change"],
+                "consensus": None, "origin": "news:" + ",".join(r["outlets"])})
+        doc = doc or {"source": "API figures as reported by news outlets (two-outlet agreement)", "generated_at": acc.get("generated_at")}
+    if not rows:
+        return
+    doc = dict(doc)
+    doc["labels"] = {k: v["label"] for k, v in cfg.get("series", {}).items()}
+    doc["series"] = {k: [v[p] for p in sorted(v)] for k, v in rows.items()}
+    dst = os.path.join(dist, "data/api/wsb_weekly.json")
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    with open(dst, "w") as f:
+        json.dump(doc, f)
+
+
 def build_briefs_index(dist: str, include_workbooks: bool) -> None:
     files = []
     statuses = {}
@@ -289,15 +324,10 @@ def main():
         if os.path.isdir(rel_dir):
             shutil.copytree(rel_dir, os.path.join(dist, rel_dir), dirs_exist_ok=True)
 
-    # API (American Petroleum Institute) WSB data is licensed (LSEG/ICE): off the public site unless
-    # data/api/config.json "publish_to_site" is true AND the build sets API_WSB_PUBLISH=1.
-    api_src = "data/api/private/wsb_weekly.json"
-    if os.environ.get("API_WSB_PUBLISH") == "1" and os.path.exists(api_src):
-        with open("data/api/config.json") as f:
-            if json.load(f).get("publish_to_site") is True:
-                dst = os.path.join(dist, "data/api/wsb_weekly.json")
-                os.makedirs(os.path.dirname(dst), exist_ok=True)
-                shutil.copy2(api_src, dst)
+    # API (American Petroleum Institute) WSB data is licensed (LSEG/ICE): off the public site by default.
+    # Licensed loads (data/api/private/) need config "publish_to_site" AND API_WSB_PUBLISH=1.
+    # News-reported figures (data/api/news/accepted.json) need config "publish_news_readings".
+    publish_api_section(dist)
 
     include_wb = os.environ.get("INCLUDE_WORKBOOKS", "1") == "1"
     build_briefs_index(dist, include_workbooks=include_wb)
