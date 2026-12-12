@@ -18,6 +18,7 @@ PUBLIC_DATA_ALLOWLIST = [
     "data/setups.json",
     "data/cpi.csv",
     "data/stocks.json",
+    "data/lists/industry_map.json",  # industry for tickers on no watchlist
     "data/eia/inventories_5y.json",  # 5-year EIA inventories tab (pipeline/eia_inventories_5y.py)
     "data/fincept/fred_series.json",  # FRED series for the chart workbench (FRED terms notice shown on charts)
     "data/exclusions.json",
@@ -61,6 +62,10 @@ def inject_tabula_adapter(dist_tabula_index: str) -> None:
         html = html.replace("<head>", "<head>" + tag, 1)
     else:
         html = tag + "\n" + html
+    # Live tape timeframes (1m/15s/1s/Tick). Must load after the chart script (needs its globals).
+    tape = '<script src="./tape_adapter.js"></script>'
+    if tape not in html:
+        html = html.replace("</body>", tape + "</body>", 1) if "</body>" in html else html + tape
     with open(dist_tabula_index, "w", encoding="utf-8") as f:
         f.write(html)
 
