@@ -151,12 +151,22 @@ def from_gdelt(start: datetime, end: datetime) -> List[Dict[str, Any]]:
             time.sleep(6)  # GDELT asks for at most one request every 5 seconds
         params = {"query": q + " sourcelang:english", "mode": "artlist", "format": "json", "maxrecords": "250",
                   "startdatetime": start.strftime("%Y%m%d%H%M%S"), "enddatetime": end.strftime("%Y%m%d%H%M%S"), "sort": "datedesc"}
-        try:
-            body = _get("https://api.gdeltproject.org/api/v2/doc/doc?" + urlencode(params))
-            arts = json.loads(body).get("articles", []) if body.strip().startswith("{") else []
-        except Exception as e:  # network or rate limit: log and carry on
-            print(f"gdelt: query {i + 1} failed: {type(e).__name__}", file=sys.stderr)
-            continue
+        arts, url = [], "https://api.gdeltproject.org/api/v2/doc/doc?" + urlencode(params)
+        for attempt in range(4):  # back off on rate limits (HTTP 429) and brief outages
+            try:
+                body = _get(url)
+                if body.strip().startswith("{"):
+                    arts = json.loads(body).get("articles", [])
+                else:
+                    print(f"gdelt: query {i + 1} returned a message instead of JSON: {body.strip()[:120]!r}", file=sys.stderr)
+                break
+            except Exception as e:
+                code = getattr(e, "code", None)
+                print(f"gdelt: query {i + 1} attempt {attempt + 1} failed (HTTP {code or type(e).__name__})", file=sys.stderr)
+                if code not in (429, 500, 502, 503, 504, None):
+                    break
+                time.sleep(15 * (attempt + 1))
+        print(f"gdelt: query {i + 1}: {len(arts)} articles")
         for a in arts:
             try:
                 ts = datetime.strptime(a["seendate"], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
