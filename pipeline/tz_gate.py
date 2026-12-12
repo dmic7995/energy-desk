@@ -49,6 +49,9 @@ def main(argv=None):
 
     if a.mark:
         s, e = (a.between or "00:00-23:59").split("-")
+        if not in_window(now, _mins(s), _mins(e)):  # a manual run outside the window must not use up tonight's session
+            print(f"tz_gate: {now.isoformat()} is outside {a.between}; session not marked")
+            return 0
         os.makedirs(os.path.dirname(a.mark) or ".", exist_ok=True)
         with open(a.mark, "w") as f:
             f.write(session_date(now, _mins(s), _mins(e)) + "\n")
