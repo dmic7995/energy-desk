@@ -6,6 +6,7 @@
 (() => {
   'use strict';
   const HOST_ID = 'chart-workbench';
+  const INITIAL_HASH = location.hash || ''; // read before tab switching rewrites the address
   const STORE_KEY = 'energyDesk.workbench.recipes.v1';
   const COLORS = ['#9b1c1c', '#1f4e79', '#b7791f', '#2f6f4f', '#6b3fa0', '#4a5568', '#c05621', '#2c7a7b'];
   const EIA_URL = ['./data/eia/inventories_5y.json', '../data/eia/inventories_5y.json'];
@@ -161,7 +162,7 @@
   const S = {
     picks: [{ id: 'eia:crude_commercial', axis: 'y' }, { id: 'bar:WTI', axis: 'y1' }],
     freq: 'weekly', transform: 'level', smooth: 0, type: 'line', log: false, start: '', end: '',
-    band: true, hlines: [], events: [], title: '', clickNotes: false,
+    band: true, hlines: [], events: [], title: '', clickNotes: false, wtiOverlay: false,
   };
   let chart = null, scatter = null, lagChart = null, plotted = [];
 
@@ -229,6 +230,7 @@
       el('div', { class: 'wb-row' }, 'Type', sel([['line', 'Line'], ['area', 'Area'], ['bar', 'Bars']], S.type, (v) => { S.type = v; draw(); })),
       el('label', { class: 'wb-row' }, el('input', { type: 'checkbox', checked: S.log, onchange: (e) => { S.log = e.target.checked; draw(); } }), 'Log scale (left axis)'),
       el('label', { class: 'wb-row' }, el('input', { type: 'checkbox', checked: S.band, onchange: (e) => { S.band = e.target.checked; draw(); } }), 'Show 5-year seasonal band'),
+      el('label', { class: 'wb-row', title: 'WTI weekly closing price in $/bbl on its own right-hand axis; not transformed and not included in the analytics' }, el('input', { type: 'checkbox', checked: S.wtiOverlay, onchange: (e) => { S.wtiOverlay = e.target.checked; draw(); } }), 'Overlay WTI weekly price ($/bbl)'),
       el('div', { class: 'wb-row' }, 'Title', el('input', { type: 'text', value: S.title, placeholder: 'Chart title', onchange: (e) => { S.title = e.target.value; draw(); } }))));
     // annotations
     const hv = el('input', { type: 'number', step: 'any', placeholder: 'value' });
@@ -278,10 +280,11 @@
     const labels = [...new Set(plotted.flatMap((s) => s.rows.map((r) => r[0])))].sort();
     const tLabel = (TRANSFORMS.find((t) => t[0] === S.transform) || [])[1];
     const datasets = plotted.map((s) => {
-      const m = new Map(s.rows);
+      // points only on the series' own dates: other series' dates are skipped over, but a missing value
+      // (e.g. before a transform has enough history) breaks the line instead of being bridged
       return { label: `${s.def.label}${S.transform !== 'level' ? ' — ' + tLabel : ''}${S.smooth ? ` (${S.smooth}-period MA)` : ''}`,
-        data: labels.map((d) => (m.has(d) ? m.get(d) : null)), yAxisID: s.p.axis, borderColor: s.color, backgroundColor: s.color + (S.type === 'area' ? '33' : 'cc'),
-        fill: S.type === 'area', type: S.type === 'bar' ? 'bar' : 'line', pointRadius: 0, borderWidth: 1.6, spanGaps: true, tension: 0.1 };
+        data: s.rows.map(([d, v]) => ({ x: d, y: v == null || !isFinite(v) ? null : v })), yAxisID: s.p.axis, borderColor: s.color, backgroundColor: s.color + (S.type === 'area' ? '33' : 'cc'),
+        fill: S.type === 'area', type: S.type === 'bar' ? 'bar' : 'line', pointRadius: 0, borderWidth: 1.6, spanGaps: false, tension: 0.1 };
     });
     // seasonal band for the first EIA series
     const firstEia = plotted.find((s) => s.def.eia);
@@ -293,11 +296,27 @@
       datasets.push({ label: '5-year min (same week)', data: get('seasonal_min_5y'), yAxisID: ax, borderColor: 'rgba(31,78,121,.0)', pointRadius: 0, fill: false, spanGaps: true, order: 10 });
       datasets.push({ label: '5-year mean (same week)', data: get('seasonal_mean_5y'), yAxisID: ax, borderColor: 'rgba(183,121,31,.9)', borderDash: [5, 4], pointRadius: 0, borderWidth: 1.2, fill: false, spanGaps: true, order: 9 });
     }
+    let wtiLast = null;
+    if (S.wtiOverlay && CAT.has('bar:WTI')) {
+      // raw weekly close (last daily close of each Friday-ending week), on its own axis
+      const wk = resample(await loadSeries('bar:WTI'), 'weekly').filter(([d]) => (!S.start || d >= S.start) && (!S.end || d <= S.end));
+      const wm = new Map(wk);
+      // place each week's close on the nearest chart date in that week (charts may be daily or monthly)
+      const byLabel = labels.map((d) => {
+        if (wm.has(d)) return wm.get(d);
+        if (S.freq === 'weekly') return null;
+        const fri = addDays(d, (5 - new Date(d + 'T00:00:00Z').getUTCDay() + 7) % 7);
+        return S.freq === 'daily' ? (wm.get(fri) ?? null) : null;
+      });
+      const monthly = S.freq === 'monthly' ? labels.map((d) => { const inMonth = wk.filter(([w]) => w.slice(0, 7) === d.slice(0, 7)); return inMonth.length ? inMonth[inMonth.length - 1][1] : null; }) : null;
+      datasets.push({ label: 'WTI weekly close ($/bbl)', data: monthly || byLabel, yAxisID: 'yw', borderColor: '#111111', backgroundColor: '#111111', borderWidth: 1.4, borderDash: [2, 2], pointRadius: 0, spanGaps: true, fill: false, type: 'line', order: 0 });
+      wtiLast = wk.length ? wk[wk.length - 1] : null;
+    }
     const usesRight = plotted.some((s) => s.p.axis === 'y1');
     const ann = {};
     S.hlines.forEach((h, i) => { ann['h' + i] = { type: 'line', yMin: h.value, yMax: h.value, yScaleID: h.axis, borderColor: '#555', borderDash: [4, 4], borderWidth: 1, label: { display: !!h.label, content: h.label, position: 'start', font: { size: 10 } } }; });
     S.events.forEach((e, i) => { const x = labels.find((d) => d >= e.date) || labels[labels.length - 1]; ann['e' + i] = { type: 'line', xMin: x, xMax: x, borderColor: '#9b1c1c', borderWidth: 1, label: { display: !!e.label, content: e.label || e.date, position: 'start', rotation: -90, font: { size: 10 } } }; });
-    const sources = [...new Set(plotted.map((s) => s.def.source))];
+    const sources = [...new Set([...plotted.map((s) => s.def.source), ...(S.wtiOverlay ? ['Tabula daily bars (WTI weekly close)'] : [])])];
     const usesFred = sources.some((s) => s.startsWith('FRED'));
     const subtitle = `Sources: ${sources.join('; ')}${usesFred ? '. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.' : ''}`;
     if (chart) chart.destroy();
@@ -309,6 +328,7 @@
         scales: {
           x: { ticks: { maxTicksLimit: 12, autoSkip: true } },
           y: { type: S.log ? 'logarithmic' : 'linear', position: 'left', title: { display: true, text: plotted.filter((s) => s.p.axis === 'y').map((s) => s.def.label).join(', ').slice(0, 60) } },
+          ...(S.wtiOverlay ? { yw: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'WTI weekly close ($/bbl)' }, ticks: { color: '#111111' } } } : {}),
           ...(usesRight ? { y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: plotted.filter((s) => s.p.axis === 'y1').map((s) => s.def.label).join(', ').slice(0, 60) } } } : {}),
         },
         plugins: {
@@ -329,7 +349,7 @@
       },
     });
     sourcesEl.textContent = subtitle;
-    msg(`${plotted.length} series · ${labels.length} periods${missing.length ? ' · no data for: ' + missing.join(', ') : ''}`);
+    msg(`${plotted.length} series · ${labels.length} periods${wtiLast ? ` · WTI overlay, latest week ${wtiLast[0]}: $${fmt(wtiLast[1])}` : ''}${missing.length ? ' · no data for: ' + missing.join(', ') : ''}`);
     renderAnalytics();
   }
 
@@ -361,8 +381,9 @@
       corrBox.replaceChildren(el('h4', { text: 'Correlation (Pearson, overlapping periods, current transform)' }), table(['', ...plotted.map((_, i) => String(i + 1))], rows),
         el('p', { class: 'muted', text: 'Tip: correlate changes (Δ or %) rather than levels; trending levels correlate spuriously.' }));
     } else corrBox.replaceChildren(el('p', { class: 'muted', text: 'Add a second series to see correlations, lead/lag and regression.' }));
-    seriesOptions(lagX, lagX.value || '0'); seriesOptions(lagY, lagY.value || '1');
-    seriesOptions(regX, regX.value || '0'); seriesOptions(regY, regY.value || '1');
+    const two = (a, b) => { seriesOptions(a, a.value || '0'); seriesOptions(b, b.value || '1');
+      if (plotted.length > 1 && a.value === b.value) b.value = a.value === '0' ? '1' : '0'; };
+    two(lagX, lagY); two(regX, regY);
     renderLag(); renderReg();
   }
   function renderLag() {
@@ -418,8 +439,9 @@
     const labels = chart ? chart.data.labels : [];
     const maps = plotted.map((s) => new Map(s.rows));
     const esc = (t) => `"${String(t).replace(/"/g, '""')}"`;
-    const lines = [['date', ...plotted.map((s) => esc(s.def.label))].join(',')];
-    labels.forEach((d) => lines.push([d, ...maps.map((m) => (m.has(d) && m.get(d) != null ? m.get(d) : ''))].join(',')));
+    const ov = S.wtiOverlay && chart ? chart.data.datasets.find((x) => x.yAxisID === 'yw') : null;
+    const lines = [['date', ...plotted.map((s) => esc(s.def.label)), ...(ov ? [esc(ov.label)] : [])].join(',')];
+    labels.forEach((d, i) => lines.push([d, ...maps.map((m) => (m.has(d) && m.get(d) != null ? m.get(d) : '')), ...(ov ? [ov.data[i] ?? ''] : [])].join(',')));
     lines.push(''); lines.push(`# transform: ${S.transform}; frequency: ${S.freq}; moving average: ${S.smooth || 'none'}`);
     lines.push(`# ${sourcesEl.textContent}`);
     download(slug() + '.csv', new Blob([lines.join('\n')], { type: 'text/csv' }));
@@ -427,11 +449,11 @@
   function exportRecipe() { download(slug() + '.json', new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' })); }
   function copyLink() {
     const code = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
-    const url = `${location.origin}${location.pathname}#eia?wb=${code}`;
+    const url = `${location.origin}${location.pathname}#workbench?wb=${code}`;
     (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => msg('Link copied: it reopens this exact chart.'), () => { window.prompt('Copy this link', url); });
   }
   function readLink() {
-    const m = /[?&]wb=([^&]+)/.exec(location.hash || '');
+    const m = /[?&]wb=([^&]+)/.exec(INITIAL_HASH);
     if (!m) return;
     try { Object.assign(S, JSON.parse(decodeURIComponent(escape(atob(m[1]))))); } catch (_) { /* ignore a broken link */ }
   }
@@ -466,7 +488,7 @@
   }
   // draw when the EIA tab is first shown (a hidden canvas has no size)
   function watch() {
-    const p = document.getElementById('panel-eia');
+    const p = document.getElementById('panel-workbench') || document.getElementById('panel-eia');
     if (!p) { init(); return; }
     if (!p.hidden) { init(); return; }
     const mo = new MutationObserver(() => { if (!p.hidden) { mo.disconnect(); init(); } });

@@ -57,6 +57,7 @@
   }
 
   function showTab(tabId, subId) {
+    if (tabId === 'eia') tabId = 'inventories'; // old #eia links open the inventories tab
     $$('.ptab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tabId)));
     $$('.panel').forEach((p) => { p.hidden = p.id !== 'panel-' + tabId; });
     if (tabId === 'markets') {
@@ -66,7 +67,8 @@
     } else if (tabId === 'ops') {
       showSub('ops', subId || 'launcher');
     }
-    try { history.replaceState(null, '', '#' + tabId + (subId ? '/' + subId : '')); } catch (_) {}
+    const q = (location.hash.split('?')[1] && tabId === 'workbench') ? '?' + location.hash.split('?')[1] : '';
+    try { history.replaceState(null, '', '#' + tabId + (subId ? '/' + subId : '') + q); } catch (_) {}
   }
 
   function showSub(parent, subId) {
@@ -2020,8 +2022,8 @@
 
     const hash = (location.hash || '').slice(1);
     if (hash) {
-      const [t, s] = hash.split('/');
-      if (['overview', 'markets', 'coverage', 'briefs', 'ops', 'eia'].includes(t)) showTab(t, s);
+      const [t, s] = hash.split('?')[0].split('/'); // '?…' carries a shared workbench chart
+      if (['overview', 'markets', 'coverage', 'briefs', 'ops', 'workbench', 'inventories', 'eia'].includes(t)) showTab(t, s);
     }
   }
 

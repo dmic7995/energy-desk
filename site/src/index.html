@@ -35,8 +35,9 @@
         <button type="button" class="ptab" role="tab" data-tab="markets" aria-selected="false">II. Markets &amp; Tabula</button>
         <button type="button" class="ptab" role="tab" data-tab="coverage" aria-selected="false">III. Coverage &amp; Trackers</button>
         <button type="button" class="ptab" role="tab" data-tab="briefs" aria-selected="false">IV. Briefs &amp; Downloads</button>
-        <button type="button" class="ptab" role="tab" data-tab="ops" aria-selected="false">V. Operations</button>
-        <button type="button" class="ptab" role="tab" data-tab="eia" aria-selected="false">VI. EIA Inventories</button>
+        <button type="button" class="ptab" role="tab" data-tab="workbench" aria-selected="false">V. Chart Workbench</button>
+        <button type="button" class="ptab" role="tab" data-tab="inventories" aria-selected="false">VI. Inventories</button>
+        <button type="button" class="ptab" role="tab" data-tab="ops" aria-selected="false">VII. Operations</button>
       </nav>
 
       <div class="top-actions">
@@ -159,7 +160,7 @@
         <article class="card">
           <div class="card-head">
             <h2>EIA Inventories — 5-Year Seasonal Range</h2>
-            <button type="button" class="btn-link" data-jump="eia">Open EIA Inventories →</button>
+            <button type="button" class="btn-link" data-jump="workbench">Open Chart Workbench →</button>
           </div>
           <p class="muted">Crude, SPR, gasoline, distillate and working gas against their 5-year range for the same week.</p>
         </article>
@@ -365,7 +366,31 @@
         </div>
       </section>
 
-      <!-- ==================== TAB V: OPERATIONS ==================== -->
+      <!-- ==================== TAB V: CHART WORKBENCH ==================== -->
+      <section class="panel" id="panel-workbench" role="tabpanel" hidden>
+        <article class="card">
+          <div class="card-head"><h2>Chart Workbench — Research Charts &amp; Analytics</h2></div>
+          <p class="muted">Plot EIA inventories, commodity and macro prices, FRED series and desk equities together. Transform, smooth, annotate, zoom, then run statistics, correlations, lead/lag and regressions. Save charts in this browser, copy a link, or export PNG, CSV or the chart recipe.</p>
+          <div id="chart-workbench"><p class="muted">Loading…</p></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><h2>Report-Day Reaction — Inventory Surprise vs Price Move</h2></div>
+          <p class="muted">For each weekly EIA report: the build or draw against the 5-year normal for that week, and how WTI, Brent or Henry Hub moved on the release day (previous close to release-day close). Switch Source to API for the Tuesday API report (Tuesday close to Wednesday open) once API data is loaded.</p>
+          <div id="report-reaction"><p class="muted">Loading…</p></div>
+        </article>
+      </section>
+
+      <!-- ==================== TAB VI: INVENTORIES ==================== -->
+      <section class="panel" id="panel-inventories" role="tabpanel" hidden>
+        <article class="card">
+          <div class="card-head"><h2>EIA Inventories — 5-Year Seasonal Range</h2></div>
+          <p class="muted">U.S. commercial crude (ex-SPR), SPR, gasoline, distillate and Lower-48 working gas against their 5-year range and average for the same week, with the weekly build or draw. Source: EIA Open Data API v2 (<code>data/eia/inventories_5y.json</code>).</p>
+          <div id="eia-inventories-panel"></div>
+        </article>
+        <p class="muted">To chart these series against prices or each other, open <button type="button" class="btn-link" data-jump="workbench">V. Chart Workbench →</button></p>
+      </section>
+
+      <!-- ==================== TAB VII: OPERATIONS ==================== -->
       <section class="panel" id="panel-ops" role="tabpanel" hidden>
         <div class="subbar" role="tablist" aria-label="Operations Sub-tabs">
           <button type="button" class="stab" data-parent="ops" data-sub="launcher" aria-selected="true">Task Launcher</button>
@@ -397,19 +422,6 @@
         </div>
       </section>
 
-      <!-- ==================== TAB VI: EIA INVENTORIES ==================== -->
-      <section class="panel" id="panel-eia" role="tabpanel" hidden>
-        <article class="card">
-          <div class="card-head"><h2>EIA Inventories — 5-Year Seasonal Range</h2></div>
-          <p class="muted">U.S. commercial crude (ex-SPR), SPR, gasoline, distillate and Lower-48 working gas against their 5-year range and average for the same week, with the weekly build or draw. Source: EIA Open Data API v2 (<code>data/eia/inventories_5y.json</code>).</p>
-          <div id="eia-inventories-panel"></div>
-        </article>
-        <article class="card">
-          <div class="card-head"><h2>Chart Workbench — Research Charts &amp; Analytics</h2></div>
-          <p class="muted">Plot EIA inventories, commodity and macro prices, FRED series and desk equities together. Transform, smooth, annotate, zoom, then run statistics, correlations, lead/lag and regressions. Save charts in this browser, copy a link, or export PNG, CSV or the chart recipe.</p>
-          <div id="chart-workbench"><p class="muted">Loading…</p></div>
-        </article>
-      </section>
     </main>
 
     <footer class="colophon">
@@ -500,5 +512,6 @@
   <script src="./tracker/vendor/chartjs-plugin-zoom.min.js"></script>
   <script src="./tracker/vendor/chartjs-plugin-annotation.min.js"></script>
   <script src="./tracker/chart_workbench.js"></script>
+  <script src="./tracker/report_reaction.js"></script>
 </body>
 </html>

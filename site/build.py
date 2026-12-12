@@ -289,6 +289,16 @@ def main():
         if os.path.isdir(rel_dir):
             shutil.copytree(rel_dir, os.path.join(dist, rel_dir), dirs_exist_ok=True)
 
+    # API (American Petroleum Institute) WSB data is licensed (LSEG/ICE): off the public site unless
+    # data/api/config.json "publish_to_site" is true AND the build sets API_WSB_PUBLISH=1.
+    api_src = "data/api/private/wsb_weekly.json"
+    if os.environ.get("API_WSB_PUBLISH") == "1" and os.path.exists(api_src):
+        with open("data/api/config.json") as f:
+            if json.load(f).get("publish_to_site") is True:
+                dst = os.path.join(dist, "data/api/wsb_weekly.json")
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copy2(api_src, dst)
+
     include_wb = os.environ.get("INCLUDE_WORKBOOKS", "1") == "1"
     build_briefs_index(dist, include_workbooks=include_wb)
 
