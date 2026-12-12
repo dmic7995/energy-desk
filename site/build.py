@@ -40,6 +40,7 @@ PUBLIC_DATA_ALLOWLIST = [
 PUBLIC_DIR_ALLOWLIST = [
     "data/undercovered/raw",  # full lists, so the sector filter can show every GICS sector
     "data/bars",
+    "data/flow",  # Kraken 1-minute buy/sell volume bars for the order-flow zones panel
     "data/intraday",  # present in Actions cache / local builds when rebuilt nightly
     "data/briefs/pdf",
     "data/briefs/html",
