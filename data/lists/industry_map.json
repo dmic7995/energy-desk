@@ -1,13 +1,13 @@
 {
-  "_note": "Industry classification for tickers that have archived bars in the app but are on NO watchlist (not in data/stocks.json, not in data/lists/tradify247.json). tradify247.json is co-edited and is never modified here. Rebuild by comparing data/bars/S_*.csv against both lists.",
+  "_note": "Industry classification for tickers that have archived bars in the app but are on NO watchlist (not in data/stocks.json, not in data/lists/tradify247.json). tradify247.json is co-edited and is never modified here. Loaded by site/src/tabula/standalone_adapter.js into the Tabula watchlist & symbol picker.",
   "added": "2026-12-12",
   "tickers": [
-    {"ticker": "AMLP", "key": "S_AMLP", "name": "Alerian MLP ETF", "sector": "Energy", "industry": "Midstream (MLP pipelines)", "type": "ETF"},
-    {"ticker": "BOAT", "key": "S_BOAT", "name": "SonicShares Global Shipping ETF", "sector": "Energy / Industrials", "industry": "Shipping & tankers", "type": "ETF"},
-    {"ticker": "CRAK", "key": "S_CRAK", "name": "VanEck Oil Refiners ETF", "sector": "Energy", "industry": "Refining & marketing", "type": "ETF"},
-    {"ticker": "LODE", "key": "S_LODE", "name": "Comstock Inc.", "sector": "Materials / Energy", "industry": "Precious-metals mining & renewable fuels", "type": "Equity"},
-    {"ticker": "OIH", "key": "S_OIH", "name": "VanEck Oil Services ETF", "sector": "Energy", "industry": "Oilfield services & equipment", "type": "ETF"},
-    {"ticker": "XLE", "key": "S_XLE", "name": "Energy Select Sector SPDR Fund", "sector": "Energy", "industry": "Integrated & diversified energy (broad sector)", "type": "ETF"},
-    {"ticker": "XOP", "key": "S_XOP", "name": "SPDR S&P Oil & Gas Exploration & Production ETF", "sector": "Energy", "industry": "Exploration & production", "type": "ETF"}
+    {"ticker": "AMLP", "key": "S_AMLP", "name": "Alerian MLP ETF", "sector": "Energy", "industry": "Midstream (MLP pipelines)", "type": "ETF", "rows": 1255, "first": "2021-12-06", "last": "2026-12-04"},
+    {"ticker": "BOAT", "key": "S_BOAT", "name": "SonicShares Global Shipping ETF", "sector": "Energy / Industrials", "industry": "Shipping & tankers", "type": "ETF", "rows": 1255, "first": "2021-12-06", "last": "2026-12-04"},
+    {"ticker": "CRAK", "key": "S_CRAK", "name": "VanEck Oil Refiners ETF", "sector": "Energy", "industry": "Refining & marketing", "type": "ETF", "rows": 1255, "first": "2021-12-06", "last": "2026-12-04"},
+    {"ticker": "LODE", "key": "S_LODE", "name": "Comstock Inc.", "sector": "Materials / Energy", "industry": "Precious-metals mining & renewable fuels", "type": "Equity", "rows": 4120, "first": "2010-07-21", "last": "2026-12-04"},
+    {"ticker": "OIH", "key": "S_OIH", "name": "VanEck Oil Services ETF", "sector": "Energy", "industry": "Oilfield services & equipment", "type": "ETF", "rows": 1255, "first": "2021-12-06", "last": "2026-12-04"},
+    {"ticker": "XLE", "key": "S_XLE", "name": "Energy Select Sector SPDR Fund", "sector": "Energy", "industry": "Integrated & diversified energy (broad sector)", "type": "ETF", "rows": 1255, "first": "2021-12-06", "last": "2026-12-04"},
+    {"ticker": "XOP", "key": "S_XOP", "name": "SPDR S&P Oil & Gas Exploration & Production ETF", "sector": "Energy", "industry": "Exploration & production", "type": "ETF", "rows": 1255, "first": "2021-12-06", "last": "2026-12-04"}
   ]
 }

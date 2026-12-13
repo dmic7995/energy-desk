@@ -94,11 +94,29 @@
     for (const x of ticks) { const id = +x.id; if (!Number.isFinite(id)) return -1; if (prev != null && id > prev + 1) holes += id - prev - 1; prev = id; }
     return holes;
   }
+  /** Find the earliest trade-ID gap (for mid-stream detection & refill). Returns null if contiguous. */
+  function findFirstHole(ticks, minTime) {
+    let prev = null, prevT = null;
+    for (let i = 0; i < ticks.length; i++) {
+      const x = ticks[i];
+      if (minTime != null && x.t < minTime) continue;
+      const id = +x.id;
+      if (!Number.isFinite(id)) return null;
+      if (prev != null && id > prev + 1) {
+        return { prevId: prev, nextId: id, missing: id - prev - 1, since: Math.max(0, prevT - 2), atIndex: i };
+      }
+      prev = id; prevT = x.t;
+    }
+    return null;
+  }
 
   /* ---------- providers ---------- */
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  let ioFetch = null, ioWS = null;
+  const mkWS = (url) => new (ioWS || WebSocket)(url);
   async function jget(url, headers) {
-    const r = await fetch(url, headers ? { headers } : undefined);
+    const fn = ioFetch || fetch;
+    const r = await fn(url, headers ? { headers } : undefined);
     if (!r.ok) throw new Error(url.split('?')[0] + ' ' + r.status);
     return r;
   }
@@ -117,7 +135,7 @@
       return e ? { alt: e.altname, ws: c.base + '/USD' } : null;
     },
     open(s, onTicks, onState) {
-      const ws = new WebSocket('wss://ws.kraken.com/v2');
+      const ws = mkWS('wss://ws.kraken.com/v2');
       ws.onopen = () => ws.send(JSON.stringify({ method: 'subscribe', params: { channel: 'trade', symbol: [s.sym.ws], snapshot: false } }));
       ws.onmessage = (e) => {
         const m = JSON.parse(e.data);
@@ -153,7 +171,7 @@
     name: 'Coinbase', sequential: true,
     async probe(c) { const set = await loadCbProducts(); return set.has(c.base + '-USD') ? { id: c.base + '-USD' } : null; },
     open(s, onTicks, onState) {
-      const ws = new WebSocket('wss://ws-feed.exchange.coinbase.com');
+      const ws = mkWS('wss://ws-feed.exchange.coinbase.com');
       ws.onopen = () => ws.send(JSON.stringify({ type: 'subscribe', product_ids: [s.sym.id], channels: ['matches'] }));
       ws.onmessage = (e) => {
         const m = JSON.parse(e.data);
@@ -182,7 +200,7 @@
     name: 'Binance', sequential: true,
     async probe(c) { return { s: c.base + 'USDT' }; },
     open(s, onTicks, onState) {
-      const ws = new WebSocket(`wss://data-stream.binance.vision/ws/${s.sym.s.toLowerCase()}@aggTrade`);
+      const ws = mkWS(`wss://data-stream.binance.vision/ws/${s.sym.s.toLowerCase()}@aggTrade`);
       ws.onopen = () => onState('subscribed');
       ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.e === 'aggTrade') onTicks([{ t: m.T / 1000, p: +m.p, v: +m.q, id: m.a }]); };
       return ws;
@@ -207,7 +225,7 @@
     name: 'Alpaca (IEX)', sequential: false,
     async probe(c) { const k = readKeys().alpaca; return k && k.id && k.secret ? { s: c.sym } : null; },
     open(s, onTicks, onState) {
-      const k = readKeys().alpaca; const ws = new WebSocket('wss://stream.data.alpaca.markets/v2/iex');
+      const k = readKeys().alpaca; const ws = mkWS('wss://stream.data.alpaca.markets/v2/iex');
       ws.onopen = () => ws.send(JSON.stringify({ action: 'auth', key: k.id, secret: k.secret }));
       ws.onmessage = (e) => {
         for (const m of JSON.parse(e.data)) {
@@ -223,7 +241,7 @@
       const k = readKeys().alpaca, h = { 'APCA-API-KEY-ID': k.id, 'APCA-API-SECRET-KEY': k.secret };
       const start = new Date((Math.min(since, Date.now() / 1000 - 3600) - 4 * 86400) * 1000).toISOString();
       const j = await (await jget(`https://data.alpaca.markets/v2/stocks/${s.sym.s}/trades?feed=iex&limit=10000&sort=desc&start=${start}`, h)).json();
-      return (j.trades || []).map((x) => ({ t: isoSec(x.t), p: x.p, v: x.s, id: x.i }));
+      return (j.trades || []).map((x) => ({ t: isoSec(x.t), p: x.p, v: x.s, id: x.i })).reverse();
     },
     async candles(s) {
       const k = readKeys().alpaca, h = { 'APCA-API-KEY-ID': k.id, 'APCA-API-SECRET-KEY': k.secret };
@@ -236,7 +254,7 @@
     name: 'Finnhub', sequential: false,
     async probe(c) { const k = readKeys().finnhub; return k ? { s: c.sym } : null; },
     open(s, onTicks, onState) {
-      const ws = new WebSocket('wss://ws.finnhub.io?token=' + encodeURIComponent(readKeys().finnhub));
+      const ws = mkWS('wss://ws.finnhub.io?token=' + encodeURIComponent(readKeys().finnhub));
       ws.onopen = () => { ws.send(JSON.stringify({ type: 'subscribe', symbol: s.sym.s })); onState('subscribed'); };
       ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.type === 'trade') onTicks(m.data.map((d, i) => ({ t: d.t / 1000, p: d.p, v: d.v, id: d.t + ':' + d.p + ':' + d.v + ':' + i }))); };
       return ws;
@@ -253,25 +271,77 @@
 
   /* ---------- sessions ---------- */
   const sessions = new Map();   // key -> session
-  let mode = null, statEl = null, btns = null;
+  let mode = null, prevTf = null, statEl = null, btns = null;
   const touched = new Set();    // icache ids that carry tape data
   const $ = (id) => document.getElementById(id);
   const say = (t) => { if (statEl) statEl.textContent = t; };
   const toastMsg = (t) => { try { if (typeof toast === 'function') toast(t); } catch (_) { /* ignore */ } say(t); };
 
   function closeSession(s) {
-    s.closed = true; clearTimeout(s.timer); clearTimeout(s.rc);
+    s.closed = true; clearTimeout(s.timer); clearTimeout(s.rc); clearTimeout(s.gapTimer); clearInterval(s.auditTimer);
     try { s.ws && (s.ws.onclose = null, s.ws.close()); } catch (_) { /* ignore */ }
     sessions.delete(s.key);
   }
   function closeAll() { [...sessions.values()].forEach(closeSession); }
+
+  const GAP_DEBOUNCE_MS = 1200;
+  const AUDIT_INTERVAL_MS = 15000;
+
+  function recomputeHoles(s) {
+    if (!s.p || !s.p.sequential) { s.holes = 0; return 0; }
+    const from = s.syncFrom != null ? Math.max(s.syncFrom, s.ticks.length ? s.ticks[0].t : 0) : null;
+    s.holes = idHoles(from != null ? s.ticks.filter((x) => x.t >= from) : s.ticks);
+    return s.holes;
+  }
+
+  function scheduleGapRefill(s, delayMs) {
+    if (s.closed || s.backfilling || !s.p || !s.p.sequential || s.gapTimer) return;
+    s.gapTimer = setTimeout(() => { s.gapTimer = null; refillGaps(s); }, delayMs != null ? delayMs : GAP_DEBOUNCE_MS);
+  }
+
+  /** Detect and refill any mid-stream skipped trade IDs via REST history. */
+  async function refillGaps(s) {
+    if (s.closed || s.backfilling || !s.p || !s.p.sequential) return 0;
+    const from = s.syncFrom != null ? Math.max(s.syncFrom, s.ticks.length ? s.ticks[0].t : 0) : null;
+    const hole = findFirstHole(s.ticks, from);
+    if (!hole) { s.holes = 0; s.gapBackoff = 2000; refreshStatus(s); return 0; }
+    s.backfilling = true;
+    let added = 0;
+    try {
+      say(`${s.p.name} · refilling ${hole.missing} skipped trade${hole.missing === 1 ? '' : 's'}…`);
+      for (let attempt = 0; attempt < 2 && !s.closed; attempt++) {
+        const curHole = findFirstHole(s.ticks, from);
+        if (!curHole) break;
+        const h = await s.p.history(s, curHole.since);
+        added += mergeTicks(s, h.map((x) => Object.assign(x, { live: false })));
+        if (recomputeHoles(s) <= 0) break;
+        await sleep(600);
+      }
+      if (added > 0) s.nRefilled = (s.nRefilled || 0) + added;
+      recomputeHoles(s);
+      if (s.holes <= 0) s.gapBackoff = 2000;
+      else { s.gapBackoff = Math.min((s.gapBackoff || 2000) * 2, 30000); scheduleGapRefill(s, s.gapBackoff); }
+      refreshStatus(s);
+      if (added > 0) liveUpdate(s, true);
+    } catch (_) {
+      s.gapBackoff = Math.min((s.gapBackoff || 2000) * 2, 30000);
+      scheduleGapRefill(s, s.gapBackoff);
+    } finally {
+      s.backfilling = false;
+    }
+    return added;
+  }
 
   async function startSession(key) {
     let s = sessions.get(key);
     if (s) { s.used = Date.now(); return s.ready; }
     const c = classify(key);
     if (c.kind === 'none') return Promise.reject(new Error(c.why));
-    s = { key, c, ticks: [], seen: new Set(), candles: null, used: Date.now(), nLive: 0, nHist: 0, holes: 0, backoff: 1000 };
+    s = {
+      key, c, ticks: [], seen: new Set(), candles: null, used: Date.now(),
+      nLive: 0, nHist: 0, nRefilled: 0, holes: 0, backoff: 1000, gapBackoff: 2000,
+      syncFrom: null, backfilling: false, gapTimer: null, auditTimer: null,
+    };
     sessions.set(key, s);
     while (sessions.size > 2) { const old = [...sessions.values()].sort((a, b) => a.used - b.used)[0]; closeSession(old); }
     s.ready = (async () => {
@@ -279,8 +349,15 @@
       if (!pk) { sessions.delete(key); throw new Error(c.kind === 'crypto' ? 'No exchange lists this pair.' : 'No free tape source set up: click "Keys" and paste a free Alpaca or Finnhub key.'); }
       s.p = pk.p; s.sym = pk.sym; say('Connecting to ' + s.p.name + '…');
       await connect(s);
-      await syncHistory(s, Date.now() / 1000 - HIST_WINDOW);
-      s.synced = true; refreshStatus(s);
+      s.syncFrom = Date.now() / 1000 - HIST_WINDOW;
+      await syncHistory(s, s.syncFrom);
+      s.synced = true;
+      if (s.p.sequential) {
+        s.auditTimer = setInterval(() => {
+          if (!s.closed && s.synced && !s.backfilling && recomputeHoles(s) > 0) refillGaps(s);
+        }, AUDIT_INTERVAL_MS);
+      }
+      refreshStatus(s);
     })();
     s.ready.catch(() => sessions.delete(key));
     return s.ready;
@@ -290,7 +367,23 @@
       let settled = false;
       const fail = (e) => { if (!settled) { settled = true; reject(e); } };
       const onState = (st) => { if (st === 'subscribed') { s.tSub = Date.now() / 1000; if (!settled) { settled = true; resolve(); } } else if (/^error/.test(st)) fail(new Error(st)); };
-      const onTicks = (arr) => { const n = mergeTicks(s, arr); if (n) { s.nLive += n; if (s.synced) liveUpdate(s); } };
+      const onTicks = (arr) => {
+        const prevMaxId = s.p && s.p.sequential && s.ticks.length ? +s.ticks[s.ticks.length - 1].id : null;
+        const n = mergeTicks(s, arr);
+        if (n) {
+          s.nLive += n;
+          if (s.synced) {
+            if (s.p && s.p.sequential) {
+              const newestId = +s.ticks[s.ticks.length - 1].id;
+              if ((prevMaxId != null && Number.isFinite(newestId) && newestId > prevMaxId + n) || recomputeHoles(s) > 0) {
+                recomputeHoles(s);
+                scheduleGapRefill(s);
+              }
+            }
+            liveUpdate(s);
+          }
+        }
+      };
       try { s.ws = s.p.open(s, onTicks, onState); } catch (e) { return fail(e); }
       s.ws.onerror = () => fail(new Error('WebSocket error'));
       s.ws.onclose = () => { fail(new Error('WebSocket closed')); if (!s.closed && s.synced) reconnect(s); };
@@ -311,7 +404,7 @@
       const h = await s.p.history(s, since);
       s.nHist += mergeTicks(s, h.map((x) => Object.assign(x, { live: false })));
       if (!s.p.sequential) break;
-      s.holes = idHoles(s.ticks.filter((x) => x.t >= since));   // ids are sequential: any hole = a missed trade
+      recomputeHoles(s);                                         // ids are sequential: any hole = a missed trade
       if (s.holes <= 0) break;
       await sleep(600);                                          // hole at the join: refetch history and merge again
     }
@@ -322,8 +415,12 @@
   }
   function refreshStatus(s) {
     const t = s.ticks.length ? new Date(s.ticks[s.ticks.length - 1].t * 1000).toLocaleTimeString('en-US', { hour12: false }) : '–';
-    const sync = s.p.sequential ? (s.holes === 0 ? 'joined, no missing trades' : s.holes > 0 ? s.holes + ' gaps' : 'joined') : 'joined by trade id';
-    say(`${s.c.proxy ? 'GOLD via PAXG token (1 oz, may trade at a small premium/discount to futures) · ' : ''}${s.p.name} · ${s.ticks.length.toLocaleString()} ticks (${s.nHist.toLocaleString()} history + ${s.nLive.toLocaleString()} live) · ${sync} · last ${t}${s.basisNote || ''}`);
+    const refTxt = s.nRefilled > 0 ? `, refilled ${s.nRefilled} mid-stream` : '';
+    const sync = s.p.sequential
+      ? (s.holes === 0 ? 'joined, no missing trades' + refTxt : s.holes > 0 ? s.holes + ' gaps (refilling…)' : 'joined')
+      : 'joined by trade id';
+    const prefix = s.c.proxy ? 'PROXY: PAXG token (not CME GC=F futures; volume is PAXG) · ' : '';
+    say(`${prefix}${s.p.name} · ${s.ticks.length.toLocaleString()} ticks (${s.nHist.toLocaleString()} hist + ${s.nLive.toLocaleString()} live) · ${sync} · last ${t}${s.basisNote || ''}`);
   }
 
   /* ---------- feeding the chart ---------- */
@@ -358,12 +455,17 @@
     s.timer = setTimeout(() => {
       try {
         refreshStatus(s);
-        if (typeof S === 'undefined' || S.s !== s.key || typeof B === 'undefined' || !B.length) return;
+        if (typeof S === 'undefined' || S.s !== s.key || typeof B === 'undefined') return;
         if (S.r || S.real || (S.cmp && S.cmp.length)) { delete icache[s.key + '60m']; if (!s.lastFull || Date.now() - s.lastFull > 3000) { s.lastFull = Date.now(); load(true); } return; }
         const bars = snapshot(s); if (!bars.length) return;
-        const oldN = B.length, atEdge = typeof view === 'object' && view.i0 + view.n >= oldN;
+        const oldN = B.length, atEdge = oldN > 0 && typeof view === 'object' && view.i0 + view.n >= oldN;
         const next = bars.map(mk); B.length = 0; for (const b of next) B.push(b);
-        if (atEdge && B.length !== oldN) view.i0 += B.length - oldN;
+        if (oldN === 0) {
+          const m = $('msg'); if (m) m.style.display = 'none';
+          if (typeof setRange === 'function') setRange(S.yrsI);
+        } else if (atEdge && B.length !== oldN) {
+          view.i0 += B.length - oldN;
+        }
         calcInd(); info(); draw();
       } catch (e) { console.warn('tape live update', e); }
     }, wait);
@@ -379,16 +481,134 @@
     return startSession(key).then(async () => {
       const s = sessions.get(key); if (!s) throw new Error('session closed');
       if (MODES[mode].res === 60 || s.c.proxy) await ensureCandles(s);
-      s.used = Date.now(); const csv = toCsv(snapshot(s)); refreshStatus(s);
+      s.used = Date.now(); const bars = snapshot(s); const csv = toCsv(bars); refreshStatus(s);
+      if (!bars.length && s.p && s.p.name === 'Finnhub') say('Finnhub connected — waiting for next live trade (no free history backfill)…');
       return new Response(csv, { status: 200, headers: { 'Content-Type': 'text/csv' } });
     }).catch((e) => { toastMsg(e.message); return new Response('', { status: 404 }); });
   };
 
-  /* ---------- UI ---------- */
+  /* ---------- UI & accurate tape labels ---------- */
+  function fmtTapeTime(sec, res) {
+    const d = new Date(sec * 1000);
+    const base = d.toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', second: '2-digit' });
+    if (res === 0) {
+      const ms = String(Math.floor((sec % 1) * 1000)).padStart(3, '0');
+      return base.replace(/ (AM|PM)$/, '.' + ms + ' $1') + ' ET';
+    }
+    return base + ' ET';
+  }
+  function activeSession() { return typeof S !== 'undefined' && S && S.s ? sessions.get(S.s) : null; }
+  function patchChartLabels() {
+    if (typeof window.marks === 'function' && !window.marks.__tapePatched) {
+      const origMarks = window.marks;
+      const wrapped = function tapeMarks() {
+        origMarks();
+        if (mode) {
+          document.querySelectorAll('#tfs .btn').forEach((b) => b.classList.remove('on'));
+          if (btns) btns.querySelectorAll('[data-tape]').forEach((b) => b.classList.toggle('on', b.dataset.tape === mode));
+        }
+      };
+      wrapped.__tapePatched = true;
+      window.marks = wrapped;
+    }
+    if (typeof window.legend === 'function' && !window.legend.__tapePatched) {
+      const origLegend = window.legend;
+      const wrapped = function tapeLegend() {
+        origLegend();
+        if (!mode || typeof B === 'undefined' || !B.length) return;
+        const el = $('legend'); if (!el) return;
+        const s = activeSession();
+        const mInfo = MODES[mode];
+        const tDiv = el.querySelector('.t');
+        if (tDiv && tDiv.firstChild && tDiv.firstChild.nodeType === 3) {
+          const prov = s && s.p ? (s.c.proxy ? `PAXG token proxy via ${s.p.name} — not CME GC=F` : s.p.name) : 'Live tape';
+          tDiv.firstChild.nodeValue = tDiv.firstChild.nodeValue.replace(/ · 1H$/, ` · ${mInfo.label} tape (${prov})`);
+        }
+        const sm = tDiv && tDiv.querySelector('small');
+        if (sm && mInfo.res < 60) {
+          const i = typeof HV !== 'undefined' && HV.x != null && typeof G !== 'undefined' && G ? Math.max(0, Math.min(B.length - 1, Math.round(xToI(HV.x)))) : B.length - 1;
+          if (B[i]) sm.textContent = '  ' + fmtTapeTime(B[i].k, mInfo.res);
+        }
+        if (s && s.c.proxy) {
+          const warn = document.createElement('div');
+          warn.className = 'note';
+          warn.textContent = basisOn() && s.basis
+            ? `Proxy: PAXG token via ${s.p.name} shifted ${s.basis.off >= 0 ? '+' : ''}${s.basis.off.toFixed(2)} to last GC=F quote — not CME futures; volume & order flow are PAXG, not COMEX.`
+            : `Proxy: PAXG token via ${s.p.name} (1 oz crypto token), NOT CME GC=F futures — price may diverge from GC=F and volume/order flow are PAXG, not COMEX.`;
+          el.appendChild(warn);
+        }
+      };
+      wrapped.__tapePatched = true;
+      window.legend = wrapped;
+    }
+    if (typeof window.info === 'function' && !window.info.__tapePatched) {
+      const origInfo = window.info;
+      const wrapped = function tapeInfo() {
+        origInfo();
+        if (!mode) return;
+        const s = activeSession();
+        const mInfo = MODES[mode];
+        const prov = s && s.p ? s.p.name : 'live exchange';
+        const el = $('info');
+        if (el) {
+          const ps = [...el.querySelectorAll('p')];
+          const yahooP = ps.find((p) => /Yahoo Finance/.test(p.textContent));
+          const targetP = yahooP || document.createElement('p');
+          if (!yahooP) el.appendChild(targetP);
+          let desc = `Live ${mInfo.label} tape built directly from ${prov} WebSocket trades`;
+          if (s && s.p && s.p.sequential) desc += ' + REST trade history (merged by sequential trade ID with continuous mid-stream gap refill).';
+          else if (s && s.p && s.p.name === 'Alpaca (IEX)') desc += ' + latest 10k IEX prints. Note: free Alpaca data covers IEX exchange prints only, not full consolidated SIP volume.';
+          else if (s && s.p && s.p.name === 'Finnhub') desc += ' (free Finnhub streams live trades from open; no historical backfill).';
+          else desc += '.';
+          desc += ' Times are New York time. Click 30m, 1H, D… to return to archived bars.';
+          targetP.textContent = desc;
+          if (el.firstChild) el.insertBefore(targetP, el.firstChild);
+          if (s && s.c.proxy) {
+            const pWarn = document.createElement('p');
+            pWarn.style.color = 'var(--gold)';
+            pWarn.textContent = `Proxy notice: CME GC=F futures have no free real-time tick feed, so GOLD tape streams the PAXG token on ${prov}. PAXG price can trade at a premium or discount to GC=F, and its volume & order flow are PAXG crypto trades — not CME COMEX gold.`;
+            el.insertBefore(pWarn, targetP.nextSibling);
+          }
+        }
+        const f = $('fSrc');
+        if (f) {
+          f.textContent = s && s.c.proxy
+            ? `Live tape (${mInfo.label}) · PAXG token proxy via ${prov} (not CME GC=F)`
+            : `Live tape (${mInfo.label}) · ${prov}`;
+        }
+        if (typeof window.upd === 'function') window.upd();
+      };
+      wrapped.__tapePatched = true;
+      window.info = wrapped;
+    }
+    if (typeof window.upd === 'function' && !window.upd.__tapePatched) {
+      const origUpd = window.upd;
+      const wrapped = function tapeUpd() {
+        origUpd();
+        if (!mode) return;
+        const s = activeSession();
+        const u = $('fUpd');
+        if (u) {
+          const prov = s && s.p ? s.p.name : 'connecting';
+          u.textContent = `● Live tape · ${MODES[mode].label} · ${prov}${s && s.c.proxy ? ' (PAXG proxy)' : ''} · Drawings saved in this browser`;
+          u.style.color = 'var(--up)';
+        }
+      };
+      wrapped.__tapePatched = true;
+      window.upd = wrapped;
+    }
+  }
   function setMode(m) {
+    if (m && !mode && typeof S !== 'undefined') prevTf = S.tf;
     mode = m;
-    if (!m) { closeAll(); touched.forEach((id) => { try { delete icache[id]; } catch (_) { /* ignore */ } }); touched.clear(); say(''); }
-    else { touched.forEach((id) => { try { delete icache[id]; } catch (_) { /* ignore */ } }); }
+    if (!m) {
+      closeAll();
+      touched.forEach((id) => { try { delete icache[id]; } catch (_) { /* ignore */ } });
+      touched.clear(); say('');
+      try { if (typeof marks === 'function') marks(); if (typeof info === 'function') info(); if (typeof upd === 'function') upd(); } catch (_) { /* ignore */ }
+    } else {
+      touched.forEach((id) => { try { delete icache[id]; } catch (_) { /* ignore */ } });
+    }
     if (btns) btns.querySelectorAll('[data-tape]').forEach((b) => b.classList.toggle('on', b.dataset.tape === m));
   }
   function askKeys() {
@@ -402,10 +622,11 @@
   }
   function mount() {
     const tfs = $('tfs'); if (!tfs || typeof load !== 'function') return false;
+    patchChartLabels();
     btns = document.createElement('span'); btns.id = 'tapeTfs';
     btns.innerHTML = '<span class="sep"></span><span style="opacity:.6;font-size:11px;margin:0 4px">TAPE</span>' +
       Object.keys(MODES).map((k) => `<button class="btn" data-tape="${k}" title="Live tape, ${MODES[k].label} bars">${MODES[k].label}</button>`).join('') +
-      '<button class="btn" id="tapeBasis" title="GOLD only: shift the PAXG token to GC=F futures terms">Basis</button><button class="btn" id="tapeKeys" title="Free API keys for stocks (stored in this browser only)">Keys</button><span id="tapeStat" style="font-size:11px;opacity:.7;margin-left:6px"></span>';
+      '<button class="btn" id="tapeBasis" title="GOLD only: shift the PAXG token to GC=F futures terms (volume stays PAXG)">Basis</button><button class="btn" id="tapeKeys" title="Free API keys for stocks (stored in this browser only)">Keys</button><span id="tapeStat" style="font-size:11px;opacity:.7;margin-left:6px"></span>';
     tfs.insertAdjacentElement('afterend', btns); statEl = $('tapeStat'); $('tapeBasis').classList.toggle('on', basisOn());
     btns.addEventListener('click', (e) => {
       if (e.target.id === 'tapeKeys') return askKeys();
@@ -424,12 +645,20 @@
     const msg = $('msg');
     if (msg) new MutationObserver(() => { if (mode && /Yahoo has no/.test(msg.textContent) && statEl && statEl.textContent) msg.textContent = statEl.textContent; }).observe(msg, { childList: true, characterData: true, subtree: true });
     document.addEventListener('visibilitychange', () => { if (!document.hidden && mode) sessions.forEach((s) => { if (s.synced && (!s.ws || s.ws.readyState > 1)) reconnect(s); }); });
-    window.addEventListener('pagehide', closeAll);
+    window.addEventListener('pagehide', () => {
+      if (mode && prevTf && typeof S !== 'undefined') { S.tf = prevTf; try { if (typeof save === 'function') save(); } catch (_) { /* ignore */ } }
+      closeAll();
+    });
     return true;
   }
   window.__tapeAdapter = {
-    classify, isoSec, mergeTicks, buildBars, toCsv, idHoles, MODES,
-    _dbg: { start: startSession, sessions, snapshot, closeAll, setMode: (m) => { mode = m; }, ensureCandles },
+    classify, isoSec, mergeTicks, buildBars, toCsv, idHoles, findFirstHole, MODES,
+    _dbg: {
+      start: startSession, sessions, snapshot, closeAll, refillGaps, recomputeHoles,
+      setMode: (m) => { mode = m; }, ensureCandles,
+      setIO: (io) => { ioFetch = (io && io.fetch) || null; ioWS = (io && io.WebSocket) || null; },
+      clearMemo: () => { for (const k in memo) delete memo[k]; },
+    },
   };
   const boot = () => { let n = 0; const t = setInterval(() => { if (mount() || ++n > 50) clearInterval(t); }, 200); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
