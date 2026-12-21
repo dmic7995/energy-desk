@@ -33,6 +33,8 @@ This repo's skills are listed in `.agents/skills/manifest.yml`; Claude Code load
 2. For anything it doesn't cover, run `skill-router`, which picks one shared design or drawing skill (for example `impeccable`, `anatomy`, `seecode`) to work under the local skill.
 3. Finish page changes with `axe-accessibility`.
 
+**UI, motion and interaction options:** use `ui-motion-catalog` only when Daniel asks or a pattern clearly fits. When two or more options fit, show its menu (saved config in `.agents/ui-motion.yml` if any, suggested preset, fitting IDs) and wait for his pick before coding.
+
 **Limit:** load at most 4 skills in one session.
 
 _After writing a skill or editing the manifest, regenerate this section and the Claude Code entries with `python3 ~/ai-skills-library/tools/wire_repo_skills.py .` from the repo root._
