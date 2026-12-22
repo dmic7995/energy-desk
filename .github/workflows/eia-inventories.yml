@@ -1,0 +1,53 @@
+name: W18 EIA Inventories
+# Weekly EIA petroleum (WPSR, Wednesdays 10:30 ET) and natural-gas storage (Thursdays 10:30 ET)
+# -> data/eia/inventories_5y.json, which the Inventories tab and the report-day panel read.
+# Holiday weeks shift the releases by a day, so it also runs Thursday and Friday; a run that
+# finds nothing new commits nothing. The site rebuilds after this workflow completes (W10).
+on:
+  schedule:
+    - cron: '50 15,17 * * 3,4,5'   # 10:50 and 12:50 ET (EST); 11:50 and 13:50 in EDT
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: eia-inventories
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: Fetch 5-year inventories
+        env:
+          EIA_API_KEY: ${{ secrets.EIA_USER_AGENT || secrets.EIA_API_KEY }}
+        run: python pipeline/eia_inventories_5y.py
+      - name: Commit
+        run: |
+          git config user.name "energy-desk-bot"
+          git config user.email "bot@users.noreply.github.com"
+          # commit only when a series has a new week (generated_at changes on every run)
+          NEW=$(python - <<'PY'
+          import json, subprocess
+          new = json.load(open("data/eia/inventories_5y.json"))
+          try:
+              old = json.loads(subprocess.run(["git", "show", "HEAD:data/eia/inventories_5y.json"], capture_output=True, text=True, check=True).stdout)
+          except Exception:
+              old = {"series": {}}
+          latest = lambda d: {k: v.get("latest_period") for k, v in (d.get("series") or {}).items()}
+          print("yes" if latest(new) != latest(old) or new.get("errors") != old.get("errors") else "no")
+          PY
+          )
+          if [ "$NEW" != "yes" ]; then
+            echo "No new EIA week."
+            git checkout -- data/eia/ 2>/dev/null || true
+            exit 0
+          fi
+          git add data/eia/ data/_ready/eia_inventories/
+          git commit -m "data(eia): weekly inventories"
+          git -c push.negotiate=true push || (git pull --rebase --autostash && git -c push.negotiate=true push)
