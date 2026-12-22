@@ -25,8 +25,13 @@
     kids.flat().forEach((k) => k != null && n.appendChild(typeof k === 'string' ? document.createTextNode(k) : k));
     return n;
   };
-  const fmt = (v, d = 2) => (v == null || !isFinite(v) ? '—' : v.toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d }));
-  const tstr = (s) => new Date(s * 1000).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+  // Formatters are built once: toLocaleString with options builds a new one on every call, which made redraws slow.
+  const NUM_FMT = new Map();
+  const numFmt = (d) => { if (!NUM_FMT.has(d)) NUM_FMT.set(d, new Intl.NumberFormat(undefined, { minimumFractionDigits: d, maximumFractionDigits: d })); return NUM_FMT.get(d); };
+  const fmt = (v, d = 2) => (v == null || !isFinite(v) ? '—' : numFmt(d).format(v));
+  const TIME_FMT = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+  const tstr = (s) => TIME_FMT.format(new Date(s * 1000));
+  const yieldToBrowser = () => new Promise((r) => setTimeout(r, 0));
   async function text(urls) { for (const u of urls) { try { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok) return await r.text(); } catch (_) { /* next */ } } return null; }
   async function json(urls) { const t = await text(urls); try { return t ? JSON.parse(t) : null; } catch (_) { return null; } }
   const csvRows = (t) => { const L = t.trim().split(/\r?\n/), h = L[0].split(','); return L.slice(1).map((l) => { const c = l.split(','), o = {}; h.forEach((k, i) => { o[k] = c[i]; }); return o; }); };
@@ -35,8 +40,16 @@
   async function loadHistory(coin) {
     const t = await text([`./data/flow/${coin}_1m.csv`, `../data/flow/${coin}_1m.csv`]);
     if (!t) return [];
-    return csvRows(t).map((r) => ({ t: +r.t, open: +r.open, high: +r.high, low: +r.low, close: +r.close, volume: +r.volume, buy: +r.buy, sell: +r.sell, trades: +r.trades }))
-      .filter((m) => isFinite(m.t) && m.close > 0);
+    // direct column parse: about 10,000 rows per coin, so skip the per-row header map
+    const L = t.trim().split(/\r?\n/), h = L[0].split(','), ix = (k) => h.indexOf(k);
+    const [it, io, ih, il, ic, iv, ib, is, itr] = ['t', 'open', 'high', 'low', 'close', 'volume', 'buy', 'sell', 'trades'].map(ix);
+    const out = [];
+    for (let i = 1; i < L.length; i++) {
+      const c = L[i].split(',');
+      const m = { t: +c[it], open: +c[io], high: +c[ih], low: +c[il], close: +c[ic], volume: +c[iv], buy: +c[ib], sell: +c[is], trades: +c[itr] };
+      if (isFinite(m.t) && m.close > 0) out.push(m);
+    }
+    return out;
   }
   function addTrade(ts, price, size, side) {
     const t = Math.floor(ts / 60) * 60, M = S.minutes;
@@ -119,8 +132,8 @@
   function candleSets(bars) {
     const up = bars.map((b) => b.close >= b.open);
     return [
-      { type: 'bar', label: 'High–low', data: bars.map((b) => [b.low, b.high]), backgroundColor: up.map((u) => (u ? '#2f6f4f' : '#9b1c1c')), barPercentage: 0.15, categoryPercentage: 1, grouped: false },
-      { type: 'bar', label: 'Open–close', data: bars.map((b) => [Math.min(b.open, b.close), Math.max(b.open, b.close) + (b.open === b.close ? 1e-9 : 0)]), backgroundColor: up.map((u) => (u ? '#2f6f4fcc' : '#9b1c1ccc')), barPercentage: 0.75, categoryPercentage: 1, grouped: false },
+      { type: 'bar', label: 'High–low', data: bars.map((b) => [b.low, b.high]), backgroundColor: up.map((u) => (u ? '#2f6f4f' : '#a8400c')), barPercentage: 0.15, categoryPercentage: 1, grouped: false },
+      { type: 'bar', label: 'Open–close', data: bars.map((b) => [Math.min(b.open, b.close), Math.max(b.open, b.close) + (b.open === b.close ? 1e-9 : 0)]), backgroundColor: up.map((u) => (u ? '#2f6f4fcc' : '#a8400ccc')), barPercentage: 0.75, categoryPercentage: 1, grouped: false },
     ];
   }
   function chartFor(canvas, old, bars, res, show, macroLv, title) {
@@ -140,18 +153,37 @@
     const cfg = { type: 'bar', data: { labels: vis.map((b) => tstr(b.t)), datasets: candleSets(vis) },
       options: { animation: false, maintainAspectRatio: false, plugins: { legend: { display: false }, title: { display: true, text: title, font: { size: 12 } }, annotation: { annotations: ann } },
         scales: { x: { ticks: { maxTicksLimit: 8, maxRotation: 0 } }, y: { position: 'right', beginAtZero: false, min: lo - pad, max: hi + pad } } } };
+    if (old && old.canvas === canvas) { // update in place: rebuilding the chart every second was the slow part
+      old.data.labels = cfg.data.labels; old.data.datasets = cfg.data.datasets;
+      old.options.plugins.annotation.annotations = ann;
+      old.options.scales.y.min = lo - pad; old.options.scales.y.max = hi + pad;
+      old.update('none');
+      return old;
+    }
     if (old) old.destroy();
     return new window.Chart(canvas, cfg);
   }
 
+  // draw() yields between steps, so runs must not overlap: a call during a run is queued once
   async function draw() {
+    if (S.drawing) { S.drawAgain = true; return; }
+    S.drawing = true;
+    try { await drawOnce(); } finally { S.drawing = false; }
+    if (S.drawAgain) { S.drawAgain = false; draw(); }
+  }
+
+  async function drawOnce() {
     if (!host || !window.Chart || !window.FlowEngine) return;
     const E = window.FlowEngine, mins = S.minutes;
     if (mins.length < 30) { setStatus('waiting for data…'); return; }
-    const b30 = E.aggregate(mins, 1800), b5 = E.aggregate(mins, 300);
-    const r30 = E.run(b30, S.opts), r5 = E.run(b5, S.opts);
+    // compute each timeframe in its own task: about 10,000 one-minute bars per coin
+    const b30 = E.aggregate(mins, 1800), r30 = E.run(b30, S.opts);
+    await yieldToBrowser();
+    const b5 = E.aggregate(mins, 300), r5 = E.run(b5, S.opts);
+    await yieldToBrowser();
     const M = S.macro || { levels: [], atr: null };
     chart30 = chartFor(host.querySelector('.fz-30'), chart30, b30, r30, 120, M.levels, '30-minute map: delta-push zones + weekly / monthly / yearly levels');
+    await yieldToBrowser(); // draw the two charts in separate tasks so neither blocks input for long
     chart5 = chartFor(host.querySelector('.fz-5'), chart5, b5, r5, 144, M.levels, '5-minute trigger');
 
     // confluence: active 30m zones with a macro level inside or within 0.25 daily ATR
@@ -174,7 +206,7 @@
       el('span', { title: 'Data range used' }, 'Data: ', el('b', { text: `${tstr(mins[0].t)} → ${tstr(mins[mins.length - 1].t)}` })));
     const sigEl = host.querySelector('.fz-signal');
     sigEl.textContent = sig ? `Confluence: ${sig}.` : 'No confluence right now (needs a 5m push inside a 30m zone that sits on a macro level, same direction as any macro setup).';
-    sigEl.style.color = sig ? (lv5 > 0 ? '#2f6f4f' : '#9b1c1c') : '';
+    sigEl.style.color = sig ? (lv5 > 0 ? '#2f6f4f' : '#a8400c') : '';
     if (sig && sig !== S.lastSignal && S.alerts && 'Notification' in window && Notification.permission === 'granted') {
       try { new Notification(`${COINS[S.coin].name} order flow`, { body: sig }); } catch (_) { /* not allowed here */ }
     }
@@ -190,7 +222,9 @@
   async function loadCoin() {
     disconnect(false);
     S.minutes = await loadHistory(S.coin);
+    await yieldToBrowser();
     S.macro = await macro(S.coin);
+    await yieldToBrowser();
     if (!S.minutes.length) { setStatus('no saved history yet for this coin (W16 fills it hourly); collecting live trades…'); }
     else setStatus(`history to ${tstr(S.minutes[S.minutes.length - 1].t)} loaded; connecting…`);
     connect();
@@ -239,10 +273,12 @@
     loadCoin();
   }
   function watch() {
-    const p = document.getElementById(HOST_ID) && document.getElementById(HOST_ID).closest('section.panel');
-    if (!p || !p.hidden) { init(); return; }
-    const mo = new MutationObserver(() => { if (!p.hidden) { mo.disconnect(); init(); } });
-    mo.observe(p, { attributes: true, attributeFilter: ['hidden'] });
+    // start only when the panel is on screen (or about to be): hidden tabs and below-the-fold cards cost nothing
+    const h = document.getElementById(HOST_ID);
+    if (!h) return;
+    if (!('IntersectionObserver' in window)) { init(); return; }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); init(); } }, { rootMargin: '300px 0px' });
+    io.observe(h);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
 })();

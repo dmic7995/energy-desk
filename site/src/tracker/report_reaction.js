@@ -205,7 +205,7 @@
     bars = new window.Chart(host.querySelector('.rr-bars'), {
       type: 'bar',
       data: { labels: tail.map((e) => e.release), datasets: [
-        { label: yLab, data: tail.map((e) => e[S.y]), yAxisID: 'y', backgroundColor: tail.map((e) => (e[S.y] >= 0 ? '#2f6f4fcc' : '#9b1c1ccc')) },
+        { label: yLab, data: tail.map((e) => e[S.y]), yAxisID: 'y', backgroundColor: tail.map((e) => (e[S.y] >= 0 ? '#2f6f4fcc' : '#a8400ccc')) },
         { label: xLab, type: 'line', data: tail.map((e) => e[S.x]), yAxisID: 'y1', borderColor: '#1f4e79', pointRadius: 2, borderWidth: 1.5 },
       ] },
       options: { animation: false, maintainAspectRatio: false, plugins: { zoom: { pan: { enabled: true, mode: 'x', modifierKey: 'shift' }, zoom: { drag: { enabled: true }, wheel: { enabled: true }, mode: 'x' } }, legend: { labels: { boxWidth: 10, font: { size: 10 } } } },

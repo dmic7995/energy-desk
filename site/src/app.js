@@ -80,6 +80,14 @@
     }
   }
 
+  // Chart.js and its plugins, loaded once, before any tracker that draws charts.
+  const CHART_LIBS = [
+    './tracker/vendor/chart.umd.min.js',
+    './tracker/vendor/hammer.min.js',
+    './tracker/vendor/chartjs-plugin-zoom.min.js',
+    './tracker/vendor/chartjs-plugin-annotation.min.js',
+  ];
+
   const TAB_LOADED = new Set();
   async function ensureTabLoaded(tabId) {
     if (TAB_LOADED.has(tabId)) return;
@@ -87,8 +95,7 @@
     if (tabId === 'markets') {
       renderMarketsBoard();
       await new Promise((r) => setTimeout(r, 16));
-      renderSetups();
-      loadScriptsSeq(['./tracker/btc_tape.js', './tracker/flow_engine.js', './tracker/flow_zones.js']);
+      renderSetups(); // the tape and zones load when their sub-tab opens (showSub), not behind Tabula
     } else if (tabId === 'coverage') {
       const [feed, finceptNews, devs, exclusions] = await Promise.all([
         STATE.feed ? Promise.resolve(STATE.feed) : getJSON('./data/news/feed.json'),
@@ -108,10 +115,7 @@
       loadScript('./tracker/quants_brief_bridge.js');
     } else if (tabId === 'workbench') {
       loadScriptsSeq([
-        './tracker/vendor/chart.umd.min.js',
-        './tracker/vendor/hammer.min.js',
-        './tracker/vendor/chartjs-plugin-zoom.min.js',
-        './tracker/vendor/chartjs-plugin-annotation.min.js',
+        ...CHART_LIBS,
         './tracker/chart_workbench.js',
         './tracker/report_reaction.js',
       ]);
@@ -146,6 +150,9 @@
     $$(`.stab[data-parent="${parent}"]`).forEach((b) => b.setAttribute('aria-selected', String(b.dataset.sub === subId)));
     $$(`#panel-${parent} .subpanel`).forEach((sp) => { sp.hidden = sp.id !== `sub-${parent}-${subId}`; });
     if (parent === 'markets' && subId === 'tabula') ensureIframe('tabula-frame');
+    if (parent === 'markets' && subId === 'setups') {
+      loadScriptsSeq([...CHART_LIBS, './tracker/btc_tape.js', './tracker/flow_engine.js', './tracker/flow_zones.js']);
+    }
     if (parent === 'ops' && subId === 'launcher') ensureIframe('launcher-frame');
     if (parent === 'coverage' && subId === 'undercovered' && !STATE.undercovered) {
       STATE.undercovered = await getJSON('./data/undercovered/history.json');
@@ -2087,11 +2094,15 @@
     await new Promise((r) => setTimeout(r, 16));
     await renderOverview();
 
+    routeFromHash();
+    window.addEventListener('hashchange', routeFromHash);
+  }
+
+  function routeFromHash() {
     const hash = (location.hash || '').slice(1);
-    if (hash) {
-      const [t, s] = hash.split('?')[0].split('/'); // '?…' carries a shared workbench chart
-      if (['overview', 'markets', 'coverage', 'briefs', 'ops', 'workbench', 'inventories', 'eia'].includes(t)) showTab(t, s);
-    }
+    if (!hash) return;
+    const [t, s] = hash.split('?')[0].split('/'); // '?…' carries a shared workbench chart
+    if (['overview', 'markets', 'coverage', 'briefs', 'ops', 'workbench', 'inventories', 'eia'].includes(t)) showTab(t, s);
   }
 
   boot();

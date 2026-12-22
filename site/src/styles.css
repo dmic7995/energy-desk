@@ -60,6 +60,10 @@
 .kpi-grid { min-height: 96px; }
 #panel-overview .table-wrap { min-height: 320px; }
 #ov-briefs-list, #ov-setups-list { min-height: 200px; }
+/* reserve room for the trade tape and zones before their scripts start (measured heights; stops the page jumping) */
+#btc-tape { min-height: 550px; }
+#flow-zones { min-height: 950px; }
+@media (max-width: 900px) { #btc-tape { min-height: 840px; } #flow-zones { min-height: 1350px; } }
 html, body {
   margin: 0;
   padding: 0;
@@ -173,6 +177,9 @@ html, body {
   align-items: center;
   gap: 8px;
 }
+/* the badge reads "Loading…" then "As of YYYY-MM-DD": reserve the longer width so the header
+   does not re-wrap (and push the whole page) when the date arrives */
+#asof-badge { display: inline-block; min-width: 16ch; text-align: center; font-variant-numeric: tabular-nums; }
 
 /* Epigraph Bar */
 .epigraph-bar {
