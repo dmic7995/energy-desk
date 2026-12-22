@@ -50,7 +50,9 @@ FEATURES = {
     "markets/setups#zones": ["#flow-zones .fz-kpi", "#flow-zones canvas"],
     "coverage": [],
     "briefs": [],
-    "workbench": ["#chart-workbench canvas", "#report-reaction .rr-kpi", "#report-reaction canvas"],
+    "workbench": ["#chart-workbench canvas"],
+    "workbench/reaction": ["#report-reaction .rr-kpi", "#report-reaction canvas"],
+    "workbench/ppi": ["#ppi-reconciliation canvas, #ppi-reconciliation table"],
     "inventories": [],
     "ops": [],
 }
@@ -62,6 +64,10 @@ SUB_STEPS = {
         ("markets/setups", "sub", "setups"),
         ("markets/setups#tape", "scroll", "#btc-tape"),
         ("markets/setups#zones", "scroll", "#flow-zones"),
+    ],
+    "workbench": [
+        ("workbench/reaction", "sub", "reaction"),
+        ("workbench/ppi", "sub", "ppi"),
     ],
 }
 
