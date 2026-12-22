@@ -1,14 +1,13 @@
 {
-  "home_transfer_bytes": 621796,
-  "home_transfer_kb": 607.2,
+  "home_transfer_bytes": 641263,
+  "home_transfer_kb": 626.2,
   "home_requests": 19,
   "views": {
     "overview": {
-      "cls": 0.0179,
-      "long_tasks": [
-        50
-      ],
-      "max_long_task_ms": 50,
+      "cls": 0.0136,
+      "long_tasks": [],
+      "max_long_task_ms": 0,
+      "missing_features": [],
       "axe": {
         "rule_count": 0,
         "element_count": 0,
@@ -26,6 +25,63 @@
       "cls": 0,
       "long_tasks": [],
       "max_long_task_ms": 0,
+      "missing_features": [],
+      "axe": {
+        "rule_count": 0,
+        "element_count": 0,
+        "by_impact": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "violations": []
+      },
+      "page_errors": []
+    },
+    "markets/setups": {
+      "cls": 0,
+      "long_tasks": [],
+      "max_long_task_ms": 0,
+      "missing_features": [],
+      "axe": {
+        "rule_count": 0,
+        "element_count": 0,
+        "by_impact": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "violations": []
+      },
+      "page_errors": []
+    },
+    "markets/setups#tape": {
+      "cls": 0.0864,
+      "long_tasks": [
+        66
+      ],
+      "max_long_task_ms": 66,
+      "missing_features": [],
+      "axe": {
+        "rule_count": 0,
+        "element_count": 0,
+        "by_impact": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "violations": []
+      },
+      "page_errors": []
+    },
+    "markets/setups#zones": {
+      "cls": 0,
+      "long_tasks": [],
+      "max_long_task_ms": 0,
+      "missing_features": [],
       "axe": {
         "rule_count": 0,
         "element_count": 0,
@@ -43,6 +99,7 @@
       "cls": 0,
       "long_tasks": [],
       "max_long_task_ms": 0,
+      "missing_features": [],
       "axe": {
         "rule_count": 0,
         "element_count": 0,
@@ -60,6 +117,7 @@
       "cls": 0,
       "long_tasks": [],
       "max_long_task_ms": 0,
+      "missing_features": [],
       "axe": {
         "rule_count": 0,
         "element_count": 0,
@@ -77,6 +135,7 @@
       "cls": 0,
       "long_tasks": [],
       "max_long_task_ms": 0,
+      "missing_features": [],
       "axe": {
         "rule_count": 0,
         "element_count": 0,
@@ -94,6 +153,7 @@
       "cls": 0,
       "long_tasks": [],
       "max_long_task_ms": 0,
+      "missing_features": [],
       "axe": {
         "rule_count": 0,
         "element_count": 0,
@@ -111,6 +171,7 @@
       "cls": 0,
       "long_tasks": [],
       "max_long_task_ms": 0,
+      "missing_features": [],
       "axe": {
         "rule_count": 0,
         "element_count": 0,
@@ -137,8 +198,8 @@
     "violations": []
   },
   "tabula": {
-    "cls": 0.0726,
-    "max_long_task_ms": 0,
+    "cls": 0.0729,
+    "max_long_task_ms": 57,
     "axe": {
       "rule_count": 2,
       "element_count": 2,
@@ -189,5 +250,94 @@
     "overflow": false
   },
   "failures": [],
+  "hash_routes": {
+    "change #eia": {
+      "want": "panel-inventories",
+      "got": [
+        "panel-inventories"
+      ]
+    },
+    "change #inventories": {
+      "want": "panel-inventories",
+      "got": [
+        "panel-inventories"
+      ]
+    },
+    "change #workbench": {
+      "want": "panel-workbench",
+      "got": [
+        "panel-workbench"
+      ]
+    },
+    "change #workbench?wb=e30=": {
+      "want": "panel-workbench",
+      "got": [
+        "panel-workbench"
+      ]
+    },
+    "change #ops": {
+      "want": "panel-ops",
+      "got": [
+        "panel-ops"
+      ]
+    },
+    "change #markets/setups": {
+      "want": "panel-markets",
+      "got": [
+        "panel-markets"
+      ]
+    },
+    "change #coverage": {
+      "want": "panel-coverage",
+      "got": [
+        "panel-coverage"
+      ]
+    },
+    "load #eia": {
+      "want": "panel-inventories",
+      "got": [
+        "panel-inventories"
+      ]
+    },
+    "load #inventories": {
+      "want": "panel-inventories",
+      "got": [
+        "panel-inventories"
+      ]
+    },
+    "load #workbench": {
+      "want": "panel-workbench",
+      "got": [
+        "panel-workbench"
+      ]
+    },
+    "load #workbench?wb=e30=": {
+      "want": "panel-workbench",
+      "got": [
+        "panel-workbench"
+      ]
+    },
+    "load #ops": {
+      "want": "panel-ops",
+      "got": [
+        "panel-ops"
+      ]
+    },
+    "load #markets/setups": {
+      "want": "panel-markets",
+      "got": [
+        "panel-markets"
+      ]
+    },
+    "load #coverage": {
+      "want": "panel-coverage",
+      "got": [
+        "panel-coverage"
+      ]
+    }
+  },
+  "warnings": [
+    "view:markets/setups#tape long task 66 ms (over 50, under the 100 ms ceiling: first Chart.js build of the order-flow zones, which starts with the tape (one library call))"
+  ],
   "passed": true
 }
