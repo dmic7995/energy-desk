@@ -1,0 +1,37 @@
+name: W17 Brief chains and gates
+on:
+  pull_request:
+    paths:
+      - ".agents/**"
+      - "pipeline/brief_*.py"
+      - "pipeline/skills_lib.py"
+      - "pipeline/multi_model_brief_builder.py"
+      - "pipeline/tests/test_brief_gates.py"
+      - "CLAUDE.md"
+      - "GEMINI.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install -r requirements.txt pytest pyyaml numpy scipy
+      - name: Gate and wiring tests
+        run: pytest -q pipeline/tests/test_brief_gates.py
+      - name: Chains resolve against ai-skills-library
+        env:
+          SKILLS_LIB_TOKEN: ${{ secrets.SKILLS_LIB_TOKEN }}
+        run: |
+          if [ -z "$SKILLS_LIB_TOKEN" ]; then
+            echo "::warning::SKILLS_LIB_TOKEN is not set: skipped the library check (the library repo is private)."
+            exit 0
+          fi
+          python pipeline/skills_lib.py verify
+          python .cache/ai-skills-library/tools/wire_repo_skills.py . --check

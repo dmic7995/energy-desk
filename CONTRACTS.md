@@ -42,3 +42,15 @@ Enforced by `pipeline/check_history_2018.py`, which checks `data/briefs/quarterl
 
 ## G. Run Record (`data/runs/task-runs.jsonl`)
 One JSON object per line: `{task, run_id, owner, started_at, finished_at, status, minutes, tokens_in, tokens_out, notes}`.
+
+## H. Brief Runs (`data/briefs/runs/<run_id>/`, not committed)
+Written by `pipeline/brief_pipeline.py`. Per stage: `<stage>.packet.md` (the compiled skill packet), `<stage>.log`, and the gate report `<gate>_gate.json`:
+`{gate, checked_at, status: pass|fail, failed[], tickers: {<TK>: {fail[], warn[], ...}}}`. Extra fields by gate:
+- quant: `bars_last`, and `cite: {<module>: {citable, caveat|reason}}`.
+- recon: `deflator`, `method`, `must_disclose[{why, any_of[]}]` (enforced by the draft gate), `holdout`.
+- draft: `unmatched_numbers[]`, `wording[]`.
+`run.json`: `{run_id, tickers, model, library: {path, commit, pin}, started_at, finished_at, status, stages[{stage, chain, packet, skills[], pruned[], commands[], gates[], status}]}`.
+
+## I. Derived Figures (`data/briefs/figures/<TK>.json`)
+Written by `pipeline/brief_figures.py` from the summary: `quarters{<qkey>: {<line>_pct_of_revenue, <line>_change_vs_<qkey>_pct}}`, `annual{<year>: ...}`, `price_levels{close, close_vs_<level>_pct, <level>_vs_close_pct}`, `deflator_ratios{}`. Drafts quote these instead of computing ratios.
+
