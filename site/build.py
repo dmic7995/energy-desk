@@ -19,6 +19,7 @@ PUBLIC_DATA_ALLOWLIST = [
     "data/cpi.csv",
     "data/stocks.json",
     "data/briefs/quants.json",  # unified quant brief payload (pipeline/quants/run_quants.py)
+    "data/briefs/ppi_reconciliation.json",  # collated nominal & PPI/CPI-adjusted EPS/Rev/OCF/FCF
     "data/eia/inventories_5y.json",  # 5-year EIA inventories tab (pipeline/eia_inventories_5y.py)
     "data/fincept/fred_series.json",  # FRED series for the chart workbench (FRED terms notice shown on charts)
     "data/exclusions.json",
@@ -292,6 +293,12 @@ def main():
     if os.path.exists(dist):
         shutil.rmtree(dist)
     os.makedirs(dist, exist_ok=True)
+
+    try:
+        from pipeline.collate_ppi_recon import write_ppi_reconciliation
+        write_ppi_reconciliation(Path("."))
+    except Exception as exc:
+        print(f"Warning: collate_ppi_recon skipped ({exc})")
 
     for root_file in ("site/src/index.html", "site/src/tokens.css", "site/src/fonts.css", "site/src/styles.css", "site/src/app.js", "site/src/breve_bridge.js", "site/src/brief_charts.css", "site/src/brief_charts.js"):
         if os.path.exists(root_file):

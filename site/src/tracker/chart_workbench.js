@@ -12,6 +12,7 @@
   const EIA_URL = ['./data/eia/inventories_5y.json', '../data/eia/inventories_5y.json'];
   const FRED_URL = ['./data/fincept/fred_series.json', '../data/fincept/fred_series.json'];
   const STOCKS_URL = ['./data/stocks.json', '../data/stocks.json'];
+  const PPI_URL = ['./data/briefs/ppi_reconciliation.json', '../data/briefs/ppi_reconciliation.json'];
   const MARKET = [
     ['WTI', 'WTI crude ($/bbl)'], ['BRENT', 'Brent crude ($/bbl)'], ['GOLD', 'Gold ($/oz)'], ['SILVER', 'Silver ($/oz)'],
     ['DXY', 'US dollar index'], ['SPX', 'S&P 500'], ['RUT', 'Russell 2000'], ['US10Y', 'US 10Y yield (%)'],
@@ -74,7 +75,7 @@
     };
   }
   async function buildCatalog() {
-    const [eia, fred, stocks] = await Promise.all([getJSON(EIA_URL), getJSON(FRED_URL), getJSON(STOCKS_URL)]);
+    const [eia, fred, stocks, ppi] = await Promise.all([getJSON(EIA_URL), getJSON(FRED_URL), getJSON(STOCKS_URL), getJSON(PPI_URL)]);
     await new Promise((r) => setTimeout(r, 0));
     if (eia && eia.series) {
       for (const [k, s] of Object.entries(eia.series)) {
@@ -96,6 +97,26 @@
     for (const tk of tks) {
       addSeries({ id: 'eq:' + tk, label: `${tk} share price`, group: 'Desk equities (daily closes)', unit: '$', source: 'Tabula daily bars',
         load: barsLoader('S_' + tk.replace(':', '_')) });
+    }
+    if (ppi && ppi.records) {
+      for (const tk of (ppi.tickers || [])) {
+        const rec = ppi.records[tk];
+        const qs = (rec && rec.quarters) || [];
+        const baseQ = [...qs].reverse().find((q) => q.ppi_idx > 0);
+        if (!qs.length) continue;
+        addSeries({ id: `ppi_eps_nom:${tk}`, label: `${tk} Diluted EPS (Nominal)`, group: 'Quarterly EPS & Revenue (Nominal / PPI-Adj)', unit: '$/sh', source: 'SEC XBRL / StockAnalysis',
+          load: async () => qs.filter((q) => q.end && q.eps_nom != null).map((q) => [q.end, q.eps_nom]) });
+        if (baseQ) {
+          addSeries({ id: `ppi_eps_real:${tk}`, label: `${tk} Diluted EPS (PPI-Adj, ${baseQ.qkey})`, group: 'Quarterly EPS & Revenue (Nominal / PPI-Adj)', unit: '$/sh', source: `SEC XBRL + ${rec.ppi_series}`,
+            load: async () => qs.filter((q) => q.end && q.eps_nom != null && q.ppi_idx > 0).map((q) => [q.end, +(q.eps_nom * (baseQ.ppi_idx / q.ppi_idx)).toFixed(4)]) });
+        }
+        addSeries({ id: `ppi_rev_nom:${tk}`, label: `${tk} Revenue (Nominal $mm)`, group: 'Quarterly EPS & Revenue (Nominal / PPI-Adj)', unit: '$mm', source: 'SEC XBRL / StockAnalysis',
+          load: async () => qs.filter((q) => q.end && q.rev_nom != null).map((q) => [q.end, q.rev_nom]) });
+        if (baseQ) {
+          addSeries({ id: `ppi_rev_real:${tk}`, label: `${tk} Revenue (PPI-Adj $mm, ${baseQ.qkey})`, group: 'Quarterly EPS & Revenue (Nominal / PPI-Adj)', unit: '$mm', source: `SEC XBRL + ${rec.ppi_series}`,
+            load: async () => qs.filter((q) => q.end && q.rev_nom != null && q.ppi_idx > 0).map((q) => [q.end, +(q.rev_nom * (baseQ.ppi_idx / q.ppi_idx)).toFixed(2)]) });
+        }
+      }
     }
   }
 
