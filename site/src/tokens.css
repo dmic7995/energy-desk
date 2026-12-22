@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Energy Desk Design Tokens (Mensura Light & Nocturne Marian Blue Dark)
+   Loaded first in site/src/index.html. Codified in DESIGN.md.
+   ========================================================================== */
+
+:root,
+:root[data-theme="mensura"] {
+  /* Palette */
+  --bg: #F7F0DE;
+  --bg-grad: radial-gradient(ellipse at top, #FBF6E8 0%, #F7F0DE 70%);
+  --surface: #FDFAF2;
+  --surface-alt: #F1E3CF;
+  --ink: #22190F;
+  --muted: #5A4E3E;
+  --line: #D9CBAE;
+  --rule: #A11A1E;
+  --accent: #A11A1E;
+  --accent-soft: rgba(161, 26, 30, 0.09);
+  --gilt: #A97C36;
+  --sub-active-bg: #A11A1E;
+  --sub-active-fg: #FDFAF2;
+  --sub-active-border: #A11A1E;
+  --diamond: #A11A1E;
+
+  /* Data & Status (separate from brand rubric) */
+  --data-up: #166534;
+  --data-down: #A8400C; /* vermilion, kept apart from rubric --accent #A11A1E (ΔE 19.8, 5.43:1 on --bg) */
+  --data-neutral: #5A4E3E;
+  --ok: #1B6E42;
+  --warn: #9A6700;
+  --bad: #9B1C1C;
+
+  /* Typography */
+  --blackletter: "UnifrakturMaguntia", "EB Garamond", serif;
+  --serif: "EB Garamond", Garamond, Georgia, serif;
+  --sc: "IM FELL English SC", "EB Garamond", serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Spacing & Radii */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}
+
+:root[data-theme="nocturne"] {
+  --bg: #0B1528;
+  --bg-grad: radial-gradient(ellipse at top, #182D52 0%, #0B1528 65%);
+  --surface: #12213D;
+  --surface-alt: #182D52;
+  --ink: #EEF4FC;
+  --muted: #9EB8D9;
+  --line: rgba(78, 168, 222, 0.28);
+  --rule: #DFB668;
+  --accent: #DFB668;
+  --accent-soft: rgba(78, 168, 222, 0.16);
+  --gilt: #56A8DC;
+  --sub-active-bg: #1E4E8C;
+  --sub-active-fg: #EEF4FC;
+  --sub-active-border: #64B5F6;
+  --diamond: #DFB668;
+
+  /* Data & Status */
+  --data-up: #4ADE80;
+  --data-down: #F87171;
+  --data-neutral: #9EB8D9;
+  --ok: #5FD394;
+  --warn: #DFB668;
+  --bad: #F08277;
+
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
