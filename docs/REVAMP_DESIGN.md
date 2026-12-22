@@ -1,6 +1,6 @@
 # Energy Desk Revamp Design (`docs/REVAMP_DESIGN.md`)
 
-**Status:** Approved baseline for Phases 0–7 (2026-12-21)  
+**Status:** Draft: independent review run 2026-12-21; open items below need Daniel's decision before Gate 0 closes  
 **Decisions:** `D1=CODIFY_MENSURA`, `D2=FOUR_WORKSPACES`, `D3=PLAIN_JS_IN_PLACE`, `D4=PRIVATE_FIRST`, `D5=PRESET_C`, `D6=PHASES_0_AND_1`
 
 ---
@@ -63,12 +63,22 @@ Energy Desk transitions from a 7-tab, 5,397 KB initial-load reference board into
 
 ## 5. Review Findings & Resolution (`egm-review` / `egm-resolve`)
 
-| ID | Finding | Resolution |
-|---|---|---|
-| R1 | Data direction colors (`--bad`) previously shared `#A11A1E` with brand rubric red | Separated `--data-up` / `--data-down` tokens in `DESIGN.md` & `tokens.css`; always pair with `+`/`−` or `▲`/`▼`. |
-| R2 | `site/src/tabula/index.html` has 8 axe issues but is SHA-pinned | Fix via `standalone_adapter.js` injected at build time by `site/build.py` (`inject_tabula_adapter`). |
-| R3 | First-view transfer is 5.4 MB due to eager loading of Chart.js, workbench, and large JSONs | Lazy-load view scripts (`chart_workbench.js`, `vendor/*`, etc.) on first workspace activation; defer non-critical JSON. |
-| R4 | Old URL hashes (`#overview`, `#inventories`, `#workbench?wb=...`, etc.) could break in 4-workspace IA | Explicit hash alias table + automated Playwright routing tests in Phase 2. |
+The first version of this section was written by the same model that wrote the document. On 2026-12-21 an independent egm review (separate agent, lenses: structural, design, codebase-details, implementation-readiness, zoom-out, comprehension) checked it against the brief and the code. Of the original R1–R4, only R2 held: R1's tokens never shipped (F2), R3 was stale on this branch (F8), and R4 was a plan, not a test (F7).
+
+| ID | Severity | Finding | Resolution | Status |
+|---|---|---|---|---|
+| F1 | Blocker | Harness allows long tasks up to 90–100 ms on two views; brief says none over 50 ms, and to stop and ask before loosening a gate | Exceptions are named with reasons in `LONG_TASK_EXCEPTIONS` and printed as warnings (Tabula, pinned; first Chart.js build of the zones, 52–66 ms measured) | **Open: Daniel to approve or reject** |
+| F2 | Blocker | `tokens.css` was never copied to `dist` (404), so `--data-up/--data-down` did not exist on the site | `build.py` copies it; harness fails if a token is undefined | Fixed (Phase 1 branch) |
+| F3 | Blocker | Fonts loaded from fonts.googleapis.com at runtime (brief rule 6) | Self-hosted from @fontsource under `site/src/fonts/` (OFL); harness fails on code, styles or fonts from another host | Fixed (Phase 1 branch) |
+| F4 | Major | Gates 0 and 2–7, the stop-and-ask list and per-phase reporting were dropped | Brief §6, §8 and §9 apply verbatim; this document does not override them | Open: copy into §4 |
+| F5 | Major | Phase 5 cut to one line (snapshot match, outcome rules, in/out-of-sample split, n<30, costs, Binance terms) | Brief §6 Phase 5 items 1–8 apply verbatim | Open: expand §4 Phase 5 |
+| F6 | Major | Publish switches named vaguely | Three switches plus `INCLUDE_TRADIFY247` named in the napkin; harness fails if `data/api/`, `inbox_facts/` or `tradify247.json` reach `dist` | Fixed (Phase 1 branch) |
+| F7 | Major | Link tests missed `#overview`, `#markets`, `#briefs` and all sub-routes | Harness generates every `#tab` and `#tab/sub` from `index.html`: 34 of 34 pass on load and on address change | Fixed (Phase 1 branch) |
+| F8 | Major | R3 and the §3 baseline were stale; Phase 1 files sat on the Phase 0 branch | Phase 0 and Phase 1 split into separate branches; analytics work moved to its own branch | Fixed |
+| F9 | Major | Status said "Approved"; Gate 0 evidence missing | Status set to Draft; `desk-dashboard` chain in ai-skills-library PR #9 (`resolve_chain.py --chain desk-dashboard` resolves); `egm-bootstrap` READMEs are on this branch | Open: Gate 0 closes when PR #9 and this PR merge |
+| F10 | Minor | §3 overstated harness coverage (phone and break-ui run on the home view only; pytest runs in `lint-data.yml`) | Noted; data-level break-ui fixtures per view move to Phase 3 | Open |
+| F11 | Minor | Detail dropped from Phases 2, 4, 6 and the skill exclusions | Brief §3, §6 and §10 apply verbatim | Open |
+| F12 | Minor | `--bad` (status red) still close to rubric red; Tabula adapter hard-codes `#A11A1E` | `--data-down` moved to vermilion `#A8400C` (ΔE 19.8 from `#A11A1E`, 5.43:1 on `--bg`, computed with a WCAG/CIELAB script 2026-12-21); `--bad` and the adapter move to tokens in Phase 3 | Partly fixed |
 
 ---
 
@@ -78,4 +88,4 @@ At the close of each phase, compare implemented files against Sections 1–4 of 
 
 | Phase | Date | Drift Check | Notes |
 |---|---|---|---|
-| P0 | 2026-12-21 | Clean | Baseline spec, `DESIGN.md`, and `tokens.css` aligned. |
+| P0 | 2026-12-21 | Drift | Phase 1 work had landed on this branch (F8), since split out; review items F4, F5, F10, F11 open. |

@@ -50,7 +50,7 @@ Rubric red (`--accent: #A11A1E`) is reserved for brand structure, active navigat
 | Token | Mensura (Light) | Nocturne (Dark) | Usage |
 |---|---|---|---|
 | `--data-up` | `#166534` | `#4ADE80` | Positive change, surplus/build |
-| `--data-down` | `#A8400C` | `#F87171` | Negative change, deficit/draw (vermilion: kept apart from rubric `--accent`, ΔE ≈ 20; 5.4:1 on `--bg`) |
+| `--data-down` | `#A8400C` | `#F87171` | Negative change, deficit/draw (vermilion: kept apart from rubric `--accent`; ΔE 19.8 and 5.43:1 on `--bg`, computed 2026-12-21, see REVAMP_DESIGN.md F12) |
 | `--data-neutral` | `#5A4E3E` | `#9EB8D9` | Flat / unchanged |
 | `--ok` | `#1B6E42` | `#5FD394` | Healthy / passing status |
 | `--warn` | `#9A6700` | `#DFB668` | Stale / caution status |
