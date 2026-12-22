@@ -1,0 +1,551 @@
+{
+  "home_transfer_bytes": 5718432,
+  "home_transfer_kb": 5584.4,
+  "home_requests": 39,
+  "views": {
+    "overview": {
+      "cls": 0.3048,
+      "long_tasks": [
+        87,
+        97,
+        51,
+        76
+      ],
+      "max_long_task_ms": 97,
+      "axe": {
+        "rule_count": 1,
+        "element_count": 2,
+        "by_impact": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 2,
+          "minor": 0
+        },
+        "violations": [
+          {
+            "id": "region",
+            "impact": "moderate",
+            "nodes": 2,
+            "help": "All page content should be contained by landmarks",
+            "targets": [
+              [
+                ".epigraph-bar"
+              ],
+              [
+                "#ticker-strip"
+              ]
+            ]
+          }
+        ]
+      },
+      "page_errors": []
+    },
+    "markets": {
+      "cls": 0,
+      "long_tasks": [
+        64,
+        93
+      ],
+      "max_long_task_ms": 93,
+      "axe": {
+        "rule_count": 4,
+        "element_count": 7,
+        "by_impact": {
+          "critical": 4,
+          "serious": 0,
+          "moderate": 3,
+          "minor": 0
+        },
+        "violations": [
+          {
+            "id": "aria-allowed-attr",
+            "impact": "critical",
+            "nodes": 3,
+            "help": "Elements must only use supported ARIA attributes",
+            "targets": [
+              [
+                "button[data-sub=\"tabula\"]"
+              ],
+              [
+                "button[data-sub=\"board\"]"
+              ],
+              [
+                ".stab[data-sub=\"setups\"][data-parent=\"markets\"]"
+              ]
+            ]
+          },
+          {
+            "id": "aria-required-children",
+            "impact": "critical",
+            "nodes": 1,
+            "help": "Certain ARIA roles must contain particular children",
+            "targets": [
+              [
+                "div[aria-label=\"Markets Sub-tabs\"]"
+              ]
+            ]
+          },
+          {
+            "id": "heading-order",
+            "impact": "moderate",
+            "nodes": 1,
+            "help": "Heading levels should only increase by one",
+            "targets": [
+              [
+                ".fz-tbl-title"
+              ]
+            ]
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "nodes": 2,
+            "help": "All page content should be contained by landmarks",
+            "targets": [
+              [
+                ".epigraph-bar"
+              ],
+              [
+                "#ticker-strip"
+              ]
+            ]
+          }
+        ]
+      },
+      "page_errors": []
+    },
+    "coverage": {
+      "cls": 0,
+      "long_tasks": [],
+      "max_long_task_ms": 0,
+      "axe": {
+        "rule_count": 4,
+        "element_count": 14,
+        "by_impact": {
+          "critical": 4,
+          "serious": 8,
+          "moderate": 2,
+          "minor": 0
+        },
+        "violations": [
+          {
+            "id": "aria-allowed-attr",
+            "impact": "critical",
+            "nodes": 3,
+            "help": "Elements must only use supported ARIA attributes",
+            "targets": [
+              [
+                "button[data-sub=\"portfolio\"]"
+              ],
+              [
+                "button[data-sub=\"wire\"]"
+              ],
+              [
+                "button[data-sub=\"undercovered\"]"
+              ]
+            ]
+          },
+          {
+            "id": "aria-required-children",
+            "impact": "critical",
+            "nodes": 1,
+            "help": "Certain ARIA roles must contain particular children",
+            "targets": [
+              [
+                "div[aria-label=\"Coverage Sub-tabs\"]"
+              ]
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 8,
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "targets": [
+              [
+                "tr:nth-child(55) > td:nth-child(3) > .warn.pill"
+              ],
+              [
+                "tr:nth-child(56) > td:nth-child(3) > .warn.pill"
+              ],
+              [
+                "tr:nth-child(57) > td:nth-child(3) > .warn.pill"
+              ]
+            ]
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "nodes": 2,
+            "help": "All page content should be contained by landmarks",
+            "targets": [
+              [
+                ".epigraph-bar"
+              ],
+              [
+                "#ticker-strip"
+              ]
+            ]
+          }
+        ]
+      },
+      "page_errors": []
+    },
+    "briefs": {
+      "cls": 0,
+      "long_tasks": [],
+      "max_long_task_ms": 0,
+      "axe": {
+        "rule_count": 1,
+        "element_count": 2,
+        "by_impact": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 2,
+          "minor": 0
+        },
+        "violations": [
+          {
+            "id": "region",
+            "impact": "moderate",
+            "nodes": 2,
+            "help": "All page content should be contained by landmarks",
+            "targets": [
+              [
+                ".epigraph-bar"
+              ],
+              [
+                "#ticker-strip"
+              ]
+            ]
+          }
+        ]
+      },
+      "page_errors": []
+    },
+    "workbench": {
+      "cls": 0,
+      "long_tasks": [
+        59,
+        84
+      ],
+      "max_long_task_ms": 84,
+      "axe": {
+        "rule_count": 5,
+        "element_count": 22,
+        "by_impact": {
+          "critical": 17,
+          "serious": 0,
+          "moderate": 4,
+          "minor": 1
+        },
+        "violations": [
+          {
+            "id": "empty-table-header",
+            "impact": "minor",
+            "nodes": 1,
+            "help": "Table header text should not be empty",
+            "targets": [
+              [
+                ".wb-wide:nth-child(2) > .wb-t > thead > tr > th:nth-child(1)"
+              ]
+            ]
+          },
+          {
+            "id": "heading-order",
+            "impact": "moderate",
+            "nodes": 2,
+            "help": "Heading levels should only increase by one",
+            "targets": [
+              [
+                ".wb-wide:nth-child(1) > h4"
+              ],
+              [
+                ".rr-grid > div:nth-child(1) > h4"
+              ]
+            ]
+          },
+          {
+            "id": "label",
+            "impact": "critical",
+            "nodes": 3,
+            "help": "Form elements must have labels",
+            "targets": [
+              [
+                "input[value=\"2016-12-24\"]"
+              ],
+              [
+                ".wb-row:nth-child(3) > input[value=\"\"][type=\"date\"]"
+              ],
+              [
+                ".wb-row:nth-child(4) > input[type=\"date\"]"
+              ]
+            ]
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "nodes": 2,
+            "help": "All page content should be contained by landmarks",
+            "targets": [
+              [
+                ".epigraph-bar"
+              ],
+              [
+                "#ticker-strip"
+              ]
+            ]
+          },
+          {
+            "id": "select-name",
+            "impact": "critical",
+            "nodes": 14,
+            "help": "Select element must have an accessible name",
+            "targets": [
+              [
+                ".wb-pick:nth-child(2) > select:nth-child(1)"
+              ],
+              [
+                ".wb-pick:nth-child(2) > select:nth-child(2)"
+              ],
+              [
+                ".wb-pick:nth-child(3) > select:nth-child(1)"
+              ]
+            ]
+          }
+        ]
+      },
+      "page_errors": []
+    },
+    "inventories": {
+      "cls": 0,
+      "long_tasks": [],
+      "max_long_task_ms": 0,
+      "axe": {
+        "rule_count": 1,
+        "element_count": 2,
+        "by_impact": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 2,
+          "minor": 0
+        },
+        "violations": [
+          {
+            "id": "region",
+            "impact": "moderate",
+            "nodes": 2,
+            "help": "All page content should be contained by landmarks",
+            "targets": [
+              [
+                ".epigraph-bar"
+              ],
+              [
+                "#ticker-strip"
+              ]
+            ]
+          }
+        ]
+      },
+      "page_errors": []
+    },
+    "ops": {
+      "cls": 0,
+      "long_tasks": [],
+      "max_long_task_ms": 0,
+      "axe": {
+        "rule_count": 3,
+        "element_count": 5,
+        "by_impact": {
+          "critical": 3,
+          "serious": 0,
+          "moderate": 2,
+          "minor": 0
+        },
+        "violations": [
+          {
+            "id": "aria-allowed-attr",
+            "impact": "critical",
+            "nodes": 2,
+            "help": "Elements must only use supported ARIA attributes",
+            "targets": [
+              [
+                "button[data-sub=\"launcher\"]"
+              ],
+              [
+                "button[data-sub=\"status\"]"
+              ]
+            ]
+          },
+          {
+            "id": "aria-required-children",
+            "impact": "critical",
+            "nodes": 1,
+            "help": "Certain ARIA roles must contain particular children",
+            "targets": [
+              [
+                "div[aria-label=\"Operations Sub-tabs\"]"
+              ]
+            ]
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "nodes": 2,
+            "help": "All page content should be contained by landmarks",
+            "targets": [
+              [
+                ".epigraph-bar"
+              ],
+              [
+                "#ticker-strip"
+              ]
+            ]
+          }
+        ]
+      },
+      "page_errors": []
+    }
+  },
+  "dark_theme": {
+    "rule_count": 1,
+    "element_count": 2,
+    "by_impact": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 2,
+      "minor": 0
+    },
+    "violations": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 2,
+        "help": "All page content should be contained by landmarks",
+        "targets": [
+          [
+            ".epigraph-bar"
+          ],
+          [
+            "#ticker-strip"
+          ]
+        ]
+      }
+    ]
+  },
+  "tabula": {
+    "cls": 0.0704,
+    "max_long_task_ms": 0,
+    "axe": {
+      "rule_count": 6,
+      "element_count": 8,
+      "by_impact": {
+        "critical": 0,
+        "serious": 3,
+        "moderate": 5,
+        "minor": 0
+      },
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "targets": [
+            [
+              "tr[data-k=\"WCS\"] > td:nth-child(1)"
+            ],
+            [
+              "tr[data-k=\"WCS\"] > td:nth-child(3)"
+            ]
+          ]
+        },
+        {
+          "id": "label-title-only",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Form elements should have a visible label",
+          "targets": [
+            [
+              "#wlSel"
+            ]
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Document should have one main landmark",
+          "targets": [
+            [
+              "html"
+            ]
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "targets": [
+            [
+              "#tools"
+            ]
+          ]
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Page should contain a level-one heading",
+          "targets": [
+            [
+              "html"
+            ]
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 2,
+          "help": "All page content should be contained by landmarks",
+          "targets": [
+            [
+              "#cv"
+            ],
+            [
+              "#legend"
+            ]
+          ]
+        }
+      ]
+    },
+    "page_errors": []
+  },
+  "mobile": {
+    "viewportWidth": 390,
+    "scrollWidth": 390,
+    "marketVisible": true,
+    "overflow": false,
+    "page_errors": []
+  },
+  "break_ui": {
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "page_errors": [],
+    "overflow": false
+  },
+  "failures": [
+    "home_transfer_kb 5584.4 > 1500 KB",
+    "view:overview cls=0.3048 >= 0.1",
+    "view:overview max_long_task_ms=97 > 50",
+    "view:markets axe critical=4 serious=0",
+    "view:markets max_long_task_ms=93 > 50",
+    "view:coverage axe critical=4 serious=8",
+    "view:workbench axe critical=17 serious=0",
+    "view:workbench max_long_task_ms=84 > 50",
+    "view:ops axe critical=3 serious=0",
+    "tabula axe critical=0 serious=3"
+  ],
+  "passed": false
+}

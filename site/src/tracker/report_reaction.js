@@ -98,7 +98,9 @@
       weeks = [...(N.ch || new Map())].map(([d, c]) => ({ week: d, change: c, sched: addDays(d, offset), consensus: null }));
     }
     const out = [];
+    let wi = 0;
     for (const w of weeks) {
+      if (++wi % 150 === 0) await new Promise((r) => setTimeout(r, 0));
       const normal = N.normalFor ? N.normalFor(w.week) : null;
       const k = pxDates.findIndex((pd) => pd >= w.sched);
       if (k <= 0 || pxDates[k] > addDays(w.sched, 4)) continue; // no price yet, or a gap too long to trust
@@ -136,7 +138,7 @@
 #${HOST_ID} th:first-child,#${HOST_ID} td:first-child{text-align:left}
 @media(max-width:900px){#${HOST_ID} .rr-grid{grid-template-columns:1fr}}` }));
   }
-  const sel = (opts, val, on) => { const s = el('select', { onchange: (e) => on(e.target.value) }); opts.forEach(([v, l]) => s.appendChild(el('option', { value: v, selected: v === val, text: l }))); return s; };
+  const sel = (opts, val, on, label) => { const s = el('select', { 'aria-label': label || 'Option', onchange: (e) => on(e.target.value) }); opts.forEach(([v, l]) => s.appendChild(el('option', { value: v, selected: v === val, text: l }))); return s; };
 
   async function render(host) {
     const s = EIA.series[S.series];
@@ -184,6 +186,7 @@
     const pt = (e) => ({ x: e[S.x], y: e[S.y], week: e.week, release: e.release });
     const lo = Math.min(...xs), hi = Math.max(...xs);
     if (scatter) scatter.destroy();
+    await new Promise((r) => setTimeout(r, 0));
     scatter = new window.Chart(host.querySelector('.rr-scatter'), {
       type: 'scatter',
       data: { datasets: [
@@ -196,12 +199,13 @@
         scales: { x: { title: { display: true, text: xLab } }, y: { title: { display: true, text: yLab } } } },
     });
     // recent reactions as bars
+    await new Promise((r) => setTimeout(r, 0));
     const tail = usable;
     if (bars) bars.destroy();
     bars = new window.Chart(host.querySelector('.rr-bars'), {
       type: 'bar',
       data: { labels: tail.map((e) => e.release), datasets: [
-        { label: yLab, data: tail.map((e) => e[S.y]), yAxisID: 'y', backgroundColor: tail.map((e) => (e[S.y] >= 0 ? '#2f6f4fcc' : '#9b1c1ccc')) },
+        { label: yLab, data: tail.map((e) => e[S.y]), yAxisID: 'y', backgroundColor: tail.map((e) => (e[S.y] >= 0 ? '#2f6f4fcc' : '#a8400ccc')) },
         { label: xLab, type: 'line', data: tail.map((e) => e[S.x]), yAxisID: 'y1', borderColor: '#1f4e79', pointRadius: 2, borderWidth: 1.5 },
       ] },
       options: { animation: false, maintainAspectRatio: false, plugins: { zoom: { pan: { enabled: true, mode: 'x', modifierKey: 'shift' }, zoom: { drag: { enabled: true }, wheel: { enabled: true }, mode: 'x' } }, legend: { labels: { boxWidth: 10, font: { size: 10 } } } },
@@ -209,6 +213,7 @@
           y1: { position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: unit } } } },
     });
     // table of the latest 12 reports
+    await new Promise((r) => setTimeout(r, 0));
     host.querySelector('.rr-bars-title').textContent = `Every report in range (${usable.length})`;
     const tb = host.querySelector('.rr-table tbody');
     tb.replaceChildren(...usable.slice(-12).reverse().map((e) => el('tr', {},
@@ -259,14 +264,14 @@
       else if (!priceOpts.some((p) => p[0] === S.price) || (!want && S.price.startsWith('fred:'))) S.price = 'bar:WTI';
       const xOpts = [['surprise', 'vs 5-year normal (surprise proxy)'], ['change', 'raw build / draw'], ...(api ? [['vsCons', 'vs consensus (if in feed)']] : [])];
       if (!xOpts.some((o) => o[0] === S.x)) S.x = 'surprise';
-      const srcSel = sel([['eia', 'EIA (Wed/Thu report)'], ['api', APIW ? 'API (Tue report)' : 'API (not loaded)']], S.source, (v) => { S.source = v; paint(); redraw(); });
+      const srcSel = sel([['eia', 'EIA (Wed/Thu report)'], ['api', APIW ? 'API (Tue report)' : 'API (not loaded)']], S.source, (v) => { S.source = v; paint(); redraw(); }, 'Report source');
       if (!APIW) srcSel.querySelector('option[value="api"]').disabled = true;
       ctl.replaceChildren(
         el('label', { title: APIW ? '' : 'API data is licensed and not published on this site. Load it with pipeline/api_wsb.py; see data/api/README.md.' }, 'Source ', srcSel),
-        el('label', {}, 'Inventory ', sel(seriesOpts, S.series, (v) => { S.series = v; paint(); redraw(); })),
-        el('label', {}, 'Price ', sel(priceOpts, S.price, (v) => { S.price = v; redraw(); })),
-        el('label', {}, 'X ', sel(xOpts, S.x, (v) => { S.x = v; redraw(); })),
-        el('label', {}, 'Y ', sel([['pct', '% change'], ['abs', '$ change']], S.y, (v) => { S.y = v; redraw(); })),
+        el('label', {}, 'Inventory ', sel(seriesOpts, S.series, (v) => { S.series = v; paint(); redraw(); }, 'Inventory series')),
+        el('label', {}, 'Price ', sel(priceOpts, S.price, (v) => { S.price = v; redraw(); }, 'Price series')),
+        el('label', {}, 'X ', sel(xOpts, S.x, (v) => { S.x = v; redraw(); }, 'X axis metric')),
+        el('label', {}, 'Y ', sel([['pct', '% change'], ['abs', '$ change']], S.y, (v) => { S.y = v; redraw(); }, 'Y axis metric')),
         el('button', { type: 'button', class: 'btn-sm', text: 'CSV', onclick: exportCSV }));
       const quick = (lab, days) => el('button', { type: 'button', class: 'btn-sm', text: lab,
         onclick: () => { S.start = days ? addDays(today(), -days) : ''; S.end = ''; paint(); redraw(); } });
@@ -280,9 +285,9 @@
     paint();
     host.replaceChildren(ctl, range, el('div', { class: 'rr-kpi' }), el('p', { class: 'muted rr-note', style: 'font-size:12px' }),
       el('div', { class: 'rr-grid' },
-        el('div', {}, el('h4', { text: 'Surprise vs price move (each dot = one report)' }), el('div', { class: 'rr-box' }, el('canvas', { class: 'rr-scatter', 'aria-label': 'Report-day scatter' }))),
-        el('div', {}, el('h4', { class: 'rr-bars-title', text: 'Every report in range' }), el('div', { class: 'rr-box' }, el('canvas', { class: 'rr-bars', 'aria-label': 'Recent report-day moves' })))),
-      el('h4', {}, 'Latest 12 reports ', el('span', { class: 'muted rr-unit', style: 'font-weight:normal;font-size:12px' })),
+        el('div', {}, el('h3', { text: 'Surprise vs price move (each dot = one report)' }), el('div', { class: 'rr-box' }, el('canvas', { class: 'rr-scatter', 'aria-label': 'Report-day scatter' }))),
+        el('div', {}, el('h3', { class: 'rr-bars-title', text: 'Every report in range' }), el('div', { class: 'rr-box' }, el('canvas', { class: 'rr-bars', 'aria-label': 'Recent report-day moves' })))),
+      el('h3', {}, 'Latest 12 reports ', el('span', { class: 'muted rr-unit', style: 'font-weight:normal;font-size:12px' })),
       el('div', { style: 'overflow-x:auto' }, el('table', { class: 'rr-table' },
         el('thead', {}, el('tr', {}, [['Week ending'], ['Release day'], ['Change'], ['5-yr normal', 'rr-col-normal'], ['Surprise'], ['Close', 'rr-col-close'], ['Move']].map(([h, c]) => el('th', { text: h, class: c || false })))), el('tbody'))),
       el('p', { class: 'muted rr-src', style: 'font-size:11px' }));

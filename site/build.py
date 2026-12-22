@@ -293,7 +293,7 @@ def main():
         shutil.rmtree(dist)
     os.makedirs(dist, exist_ok=True)
 
-    for root_file in ("site/src/index.html", "site/src/styles.css", "site/src/app.js", "site/src/brief_charts.css", "site/src/brief_charts.js"):
+    for root_file in ("site/src/index.html", "site/src/tokens.css", "site/src/fonts.css", "site/src/styles.css", "site/src/app.js", "site/src/breve_bridge.js", "site/src/brief_charts.css", "site/src/brief_charts.js"):
         if os.path.exists(root_file):
             shutil.copy2(root_file, os.path.join(dist, os.path.basename(root_file)))
 
@@ -308,7 +308,7 @@ def main():
         with open(dist_idx, "w", encoding="utf-8") as f:
             f.write(idx_html)
 
-    for src in ("site/src/tracker", "site/src/tabula", "site/src/launcher", "site/src/status"):
+    for src in ("site/src/tracker", "site/src/tabula", "site/src/launcher", "site/src/status", "site/src/fonts"):
         if os.path.exists(src):
             shutil.copytree(src, os.path.join(dist, os.path.basename(src)))
 

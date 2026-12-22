@@ -56,10 +56,85 @@
     return f;
   }
 
+  // ---------------- Lazy Script & Data Loaders ----------------
+  const LOADED_SCRIPTS = new Set();
+  const LOADING_SCRIPTS = new Map();
+  function loadScript(src) {
+    if (LOADED_SCRIPTS.has(src)) return Promise.resolve();
+    if (LOADING_SCRIPTS.has(src)) return LOADING_SCRIPTS.get(src);
+    const p = new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = false;
+      s.onload = () => { LOADED_SCRIPTS.add(src); resolve(); };
+      s.onerror = () => resolve();
+      document.body.appendChild(s);
+    });
+    LOADING_SCRIPTS.set(src, p);
+    return p;
+  }
+  async function loadScriptsSeq(list) {
+    for (const src of list) {
+      await loadScript(src);
+      await new Promise((r) => setTimeout(r, 16));
+    }
+  }
+
+  // Chart.js and its plugins, loaded once, before any tracker that draws charts.
+  const CHART_LIBS = [
+    './tracker/vendor/chart.umd.min.js',
+    './tracker/vendor/hammer.min.js',
+    './tracker/vendor/chartjs-plugin-zoom.min.js',
+    './tracker/vendor/chartjs-plugin-annotation.min.js',
+  ];
+
+  const TAB_LOADED = new Set();
+  async function ensureTabLoaded(tabId) {
+    if (TAB_LOADED.has(tabId)) return;
+    TAB_LOADED.add(tabId);
+    if (tabId === 'markets') {
+      renderMarketsBoard();
+      await new Promise((r) => setTimeout(r, 16));
+      renderSetups(); // the tape and zones load when their sub-tab opens (showSub), not behind Tabula
+    } else if (tabId === 'coverage') {
+      const [feed, finceptNews, devs, exclusions] = await Promise.all([
+        STATE.feed ? Promise.resolve(STATE.feed) : getJSON('./data/news/feed.json'),
+        STATE.finceptNews ? Promise.resolve(STATE.finceptNews) : getJSON('./data/news/fincept_news.json'),
+        STATE.devs ? Promise.resolve(STATE.devs) : getJSON('./data/news/developments.json'),
+        STATE.exclusions.size ? Promise.resolve(null) : getJSON('./data/exclusions.json'),
+      ]);
+      STATE.feed = feed;
+      STATE.finceptNews = finceptNews;
+      STATE.devs = devs;
+      if (exclusions && exclusions.tickers) STATE.exclusions = new Set(exclusions.tickers);
+      renderCoverage();
+      await new Promise((r) => setTimeout(r, 0));
+      renderWireAndDevs();
+    } else if (tabId === 'briefs') {
+      renderBriefs();
+      loadScript('./tracker/quants_brief_bridge.js');
+    } else if (tabId === 'workbench') {
+      loadScriptsSeq([
+        ...CHART_LIBS,
+        './tracker/chart_workbench.js',
+        './tracker/report_reaction.js',
+      ]);
+    } else if (tabId === 'inventories') {
+      loadScript('./tracker/eia_inventories_tab.js');
+    } else if (tabId === 'ops') {
+      if (!STATE.runs.length) {
+        const runsTxt = await getText('./data/runs/task-runs.jsonl');
+        STATE.runs = runsTxt.trim().split(/\r?\n/).filter(Boolean).map((l) => { try { return JSON.parse(l); } catch (_) { return null; } }).filter(Boolean);
+      }
+      renderRuns();
+    }
+  }
+
   function showTab(tabId, subId) {
     if (tabId === 'eia') tabId = 'inventories'; // old #eia links open the inventories tab
     $$('.ptab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tabId)));
     $$('.panel').forEach((p) => { p.hidden = p.id !== 'panel-' + tabId; });
+    ensureTabLoaded(tabId);
     if (tabId === 'markets') {
       showSub('markets', subId || 'tabula');
     } else if (tabId === 'coverage') {
@@ -71,11 +146,18 @@
     try { history.replaceState(null, '', '#' + tabId + (subId ? '/' + subId : '') + q); } catch (_) {}
   }
 
-  function showSub(parent, subId) {
+  async function showSub(parent, subId) {
     $$(`.stab[data-parent="${parent}"]`).forEach((b) => b.setAttribute('aria-selected', String(b.dataset.sub === subId)));
     $$(`#panel-${parent} .subpanel`).forEach((sp) => { sp.hidden = sp.id !== `sub-${parent}-${subId}`; });
     if (parent === 'markets' && subId === 'tabula') ensureIframe('tabula-frame');
+    if (parent === 'markets' && subId === 'setups') {
+      loadScriptsSeq([...CHART_LIBS, './tracker/btc_tape.js', './tracker/flow_engine.js', './tracker/flow_zones.js']);
+    }
     if (parent === 'ops' && subId === 'launcher') ensureIframe('launcher-frame');
+    if (parent === 'coverage' && subId === 'undercovered' && !STATE.undercovered) {
+      STATE.undercovered = await getJSON('./data/undercovered/history.json');
+      renderUndercovered();
+    }
   }
 
   $$('.ptab').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
@@ -1217,7 +1299,7 @@
     strip.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
   }
 
-  function renderOverview() {
+  async function renderOverview() {
     const S = seriesMap();
     const gold = S.GOLD ? S.GOLD.close : null;
     const stockList = (STATE.stocks && STATE.stocks.stocks) || [];
@@ -1237,6 +1319,7 @@
       { label: 'Prepared Briefs & Workbooks', val: briefFiles.length, sub: 'Ready for direct download' },
     ].map((k) => `<div class="kpi"><span class="k-label">${esc(k.label)}</span><span class="k-val">${esc(k.val)}</span><span class="k-sub">${esc(k.sub)}</span></div>`).join('');
 
+    await new Promise((r) => setTimeout(r, 0));
     const tb = $('#ov-stocks-table tbody');
     tb.innerHTML = stockList.map((st) => {
       const key = 'S_' + st.ticker.replace(/:/g, '_');
@@ -1255,6 +1338,8 @@
 
     tb.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
     tb.querySelectorAll('[data-open-gold]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openGold, true)));
+
+    await new Promise((r) => setTimeout(r, 0));
 
     const bl = $('#ov-briefs-list');
     if (briefFiles.length) {
@@ -1983,51 +2068,41 @@
   // ---------------- Boot ----------------
   async function boot() {
     loadUcLocal();
-    const [summary, stocks, setups, coverage, queue, feed, finceptNews, devs, briefs, undercovered, exclusions, live, runsTxt] = await Promise.all([
+    const [summary, stocks, live] = await Promise.all([
       getJSON('./data/summary.json'),
       getJSON('./data/stocks.json'),
+      getJSON('./data/live/quotes.json'),
+    ]);
+    STATE.summary = summary;
+    STATE.stocks = stocks;
+    STATE.live = live;
+
+    await new Promise((r) => setTimeout(r, 16));
+    renderTickerStrip();
+
+    const [setups, coverage, queue, briefs] = await Promise.all([
       getJSON('./data/setups.json'),
       getJSON('./data/coverage/coverage.json'),
       getJSON('./data/coverage/queue.json'),
-      getJSON('./data/news/feed.json'),
-      getJSON('./data/news/fincept_news.json'),
-      getJSON('./data/news/developments.json'),
       getJSON('./data/briefs/index.json'),
-      getJSON('./data/undercovered/history.json'),
-      getJSON('./data/exclusions.json'),
-      getJSON('./data/live/quotes.json'),
-      getText('./data/runs/task-runs.jsonl'),
     ]);
-
-    STATE.summary = summary;
-    STATE.stocks = stocks;
     STATE.setups = setups;
     STATE.coverage = coverage;
     STATE.queue = queue;
-    STATE.feed = feed;
-    STATE.finceptNews = finceptNews;
-    STATE.devs = devs;
     STATE.briefs = briefs;
-    STATE.undercovered = undercovered;
-    STATE.exclusions = new Set((exclusions && exclusions.tickers) || []);
-    STATE.live = live;
-    STATE.runs = runsTxt.trim().split(/\r?\n/).filter(Boolean).map((l) => { try { return JSON.parse(l); } catch (_) { return null; } }).filter(Boolean);
 
-    renderTickerStrip();
-    renderOverview();
-    renderMarketsBoard();
-    renderSetups();
-    renderCoverage();
-    renderWireAndDevs();
-    renderUndercovered();
-    renderBriefs();
-    renderRuns();
+    await new Promise((r) => setTimeout(r, 16));
+    await renderOverview();
 
+    routeFromHash();
+    window.addEventListener('hashchange', routeFromHash);
+  }
+
+  function routeFromHash() {
     const hash = (location.hash || '').slice(1);
-    if (hash) {
-      const [t, s] = hash.split('?')[0].split('/'); // '?…' carries a shared workbench chart
-      if (['overview', 'markets', 'coverage', 'briefs', 'ops', 'workbench', 'inventories', 'eia'].includes(t)) showTab(t, s);
-    }
+    if (!hash) return;
+    const [t, s] = hash.split('?')[0].split('/'); // '?…' carries a shared workbench chart
+    if (['overview', 'markets', 'coverage', 'briefs', 'ops', 'workbench', 'inventories', 'eia'].includes(t)) showTab(t, s);
   }
 
   boot();

@@ -33,8 +33,15 @@
     kids.flat().forEach((k) => k != null && n.appendChild(typeof k === 'string' ? document.createTextNode(k) : k));
     return n;
   };
-  const fmt = (v, d = 2) => (v == null || !isFinite(v) ? '—' : v.toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d }));
-  const hms = (ms, withMs) => { const d = new Date(ms); const s = d.toLocaleTimeString(undefined, { hour12: false });
+  // Formatters are built once; toLocaleString with options builds a new one per call.
+  const NUM_FMT = new Map();
+  const fmt = (v, d = 2) => {
+    if (v == null || !isFinite(v)) return '—';
+    if (!NUM_FMT.has(d)) NUM_FMT.set(d, new Intl.NumberFormat(undefined, { minimumFractionDigits: d, maximumFractionDigits: d }));
+    return NUM_FMT.get(d).format(v);
+  };
+  const HMS_FMT = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  const hms = (ms, withMs) => { const d = new Date(ms); const s = HMS_FMT.format(d);
     return withMs ? `${s}.${String(d.getMilliseconds()).padStart(3, '0')}` : s; };
 
   const S = { asset: 'BTC', source: 'coinbase', res: '1', ws: null, ticks: [], lastId: null, gaps: 0, missed: 0, lat: [],
@@ -146,7 +153,7 @@
     if (!host || !window.Chart) return;
     const st = stats();
     host.querySelector('.bt-kpi').replaceChildren(
-      el('span', {}, `${ASSETS[S.asset].name} last: `, el('b', { text: st.last ? `$${fmt(st.last.price, ASSETS[S.asset].dp)}` : '—', style: `color:${st.last ? (st.last.side === 'buy' ? '#2f6f4f' : '#9b1c1c') : 'inherit'}` })),
+      el('span', {}, `${ASSETS[S.asset].name} last: `, el('b', { text: st.last ? `$${fmt(st.last.price, ASSETS[S.asset].dp)}` : '—', style: `color:${st.last ? (st.last.side === 'buy' ? '#2f6f4f' : '#a8400c') : 'inherit'}` })),
       el('span', {}, 'Trades: ', el('b', { text: S.ticks.length.toLocaleString() })),
       el('span', {}, 'Trades/sec (10s): ', el('b', { text: fmt(st.tps, 1) })),
       el('span', { title: 'Share of volume bought at the offer in the last 60 seconds' }, 'Buy volume (60s): ', el('b', { text: st.buyPct == null ? '—' : `${fmt(st.buyPct, 0)}%` })),
@@ -160,36 +167,41 @@
       el('td', { text: hms(t.ts, true) }), el('td', { text: fmt(t.price, ASSETS[S.asset].dp) }), el('td', { text: fmt(t.size, ASSETS[S.asset].sizeDp) }),
       el('td', { text: t.side === 'buy' ? 'Buy' : 'Sell' }))));
 
-    // price chart
+    // price chart: not built until the first trade arrives (an empty chart cost a long task on every visit)
+    if (!priceChart && !S.ticks.length) return;
     const pc = host.querySelector('.bt-price'), fc = host.querySelector('.bt-flow');
     let labels, priceSets, flowSets;
     if (S.res === 'tick') {
       const tk = S.ticks.slice(-1500);
       labels = tk.map((t) => hms(t.ts, true));
       priceSets = [{ type: 'line', label: 'Trade price', data: tk.map((t) => t.price), borderColor: '#1f4e79', borderWidth: 1,
-        pointRadius: 1.5, pointBackgroundColor: tk.map((t) => (t.side === 'buy' ? '#2f6f4f' : '#9b1c1c')), tension: 0 }];
+        pointRadius: 1.5, pointBackgroundColor: tk.map((t) => (t.side === 'buy' ? '#2f6f4f' : '#a8400c')), tension: 0 }];
       flowSets = [{ type: 'bar', label: `Trade size (${S.asset}), buys up / sells down`, data: tk.map((t) => (t.side === 'buy' ? t.size : -t.size)),
-        backgroundColor: tk.map((t) => (t.side === 'buy' ? '#2f6f4fcc' : '#9b1c1ccc')) }];
+        backgroundColor: tk.map((t) => (t.side === 'buy' ? '#2f6f4fcc' : '#a8400ccc')) }];
     } else {
       const bs = barsFast(+S.res, 240);
       labels = bs.map((b) => hms(b.t, false));
       const up = bs.map((b) => b.c >= b.o);
       priceSets = [
-        { type: 'bar', label: 'High–low', data: bs.map((b) => [b.l, b.h]), backgroundColor: up.map((u) => (u ? '#2f6f4f' : '#9b1c1c')), barPercentage: 0.12, categoryPercentage: 1, grouped: false },
+        { type: 'bar', label: 'High–low', data: bs.map((b) => [b.l, b.h]), backgroundColor: up.map((u) => (u ? '#2f6f4f' : '#a8400c')), barPercentage: 0.12, categoryPercentage: 1, grouped: false },
         { type: 'bar', label: 'Open–close', data: bs.map((b) => (b.o === b.c ? [b.o - 0.005, b.c + 0.005] : [Math.min(b.o, b.c), Math.max(b.o, b.c)])),
-          backgroundColor: up.map((u) => (u ? '#2f6f4fcc' : '#9b1c1ccc')), barPercentage: 0.7, categoryPercentage: 1, grouped: false }];
+          backgroundColor: up.map((u) => (u ? '#2f6f4fcc' : '#a8400ccc')), barPercentage: 0.7, categoryPercentage: 1, grouped: false }];
       let cum = 0;
       flowSets = [
-        { type: 'bar', label: `Delta (buy − sell ${S.asset})`, data: bs.map((b) => b.buy - b.sell), backgroundColor: bs.map((b) => (b.buy >= b.sell ? '#2f6f4fcc' : '#9b1c1ccc')), yAxisID: 'y' },
+        { type: 'bar', label: `Delta (buy − sell ${S.asset})`, data: bs.map((b) => b.buy - b.sell), backgroundColor: bs.map((b) => (b.buy >= b.sell ? '#2f6f4fcc' : '#a8400ccc')), yAxisID: 'y' },
         { type: 'line', label: 'Cumulative delta (shown bars)', data: bs.map((b) => (cum += b.buy - b.sell)), borderColor: '#b7791f', borderWidth: 1.5, pointRadius: 0, yAxisID: 'y1' }];
     }
     const common = { animation: false, maintainAspectRatio: false, plugins: { legend: { labels: { boxWidth: 10, font: { size: 10 } } } },
       scales: { x: { ticks: { maxTicksLimit: 10, maxRotation: 0, autoSkip: true } } } };
-    if (!priceChart) {
+    if (!priceChart) { // first chart now, the second in the next task, so neither blocks input for long
       priceChart = new window.Chart(pc, { type: 'bar', data: { labels, datasets: priceSets }, options: { ...common, scales: { ...common.scales, y: { position: 'right', title: { display: true, text: 'USD' } } } } });
+      setTimeout(draw, 0);
+      return;
+    }
+    priceChart.data.labels = labels; priceChart.data.datasets = priceSets; priceChart.update('none');
+    if (!flowChart) {
       flowChart = new window.Chart(fc, { type: 'bar', data: { labels, datasets: flowSets }, options: { ...common, scales: { ...common.scales, y: { title: { display: true, text: S.asset } }, y1: { position: 'right', grid: { drawOnChartArea: false }, display: true } } } });
     } else {
-      priceChart.data.labels = labels; priceChart.data.datasets = priceSets; priceChart.update('none');
       flowChart.data.labels = labels; flowChart.data.datasets = flowSets; flowChart.update('none');
     }
     flowChart.options.scales.y1.display = S.res !== 'tick';
@@ -225,7 +237,7 @@
 #${HOST_ID} .bt-box.flow{height:150px}
 #${HOST_ID} .bt-tape{width:100%;border-collapse:collapse;font:12px ui-monospace,Menlo,monospace}
 #${HOST_ID} .bt-tape td,#${HOST_ID} .bt-tape th{padding:1px 4px;text-align:right}
-#${HOST_ID} .bt-buy td{color:#2f6f4f}#${HOST_ID} .bt-sell td{color:#9b1c1c}
+#${HOST_ID} .bt-buy td{color:#2f6f4f}#${HOST_ID} .bt-sell td{color:#a8400c}
 #${HOST_ID} .bt-scroll{max-height:470px;overflow:auto}
 @media(max-width:900px){#${HOST_ID} .bt-grid{grid-template-columns:1fr}#${HOST_ID} .bt-scroll{max-height:260px}}` }));
     const sel = (opts, val, on) => { const s = el('select', { onchange: (e) => on(e.target.value) }); opts.forEach(([v, l]) => s.appendChild(el('option', { value: v, selected: v === val, text: l }))); return s; };
@@ -234,7 +246,7 @@
         el('label', {}, 'Coin ', sel(Object.entries(ASSETS).map(([k, v]) => [k, `${v.name} (${k})`]), S.asset, (v) => {
           S.asset = v; if (!ASSETS[v].venues[S.source]) S.source = Object.keys(ASSETS[v].venues)[0]; paintVenues(); reset(); })),
         el('label', {}, 'Exchange ', (() => { const s = el('select', { class: 'bt-venue', onchange: (e) => { S.source = e.target.value; reset(); } }); return s; })()),
-        el('label', {}, 'Resolution ', sel(RES, S.res, (v) => { S.res = v; if (priceChart) { priceChart.destroy(); flowChart.destroy(); priceChart = flowChart = null; } draw(); })),
+        el('label', {}, 'Resolution ', sel(RES, S.res, (v) => { S.res = v; if (priceChart) { priceChart.destroy(); if (flowChart) flowChart.destroy(); priceChart = flowChart = null; } draw(); })),
         el('button', { type: 'button', class: 'btn-sm', text: 'Start', onclick: connect }),
         el('button', { type: 'button', class: 'btn-sm', text: 'Stop', onclick: () => disconnect(true) }),
         el('button', { type: 'button', class: 'btn-sm', text: 'Clear', onclick: () => { S.ticks = []; S.lastId = null; S.missed = 0; S.gaps = 0; S.lat = []; draw(); } }),
@@ -251,7 +263,7 @@
         'Buy = the buyer crossed the spread (hit the offer); Sell = the seller hit the bid. Bars are built here from those trades. ' +
         'Keeps the last 200,000 trades; the CSV holds all of them with microsecond exchange times. Missed counts trade IDs skipped by dropped messages or reconnects.' }));
     paintVenues();
-    draw();
+    setTimeout(draw, 0); // build the controls and the charts in separate tasks
   }
   function paintVenues() {
     const s = host.querySelector('.bt-venue');
@@ -259,14 +271,16 @@
   }
   function reset() {
     S.ticks = []; S.lastId = null; S.gaps = 0; S.missed = 0; S.lat = [];
-    if (priceChart) { priceChart.destroy(); flowChart.destroy(); priceChart = flowChart = null; }
+    if (priceChart) { priceChart.destroy(); if (flowChart) flowChart.destroy(); priceChart = flowChart = null; }
     if (S.want) connect(); else draw();
   }
   function watch() {
-    const p = document.getElementById(HOST_ID) && document.getElementById(HOST_ID).closest('section.panel');
-    if (!p || !p.hidden) { init(); return; }
-    const mo = new MutationObserver(() => { if (!p.hidden) { mo.disconnect(); init(); } });
-    mo.observe(p, { attributes: true, attributeFilter: ['hidden'] });
+    // start only when the panel is on screen (or about to be): hidden tabs and below-the-fold cards cost nothing
+    const h = document.getElementById(HOST_ID);
+    if (!h) return;
+    if (!('IntersectionObserver' in window)) { init(); return; }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); init(); } }, { rootMargin: '300px 0px' });
+    io.observe(h);
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) scheduleDraw(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();

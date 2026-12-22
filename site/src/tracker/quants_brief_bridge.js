@@ -86,8 +86,13 @@
     box.appendChild(wrap);
   }
 
-  window.addEventListener('DOMContentLoaded', async () => {
+  async function initQuantsBridge() {
     const q = await loadQuants();
     if (q) renderQuantPanel(q);
-  });
+  }
+  if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', initQuantsBridge);
+  } else {
+    initQuantsBridge();
+  }
 })();
