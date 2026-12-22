@@ -47,12 +47,12 @@
       </div>
     </header>
 
-    <div class="epigraph-bar" aria-label="Epigraph">
+    <section class="epigraph-bar" aria-label="Epigraph">
       <span id="epigraph-text" class="epi-quote">Sed omnia in mensura, et numero, et pondere disposuisti.</span>
       <span id="epigraph-ref" class="epi-ref">Sap. xi. 21</span>
-    </div>
+    </section>
 
-    <div class="ticker-strip" id="ticker-strip" aria-label="Key Market Benchmarks"></div>
+    <section class="ticker-strip" id="ticker-strip" aria-label="Key Market Benchmarks"></section>
 
     <main class="workspace">
       <!-- ==================== TAB I: OVERVIEW ==================== -->
@@ -96,10 +96,12 @@
 
       <!-- ==================== TAB II: MARKETS & TABULA ==================== -->
       <section class="panel" id="panel-markets" role="tabpanel" hidden>
-        <div class="subbar" role="tablist" aria-label="Markets Sub-tabs">
-          <button type="button" class="stab" data-parent="markets" data-sub="tabula" aria-selected="true">Tabula Chart Viewer</button>
-          <button type="button" class="stab" data-parent="markets" data-sub="board" aria-selected="false">Markets, Rates &amp; Equities Board</button>
-          <button type="button" class="stab" data-parent="markets" data-sub="setups" aria-selected="false">Swing Setups Screener</button>
+        <div class="subbar">
+          <div class="subtabs" role="tablist" aria-label="Markets Sub-tabs">
+            <button type="button" class="stab" role="tab" data-parent="markets" data-sub="tabula" aria-selected="true">Tabula Chart Viewer</button>
+            <button type="button" class="stab" role="tab" data-parent="markets" data-sub="board" aria-selected="false">Markets, Rates &amp; Equities Board</button>
+            <button type="button" class="stab" role="tab" data-parent="markets" data-sub="setups" aria-selected="false">Swing Setups Screener</button>
+          </div>
           <div class="subbar-right">
             <input type="search" id="tabula-jump-input" list="all-series-list" placeholder="Jump to symbol (e.g. WTI, PSX, US10Y)…" aria-label="Jump to Tabula symbol">
             <datalist id="all-series-list"></datalist>
@@ -179,10 +181,12 @@
 
       <!-- ==================== TAB III: COVERAGE & TRACKERS ==================== -->
       <section class="panel" id="panel-coverage" role="tabpanel" hidden>
-        <div class="subbar" role="tablist" aria-label="Coverage Sub-tabs">
-          <button type="button" class="stab" data-parent="coverage" data-sub="portfolio" aria-selected="true">Portfolio &amp; Conviction</button>
-          <button type="button" class="stab" data-parent="coverage" data-sub="wire" aria-selected="false">News Wire &amp; Developments</button>
-          <button type="button" class="stab" data-parent="coverage" data-sub="undercovered" aria-selected="false">Undercovered Lists</button>
+        <div class="subbar">
+          <div class="subtabs" role="tablist" aria-label="Coverage Sub-tabs">
+            <button type="button" class="stab" role="tab" data-parent="coverage" data-sub="portfolio" aria-selected="true">Portfolio &amp; Conviction</button>
+            <button type="button" class="stab" role="tab" data-parent="coverage" data-sub="wire" aria-selected="false">News Wire &amp; Developments</button>
+            <button type="button" class="stab" role="tab" data-parent="coverage" data-sub="undercovered" aria-selected="false">Undercovered Lists</button>
+          </div>
           <div class="subbar-right">
             <a class="btn-ghost" href="./tracker/legacy/" target="_blank" rel="noopener">Legacy 10-Tab View ↗</a>
           </div>
@@ -404,9 +408,11 @@
 
       <!-- ==================== TAB VII: OPERATIONS ==================== -->
       <section class="panel" id="panel-ops" role="tabpanel" hidden>
-        <div class="subbar" role="tablist" aria-label="Operations Sub-tabs">
-          <button type="button" class="stab" data-parent="ops" data-sub="launcher" aria-selected="true">Task Launcher</button>
-          <button type="button" class="stab" data-parent="ops" data-sub="status" aria-selected="false">System Status &amp; Run Ledger</button>
+        <div class="subbar">
+          <div class="subtabs" role="tablist" aria-label="Operations Sub-tabs">
+            <button type="button" class="stab" role="tab" data-parent="ops" data-sub="launcher" aria-selected="true">Task Launcher</button>
+            <button type="button" class="stab" role="tab" data-parent="ops" data-sub="status" aria-selected="false">System Status &amp; Run Ledger</button>
+          </div>
           <div class="subbar-right">
             <a class="btn-ghost" href="https://github.com/dmic7995/energy-desk/actions" target="_blank" rel="noopener">GitHub Actions ↗</a>
           </div>
@@ -518,16 +524,5 @@
 
   <script src="./breve_bridge.js"></script>
   <script src="./app.js"></script>
-  <script src="./tracker/quants_brief_bridge.js"></script>
-  <script src="./tracker/eia_inventories_tab.js"></script>
-  <script src="./tracker/vendor/chart.umd.min.js"></script>
-  <script src="./tracker/vendor/hammer.min.js"></script>
-  <script src="./tracker/vendor/chartjs-plugin-zoom.min.js"></script>
-  <script src="./tracker/vendor/chartjs-plugin-annotation.min.js"></script>
-  <script src="./tracker/chart_workbench.js"></script>
-  <script src="./tracker/report_reaction.js"></script>
-  <script src="./tracker/btc_tape.js"></script>
-  <script src="./tracker/flow_engine.js"></script>
-  <script src="./tracker/flow_zones.js"></script>
 </body>
 </html>

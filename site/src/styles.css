@@ -22,7 +22,7 @@
   --diamond: #A11A1E;
   --ok: #1B6E42;
   --bad: #A11A1E;
-  --warn: #9A6700;
+  --warn: #7A4F00;
   --blackletter: "UnifrakturMaguntia", "EB Garamond", serif;
   --serif: "EB Garamond", Garamond, Georgia, serif;
   --sc: "IM FELL English SC", "EB Garamond", serif;
@@ -54,6 +54,12 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+.subtabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ticker-strip { min-height: 40px; }
+.kpi-grid { min-height: 96px; }
+#panel-overview .table-wrap { min-height: 320px; }
+#ov-briefs-list, #ov-setups-list { min-height: 200px; }
 html, body {
   margin: 0;
   padding: 0;

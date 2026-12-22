@@ -229,7 +229,7 @@
       el('div', { class: 'fz-kpi' }), el('p', { class: 'fz-signal' }),
       el('div', { class: 'fz-box' }, el('canvas', { class: 'fz-30', 'aria-label': '30-minute zones' })),
       el('div', { class: 'fz-box' }, el('canvas', { class: 'fz-5', 'aria-label': '5-minute zones' })),
-      el('h4', { class: 'fz-tbl-title' }),
+      el('h3', { class: 'fz-tbl-title' }),
       el('table', { class: 'fz-table' }, el('thead', {}, el('tr', {}, ['Zone bar', 'Push', 'Zone', 'z', 'Macro level nearby'].map((h) => el('th', { text: h })))), el('tbody')),
       el('p', { class: 'muted', style: 'font-size:11px', text:
         'Delta = volume bought at the offer minus volume sold at the bid, from every Kraken trade. A bar is a push when its delta z-score over the window, divided by the clamp, ' +
