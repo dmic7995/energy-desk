@@ -44,3 +44,16 @@ skills:
       - sierra/README.md
     description: "Edit or test Sierra Chart ACSIL C++ studies (sierra/MetricsOutlier*.cpp) and order-flow zone logic. Do not use for Python pipeline scripts or crypto API fetchers."
     char_count: 162
+
+  - name: brief-reconciliation
+    source: local
+    models: [claude, gemini]
+    triggers_files:
+      - pipeline/deflator_fit.py
+      - pipeline/build_workbooks_sec.py
+      - pipeline/build_ppi_workbook.py
+      - pipeline/brief_gates.py
+      - data/briefs/deflators/
+      - data/workbooks/xlsx/
+    description: "Choose and test PPI/CPI deflators (industry match, circularity) and build the PPI reconciliation workbook before a brief cites real figures. Not for prose drafting or market-data fetches."
+    char_count: 187

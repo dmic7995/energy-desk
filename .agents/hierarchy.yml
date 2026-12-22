@@ -1,0 +1,76 @@
+# energy-desk's own skill hierarchy, built on dmic7995/ai-skills-library.
+#
+# The library resolver merges this file into the hub hierarchy whenever it is run with --repo:
+#   python3 ~/ai-skills-library/tools/resolve_chain.py --repo . --model claude --chain brief-quant --compile
+#   python3 ~/ai-skills-library/tools/resolve_chain.py --repo . --list-chains
+# Check it after any edit:
+#   python3 ~/ai-skills-library/tools/verify_repo_hierarchy.py --repo .
+#
+# pipeline/brief_pipeline.py runs the brief chains in order. For each stage it compiles the packet,
+# runs the `run` commands, and stops unless every `gate` command passes. {tickers} is replaced by
+# the tickers of the run, separated by spaces.
+
+# Inputs this repo supplies itself (param: path). Steps that would only produce these are pruned.
+provides:
+  market_data: data/bars/            # daily OHLC per symbol, written by pipeline/feeds.py and mercatus.py
+  bars: data/bars/                   # the same daily bars; there are no intraday bars for equities
+  calendar: data/bars/               # trading days as recorded in the bar files
+  features: pipeline/quants/         # the desk's quant suite (01..10) computes the signals
+  citation_format: pipeline/sa_essay_style.md   # Daniel's article structure and sourcing rules
+
+# This repo's local skills (also in .agents/skills/manifest.yml), with what they take and give.
+skills:
+  energy-data-pipeline:
+    provides: [market_data, deflators]
+  energy-equity-research:
+    provides: [quarterly_history, draft]
+  brief-reconciliation:
+    needs:
+      quarterly_history: [energy-equity-research]
+      deflators: [energy-data-pipeline]
+    provides: [reconciliation]
+  sierra-acsil-flow:
+    provides: [flow_study]
+
+chains:
+  brief-prep:
+    result: "Company data and SEC quarters from Q1 2018, checked against the history floor"
+    steps: [skill-router, energy-data-pipeline, energy-equity-research, ml4t-validate-data]
+    run:
+      - "python3 pipeline/fincept_brief_prep.py --tickers {tickers}"
+    gate:
+      - "python3 pipeline/brief_gates.py history --tickers {tickers}"
+
+  brief-quant:
+    result: "Quant diagnostics a brief may cite, each with its sample size and caveat"
+    steps: [skill-router, ml4t-transaction-costs, ml4t-horizon-design, ml4t-triple-barrier, ml4t-information-coefficient, ml4t-point-in-time, ml4t-lookahead-bias]
+    run:
+      - "python3 pipeline/quants/run_quants.py"
+    gate:
+      - "python3 pipeline/brief_gates.py quant --tickers {tickers}"
+
+  brief-reconciliation:
+    result: "Deflator choice and Q1 2018+ reconciliation workbook, tested for industry match and circularity"
+    steps: [skill-router, energy-equity-research, energy-data-pipeline, brief-reconciliation]
+    run:
+      - "python3 pipeline/deflator_fit.py {tickers}"
+      - "python3 pipeline/build_workbooks_sec.py {tickers} --keep-deflator"
+    gate:
+      - "python3 pipeline/brief_gates.py recon --tickers {tickers}"
+
+  brief-dossier:
+    result: "Mensura dossier, the per-ticker summary, and the derived figures the article may cite"
+    steps: [skill-router, energy-equity-research]
+    run:
+      - "python3 pipeline/render_mensura_brief.py --tickers {tickers}"
+      - "python3 pipeline/brief_figures.py --tickers {tickers}"    # shares, margins, changes, MA distances
+    gate:
+      - "python3 pipeline/brief_gates.py summary --tickers {tickers}"
+
+  brief-draft:
+    result: "Seeking Alpha article sections with every number traced to a data file"
+    steps: [skill-router, energy-equity-research, newsletter-review]
+    run:
+      - "python3 pipeline/multi_model_brief_builder.py --tickers {tickers}"
+    gate:
+      - "python3 pipeline/brief_gates.py draft --tickers {tickers}"
