@@ -235,13 +235,26 @@ def main() -> int:
 
     series_map: Dict[str, Any] = {}
     errors: List[Dict[str, str]] = []
+    try:  # a failed fetch keeps the last good series instead of blanking it
+        previous = (json.loads(OUT_JSON.read_text(encoding="utf-8")).get("series") or {}) if OUT_JSON.exists() else {}
+    except Exception:
+        previous = {}
 
     for spec in EIA_SERIES:
         try:
             series_map[spec["id"]] = _fetch_series(api_key, spec, start_str, end_str)
         except Exception as exc:
             msg = str(exc)
+            if hasattr(exc, "read"):  # HTTPError: EIA explains the refusal in the body (e.g. an invalid key)
+                try:
+                    msg += " " + exc.read().decode("utf-8", "replace")[:240]
+                except Exception:
+                    pass
             errors.append({"id": spec["id"], "error": msg.replace(api_key, "***") if api_key else msg})
+            prev = previous.get(spec["id"])
+            if prev and prev.get("latest_period"):
+                series_map[spec["id"]] = {**prev, "stale": True, "stale_reason": "fetch failed; last good data kept"}
+                continue
             series_map[spec["id"]] = {
                 "id": spec["id"],
                 "label": spec["label"],
@@ -296,6 +309,8 @@ def main() -> int:
         f"Fetched EIA 5-year inventories ({start_str} to {end_str}): "
         f"{len(EIA_SERIES) - len(errors)}/{len(EIA_SERIES)} series succeeded -> {OUT_JSON}"
     )
+    for e in errors:  # the key is already masked in each message
+        print(f"  {e['id']}: {e['error'][:300]}", file=sys.stderr)
     return 1 if errors and len(errors) == len(EIA_SERIES) else 0
 
 
