@@ -55,6 +55,16 @@ FEATURES = {
     "ops": [],
 }
 
+# Steps measured after a tab opens: sub-tabs to click and cards to scroll into view.
+# (name, kind, target): kind "sub" clicks .stab[data-parent=<tab>][data-sub=<target>], "scroll" scrolls <target>.
+SUB_STEPS = {
+    "markets": [
+        ("markets/setups", "sub", "setups"),
+        ("markets/setups#tape", "scroll", "#btc-tape"),
+        ("markets/setups#zones", "scroll", "#flow-zones"),
+    ],
+}
+
 # Long tasks over 50 ms that cannot be split from this repository. Each has a ceiling and a
 # reason; anything over 50 ms is still listed in the report as a warning, and anything over
 # the ceiling fails. Keep this list short and give every entry a reason.
@@ -287,11 +297,12 @@ def run_audit(dist_dir: Path, axe_js: str) -> dict:
                     measure(tab_name, None)  # measured from the first load
                 else:
                     measure(tab_name, lambda t=tab_name: page.click(f'.ptab[data-tab="{t}"]'))
-                if tab_name == "markets":
-                    # the tape and zones live in a sub-tab and start when scrolled into view
-                    measure("markets/setups", lambda: page.click('.stab[data-parent="markets"][data-sub="setups"]'))
-                    measure("markets/setups#tape", lambda: page.evaluate("document.querySelector('#btc-tape').scrollIntoView()"))
-                    measure("markets/setups#zones", lambda: page.evaluate("document.querySelector('#flow-zones').scrollIntoView()"))
+                for step_name, kind, target in SUB_STEPS.get(tab_name, []):
+                    if kind == "sub":
+                        act = lambda t=tab_name, g=target: page.click(f'.stab[data-parent="{t}"][data-sub="{g}"]')
+                    else:
+                        act = lambda g=target: page.evaluate(f"document.querySelector({json.dumps(g)}).scrollIntoView()")
+                    measure(step_name, act)
 
             # in-page address changes
             report["hash_routes"] = {}
