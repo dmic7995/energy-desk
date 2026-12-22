@@ -294,7 +294,7 @@
     redraw();
   }
   function watch() {
-    const p = document.getElementById('panel-workbench');
+    const p = document.getElementById('sub-workbench-reaction') || document.getElementById('panel-workbench');
     if (!p || !p.hidden) { init(); return; }
     const mo = new MutationObserver(() => { if (!p.hidden) { mo.disconnect(); init(); } });
     mo.observe(p, { attributes: true, attributeFilter: ['hidden'] });

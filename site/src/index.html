@@ -382,18 +382,39 @@
         </div>
       </section>
 
-      <!-- ==================== TAB V: CHART WORKBENCH ==================== -->
+      <!-- ==================== TAB V: ANALYTICS KIT ==================== -->
       <section class="panel" id="panel-workbench" role="tabpanel" hidden>
-        <article class="card">
-          <div class="card-head"><h2>Chart Workbench — Research Charts &amp; Analytics</h2></div>
-          <p class="muted">Plot EIA inventories, commodity and macro prices, FRED series and desk equities together. Transform, smooth, annotate, zoom, then run statistics, correlations, lead/lag and regressions. Save charts in this browser, copy a link, or export PNG, CSV or the chart recipe.</p>
-          <div id="chart-workbench"><p class="muted">Loading…</p></div>
-        </article>
-        <article class="card">
-          <div class="card-head"><h2>Report-Day Reaction — Inventory Surprise vs Price Move</h2></div>
-          <p class="muted">For each weekly EIA report: the build or draw against the 5-year normal for that week, and how WTI, Brent or Henry Hub moved on the release day (previous close to release-day close). Switch Source to API for the Tuesday API report (Tuesday close to Wednesday open) once API data is loaded.</p>
-          <div id="report-reaction"><p class="muted">Loading…</p></div>
-        </article>
+        <div class="subbar">
+          <div class="subtabs" role="tablist" aria-label="Analytics Kit Sections">
+            <button type="button" class="stab" role="tab" data-parent="workbench" data-sub="chart" aria-selected="true">Research Chart &amp; Regressions</button>
+            <button type="button" class="stab" role="tab" data-parent="workbench" data-sub="reaction" aria-selected="false">Report-Day Reaction</button>
+            <button type="button" class="stab" role="tab" data-parent="workbench" data-sub="ppi" aria-selected="false">PPI Reconciliation &amp; Real Earnings</button>
+          </div>
+        </div>
+
+        <div class="subpanel" id="sub-workbench-chart">
+          <article class="card">
+            <div class="card-head"><h2>Chart Workbench — Research Charts &amp; Analytics</h2></div>
+            <p class="muted">Plot EIA inventories, commodity and macro prices, FRED series, desk equities, and nominal/PPI-adjusted earnings together. Transform, smooth, annotate, zoom, then run statistics, correlations, lead/lag and regressions.</p>
+            <div id="chart-workbench"><p class="muted">Loading…</p></div>
+          </article>
+        </div>
+
+        <div class="subpanel" id="sub-workbench-reaction" hidden>
+          <article class="card">
+            <div class="card-head"><h2>Report-Day Reaction — Inventory Surprise vs Price Move</h2></div>
+            <p class="muted">For each weekly EIA report: the build or draw against the 5-year normal for that week, and how WTI, Brent or Henry Hub moved on the release day (previous close to release-day close).</p>
+            <div id="report-reaction"><p class="muted">Loading…</p></div>
+          </article>
+        </div>
+
+        <div class="subpanel" id="sub-workbench-ppi" hidden>
+          <article class="card">
+            <div class="card-head"><h2>PPI Reconciliation — Nominal vs. Inflation-Adjusted EPS &amp; Revenue</h2></div>
+            <p class="muted">Autonomously collated across all database stocks in <code>data/stocks.json</code> from Q1 2018+ quarterly filings and industry-matched BLS PPI / CPI-U deflators.</p>
+            <div id="ppi-reconciliation"><p class="muted">Loading…</p></div>
+          </article>
+        </div>
       </section>
 
       <!-- ==================== TAB VI: INVENTORIES ==================== -->

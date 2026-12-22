@@ -118,6 +118,7 @@
         ...CHART_LIBS,
         './tracker/chart_workbench.js',
         './tracker/report_reaction.js',
+        './tracker/ppi_reconciliation.js',
       ]);
     } else if (tabId === 'inventories') {
       loadScript('./tracker/eia_inventories_tab.js');
@@ -141,6 +142,8 @@
       showSub('coverage', subId || 'portfolio');
     } else if (tabId === 'ops') {
       showSub('ops', subId || 'launcher');
+    } else if (tabId === 'workbench') {
+      showSub('workbench', subId || 'chart');
     }
     const q = (location.hash.split('?')[1] && tabId === 'workbench') ? '?' + location.hash.split('?')[1] : '';
     try { history.replaceState(null, '', '#' + tabId + (subId ? '/' + subId : '') + q); } catch (_) {}
@@ -1319,7 +1322,7 @@
       { label: 'Prepared Briefs & Workbooks', val: briefFiles.length, sub: 'Ready for direct download' },
     ].map((k) => `<div class="kpi"><span class="k-label">${esc(k.label)}</span><span class="k-val">${esc(k.val)}</span><span class="k-sub">${esc(k.sub)}</span></div>`).join('');
 
-    await new Promise((r) => setTimeout(r, 0));
+    await new Promise((r) => setTimeout(r, 16));
     const tb = $('#ov-stocks-table tbody');
     tb.innerHTML = stockList.map((st) => {
       const key = 'S_' + st.ticker.replace(/:/g, '_');
