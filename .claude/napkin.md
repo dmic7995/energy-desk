@@ -8,7 +8,7 @@
 
 ## Claimed
 - Phase 0 (`revamp/p0-plan-foundation`) — claimed 2026-12-21
-- Phase 1 (`revamp/p1-quality-floor`) — claimed 2026-12-21
+- Phase 1 (`revamp/p1-quality-floor`) — claimed 2026-12-21; regressions fixed 2026-12-21 (Claude)
 
 ## Execution & Validation (Highest Priority)
 1. **[2026-12-21] Tabula `site/src/tabula/index.html` is SHA-256 pinned in `MANIFEST.json`**
@@ -17,6 +17,13 @@
    Do instead: Leave both `API_WSB_PUBLISH` switches off and keep `data/api/` out of `site/dist`.
 3. **[2026-12-21] Scheduled GitHub Actions runs start hours late**
    Do instead: Gate scheduled jobs with `pipeline/tz_gate.py --between ... --once-per-session ... --soft` rather than relying on cron wall-clock accuracy.
+
+4. **[2026-12-21] Lazy-loaded trackers return early if `window.Chart` is missing and never retry**
+   Do instead: Load `CHART_LIBS` (app.js) before any tracker that draws, and confirm the feature renders (not just "no errors") in `tools/site_quality.py` `FEATURES`.
+5. **[2026-12-21] A quality report can pass on empty panels**
+   Do instead: Keep `FEATURES`, the sub-tab and scroll steps and `HASH_ROUTES` in `site_quality.py`; add an entry for every new panel or link. Allowed long tasks go in `LONG_TASK_EXCEPTIONS` with a reason, never silently.
+6. **[2026-12-21] Keep each phase's branch to that phase**
+   Do instead: Put unrelated work (e.g. the PPI reconciliation and peer study) on its own branch and PR so each gets its own checks.
 
 ## Git & Collaboration
 1. **[2026-12-21] Scheduled data jobs push to `main` around the clock**
