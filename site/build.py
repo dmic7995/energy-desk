@@ -18,6 +18,7 @@ PUBLIC_DATA_ALLOWLIST = [
     "data/setups.json",
     "data/cpi.csv",
     "data/stocks.json",
+    "data/lists/industry_map.json",  # industry for tickers on no watchlist
     "data/briefs/quants.json",  # unified quant brief payload (pipeline/quants/run_quants.py)
     "data/briefs/ppi_reconciliation.json",  # collated nominal & PPI/CPI-adjusted EPS/Rev/OCF/FCF
     "data/eia/inventories_5y.json",  # 5-year EIA inventories tab (pipeline/eia_inventories_5y.py)
@@ -64,6 +65,12 @@ def inject_tabula_adapter(dist_tabula_index: str) -> None:
         html = html.replace("<head>", "<head>" + tag, 1)
     else:
         html = tag + "\n" + html
+    # Live tape timeframes (1m/15s/1s/Tick) & TradingView-style drawing tools.
+    # Must load after the inline chart script (they hook its globals without touching index.html).
+    for script in ("./tape_adapter.js", "./drawing_adapter.js"):
+        s_tag = f'<script src="{script}"></script>'
+        if s_tag not in html:
+            html = html.replace("</body>", s_tag + "</body>", 1) if "</body>" in html else html + s_tag
     with open(dist_tabula_index, "w", encoding="utf-8") as f:
         f.write(html)
 

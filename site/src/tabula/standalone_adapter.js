@@ -7,17 +7,63 @@
   const DATA_PREFIX = '../data/';
 
   // 1. Rewrite relative data/... fetches -> ../data/...
+  //    Also enrich data/manifest.json with unlisted archived tickers from data/lists/industry_map.json
+  //    so they appear in Tabula's watchlist & symbol picker grouped under their industry.
   const origFetch = window.fetch.bind(window);
+  async function enrichManifest(res) {
+    if (!res.ok) return res;
+    const fallback = res.clone();
+    try {
+      const man = await res.json();
+      const ir = await origFetch(DATA_PREFIX + 'lists/industry_map.json', { cache: 'no-cache' });
+      if (ir.ok) {
+        const imap = await ir.json();
+        const existing = new Set((man.series || []).map((s) => s.key));
+        for (const t of (imap.tickers || [])) {
+          if (!t.key || existing.has(t.key)) continue;
+          existing.add(t.key);
+          man.series.push({
+            key: t.key,
+            ticker: t.ticker,
+            symbol: t.ticker,
+            name: t.name,
+            group: t.industry || t.sector || 'Industry',
+            list: 'Industry (unlisted)',
+            stock: true,
+            unit: 'USD',
+            decimals: 2,
+            rows: t.rows || 1,
+            first: t.first || '2021-12-06',
+            last: t.last || '',
+            segments: [{
+              from: t.first || '2021-12-06',
+              to: t.last || '',
+              rows: t.rows || 1,
+              quality: 'daily OHLC',
+              source: `Archived daily bars (${t.sector} · ${t.industry})`,
+            }],
+          });
+        }
+      }
+      return new Response(JSON.stringify(man), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    } catch (_) {
+      return fallback;
+    }
+  }
   window.fetch = (input, init) => {
     if (typeof input === 'string' && input.startsWith('data/')) {
-      return origFetch(DATA_PREFIX + input.slice(5), init);
+      const target = DATA_PREFIX + input.slice(5);
+      if (input === 'data/manifest.json') return origFetch(target, init).then(enrichManifest);
+      return origFetch(target, init);
     }
     if (input instanceof Request && typeof input.url === 'string') {
       const u = new URL(input.url, window.location.href);
       const marker = '/tabula/data/';
       if (u.pathname.includes(marker)) {
         u.pathname = u.pathname.replace(marker, '/data/');
-        return origFetch(new Request(u.toString(), input), init);
+        const req = new Request(u.toString(), input);
+        if (u.pathname.endsWith('/data/manifest.json')) return origFetch(req, init).then(enrichManifest);
+        return origFetch(req, init);
       }
     }
     return origFetch(input, init);
