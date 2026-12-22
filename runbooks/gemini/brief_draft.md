@@ -1,5 +1,7 @@
 # Gemini Runbook: Mensura × Seeking Alpha Stock Dossier (T10)
 
+> Build briefs with `python3 pipeline/brief_pipeline.py --tickers <TK>` (see `runbooks/claude/brief_build.md`). It runs the commands below as stages of the repo's skill chains and stops at the first failed gate.
+
 Before drafting or refreshing `<TK>`, pull all Fincept Terminal modules (company profile, analyst info, valuation ratios, annual/quarterly/TTM financials, earnings events, subsector peers, SEC EDGAR filings & XBRL quarterly primary facts, Form 4 insiders, Fincept Quality CLI, 3-year QuantStats risk vs. SPY & sector ETF, 5-year daily bars, FRED/BLS macro deflators, and news) into `data/briefs/data/<TK>.json`, then render the Mensura-styled HTML dossier:
 
 ```bash

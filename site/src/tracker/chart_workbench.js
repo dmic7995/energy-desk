@@ -12,6 +12,7 @@
   const EIA_URL = ['./data/eia/inventories_5y.json', '../data/eia/inventories_5y.json'];
   const FRED_URL = ['./data/fincept/fred_series.json', '../data/fincept/fred_series.json'];
   const STOCKS_URL = ['./data/stocks.json', '../data/stocks.json'];
+  const PPI_URL = ['./data/briefs/ppi_reconciliation.json', '../data/briefs/ppi_reconciliation.json'];
   const MARKET = [
     ['WTI', 'WTI crude ($/bbl)'], ['BRENT', 'Brent crude ($/bbl)'], ['GOLD', 'Gold ($/oz)'], ['SILVER', 'Silver ($/oz)'],
     ['DXY', 'US dollar index'], ['SPX', 'S&P 500'], ['RUT', 'Russell 2000'], ['US10Y', 'US 10Y yield (%)'],
@@ -74,7 +75,8 @@
     };
   }
   async function buildCatalog() {
-    const [eia, fred, stocks] = await Promise.all([getJSON(EIA_URL), getJSON(FRED_URL), getJSON(STOCKS_URL)]);
+    const [eia, fred, stocks, ppi] = await Promise.all([getJSON(EIA_URL), getJSON(FRED_URL), getJSON(STOCKS_URL), getJSON(PPI_URL)]);
+    await new Promise((r) => setTimeout(r, 0));
     if (eia && eia.series) {
       for (const [k, s] of Object.entries(eia.series)) {
         if (!s.series || !s.series.length) continue;
@@ -95,6 +97,26 @@
     for (const tk of tks) {
       addSeries({ id: 'eq:' + tk, label: `${tk} share price`, group: 'Desk equities (daily closes)', unit: '$', source: 'Tabula daily bars',
         load: barsLoader('S_' + tk.replace(':', '_')) });
+    }
+    if (ppi && ppi.records) {
+      for (const tk of (ppi.tickers || [])) {
+        const rec = ppi.records[tk];
+        const qs = (rec && rec.quarters) || [];
+        const baseQ = [...qs].reverse().find((q) => q.ppi_idx > 0);
+        if (!qs.length) continue;
+        addSeries({ id: `ppi_eps_nom:${tk}`, label: `${tk} Diluted EPS (Nominal)`, group: 'Quarterly EPS & Revenue (Nominal / PPI-Adj)', unit: '$/sh', source: 'SEC XBRL / StockAnalysis',
+          load: async () => qs.filter((q) => q.end && q.eps_nom != null).map((q) => [q.end, q.eps_nom]) });
+        if (baseQ) {
+          addSeries({ id: `ppi_eps_real:${tk}`, label: `${tk} Diluted EPS (PPI-Adj, ${baseQ.qkey})`, group: 'Quarterly EPS & Revenue (Nominal / PPI-Adj)', unit: '$/sh', source: `SEC XBRL + ${rec.ppi_series}`,
+            load: async () => qs.filter((q) => q.end && q.eps_nom != null && q.ppi_idx > 0).map((q) => [q.end, +(q.eps_nom * (baseQ.ppi_idx / q.ppi_idx)).toFixed(4)]) });
+        }
+        addSeries({ id: `ppi_rev_nom:${tk}`, label: `${tk} Revenue (Nominal $mm)`, group: 'Quarterly EPS & Revenue (Nominal / PPI-Adj)', unit: '$mm', source: 'SEC XBRL / StockAnalysis',
+          load: async () => qs.filter((q) => q.end && q.rev_nom != null).map((q) => [q.end, q.rev_nom]) });
+        if (baseQ) {
+          addSeries({ id: `ppi_rev_real:${tk}`, label: `${tk} Revenue (PPI-Adj $mm, ${baseQ.qkey})`, group: 'Quarterly EPS & Revenue (Nominal / PPI-Adj)', unit: '$mm', source: `SEC XBRL + ${rec.ppi_series}`,
+            load: async () => qs.filter((q) => q.end && q.rev_nom != null && q.ppi_idx > 0).map((q) => [q.end, +(q.rev_nom * (baseQ.ppi_idx / q.ppi_idx)).toFixed(2)]) });
+        }
+      }
     }
   }
 
@@ -190,9 +212,9 @@
 @media(max-width:900px){#${HOST_ID} .wb-grid,#${HOST_ID} .wb-ana{grid-template-columns:1fr}}`;
     document.head.appendChild(el('style', { id: 'wb-style', text: css }));
   }
-  const sel = (opts, val, on) => { const s = el('select', { onchange: (e) => on(e.target.value) }); opts.forEach(([v, l]) => s.appendChild(el('option', { value: v, selected: v === val, text: l }))); return s; };
+  const sel = (opts, val, on, label) => { const s = el('select', { 'aria-label': label || 'Option', onchange: (e) => on(e.target.value) }); opts.forEach(([v, l]) => s.appendChild(el('option', { value: v, selected: v === val, text: l }))); return s; };
   function seriesSelect(val, on) {
-    const s = el('select', { onchange: (e) => on(e.target.value) });
+    const s = el('select', { 'aria-label': 'Select series', onchange: (e) => on(e.target.value) });
     const groups = new Map();
     for (const d of CAT.values()) { if (!groups.has(d.group)) groups.set(d.group, []); groups.get(d.group).push(d); }
     for (const [g, ds] of groups) { const og = el('optgroup', { label: g }); ds.forEach((d) => og.appendChild(el('option', { value: d.id, selected: d.id === val, text: d.label }))); s.appendChild(og); }
@@ -206,19 +228,19 @@
     S.picks.forEach((p, i) => {
       fs.appendChild(el('div', { class: 'wb-pick' },
         seriesSelect(p.id, (v) => { p.id = v; draw(); }),
-        sel([['y', 'Left'], ['y1', 'Right']], p.axis, (v) => { p.axis = v; draw(); }),
-        el('button', { type: 'button', class: 'btn-sm', title: 'Remove', text: '×', onclick: () => { S.picks.splice(i, 1); renderControls(side); draw(); } })));
+        sel([['y', 'Left'], ['y1', 'Right']], p.axis, (v) => { p.axis = v; draw(); }, `Axis for series ${i + 1}`),
+        el('button', { type: 'button', class: 'btn-sm', title: 'Remove', 'aria-label': `Remove series ${i + 1}`, text: '×', onclick: () => { S.picks.splice(i, 1); renderControls(side); draw(); } })));
     });
     if (S.picks.length < 8) fs.appendChild(el('button', { type: 'button', class: 'btn-sm', text: '+ Add series', onclick: () => { S.picks.push({ id: 'bar:BRENT', axis: 'y1' }); renderControls(side); draw(); } }));
     side.appendChild(fs);
     // transform
     side.appendChild(el('fieldset', {}, el('legend', { text: 'Transform' }),
-      el('div', { class: 'wb-row' }, 'Frequency', sel([['weekly', 'Weekly (Fri)'], ['monthly', 'Monthly'], ['daily', 'Daily']], S.freq, (v) => { S.freq = v; draw(); })),
-      el('div', { class: 'wb-row' }, sel(TRANSFORMS, S.transform, (v) => { S.transform = v; draw(); })),
-      el('div', { class: 'wb-row' }, 'Moving average', sel([['0', 'None'], ['4', '4 periods'], ['13', '13 periods'], ['26', '26 periods'], ['52', '52 periods']], String(S.smooth), (v) => { S.smooth = +v; draw(); }))));
+      el('div', { class: 'wb-row' }, 'Frequency', sel([['weekly', 'Weekly (Fri)'], ['monthly', 'Monthly'], ['daily', 'Daily']], S.freq, (v) => { S.freq = v; draw(); }, 'Frequency')),
+      el('div', { class: 'wb-row' }, sel(TRANSFORMS, S.transform, (v) => { S.transform = v; draw(); }, 'Transform')),
+      el('div', { class: 'wb-row' }, 'Moving average', sel([['0', 'None'], ['4', '4 periods'], ['13', '13 periods'], ['26', '26 periods'], ['52', '52 periods']], String(S.smooth), (v) => { S.smooth = +v; draw(); }, 'Moving average'))));
     // range
-    const start = el('input', { type: 'date', value: S.start, onchange: (e) => { S.start = e.target.value; draw(); } });
-    const end = el('input', { type: 'date', value: S.end, onchange: (e) => { S.end = e.target.value; draw(); } });
+    const start = el('input', { type: 'date', 'aria-label': 'Start date', value: S.start, onchange: (e) => { S.start = e.target.value; draw(); } });
+    const end = el('input', { type: 'date', 'aria-label': 'End date', value: S.end, onchange: (e) => { S.end = e.target.value; draw(); } });
     const quick = (yrs) => el('button', { type: 'button', class: 'btn-sm', text: yrs ? yrs + 'Y' : 'All', onclick: () => { S.start = yrs ? addDays(iso(new Date()), -365 * yrs) : ''; S.end = ''; renderControls(side); draw(); } });
     side.appendChild(el('fieldset', {}, el('legend', { text: 'Range & zoom' }),
       el('div', { class: 'wb-row' }, 'From', start), el('div', { class: 'wb-row' }, 'To', end),
@@ -227,16 +249,16 @@
       el('div', { class: 'wb-row' }, el('button', { type: 'button', class: 'btn-sm', text: 'Reset zoom', onclick: () => chart && chart.resetZoom() }))));
     // style
     side.appendChild(el('fieldset', {}, el('legend', { text: 'Display' }),
-      el('div', { class: 'wb-row' }, 'Type', sel([['line', 'Line'], ['area', 'Area'], ['bar', 'Bars']], S.type, (v) => { S.type = v; draw(); })),
+      el('div', { class: 'wb-row' }, 'Type', sel([['line', 'Line'], ['area', 'Area'], ['bar', 'Bars']], S.type, (v) => { S.type = v; draw(); }, 'Chart type')),
       el('label', { class: 'wb-row' }, el('input', { type: 'checkbox', checked: S.log, onchange: (e) => { S.log = e.target.checked; draw(); } }), 'Log scale (left axis)'),
       el('label', { class: 'wb-row' }, el('input', { type: 'checkbox', checked: S.band, onchange: (e) => { S.band = e.target.checked; draw(); } }), 'Show 5-year seasonal band'),
       el('label', { class: 'wb-row', title: 'WTI weekly closing price in $/bbl on its own right-hand axis; not transformed and not included in the analytics' }, el('input', { type: 'checkbox', checked: S.wtiOverlay, onchange: (e) => { S.wtiOverlay = e.target.checked; draw(); } }), 'Overlay WTI weekly price ($/bbl)'),
-      el('div', { class: 'wb-row' }, 'Title', el('input', { type: 'text', value: S.title, placeholder: 'Chart title', onchange: (e) => { S.title = e.target.value; draw(); } }))));
+      el('div', { class: 'wb-row' }, 'Title', el('input', { type: 'text', 'aria-label': 'Chart title', value: S.title, placeholder: 'Chart title', onchange: (e) => { S.title = e.target.value; draw(); } }))));
     // annotations
-    const hv = el('input', { type: 'number', step: 'any', placeholder: 'value' });
-    const hl = el('input', { type: 'text', placeholder: 'label' });
-    const ha = sel([['y', 'Left'], ['y1', 'Right']], 'y', () => {});
-    const ed = el('input', { type: 'date' }); const el2 = el('input', { type: 'text', placeholder: 'event label' });
+    const hv = el('input', { type: 'number', step: 'any', placeholder: 'value', 'aria-label': 'Horizontal line value' });
+    const hl = el('input', { type: 'text', placeholder: 'label', 'aria-label': 'Horizontal line label' });
+    const ha = sel([['y', 'Left'], ['y1', 'Right']], 'y', () => {}, 'Horizontal line axis');
+    const ed = el('input', { type: 'date', 'aria-label': 'Event date' }); const el2 = el('input', { type: 'text', placeholder: 'event label', 'aria-label': 'Event label' });
     const list = el('div');
     S.hlines.forEach((h, i) => list.appendChild(el('div', { class: 'wb-row' }, `— ${h.label || ''} ${h.value} (${h.axis === 'y' ? 'L' : 'R'})`, el('button', { type: 'button', class: 'btn-sm', text: '×', onclick: () => { S.hlines.splice(i, 1); renderControls(side); draw(); } }))));
     S.events.forEach((h, i) => list.appendChild(el('div', { class: 'wb-row' }, `| ${h.date} ${h.label || ''}`, el('button', { type: 'button', class: 'btn-sm', text: '×', onclick: () => { S.events.splice(i, 1); renderControls(side); draw(); } }))));
@@ -267,6 +289,7 @@
     if (!window.Chart) { msg('Chart library did not load.'); return; }
     msg('Loading…');
     const loaded = await Promise.all(S.picks.map(async (p) => ({ p, def: CAT.get(p.id), raw: CAT.has(p.id) ? await loadSeries(p.id) : [] })));
+    await new Promise((r) => setTimeout(r, 0));
     plotted = loaded.filter((x) => x.def && x.raw.length).map(({ p, def, raw }, i) => {
       const freq = def.id.startsWith('eia:') && S.freq === 'daily' ? 'weekly' : S.freq;
       let rows = resample(raw, freq);
@@ -278,6 +301,7 @@
     const missing = loaded.filter((x) => !x.def || !x.raw.length).map((x) => x.p.id);
     if (!plotted.length) { msg('No data for the selected series.'); return; }
     const labels = [...new Set(plotted.flatMap((s) => s.rows.map((r) => r[0])))].sort();
+    await new Promise((r) => setTimeout(r, 0));
     const tLabel = (TRANSFORMS.find((t) => t[0] === S.transform) || [])[1];
     const datasets = plotted.map((s) => {
       // points only on the series' own dates: other series' dates are skipped over, but a missing value
@@ -320,6 +344,7 @@
     const usesFred = sources.some((s) => s.startsWith('FRED'));
     const subtitle = `Sources: ${sources.join('; ')}${usesFred ? '. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.' : ''}`;
     if (chart) chart.destroy();
+    await new Promise((r) => setTimeout(r, 0));
     chart = new window.Chart(canvas, {
       type: 'line',
       data: { labels, datasets },
@@ -350,7 +375,7 @@
     });
     sourcesEl.textContent = subtitle;
     msg(`${plotted.length} series · ${labels.length} periods${wtiLast ? ` · WTI overlay, latest week ${wtiLast[0]}: $${fmt(wtiLast[1])}` : ''}${missing.length ? ' · no data for: ' + missing.join(', ') : ''}`);
-    renderAnalytics();
+    setTimeout(renderAnalytics, 0);
   }
 
   // ---------- analytics ----------
@@ -372,13 +397,13 @@
       const tr = ols(v.map((_, i) => i), v);
       return [s.def.label, String(v.length), fmt(last), fmt(mean(v)), fmt(sd(v)), `${fmt(Math.min(...v))} – ${fmt(Math.max(...v))}`, fmt(pr, 0) + '%', fmt(tr.b, 3), fmt(last - v[0])];
     });
-    statsBox.replaceChildren(el('h4', { text: 'Descriptive statistics (plotted values)' }),
+    statsBox.replaceChildren(el('h3', { text: 'Descriptive statistics (plotted values)' }),
       table(['Series', 'n', 'Latest', 'Mean', 'Std dev', 'Range', 'Latest pct rank', 'Trend / period', 'Change over range'], stats));
     // correlation matrix
     if (plotted.length >= 2) {
       const names = plotted.map((s, i) => `${i + 1}. ${s.def.label.slice(0, 28)}`);
       const rows = plotted.map((a, i) => [names[i], ...plotted.map((b, j) => { if (i === j) return '1.00'; const al = aligned([a, b]); return al.dates.length > 5 ? fmt(pearson(al.cols[0], al.cols[1]), 2) : '—'; })]);
-      corrBox.replaceChildren(el('h4', { text: 'Correlation (Pearson, overlapping periods, current transform)' }), table(['', ...plotted.map((_, i) => String(i + 1))], rows),
+      corrBox.replaceChildren(el('h3', { text: 'Correlation (Pearson, overlapping periods, current transform)' }), table(['Series', ...plotted.map((_, i) => String(i + 1))], rows),
         el('p', { class: 'muted', text: 'Tip: correlate changes (Δ or %) rather than levels; trending levels correlate spuriously.' }));
     } else corrBox.replaceChildren(el('p', { class: 'muted', text: 'Add a second series to see correlations, lead/lag and regression.' }));
     const two = (a, b) => { seriesOptions(a, a.value || '0'); seriesOptions(b, b.value || '1');
@@ -476,14 +501,15 @@
     msgEl = el('div', { class: 'wb-msg muted' });
     sourcesEl = el('div', { class: 'muted', style: 'font-size:11px' });
     statsBox = el('div', { class: 'wb-wide' }); corrBox = el('div', { class: 'wb-wide' });
-    lagX = el('select', { onchange: renderLag }); lagY = el('select', { onchange: renderLag });
-    regX = el('select', { onchange: renderReg }); regY = el('select', { onchange: renderReg });
-    lagBox = el('div', {}, el('h4', { text: 'Lead / lag correlation' }), el('div', { class: 'wb-row' }, lagX, 'vs', lagY), el('div', { class: 'wb-out' }));
-    regBox = el('div', {}, el('h4', { text: 'Regression (Y on X)' }), el('div', { class: 'wb-row' }, 'X', regX, 'Y', regY), el('div', { class: 'wb-out' }));
+    lagX = el('select', { 'aria-label': 'Lead/lag series X', onchange: renderLag }); lagY = el('select', { 'aria-label': 'Lead/lag series Y', onchange: renderLag });
+    regX = el('select', { 'aria-label': 'Regression series X', onchange: renderReg }); regY = el('select', { 'aria-label': 'Regression series Y', onchange: renderReg });
+    lagBox = el('div', {}, el('h3', { text: 'Lead / lag correlation' }), el('div', { class: 'wb-row' }, lagX, 'vs', lagY), el('div', { class: 'wb-out' }));
+    regBox = el('div', {}, el('h3', { text: 'Regression (Y on X)' }), el('div', { class: 'wb-row' }, 'X', regX, 'Y', regY), el('div', { class: 'wb-out' }));
     host.replaceChildren(el('div', { class: 'wb-grid' }, side,
       el('div', {}, el('div', { class: 'wb-canvas' }, canvas), msgEl, sourcesEl,
         el('div', { class: 'wb-ana' }, statsBox, corrBox, lagBox, regBox))));
     renderControls(side);
+    await new Promise((r) => setTimeout(r, 0));
     draw();
   }
   // draw when the EIA tab is first shown (a hidden canvas has no size)

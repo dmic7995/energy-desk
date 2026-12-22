@@ -112,4 +112,47 @@
       },
     };
   }
+
+  // 3. Accessibility & contrast fixes applied at runtime (keeps index.html SHA-256 unchanged)
+  function patchTabulaA11y() {
+    if (!document.getElementById('tabula-a11y-fix')) {
+      const st = document.createElement('style');
+      st.id = 'tabula-a11y-fix';
+      st.textContent = [
+        '.ed-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}',
+        '#wl tr[data-k] { opacity: 1 !important; }',
+        '#wl tr[data-k] td, #wl tr.stale td { opacity: 1 !important; }',
+        ':focus-visible { outline: 2px solid #A11A1E; outline-offset: 2px; }'
+      ].join('\n');
+      document.head.appendChild(st);
+    }
+    const wlSel = document.getElementById('wlSel');
+    if (wlSel && !wlSel.getAttribute('aria-label')) {
+      wlSel.setAttribute('aria-label', wlSel.title || 'Watchlist group');
+    }
+    const tools = document.getElementById('tools');
+    if (tools && !tools.getAttribute('aria-label')) {
+      tools.setAttribute('aria-label', 'Chart drawing tools');
+    }
+    const cv = document.getElementById('cv');
+    if (cv && cv.parentElement && !document.querySelector('main, [role="main"]')) {
+      cv.parentElement.setAttribute('role', 'main');
+    }
+    const legend = document.getElementById('legend');
+    if (legend && !legend.getAttribute('aria-label')) {
+      legend.setAttribute('role', 'region');
+      legend.setAttribute('aria-label', 'Chart legend');
+    }
+    if (!document.querySelector('h1')) {
+      const h1 = document.createElement('h1');
+      h1.className = 'ed-sr-only';
+      h1.textContent = 'Tabula Mercatuum';
+      document.body.prepend(h1);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', patchTabulaA11y);
+  } else {
+    patchTabulaA11y();
+  }
 })();

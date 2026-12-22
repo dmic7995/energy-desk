@@ -1,0 +1,8 @@
+# Which copy of dmic7995/ai-skills-library this repo is wired to.
+# pipeline/skills_lib.py finds it (SKILLS_LIB, then ~/ai-skills-library, then .cache/ai-skills-library)
+# and, if none exists, clones it there at `ref` with only the vendor submodules listed below.
+repo: dmic7995/ai-skills-library
+ref: main                 # a branch, tag or commit; the run record stores the commit actually used
+min_features: [repo_hierarchy]   # needs tools/verify_repo_hierarchy.py and .agents/hierarchy.yml support
+submodules:               # vendor skill sets the brief chains use (the rest are not fetched)
+  - vendor/ml4t-skills

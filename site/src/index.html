@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Energy Desk — Coverage, Tabula Mercatuum &amp; Briefs</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IM+FELL+English+SC&family=UnifrakturMaguntia&display=swap">
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./tokens.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -46,12 +47,12 @@
       </div>
     </header>
 
-    <div class="epigraph-bar" aria-label="Epigraph">
+    <section class="epigraph-bar" aria-label="Epigraph">
       <span id="epigraph-text" class="epi-quote">Sed omnia in mensura, et numero, et pondere disposuisti.</span>
       <span id="epigraph-ref" class="epi-ref">Sap. xi. 21</span>
-    </div>
+    </section>
 
-    <div class="ticker-strip" id="ticker-strip" aria-label="Key Market Benchmarks"></div>
+    <section class="ticker-strip" id="ticker-strip" aria-label="Key Market Benchmarks"></section>
 
     <main class="workspace">
       <!-- ==================== TAB I: OVERVIEW ==================== -->
@@ -95,10 +96,12 @@
 
       <!-- ==================== TAB II: MARKETS & TABULA ==================== -->
       <section class="panel" id="panel-markets" role="tabpanel" hidden>
-        <div class="subbar" role="tablist" aria-label="Markets Sub-tabs">
-          <button type="button" class="stab" data-parent="markets" data-sub="tabula" aria-selected="true">Tabula Chart Viewer</button>
-          <button type="button" class="stab" data-parent="markets" data-sub="board" aria-selected="false">Markets, Rates &amp; Equities Board</button>
-          <button type="button" class="stab" data-parent="markets" data-sub="setups" aria-selected="false">Swing Setups Screener</button>
+        <div class="subbar">
+          <div class="subtabs" role="tablist" aria-label="Markets Sub-tabs">
+            <button type="button" class="stab" role="tab" data-parent="markets" data-sub="tabula" aria-selected="true">Tabula Chart Viewer</button>
+            <button type="button" class="stab" role="tab" data-parent="markets" data-sub="board" aria-selected="false">Markets, Rates &amp; Equities Board</button>
+            <button type="button" class="stab" role="tab" data-parent="markets" data-sub="setups" aria-selected="false">Swing Setups Screener</button>
+          </div>
           <div class="subbar-right">
             <input type="search" id="tabula-jump-input" list="all-series-list" placeholder="Jump to symbol (e.g. WTI, PSX, US10Y)…" aria-label="Jump to Tabula symbol">
             <datalist id="all-series-list"></datalist>
@@ -178,10 +181,12 @@
 
       <!-- ==================== TAB III: COVERAGE & TRACKERS ==================== -->
       <section class="panel" id="panel-coverage" role="tabpanel" hidden>
-        <div class="subbar" role="tablist" aria-label="Coverage Sub-tabs">
-          <button type="button" class="stab" data-parent="coverage" data-sub="portfolio" aria-selected="true">Portfolio &amp; Conviction</button>
-          <button type="button" class="stab" data-parent="coverage" data-sub="wire" aria-selected="false">News Wire &amp; Developments</button>
-          <button type="button" class="stab" data-parent="coverage" data-sub="undercovered" aria-selected="false">Undercovered Lists</button>
+        <div class="subbar">
+          <div class="subtabs" role="tablist" aria-label="Coverage Sub-tabs">
+            <button type="button" class="stab" role="tab" data-parent="coverage" data-sub="portfolio" aria-selected="true">Portfolio &amp; Conviction</button>
+            <button type="button" class="stab" role="tab" data-parent="coverage" data-sub="wire" aria-selected="false">News Wire &amp; Developments</button>
+            <button type="button" class="stab" role="tab" data-parent="coverage" data-sub="undercovered" aria-selected="false">Undercovered Lists</button>
+          </div>
           <div class="subbar-right">
             <a class="btn-ghost" href="./tracker/legacy/" target="_blank" rel="noopener">Legacy 10-Tab View ↗</a>
           </div>
@@ -377,18 +382,39 @@
         </div>
       </section>
 
-      <!-- ==================== TAB V: CHART WORKBENCH ==================== -->
+      <!-- ==================== TAB V: ANALYTICS KIT ==================== -->
       <section class="panel" id="panel-workbench" role="tabpanel" hidden>
-        <article class="card">
-          <div class="card-head"><h2>Chart Workbench — Research Charts &amp; Analytics</h2></div>
-          <p class="muted">Plot EIA inventories, commodity and macro prices, FRED series and desk equities together. Transform, smooth, annotate, zoom, then run statistics, correlations, lead/lag and regressions. Save charts in this browser, copy a link, or export PNG, CSV or the chart recipe.</p>
-          <div id="chart-workbench"><p class="muted">Loading…</p></div>
-        </article>
-        <article class="card">
-          <div class="card-head"><h2>Report-Day Reaction — Inventory Surprise vs Price Move</h2></div>
-          <p class="muted">For each weekly EIA report: the build or draw against the 5-year normal for that week, and how WTI, Brent or Henry Hub moved on the release day (previous close to release-day close). Switch Source to API for the Tuesday API report (Tuesday close to Wednesday open) once API data is loaded.</p>
-          <div id="report-reaction"><p class="muted">Loading…</p></div>
-        </article>
+        <div class="subbar">
+          <div class="subtabs" role="tablist" aria-label="Analytics Kit Sections">
+            <button type="button" class="stab" role="tab" data-parent="workbench" data-sub="chart" aria-selected="true">Research Chart &amp; Regressions</button>
+            <button type="button" class="stab" role="tab" data-parent="workbench" data-sub="reaction" aria-selected="false">Report-Day Reaction</button>
+            <button type="button" class="stab" role="tab" data-parent="workbench" data-sub="ppi" aria-selected="false">PPI Reconciliation &amp; Real Earnings</button>
+          </div>
+        </div>
+
+        <div class="subpanel" id="sub-workbench-chart">
+          <article class="card">
+            <div class="card-head"><h2>Chart Workbench — Research Charts &amp; Analytics</h2></div>
+            <p class="muted">Plot EIA inventories, commodity and macro prices, FRED series, desk equities, and nominal/PPI-adjusted earnings together. Transform, smooth, annotate, zoom, then run statistics, correlations, lead/lag and regressions.</p>
+            <div id="chart-workbench"><p class="muted">Loading…</p></div>
+          </article>
+        </div>
+
+        <div class="subpanel" id="sub-workbench-reaction" hidden>
+          <article class="card">
+            <div class="card-head"><h2>Report-Day Reaction — Inventory Surprise vs Price Move</h2></div>
+            <p class="muted">For each weekly EIA report: the build or draw against the 5-year normal for that week, and how WTI, Brent or Henry Hub moved on the release day (previous close to release-day close).</p>
+            <div id="report-reaction"><p class="muted">Loading…</p></div>
+          </article>
+        </div>
+
+        <div class="subpanel" id="sub-workbench-ppi" hidden>
+          <article class="card">
+            <div class="card-head"><h2>PPI Reconciliation — Nominal vs. Inflation-Adjusted EPS &amp; Revenue</h2></div>
+            <p class="muted">Autonomously collated across all database stocks in <code>data/stocks.json</code> from Q1 2018+ quarterly filings and industry-matched BLS PPI / CPI-U deflators.</p>
+            <div id="ppi-reconciliation"><p class="muted">Loading…</p></div>
+          </article>
+        </div>
       </section>
 
       <!-- ==================== TAB VI: INVENTORIES ==================== -->
@@ -403,9 +429,11 @@
 
       <!-- ==================== TAB VII: OPERATIONS ==================== -->
       <section class="panel" id="panel-ops" role="tabpanel" hidden>
-        <div class="subbar" role="tablist" aria-label="Operations Sub-tabs">
-          <button type="button" class="stab" data-parent="ops" data-sub="launcher" aria-selected="true">Task Launcher</button>
-          <button type="button" class="stab" data-parent="ops" data-sub="status" aria-selected="false">System Status &amp; Run Ledger</button>
+        <div class="subbar">
+          <div class="subtabs" role="tablist" aria-label="Operations Sub-tabs">
+            <button type="button" class="stab" role="tab" data-parent="ops" data-sub="launcher" aria-selected="true">Task Launcher</button>
+            <button type="button" class="stab" role="tab" data-parent="ops" data-sub="status" aria-selected="false">System Status &amp; Run Ledger</button>
+          </div>
           <div class="subbar-right">
             <a class="btn-ghost" href="https://github.com/dmic7995/energy-desk/actions" target="_blank" rel="noopener">GitHub Actions ↗</a>
           </div>
@@ -517,16 +545,5 @@
 
   <script src="./breve_bridge.js"></script>
   <script src="./app.js"></script>
-  <script src="./tracker/quants_brief_bridge.js"></script>
-  <script src="./tracker/eia_inventories_tab.js"></script>
-  <script src="./tracker/vendor/chart.umd.min.js"></script>
-  <script src="./tracker/vendor/hammer.min.js"></script>
-  <script src="./tracker/vendor/chartjs-plugin-zoom.min.js"></script>
-  <script src="./tracker/vendor/chartjs-plugin-annotation.min.js"></script>
-  <script src="./tracker/chart_workbench.js"></script>
-  <script src="./tracker/report_reaction.js"></script>
-  <script src="./tracker/btc_tape.js"></script>
-  <script src="./tracker/flow_engine.js"></script>
-  <script src="./tracker/flow_zones.js"></script>
 </body>
 </html>

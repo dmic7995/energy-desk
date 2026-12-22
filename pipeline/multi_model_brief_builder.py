@@ -46,6 +46,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import json
+import os
 import re
 import subprocess
 import sys
@@ -195,7 +196,48 @@ def earliest_reset_for_chain(quota: Dict[str, Dict[str, Any]], chain: List[str])
     return min(candidates) if candidates else None
 
 
+PART_STAGES = {  # which stage packets and gate reports each part's model reads (pipeline/brief_pipeline.py)
+    "partA": ["prep", "draft"],
+    "partB": ["recon", "draft"],
+    "partC": ["quant", "draft"],
+    "partD": ["quant", "recon", "draft"],
+}
+
+
+def skills_note(part: str, tickers: List[str]) -> str:
+    """When run by brief_pipeline.py: point the model at its stage's skill packets and the cite rules."""
+    rdir = os.environ.get("BRIEF_RUN_DIR")
+    if not rdir:
+        return ""
+    rd = Path(rdir)
+    lines = ["\nSkills and checks for this section (from the repo's ai-skills-library chains):"]
+    for st in PART_STAGES.get(part, []):
+        pk = rd / f"{st}.packet.md"
+        if pk.exists():
+            lines.append(f"- Read {pk} first; load only the SKILL.md files it lists, in its frame order.")
+    q = rd / "quant_gate.json"
+    if part in ("partC", "partD") and q.exists():
+        cite = {t: v.get("cite") for t, v in json.loads(q.read_text()).get("tickers", {}).items() if t in tickers}
+        lines.append("- Quant results you may cite, and how (from quant_gate.json; never cite one marked citable=false "
+                     "except to say it is too few to judge): " + json.dumps(cite, ensure_ascii=False))
+    r = rd / "recon_gate.json"
+    if part in ("partB", "partD") and r.exists():
+        must = {t: v.get("must_disclose") for t, v in json.loads(r.read_text()).get("tickers", {}).items() if t in tickers and v.get("must_disclose")}
+        if must:
+            lines.append("- Deflator caveats you must state in plain words (from recon_gate.json): " + json.dumps(must, ensure_ascii=False))
+    lines.append("- Every number must appear in the ticker's data files or chart labels. Shares of revenue, margins, "
+                 "changes and distances from moving averages are already computed in data/briefs/figures/<SAFE_TK>.json: "
+                 "quote them from there and do not compute new ratios in the prose. If a figure you need is missing, "
+                 "leave it out and say so. "
+                 "The draft gate (pipeline/brief_gates.py draft) rejects any other number and any buy/sell wording.\n")
+    return "\n".join(lines)
+
+
 def build_prompt(part: str, tickers: List[str]) -> str:
+    return _build_prompt(part, tickers) + skills_note(part, tickers)
+
+
+def _build_prompt(part: str, tickers: List[str]) -> str:
     tk_list = ", ".join(tickers)
     safe_list = ", ".join(safe_tk(t) for t in tickers)
     common_rules = (

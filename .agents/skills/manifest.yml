@@ -1,0 +1,59 @@
+repo: dmic7995/energy-desk
+default_session_cap: 4
+shared_from_hub:
+  - name: newsletter-review
+    source: dmic7995/ai-skills-library/.agents/skills/newsletter-review/SKILL.md
+    models: [claude, gemini]
+
+skills:
+  - name: energy-equity-research
+    source: local # wraps upstream equity-research + earnings-reviewer conventions
+    models: [claude, gemini]
+    triggers_files:
+      - pipeline/sa_essay_style.md
+      - pipeline/sec_6k_quarterly.py
+      - pipeline/xbrl_gap_fill.py
+      - pipeline/xbrl_instance_fill.py
+      - pipeline/pbt_text_fill.py
+      - pipeline/fincept_valuation.py
+      - research/
+    description: "Run SEC/6-K/XBRL fills, PBT cash flows, valuation, or Seeking Alpha notes via pipeline/ scripts and sa_essay_style.md. Do not use for daily Breve briefs or Sierra C++."
+    char_count: 167
+
+  - name: energy-data-pipeline
+    source: local
+    models: [claude, gemini]
+    triggers_files:
+      - pipeline/feeds.py
+      - pipeline/anomaly_scan.py
+      - pipeline/anomaly_fix.py
+      - pipeline/eia_inventories_5y.py
+      - pipeline/fetch_fred.py
+      - pipeline/crypto_flow.py
+      - pipeline/stocklist.py
+      - pipeline/export_breve.py
+    description: "Operate feeds, anomaly scans, EIA 5Y inventories, FRED, Kraken flow, and stocks.json rebuilds in pipeline/. Do not use for prose drafting, UI styling, or Cursus."
+    char_count: 161
+
+  - name: sierra-acsil-flow
+    source: local
+    models: [claude, gemini]
+    triggers_files:
+      - sierra/MetricsOutlierMarkerV2.cpp
+      - sierra/MetricsOutlierZonesV3.cpp
+      - sierra/README.md
+    description: "Edit or test Sierra Chart ACSIL C++ studies (sierra/MetricsOutlier*.cpp) and order-flow zone logic. Do not use for Python pipeline scripts or crypto API fetchers."
+    char_count: 162
+
+  - name: brief-reconciliation
+    source: local
+    models: [claude, gemini]
+    triggers_files:
+      - pipeline/deflator_fit.py
+      - pipeline/build_workbooks_sec.py
+      - pipeline/build_ppi_workbook.py
+      - pipeline/brief_gates.py
+      - data/briefs/deflators/
+      - data/workbooks/xlsx/
+    description: "Choose and test PPI/CPI deflators (industry match, circularity) and build the PPI reconciliation workbook before a brief cites real figures. Not for prose drafting or market-data fetches."
+    char_count: 187
