@@ -14,7 +14,7 @@
 1. **[2026-12-21] Tabula `site/src/tabula/index.html` is SHA-256 pinned in `MANIFEST.json`**
    Do instead: Inject Tabula behavior at build time via `site/build.py` (`inject_tabula_adapter`); only edit `index.html` with explicit approval and update `MANIFEST.json` in the same PR.
 2. **[2026-12-21] API WSB data is licensed and gated by two publish switches**
-   Do instead: Leave both `API_WSB_PUBLISH` switches off and keep `data/api/` out of `site/dist`.
+   Do instead: Keep all three off: config `publish_to_site` + env `API_WSB_PUBLISH=1` (licensed file), config `publish_news_readings` (news figures), and env `INCLUDE_TRADIFY247=1`. `tools/site_quality.py` fails if `data/api/`, `inbox_facts/` or `tradify247.json` reach `site/dist`.
 3. **[2026-12-21] Scheduled GitHub Actions runs start hours late**
    Do instead: Gate scheduled jobs with `pipeline/tz_gate.py --between ... --once-per-session ... --soft` rather than relying on cron wall-clock accuracy.
 

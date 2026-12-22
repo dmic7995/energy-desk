@@ -74,6 +74,29 @@ LONG_TASK_EXCEPTIONS = {
     "markets/setups#zones": (100, "first Chart.js build of the order-flow zones (one library call)"),
 }
 
+def all_routes(index_html: str) -> dict:
+    """Every #tab and #tab/sub link the page can write itself (shareable), plus HASH_ROUTES."""
+    import re
+    routes = dict(HASH_ROUTES)
+    for tab in re.findall(r'class="ptab"[^>]*data-tab="([a-z]+)"', index_html):
+        routes.setdefault("#" + tab, "panel-" + tab)
+    for parent, sub in re.findall(r'class="stab"[^>]*data-parent="([a-z]+)"[^>]*data-sub="([a-z-]+)"', index_html):
+        routes.setdefault(f"#{parent}/{sub}", "panel-" + parent)
+    return routes
+
+
+# Live market data the page fetches from exchanges on purpose (public, no key). Code, styles
+# and fonts must never come from another host.
+LIVE_DATA_HOSTS = ("https://api.kraken.com/", "wss://ws.kraken.com/", "wss://ws-feed.exchange.coinbase.com", "wss://advanced-trade-ws.coinbase.com")
+
+# Files the page asks for that are deliberately not published; the page handles their absence.
+EXPECTED_404 = {
+    "/data/api/wsb_weekly.json": "licensed API data, off the public site unless both publish switches are on",
+    "/data/coverage/coverage.json": "private coverage tracker, not in the public allowlist",
+    "/data/coverage/queue.json": "private write queue, not in the public allowlist",
+    "/data/runs/task-runs.jsonl": "private run log, not in the public allowlist",
+}
+
 # Old and shared links must open the right tab, on a fresh load and on an address change.
 HASH_ROUTES = {
     "#eia": "panel-inventories",
@@ -253,6 +276,23 @@ def run_audit(dist_dir: Path, axe_js: str) -> dict:
                     pass
 
             page.on("response", on_response)
+            # Every request must stay on this site (no runtime CDN or font host) and none may 404.
+            report["offsite_requests"] = []
+            report["failed_requests"] = []
+            def on_any_request(req):
+                u = req.url
+                if u.startswith(base_url) or u.startswith(("data:", "blob:")):
+                    return
+                if u.startswith(LIVE_DATA_HOSTS) and req.resource_type in ("fetch", "xhr", "websocket"):
+                    return
+                report["offsite_requests"].append(f"{req.resource_type} {u[:150]}")
+            def on_bad_response(resp):
+                if resp.status >= 400 and resp.url.startswith(base_url):
+                    path = resp.url[len(base_url):].split("?")[0]
+                    if path not in EXPECTED_404:
+                        report["failed_requests"].append(f"{resp.status} {path[:120]}")
+            page.on("request", on_any_request)
+            page.on("response", on_bad_response)
             page.on("pageerror", lambda exc: page_errors.append(str(exc)))
 
             page.goto(base_url + "/", wait_until="networkidle", timeout=30000)
@@ -262,6 +302,17 @@ def run_audit(dist_dir: Path, axe_js: str) -> dict:
             report["home_transfer_bytes"] = home_bytes
             report["home_transfer_kb"] = round(home_bytes / 1024.0, 1)
             report["home_requests"] = home_reqs
+
+            # Private and licensed data must never be in the public build (CLAUDE.md R1).
+            report["private_in_dist"] = sorted(
+                str(x.relative_to(dist_dir)) for x in dist_dir.rglob("*")
+                if x.is_file() and (
+                    "inbox_facts" in x.parts
+                    or x.name == "tradify247.json"
+                    or (x.parts[-3:-1] == ("data", "api") or "private" in x.parts and "api" in x.parts)
+                )
+            )
+            ROUTES = all_routes((dist_dir / "index.html").read_text(encoding="utf-8"))
 
             def reset_perf():
                 page.evaluate("() => { window.__edPerf.cls = 0; window.__edPerf.longTasks = []; window.__edPerf.maxLongTask = 0; }")
@@ -304,9 +355,13 @@ def run_audit(dist_dir: Path, axe_js: str) -> dict:
                         act = lambda g=target: page.evaluate(f"document.querySelector({json.dumps(g)}).scrollIntoView()")
                     measure(step_name, act)
 
+            # design tokens must reach the built page (tokens.css used to be missing from dist)
+            report["tokens"] = page.evaluate("""() => { const cs = getComputedStyle(document.documentElement);
+              return Object.fromEntries(['--data-up', '--data-down', '--accent'].map(k => [k, cs.getPropertyValue(k).trim()])); }""")
+
             # in-page address changes
             report["hash_routes"] = {}
-            for h, want in HASH_ROUTES.items():
+            for h, want in ROUTES.items():
                 page.evaluate(f"location.hash = {json.dumps(h)}")
                 page.wait_for_timeout(400)
                 got = page.evaluate("[...document.querySelectorAll('section.panel')].filter(s => !s.hidden).map(s => s.id)")
@@ -326,7 +381,7 @@ def run_audit(dist_dir: Path, axe_js: str) -> dict:
             ctx.close()
 
             # 1b. Fresh loads of shared links
-            for h, want in HASH_ROUTES.items():
+            for h, want in ROUTES.items():
                 f_ctx = browser.new_context(viewport={"width": 1280, "height": 800})
                 f_page = f_ctx.new_page()
                 f_page.goto(base_url + "/index.html" + h, wait_until="networkidle", timeout=30000)
@@ -408,6 +463,15 @@ def run_audit(dist_dir: Path, axe_js: str) -> dict:
     # Evaluate gates
     failures = []
     warnings = []
+    for u in sorted(set(report.get("offsite_requests", []))):
+        failures.append(f"request to another host: {u}")
+    for r in sorted(set(report.get("failed_requests", []))):
+        failures.append(f"failed request: {r}")
+    for leak in report.get("private_in_dist", []):
+        failures.append(f"private or licensed file in the public build: {leak}")
+    for k, v in report.get("tokens", {}).items():
+        if not v:
+            failures.append(f"design token {k} is not defined on the built page")
     for route, r in report.get("hash_routes", {}).items():
         if r["got"] != [r["want"]]:
             failures.append(f"route {route} opened {r['got']}, expected {r['want']}")

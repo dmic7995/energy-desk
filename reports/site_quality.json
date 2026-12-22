@@ -1,10 +1,10 @@
 {
-  "home_transfer_bytes": 641263,
-  "home_transfer_kb": 626.2,
-  "home_requests": 19,
+  "home_transfer_bytes": 711250,
+  "home_transfer_kb": 694.6,
+  "home_requests": 23,
   "views": {
     "overview": {
-      "cls": 0.0136,
+      "cls": 0.0148,
       "long_tasks": [],
       "max_long_task_ms": 0,
       "missing_features": [],
@@ -59,10 +59,8 @@
     },
     "markets/setups#tape": {
       "cls": 0.0864,
-      "long_tasks": [
-        66
-      ],
-      "max_long_task_ms": 66,
+      "long_tasks": [],
+      "max_long_task_ms": 0,
       "missing_features": [],
       "axe": {
         "rule_count": 0,
@@ -198,8 +196,8 @@
     "violations": []
   },
   "tabula": {
-    "cls": 0.0729,
-    "max_long_task_ms": 57,
+    "cls": 0.0707,
+    "max_long_task_ms": 0,
     "axe": {
       "rule_count": 2,
       "element_count": 2,
@@ -250,6 +248,14 @@
     "overflow": false
   },
   "failures": [],
+  "offsite_requests": [],
+  "failed_requests": [],
+  "private_in_dist": [],
+  "tokens": {
+    "--data-up": "#166534",
+    "--data-down": "#A8400C",
+    "--accent": "#A11A1E"
+  },
   "hash_routes": {
     "change #eia": {
       "want": "panel-inventories",
@@ -293,6 +299,66 @@
         "panel-coverage"
       ]
     },
+    "change #overview": {
+      "want": "panel-overview",
+      "got": [
+        "panel-overview"
+      ]
+    },
+    "change #markets": {
+      "want": "panel-markets",
+      "got": [
+        "panel-markets"
+      ]
+    },
+    "change #briefs": {
+      "want": "panel-briefs",
+      "got": [
+        "panel-briefs"
+      ]
+    },
+    "change #markets/tabula": {
+      "want": "panel-markets",
+      "got": [
+        "panel-markets"
+      ]
+    },
+    "change #markets/board": {
+      "want": "panel-markets",
+      "got": [
+        "panel-markets"
+      ]
+    },
+    "change #coverage/portfolio": {
+      "want": "panel-coverage",
+      "got": [
+        "panel-coverage"
+      ]
+    },
+    "change #coverage/wire": {
+      "want": "panel-coverage",
+      "got": [
+        "panel-coverage"
+      ]
+    },
+    "change #coverage/undercovered": {
+      "want": "panel-coverage",
+      "got": [
+        "panel-coverage"
+      ]
+    },
+    "change #ops/launcher": {
+      "want": "panel-ops",
+      "got": [
+        "panel-ops"
+      ]
+    },
+    "change #ops/status": {
+      "want": "panel-ops",
+      "got": [
+        "panel-ops"
+      ]
+    },
     "load #eia": {
       "want": "panel-inventories",
       "got": [
@@ -334,10 +400,68 @@
       "got": [
         "panel-coverage"
       ]
+    },
+    "load #overview": {
+      "want": "panel-overview",
+      "got": [
+        "panel-overview"
+      ]
+    },
+    "load #markets": {
+      "want": "panel-markets",
+      "got": [
+        "panel-markets"
+      ]
+    },
+    "load #briefs": {
+      "want": "panel-briefs",
+      "got": [
+        "panel-briefs"
+      ]
+    },
+    "load #markets/tabula": {
+      "want": "panel-markets",
+      "got": [
+        "panel-markets"
+      ]
+    },
+    "load #markets/board": {
+      "want": "panel-markets",
+      "got": [
+        "panel-markets"
+      ]
+    },
+    "load #coverage/portfolio": {
+      "want": "panel-coverage",
+      "got": [
+        "panel-coverage"
+      ]
+    },
+    "load #coverage/wire": {
+      "want": "panel-coverage",
+      "got": [
+        "panel-coverage"
+      ]
+    },
+    "load #coverage/undercovered": {
+      "want": "panel-coverage",
+      "got": [
+        "panel-coverage"
+      ]
+    },
+    "load #ops/launcher": {
+      "want": "panel-ops",
+      "got": [
+        "panel-ops"
+      ]
+    },
+    "load #ops/status": {
+      "want": "panel-ops",
+      "got": [
+        "panel-ops"
+      ]
     }
   },
-  "warnings": [
-    "view:markets/setups#tape long task 66 ms (over 50, under the 100 ms ceiling: first Chart.js build of the order-flow zones, which starts with the tape (one library call))"
-  ],
+  "warnings": [],
   "passed": true
 }
