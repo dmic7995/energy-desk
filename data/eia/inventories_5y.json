@@ -1,10 +1,17 @@
 {
-  "generated_at": "2026-12-11T21:43:49Z",
-  "window_start": "2021-11-28",
-  "history_start": "2016-11-29",
-  "window_end": "2026-12-11",
+  "generated_at": "2026-12-23T03:59:07Z",
+  "window_start": "2021-12-10",
+  "history_start": "2016-12-11",
+  "window_end": "2026-12-23",
   "methodology": "Saxo/Kemp-style 5-year seasonal range/mean banding, weekly build/draw, and surplus/deficit analytics over the latest 5 years; 10 years of weekly history in each series' \"history\"",
-  "source": "U.S. Energy Information Administration (EIA) Open Data API v2",
+  "source": "U.S. Energy Information Administration (EIA) Open Data API v2; natural gas also checked against EIA's Weekly Natural Gas Storage Report (ir.eia.gov/ngs/wngsr.json)",
+  "provenance": {
+    "accessed_at": "2026-12-23T03:59:07Z",
+    "user_agent": "dmic7995-energy-desk/1.0 (+https://github.com/dmic7995/energy-desk)",
+    "api": "https://api.eia.gov/v2/",
+    "release": "https://ir.eia.gov/ngs/wngsr.json",
+    "checks": "duplicates, gaps > 8 days, 5 identical weeks, robust-z > 8 week-over-week moves, units, server row count, release cross-check (gas), never older or shorter than stored data"
+  },
   "series": {
     "crude_commercial": {
       "id": "crude_commercial",
@@ -12,20 +19,20 @@
       "route": "petroleum/stoc/wstk/data/",
       "unit": "MBBL",
       "observations_count": 262,
-      "history_count": 523,
-      "history_start": "2016-12-02",
-      "latest_period": "2026-12-04",
-      "latest_value": 424555.0,
-      "wow_delta": 2361.0,
+      "history_count": 522,
+      "history_start": "2016-12-16",
+      "latest_period": "2026-12-11",
+      "latest_value": 422481.0,
+      "wow_delta": -2074.0,
       "min_5y": 404508.0,
       "max_5y": 481180.0,
-      "avg_5y": 432518.62,
-      "percentile_5y": 43.5,
-      "seasonal_vs_avg": -3009.0,
-      "seasonal_vs_avg_pct": -0.7,
-      "seasonal_band_pct": 13.8,
-      "yoy_delta": 138.0,
-      "yoy_pct": 0.03,
+      "avg_5y": 432478.97,
+      "percentile_5y": 35.5,
+      "seasonal_vs_avg": -3085.83,
+      "seasonal_vs_avg_pct": -0.73,
+      "seasonal_band_pct": 16.7,
+      "yoy_delta": -2341.0,
+      "yoy_pct": -0.55,
       "seasonal_bands": [
         {
           "week": "W01",
@@ -405,11 +412,11 @@
         },
         {
           "week": "W48",
-          "obs_years": 6,
+          "obs_years": 5,
           "min": 413898.0,
           "max": 445031.0,
-          "median": 425439.0,
-          "mean": 427478.5
+          "median": 423375.0,
+          "mean": 426400.2
         },
         {
           "week": "W49",
@@ -421,11 +428,11 @@
         },
         {
           "week": "W50",
-          "obs_years": 5,
+          "obs_years": 6,
           "min": 418234.0,
           "max": 443682.0,
-          "median": 423571.0,
-          "mean": 426184.0
+          "median": 423026.0,
+          "mean": 425566.83
         },
         {
           "week": "W51",
@@ -446,15 +453,6 @@
       ],
       "series": [
         {
-          "period": "2021-12-03",
-          "week": "W48",
-          "value": 432870.0,
-          "seasonal_mean_5y": 427478.5,
-          "seasonal_min_5y": 413898.0,
-          "seasonal_max_5y": 445031.0,
-          "seasonal_diff_5y": 5391.5
-        },
-        {
           "period": "2021-12-10",
           "week": "W49",
           "value": 428286.0,
@@ -467,10 +465,10 @@
           "period": "2021-12-17",
           "week": "W50",
           "value": 423571.0,
-          "seasonal_mean_5y": 426184.0,
+          "seasonal_mean_5y": 425566.83,
           "seasonal_min_5y": 418234.0,
           "seasonal_max_5y": 443682.0,
-          "seasonal_diff_5y": -2613.0
+          "seasonal_diff_5y": -1995.83
         },
         {
           "period": "2021-12-24",
@@ -917,10 +915,10 @@
           "period": "2022-12-02",
           "week": "W48",
           "value": 413898.0,
-          "seasonal_mean_5y": 427478.5,
+          "seasonal_mean_5y": 426400.2,
           "seasonal_min_5y": 413898.0,
           "seasonal_max_5y": 445031.0,
-          "seasonal_diff_5y": -13580.5
+          "seasonal_diff_5y": -12502.2
         },
         {
           "period": "2022-12-09",
@@ -935,10 +933,10 @@
           "period": "2022-12-16",
           "week": "W50",
           "value": 418234.0,
-          "seasonal_mean_5y": 426184.0,
+          "seasonal_mean_5y": 425566.83,
           "seasonal_min_5y": 418234.0,
           "seasonal_max_5y": 443682.0,
-          "seasonal_diff_5y": -7950.0
+          "seasonal_diff_5y": -7332.83
         },
         {
           "period": "2022-12-23",
@@ -1385,10 +1383,10 @@
           "period": "2023-12-01",
           "week": "W48",
           "value": 445031.0,
-          "seasonal_mean_5y": 427478.5,
+          "seasonal_mean_5y": 426400.2,
           "seasonal_min_5y": 413898.0,
           "seasonal_max_5y": 445031.0,
-          "seasonal_diff_5y": 17552.5
+          "seasonal_diff_5y": 18630.8
         },
         {
           "period": "2023-12-08",
@@ -1403,10 +1401,10 @@
           "period": "2023-12-15",
           "week": "W50",
           "value": 443682.0,
-          "seasonal_mean_5y": 426184.0,
+          "seasonal_mean_5y": 425566.83,
           "seasonal_min_5y": 418234.0,
           "seasonal_max_5y": 443682.0,
-          "seasonal_diff_5y": 17498.0
+          "seasonal_diff_5y": 18115.17
         },
         {
           "period": "2023-12-22",
@@ -1853,10 +1851,10 @@
           "period": "2024-11-29",
           "week": "W48",
           "value": 423375.0,
-          "seasonal_mean_5y": 427478.5,
+          "seasonal_mean_5y": 426400.2,
           "seasonal_min_5y": 413898.0,
           "seasonal_max_5y": 445031.0,
-          "seasonal_diff_5y": -4103.5
+          "seasonal_diff_5y": -3025.2
         },
         {
           "period": "2024-12-06",
@@ -1871,10 +1869,10 @@
           "period": "2024-12-13",
           "week": "W50",
           "value": 421016.0,
-          "seasonal_mean_5y": 426184.0,
+          "seasonal_mean_5y": 425566.83,
           "seasonal_min_5y": 418234.0,
           "seasonal_max_5y": 443682.0,
-          "seasonal_diff_5y": -5168.0
+          "seasonal_diff_5y": -4550.83
         },
         {
           "period": "2024-12-20",
@@ -2321,10 +2319,10 @@
           "period": "2025-11-28",
           "week": "W48",
           "value": 427503.0,
-          "seasonal_mean_5y": 427478.5,
+          "seasonal_mean_5y": 426400.2,
           "seasonal_min_5y": 413898.0,
           "seasonal_max_5y": 445031.0,
-          "seasonal_diff_5y": 24.5
+          "seasonal_diff_5y": 1102.8
         },
         {
           "period": "2025-12-05",
@@ -2339,10 +2337,10 @@
           "period": "2025-12-12",
           "week": "W50",
           "value": 424417.0,
-          "seasonal_mean_5y": 426184.0,
+          "seasonal_mean_5y": 425566.83,
           "seasonal_min_5y": 418234.0,
           "seasonal_max_5y": 443682.0,
-          "seasonal_diff_5y": -1767.0
+          "seasonal_diff_5y": -1149.83
         },
         {
           "period": "2025-12-19",
@@ -2789,10 +2787,10 @@
           "period": "2026-11-27",
           "week": "W48",
           "value": 422194.0,
-          "seasonal_mean_5y": 427478.5,
+          "seasonal_mean_5y": 426400.2,
           "seasonal_min_5y": 413898.0,
           "seasonal_max_5y": 445031.0,
-          "seasonal_diff_5y": -5284.5
+          "seasonal_diff_5y": -4206.2
         },
         {
           "period": "2026-12-04",
@@ -2802,17 +2800,18 @@
           "seasonal_min_5y": 421950.0,
           "seasonal_max_5y": 440773.0,
           "seasonal_diff_5y": -3009.0
+        },
+        {
+          "period": "2026-12-11",
+          "week": "W50",
+          "value": 422481.0,
+          "seasonal_mean_5y": 425566.83,
+          "seasonal_min_5y": 418234.0,
+          "seasonal_max_5y": 443682.0,
+          "seasonal_diff_5y": -3085.83
         }
       ],
       "history": [
-        {
-          "period": "2016-12-02",
-          "value": 485756.0
-        },
-        {
-          "period": "2016-12-09",
-          "value": 483193.0
-        },
         {
           "period": "2016-12-16",
           "value": 485449.0
@@ -4896,8 +4895,35 @@
         {
           "period": "2026-12-04",
           "value": 424555.0
+        },
+        {
+          "period": "2026-12-11",
+          "value": 422481.0
         }
-      ]
+      ],
+      "source": "eia_api",
+      "provenance": {
+        "source": "eia_api",
+        "url": "https://api.eia.gov/v2/petroleum/stoc/wstk/data/",
+        "series_id": "WCESTUS1",
+        "server_total": 522,
+        "retrieved": 522,
+        "frequency": "weekly (week ending Friday)",
+        "seasonal_adjustment": "not seasonally adjusted",
+        "vintage": "latest published (EIA revises past weeks in place)"
+      },
+      "quality": {
+        "rows": 522,
+        "duplicates": [],
+        "gaps": [],
+        "stale_runs": [],
+        "outliers": [],
+        "unit": "MBBL",
+        "unit_ok": true,
+        "issues": [],
+        "status": "ok"
+      },
+      "cross_check": null
     },
     "crude_spr": {
       "id": "crude_spr",
@@ -4905,20 +4931,20 @@
       "route": "petroleum/stoc/wstk/data/",
       "unit": "MBBL",
       "observations_count": 262,
-      "history_count": 523,
-      "history_start": "2016-12-02",
-      "latest_period": "2026-12-04",
-      "latest_value": 267072.0,
-      "wow_delta": -3386.0,
-      "min_5y": 267072.0,
-      "max_5y": 600867.0,
-      "avg_5y": 397813.4,
+      "history_count": 522,
+      "history_start": "2016-12-16",
+      "latest_period": "2026-12-11",
+      "latest_value": 263108.0,
+      "wow_delta": -3964.0,
+      "min_5y": 263108.0,
+      "max_5y": 598917.0,
+      "avg_5y": 396524.24,
       "percentile_5y": 0.4,
-      "seasonal_vs_avg": -133698.67,
-      "seasonal_vs_avg_pct": -33.36,
+      "seasonal_vs_avg": -136204.33,
+      "seasonal_vs_avg_pct": -34.11,
       "seasonal_band_pct": 0.0,
-      "yoy_delta": -145099.0,
-      "yoy_pct": -35.2,
+      "yoy_delta": -149863.0,
+      "yoy_pct": -36.29,
       "seasonal_bands": [
         {
           "week": "W01",
@@ -5298,11 +5324,11 @@
         },
         {
           "week": "W48",
-          "obs_years": 6,
+          "obs_years": 5,
           "min": 270458.0,
-          "max": 600867.0,
-          "median": 389413.0,
-          "mean": 402290.33
+          "max": 411674.0,
+          "median": 387019.0,
+          "mean": 362575.0
         },
         {
           "week": "W49",
@@ -5314,11 +5340,11 @@
         },
         {
           "week": "W50",
-          "obs_years": 5,
-          "min": 352540.0,
+          "obs_years": 6,
+          "min": 263108.0,
           "max": 596381.0,
-          "median": 393050.0,
-          "mean": 426553.2
+          "median": 385837.0,
+          "mean": 399312.33
         },
         {
           "week": "W51",
@@ -5339,15 +5365,6 @@
       ],
       "series": [
         {
-          "period": "2021-12-03",
-          "week": "W48",
-          "value": 600867.0,
-          "seasonal_mean_5y": 402290.33,
-          "seasonal_min_5y": 270458.0,
-          "seasonal_max_5y": 600867.0,
-          "seasonal_diff_5y": 198576.67
-        },
-        {
           "period": "2021-12-10",
           "week": "W49",
           "value": 598917.0,
@@ -5360,10 +5377,10 @@
           "period": "2021-12-17",
           "week": "W50",
           "value": 596381.0,
-          "seasonal_mean_5y": 426553.2,
-          "seasonal_min_5y": 352540.0,
+          "seasonal_mean_5y": 399312.33,
+          "seasonal_min_5y": 263108.0,
           "seasonal_max_5y": 596381.0,
-          "seasonal_diff_5y": 169827.8
+          "seasonal_diff_5y": 197068.67
         },
         {
           "period": "2021-12-24",
@@ -5810,10 +5827,10 @@
           "period": "2022-12-02",
           "week": "W48",
           "value": 387019.0,
-          "seasonal_mean_5y": 402290.33,
+          "seasonal_mean_5y": 362575.0,
           "seasonal_min_5y": 270458.0,
-          "seasonal_max_5y": 600867.0,
-          "seasonal_diff_5y": -15271.33
+          "seasonal_max_5y": 411674.0,
+          "seasonal_diff_5y": 24444.0
         },
         {
           "period": "2022-12-09",
@@ -5828,10 +5845,10 @@
           "period": "2022-12-16",
           "week": "W50",
           "value": 378624.0,
-          "seasonal_mean_5y": 426553.2,
-          "seasonal_min_5y": 352540.0,
+          "seasonal_mean_5y": 399312.33,
+          "seasonal_min_5y": 263108.0,
           "seasonal_max_5y": 596381.0,
-          "seasonal_diff_5y": -47929.2
+          "seasonal_diff_5y": -20688.33
         },
         {
           "period": "2022-12-23",
@@ -6278,10 +6295,10 @@
           "period": "2023-12-01",
           "week": "W48",
           "value": 351917.0,
-          "seasonal_mean_5y": 402290.33,
+          "seasonal_mean_5y": 362575.0,
           "seasonal_min_5y": 270458.0,
-          "seasonal_max_5y": 600867.0,
-          "seasonal_diff_5y": -50373.33
+          "seasonal_max_5y": 411674.0,
+          "seasonal_diff_5y": -10658.0
         },
         {
           "period": "2023-12-08",
@@ -6296,10 +6313,10 @@
           "period": "2023-12-15",
           "week": "W50",
           "value": 352540.0,
-          "seasonal_mean_5y": 426553.2,
-          "seasonal_min_5y": 352540.0,
+          "seasonal_mean_5y": 399312.33,
+          "seasonal_min_5y": 263108.0,
           "seasonal_max_5y": 596381.0,
-          "seasonal_diff_5y": -74013.2
+          "seasonal_diff_5y": -46772.33
         },
         {
           "period": "2023-12-22",
@@ -6746,10 +6763,10 @@
           "period": "2024-11-29",
           "week": "W48",
           "value": 391807.0,
-          "seasonal_mean_5y": 402290.33,
+          "seasonal_mean_5y": 362575.0,
           "seasonal_min_5y": 270458.0,
-          "seasonal_max_5y": 600867.0,
-          "seasonal_diff_5y": -10483.33
+          "seasonal_max_5y": 411674.0,
+          "seasonal_diff_5y": 29232.0
         },
         {
           "period": "2024-12-06",
@@ -6764,10 +6781,10 @@
           "period": "2024-12-13",
           "week": "W50",
           "value": 393050.0,
-          "seasonal_mean_5y": 426553.2,
-          "seasonal_min_5y": 352540.0,
+          "seasonal_mean_5y": 399312.33,
+          "seasonal_min_5y": 263108.0,
           "seasonal_max_5y": 596381.0,
-          "seasonal_diff_5y": -33503.2
+          "seasonal_diff_5y": -6262.33
         },
         {
           "period": "2024-12-20",
@@ -7214,10 +7231,10 @@
           "period": "2025-11-28",
           "week": "W48",
           "value": 411674.0,
-          "seasonal_mean_5y": 402290.33,
+          "seasonal_mean_5y": 362575.0,
           "seasonal_min_5y": 270458.0,
-          "seasonal_max_5y": 600867.0,
-          "seasonal_diff_5y": 9383.67
+          "seasonal_max_5y": 411674.0,
+          "seasonal_diff_5y": 49099.0
         },
         {
           "period": "2025-12-05",
@@ -7232,10 +7249,10 @@
           "period": "2025-12-12",
           "week": "W50",
           "value": 412171.0,
-          "seasonal_mean_5y": 426553.2,
-          "seasonal_min_5y": 352540.0,
+          "seasonal_mean_5y": 399312.33,
+          "seasonal_min_5y": 263108.0,
           "seasonal_max_5y": 596381.0,
-          "seasonal_diff_5y": -14382.2
+          "seasonal_diff_5y": 12858.67
         },
         {
           "period": "2025-12-19",
@@ -7682,10 +7699,10 @@
           "period": "2026-11-27",
           "week": "W48",
           "value": 270458.0,
-          "seasonal_mean_5y": 402290.33,
+          "seasonal_mean_5y": 362575.0,
           "seasonal_min_5y": 270458.0,
-          "seasonal_max_5y": 600867.0,
-          "seasonal_diff_5y": -131832.33
+          "seasonal_max_5y": 411674.0,
+          "seasonal_diff_5y": -92117.0
         },
         {
           "period": "2026-12-04",
@@ -7695,17 +7712,18 @@
           "seasonal_min_5y": 267072.0,
           "seasonal_max_5y": 598917.0,
           "seasonal_diff_5y": -133698.67
+        },
+        {
+          "period": "2026-12-11",
+          "week": "W50",
+          "value": 263108.0,
+          "seasonal_mean_5y": 399312.33,
+          "seasonal_min_5y": 263108.0,
+          "seasonal_max_5y": 596381.0,
+          "seasonal_diff_5y": -136204.33
         }
       ],
       "history": [
-        {
-          "period": "2016-12-02",
-          "value": 695084.0
-        },
-        {
-          "period": "2016-12-09",
-          "value": 695084.0
-        },
         {
           "period": "2016-12-16",
           "value": 695083.0
@@ -9789,8 +9807,141 @@
         {
           "period": "2026-12-04",
           "value": 267072.0
+        },
+        {
+          "period": "2026-12-11",
+          "value": 263108.0
         }
-      ]
+      ],
+      "source": "eia_api",
+      "provenance": {
+        "source": "eia_api",
+        "url": "https://api.eia.gov/v2/petroleum/stoc/wstk/data/",
+        "series_id": "WCSSTUS1",
+        "server_total": 522,
+        "retrieved": 522,
+        "frequency": "weekly (week ending Friday)",
+        "seasonal_adjustment": "not seasonally adjusted",
+        "vintage": "latest published (EIA revises past weeks in place)"
+      },
+      "quality": {
+        "rows": 522,
+        "duplicates": [],
+        "gaps": [],
+        "stale_runs": [
+          "2018-12-21",
+          "2019-03-01",
+          "2019-05-17",
+          "2019-12-13",
+          "2020-12-18",
+          "2021-02-12",
+          "2021-07-02",
+          "2023-01-13",
+          "2023-10-06"
+        ],
+        "outliers": [
+          {
+            "week": "2022-05-06",
+            "change": -6991.0,
+            "robust_z": 8.7
+          },
+          {
+            "week": "2022-06-03",
+            "change": -7269.0,
+            "robust_z": 9.1
+          },
+          {
+            "week": "2022-06-10",
+            "change": -7711.0,
+            "robust_z": 9.6
+          },
+          {
+            "week": "2022-06-17",
+            "change": -6794.0,
+            "robust_z": 8.5
+          },
+          {
+            "week": "2022-06-24",
+            "change": -6950.0,
+            "robust_z": 8.7
+          },
+          {
+            "week": "2022-07-08",
+            "change": -6881.0,
+            "robust_z": 8.6
+          },
+          {
+            "week": "2022-08-19",
+            "change": -8091.0,
+            "robust_z": 10.1
+          },
+          {
+            "week": "2022-09-02",
+            "change": -7527.0,
+            "robust_z": 9.4
+          },
+          {
+            "week": "2022-09-09",
+            "change": -8414.0,
+            "robust_z": 10.5
+          },
+          {
+            "week": "2022-09-16",
+            "change": -6899.0,
+            "robust_z": 8.6
+          },
+          {
+            "week": "2022-10-07",
+            "change": -7690.0,
+            "robust_z": 9.6
+          },
+          {
+            "week": "2026-04-24",
+            "change": -7121.0,
+            "robust_z": 8.9
+          },
+          {
+            "week": "2026-05-08",
+            "change": -8605.0,
+            "robust_z": 10.8
+          },
+          {
+            "week": "2026-05-15",
+            "change": -9920.0,
+            "robust_z": 12.4
+          },
+          {
+            "week": "2026-05-22",
+            "change": -9063.0,
+            "robust_z": 11.3
+          },
+          {
+            "week": "2026-05-29",
+            "change": -7993.0,
+            "robust_z": 10.0
+          },
+          {
+            "week": "2026-06-05",
+            "change": -7927.0,
+            "robust_z": 9.9
+          },
+          {
+            "week": "2026-06-12",
+            "change": -8941.0,
+            "robust_z": 11.2
+          },
+          {
+            "week": "2026-06-19",
+            "change": -9060.0,
+            "robust_z": 11.3
+          }
+        ],
+        "unit": "MBBL",
+        "unit_ok": true,
+        "issues": [],
+        "status": "warn"
+      },
+      "cross_check": null
     },
     "gasoline_total": {
       "id": "gasoline_total",
@@ -9798,20 +9949,20 @@
       "route": "petroleum/stoc/wstk/data/",
       "unit": "MBBL",
       "observations_count": 262,
-      "history_count": 523,
-      "history_start": "2016-12-02",
-      "latest_period": "2026-12-04",
-      "latest_value": 223235.0,
-      "wow_delta": 4415.0,
+      "history_count": 522,
+      "history_start": "2016-12-16",
+      "latest_period": "2026-12-11",
+      "latest_value": 226344.0,
+      "wow_delta": 3109.0,
       "min_5y": 204362.0,
       "max_5y": 259058.0,
-      "avg_5y": 225715.55,
-      "percentile_5y": 49.2,
-      "seasonal_vs_avg": 1581.0,
-      "seasonal_vs_avg_pct": 0.71,
-      "seasonal_band_pct": 85.7,
-      "yoy_delta": -2392.0,
-      "yoy_pct": -1.06,
+      "avg_5y": 225742.42,
+      "percentile_5y": 58.8,
+      "seasonal_vs_avg": 1183.67,
+      "seasonal_vs_avg_pct": 0.53,
+      "seasonal_band_pct": 91.9,
+      "yoy_delta": -2145.0,
+      "yoy_pct": -0.94,
       "seasonal_bands": [
         {
           "week": "W01",
@@ -10191,11 +10342,11 @@
         },
         {
           "week": "W48",
-          "obs_years": 6,
+          "obs_years": 5,
           "min": 214422.0,
           "max": 223604.0,
-          "median": 218953.5,
-          "mean": 218306.67
+          "median": 218820.0,
+          "mean": 218107.2
         },
         {
           "week": "W49",
@@ -10207,11 +10358,11 @@
         },
         {
           "week": "W50",
-          "obs_years": 5,
+          "obs_years": 6,
           "min": 222037.0,
           "max": 226723.0,
-          "median": 225627.0,
-          "mean": 224923.6
+          "median": 225870.0,
+          "mean": 225160.33
         },
         {
           "week": "W51",
@@ -10232,15 +10383,6 @@
       ],
       "series": [
         {
-          "period": "2021-12-03",
-          "week": "W48",
-          "value": 219304.0,
-          "seasonal_mean_5y": 218306.67,
-          "seasonal_min_5y": 214422.0,
-          "seasonal_max_5y": 223604.0,
-          "seasonal_diff_5y": 997.33
-        },
-        {
           "period": "2021-12-10",
           "week": "W49",
           "value": 218585.0,
@@ -10253,10 +10395,10 @@
           "period": "2021-12-17",
           "week": "W50",
           "value": 224118.0,
-          "seasonal_mean_5y": 224923.6,
+          "seasonal_mean_5y": 225160.33,
           "seasonal_min_5y": 222037.0,
           "seasonal_max_5y": 226723.0,
-          "seasonal_diff_5y": -805.6
+          "seasonal_diff_5y": -1042.33
         },
         {
           "period": "2021-12-24",
@@ -10703,10 +10845,10 @@
           "period": "2022-12-02",
           "week": "W48",
           "value": 219087.0,
-          "seasonal_mean_5y": 218306.67,
+          "seasonal_mean_5y": 218107.2,
           "seasonal_min_5y": 214422.0,
           "seasonal_max_5y": 223604.0,
-          "seasonal_diff_5y": 780.33
+          "seasonal_diff_5y": 979.8
         },
         {
           "period": "2022-12-09",
@@ -10721,10 +10863,10 @@
           "period": "2022-12-16",
           "week": "W50",
           "value": 226113.0,
-          "seasonal_mean_5y": 224923.6,
+          "seasonal_mean_5y": 225160.33,
           "seasonal_min_5y": 222037.0,
           "seasonal_max_5y": 226723.0,
-          "seasonal_diff_5y": 1189.4
+          "seasonal_diff_5y": 952.67
         },
         {
           "period": "2022-12-23",
@@ -11171,10 +11313,10 @@
           "period": "2023-12-01",
           "week": "W48",
           "value": 223604.0,
-          "seasonal_mean_5y": 218306.67,
+          "seasonal_mean_5y": 218107.2,
           "seasonal_min_5y": 214422.0,
           "seasonal_max_5y": 223604.0,
-          "seasonal_diff_5y": 5297.33
+          "seasonal_diff_5y": 5496.8
         },
         {
           "period": "2023-12-08",
@@ -11189,10 +11331,10 @@
           "period": "2023-12-15",
           "week": "W50",
           "value": 226723.0,
-          "seasonal_mean_5y": 224923.6,
+          "seasonal_mean_5y": 225160.33,
           "seasonal_min_5y": 222037.0,
           "seasonal_max_5y": 226723.0,
-          "seasonal_diff_5y": 1799.4
+          "seasonal_diff_5y": 1562.67
         },
         {
           "period": "2023-12-22",
@@ -11639,10 +11781,10 @@
           "period": "2024-11-29",
           "week": "W48",
           "value": 214603.0,
-          "seasonal_mean_5y": 218306.67,
+          "seasonal_mean_5y": 218107.2,
           "seasonal_min_5y": 214422.0,
           "seasonal_max_5y": 223604.0,
-          "seasonal_diff_5y": -3703.67
+          "seasonal_diff_5y": -3504.2
         },
         {
           "period": "2024-12-06",
@@ -11657,10 +11799,10 @@
           "period": "2024-12-13",
           "week": "W50",
           "value": 222037.0,
-          "seasonal_mean_5y": 224923.6,
+          "seasonal_mean_5y": 225160.33,
           "seasonal_min_5y": 222037.0,
           "seasonal_max_5y": 226723.0,
-          "seasonal_diff_5y": -2886.6
+          "seasonal_diff_5y": -3123.33
         },
         {
           "period": "2024-12-20",
@@ -12107,10 +12249,10 @@
           "period": "2025-11-28",
           "week": "W48",
           "value": 214422.0,
-          "seasonal_mean_5y": 218306.67,
+          "seasonal_mean_5y": 218107.2,
           "seasonal_min_5y": 214422.0,
           "seasonal_max_5y": 223604.0,
-          "seasonal_diff_5y": -3884.67
+          "seasonal_diff_5y": -3685.2
         },
         {
           "period": "2025-12-05",
@@ -12125,10 +12267,10 @@
           "period": "2025-12-12",
           "week": "W50",
           "value": 225627.0,
-          "seasonal_mean_5y": 224923.6,
+          "seasonal_mean_5y": 225160.33,
           "seasonal_min_5y": 222037.0,
           "seasonal_max_5y": 226723.0,
-          "seasonal_diff_5y": 703.4
+          "seasonal_diff_5y": 466.67
         },
         {
           "period": "2025-12-19",
@@ -12575,10 +12717,10 @@
           "period": "2026-11-27",
           "week": "W48",
           "value": 218820.0,
-          "seasonal_mean_5y": 218306.67,
+          "seasonal_mean_5y": 218107.2,
           "seasonal_min_5y": 214422.0,
           "seasonal_max_5y": 223604.0,
-          "seasonal_diff_5y": 513.33
+          "seasonal_diff_5y": 712.8
         },
         {
           "period": "2026-12-04",
@@ -12588,17 +12730,18 @@
           "seasonal_min_5y": 218585.0,
           "seasonal_max_5y": 224013.0,
           "seasonal_diff_5y": 1581.0
+        },
+        {
+          "period": "2026-12-11",
+          "week": "W50",
+          "value": 226344.0,
+          "seasonal_mean_5y": 225160.33,
+          "seasonal_min_5y": 222037.0,
+          "seasonal_max_5y": 226723.0,
+          "seasonal_diff_5y": 1183.67
         }
       ],
       "history": [
-        {
-          "period": "2016-12-02",
-          "value": 229548.0
-        },
-        {
-          "period": "2016-12-09",
-          "value": 230045.0
-        },
         {
           "period": "2016-12-16",
           "value": 228736.0
@@ -14682,8 +14825,35 @@
         {
           "period": "2026-12-04",
           "value": 223235.0
+        },
+        {
+          "period": "2026-12-11",
+          "value": 226344.0
         }
-      ]
+      ],
+      "source": "eia_api",
+      "provenance": {
+        "source": "eia_api",
+        "url": "https://api.eia.gov/v2/petroleum/stoc/wstk/data/",
+        "series_id": "WGTSTUS1",
+        "server_total": 522,
+        "retrieved": 522,
+        "frequency": "weekly (week ending Friday)",
+        "seasonal_adjustment": "not seasonally adjusted",
+        "vintage": "latest published (EIA revises past weeks in place)"
+      },
+      "quality": {
+        "rows": 522,
+        "duplicates": [],
+        "gaps": [],
+        "stale_runs": [],
+        "outliers": [],
+        "unit": "MBBL",
+        "unit_ok": true,
+        "issues": [],
+        "status": "ok"
+      },
+      "cross_check": null
     },
     "distillate_total": {
       "id": "distillate_total",
@@ -14691,20 +14861,20 @@
       "route": "petroleum/stoc/wstk/data/",
       "unit": "MBBL",
       "observations_count": 262,
-      "history_count": 523,
-      "history_start": "2016-12-02",
-      "latest_period": "2026-12-04",
-      "latest_value": 112703.0,
-      "wow_delta": 5894.0,
+      "history_count": 522,
+      "history_start": "2016-12-16",
+      "latest_period": "2026-12-11",
+      "latest_value": 113340.0,
+      "wow_delta": 637.0,
       "min_5y": 99259.0,
       "max_5y": 134753.0,
-      "avg_5y": 115101.75,
-      "percentile_5y": 39.3,
-      "seasonal_vs_avg": -5346.0,
-      "seasonal_vs_avg_pct": -4.53,
+      "avg_5y": 115051.1,
+      "percentile_5y": 40.8,
+      "seasonal_vs_avg": -4843.67,
+      "seasonal_vs_avg_pct": -4.1,
       "seasonal_band_pct": 0.0,
-      "yoy_delta": -5797.0,
-      "yoy_pct": -4.89,
+      "yoy_delta": -5362.0,
+      "yoy_pct": -4.52,
       "seasonal_bands": [
         {
           "week": "W01",
@@ -15084,11 +15254,11 @@
         },
         {
           "week": "W48",
-          "obs_years": 6,
+          "obs_years": 5,
           "min": 106809.0,
-          "max": 126610.0,
-          "median": 116193.0,
-          "mean": 116109.5
+          "max": 118807.0,
+          "median": 114286.0,
+          "mean": 114009.4
         },
         {
           "week": "W49",
@@ -15100,11 +15270,11 @@
         },
         {
           "week": "W50",
-          "obs_years": 5,
-          "min": 115024.0,
+          "obs_years": 6,
+          "min": 113340.0,
           "max": 124154.0,
-          "median": 118500.0,
-          "mean": 119152.4
+          "median": 118327.5,
+          "mean": 118183.67
         },
         {
           "week": "W51",
@@ -15125,15 +15295,6 @@
       ],
       "series": [
         {
-          "period": "2021-12-03",
-          "week": "W48",
-          "value": 126610.0,
-          "seasonal_mean_5y": 116109.5,
-          "seasonal_min_5y": 106809.0,
-          "seasonal_max_5y": 126610.0,
-          "seasonal_diff_5y": 10500.5
-        },
-        {
           "period": "2021-12-10",
           "week": "W49",
           "value": 123758.0,
@@ -15146,10 +15307,10 @@
           "period": "2021-12-17",
           "week": "W50",
           "value": 124154.0,
-          "seasonal_mean_5y": 119152.4,
-          "seasonal_min_5y": 115024.0,
+          "seasonal_mean_5y": 118183.67,
+          "seasonal_min_5y": 113340.0,
           "seasonal_max_5y": 124154.0,
-          "seasonal_diff_5y": 5001.6
+          "seasonal_diff_5y": 5970.33
         },
         {
           "period": "2021-12-24",
@@ -15596,10 +15757,10 @@
           "period": "2022-12-02",
           "week": "W48",
           "value": 118807.0,
-          "seasonal_mean_5y": 116109.5,
+          "seasonal_mean_5y": 114009.4,
           "seasonal_min_5y": 106809.0,
-          "seasonal_max_5y": 126610.0,
-          "seasonal_diff_5y": 2697.5
+          "seasonal_max_5y": 118807.0,
+          "seasonal_diff_5y": 4797.6
         },
         {
           "period": "2022-12-09",
@@ -15614,10 +15775,10 @@
           "period": "2022-12-16",
           "week": "W50",
           "value": 119929.0,
-          "seasonal_mean_5y": 119152.4,
-          "seasonal_min_5y": 115024.0,
+          "seasonal_mean_5y": 118183.67,
+          "seasonal_min_5y": 113340.0,
           "seasonal_max_5y": 124154.0,
-          "seasonal_diff_5y": 776.6
+          "seasonal_diff_5y": 1745.33
         },
         {
           "period": "2022-12-23",
@@ -16064,10 +16225,10 @@
           "period": "2023-12-01",
           "week": "W48",
           "value": 112045.0,
-          "seasonal_mean_5y": 116109.5,
+          "seasonal_mean_5y": 114009.4,
           "seasonal_min_5y": 106809.0,
-          "seasonal_max_5y": 126610.0,
-          "seasonal_diff_5y": -4064.5
+          "seasonal_max_5y": 118807.0,
+          "seasonal_diff_5y": -1964.4
         },
         {
           "period": "2023-12-08",
@@ -16082,10 +16243,10 @@
           "period": "2023-12-15",
           "week": "W50",
           "value": 115024.0,
-          "seasonal_mean_5y": 119152.4,
-          "seasonal_min_5y": 115024.0,
+          "seasonal_mean_5y": 118183.67,
+          "seasonal_min_5y": 113340.0,
           "seasonal_max_5y": 124154.0,
-          "seasonal_diff_5y": -4128.4
+          "seasonal_diff_5y": -3159.67
         },
         {
           "period": "2023-12-22",
@@ -16532,10 +16693,10 @@
           "period": "2024-11-29",
           "week": "W48",
           "value": 118100.0,
-          "seasonal_mean_5y": 116109.5,
+          "seasonal_mean_5y": 114009.4,
           "seasonal_min_5y": 106809.0,
-          "seasonal_max_5y": 126610.0,
-          "seasonal_diff_5y": 1990.5
+          "seasonal_max_5y": 118807.0,
+          "seasonal_diff_5y": 4090.6
         },
         {
           "period": "2024-12-06",
@@ -16550,10 +16711,10 @@
           "period": "2024-12-13",
           "week": "W50",
           "value": 118155.0,
-          "seasonal_mean_5y": 119152.4,
-          "seasonal_min_5y": 115024.0,
+          "seasonal_mean_5y": 118183.67,
+          "seasonal_min_5y": 113340.0,
           "seasonal_max_5y": 124154.0,
-          "seasonal_diff_5y": -997.4
+          "seasonal_diff_5y": -28.67
         },
         {
           "period": "2024-12-20",
@@ -17000,10 +17161,10 @@
           "period": "2025-11-28",
           "week": "W48",
           "value": 114286.0,
-          "seasonal_mean_5y": 116109.5,
+          "seasonal_mean_5y": 114009.4,
           "seasonal_min_5y": 106809.0,
-          "seasonal_max_5y": 126610.0,
-          "seasonal_diff_5y": -1823.5
+          "seasonal_max_5y": 118807.0,
+          "seasonal_diff_5y": 276.6
         },
         {
           "period": "2025-12-05",
@@ -17018,10 +17179,10 @@
           "period": "2025-12-12",
           "week": "W50",
           "value": 118500.0,
-          "seasonal_mean_5y": 119152.4,
-          "seasonal_min_5y": 115024.0,
+          "seasonal_mean_5y": 118183.67,
+          "seasonal_min_5y": 113340.0,
           "seasonal_max_5y": 124154.0,
-          "seasonal_diff_5y": -652.4
+          "seasonal_diff_5y": 316.33
         },
         {
           "period": "2025-12-19",
@@ -17468,10 +17629,10 @@
           "period": "2026-11-27",
           "week": "W48",
           "value": 106809.0,
-          "seasonal_mean_5y": 116109.5,
+          "seasonal_mean_5y": 114009.4,
           "seasonal_min_5y": 106809.0,
-          "seasonal_max_5y": 126610.0,
-          "seasonal_diff_5y": -9300.5
+          "seasonal_max_5y": 118807.0,
+          "seasonal_diff_5y": -7200.4
         },
         {
           "period": "2026-12-04",
@@ -17481,17 +17642,18 @@
           "seasonal_min_5y": 112703.0,
           "seasonal_max_5y": 123758.0,
           "seasonal_diff_5y": -5346.0
+        },
+        {
+          "period": "2026-12-11",
+          "week": "W50",
+          "value": 113340.0,
+          "seasonal_mean_5y": 118183.67,
+          "seasonal_min_5y": 113340.0,
+          "seasonal_max_5y": 124154.0,
+          "seasonal_diff_5y": -4843.67
         }
       ],
       "history": [
-        {
-          "period": "2016-12-02",
-          "value": 156697.0
-        },
-        {
-          "period": "2016-12-09",
-          "value": 155935.0
-        },
         {
           "period": "2016-12-16",
           "value": 153515.0
@@ -19575,8 +19737,35 @@
         {
           "period": "2026-12-04",
           "value": 112703.0
+        },
+        {
+          "period": "2026-12-11",
+          "value": 113340.0
         }
-      ]
+      ],
+      "source": "eia_api",
+      "provenance": {
+        "source": "eia_api",
+        "url": "https://api.eia.gov/v2/petroleum/stoc/wstk/data/",
+        "series_id": "WDISTUS1",
+        "server_total": 522,
+        "retrieved": 522,
+        "frequency": "weekly (week ending Friday)",
+        "seasonal_adjustment": "not seasonally adjusted",
+        "vintage": "latest published (EIA revises past weeks in place)"
+      },
+      "quality": {
+        "rows": 522,
+        "duplicates": [],
+        "gaps": [],
+        "stale_runs": [],
+        "outliers": [],
+        "unit": "MBBL",
+        "unit_ok": true,
+        "issues": [],
+        "status": "ok"
+      },
+      "cross_check": null
     },
     "natural_gas_working": {
       "id": "natural_gas_working",
@@ -19584,20 +19773,20 @@
       "route": "natural-gas/stor/wkly/data/",
       "unit": "BCF",
       "observations_count": 262,
-      "history_count": 523,
-      "history_start": "2016-12-02",
-      "latest_period": "2026-12-04",
-      "latest_value": 3811.0,
-      "wow_delta": -23.0,
+      "history_count": 522,
+      "history_start": "2016-12-16",
+      "latest_period": "2026-12-11",
+      "latest_value": 3756.0,
+      "wow_delta": -55.0,
       "min_5y": 1382.0,
       "max_5y": 3972.0,
-      "avg_5y": 2844.16,
-      "percentile_5y": 92.7,
-      "seasonal_vs_avg": 180.0,
-      "seasonal_vs_avg_pct": 4.96,
+      "avg_5y": 2845.12,
+      "percentile_5y": 90.5,
+      "seasonal_vs_avg": 220.83,
+      "seasonal_vs_avg_pct": 6.25,
       "seasonal_band_pct": 100.0,
-      "yoy_delta": 242.0,
-      "yoy_pct": 6.78,
+      "yoy_delta": 355.0,
+      "yoy_pct": 10.44,
       "seasonal_bands": [
         {
           "week": "W01",
@@ -19977,11 +20166,11 @@
         },
         {
           "week": "W48",
-          "obs_years": 6,
+          "obs_years": 5,
           "min": 3462.0,
           "max": 3937.0,
-          "median": 3776.5,
-          "mean": 3728.33
+          "median": 3834.0,
+          "mean": 3773.0
         },
         {
           "week": "W49",
@@ -19993,11 +20182,11 @@
         },
         {
           "week": "W50",
-          "obs_years": 5,
+          "obs_years": 6,
           "min": 3325.0,
-          "max": 3622.0,
-          "median": 3569.0,
-          "mean": 3491.0
+          "max": 3756.0,
+          "median": 3573.0,
+          "mean": 3535.17
         },
         {
           "week": "W51",
@@ -20018,15 +20207,6 @@
       ],
       "series": [
         {
-          "period": "2021-12-03",
-          "week": "W48",
-          "value": 3505.0,
-          "seasonal_mean_5y": 3728.33,
-          "seasonal_min_5y": 3462.0,
-          "seasonal_max_5y": 3937.0,
-          "seasonal_diff_5y": -223.33
-        },
-        {
           "period": "2021-12-10",
           "week": "W49",
           "value": 3417.0,
@@ -20039,10 +20219,10 @@
           "period": "2021-12-17",
           "week": "W50",
           "value": 3362.0,
-          "seasonal_mean_5y": 3491.0,
+          "seasonal_mean_5y": 3535.17,
           "seasonal_min_5y": 3325.0,
-          "seasonal_max_5y": 3622.0,
-          "seasonal_diff_5y": -129.0
+          "seasonal_max_5y": 3756.0,
+          "seasonal_diff_5y": -173.17
         },
         {
           "period": "2021-12-24",
@@ -20489,10 +20669,10 @@
           "period": "2022-12-02",
           "week": "W48",
           "value": 3462.0,
-          "seasonal_mean_5y": 3728.33,
+          "seasonal_mean_5y": 3773.0,
           "seasonal_min_5y": 3462.0,
           "seasonal_max_5y": 3937.0,
-          "seasonal_diff_5y": -266.33
+          "seasonal_diff_5y": -311.0
         },
         {
           "period": "2022-12-09",
@@ -20507,10 +20687,10 @@
           "period": "2022-12-16",
           "week": "W50",
           "value": 3325.0,
-          "seasonal_mean_5y": 3491.0,
+          "seasonal_mean_5y": 3535.17,
           "seasonal_min_5y": 3325.0,
-          "seasonal_max_5y": 3622.0,
-          "seasonal_diff_5y": -166.0
+          "seasonal_max_5y": 3756.0,
+          "seasonal_diff_5y": -210.17
         },
         {
           "period": "2022-12-23",
@@ -20957,10 +21137,10 @@
           "period": "2023-12-01",
           "week": "W48",
           "value": 3719.0,
-          "seasonal_mean_5y": 3728.33,
+          "seasonal_mean_5y": 3773.0,
           "seasonal_min_5y": 3462.0,
           "seasonal_max_5y": 3937.0,
-          "seasonal_diff_5y": -9.33
+          "seasonal_diff_5y": -54.0
         },
         {
           "period": "2023-12-08",
@@ -20975,10 +21155,10 @@
           "period": "2023-12-15",
           "week": "W50",
           "value": 3577.0,
-          "seasonal_mean_5y": 3491.0,
+          "seasonal_mean_5y": 3535.17,
           "seasonal_min_5y": 3325.0,
-          "seasonal_max_5y": 3622.0,
-          "seasonal_diff_5y": 86.0
+          "seasonal_max_5y": 3756.0,
+          "seasonal_diff_5y": 41.83
         },
         {
           "period": "2023-12-22",
@@ -21425,10 +21605,10 @@
           "period": "2024-11-29",
           "week": "W48",
           "value": 3937.0,
-          "seasonal_mean_5y": 3728.33,
+          "seasonal_mean_5y": 3773.0,
           "seasonal_min_5y": 3462.0,
           "seasonal_max_5y": 3937.0,
-          "seasonal_diff_5y": 208.67
+          "seasonal_diff_5y": 164.0
         },
         {
           "period": "2024-12-06",
@@ -21443,10 +21623,10 @@
           "period": "2024-12-13",
           "week": "W50",
           "value": 3622.0,
-          "seasonal_mean_5y": 3491.0,
+          "seasonal_mean_5y": 3535.17,
           "seasonal_min_5y": 3325.0,
-          "seasonal_max_5y": 3622.0,
-          "seasonal_diff_5y": 131.0
+          "seasonal_max_5y": 3756.0,
+          "seasonal_diff_5y": 86.83
         },
         {
           "period": "2024-12-20",
@@ -21893,10 +22073,10 @@
           "period": "2025-11-28",
           "week": "W48",
           "value": 3913.0,
-          "seasonal_mean_5y": 3728.33,
+          "seasonal_mean_5y": 3773.0,
           "seasonal_min_5y": 3462.0,
           "seasonal_max_5y": 3937.0,
-          "seasonal_diff_5y": 184.67
+          "seasonal_diff_5y": 140.0
         },
         {
           "period": "2025-12-05",
@@ -21911,10 +22091,10 @@
           "period": "2025-12-12",
           "week": "W50",
           "value": 3569.0,
-          "seasonal_mean_5y": 3491.0,
+          "seasonal_mean_5y": 3535.17,
           "seasonal_min_5y": 3325.0,
-          "seasonal_max_5y": 3622.0,
-          "seasonal_diff_5y": 78.0
+          "seasonal_max_5y": 3756.0,
+          "seasonal_diff_5y": 33.83
         },
         {
           "period": "2025-12-19",
@@ -22361,10 +22541,10 @@
           "period": "2026-11-27",
           "week": "W48",
           "value": 3834.0,
-          "seasonal_mean_5y": 3728.33,
+          "seasonal_mean_5y": 3773.0,
           "seasonal_min_5y": 3462.0,
           "seasonal_max_5y": 3937.0,
-          "seasonal_diff_5y": 105.67
+          "seasonal_diff_5y": 61.0
         },
         {
           "period": "2026-12-04",
@@ -22374,17 +22554,18 @@
           "seasonal_min_5y": 3412.0,
           "seasonal_max_5y": 3811.0,
           "seasonal_diff_5y": 180.0
+        },
+        {
+          "period": "2026-12-11",
+          "week": "W50",
+          "value": 3756.0,
+          "seasonal_mean_5y": 3535.17,
+          "seasonal_min_5y": 3325.0,
+          "seasonal_max_5y": 3756.0,
+          "seasonal_diff_5y": 220.83
         }
       ],
       "history": [
-        {
-          "period": "2016-12-02",
-          "value": 3953.0
-        },
-        {
-          "period": "2016-12-09",
-          "value": 3806.0
-        },
         {
           "period": "2016-12-16",
           "value": 3597.0
@@ -24468,8 +24649,45 @@
         {
           "period": "2026-12-04",
           "value": 3811.0
+        },
+        {
+          "period": "2026-12-11",
+          "value": 3756.0
         }
-      ]
+      ],
+      "source": "eia_api",
+      "provenance": {
+        "source": "eia_api",
+        "url": "https://api.eia.gov/v2/natural-gas/stor/wkly/data/",
+        "series_id": "NW2_EPG0_SWO_R48_BCF",
+        "server_total": 522,
+        "retrieved": 522,
+        "frequency": "weekly (week ending Friday)",
+        "seasonal_adjustment": "not seasonally adjusted",
+        "vintage": "latest published (EIA revises past weeks in place)"
+      },
+      "quality": {
+        "rows": 522,
+        "duplicates": [],
+        "gaps": [],
+        "stale_runs": [],
+        "outliers": [],
+        "unit": "BCF",
+        "unit_ok": true,
+        "issues": [],
+        "status": "ok"
+      },
+      "cross_check": {
+        "compared_weeks": [
+          "2026-12-04",
+          "2026-12-11"
+        ],
+        "added_from_release": [],
+        "mismatches": [],
+        "status": "ok",
+        "source": "https://ir.eia.gov/ngs/wngsr.json",
+        "release_date": "2026-Dec-17 00:00:00"
+      }
     }
   },
   "errors": []
