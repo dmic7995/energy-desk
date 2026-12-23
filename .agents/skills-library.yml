@@ -4,5 +4,7 @@
 repo: dmic7995/ai-skills-library
 ref: main                 # a branch, tag or commit; the run record stores the commit actually used
 min_features: [repo_hierarchy]   # needs tools/verify_repo_hierarchy.py and .agents/hierarchy.yml support
-submodules:               # vendor skill sets the brief chains use (the rest are not fetched)
+submodules:               # vendor skill sets this repo uses (the rest are not fetched)
   - vendor/ml4t-skills
+  - vendor/claude-pnge                 # eia-data, bls-data, fred-prices, bea-data, worldbank-energy, iea-open, tx-rrc, boem-offshore
+  - vendor/claude-scientific-skills    # database-lookup (large repo: fetched shallow)

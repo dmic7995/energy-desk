@@ -18,6 +18,9 @@ The scripts in `pipeline/` that fetch, check and store the desk's market and mac
 | Anomaly scan and fix | `anomaly_scan.py`, `anomaly_fix.py` | `data/briefs/anomalies/` |
 | Breve export | `export_breve.py` | `exports/breve/` |
 
+## Shared skills for source details
+This skill leads; load one of these only for the source in hand: `eia-data` (EIA API v2), `bls-data` (PPI/CPI), `fred-prices` (FRED copies of prices), `database-lookup` (any other named database, and its retrieval contract), `bea-data`, `worldbank-energy`, `iea-open`, `tx-rrc` (Texas RRC), `boem-offshore` (federal offshore). The library prints corrections found in use under each one in the packet.
+
 ## Rules
 - Every number comes from a tool result or a filing. Never fill a gap with an estimate: record it as missing, with the reason.
 - Secrets live only in GitHub Actions secrets (`SEC_USER_AGENT`, `BLS_`/`FRED_`/`EIA_` keys, `X_USER_AGENT`). Never print them or write them to git.

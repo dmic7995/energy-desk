@@ -27,7 +27,7 @@ This repo's skills are listed in `.agents/skills/manifest.yml`; agy and Gemini l
 - `sierra-acsil-flow`: Edit or test Sierra Chart ACSIL C++ studies (sierra/MetricsOutlier*.cpp) and order-flow zone logic. Do not use for Python pipeline scripts or crypto API fetchers.
 - `brief-reconciliation`: Choose and test PPI/CPI deflators (industry match, circularity) and build the PPI reconciliation workbook before a brief cites real figures. Not for prose drafting or market-data fetches.
 
-**Shared skills named for this repo:** `newsletter-review`.
+**Shared skills named for this repo:** `newsletter-review`, `eia-data`, `bls-data`, `database-lookup`, `fred-prices`, `bea-data`, `worldbank-energy`, `iea-open`, `tx-rrc`, `boem-offshore`.
 
 **Order for website and drawing work:**
 0. Resolve the 3-layer Matryoshka packet first (see `~/ai-skills-library/AGENTS.md`): `python3 ~/ai-skills-library/tools/resolve_chain.py --repo . --model gemini --task "<task>"`.
