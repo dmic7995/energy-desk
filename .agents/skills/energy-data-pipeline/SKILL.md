@@ -13,7 +13,7 @@ The scripts in `pipeline/` that fetch, check and store the desk's market and mac
 | Quotes and closes | `feeds.py`, `mercatus.py` | `data/summary.json`, `data/bars/<SYM>.csv` (daily OHLC) |
 | Stock list | `stocklist.py` | `data/stocks.json` |
 | Macro deflators (PPI, CPI) | `fincept_macro.py`, `fetch_fred.py` | `data/fincept/macro_deflators.json` |
-| EIA weekly inventories | `eia_inventories_5y.py` | `data/eia/` |
+| EIA weekly inventories (W18, direct from EIA; checks in `eia_sources.py`) | `eia_inventories_5y.py` | `data/eia/inventories_5y.json` |
 | Crypto order flow | `crypto_flow.py` | `data/flow/<COIN>_1m.csv` (7-day window) |
 | Anomaly scan and fix | `anomaly_scan.py`, `anomaly_fix.py` | `data/briefs/anomalies/` |
 | Breve export | `export_breve.py` | `exports/breve/` |
@@ -27,7 +27,11 @@ The scripts in `pipeline/` that fetch, check and store the desk's market and mac
 - Each stage writes a ready flag with `pipeline/ready_flag.py <stage> --date <session> --files ...` (CONTRACTS.md §A).
 - Workflows commit with `git pull --rebase --autostash` and push with `git -c push.negotiate=true push`.
 
+- Fetch from the source of record (EIA for inventories, BLS/FRED for price indices), not a mirror. Send a user agent with a contact URL: EIA's CDN refuses a bare custom one. Record source, URL, series ID, units, frequency, seasonal adjustment and access time with the data (`provenance`).
+- A fetch must never replace stored data with older or shorter data: keep the last good series, mark it `stale`, and log why.
+
 ## Checks
 - `python3 -m pytest -q pipeline/tests`
 - `python3 pipeline/check_history_2018.py --json /tmp/history.json` (the history floor, CONTRACTS.md §E.1)
 - Bars: a symbol with no `data/bars/` file is listed as missing, never fabricated (`pipeline/quants/run_quants.py` does this).
+- Weekly series: `pipeline/eia_sources.py` checks duplicates, gaps over 8 days, five identical weeks, outlier moves, units and the server's row count; `python3 pipeline/eia_sources.py --probe` shows which sources answer.
