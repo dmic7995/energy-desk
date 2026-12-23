@@ -4,9 +4,14 @@ name: W18 EIA Inventories
 # Holiday weeks shift the releases by a day, so it also runs Thursday and Friday; a run that
 # finds nothing new commits nothing. The site rebuilds after this workflow completes (W10).
 on:
+  workflow_dispatch:
+    inputs:
+      probe:
+        description: "Only report which sources answer (no fetch, no commit)"
+        type: boolean
+        default: false
   schedule:
     - cron: '50 15,17 * * 3,4,5'   # 10:50 and 12:50 ET (EST); 11:50 and 13:50 in EDT
-  workflow_dispatch:
 permissions:
   contents: write
 concurrency:
@@ -23,11 +28,19 @@ jobs:
           python-version: "3.12"
       - name: Install deps
         run: pip install -r requirements.txt
+      - name: Probe sources
+        if: ${{ inputs.probe }}
+        env:
+          EIA_API_KEY: ${{ secrets.EIA_USER_AGENT || secrets.EIA_API_KEY }}
+          FRED_API_KEY: ${{ secrets.FRED_USER_AGENT }}
+        run: python pipeline/eia_sources.py --probe
       - name: Fetch 5-year inventories
+        if: ${{ !inputs.probe }}
         env:
           EIA_API_KEY: ${{ secrets.EIA_USER_AGENT || secrets.EIA_API_KEY }}
         run: python pipeline/eia_inventories_5y.py
       - name: Commit
+        if: ${{ !inputs.probe }}
         run: |
           git config user.name "energy-desk-bot"
           git config user.email "bot@users.noreply.github.com"
