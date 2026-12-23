@@ -1,0 +1,50 @@
+name: zz probe inventory sources (temporary)
+on:
+  push:
+    branches: [feat/eia-via-fred]
+    paths: [".github/workflows/zz-probe-inventory-sources.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe
+        env:
+          FRED_KEY: ${{ secrets.FRED_USER_AGENT }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse
+          key = os.environ["FRED_KEY"].strip()
+          def get(url, ua="Mozilla/5.0 (energy-desk probe)"):
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": ua}), timeout=25)
+                  return r.status, r.read()[:2000].decode("utf-8", "replace")
+              except Exception as e:
+                  body = e.read()[:200].decode("utf-8", "replace") if hasattr(e, "read") else ""
+                  return getattr(e, "code", "ERR"), (str(e) + " " + body)[:200]
+          fred = "https://api.stlouisfed.org/fred/"
+          for sid in ["WCESTUS1", "WCSSTUS1", "WGTSTUS1", "WDISTUS1", "WCRSTUS1", "NW2_EPG0_SWO_R48_BCF"]:
+              st, body = get(fred + "series?" + urllib.parse.urlencode({"series_id": sid, "api_key": key, "file_type": "json"}))
+              if st == 200:
+                  s = json.loads(body)["seriess"][0]
+                  print("FRED", sid, "OK |", s["title"], "|", s["frequency"], "|", s["units"], "|", s["observation_end"], "| updated", s["last_updated"])
+              else:
+                  print("FRED", sid, st, body.replace(key, "***")[:120])
+          for q in ["working gas underground storage lower 48 weekly", "weekly ending stocks crude oil"]:
+              st, body = get(fred + "series/search?" + urllib.parse.urlencode({"search_text": q, "api_key": key, "file_type": "json", "limit": 8}))
+              if st == 200:
+                  for s in json.loads(body + "" if body.endswith("}") else body).get("seriess", [])[:8] if body.strip().endswith("}") else []:
+                      print("SEARCH", q[:20], "|", s["id"], "|", s["title"][:80], "|", s["frequency_short"], "|", s["observation_end"])
+                  if not body.strip().endswith("}"):
+                      print("SEARCH", q[:20], "body truncated; first ids:", [x for x in body.split('"id":"')[1:6]])
+              else:
+                  print("SEARCH", q, st)
+          for url in ["https://ir.eia.gov/ngs/wngsr.json", "https://ir.eia.gov/ngs/ngs.html",
+                      "https://ir.eia.gov/wpsr/table4.csv", "https://ir.eia.gov/wpsr/wpsrsummary.pdf",
+                      "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=pet&s=wcestus1&f=w",
+                      "https://api.eia.gov/v2/"]:
+              st, body = get(url)
+              print("HOST", st, url, "|", body[:140].replace("\n", " "))
+          PY
