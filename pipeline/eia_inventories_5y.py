@@ -18,8 +18,8 @@ import os
 from pathlib import Path
 import sys
 from typing import Any, Dict, List, Optional
-from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import eia_sources as src  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 OUT_JSON = REPO_ROOT / "data" / "eia" / "inventories_5y.json"
@@ -96,41 +96,23 @@ def build_seasonal_bands(deduped: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
 
 def _fetch_series(api_key: str, spec: Dict[str, Any], start_date: str, end_date: str) -> Dict[str, Any]:
-    query: List[tuple[str, str]] = [
-        ("api_key", api_key),
-        ("frequency", spec["params"]["frequency"]),
-        ("data[0]", spec["params"]["data[0]"]),
-        ("start", start_date),
-        ("end", end_date),
-        ("sort[0][column]", "period"),
-        ("sort[0][direction]", "asc"),
-        ("length", "5000"),
-    ]
-    for k, v in spec["params"].items():
-        if k not in ("frequency", "data[0]"):
-            query.append((k, v))
-
-    url = f"https://api.eia.gov/v2/{spec['route']}?{urlencode(query)}"
-    req = Request(url, headers={"Accept": "application/json", "User-Agent": "dmic7995-energy-desk/1.0"})
-    with urlopen(req, timeout=30) as resp:
-        payload = json.loads(resp.read().decode("utf-8"))
-
-    rows_raw = ((payload.get("response") or {}).get("data")) or []
-    observations: List[Dict[str, Any]] = []
-    unit_detected: Optional[str] = None
-
-    for r in rows_raw:
-        period = str(r.get("period") or "").strip()
-        val_raw = r.get("value")
-        if not period or val_raw is None:
-            continue
-        try:
-            val = float(val_raw)
-        except (TypeError, ValueError):
-            continue
-        if not unit_detected and r.get("units"):
-            unit_detected = str(r["units"]).strip()
-        observations.append({"period": period, "value": val})
+    """Fetch one series direct from EIA, check it, and build the 5-year analytics."""
+    series_id = spec["params"]["facets[series][]"]
+    rows, unit_detected, meta = src.eia_api(api_key, spec["route"], series_id, start_date, end_date)
+    cross_check = None
+    if spec["id"] == "natural_gas_working":
+        try:  # EIA's own release file that morning: adds a week the API lacks, and checks the API
+            rel_rows, _, rel_meta = src.eia_release_gas()
+            rows, cross_check = src.merge_release(rows, rel_rows)
+            cross_check.update(source=rel_meta["url"], release_date=rel_meta.get("release_date"))
+        except Exception as exc:
+            cross_check = {"status": "release unavailable", "error": src.error_text(exc)}
+    quality = src.validate(rows, unit_detected, spec["unit_fallback"], meta.get("server_total"), meta.get("retrieved"))
+    if quality["status"] == "fail":
+        raise ValueError(f"{spec['id']}: data check failed: {'; '.join(quality['issues'])}")
+    if cross_check and cross_check.get("status") == "mismatch":
+        raise ValueError(f"{spec['id']}: API and the weekly release disagree: {cross_check['mismatches']}")
+    observations = [{"period": p, "value": v} for p, v in rows]
 
     by_period: Dict[str, float] = {}
     for obs in observations:
@@ -218,6 +200,11 @@ def _fetch_series(api_key: str, spec: Dict[str, Any], start_date: str, end_date:
         "seasonal_bands": seasonal_bands,
         "series": enriched_series,
         "history": history,
+        "source": meta["source"],
+        "provenance": {**meta, "frequency": "weekly (week ending Friday)", "seasonal_adjustment": "not seasonally adjusted",
+                       "vintage": "latest published (EIA revises past weeks in place)"},
+        "quality": quality,
+        "cross_check": cross_check,
     }
 
 
@@ -242,18 +229,20 @@ def main() -> int:
 
     for spec in EIA_SERIES:
         try:
-            series_map[spec["id"]] = _fetch_series(api_key, spec, start_str, end_str)
+            fresh = _fetch_series(api_key, spec, start_str, end_str)
+            prev = previous.get(spec["id"]) or {}
+            if prev.get("latest_period") and fresh.get("latest_period") and (
+                    fresh["latest_period"] < prev["latest_period"]
+                    or (fresh.get("history_count") or 0) < 0.95 * (prev.get("history_count") or 0)):
+                raise ValueError(f"{spec['id']}: new data is older or shorter than the stored data "
+                                 f"({fresh['latest_period']}, {fresh.get('history_count')} weeks vs "
+                                 f"{prev['latest_period']}, {prev.get('history_count')} weeks)")
+            series_map[spec["id"]] = fresh
         except Exception as exc:
-            msg = str(exc)
-            if hasattr(exc, "read"):  # HTTPError: EIA explains the refusal in the body (e.g. an invalid key)
-                try:
-                    msg += " " + exc.read().decode("utf-8", "replace")[:240]
-                except Exception:
-                    pass
-            errors.append({"id": spec["id"], "error": msg.replace(api_key, "***") if api_key else msg})
+            errors.append({"id": spec["id"], "error": src.error_text(exc, api_key)})
             prev = previous.get(spec["id"])
             if prev and prev.get("latest_period"):
-                series_map[spec["id"]] = {**prev, "stale": True, "stale_reason": "fetch failed; last good data kept"}
+                series_map[spec["id"]] = {**prev, "stale": True, "stale_reason": "fetch or check failed; last good data kept"}
                 continue
             series_map[spec["id"]] = {
                 "id": spec["id"],
@@ -285,7 +274,11 @@ def main() -> int:
         "history_start": start_str,
         "window_end": end_str,
         "methodology": "Saxo/Kemp-style 5-year seasonal range/mean banding, weekly build/draw, and surplus/deficit analytics over the latest 5 years; 10 years of weekly history in each series' \"history\"",
-        "source": "U.S. Energy Information Administration (EIA) Open Data API v2",
+        "source": "U.S. Energy Information Administration (EIA) Open Data API v2; natural gas also checked against EIA's Weekly Natural Gas Storage Report (ir.eia.gov/ngs/wngsr.json)",
+        "provenance": {"accessed_at": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"), "user_agent": src.UA["User-Agent"],
+                       "api": "https://api.eia.gov/v2/", "release": src.WNGSR,
+                       "checks": "duplicates, gaps > 8 days, 5 identical weeks, robust-z > 8 week-over-week moves, units, "
+                                 "server row count, release cross-check (gas), never older or shorter than stored data"},
         "series": series_map,
         "errors": errors,
     }

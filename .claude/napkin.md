@@ -25,6 +25,9 @@
 6. **[2026-12-21] Keep each phase's branch to that phase**
    Do instead: Put unrelated work (e.g. the PPI reconciliation and peer study) on its own branch and PR so each gets its own checks.
 
+7. **[2026-12-23] EIA's CDN returns "Access Denied" for the user agent `dmic7995-energy-desk/1.0`**
+   Do instead: Use `eia_sources.UA` (contact URL in the user agent). FRED does not carry the WPSR stock series (WCESTUS1 etc.) or weekly gas storage; `ir.eia.gov/wpsr/*` is refused from Actions, `ir.eia.gov/ngs/wngsr.json` is not.
+
 ## Git & Collaboration
 1. **[2026-12-21] Scheduled data jobs push to `main` around the clock**
    Do instead: Merge `main` into your branch and use `git pull --rebase --autostash` before pushing or requesting review; push with `git -c push.negotiate=true push`.
