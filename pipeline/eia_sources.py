@@ -135,6 +135,16 @@ def probe() -> int:
 
     attempt("eia_api WCESTUS1", lambda: (lambda r: {"n": len(r[0]), "last": r[0][-1:] , "unit": r[1]})(
         eia_api(eia_key, "petroleum/stoc/wstk/data/", "WCESTUS1", "2026-10-01", "2026-12-31")))
+    for label, hdr in (("old headers", {"Accept": "application/json", "User-Agent": "dmic7995-energy-desk/1.0"}),
+                       ("old UA, Accept */*", {"Accept": "*/*", "User-Agent": "dmic7995-energy-desk/1.0"}),
+                       ("new UA, Accept json", {"Accept": "application/json", "User-Agent": UA["User-Agent"]}),
+                       ("python default", {})):
+        def hit(hdr=hdr):
+            q = urlencode([("api_key", eia_key), ("frequency", "weekly"), ("data[0]", "value"),
+                           ("facets[series][]", "WCESTUS1"), ("start", "2026-12-01"), ("length", "5")])
+            with urlopen(Request(f"https://api.eia.gov/v2/petroleum/stoc/wstk/data/?{q}", headers=hdr), timeout=30) as r:
+                return {"status": r.status}
+        attempt(f"eia_api headers: {label}", hit)
     attempt("eia_release gas", lambda: (lambda r: {"rows": r[0], "unit": r[1], **r[2]})(eia_release_gas()))
     for u in WPSR_CANDIDATES:
         attempt(f"get {u}", lambda u=u: (lambda b: {"bytes": len(b), "head": b[:300].decode("latin-1")})(_get(u)))
