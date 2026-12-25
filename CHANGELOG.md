@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25 — Briefs: one section per topic
+- The analytical essay's Corporate, Financials, Technical Analysis and Conclusions sections no longer sit in §I apart from their charts: each now opens the section for the same topic (§II Corporate Overview, §III Financials, §IV Technical Analysis, §VII Conclusions & Outlook), and §I keeps the headline, standfirst and thesis.
+- The old §III (revenue and cash flow) and §IV (deflated record) are one Financials section with parts A and B; later sections are renumbered (§V Valuation, §VI Sources, §VII Conclusions).
+- Where an essay is present, each section's generated narrative is labelled "Data-feed readout".
+- `pipeline/render_mensura_brief.py` renders the new layout; `tools/restructure_briefs.py` applied it to the 37 existing briefs without re-rendering them, so their figures and dates are unchanged (every paragraph kept; only section references renumbered).
+
 ## 2026-12-25 — Universe analytics: breadth, correlation regimes, report reactions, crack spread, SEC fundamentals
 - `pipeline/universe_analytics.py` (runs inside `universe_metrics.py`, under half a second in Polars): sector breadth (share above the 200-day average, 52-week highs and lows, spread of 1-month returns), rolling 60-day correlation of each sector with oil, gas and the S&P 500 and the weeks each was oil-led, sector moves on every EIA inventory report day against the surprise, and the Gulf Coast 3-2-1 crack spread against refiners.
 - `pipeline/universe_fundamentals.py`: SEC XBRL company facts for 237 filers (185 with usable US-dollar data): revenue, cash flow, capex, FCF and debt since 2018, TTM and FCF yield, sector sums on like-for-like companies, revenue in 2018 prices with industry-matched PPIs and the R² disclosure.
