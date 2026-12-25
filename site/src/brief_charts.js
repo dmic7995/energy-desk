@@ -1971,7 +1971,7 @@
     if (typeof MutationObserver !== 'undefined') {
       new MutationObserver(function () {
         Object.keys(ALL_INSTANCES).forEach(function (k) { ALL_INSTANCES[k].draw(); });
-      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-variant'] });
     }
 
     document.addEventListener('keydown', function (e) {

@@ -33,20 +33,28 @@
     },
   };
 
+  // Three choices, cycled by the button. Sapphire is a dark variant of Nocturne (data-variant), so code
+  // that checks data-theme === 'nocturne' for dark mode keeps working.
+  const THEMES = ['mensura', 'nocturne', 'sapphire'];
+  const THEME_LABEL = { mensura: 'Mensura', nocturne: 'Nocturne', sapphire: 'Sapphire' };
   function applyTheme(theme) {
-    const mode = theme === 'nocturne' ? 'nocturne' : 'mensura';
+    const choice = THEMES.includes(theme) ? theme : 'mensura';
+    const mode = choice === 'mensura' ? 'mensura' : 'nocturne';
     document.documentElement.dataset.theme = mode;
-    $('#theme-toggle').textContent = 'Theme: ' + (mode === 'nocturne' ? 'Nocturne' : 'Mensura');
+    if (choice === 'sapphire') document.documentElement.dataset.variant = 'sapphire';
+    else delete document.documentElement.dataset.variant;
+    $('#theme-toggle').textContent = 'Theme: ' + THEME_LABEL[choice];
     const ep = EPIGRAPHS[mode];
     const eq = $('#epigraph-text'), er = $('#epigraph-ref');
     if (eq) eq.textContent = ep.quote;
     if (er) er.textContent = ep.ref;
-    try { localStorage.setItem(THEME_KEY, mode); } catch (_) {}
+    try { localStorage.setItem(THEME_KEY, choice); } catch (_) {}
   }
 
   applyTheme((() => { try { return localStorage.getItem(THEME_KEY) || 'mensura'; } catch (_) { return 'mensura'; } })());
   $('#theme-toggle').addEventListener('click', () => {
-    applyTheme(document.documentElement.dataset.theme === 'nocturne' ? 'mensura' : 'nocturne');
+    const now = document.documentElement.dataset.variant === 'sapphire' ? 'sapphire' : document.documentElement.dataset.theme;
+    applyTheme(THEMES[(THEMES.indexOf(now) + 1) % THEMES.length]);
   });
 
   // ---------------- Navigation ----------------
