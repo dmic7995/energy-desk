@@ -430,11 +430,64 @@
 
       <!-- ==================== TAB VII: ENERGY UNIVERSE ==================== -->
       <section class="panel" id="panel-universe" role="tabpanel" hidden>
+        <div class="subbar">
+          <div class="subtabs" role="tablist" aria-label="Energy Universe Sections">
+            <button type="button" class="stab" role="tab" data-parent="universe" data-sub="metrics" aria-selected="true">Rolling Metrics</button>
+            <button type="button" class="stab" role="tab" data-parent="universe" data-sub="breadth" aria-selected="false">Breadth</button>
+            <button type="button" class="stab" role="tab" data-parent="universe" data-sub="correlation" aria-selected="false">Correlation Regimes</button>
+            <button type="button" class="stab" role="tab" data-parent="universe" data-sub="reactions" aria-selected="false">Inventory Reactions</button>
+            <button type="button" class="stab" role="tab" data-parent="universe" data-sub="refining" aria-selected="false">Refining Margin</button>
+            <button type="button" class="stab" role="tab" data-parent="universe" data-sub="fundamentals" aria-selected="false">Fundamentals</button>
+          </div>
+        </div>
+
+        <div class="subpanel" id="sub-universe-metrics">
         <article class="card">
           <div class="card-head"><h2>Energy Universe — Rolling Metrics</h2></div>
           <p class="muted">Every US-listed company in an energy industry (SEC SIC codes for exploration and production, drilling, services, equipment, refining, pipelines, gas transmission, marketing and coal), plus the coverage list. Returns, volatility, drawdowns and betas to oil, gas, XLE and the S&amp;P 500 from daily prices since 2018, refreshed each evening. Source: <code>data/universe/metrics.json</code>.</p>
           <div id="universe-panel"></div>
         </article>
+        </div>
+
+        <div class="subpanel" id="sub-universe-breadth" hidden>
+          <article class="card">
+            <div class="card-head"><h2>Breadth — How Many Names Are Taking Part</h2></div>
+            <p class="muted">For each sector: the share of names above their 200-day average, new 52-week highs and lows, and how widely one-month returns are spread inside the sector. Weekly since 2019.</p>
+            <div id="universe-breadth" class="ua-host"><p class="muted">Loading…</p></div>
+          </article>
+        </div>
+
+        <div class="subpanel" id="sub-universe-correlation" hidden>
+          <article class="card">
+            <div class="card-head"><h2>Correlation Regimes — Oil, Gas or the Stock Market</h2></div>
+            <p class="muted">Rolling 60-day correlation of each sector (median daily return of its members) with oil, gas and the S&amp;P 500, the weeks each sector moved more with oil than with stocks, and the current correlation grid.</p>
+            <div id="universe-correlation" class="ua-host"><p class="muted">Loading…</p></div>
+          </article>
+        </div>
+
+        <div class="subpanel" id="sub-universe-reactions" hidden>
+          <article class="card">
+            <div class="card-head"><h2>Inventory Reactions — Sector Moves on EIA Report Days</h2></div>
+            <p class="muted">How each sector moved on the day of every weekly EIA inventory report since 2019, against the surprise: the week's build or draw minus the usual change for that week.</p>
+            <div id="universe-reactions" class="ua-host"><p class="muted">Loading…</p></div>
+          </article>
+        </div>
+
+        <div class="subpanel" id="sub-universe-refining" hidden>
+          <article class="card">
+            <div class="card-head"><h2>Refining Margin — The 3-2-1 Crack Spread and Refiners</h2></div>
+            <p class="muted">The Gulf Coast 3-2-1 crack spread (two barrels of gasoline and one of diesel against three of WTI) from EIA spot prices, beside the refining sector.</p>
+            <div id="universe-refining" class="ua-host"><p class="muted">Loading…</p></div>
+          </article>
+        </div>
+
+        <div class="subpanel" id="sub-universe-fundamentals" hidden>
+          <article class="card">
+            <div class="card-head"><h2>Fundamentals — Reported Figures for Every SEC Filer</h2></div>
+            <p class="muted">Revenue, operating cash flow, capital spending, free cash flow and debt from SEC XBRL filings since 2018, summed by sector, with revenue in 2018 prices using each industry's producer price index, and free-cash-flow yields.</p>
+            <div id="universe-fundamentals" class="ua-host"><p class="muted">Loading…</p></div>
+          </article>
+        </div>
       </section>
 
       <!-- ==================== TAB VIII: OPERATIONS ==================== -->

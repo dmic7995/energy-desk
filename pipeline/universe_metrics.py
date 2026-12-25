@@ -6,6 +6,8 @@ every member and four benchmarks from the Yahoo Finance chart API, and writes:
 
   data/universe/metrics.json          latest value of every metric for every ticker (site tab, briefs)
   exports/breve/energy_universe.json  a short summary for Breve Matutinum
+  data/universe/analytics.json        breadth, correlation regimes, inventory reactions, crack spread
+                                      (pipeline/universe_analytics.py, from the same prices)
 
 Prices are fetched in full each run (about 300 symbols, a minute or two): adjusted closes change
 back through history at every dividend and split, so appending to old data would mix bases.
@@ -27,10 +29,13 @@ from pathlib import Path
 
 import polars as pl
 
+import universe_analytics
+
 ROOT = Path(__file__).resolve().parents[1]
 UNIVERSE = ROOT / "data" / "universe" / "energy.json"
 OUT = ROOT / "data" / "universe" / "metrics.json"
 BREVE = ROOT / "exports" / "breve" / "energy_universe.json"
+ANALYTICS = ROOT / "data" / "universe" / "analytics.json"
 START = dt.date(2018, 1, 1)
 TRADING_DAYS = 252
 # Oil and gas through the funds that hold front-month futures and roll them. Yahoo's continuous futures
@@ -273,13 +278,22 @@ def main() -> int:
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--breve", default=str(BREVE))
     ap.add_argument("--limit", type=int, default=0, help="only the first N members (for a quick test)")
+    ap.add_argument("--analytics", default=str(ANALYTICS))
+    ap.add_argument("--cache", help="local testing: read prices from this Parquet file if it exists, else save them there")
     a = ap.parse_args()
     universe = json.loads(Path(a.universe).read_text())
     if a.limit:
         universe["members"] = universe["members"][: a.limit]
     symbols = [m["yahoo"] for m in universe["members"]] + list(BENCH.values())
     t0 = time.time()
-    prices, missing = fetch_all(symbols)
+    if a.cache and Path(a.cache).exists():
+        prices = pl.read_parquet(a.cache)
+        missing = json.loads(Path(a.cache + ".missing.json").read_text())
+    else:
+        prices, missing = fetch_all(symbols)
+        if a.cache:
+            prices.write_parquet(a.cache)
+            Path(a.cache + ".missing.json").write_text(json.dumps(missing))
     if any(s in missing for s in BENCH.values()):
         print(f"benchmarks missing: {[s for s in BENCH.values() if s in missing]}", file=sys.stderr)
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
@@ -301,8 +315,13 @@ def main() -> int:
     out.write_text(json.dumps(m, separators=(",", ":")) + "\n")
     Path(a.breve).parent.mkdir(parents=True, exist_ok=True)
     Path(a.breve).write_text(json.dumps(breve(m), indent=1) + "\n")
+    t3 = time.time()
+    an = universe_analytics.build(prices, m, universe["members"], now,
+                                  universe_analytics.load(universe_analytics.EIA),
+                                  universe_analytics.load(universe_analytics.FRED))
+    Path(a.analytics).write_text(json.dumps(an, separators=(",", ":")) + "\n")
     print(f"metrics: {m['counts']} as of {m['as_of']} | {prices.height:,} price rows | "
-          f"fetch {t1 - t0:.0f}s, Polars {t2 - t1:.2f}s")
+          f"fetch {t1 - t0:.0f}s, Polars {t2 - t1:.2f}s, analytics {time.time() - t3:.2f}s")
     return 0
 
 

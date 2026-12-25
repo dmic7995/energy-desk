@@ -32,6 +32,8 @@ SERIES = {
     "DCOILWTICO": "WTI crude oil spot, Cushing ($/bbl, daily)",
     "DCOILBRENTEU": "Brent crude oil spot ($/bbl, daily)",
     "DHHNGSP": "Henry Hub natural gas spot ($/MMBtu, daily)",
+    "DGASUSGULF": "Gulf Coast conventional regular gasoline spot, EIA ($/gal, daily; 3-2-1 crack in universe_analytics.py)",
+    "DDFUELUSGULF": "Gulf Coast ultra-low-sulfur No. 2 diesel spot, EIA ($/gal, daily; 3-2-1 crack)",
 }
 
 

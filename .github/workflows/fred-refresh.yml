@@ -1,5 +1,5 @@
 # Fetch FRED series with the registered key (secret FRED_USER_AGENT) and commit the results.
-# Runs when this file or the fetch script changes on the PR branch, or on demand.
+# Runs each weekday evening, when this file or the fetch script changes on the PR branch, or on demand.
 name: FRED refresh
 
 on:
@@ -7,6 +7,8 @@ on:
     branches: [claude/history-backfill-finish]
     paths: [.github/workflows/fred-refresh.yml, pipeline/fetch_fred.py]
   workflow_dispatch:
+  schedule:
+    - cron: '20 22 * * 1-5'   # weekday evenings, before W21 (energy universe) reads the spot prices for the crack spread
 
 permissions:
   contents: write
