@@ -16,7 +16,7 @@ Every handoff is a file plus a ready flag. A consumer starts only when the flag 
   "notes": ""
 }
 ```
-Stages: `prices-live`, `prices-evening`, `stocklist`, `rss`, `mac-news`, `triage`, `sec-fred`, `recon`, `briefs-draft`, `briefs-verified`, `charts-read`, `undercovered`, `site`, `breve-export`.
+Stages: `prices-live`, `prices-evening`, `stocklist`, `rss`, `mac-news`, `triage`, `sec-fred`, `recon`, `briefs-draft`, `briefs-verified`, `charts-read`, `undercovered`, `site`, `breve-export`, `universe`.
 
 ## B. News Row (`data/news/feed.json` & `data/news/wire/YYYY-MM-DD.jsonl`)
 Fields: `id` (`f###`), `ts`, `tickers[]`, `handle`, `tier` (`Reuters|Newswire|Specialist|Other`), `kind` (`Earnings|Deal|Rating|Operations|Capital return|Management|Contract|Policy|Market`), `text`, `url`, `dev_id`, `summary`, `points[2-3]`, `why`, `triaged_by`, `verified_by`.
@@ -39,6 +39,7 @@ Enforced by `pipeline/check_history_2018.py`, which checks `data/briefs/quarterl
 ## F. Breve Export (`exports/breve/`)
 - `markets.json`: `data/summary.json` + `data/stocks.json` in the exact shape Breve Gather reads.
 - `wire_since.json`: feed rows since the last brief, newest first.
+- `energy_universe.json`: the Energy Universe summary for Breve (§J): sector medians, 1-month leaders and laggards, unusual volatility, most oil-sensitive names, farthest below the 52-week high, and the coverage list's figures. Names with under $1 million traded a day, stale or erratic prices are left out. Neutral wording only.
 
 ## G. Run Record (`data/runs/task-runs.jsonl`)
 One JSON object per line: `{task, run_id, owner, started_at, finished_at, status, minutes, tokens_in, tokens_out, notes}`.
@@ -53,4 +54,9 @@ Written by `pipeline/brief_pipeline.py`. Per stage: `<stage>.packet.md` (the com
 
 ## I. Derived Figures (`data/briefs/figures/<TK>.json`)
 Written by `pipeline/brief_figures.py` from the summary: `quarters{<qkey>: {<line>_pct_of_revenue, <line>_change_vs_<qkey>_pct}}`, `annual{<year>: ...}`, `price_levels{close, close_vs_<level>_pct, <level>_vs_close_pct}`, `deflator_ratios{}`. Drafts quote these instead of computing ratios.
+
+## J. Energy Universe (`data/universe/`)
+- `energy.json` (`pipeline/energy_universe.py`, weekly): every SEC filer with a listed ticker (NYSE, Nasdaq, CBOE, OTC, TXSE; no preferreds, units or warrants) whose SIC code is an energy industry (1311, 1381, 1382, 1389, 3533, 2911, 2990, 4610, 4612, 4613, 4922, 4923, 5171, 5172, 1221, 1222), plus every ticker in `data/stocks.json`. Fields per member: `ticker`, `yahoo`, `name`, `cik`, `exchange`, `sic`, `sector`, `coverage`. Top level: `as_of`, `stale`, `provenance`, `sic_sectors`, `counts_by_sic`. A run that finds under 80% of the last run's members keeps the last list and sets `stale` with `stale_reason`.
+- `metrics.json` (`pipeline/universe_metrics.py`, each evening): Polars over daily prices since 2018-01-01 from the Yahoo Finance chart API, fetched in full each run (adjusted closes shift at every dividend and split) and not committed. Per member, the last trading day's `ret_1w`, `ret_1m`, `ret_3m`, `ret_12m`, `mom_12_1`, `vol_20`, `vol_60`, `vol_ratio`, `dd_52w`, `max_dd`, `beta_wti`, `corr_wti`, `beta_hh`, `corr_hh`, `beta_xle`, `beta_spx`, `adv_20`, plus `close`, `first_date`, `last_date`, `days`; definitions are in the file's `definitions`. Oil and gas are USO and UNG (Yahoo's continuous futures jump at each roll), XLE and the S&P 500 (`^GSPC`) complete the benchmarks, each placed on the stock's own trading days. A metric whose window isn't full is null, never estimated. `stale` marks a ticker whose last price is over 7 days old; `erratic` one with 60-day volatility over 300%. Both are left out of the sector medians (`sectors`) and the Breve summary. Members with no prices are listed in `missing` with the reason. A run that prices under 80% of the last run's tickers exits non-zero and leaves the file as it was.
+- Raw prices never reach the public site; `site/build.py` publishes `energy.json` and `metrics.json` only (VII. Energy Universe tab).
 

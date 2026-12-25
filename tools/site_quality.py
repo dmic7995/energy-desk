@@ -110,6 +110,7 @@ HASH_ROUTES = {
     "#workbench": "panel-workbench",
     "#workbench?wb=e30=": "panel-workbench",
     "#ops": "panel-ops",
+    "#universe": "panel-universe",
     "#markets/setups": "panel-markets",
     "#coverage": "panel-coverage",
 }

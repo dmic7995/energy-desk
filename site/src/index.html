@@ -38,7 +38,8 @@
         <button type="button" class="ptab" role="tab" data-tab="briefs" aria-selected="false">IV. Briefs &amp; Downloads</button>
         <button type="button" class="ptab" role="tab" data-tab="workbench" aria-selected="false">V. Chart Workbench</button>
         <button type="button" class="ptab" role="tab" data-tab="inventories" aria-selected="false">VI. Inventories</button>
-        <button type="button" class="ptab" role="tab" data-tab="ops" aria-selected="false">VII. Operations</button>
+        <button type="button" class="ptab" role="tab" data-tab="universe" aria-selected="false">VII. Energy Universe</button>
+        <button type="button" class="ptab" role="tab" data-tab="ops" aria-selected="false">VIII. Operations</button>
       </nav>
 
       <div class="top-actions">
@@ -427,7 +428,16 @@
         <p class="muted">To chart these series against prices or each other, open <button type="button" class="btn-link" data-jump="workbench">V. Chart Workbench →</button></p>
       </section>
 
-      <!-- ==================== TAB VII: OPERATIONS ==================== -->
+      <!-- ==================== TAB VII: ENERGY UNIVERSE ==================== -->
+      <section class="panel" id="panel-universe" role="tabpanel" hidden>
+        <article class="card">
+          <div class="card-head"><h2>Energy Universe — Rolling Metrics</h2></div>
+          <p class="muted">Every US-listed company in an energy industry (SEC SIC codes for exploration and production, drilling, services, equipment, refining, pipelines, gas transmission, marketing and coal), plus the coverage list. Returns, volatility, drawdowns and betas to oil, gas, XLE and the S&amp;P 500 from daily prices since 2018, refreshed each evening. Source: <code>data/universe/metrics.json</code>.</p>
+          <div id="universe-panel"></div>
+        </article>
+      </section>
+
+      <!-- ==================== TAB VIII: OPERATIONS ==================== -->
       <section class="panel" id="panel-ops" role="tabpanel" hidden>
         <div class="subbar">
           <div class="subtabs" role="tablist" aria-label="Operations Sub-tabs">

@@ -122,6 +122,8 @@
       ]);
     } else if (tabId === 'inventories') {
       loadScript('./tracker/eia_inventories_tab.js');
+    } else if (tabId === 'universe') {
+      loadScript('./tracker/universe_tab.js');
     } else if (tabId === 'ops') {
       if (!STATE.runs.length) {
         const runsTxt = await getText('./data/runs/task-runs.jsonl');
@@ -2105,7 +2107,7 @@
     const hash = (location.hash || '').slice(1);
     if (!hash) return;
     const [t, s] = hash.split('?')[0].split('/'); // '?…' carries a shared workbench chart
-    if (['overview', 'markets', 'coverage', 'briefs', 'ops', 'workbench', 'inventories', 'eia'].includes(t)) showTab(t, s);
+    if (['overview', 'markets', 'coverage', 'briefs', 'ops', 'workbench', 'inventories', 'eia', 'universe'].includes(t)) showTab(t, s);
   }
 
   boot();
