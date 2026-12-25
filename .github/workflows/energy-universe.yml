@@ -1,0 +1,58 @@
+name: W21 Energy Universe
+# Rolling metrics for every listed energy company (CONTRACTS.md §J). The universe is rebuilt from SEC
+# EDGAR on Sundays (or on request); metrics run each weekday evening after the close.
+on:
+  schedule:
+    - cron: '15 23 * * 1-5'
+    - cron: '15 1,3 * * 2-6'
+    - cron: '30 14 * * 0'
+  workflow_dispatch:
+    inputs:
+      rebuild_universe:
+        description: "Rebuild the universe from SEC first"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: energy-universe
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q "polars>=1.20"
+      - name: Timezone gate (after 18:00 ET, once per session)
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%u)" != "7" ]; then
+            python pipeline/tz_gate.py --between 18:00-09:15 --tz America/New_York --once-per-session data/_state/universe_session.txt --soft
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Rebuild the universe (Sundays, a missing file, or on request)
+        if: steps.gate.outputs.ok == 'true' && (inputs.rebuild_universe || github.event.schedule == '30 14 * * 0' || hashFiles('data/universe/energy.json') == '')
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python pipeline/energy_universe.py
+      - name: Metrics
+        if: steps.gate.outputs.ok == 'true'
+        run: |
+          python pipeline/universe_metrics.py
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%u)" != "7" ]; then
+            python pipeline/tz_gate.py --between 18:00-09:15 --tz America/New_York --mark data/_state/universe_session.txt
+          fi
+          SESSION=$(python -c "import json; print(json.load(open('data/universe/metrics.json'))['as_of'])")
+          python pipeline/ready_flag.py universe --date "$SESSION" --files data/universe/energy.json data/universe/metrics.json exports/breve/energy_universe.json
+      - name: Commit if changed
+        if: steps.gate.outputs.ok == 'true'
+        run: |
+          git config user.name "energy-desk-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/universe/ exports/breve/energy_universe.json data/_ready/universe/ data/_state/ || true
+          git diff --cached --quiet || (git commit -m "data(universe): energy universe metrics [skip ci]" && (git -c push.negotiate=true push || (git pull --rebase --autostash && git -c push.negotiate=true push)))

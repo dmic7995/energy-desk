@@ -22,6 +22,8 @@ PUBLIC_DATA_ALLOWLIST = [
     "data/briefs/quants.json",  # unified quant brief payload (pipeline/quants/run_quants.py)
     "data/briefs/ppi_reconciliation.json",  # collated nominal & PPI/CPI-adjusted EPS/Rev/OCF/FCF
     "data/eia/inventories_5y.json",  # 5-year EIA inventories tab (pipeline/eia_inventories_5y.py)
+    "data/universe/metrics.json",  # Energy Universe tab (pipeline/universe_metrics.py): metrics only, no raw prices
+    "data/universe/energy.json",  # the universe itself: SEC tickers and SIC codes (pipeline/energy_universe.py)
     "data/fincept/fred_series.json",  # FRED series for the chart workbench (FRED terms notice shown on charts)
     "data/exclusions.json",
     "data/live/quotes.json",

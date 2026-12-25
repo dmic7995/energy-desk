@@ -16,6 +16,7 @@ The scripts in `pipeline/` that fetch, check and store the desk's market and mac
 | EIA weekly inventories (W18, direct from EIA; checks in `eia_sources.py`) | `eia_inventories_5y.py` | `data/eia/inventories_5y.json` |
 | Crypto order flow | `crypto_flow.py` | `data/flow/<COIN>_1m.csv` (7-day window) |
 | Anomaly scan and fix | `anomaly_scan.py`, `anomaly_fix.py` | `data/briefs/anomalies/` |
+| Energy universe: listed energy companies by SEC SIC code, rolling metrics in Polars (CONTRACTS.md §J) | `energy_universe.py`, `universe_metrics.py` | `data/universe/energy.json`, `data/universe/metrics.json`, `exports/breve/energy_universe.json` |
 | Breve export | `export_breve.py` | `exports/breve/` |
 
 ## Shared skills for source details
