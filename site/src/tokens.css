@@ -76,6 +76,35 @@
   color-scheme: dark;
 }
 
+:root[data-theme="nocturne"][data-variant="sapphire"] {
+  /* Sapphire: Midnight Ink / Dark Sapphire / Electric Cobalt. A cooler, quieter dark variant of Nocturne
+     for long data sessions. It keeps data-theme="nocturne" so every dark-mode rule still applies; only
+     the palette changes. Electric Cobalt (#2F6BFF) is for rules, fills and large shapes (4.24:1 on the
+     ink ground); text in the accent uses the lighter cobalt (#6E9BFF, 7.08:1). DESIGN.md §2. */
+  --bg: #0A0F1F;
+  --bg-grad: radial-gradient(ellipse at top, #13224A 0%, #0A0F1F 65%);
+  --surface: #0F1A33;
+  --surface-alt: #142347;
+  --ink: #E8EEFF;
+  --muted: #9AAAD0;
+  --line: rgba(47, 107, 255, 0.30);
+  --rule: #2F6BFF;
+  --accent: #6E9BFF;
+  --accent-soft: rgba(47, 107, 255, 0.16);
+  --gilt: #2F6BFF;
+  --sub-active-bg: #1F4FD8;
+  --sub-active-fg: #FFFFFF;
+  --sub-active-border: #6E9BFF;
+  --diamond: #2F6BFF;
+  --data-up: #4ADE80;
+  --data-down: #F87171;
+  --data-neutral: #9AAAD0;
+  --ok: #5FD394;
+  --warn: #E5B85C;
+  --bad: #F08277;
+  color-scheme: dark;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

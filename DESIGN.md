@@ -44,6 +44,24 @@ Codifies the **Mensura** (light) and **Nocturne** (dark, Marian blue) visual sys
 | `--accent-soft` | `rgba(78, 168, 222, 0.16)` | Hover/active tint |
 | `--gilt` | `#56A8DC` | Secondary accent |
 
+### Dark Variant — Sapphire (`:root[data-theme="nocturne"][data-variant="sapphire"]`)
+Midnight Ink / Dark Sapphire / Electric Cobalt: a cooler, quieter dark ground for long data sessions (the Universe tabs, Tabula, the workbench). It keeps `data-theme="nocturne"`, so every dark-mode rule applies; only the palette changes. The theme button cycles Mensura → Nocturne → Sapphire. Data colours are Nocturne's; Electric Cobalt is never used for price direction.
+
+| Token | Value | Role |
+|---|---|---|
+| `--bg` | `#0A0F1F` | Midnight Ink ground |
+| `--bg-grad` | `radial-gradient(ellipse at top, #13224A 0%, #0A0F1F 65%)` | Page wash |
+| `--surface` | `#0F1A33` | Cards, tables, top bar |
+| `--surface-alt` | `#142347` | Dark Sapphire: table heads, chips, toolbars |
+| `--ink` | `#E8EEFF` | Primary text (14.9:1 on `--surface`) |
+| `--muted` | `#9AAAD0` | Secondary text (7.4:1 on `--surface`) |
+| `--line` | `rgba(47, 107, 255, 0.30)` | Hairlines and gridlines |
+| `--rule` | `#2F6BFF` | Electric Cobalt rule: rules, fills, large shapes only (4.2:1 on `--bg`) |
+| `--accent` | `#6E9BFF` | Cobalt tint for accent text and the focal chart series (6.4:1 on `--surface`) |
+| `--accent-soft` | `rgba(47, 107, 255, 0.16)` | Hover/active tint |
+| `--gilt` | `#2F6BFF` | Electric Cobalt secondary accent (shading, markers) |
+| `--sub-active-bg` / `-fg` | `#1F4FD8` / `#FFFFFF` | Active sub-tab (6.6:1) |
+
 ### Semantic & Data Colors (Separate from Brand)
 Rubric red (`--accent: #A11A1E`) is reserved for brand structure, active navigation, and rules—never for price direction. Price moves and signal outcomes use dedicated data tokens and **always** include an explicit sign (`+`/`−`) or arrow (`▲`/`▼`):
 
