@@ -24,6 +24,8 @@ PUBLIC_DATA_ALLOWLIST = [
     "data/eia/inventories_5y.json",  # 5-year EIA inventories tab (pipeline/eia_inventories_5y.py)
     "data/universe/metrics.json",  # Energy Universe tab (pipeline/universe_metrics.py): metrics only, no raw prices
     "data/universe/energy.json",  # the universe itself: SEC tickers and SIC codes (pipeline/energy_universe.py)
+    "data/universe/analytics.json",  # breadth, correlation, report reactions, crack (pipeline/universe_analytics.py)
+    "data/universe/fundamentals.json",  # SEC XBRL figures by company and sector (pipeline/universe_fundamentals.py)
     "data/fincept/fred_series.json",  # FRED series for the chart workbench (FRED terms notice shown on charts)
     "data/exclusions.json",
     "data/live/quotes.json",

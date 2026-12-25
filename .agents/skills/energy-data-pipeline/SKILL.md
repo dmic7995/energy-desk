@@ -17,6 +17,8 @@ The scripts in `pipeline/` that fetch, check and store the desk's market and mac
 | Crypto order flow | `crypto_flow.py` | `data/flow/<COIN>_1m.csv` (7-day window) |
 | Anomaly scan and fix | `anomaly_scan.py`, `anomaly_fix.py` | `data/briefs/anomalies/` |
 | Energy universe: listed energy companies by SEC SIC code, rolling metrics in Polars (CONTRACTS.md §J) | `energy_universe.py`, `universe_metrics.py` | `data/universe/energy.json`, `data/universe/metrics.json`, `exports/breve/energy_universe.json` |
+| Universe analytics: breadth, correlation regimes, EIA report reactions, 3-2-1 crack (CONTRACTS.md §J) | `universe_analytics.py` (inside `universe_metrics.py`) | `data/universe/analytics.json` |
+| Universe fundamentals from SEC XBRL company facts | `universe_fundamentals.py` | `data/universe/fundamentals.json` |
 | Breve export | `export_breve.py` | `exports/breve/` |
 
 ## Shared skills for source details

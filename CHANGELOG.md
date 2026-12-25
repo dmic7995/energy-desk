@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25 — Universe analytics: breadth, correlation regimes, report reactions, crack spread, SEC fundamentals
+- `pipeline/universe_analytics.py` (runs inside `universe_metrics.py`, under half a second in Polars): sector breadth (share above the 200-day average, 52-week highs and lows, spread of 1-month returns), rolling 60-day correlation of each sector with oil, gas and the S&P 500 and the weeks each was oil-led, sector moves on every EIA inventory report day against the surprise, and the Gulf Coast 3-2-1 crack spread against refiners.
+- `pipeline/universe_fundamentals.py`: SEC XBRL company facts for 237 filers (185 with usable US-dollar data): revenue, cash flow, capex, FCF and debt since 2018, TTM and FCF yield, sector sums on like-for-like companies, revenue in 2018 prices with industry-matched PPIs and the R² disclosure.
+- `fetch_fred.py` adds Gulf Coast gasoline and diesel spot prices; `fred-refresh.yml` now runs each weekday evening.
+- Five new sub-tabs under VII. Universe. W21 runs fundamentals on Sundays. CONTRACTS.md §J, runbook, 11 new tests.
+
 ## 2026-12-25 — Energy Universe: 309 listed energy names, rolling metrics in Polars
 - `pipeline/energy_universe.py`: every SEC filer with a listed ticker in an energy SIC code (E&P, drilling, services, equipment, refining, pipelines, gas transmission, marketing, coal), plus the coverage list: 309 tickers on 25 December.
 - `pipeline/universe_metrics.py`: daily prices since 2018 for all of them (557,530 rows), metrics in Polars in about 0.3 s: returns, 12-1 momentum, volatility and its ratio to the year's, drawdowns, betas and correlations to oil (USO), gas (UNG), XLE and the S&P 500, traded value. Stale and erratic series flagged and kept out of medians.
