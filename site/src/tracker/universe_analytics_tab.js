@@ -165,9 +165,9 @@
     const M = c[st.corrWin];
     const t = el("table", { class: "data-table ua-matrix" },
       el("caption", { class: "sr-only", text: `Correlation of daily returns, last ${M.days} trading days` }),
-      el("thead", {}, el("tr", {}, el("th", { scope: "col", text: "" }), ...M.labels.map((l) => el("th", { scope: "col", class: "num", title: l, text: l.replace("Exploration & production", "E&P").replace("Oilfield ", "OF ").replace("Marketing & storage", "Marketing").replace("Gas transmission", "Gas trans.") })))),
+      el("thead", {}, el("tr", {}, el("th", { scope: "col", text: "Series" }), ...M.labels.map((l) => el("th", { scope: "col", class: "num", title: l, text: l.replace("Exploration & production", "E&P").replace("Oilfield ", "OF ").replace("Marketing & storage", "Marketing").replace("Gas transmission", "Gas trans.") })))),
       el("tbody", {}, ...M.values.map((row, i) => el("tr", {}, el("th", { scope: "row", text: M.labels[i] }),
-        ...row.map((v) => el("td", { class: "num", style: v == null ? "" : `background:${alpha(acc.startsWith("#") ? acc : "#888888", Math.min(0.75, Math.abs(v) * 0.75))}${Math.abs(v || 0) > 0.55 ? ";color:var(--bg)" : ""}`, text: v == null ? "—" : v.toFixed(2) }))))));
+        ...row.map((v) => el("td", { class: "num", style: v == null ? "" : `background:${alpha(acc.startsWith("#") ? acc : "#888888", Math.min(0.36, Math.abs(v) * 0.36))}`, text: v == null ? "—" : v.toFixed(2) }))))));
     H.append(el("h3", { text: "Correlation grid" }),
       el("div", { class: "ua-controls" }, select("Window", [["matrix_60d", "Last 60 trading days"], ["matrix_252d", "Last 252 trading days"]], st.corrWin, (v) => { st.corrWin = v; correlation(); })),
       el("div", { class: "table-wrap" }, t),
@@ -208,7 +208,7 @@
     }
     H.append(el("div", { class: "table-wrap" }, el("table", { class: "data-table" },
       el("caption", { class: "sr-only", text: "Report-day return against the inventory surprise, by sector" }),
-      el("thead", {}, el("tr", {}, ...["", "Reports", "Pts per 1 SD", "t", "Corr.", "Largest-draw third", "Middle third", "Largest-build third"].map((t, i) => el("th", { scope: "col", class: i ? "num" : "", text: t })))), tb)),
+      el("thead", {}, el("tr", {}, ...["Series", "Reports", "Pts per 1 SD", "t", "Corr.", "Largest-draw third", "Middle third", "Largest-build third"].map((t, i) => el("th", { scope: "col", class: i ? "num" : "", text: t })))), tb)),
       note("Returns are percentage points, previous close to release-day close. Rows in bold: |t| ≥ 2. Select a row to plot it."));
     const ci = cols.indexOf(st.rxSector), zi = cols.indexOf("z");
     const pts = s.points.filter((p) => p[ci] != null && p[zi] != null).map((p) => ({ x: p[zi], y: p[ci], d: p[0] }));
@@ -232,7 +232,7 @@
     const k = a && a.crack;
     if (!k || k.missing) return H.append(note((k && k.missing) || "Crack spread data isn't available yet."));
     const L = k.latest;
-    H.append(el("h3", { text: `Gulf Coast 3-2-1 crack: $${L.crack_321?.toFixed(2)}/bbl on ${dateText(L.date)}, ${pct(L.pctile_5y)} of the way up its 5-year range` }),
+    H.append(el("h3", { text: `Gulf Coast 3-2-1 crack: $${L.crack_321?.toFixed(2)}/bbl on ${dateText(L.date)}, higher than on ${pct(L.pctile_5y)} of days in the last 5 years` }),
       el("div", { class: "kpi-row" },
         kpi("3-2-1 crack", `$${L.crack_321?.toFixed(2)}`, "per barrel"),
         kpi("5-year range", `$${L.min_5y?.toFixed(0)}–$${L.max_5y?.toFixed(0)}`, `percentile ${pct(L.pctile_5y)}`),

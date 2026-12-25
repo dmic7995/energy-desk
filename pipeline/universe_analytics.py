@@ -166,9 +166,9 @@ def breadth(panel: pl.DataFrame, weeks: set) -> dict:
 
 
 # ------------------------------------------------------------------------------------------- correlation
-def correlation(sr: pl.DataFrame, br: pl.DataFrame, weeks: set) -> dict:
+def correlation(sr: pl.DataFrame, br: pl.DataFrame, weeks: set, order: list[str]) -> dict:
     wide = sr.pivot(on="sector", index="date", values="r").sort("date")
-    secs = [c for c in wide.columns if c != "date"]
+    secs = [s for s in order if s in wide.columns]
     df = wide.join(br, on="date", how="inner").sort("date")
     cols = []
     for s in secs:
@@ -223,12 +223,12 @@ def surprises(hist: list[dict]) -> list[dict]:
     return out
 
 
-def reactions(sr: pl.DataFrame, br: pl.DataFrame, eia: dict | None) -> dict:
+def reactions(sr: pl.DataFrame, br: pl.DataFrame, eia: dict | None, order: list[str]) -> dict:
     if not eia:
         return {"missing": "data/eia/inventories_5y.json not found"}
     wide = sr.pivot(on="sector", index="date", values="r").join(br, on="date", how="left").sort("date")
     days = wide["date"].to_list()
-    secs = [c for c in wide.columns if c not in ("date", *BENCH_SYM)]
+    secs = [s for s in order if s in wide.columns]
     out = {}
     for sid, s in (eia.get("series") or {}).items():
         sup = [x for x in surprises(s.get("history") or []) if x["period"] >= dt.date(2018, 1, 1)]
@@ -318,7 +318,8 @@ def build(prices: pl.DataFrame, metrics: dict, universe_members: list[dict], now
     sr = sector_returns(panel)
     br = bench_returns(prices)
     weeks = weekly_last(sr["date"])
-    sizes = (panel.group_by("sector").agg(pl.col("symbol").n_unique().alias("n")).sort("n", descending=True))
+    sizes = (panel.group_by("sector").agg(pl.col("symbol").n_unique().alias("n")).sort(["n", "sector"], descending=[True, False]))
+    order = ["All"] + [s for s in sizes["sector"].to_list() if s not in SKIP_SECTORS]
     idx = (sr.filter(pl.col("date") >= SAMPLE_FROM).sort("date")
            .with_columns(i=((1 + pl.col("r").fill_null(0)).cum_prod() * 100).over("sector"))
            .filter(pl.col("date").is_in(list(weeks))))
@@ -335,8 +336,8 @@ def build(prices: pl.DataFrame, metrics: dict, universe_members: list[dict], now
         "sector_sizes": {r["sector"]: r["n"] for r in sizes.iter_rows(named=True)},
         "sector_index": index,
         "breadth": breadth(panel, weeks),
-        "correlation": correlation(sr, br, weeks),
-        "reactions": reactions(sr, br, eia),
+        "correlation": correlation(sr, br, weeks, order),
+        "reactions": reactions(sr, br, eia, order),
         "crack": crack(sr, fred),
     }
 

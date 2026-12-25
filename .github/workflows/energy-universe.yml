@@ -1,6 +1,7 @@
 name: W21 Energy Universe
-# Rolling metrics for every listed energy company (CONTRACTS.md §J). The universe is rebuilt from SEC
-# EDGAR on Sundays (or on request); metrics run each weekday evening after the close.
+# Rolling metrics and sector analytics for every listed energy company (CONTRACTS.md §J). The universe
+# and the SEC XBRL fundamentals are rebuilt on Sundays (or on request); metrics, breadth, correlation,
+# report reactions and the crack spread run each weekday evening after the close (FRED refresh at 22:20 UTC).
 on:
   schedule:
     - cron: '15 23 * * 1-5'
@@ -48,7 +49,12 @@ jobs:
             python pipeline/tz_gate.py --between 18:00-09:15 --tz America/New_York --mark data/_state/universe_session.txt
           fi
           SESSION=$(python -c "import json; print(json.load(open('data/universe/metrics.json'))['as_of'])")
-          python pipeline/ready_flag.py universe --date "$SESSION" --files data/universe/energy.json data/universe/metrics.json exports/breve/energy_universe.json
+          python pipeline/ready_flag.py universe --date "$SESSION" --files data/universe/energy.json data/universe/metrics.json data/universe/analytics.json exports/breve/energy_universe.json
+      - name: Fundamentals from SEC XBRL (Sundays, a missing file, or with the universe rebuild)
+        if: steps.gate.outputs.ok == 'true' && (inputs.rebuild_universe || github.event.schedule == '30 14 * * 0' || hashFiles('data/universe/fundamentals.json') == '')
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python pipeline/universe_fundamentals.py
       - name: Commit if changed
         if: steps.gate.outputs.ok == 'true'
         run: |

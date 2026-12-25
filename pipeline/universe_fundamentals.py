@@ -16,7 +16,7 @@ Rules (energy-equity-research, sec-edgar-filings, brief-reconciliation):
 - Values are as filed; when a period is reported more than once, the latest filing wins (restatements).
 - Quarters not filed directly come from year-to-date figures (six months minus three, and so on); the
   fourth quarter is the fiscal year minus nine months. A year whose quarters don't add up to the
-  annual figure within 2% is flagged and its derived quarters are dropped.
+  annual figure within 2% is flagged and that year's quarters are dropped.
 - A company reporting in another currency is listed with the currency and left out of the sums.
 - A missing value stays missing: nothing is estimated.
 - Deflators: see DEFLATOR. Revenue deflated by the sector's own output price is close to a volume
@@ -248,8 +248,8 @@ def company(cf: dict, member: dict, close: float | None) -> dict:
             inside = [v for (s, qe), (v, _) in q.items() if start < d(qe) <= d(e) + dt.timedelta(days=7)]
             if len(inside) == 4 and fy and abs(sum(inside) - fy) > max(0.02 * abs(fy), 1e6):
                 out["flags"].append(f"{k}: quarters for the year ending {e} add to {sum(inside):,.0f}, not {fy:,.0f}; "
-                                    "derived quarters dropped")
-                for key in [x for x in q if start < d(x[1]) <= d(e) + dt.timedelta(days=7) and q[x][1]]:
+                                    "that year's quarters dropped")
+                for key in [x for x in q if start < d(x[1]) <= d(e) + dt.timedelta(days=7)]:
                     del q[key]
     years = {}
     for e in sorted(series["revenue"]):

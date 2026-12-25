@@ -771,7 +771,8 @@ tbody tr:hover { background: var(--surface-alt); }
 .ua-control { display: inline-flex; align-items: center; gap: 8px; font: 400 0.85rem var(--sans); color: var(--muted); }
 .ua-control select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-height: 36px; max-width: 100%; }
 .ua-host tbody tr[tabindex] { cursor: pointer; }
-.ua-host tbody tr.is-focus th, .ua-host tbody tr.is-focus td { background: var(--accent-soft); }
+.ua-host tbody tr.is-focus th { box-shadow: inset 4px 0 0 var(--accent); color: var(--accent); }
+.ua-host tbody tr.is-focus th, .ua-host tbody tr.is-focus td { border-top: 1px solid var(--accent); border-bottom: 1px solid var(--accent); }
 .ua-host tbody tr.ua-strong td, .ua-host tbody tr.ua-strong th { font-weight: 600; }
 .ua-barcell { position: relative; min-width: 110px; }
 .ua-barcell .ua-bar { position: absolute; left: 0; top: 25%; height: 50%; background: var(--accent-soft); border-right: 2px solid var(--accent); }
