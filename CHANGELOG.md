@@ -3,7 +3,7 @@
 ## 2026-12-25 — Energy Universe: 309 listed energy names, rolling metrics in Polars
 - `pipeline/energy_universe.py`: every SEC filer with a listed ticker in an energy SIC code (E&P, drilling, services, equipment, refining, pipelines, gas transmission, marketing, coal), plus the coverage list: 309 tickers on 25 December.
 - `pipeline/universe_metrics.py`: daily prices since 2018 for all of them (557,530 rows), metrics in Polars in about 0.3 s: returns, 12-1 momentum, volatility and its ratio to the year's, drawdowns, betas and correlations to oil (USO), gas (UNG), XLE and the S&P 500, traded value. Stale and erratic series flagged and kept out of medians.
-- Site tab VII. Energy Universe (sector medians, risk map, sortable table); Operations is now VIII. Breve summary in `exports/breve/energy_universe.json`. Nightly workflow W21. CONTRACTS.md §J, `runbooks/claude/energy_universe.md`.
+- Site tab VII. Universe (sector medians, risk map, sortable table); Operations is now VIII. Breve summary in `exports/breve/energy_universe.json`. Nightly workflow W21. CONTRACTS.md §J, `runbooks/claude/energy_universe.md`.
 
 ## 2026-12-10 — 6-K backfill, corporate actions, recent listings, fitted deflators
 - `pipeline/sec_6k_quarterly.py` + `financial_tables.py`: foreign filers' quarterly numbers read from 6-K earnings releases (FRO, STNG, DHT, EC, TTE, TK, NESR); values verified across two filings where possible and tied to full-year totals, failing years rejected; PetroChina's read but not used.
