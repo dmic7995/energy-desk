@@ -8,6 +8,10 @@ computed here from the ticker's summary, so every number in a draft can be trace
     python3 pipeline/brief_figures.py --tickers XOM PSX
 
 Output: data/briefs/figures/<TK>.json
+
+The `universe` block places the ticker among listed energy companies (data/universe/metrics.json,
+CONTRACTS.md §J): its rolling metrics, its sector's medians, the gap to each median in percentage
+points, and its rank in the sector. A draft citing these says the date (`as_of`) and the sector size (`n`).
 """
 from __future__ import annotations
 
@@ -51,7 +55,47 @@ def shares_of_revenue(row: Dict[str, Any], rev_key: str = "revenue") -> Dict[str
     return out
 
 
-def figures(s: Dict[str, Any]) -> Dict[str, Any]:
+UNIVERSE = ROOT / "data" / "universe" / "metrics.json"
+U_METRICS = ["ret_1w", "ret_1m", "ret_3m", "ret_12m", "mom_12_1", "vol_20", "vol_60", "vol_ratio", "dd_52w",
+             "max_dd", "beta_wti", "corr_wti", "beta_hh", "corr_hh", "beta_xle", "beta_spx", "adv_20"]
+U_MEDIANS = ["ret_1m", "ret_12m", "vol_60", "beta_wti", "beta_hh", "dd_52w"]
+U_RANKED = ["ret_1m", "ret_12m", "vol_60", "beta_wti", "dd_52w"]
+
+
+def universe_figures(tk: str, u: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """The ticker's place among listed energy companies, or None if it isn't priced there."""
+    if not u:
+        return None
+    members = u.get("members") or []
+    me = next((m for m in members if m.get("ticker") == tk), None)
+    if not me:
+        return None
+    out: Dict[str, Any] = {"as_of": u.get("as_of"), "sector": me.get("sector"), "last_date": me.get("last_date"),
+                           "stale": bool(me.get("stale")), "erratic": bool(me.get("erratic")),
+                           "metrics": {k: me.get(k) for k in U_METRICS if num(me.get(k)) is not None}}
+    sec = next((x for x in u.get("sectors") or [] if x.get("sector") == me.get("sector")), None)
+    if sec:
+        out["sector_n"] = sec.get("n")
+        out["sector_medians"] = {k: sec.get(f"median_{k}") for k in U_MEDIANS if num(sec.get(f"median_{k}")) is not None}
+        gaps = {}
+        for k, med in out["sector_medians"].items():
+            v = num(me.get(k))
+            if v is not None:
+                # returns, volatility and drawdowns as percentage points; betas as plain differences
+                gaps[f"{k}_vs_sector_median"] = round((v - med) * (1 if k.startswith("beta") else 100), 4)
+        out["gaps"] = gaps
+    peers = [m for m in members if m.get("sector") == me.get("sector") and not m.get("stale") and not m.get("erratic")]
+    ranks = {}
+    for k in U_RANKED:
+        vals = [num(m.get(k)) for m in peers if num(m.get(k)) is not None]
+        v = num(me.get(k))
+        if v is not None and vals and not me.get("stale") and not me.get("erratic"):
+            ranks[k] = {"rank_high_to_low": 1 + sum(1 for x in vals if x > v), "of": len(vals)}
+    out["sector_ranks"] = ranks
+    return out
+
+
+def figures(s: Dict[str, Any], universe: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     out: Dict[str, Any] = {"ticker": s.get("ticker"), "from_summary_compiled": s.get("compiled_date"),
                            "computed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     qf = [q for q in s.get("quarterly_financials") or [] if isinstance(q, dict)]
@@ -116,6 +160,9 @@ def figures(s: Dict[str, Any]) -> Dict[str, Any]:
         if num(st.get(a)) and num(st.get(b)):
             ratios[name] = round(st[a] / st[b], 4)
     out["deflator_ratios"] = ratios
+    uf = universe_figures(str(s.get("ticker") or ""), universe)
+    if uf:
+        out["universe"] = uf
     return out
 
 
@@ -125,15 +172,19 @@ def main(argv: Optional[List[str]] = None) -> int:
     a = ap.parse_args(argv)
     OUT.mkdir(parents=True, exist_ok=True)
     rc = 0
+    universe = json.loads(UNIVERSE.read_text(encoding="utf-8")) if UNIVERSE.exists() else None
     for tk in [t for x in a.tickers for t in x.split(",") if t]:
         p = BRIEFS / "summaries" / f"{tk.replace(':', '_')}.json"
         if not p.exists():
             print(f"skip {tk}: no summary (run render_mensura_brief.py first)")
             rc = 1
             continue
-        f = figures(json.loads(p.read_text(encoding="utf-8")))
+        summ = json.loads(p.read_text(encoding="utf-8"))
+        summ.setdefault("ticker", tk)
+        f = figures(summ, universe)
         (OUT / f"{tk.replace(':', '_')}.json").write_text(json.dumps(f, indent=1), encoding="utf-8")
-        print(f"ok   {tk}: {len(f['quarters'])} quarters, {len(f['annual'])} years, {len(f['price_levels']) - 1} price distances")
+        print(f"ok   {tk}: {len(f['quarters'])} quarters, {len(f['annual'])} years, {len(f['price_levels']) - 1} price distances, "
+              f"{'universe ' + str(f['universe']['sector']) if f.get('universe') else 'not in the energy universe'}")
     return rc
 
 

@@ -25,6 +25,7 @@ python3 pipeline/brief_pipeline.py --tickers XOM --gates-only --keep-going   # g
 ## What a run leaves
 - `data/briefs/runs/<run_id>/`: the packet for each stage, gate reports (`*_gate.json`), logs and `run.json` (library commit, skills, commands, results). This folder is not committed.
 - `data/briefs/figures/<TK>.json`: derived figures (shares of revenue, margins, changes, distances from moving averages) that drafts quote instead of computing.
+  Its `universe` block places the ticker among listed energy companies (CONTRACTS.md §J): returns, volatility, drawdowns and betas to oil, gas, XLE and the S&P 500, its sector's medians, the gap to each (percentage points; betas as plain differences) and its rank in the sector. A draft citing them gives the date (`as_of`) and sector size (`sector_n`), e.g. "as of 24 December, 12-month return 6.8 points below the median of 22 refiners". Leave the block out of the draft when `stale` or `erratic` is true. Run `universe_metrics.py` first if `as_of` is more than a session old.
 - Ready flags `recon` and `briefs-draft` (CONTRACTS.md §A), and one line in `data/runs/task-runs.jsonl` (§G).
 
 ## When a gate fails
