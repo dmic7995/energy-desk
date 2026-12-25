@@ -9,12 +9,12 @@ posts at the end of a stock brief, this module:
   2. Strips journalist bios and web boilerplate from scraped excerpts so only
      clean, factual public article sentences enter the brief.
   3. Assigns stable numbered inline citations ([1], [2], ...) anchored to a
-     unified Sources & References Register in §VII.
+     unified Sources & References Register in §VI.
   4. Classifies every item by analytical theme and produces coherent narrative
      paragraphs tailored to each section of the brief (§I Executive Summary,
-     §II Operations & Projects, §III Revenue & Cash Flows, §IV Macro &
-     Deflator Regime, §V Technical Catalysts, §VI Valuation & Consensus,
-     §VII Development Arc & Citation Register, §VIII Outlook & Risks) —
+     §II Corporate Overview, §III Financials (revenue, cash flows and the
+     deflator regime), §IV Technical Catalysts, §V Valuation & Consensus,
+     §VI Development Arc & Citation Register, §VII Outlook & Risks) —
      explicitly explaining HOW each news piece fits into the stock's thesis.
 """
 from __future__ import annotations
@@ -583,7 +583,7 @@ def build_news_and_developments_synthesis(
         )
     ops_intel_html = f'<div class="exemplum">{"".join(ops_paras)}</div>' if ops_paras else ""
 
-    # ── 3. §III REVENUE & CASH-FLOW ANALYTICS — EARNINGS & MARGIN NEWS ───────
+    # ── 3. §III.A REVENUE & CASH-FLOW ANALYTICS — EARNINGS & MARGIN NEWS ───────
     fin_picks = pick_fresh(fin_pool, limit=2, allow_reuse=False)
     if not fin_picks:
         fin_picks = pick_fresh(uniq_company, limit=1, allow_reuse=False)
@@ -606,7 +606,7 @@ def build_news_and_developments_synthesis(
             + f" {cf_link}</p>"
         )
 
-    # ── 4. §IV DUAL-DEFLATOR AUDIT — MACRO & INPUT-COST NEWS INTEGRATION ─────
+    # ── 4. §III.B DUAL-DEFLATOR AUDIT — MACRO & INPUT-COST NEWS INTEGRATION ─────
     mac_picks = pick_fresh(macro_items, limit=2, allow_reuse=True)
     macro_defl_intel_html = ""
     if mac_picks:
@@ -622,7 +622,7 @@ def build_news_and_developments_synthesis(
             + f" {cv_note}these macro supply-and-demand catalysts explain whether nominal revenue swings reflect genuine volume/utilization expansion or pure {_esc(prim_comm)} and {_esc(dom_cost)} repricing.</p></div>"
         )
 
-    # ── 5. §V UNIFIED TECHNICAL ANALYSIS — TAPE & CATALYST CONTEXT ───────────
+    # ── 5. §IV TECHNICAL ANALYSIS — TAPE & CATALYST CONTEXT ───────────
     ta_picks = pick_fresh(mkt_pool + macro_items, limit=1, allow_reuse=True)
     ta_catalyst_intel_html = ""
     if ta_picks:
@@ -640,7 +640,7 @@ def build_news_and_developments_synthesis(
             f"Evaluating the candlestick structure {tape_ctx} alongside this wire backdrop clarifies whether technical breakouts or pullbacks are idiosyncratic to {_esc(tk_u)} or driven by broader {_esc(prim_comm)} beta.</p>"
         )
 
-    # ── 6. §VI VALUATION & CONSENSUS — PEER / ANALYST / EARNINGS NEWS ────────
+    # ── 6. §V VALUATION & CONSENSUS — PEER / ANALYST / EARNINGS NEWS ────────
     val_picks = pick_fresh(val_pool + fin_pool, limit=2, allow_reuse=True)
     val_catalyst_intel_html = ""
     if val_picks:
@@ -660,7 +660,7 @@ def build_news_and_developments_synthesis(
             + f" {mult_link}</p>"
         )
 
-    # ── 7. §VIII CONCLUSIONS & OUTLOOK — INTEGRATED CATALYST SYNTHESIS ───────
+    # ── 7. §VII CONCLUSIONS & OUTLOOK — INTEGRATED CATALYST SYNTHESIS ───────
     outlook_intel_html = ""
     if cited_list:
         n_co_cited = sum(1 for x in cited_list if x["kind"] != "nuntii_sector")
@@ -675,7 +675,7 @@ def build_news_and_developments_synthesis(
             f"Any divergence between subsequent public filings/press releases and the real cash-flow or technical levels documented above should trigger an immediate reassessment under the falsification rules below.</p>"
         )
 
-    # ── 8. §VII SOURCES & REFERENCES REGISTER + NARRATIVE ARC ────────────────
+    # ── 8. §VI SOURCES & REFERENCES REGISTER + NARRATIVE ARC ────────────────
     # Include remaining high-value uncited items (up to 14 total references) so nothing material is lost
     for extra in (uniq_company + macro_items):
         if len(cited_list) >= 14:
@@ -689,7 +689,7 @@ def build_news_and_developments_synthesis(
         dev_arc_html = (
             f'<div class="exemplum"><p><strong>Narrative Arc of Recent Filings, News &amp; Developments:</strong> '
             f'All material public news excerpts, Energy Desk development posts, Nuntii wire analyses, and official corporate website disclosures '
-            f'have been integrated inline across <strong>§I–§VI</strong> and <strong>§VIII</strong> with clickable numbered citations. '
+            f'have been integrated inline across <strong>§I–§V</strong> and <strong>§VII</strong> with clickable numbered citations. '
             f'Use the numbered <strong>Sources &amp; References Register</strong> below to jump directly to any primary filing, press release, or public news source cited in the text.</p></div>'
         )
 

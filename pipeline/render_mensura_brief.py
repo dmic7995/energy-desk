@@ -937,6 +937,41 @@ def render_sa_essay_markdown(raw_md: str, chart_slots: Optional[Dict[str, str]] 
     return "\n".join(out)
 
 
+ESSAY_TOPICS = (("financials", re.compile(r"^financ", re.I)),
+                ("technicals", re.compile(r"^technical", re.I)),
+                ("outlook", re.compile(r"^conclusion|^outlook", re.I)))
+
+
+def split_sa_essay(raw_md: str) -> Dict[str, str]:
+    """Split the essay markdown by topic so each part can sit in the brief section it belongs to.
+
+    Returns markdown for: head (headline and standfirst), thesis (a closing "The thesis ..." paragraph
+    of the company section), corporate (the company section without its heading), financials,
+    technicals, outlook, and other (any section that matches none, kept in the summary). Section
+    headings are dropped: the brief's own headings take their place.
+    """
+    parts: Dict[str, List[str]] = {k: [] for k in ("head", "thesis", "corporate", "financials", "technicals", "outlook", "other")}
+    cur = "head"
+    for line in raw_md.replace("\r\n", "\n").splitlines():
+        m = re.match(r"^##\s+(.+?)\s*$", line)
+        if m and not line.startswith("###"):
+            title = m.group(1)
+            cur = next((k for k, rx in ESSAY_TOPICS if rx.search(title)), None) or (
+                "corporate" if not any(parts["corporate"]) else "other")
+            if cur == "other":
+                parts["other"].append(line)
+            continue
+        parts[cur].append(line)
+    corp = "\n".join(parts["corporate"]).strip()
+    paras = [x for x in re.split(r"\n\s*\n", corp) if x.strip()]
+    if paras and re.match(r"^\s*(The|Our)\s+thesis\b", paras[-1], re.I):
+        parts["thesis"] = [paras.pop()]
+        corp = "\n\n".join(paras)
+    out = {k: "\n".join(v).strip() for k, v in parts.items()}
+    out["corporate"] = corp
+    return out
+
+
 def load_bars_csv(path: Path) -> List[Dict[str, Any]]:
     if not path.exists():
         return []
@@ -3123,7 +3158,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     # ══════════════════════════════════════════════════════════════════════════
     # COMPREHENSIVE WRITTEN ANALYTICAL NARRATIVES (UNIFIED TA, VALUATION, OUTLOOK)
     # ══════════════════════════════════════════════════════════════════════════
-    # 1. Unified Technical & Ratio Analysis Narrative (§V)
+    # 1. Technical & Ratio Analysis Narrative (§IV)
     ta_paras: List[str] = []
     if tech_snap and px:
         s50, s200 = tech_snap.get("sma50"), tech_snap.get("sma200")
@@ -3195,7 +3230,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
         ta_paras.append(f'<p>{" ".join(ratio_bits)}</p>')
     ta_narrative_html = f'<div class="exemplum">{"".join(ta_paras)}</div>' if ta_paras else ""
 
-    # 2. Valuation, Forensic Quality & Street Cross-Check Narrative (§VI)
+    # 2. Valuation, Forensic Quality & Street Cross-Check Narrative (§V)
     val_paras: List[str] = []
     v_line = f"<strong>Valuation &amp; Forensic Cross-Check:</strong> At {fmt_money(px)} ({fmt_big_usd(mcap)} market cap), {esc(tk_u)} trades at "
     mult_bits = []
@@ -3232,7 +3267,7 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     val_paras.append(f"<p>{v_line}</p>")
     valuation_narrative_html = f'<div class="exemplum">{"".join(val_paras)}</div>'
 
-    # 3. Integrated Conclusions & Outlook Narrative (§VIII)
+    # 3. Integrated Conclusions & Outlook Narrative (§VII)
     out_bits: List[str] = []
     if px and tech_snap:
         above_200 = bool(tech_snap.get("sma200") and px > tech_snap["sma200"])
@@ -3264,13 +3299,20 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     # ASSEMBLE FULL MENSURA, NUMERUS, PONDUS HTML DOCUMENT (DEDUPLICATED 8-SECTION)
     # ══════════════════════════════════════════════════════════════════════════
     # Optional Seeking Alpha Analytical Essay (pure prose — chart_slots={} avoids duplicating
-    # canonical charts & pattern cards that appear once in §III–§V!)
+    # canonical charts & pattern cards that appear once in §III–§IV)
+    # The essay is split by topic: headline, standfirst and thesis lead §I, and its Corporate,
+    # Financials, Technical Analysis and Conclusions sections open §II, §III, §IV and §VII beside the
+    # charts and tables for the same topic, so each topic is read once, in one place.
     opus_review_html = ""
+    essay_parts: Dict[str, str] = {}
     opus_md_path = REPO_ROOT / "data" / "briefs" / "opus_reviews" / f"{safe_tk}.md"
     if opus_md_path.exists():
         raw_op = opus_md_path.read_text(encoding="utf-8").strip()
         if raw_op:
-            essay_body = render_sa_essay_markdown(raw_op, chart_slots={})
+            split = split_sa_essay(raw_op)
+            essay_parts = {k: render_sa_essay_markdown(v, chart_slots={}) for k, v in split.items() if v.strip()}
+            head_md = "\n\n".join(x for x in (split["head"], split["thesis"], split["other"]) if x.strip())
+            essay_body = render_sa_essay_markdown(head_md, chart_slots={})
             meta_op = load_json_safe(REPO_ROOT / "data" / "briefs" / "opus_reviews" / f"{safe_tk}.meta.json", {})
             model_labels = [x for x in (meta_op.get("labels") or []) if isinstance(x, str) and x.strip()]
             if model_labels:
@@ -3279,10 +3321,21 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
                 model_badge = "Claude Opus 5.5"
             opus_review_html = (
                 f'<section class="sa-essay">'
-                f'<div class="sa-kicker">Seeking Alpha Analytical Essay Draft · {esc(model_badge)} · Modeled on M&amp;T Research Group (Supporting Charts &amp; Tables in §III–§VI Below)</div>'
+                f'<div class="sa-kicker">Seeking Alpha Analytical Essay Draft · {esc(model_badge)} · Modeled on M&amp;T Research Group · '
+                f'its Corporate, Financials, Technical Analysis and Conclusions sections open §II, §III, §IV and §VII</div>'
                 f'{essay_body}'
                 f'</section>'
             )
+
+    def essay_part(key: str) -> str:
+        body = essay_parts.get(key, "")
+        return f'<section class="sa-essay sa-part">{body}</section>' if body else ""
+
+    def readout(html_in: str) -> str:
+        """The data-feed narrative, labelled as the companion to the essay when one is present."""
+        if not html_in or not essay_parts:
+            return html_in
+        return f'<div class="readout"><span class="readout-k">Data-feed readout</span>{html_in}</div>'
 
     # Render Executive Scorecard ONLY when no full Seeking Alpha essay is present (eliminates duplicate summary!)
     exec_scorecard_html = "" if opus_review_html else (
@@ -3378,6 +3431,9 @@ a:hover{{text-decoration-color:var(--red)}}
 .optio h3{{margin:0 0 .35rem;font-size:.98rem}}
 .exemplum{{background:var(--tint);padding:.72rem .95rem;margin:.8rem 0;border-left:3px solid var(--red);font-size:.96rem;line-height:1.52}}
 .sa-essay{{background:var(--surface);border-top:2.2px solid var(--red);border-bottom:2.2px solid var(--red);padding:1rem 1.15rem .9rem;margin:1rem 0}}
+.sa-essay.sa-part{{background:none;border:0;border-left:2px solid var(--red);padding:.15rem 0 .15rem 1rem;margin:.6rem 0 1.1rem}}
+.readout{{margin:.8rem 0}}
+.readout-k{{display:block;font:400 .74rem/1.2 "IM FELL English SC",serif;letter-spacing:.08em;color:var(--muted,var(--ink));text-transform:lowercase;margin-bottom:.15rem}}
 .sa-kicker{{font:400 .78rem/1.24 "IM FELL English SC",serif;letter-spacing:.08em;color:var(--red);text-transform:lowercase;margin-bottom:.4rem}}
 .sa-headline{{font:600 1.52rem/1.2 "EB Garamond",serif;color:var(--ink);margin:.15rem 0 .4rem}}
 .sa-deck{{font:italic 1.04rem/1.38 "EB Garamond",serif;color:var(--soft);margin:0 0 .75rem;text-align:left}}
@@ -3542,8 +3598,9 @@ code{{font-size:.84rem}}
   {news_synth["exec_intel_html"]}
   {opus_review_html}
 
-  <h2>II. Corporate Profile, Revenue Footprint &amp; 2024–2026 Operational Projects<em>Operating assets, reporting structure, 2024–2026 SEC project execution, and direct corporate website disclosures.</em></h2>
-  <p class="lead">{esc(profile_intro["paragraph"])}</p>
+  <h2>II. Corporate Overview — Profile, Revenue Footprint &amp; 2024–2026 Operational Projects<em>The company, its record since 2024, operating assets and reporting structure, SEC project execution, and corporate website disclosures, in one place.</em></h2>
+  {essay_part("corporate")}
+  {readout(f'<p>{esc(profile_intro["paragraph"])}</p>') if essay_parts else f'<p class="lead">{esc(profile_intro["paragraph"])}</p>'}
   <p class="profile-sources"><strong>Profile Sources Synthesized:</strong> {esc(", ".join(profile_intro["sources"]))}.</p>
   <div class="bm-table-wrap"><table class="tbl-kv">
     <thead><tr><th>Attribute</th><th>Detail</th><th>Market Structure</th><th>Detail</th></tr></thead>
@@ -3558,20 +3615,23 @@ code{{font-size:.84rem}}
   {projects_timeline_html}
   {corp_site_html}
 
-  <h2>III. Comprehensive Revenue &amp; Cash-Flow Analytics ({esc(sankey_lbl or 'Quarterly')})<em>Where revenue and cash come from, earnings-to-OCF conversion, CapEx reinvestment, and equity returns vs. creditor debt paydown.</em></h2>
+  <h2>III. Financials — Revenue, Cash Flow &amp; the Q1 2018+ Deflated Record<em>Where revenue and cash come from and where they go, then the same record in constant dollars with an industry-matched deflator.</em></h2>
+  {essay_part("financials")}
+  <h3>A. Revenue &amp; Cash-Flow Analytics ({esc(sankey_lbl or 'Quarterly')})</h3>
   {sankey_svg}
   {cf_sankey_svg}
-  {cashflow_narrative_html}
+  {readout(cashflow_narrative_html)}
   {f'<div class="exemplum">{news_synth["financial_intel_html"]}</div>' if news_synth["financial_intel_html"] else ''}
   {cap_alloc_svg}
   {f'<details class="raw-drawer"><summary>Inspect Raw Quarterly Income Statement &amp; Cash-Flow Schedules (full Q1 2018+ workbook in {esc(safe_tk)}_PPI_Reconciliation.xlsx)</summary>{fin_table_html}{cap_alloc_html}</details>' if (fin_table_html or cap_alloc_html) else '<p>No quarterly financial statements available.</p>'}
 
-  <h2>IV. Q1 2018+ Dual-Deflator Financial &amp; Cash-Flow Audit<em>Business-model deflator selection ({esc(ppi_sid)}), pre-application cash-flow check, combined Revenue-bars + EPS-lines chart, and OCF/FCF deflation.</em></h2>
+  <h3>B. Q1 2018+ Dual-Deflator Audit — {esc(ppi_sid)}</h3>
   {defl_html or '<p>Insufficient quarterly/deflator data for dual-deflator audit.</p>'}
   {render_anomaly_notes_html(safe_tk)}
   {news_synth["macro_defl_intel_html"]}
 
-  <h2>V. Unified Technical Analysis — Nominal Candlesticks, Patterns &amp; Hard-Asset / Sector / Peer Ratios<em>All nominal candlestick structure, Ichimoku/RSI/MACD, classical &amp; Tri-Peak candlestick patterns, and log-scaled weekly ratio candlesticks consolidated in one section.</em></h2>
+  <h2>IV. Technical Analysis — Nominal Candlesticks, Patterns &amp; Hard-Asset / Sector / Peer Ratios<em>The reading of the tape, then the candlestick frame, Ichimoku/RSI/MACD, classical &amp; Tri-Peak patterns and log-scaled ratio candlesticks behind it.</em></h2>
+  {essay_part("technicals")}
   <div class="bm-table-wrap"><table class="tbl-ret">
     <thead><tr><th>1D</th><th class="num">1W</th><th class="num">1M</th><th class="num">3M</th><th class="num">YTD</th><th class="num">1Y Nom.</th><th class="num">1Y Real (CPI)</th><th class="num">5Y Nom.</th><th class="num">52W Range</th></tr></thead>
     <tbody><tr>
@@ -3586,7 +3646,7 @@ code{{font-size:.84rem}}
       <td class="num">{fmt_money(rets.get("lo52"))} – {fmt_money(rets.get("hi52"))}</td>
     </tr></tbody>
   </table></div>
-  {ta_narrative_html}
+  {readout(ta_narrative_html)}
   {f'<div class="exemplum">{news_synth["ta_catalyst_intel_html"]}</div>' if news_synth["ta_catalyst_intel_html"] else ''}
   <h3>A. Nominal Daily Candlestick Frame, Ichimoku Cloud &amp; Structural Levels</h3>
   {ichi_svg}
@@ -3602,7 +3662,7 @@ code{{font-size:.84rem}}
   {"".join(secondary_ratio_svgs)}
   {bench_stats_html}
 
-  <h2>VI. Valuation, Forensic Quality, Street Consensus &amp; Peer Comparison<em>Fincept FCFE DCF (with normalized-beta check), Altman Z/Z″, Piotroski F, Beneish M, 3Y QuantStats risk, Street consensus, earnings surprises, and 6-peer matrix.</em></h2>
+  <h2>V. Valuation, Forensic Quality, Street Consensus &amp; Peer Comparison<em>Fincept FCFE DCF (with normalized-beta check), Altman Z/Z″, Piotroski F, Beneish M, 3Y QuantStats risk, Street consensus, earnings surprises, and 6-peer matrix.</em></h2>
   {valuation_narrative_html}
   {f'<div class="exemplum">{news_synth["val_catalyst_intel_html"]}</div>' if news_synth["val_catalyst_intel_html"] else ''}
   {dcf_html}
@@ -3613,12 +3673,13 @@ code{{font-size:.84rem}}
   {peer_ev_svg}
   {earn_rows_html}
 
-  <h2>VII. Sources, Citations &amp; Primary Filings Register<em>Numbered public news, Energy Desk development posts, Nuntii wire &amp; corporate website sources linked to in-text citations, plus full SEC EDGAR chronology.</em></h2>
+  <h2>VI. Sources, Citations &amp; Primary Filings Register<em>Numbered public news, Energy Desk development posts, Nuntii wire &amp; corporate website sources linked to in-text citations, plus full SEC EDGAR chronology.</em></h2>
   {nuntii_news_html}
   <details class="raw-drawer"><summary>Inspect Full Reverse-Chronological SEC EDGAR Filings, Form 4 Insiders &amp; Wire Log ({len(chron)} events)</summary>{chron_html}</details>
 
-  <h2>VIII. Conclusions, Falsification Triggers &amp; Source Provenance<em>Integrated analytical outlook, checkable invalidation triggers, highest-ROI follow-up ratios, and full data provenance.</em></h2>
-  {outlook_narrative_html}
+  <h2>VII. Conclusions &amp; Outlook — Falsification Triggers &amp; Source Provenance<em>The integrated outlook, checkable invalidation triggers, highest-ROI follow-up ratios, and full data provenance.</em></h2>
+  {essay_part("outlook")}
+  {readout(outlook_narrative_html)}
   {news_synth["outlook_intel_html"]}
   <div class="optio">
     <h3>Checkable Falsification Criteria — {esc(tk_u)}</h3>
