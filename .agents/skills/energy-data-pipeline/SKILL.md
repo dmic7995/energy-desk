@@ -19,6 +19,11 @@ The scripts in `pipeline/` that fetch, check and store the desk's market and mac
 | Energy universe: listed energy companies by SEC SIC code, rolling metrics in Polars (CONTRACTS.md §J) | `energy_universe.py`, `universe_metrics.py` | `data/universe/energy.json`, `data/universe/metrics.json`, `exports/breve/energy_universe.json` |
 | Universe analytics: breadth, correlation regimes, EIA report reactions, 3-2-1 crack (CONTRACTS.md §J) | `universe_analytics.py` (inside `universe_metrics.py`) | `data/universe/analytics.json` |
 | Universe fundamentals from SEC XBRL company facts | `universe_fundamentals.py` | `data/universe/fundamentals.json` |
+| Treasury par curve since 1990, bootstrapped zeros, bond pricer, risk-free inputs (CONTRACTS.md §K) | `rates_curve.py` | `data/rates/ust_par.csv`, `data/rates/curve.json` |
+| USD SOFR swap curve and energy swaps from DTCC trade reports (§K) | `swaps_dtcc.py` | `data/rates/swaps_history.csv`, `data/rates/energy_swaps_history.csv`, `data/rates/swaps.json` |
+| ECB reference rates since 1999 and the 99% VaR backtest (EUR = euro) (§K) | `fx_var.py` | `data/fx/ecb_reference.csv`, `data/fx/var.json` |
+| VIX/OVX regimes and the French factors (§K) | `vol_factors.py` | `data/risk/vix_ovx.csv`, `data/risk/factors_daily.csv`, `data/risk/volatility.json`, `data/bars/VIX.csv`, `data/bars/OVX.csv` |
+| Universe factor betas, VaR backtests, FX exposure (inside `universe_metrics.py`) (§K) | `universe_risk.py` | `data/risk/universe_risk.json` |
 | Breve export | `export_breve.py` | `exports/breve/` |
 
 ## Shared skills for source details
@@ -33,7 +38,7 @@ This skill leads; load one of these only for the source in hand: `eia-data` (EIA
 - Each stage writes a ready flag with `pipeline/ready_flag.py <stage> --date <session> --files ...` (CONTRACTS.md §A).
 - Workflows commit with `git pull --rebase --autostash` and push with `git -c push.negotiate=true push`.
 
-- Fetch from the source of record (EIA for inventories, BLS/FRED for price indices), not a mirror. Send a user agent with a contact URL: EIA's CDN refuses a bare custom one. Record source, URL, series ID, units, frequency, seasonal adjustment and access time with the data (`provenance`).
+- Fetch from the source of record (EIA for inventories, BLS/FRED for price indices, the Treasury for yields, DTCC for swap trades, the ECB for reference rates, Cboe for VIX/OVX, French's library for factors), not a mirror. Send a user agent with a contact URL: EIA's CDN refuses a bare custom one. Record source, URL, series ID, units, frequency, seasonal adjustment and access time with the data (`provenance`).
 - A fetch must never replace stored data with older or shorter data: keep the last good series, mark it `stale`, and log why.
 
 ## Checks

@@ -50,6 +50,18 @@ RATES = [  # key, name, group, (kind, code), seed
     ("US5Y", "US Treasury 5-year", "US Treasuries", ("yahoo", "^FVX"), None),
     ("US10Y", "US Treasury 10-year", "US Treasuries", ("yahoo", "^TNX"), "us10"),
     ("US30Y", "US Treasury 30-year", "US Treasuries", ("yahoo", "^TYX"), None),
+    # the rest of the Treasury par curve, read from data/rates/ust_par.csv (pipeline/rates_curve.py)
+    ("US1M", "US Treasury 1-month bill (par curve)", "US Treasuries", ("parcsv", "1M"), None),
+    ("US6M", "US Treasury 6-month bill (par curve)", "US Treasuries", ("parcsv", "6M"), None),
+    ("US1Y", "US Treasury 1-year (par curve)", "US Treasuries", ("parcsv", "1Y"), None),
+    ("US3Y", "US Treasury 3-year (par curve)", "US Treasuries", ("parcsv", "3Y"), None),
+    ("US7Y", "US Treasury 7-year (par curve)", "US Treasuries", ("parcsv", "7Y"), None),
+    ("US20Y", "US Treasury 20-year (par curve)", "US Treasuries", ("parcsv", "20Y"), None),
+    # dollar SOFR swaps rebuilt from DTCC trades, read from data/rates/swaps_history.csv (pipeline/swaps_dtcc.py)
+    ("USSW2", "USD SOFR swap 2-year (median DTCC trade)", "USD swaps (DTCC)", ("swapcsv", "2"), None),
+    ("USSW5", "USD SOFR swap 5-year (median DTCC trade)", "USD swaps (DTCC)", ("swapcsv", "5"), None),
+    ("USSW10", "USD SOFR swap 10-year (median DTCC trade)", "USD swaps (DTCC)", ("swapcsv", "10"), None),
+    ("USSW30", "USD SOFR swap 30-year (median DTCC trade)", "USD swaps (DTCC)", ("swapcsv", "30"), None),
     ("UK5Y", "UK gilt 5-year (zero coupon)", "UK gilts", ("boe", "IUDSNZC"), None),
     ("UK10Y", "UK gilt 10-year (zero coupon)", "UK gilts", ("boe", "IUDMNZC"), None),
     ("UK20Y", "UK gilt 20-year (zero coupon)", "UK gilts", ("boe", "IUDLNZC"), None),
@@ -69,7 +81,15 @@ SRC = {"Y": "Yahoo Finance {sym}", "S": "Stooq DJIA history (via GitHub jingerzz
        "T": "US Treasury daily par yield curve (home.treasury.gov)", "B": "Bank of England nominal zero-coupon yield",
        "M": "Japan Ministry of Finance JGB interest rates", "X": "ECB euro area AAA government spot curve",
        "R": "FRED GS10 monthly average (via datahub core/bond-yields-us-10y)", "H": "Shiller long government bond yield, monthly (via datahub core/s-and-p-500)",
-       "C": "ECB euro area 10-year long-term interest rate, monthly (IRS)"}
+       "C": "ECB euro area 10-year long-term interest rate, monthly (IRS)",
+       "D": "DTCC swap data repository: median spot-starting USD SOFR OIS trade (pipeline/swaps_dtcc.py)",
+       "V": "Cboe index history (cdn.cboe.com, pipeline/vol_factors.py)"}
+# Series another pipeline script writes straight into data/bars/; mercatus only lists them (no fetch here).
+LOCAL = [  # key, name, group, unit, decimals, writer
+    ("VIX", "Cboe VIX (S&P 500 30-day implied volatility)", "Volatility", "index points", 2, "pipeline/vol_factors.py"),
+    ("OVX", "Cboe OVX (crude oil 30-day implied volatility)", "Volatility", "index points", 2, "pipeline/vol_factors.py"),
+]
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUAL = {0: "daily OHLC", 1: "daily close only", 2: "monthly average", 3: "annual average"}
 GH = "https://raw.githubusercontent.com/"
 REVISE = 15
@@ -227,6 +247,20 @@ def fetch_rate(kind, code, since):
                     out[d] = flat(d, float(v), "M")
         if since and not out:  # month file missing: fall back to the full file
             return fetch_rate(kind, code, None)
+    elif kind == "parcsv":  # the Treasury par curve stored by pipeline/rates_curve.py
+        path = os.path.join(HERE, "data", "rates", "ust_par.csv")
+        if os.path.exists(path):
+            with open(path) as f:
+                for r in csv.DictReader(f):
+                    if r.get(code) and (not since or r["date"] >= since):
+                        out[r["date"]] = flat(r["date"], float(r[code]), "T")
+    elif kind == "swapcsv":  # median SOFR swap rates stored by pipeline/swaps_dtcc.py
+        path = os.path.join(HERE, "data", "rates", "swaps_history.csv")
+        if os.path.exists(path):
+            with open(path) as f:
+                for r in csv.DictReader(f):
+                    if r.get("tenor") == code and r.get("median") and (not since or r["date"] >= since):
+                        out[r["date"]] = flat(r["date"], round(float(r["median"]), 4), "D")
     elif kind == "ecb":
         sp = "&startPeriod=" + since if since else ""
         txt = cget(f"https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.{code}?format=csvdata" + sp)
@@ -517,6 +551,19 @@ def cmd_update(a):
             for k in ("wtd", "mtd", "qtd"):
                 sm[k]["chg_bp"] = bp(sm[k]["close"], sm[k]["open"])
             summ[key] = {"name": name, "unit": "% yield", "group": group, "rate": True, **sm}
+    for key, name, group, unit, dec, writer in ([] if getattr(a, "only_stocks", False) else LOCAL):
+        rows = read_csv(os.path.join(out_bars, f"{key}.csv"))
+        if not rows and a.prev:
+            rows = read_csv(os.path.join(a.prev, "data", "bars", f"{key}.csv"))
+        if not rows:
+            errors[key] = f"no data/bars/{key}.csv yet (written by {writer})"
+        ds = sorted(rows)
+        man.append({"key": key, "symbol": None, "name": name, "group": group, "unit": unit, "decimals": dec,
+                    "rows": len(ds), "first": ds[0] if ds else None, "last": ds[-1] if ds else None,
+                    "fetched_rows": 0, "error": errors.get(key), "segments": segments(rows, key) if rows else []})
+        sm = summarize(rows, dec) if rows else None
+        if sm:
+            summ[key] = {"name": name, "unit": unit, "group": group, **sm}
     # CPI-U for the real-dollar view
     cpi_path = os.path.join(a.out, "data", "cpi.csv")
     try:

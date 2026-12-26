@@ -156,6 +156,8 @@
       showSub('workbench', subId || 'chart');
     } else if (tabId === 'universe') {
       showSub('universe', subId || 'metrics');
+    } else if (tabId === 'risk') {
+      showSub('risk', subId || 'curve');
     }
     const q = (location.hash.split('?')[1] && tabId === 'workbench') ? '?' + location.hash.split('?')[1] : '';
     try { history.replaceState(null, '', '#' + tabId + (subId ? '/' + subId : '') + q); } catch (_) {}
@@ -172,6 +174,10 @@
     if (parent === 'universe' && subId !== 'metrics') {
       await loadScriptsSeq([...CHART_LIBS, './tracker/universe_analytics_tab.js']);
       if (window.UniverseAnalytics) window.UniverseAnalytics.show(subId);
+    }
+    if (parent === 'risk') {
+      await loadScriptsSeq([...CHART_LIBS, './tracker/rates_risk_tab.js']);
+      if (window.RatesRisk) window.RatesRisk.show(subId);
     }
     if (parent === 'coverage' && subId === 'undercovered' && !STATE.undercovered) {
       STATE.undercovered = await getJSON('./data/undercovered/history.json');
@@ -2121,7 +2127,7 @@
     const hash = (location.hash || '').slice(1);
     if (!hash) return;
     const [t, s] = hash.split('?')[0].split('/'); // '?…' carries a shared workbench chart
-    if (['overview', 'markets', 'coverage', 'briefs', 'ops', 'workbench', 'inventories', 'eia', 'universe'].includes(t)) showTab(t, s);
+    if (['overview', 'markets', 'coverage', 'briefs', 'ops', 'workbench', 'inventories', 'eia', 'universe', 'risk'].includes(t)) showTab(t, s);
   }
 
   boot();

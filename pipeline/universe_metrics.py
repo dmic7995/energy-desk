@@ -8,6 +8,7 @@ every member and four benchmarks from the Yahoo Finance chart API, and writes:
   exports/breve/energy_universe.json  a short summary for Breve Matutinum
   data/universe/analytics.json        breadth, correlation regimes, inventory reactions, crack spread
                                       (pipeline/universe_analytics.py, from the same prices)
+  data/risk/universe_risk.json        factor betas, VaR backtests, FX exposure (pipeline/universe_risk.py)
 
 Prices are fetched in full each run (about 300 symbols, a minute or two): adjusted closes change
 back through history at every dividend and split, so appending to old data would mix bases.
@@ -30,6 +31,7 @@ from pathlib import Path
 import polars as pl
 
 import universe_analytics
+import universe_risk
 
 ROOT = Path(__file__).resolve().parents[1]
 UNIVERSE = ROOT / "data" / "universe" / "energy.json"
@@ -320,6 +322,11 @@ def main() -> int:
                                   universe_analytics.load(universe_analytics.EIA),
                                   universe_analytics.load(universe_analytics.FRED))
     Path(a.analytics).write_text(json.dumps(an, separators=(",", ":")) + "\n")
+    try:  # factor betas, VaR backtests and FX exposure from the same prices (pipeline/universe_risk.py)
+        if not a.limit:
+            universe_risk.write(universe_risk.build(prices, universe["members"], now, BENCH["SPX"], m))
+    except Exception as e:  # a risk failure never blocks the metrics; the last good file stays
+        print(f"universe risk not written: {type(e).__name__}: {e}", file=sys.stderr)
     print(f"metrics: {m['counts']} as of {m['as_of']} | {prices.height:,} price rows | "
           f"fetch {t1 - t0:.0f}s, Polars {t2 - t1:.2f}s, analytics {time.time() - t3:.2f}s")
     return 0

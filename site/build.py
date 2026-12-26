@@ -26,6 +26,11 @@ PUBLIC_DATA_ALLOWLIST = [
     "data/universe/energy.json",  # the universe itself: SEC tickers and SIC codes (pipeline/energy_universe.py)
     "data/universe/analytics.json",  # breadth, correlation, report reactions, crack (pipeline/universe_analytics.py)
     "data/universe/fundamentals.json",  # SEC XBRL figures by company and sector (pipeline/universe_fundamentals.py)
+    "data/rates/curve.json",  # Treasury par and zero curves, bond pricer inputs (pipeline/rates_curve.py)
+    "data/rates/swaps.json",  # SOFR swap curve from DTCC trades, energy swap activity (pipeline/swaps_dtcc.py)
+    "data/fx/var.json",  # 99% VaR backtest on ECB reference rates (pipeline/fx_var.py)
+    "data/risk/volatility.json",  # VIX/OVX regimes (pipeline/vol_factors.py)
+    "data/risk/universe_risk.json",  # factor betas, VaR, FX exposure (pipeline/universe_risk.py)
     "data/fincept/fred_series.json",  # FRED series for the chart workbench (FRED terms notice shown on charts)
     "data/exclusions.json",
     "data/live/quotes.json",
