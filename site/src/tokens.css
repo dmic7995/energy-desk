@@ -5,6 +5,8 @@
 
 :root,
 :root[data-theme="mensura"] {
+  /* Motion: the iOS glide (fast start, long soft landing). DESIGN.md §6; one token for every transition. */
+  --ease-glide: cubic-bezier(0.32, 0.72, 0, 1);
   /* Palette */
   --bg: #F7F0DE;
   --bg-grad: radial-gradient(ellipse at top, #FBF6E8 0%, #F7F0DE 70%);

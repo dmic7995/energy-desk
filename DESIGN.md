@@ -128,4 +128,5 @@ Rubric red (`--accent: #A11A1E`) is reserved for brand structure, active navigat
 
 - **Preset C:** Rolling numbers (`T1`), signed trend indicators (`D3`), stat cards (`D1`), subtle hover lift (`D2`), smooth chart transitions (`D4`), skeletons & slow-load progress (`L1–L3`), command palette `⌘K` (`M6`), quick-action sidebar (`M7`), inline search (`M9`), confirmation pulse (`U1`), staggered entry (`T2`).
 - **Performance:** Composite-only properties (`transform`, `opacity`).
+- **Easing:** every CSS transition uses `--ease-glide: cubic-bezier(0.32, 0.72, 0, 1)` (`site/src/tokens.css`), the iOS glide: fast at launch, then a long soft landing. No `linear` or bare `ease` for movement; progress bars glide over `0.5s`, hovers and state changes over `0.12–0.18s`.
 - **Reduced motion:** Under `@media (prefers-reduced-motion: reduce)`, all transitions and animations collapse to `0.01ms` / instant state changes.
