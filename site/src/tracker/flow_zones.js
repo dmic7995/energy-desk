@@ -239,8 +239,9 @@
     if (window['chartjs-plugin-annotation']) try { window.Chart.register(window['chartjs-plugin-annotation']); } catch (_) { /* already */ }
     document.head.appendChild(el('style', { text:
 `#${HOST_ID} .fz-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;margin-bottom:6px}
-#${HOST_ID} .fz-kpi{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin:6px 0}
-#${HOST_ID} .fz-signal{font-weight:600;font-size:13px;margin:4px 0 8px}
+#${HOST_ID} .fz-status{flex-basis:100%} /* own line from the start, and room kept for the two lines below, so the charts do not jump */
+#${HOST_ID} .fz-kpi{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin:6px 0;min-height:1.5em}
+#${HOST_ID} .fz-signal{font-weight:600;font-size:13px;margin:4px 0 8px;min-height:1.5em}
 #${HOST_ID} .fz-box{position:relative;height:320px;margin-bottom:8px}
 #${HOST_ID} table{width:100%;border-collapse:collapse;font-size:12px}
 #${HOST_ID} td,#${HOST_ID} th{padding:3px 6px;border-bottom:1px solid rgba(0,0,0,.08);text-align:left}
