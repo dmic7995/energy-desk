@@ -781,3 +781,7 @@ tbody tr:hover { background: var(--surface-alt); }
 .ua-flags { font-size: 0.8rem; color: var(--muted); max-width: 420px; }
 .ua-details summary { cursor: pointer; font: 400 0.95rem var(--sc); margin: 14px 0 6px; min-height: 32px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Rates & Risk tab (site/src/tracker/rates_risk_tab.js): Basel traffic-light marker beside its label */
+.rr-dot { display: inline-block; width: 0.6em; height: 0.6em; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
+.ua-host .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

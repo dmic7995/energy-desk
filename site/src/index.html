@@ -39,7 +39,8 @@
         <button type="button" class="ptab" role="tab" data-tab="workbench" aria-selected="false">V. Chart Workbench</button>
         <button type="button" class="ptab" role="tab" data-tab="inventories" aria-selected="false">VI. Inventories</button>
         <button type="button" class="ptab" role="tab" data-tab="universe" aria-selected="false">VII. Universe</button>
-        <button type="button" class="ptab" role="tab" data-tab="ops" aria-selected="false">VIII. Operations</button>
+        <button type="button" class="ptab" role="tab" data-tab="risk" aria-selected="false">VIII. Rates &amp; Risk</button>
+        <button type="button" class="ptab" role="tab" data-tab="ops" aria-selected="false">IX. Operations</button>
       </nav>
 
       <div class="top-actions">
@@ -486,6 +487,58 @@
             <div class="card-head"><h2>Fundamentals — Reported Figures for Every SEC Filer</h2></div>
             <p class="muted">Revenue, operating cash flow, capital spending, free cash flow and debt from SEC XBRL filings since 2018, summed by sector, with revenue in 2018 prices using each industry's producer price index, and free-cash-flow yields.</p>
             <div id="universe-fundamentals" class="ua-host"><p class="muted">Loading…</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-risk" role="tabpanel" hidden>
+        <div class="subbar">
+          <div class="subtabs" role="tablist" aria-label="Rates and Risk Sections">
+            <button type="button" class="stab" role="tab" data-parent="risk" data-sub="curve" aria-selected="true">Treasury Curve</button>
+            <button type="button" class="stab" role="tab" data-parent="risk" data-sub="swaps" aria-selected="false">Swaps (DTCC)</button>
+            <button type="button" class="stab" role="tab" data-parent="risk" data-sub="fxvar" aria-selected="false">FX &amp; VaR</button>
+            <button type="button" class="stab" role="tab" data-parent="risk" data-sub="volatility" aria-selected="false">Volatility</button>
+            <button type="button" class="stab" role="tab" data-parent="risk" data-sub="factors" aria-selected="false">Factor Betas</button>
+          </div>
+        </div>
+
+        <div class="subpanel" id="sub-risk-curve">
+          <article class="card">
+            <div class="card-head"><h2>Treasury Curve — Par, Zero and a Bond Pricer</h2></div>
+            <p class="muted">Daily par yields from the US Treasury since 1990, a zero curve bootstrapped from them, and a pricer that discounts any bullet bond on today&rsquo;s curve. The risk-free rates the briefs cite come from here.</p>
+            <div id="risk-curve" class="ua-host"><p class="muted">Loading…</p></div>
+          </article>
+        </div>
+
+        <div class="subpanel" id="sub-risk-swaps" hidden>
+          <article class="card">
+            <div class="card-head"><h2>Dollar Swap Curve — Rebuilt from Reported Trades</h2></div>
+            <p class="muted">Every USD SOFR swap reported to the DTCC swap data repository, filtered to spot-starting outright trades, with the median rate at each maturity; spreads to Treasuries; and the day&rsquo;s oil, gas and refined-product swap prints.</p>
+            <div id="risk-swaps" class="ua-host"><p class="muted">Loading…</p></div>
+          </article>
+        </div>
+
+        <div class="subpanel" id="sub-risk-fxvar" hidden>
+          <article class="card">
+            <div class="card-head"><h2>FX &amp; VaR — 99% Backtest on ECB Reference Rates</h2></div>
+            <p class="muted">ECB euro reference rates since 1999, turned into dollar crosses, and a one-day 99% historical VaR checked day by day against what happened. EUR here is the euro.</p>
+            <div id="risk-fxvar" class="ua-host"><p class="muted">Loading…</p></div>
+          </article>
+        </div>
+
+        <div class="subpanel" id="sub-risk-volatility" hidden>
+          <article class="card">
+            <div class="card-head"><h2>Volatility Regimes — OVX and VIX</h2></div>
+            <p class="muted">Oil and equity implied volatility from Cboe, each ranked against its own previous five years, and how energy sectors moved in each regime.</p>
+            <div id="risk-volatility" class="ua-host"><p class="muted">Loading…</p></div>
+          </article>
+        </div>
+
+        <div class="subpanel" id="sub-risk-factors" hidden>
+          <article class="card">
+            <div class="card-head"><h2>Factor Betas — What Drives Each Energy Name</h2></div>
+            <p class="muted">Fama-French five factors, momentum and the oil industry from Kenneth French&rsquo;s data library, fitted to three years of daily returns for every company in the energy universe, with each name&rsquo;s VaR backtest and, for foreign issuers, its sensitivity to the home currency.</p>
+            <div id="risk-factors" class="ua-host"><p class="muted">Loading…</p></div>
           </article>
         </div>
       </section>

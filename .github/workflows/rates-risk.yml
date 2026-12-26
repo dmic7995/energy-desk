@@ -1,0 +1,69 @@
+name: W22 Rates & Risk
+# Treasury curve and bond pricer, the SOFR swap curve and energy swaps from DTCC, the ECB FX VaR
+# backtest, VIX/OVX regimes and the French factors (CONTRACTS.md §K). Runs each weekday evening before
+# W21 Energy Universe (23:15 UTC), which reads the factors, regimes, FX and risk-free rate for the
+# per-company betas and VaR (pipeline/universe_risk.py). Sources publish after the US close.
+on:
+  schedule:
+    - cron: '35 22 * * 1-5'
+    - cron: '35 0,2 * * 2-6'
+  workflow_dispatch:
+    inputs:
+      full_treasury:
+        description: "Refetch every Treasury year since 1990"
+        type: boolean
+        default: false
+      dtcc_days:
+        description: "Business days of DTCC files to check (fills gaps, up to 40 a run)"
+        type: string
+        default: "10"
+permissions:
+  contents: write
+concurrency:
+  group: rates-risk
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy
+      - name: Timezone gate (after 17:30 ET, once per session)
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python pipeline/tz_gate.py --between 17:30-09:15 --tz America/New_York --once-per-session data/_state/rates_risk_session.txt --soft
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Treasury par curve, bootstrap and example bond
+        if: steps.gate.outputs.ok == 'true'
+        run: python pipeline/rates_curve.py ${{ inputs.full_treasury && '--full' || '' }}
+      - name: DTCC swaps (rates and commodities)
+        if: steps.gate.outputs.ok == 'true'
+        run: python pipeline/swaps_dtcc.py --days "${{ inputs.dtcc_days || '10' }}" --max-fetch 40
+      - name: ECB reference rates and VaR backtest
+        if: steps.gate.outputs.ok == 'true'
+        run: python pipeline/fx_var.py
+      - name: VIX, OVX and the French factors
+        if: steps.gate.outputs.ok == 'true'
+        run: python pipeline/vol_factors.py
+      - name: Ready flag
+        if: steps.gate.outputs.ok == 'true'
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python pipeline/tz_gate.py --between 17:30-09:15 --tz America/New_York --mark data/_state/rates_risk_session.txt
+          fi
+          SESSION=$(python -c "import json; print(json.load(open('data/rates/curve.json'))['as_of'])")
+          python pipeline/ready_flag.py rates-risk --date "$SESSION" --files data/rates/curve.json data/rates/swaps.json data/fx/var.json data/risk/volatility.json
+      - name: Commit if changed
+        if: steps.gate.outputs.ok == 'true'
+        run: |
+          git config user.name "energy-desk-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/rates/ data/fx/ data/risk/ data/bars/VIX.csv data/bars/OVX.csv data/_ready/rates-risk/ data/_state/ || true
+          git diff --cached --quiet || (git commit -m "data(rates): Treasury curve, DTCC swaps, FX VaR, volatility [skip ci]" && (git -c push.negotiate=true push || (git pull --rebase --autostash && git -c push.negotiate=true push)))

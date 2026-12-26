@@ -12,6 +12,11 @@ Output: data/briefs/figures/<TK>.json
 The `universe` block places the ticker among listed energy companies (data/universe/metrics.json,
 CONTRACTS.md §J): its rolling metrics, its sector's medians, the gap to each median in percentage
 points, and its rank in the sector. A draft citing these says the date (`as_of`) and the sector size (`n`).
+
+The `risk` block (data/risk/universe_risk.json, CONTRACTS.md §K) carries the Treasury risk-free inputs,
+the ticker's factor betas with t-statistics and sample size, its 99 % VaR backtest, and for foreign
+issuers its sensitivity to the home currency. A draft citing a beta gives its window and n; a VaR
+figure gives the break count against the expected count.
 """
 from __future__ import annotations
 
@@ -56,6 +61,7 @@ def shares_of_revenue(row: Dict[str, Any], rev_key: str = "revenue") -> Dict[str
 
 
 UNIVERSE = ROOT / "data" / "universe" / "metrics.json"
+RISK = ROOT / "data" / "risk" / "universe_risk.json"
 U_METRICS = ["ret_1w", "ret_1m", "ret_3m", "ret_12m", "mom_12_1", "vol_20", "vol_60", "vol_ratio", "dd_52w",
              "max_dd", "beta_wti", "corr_wti", "beta_hh", "corr_hh", "beta_xle", "beta_spx", "adv_20"]
 U_MEDIANS = ["ret_1m", "ret_12m", "vol_60", "beta_wti", "beta_hh", "dd_52w"]
@@ -95,7 +101,28 @@ def universe_figures(tk: str, u: Optional[Dict[str, Any]]) -> Optional[Dict[str,
     return out
 
 
-def figures(s: Dict[str, Any], universe: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+def risk_figures(tk: str, risk: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """Risk-free inputs plus the ticker's factor betas, VaR backtest and FX sensitivity, or None."""
+    if not risk:
+        return None
+    me = next((m for m in risk.get("members") or [] if m.get("ticker") == tk), None)
+    if not me:
+        return None
+    out: Dict[str, Any] = {"as_of": risk.get("as_of"), "rf": risk.get("rf"),
+                           "factors_last_date": risk.get("factors_last_date")}
+    for k in ("factors", "var", "fx"):
+        if me.get(k):
+            out[k] = me[k]
+    sec = next((x for x in risk.get("sectors") or [] if x.get("sector") == me.get("sector")), None)
+    if sec:
+        out["sector"] = me.get("sector")
+        out["sector_n"] = sec.get("n")
+        out["sector_median_betas"] = sec.get("median_betas")
+    return out
+
+
+def figures(s: Dict[str, Any], universe: Optional[Dict[str, Any]] = None,
+            risk: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     out: Dict[str, Any] = {"ticker": s.get("ticker"), "from_summary_compiled": s.get("compiled_date"),
                            "computed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     qf = [q for q in s.get("quarterly_financials") or [] if isinstance(q, dict)]
@@ -163,6 +190,9 @@ def figures(s: Dict[str, Any], universe: Optional[Dict[str, Any]] = None) -> Dic
     uf = universe_figures(str(s.get("ticker") or ""), universe)
     if uf:
         out["universe"] = uf
+    rk = risk_figures(str(s.get("ticker") or ""), risk)
+    if rk:
+        out["risk"] = rk
     return out
 
 
@@ -173,6 +203,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     rc = 0
     universe = json.loads(UNIVERSE.read_text(encoding="utf-8")) if UNIVERSE.exists() else None
+    risk = json.loads(RISK.read_text(encoding="utf-8")) if RISK.exists() else None
     for tk in [t for x in a.tickers for t in x.split(",") if t]:
         p = BRIEFS / "summaries" / f"{tk.replace(':', '_')}.json"
         if not p.exists():
@@ -181,7 +212,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             continue
         summ = json.loads(p.read_text(encoding="utf-8"))
         summ.setdefault("ticker", tk)
-        f = figures(summ, universe)
+        f = figures(summ, universe, risk)
         (OUT / f"{tk.replace(':', '_')}.json").write_text(json.dumps(f, indent=1), encoding="utf-8")
         print(f"ok   {tk}: {len(f['quarters'])} quarters, {len(f['annual'])} years, {len(f['price_levels']) - 1} price distances, "
               f"{'universe ' + str(f['universe']['sector']) if f.get('universe') else 'not in the energy universe'}")

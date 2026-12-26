@@ -54,6 +54,11 @@ FEATURES = {
     "workbench/reaction": ["#report-reaction .rr-kpi", "#report-reaction canvas"],
     "workbench/ppi": ["#ppi-reconciliation canvas, #ppi-reconciliation table"],
     "inventories": [],
+    "risk": ["#risk-curve canvas", "#risk-curve input"],
+    "risk/swaps": ["#risk-swaps .kpi", "#risk-swaps canvas"],
+    "risk/fxvar": ["#risk-fxvar .kpi", "#risk-fxvar table"],
+    "risk/volatility": ["#risk-volatility .kpi", "#risk-volatility canvas"],
+    "risk/factors": ["#risk-factors select", "#risk-factors table"],
     "ops": [],
 }
 
@@ -68,6 +73,12 @@ SUB_STEPS = {
     "workbench": [
         ("workbench/reaction", "sub", "reaction"),
         ("workbench/ppi", "sub", "ppi"),
+    ],
+    "risk": [
+        ("risk/swaps", "sub", "swaps"),
+        ("risk/fxvar", "sub", "fxvar"),
+        ("risk/volatility", "sub", "volatility"),
+        ("risk/factors", "sub", "factors"),
     ],
 }
 
