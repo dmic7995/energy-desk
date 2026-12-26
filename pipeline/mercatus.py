@@ -453,7 +453,8 @@ def load_stocks(paths, skip_syms=()):
         if path and os.path.exists(path):
             items = json.load(open(path))
             lst = os.path.splitext(os.path.basename(path))[0]
-            allitems += [{**it, "_list": lst} for it in (items.get("stocks", items) if isinstance(items, dict) else items)]
+            # data/lists/ also holds lookup files with no "stocks" list (industry_map.json): they are not watchlists.
+            allitems += [{**it, "_list": lst} for it in (items.get("stocks", []) if isinstance(items, dict) else items)]
     seen, meta, out = set(), {}, []
     for it in allitems:
         t = str(it["ticker"]).strip().upper()
