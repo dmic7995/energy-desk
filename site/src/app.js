@@ -251,8 +251,11 @@
     }
     const liveQ = STATE.live && STATE.live.q;
     if (!liveQ) return merged;
+    // A live quote may only replace an older bar: if the live job stops, the newer evening close must win.
+    const liveIsLater = String(STATE.live.at || '') > String((STATE.summary && STATE.summary.updated_at) || '');
+    const isFresh = (q, s) => q[0] > (s.date || '') || (q[0] === s.date && liveIsLater);
     for (const [k, q] of Object.entries(liveQ)) {
-      if (merged[k] && q && q[4] != null && q[5]) {
+      if (merged[k] && q && q[4] != null && q[5] && isFresh(q, merged[k])) {
         merged[k] = {
           ...merged[k],
           close: q[4],
