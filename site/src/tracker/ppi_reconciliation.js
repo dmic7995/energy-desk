@@ -55,7 +55,7 @@
 #${HOST_ID} .ppi-vc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
 #${HOST_ID} .ppi-vc-title{font:600 14px/1.3 var(--sc);color:var(--ink);margin:0}
 #${HOST_ID} .ppi-vc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin-top:8px}
-#${HOST_ID} .ppi-tier-card{text-align:left;border:1px solid var(--line);border-radius:var(--radius-sm,2px);background:var(--surface-alt);padding:8px 10px;cursor:pointer;color:var(--ink);transition:border-color .15s}
+#${HOST_ID} .ppi-tier-card{text-align:left;border:1px solid var(--line);border-radius:var(--radius-sm,2px);background:var(--surface-alt);padding:8px 10px;cursor:pointer;color:var(--ink);transition:border-color .15s var(--ease-glide)}
 #${HOST_ID} .ppi-tier-card[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 2px 0 var(--accent);background:var(--surface)}
 #${HOST_ID} .ppi-tier-card .t-name{display:block;font:600 12px/1.25 var(--sc);color:var(--ink)}
 #${HOST_ID} .ppi-tier-card .t-meta{display:block;font:500 11px/1.3 var(--mono);color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
