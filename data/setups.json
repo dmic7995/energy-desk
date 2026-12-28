@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-25",
- "generated_at": "2026-12-27T01:03:23Z",
+ "asof": "2026-12-26",
+ "generated_at": "2026-12-28T01:42:23Z",
  "rules": "Levels: prior week, month and year open/high/low/close and the current week, month and year opens. Long: a close through a level held for up to 3 sessions (break & hold) or a test of a level that closes back above it (bounce), with Force Index above zero and building. Shorts mirror it. Entry: retest limit or at market after a break, stop order beyond the signal bar after a bounce; stop 1 ATR through the level (break) or 0.25 ATR beyond the 3-bar swing (bounce), 0.75 to 3.5 ATR; target the next level at least 1R away, else 2R. Adds: a held retest, a Force Index pullback to zero that turns, a close through the next level. Requires volume.",
  "items": [
   {
@@ -267,6 +267,152 @@
     "Force Index crossed zero in the last 5 sessions"
    ],
    "score": 16.24
+  },
+  {
+   "key": "S_XMRUSD",
+   "name": "Monero",
+   "ticker": "XMRUSD",
+   "group": "Crypto",
+   "dir": "long",
+   "setups": [
+    "Break & hold \u00b7 Prev week high"
+   ],
+   "kind": "Break & hold",
+   "level": {
+    "name": "Prev week high",
+    "p": 391.182,
+    "tf": "W"
+   },
+   "cluster": [
+    "Week open",
+    "Prev week close",
+    "Month open",
+    "Prev month low",
+    "Prev month close"
+   ],
+   "fi": 16.75,
+   "fi_cross": true,
+   "date": "2026-12-26",
+   "close": 389.811,
+   "entry": 389.811,
+   "entry_note": "at market",
+   "stop": 365.772,
+   "target": 433.272,
+   "target_name": "Year open",
+   "rr": 1.81,
+   "atr": 25.41,
+   "risk_pct": 6.17,
+   "adds": [
+    {
+     "p": 393.723,
+     "text": "Add on a retest of prev week high that holds while Force Index stays above zero"
+    },
+    {
+     "p": null,
+     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 391.182"
+    },
+    {
+     "p": 433.272,
+     "text": "Add on a close through year open with Force Index rising; trail the stop to prev week high"
+    }
+   ],
+   "levels": [
+    {
+     "name": "Week open",
+     "p": 379.736,
+     "tf": "W",
+     "since": "2026-12-21"
+    },
+    {
+     "name": "Prev week high",
+     "p": 391.182,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week low",
+     "p": 338.7,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week close",
+     "p": 379.736,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week open",
+     "p": 362.635,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Month open",
+     "p": 393.736,
+     "tf": "M",
+     "since": "2026-12-01"
+    },
+    {
+     "name": "Prev month high",
+     "p": 646.519,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month low",
+     "p": 378.974,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month close",
+     "p": 393.736,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month open",
+     "p": 598.232,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Year open",
+     "p": 433.272,
+     "tf": "Y",
+     "since": "2026-01-01"
+    },
+    {
+     "name": "Prev year high",
+     "p": 497.161,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year low",
+     "p": 233.091,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year close",
+     "p": 433.272,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year open",
+     "p": 277.758,
+     "tf": "Y",
+     "since": "2025-05-06"
+    }
+   ],
+   "confluence": [
+    "levels within \u00bd ATR: Week open, Prev week close, Month open, Prev month low, Prev month close",
+    "Force Index crossed zero in the last 5 sessions"
+   ],
+   "score": 14
   },
   {
    "key": "WTI",
@@ -560,150 +706,6 @@
    "score": 12.89
   },
   {
-   "key": "S_TAOUSD",
-   "name": "Bittensor",
-   "ticker": "TAOUSD",
-   "group": "Crypto",
-   "dir": "long",
-   "setups": [
-    "Bounce \u00b7 Prev month low"
-   ],
-   "kind": "Bounce",
-   "level": {
-    "name": "Prev month low",
-    "p": 166.438,
-    "tf": "M"
-   },
-   "cluster": [
-    "Week open",
-    "Prev week close",
-    "Prev year low"
-   ],
-   "fi": 15.23,
-   "fi_cross": true,
-   "date": "2026-12-25",
-   "close": 173.296,
-   "entry": 174.184,
-   "entry_note": "stop order beyond the signal bar",
-   "stop": 155.658,
-   "target": 218.796,
-   "target_name": "Prev year close",
-   "rr": 2.41,
-   "atr": 9.861,
-   "risk_pct": 10.64,
-   "adds": [
-    {
-     "p": 167.424,
-     "text": "Add on a retest of prev month low that holds while Force Index stays above zero"
-    },
-    {
-     "p": null,
-     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 166.438"
-    },
-    {
-     "p": 218.796,
-     "text": "Add on a close through prev year close with Force Index rising; trail the stop to prev month low"
-    }
-   ],
-   "levels": [
-    {
-     "name": "Week open",
-     "p": 169.321,
-     "tf": "W",
-     "since": "2026-12-21"
-    },
-    {
-     "name": "Prev week high",
-     "p": 181.851,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week low",
-     "p": 141.835,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week close",
-     "p": 169.321,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week open",
-     "p": 148.334,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Month open",
-     "p": 183.247,
-     "tf": "M",
-     "since": "2026-12-01"
-    },
-    {
-     "name": "Prev month high",
-     "p": 239.308,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month low",
-     "p": 166.438,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month close",
-     "p": 183.247,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month open",
-     "p": 236.803,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Year open",
-     "p": 218.797,
-     "tf": "Y",
-     "since": "2026-01-01"
-    },
-    {
-     "name": "Prev year high",
-     "p": 536.879,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year low",
-     "p": 162.109,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year close",
-     "p": 218.796,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year open",
-     "p": 344.184,
-     "tf": "Y",
-     "since": "2025-05-05"
-    }
-   ],
-   "confluence": [
-    "levels within \u00bd ATR: Week open, Prev week close, Prev year low",
-    "Force Index crossed zero in the last 5 sessions"
-   ],
-   "score": 12
-  },
-  {
    "key": "SPX",
    "name": "S&P 500",
    "ticker": null,
@@ -849,149 +851,149 @@
    "score": 12
   },
   {
-   "key": "S_XMRUSD",
-   "name": "Monero",
-   "ticker": "XMRUSD",
+   "key": "S_HYPEUSD",
+   "name": "Hyperliquid",
+   "ticker": "HYPEUSD",
    "group": "Crypto",
    "dir": "long",
    "setups": [
-    "Break & hold \u00b7 Prev week high"
+    "Bounce \u00b7 Week open"
    ],
-   "kind": "Break & hold",
+   "kind": "Bounce",
    "level": {
-    "name": "Prev week high",
-    "p": 391.182,
+    "name": "Week open",
+    "p": 67.159,
     "tf": "W"
    },
    "cluster": [
-    "Week open",
+    "Prev week high",
     "Prev week close",
     "Month open",
     "Prev month close"
    ],
-   "fi": 16.3,
+   "fi": 14.68,
    "fi_cross": true,
-   "date": "2026-12-25",
-   "close": 414.622,
-   "entry": 393.611,
-   "entry_note": "limit on a retest of prev week high",
-   "stop": 366.89,
-   "target": 433.272,
-   "target_name": "Year open",
-   "rr": 1.48,
-   "atr": 24.292,
-   "risk_pct": 6.79,
+   "date": "2026-12-26",
+   "close": 69.499,
+   "entry": 70.492,
+   "entry_note": "stop order beyond the signal bar",
+   "stop": 67.129,
+   "target": 80.582,
+   "target_name": "3R (next level, prev month open, is 5.2R away)",
+   "rr": 3.0,
+   "atr": 3.511,
+   "risk_pct": 4.77,
    "adds": [
     {
-     "p": 393.611,
-     "text": "Add on a retest of prev week high that holds while Force Index stays above zero"
+     "p": 67.51,
+     "text": "Add on a retest of week open that holds while Force Index stays above zero"
     },
     {
      "p": null,
-     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 391.182"
+     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 67.159"
     },
     {
-     "p": 433.272,
-     "text": "Add on a close through year open with Force Index rising; trail the stop to prev week high"
+     "p": 87.844,
+     "text": "Add on a close through prev month open with Force Index rising; trail the stop to week open"
     }
    ],
    "levels": [
     {
      "name": "Week open",
-     "p": 379.736,
+     "p": 67.159,
      "tf": "W",
      "since": "2026-12-21"
     },
     {
      "name": "Prev week high",
-     "p": 391.182,
+     "p": 67.864,
      "tf": "W",
      "since": "2026-12-14"
     },
     {
      "name": "Prev week low",
-     "p": 338.7,
+     "p": 59.21,
      "tf": "W",
      "since": "2026-12-14"
     },
     {
      "name": "Prev week close",
-     "p": 379.736,
+     "p": 67.159,
      "tf": "W",
      "since": "2026-12-14"
     },
     {
      "name": "Prev week open",
-     "p": 362.635,
+     "p": 61.485,
      "tf": "W",
      "since": "2026-12-14"
     },
     {
      "name": "Month open",
-     "p": 393.736,
+     "p": 67.808,
      "tf": "M",
      "since": "2026-12-01"
     },
     {
      "name": "Prev month high",
-     "p": 646.519,
+     "p": 88.762,
      "tf": "M",
      "since": "2026-11-01"
     },
     {
      "name": "Prev month low",
-     "p": 378.974,
+     "p": 55.868,
      "tf": "M",
      "since": "2026-11-01"
     },
     {
      "name": "Prev month close",
-     "p": 393.736,
+     "p": 67.808,
      "tf": "M",
      "since": "2026-11-01"
     },
     {
      "name": "Prev month open",
-     "p": 598.232,
+     "p": 87.844,
      "tf": "M",
      "since": "2026-11-01"
     },
     {
      "name": "Year open",
-     "p": 433.272,
+     "p": 25.434,
      "tf": "Y",
      "since": "2026-01-01"
     },
     {
      "name": "Prev year high",
-     "p": 497.161,
+     "p": 59.393,
      "tf": "Y",
      "since": "2025-05-05"
     },
     {
      "name": "Prev year low",
-     "p": 233.091,
+     "p": 19.557,
      "tf": "Y",
      "since": "2025-05-05"
     },
     {
      "name": "Prev year close",
-     "p": 433.272,
+     "p": 25.434,
      "tf": "Y",
      "since": "2025-05-05"
     },
     {
      "name": "Prev year open",
-     "p": 280.272,
+     "p": 19.896,
      "tf": "Y",
      "since": "2025-05-05"
     }
    ],
    "confluence": [
-    "levels within \u00bd ATR: Week open, Prev week close, Month open, Prev month close",
+    "levels within \u00bd ATR: Prev week high, Prev week close, Month open, Prev month close",
     "Force Index crossed zero in the last 5 sessions"
    ],
-   "score": 12
+   "score": 11.94
   },
   {
    "key": "S_VTOL",
@@ -1283,151 +1285,6 @@
     "Force Index crossed zero in the last 5 sessions"
    ],
    "score": 11.83
-  },
-  {
-   "key": "S_HYPEUSD",
-   "name": "Hyperliquid",
-   "ticker": "HYPEUSD",
-   "group": "Crypto",
-   "dir": "long",
-   "setups": [
-    "Bounce \u00b7 Week open"
-   ],
-   "kind": "Bounce",
-   "level": {
-    "name": "Week open",
-    "p": 67.159,
-    "tf": "W"
-   },
-   "cluster": [
-    "Prev week high",
-    "Prev week close",
-    "Month open",
-    "Prev month close"
-   ],
-   "fi": 13.66,
-   "fi_cross": true,
-   "date": "2026-12-25",
-   "close": 69.857,
-   "entry": 71.021,
-   "entry_note": "stop order beyond the signal bar",
-   "stop": 64.354,
-   "target": 87.844,
-   "target_name": "Prev month open",
-   "rr": 2.52,
-   "atr": 3.482,
-   "risk_pct": 9.39,
-   "adds": [
-    {
-     "p": 67.507,
-     "text": "Add on a retest of week open that holds while Force Index stays above zero"
-    },
-    {
-     "p": null,
-     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 67.159"
-    },
-    {
-     "p": 87.844,
-     "text": "Add on a close through prev month open with Force Index rising; trail the stop to week open"
-    }
-   ],
-   "levels": [
-    {
-     "name": "Week open",
-     "p": 67.159,
-     "tf": "W",
-     "since": "2026-12-21"
-    },
-    {
-     "name": "Prev week high",
-     "p": 67.864,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week low",
-     "p": 59.21,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week close",
-     "p": 67.159,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week open",
-     "p": 61.485,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Month open",
-     "p": 67.808,
-     "tf": "M",
-     "since": "2026-12-01"
-    },
-    {
-     "name": "Prev month high",
-     "p": 88.762,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month low",
-     "p": 55.868,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month close",
-     "p": 67.808,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month open",
-     "p": 87.844,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Year open",
-     "p": 25.434,
-     "tf": "Y",
-     "since": "2026-01-01"
-    },
-    {
-     "name": "Prev year high",
-     "p": 59.393,
-     "tf": "Y",
-     "since": "2025-05-04"
-    },
-    {
-     "name": "Prev year low",
-     "p": 19.557,
-     "tf": "Y",
-     "since": "2025-05-04"
-    },
-    {
-     "name": "Prev year close",
-     "p": 25.434,
-     "tf": "Y",
-     "since": "2025-05-04"
-    },
-    {
-     "name": "Prev year open",
-     "p": 20.959,
-     "tf": "Y",
-     "since": "2025-05-04"
-    }
-   ],
-   "confluence": [
-    "levels within \u00bd ATR: Prev week high, Prev week close, Month open, Prev month close",
-    "Force Index crossed zero in the last 5 sessions"
-   ],
-   "score": 11.73
   },
   {
    "key": "S_DHT",
@@ -1876,21 +1733,21 @@
     "Month open",
     "Prev month close"
    ],
-   "fi": 14.73,
+   "fi": 14.64,
    "fi_cross": true,
-   "date": "2026-12-25",
-   "close": 95.628,
-   "entry": 95.628,
+   "date": "2026-12-26",
+   "close": 94.831,
+   "entry": 94.831,
    "entry_note": "at market",
-   "stop": 89.162,
+   "stop": 89.351,
    "target": 109.726,
    "target_name": "Prev year low",
-   "rr": 2.18,
-   "atr": 5.211,
-   "risk_pct": 6.76,
+   "rr": 2.72,
+   "atr": 5.022,
+   "risk_pct": 5.78,
    "adds": [
     {
-     "p": 94.894,
+     "p": 94.875,
      "text": "Add on a retest of week open that holds while Force Index stays above zero"
     },
     {
@@ -1973,32 +1830,32 @@
      "name": "Prev year high",
      "p": 382.934,
      "tf": "Y",
-     "since": "2025-05-05"
+     "since": "2025-05-06"
     },
     {
      "name": "Prev year low",
      "p": 109.726,
      "tf": "Y",
-     "since": "2025-05-05"
+     "since": "2025-05-06"
     },
     {
      "name": "Prev year close",
      "p": 146.158,
      "tf": "Y",
-     "since": "2025-05-05"
+     "since": "2025-05-06"
     },
     {
      "name": "Prev year open",
-     "p": 171.46,
+     "p": 176.909,
      "tf": "Y",
-     "since": "2025-05-05"
+     "since": "2025-05-06"
     }
    ],
    "confluence": [
     "levels within \u00bd ATR: Prev week close, Month open, Prev month close",
     "Force Index crossed zero in the last 5 sessions"
    ],
-   "score": 10.95
+   "score": 10.93
   },
   {
    "key": "S_NC",
@@ -2289,6 +2146,150 @@
     "Force Index crossed zero in the last 5 sessions"
    ],
    "score": 10.35
+  },
+  {
+   "key": "S_BCHUSD",
+   "name": "Bitcoin Cash",
+   "ticker": "BCHUSD",
+   "group": "Crypto",
+   "dir": "long",
+   "setups": [
+    "Bounce \u00b7 Week open"
+   ],
+   "kind": "Bounce",
+   "level": {
+    "name": "Week open",
+    "p": 182.486,
+    "tf": "W"
+   },
+   "cluster": [
+    "Prev week close",
+    "Prev week open",
+    "Prev month low"
+   ],
+   "fi": 14.19,
+   "fi_cross": true,
+   "date": "2026-12-26",
+   "close": 185.429,
+   "entry": 188.595,
+   "entry_note": "stop order beyond the signal bar",
+   "stop": 179.233,
+   "target": 212.791,
+   "target_name": "Month open",
+   "rr": 2.58,
+   "atr": 8.203,
+   "risk_pct": 4.96,
+   "adds": [
+    {
+     "p": 183.307,
+     "text": "Add on a retest of week open that holds while Force Index stays above zero"
+    },
+    {
+     "p": null,
+     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 182.486"
+    },
+    {
+     "p": 212.791,
+     "text": "Add on a close through month open with Force Index rising; trail the stop to week open"
+    }
+   ],
+   "levels": [
+    {
+     "name": "Week open",
+     "p": 182.486,
+     "tf": "W",
+     "since": "2026-12-21"
+    },
+    {
+     "name": "Prev week high",
+     "p": 188.285,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week low",
+     "p": 171.659,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week close",
+     "p": 182.486,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week open",
+     "p": 186.522,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Month open",
+     "p": 212.791,
+     "tf": "M",
+     "since": "2026-12-01"
+    },
+    {
+     "name": "Prev month high",
+     "p": 289.878,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month low",
+     "p": 180.95,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month close",
+     "p": 212.791,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month open",
+     "p": 284.962,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Year open",
+     "p": 598.96,
+     "tf": "Y",
+     "since": "2026-01-01"
+    },
+    {
+     "name": "Prev year high",
+     "p": 650.361,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year low",
+     "p": 350.637,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year close",
+     "p": 598.957,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year open",
+     "p": 353.487,
+     "tf": "Y",
+     "since": "2025-05-06"
+    }
+   ],
+   "confluence": [
+    "levels within \u00bd ATR: Prev week close, Prev week open, Prev month low",
+    "Force Index crossed zero in the last 5 sessions"
+   ],
+   "score": 9.84
   },
   {
    "key": "S_NUCL",
@@ -2697,149 +2698,6 @@
    "score": 9.56
   },
   {
-   "key": "S_RAYUSD",
-   "name": "Raydium",
-   "ticker": "RAYUSD",
-   "group": "Crypto",
-   "dir": "long",
-   "setups": [
-    "Break & hold \u00b7 Prev week high"
-   ],
-   "kind": "Break & hold",
-   "level": {
-    "name": "Prev week high",
-    "p": 1.319,
-    "tf": "W"
-   },
-   "cluster": [
-    "Month open",
-    "Prev month close"
-   ],
-   "fi": 12.57,
-   "fi_cross": true,
-   "date": "2026-12-25",
-   "close": 1.373,
-   "entry": 1.327,
-   "entry_note": "limit on a retest of prev week high",
-   "stop": 1.243,
-   "target": 1.578,
-   "target_name": "3R (next level, prev month open, is 3.8R away)",
-   "rr": 3.0,
-   "atr": 0.076,
-   "risk_pct": 6.33,
-   "adds": [
-    {
-     "p": 1.327,
-     "text": "Add on a retest of prev week high that holds while Force Index stays above zero"
-    },
-    {
-     "p": null,
-     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 1.319"
-    },
-    {
-     "p": 1.642,
-     "text": "Add on a close through prev month open with Force Index rising; trail the stop to prev week high"
-    }
-   ],
-   "levels": [
-    {
-     "name": "Week open",
-     "p": 1.266,
-     "tf": "W",
-     "since": "2026-12-21"
-    },
-    {
-     "name": "Prev week high",
-     "p": 1.319,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week low",
-     "p": 1.029,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week close",
-     "p": 1.266,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week open",
-     "p": 1.109,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Month open",
-     "p": 1.346,
-     "tf": "M",
-     "since": "2026-12-01"
-    },
-    {
-     "name": "Prev month high",
-     "p": 1.86,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month low",
-     "p": 1.171,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month close",
-     "p": 1.346,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month open",
-     "p": 1.642,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Year open",
-     "p": 0.885,
-     "tf": "Y",
-     "since": "2026-01-01"
-    },
-    {
-     "name": "Prev year high",
-     "p": 4.103,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year low",
-     "p": 0.837,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year close",
-     "p": 0.885,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year open",
-     "p": 2.617,
-     "tf": "Y",
-     "since": "2025-05-05"
-    }
-   ],
-   "confluence": [
-    "levels within \u00bd ATR: Month open, Prev month close",
-    "Force Index crossed zero in the last 5 sessions"
-   ],
-   "score": 9.51
-  },
-  {
    "key": "S_LBRT",
    "name": "Liberty Energy",
    "ticker": "LBRT",
@@ -2982,6 +2840,149 @@
     "levels within \u00bd ATR: Prev week high, Prev week close, Month open, Prev month close"
    ],
    "score": 9.47
+  },
+  {
+   "key": "S_RAYUSD",
+   "name": "Raydium",
+   "ticker": "RAYUSD",
+   "group": "Crypto",
+   "dir": "long",
+   "setups": [
+    "Break & hold \u00b7 Prev week high"
+   ],
+   "kind": "Break & hold",
+   "level": {
+    "name": "Prev week high",
+    "p": 1.319,
+    "tf": "W"
+   },
+   "cluster": [
+    "Month open",
+    "Prev month close"
+   ],
+   "fi": 11.99,
+   "fi_cross": true,
+   "date": "2026-12-26",
+   "close": 1.33,
+   "entry": 1.33,
+   "entry_note": "at market",
+   "stop": 1.241,
+   "target": 1.595,
+   "target_name": "3R (next level, prev month open, is 3.5R away)",
+   "rr": 3.0,
+   "atr": 0.078,
+   "risk_pct": 6.64,
+   "adds": [
+    {
+     "p": 1.327,
+     "text": "Add on a retest of prev week high that holds while Force Index stays above zero"
+    },
+    {
+     "p": null,
+     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 1.319"
+    },
+    {
+     "p": 1.642,
+     "text": "Add on a close through prev month open with Force Index rising; trail the stop to prev week high"
+    }
+   ],
+   "levels": [
+    {
+     "name": "Week open",
+     "p": 1.266,
+     "tf": "W",
+     "since": "2026-12-21"
+    },
+    {
+     "name": "Prev week high",
+     "p": 1.319,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week low",
+     "p": 1.029,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week close",
+     "p": 1.266,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week open",
+     "p": 1.109,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Month open",
+     "p": 1.346,
+     "tf": "M",
+     "since": "2026-12-01"
+    },
+    {
+     "name": "Prev month high",
+     "p": 1.86,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month low",
+     "p": 1.171,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month close",
+     "p": 1.346,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month open",
+     "p": 1.642,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Year open",
+     "p": 0.885,
+     "tf": "Y",
+     "since": "2026-01-01"
+    },
+    {
+     "name": "Prev year high",
+     "p": 4.103,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year low",
+     "p": 0.837,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year close",
+     "p": 0.885,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year open",
+     "p": 2.535,
+     "tf": "Y",
+     "since": "2025-05-06"
+    }
+   ],
+   "confluence": [
+    "levels within \u00bd ATR: Month open, Prev month close",
+    "Force Index crossed zero in the last 5 sessions"
+   ],
+   "score": 9.4
   },
   {
    "key": "PALLADIUM",
@@ -3127,150 +3128,6 @@
     "levels within \u00bd ATR: Week open, Prev week high, Prev week close, Prev week open, Prev month high"
    ],
    "score": 9.3
-  },
-  {
-   "key": "S_BCHUSD",
-   "name": "Bitcoin Cash",
-   "ticker": "BCHUSD",
-   "group": "Crypto",
-   "dir": "long",
-   "setups": [
-    "Bounce \u00b7 Week open"
-   ],
-   "kind": "Bounce",
-   "level": {
-    "name": "Week open",
-    "p": 182.486,
-    "tf": "W"
-   },
-   "cluster": [
-    "Prev week close",
-    "Prev week open",
-    "Prev month low"
-   ],
-   "fi": 11.24,
-   "fi_cross": true,
-   "date": "2026-12-25",
-   "close": 187.656,
-   "entry": 191.84,
-   "entry_note": "stop order beyond the signal bar",
-   "stop": 176.854,
-   "target": 212.791,
-   "target_name": "Month open",
-   "rr": 1.4,
-   "atr": 8.178,
-   "risk_pct": 7.81,
-   "adds": [
-    {
-     "p": 183.304,
-     "text": "Add on a retest of week open that holds while Force Index stays above zero"
-    },
-    {
-     "p": null,
-     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 182.486"
-    },
-    {
-     "p": 212.791,
-     "text": "Add on a close through month open with Force Index rising; trail the stop to week open"
-    }
-   ],
-   "levels": [
-    {
-     "name": "Week open",
-     "p": 182.486,
-     "tf": "W",
-     "since": "2026-12-21"
-    },
-    {
-     "name": "Prev week high",
-     "p": 188.285,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week low",
-     "p": 171.659,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week close",
-     "p": 182.486,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week open",
-     "p": 186.522,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Month open",
-     "p": 212.791,
-     "tf": "M",
-     "since": "2026-12-01"
-    },
-    {
-     "name": "Prev month high",
-     "p": 289.878,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month low",
-     "p": 180.95,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month close",
-     "p": 212.791,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month open",
-     "p": 284.962,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Year open",
-     "p": 598.96,
-     "tf": "Y",
-     "since": "2026-01-01"
-    },
-    {
-     "name": "Prev year high",
-     "p": 650.361,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year low",
-     "p": 349.963,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year close",
-     "p": 598.957,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year open",
-     "p": 356.133,
-     "tf": "Y",
-     "since": "2025-05-05"
-    }
-   ],
-   "confluence": [
-    "levels within \u00bd ATR: Prev week close, Prev week open, Prev month low",
-    "Force Index crossed zero in the last 5 sessions"
-   ],
-   "score": 9.25
   },
   {
    "key": "S_FRO",
@@ -3671,149 +3528,6 @@
    "score": 9
   },
   {
-   "key": "S_ETHUSD",
-   "name": "Ethereum",
-   "ticker": "ETHUSD",
-   "group": "Crypto",
-   "dir": "long",
-   "setups": [
-    "Break & hold \u00b7 Week open"
-   ],
-   "kind": "Break & hold",
-   "level": {
-    "name": "Week open",
-    "p": 1540.158,
-    "tf": "W"
-   },
-   "cluster": [
-    "Prev week close",
-    "Prev month low"
-   ],
-   "fi": 15.71,
-   "fi_cross": true,
-   "date": "2026-12-25",
-   "close": 1587.825,
-   "entry": 1548.783,
-   "entry_note": "limit on a retest of week open",
-   "stop": 1453.902,
-   "target": 1663.075,
-   "target_name": "Month open",
-   "rr": 1.2,
-   "atr": 86.256,
-   "risk_pct": 6.13,
-   "adds": [
-    {
-     "p": 1548.783,
-     "text": "Add on a retest of week open that holds while Force Index stays above zero"
-    },
-    {
-     "p": null,
-     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 1540.158"
-    },
-    {
-     "p": 1663.075,
-     "text": "Add on a close through month open with Force Index rising; trail the stop to week open"
-    }
-   ],
-   "levels": [
-    {
-     "name": "Week open",
-     "p": 1540.158,
-     "tf": "W",
-     "since": "2026-12-21"
-    },
-    {
-     "name": "Prev week high",
-     "p": 1588.079,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week low",
-     "p": 1303.34,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week close",
-     "p": 1540.158,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week open",
-     "p": 1469.528,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Month open",
-     "p": 1663.075,
-     "tf": "M",
-     "since": "2026-12-01"
-    },
-    {
-     "name": "Prev month high",
-     "p": 2446.048,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month low",
-     "p": 1538.602,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month close",
-     "p": 1663.075,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month open",
-     "p": 2252.748,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Year open",
-     "p": 2966.997,
-     "tf": "Y",
-     "since": "2026-01-01"
-    },
-    {
-     "name": "Prev year high",
-     "p": 4953.733,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year low",
-     "p": 1753.315,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year close",
-     "p": 2967.038,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year open",
-     "p": 1808.705,
-     "tf": "Y",
-     "since": "2025-05-05"
-    }
-   ],
-   "confluence": [
-    "levels within \u00bd ATR: Prev week close, Prev month low",
-    "Force Index crossed zero in the last 5 sessions"
-   ],
-   "score": 9
-  },
-  {
    "key": "SILVER",
    "name": "Silver",
    "ticker": null,
@@ -4120,21 +3834,21 @@
     "Prev week close",
     "Prev week open"
    ],
-   "fi": 13.33,
+   "fi": 13.63,
    "fi_cross": true,
-   "date": "2026-12-25",
-   "close": 467.64,
-   "entry": 476.014,
+   "date": "2026-12-26",
+   "close": 466.578,
+   "entry": 468.708,
    "entry_note": "stop order beyond the signal bar",
-   "stop": 441.362,
-   "target": 554.003,
-   "target_name": "Month open",
-   "rr": 2.25,
-   "atr": 16.737,
-   "risk_pct": 7.28,
+   "stop": 447.681,
+   "target": 506.438,
+   "target_name": "Prev month low",
+   "rr": 1.79,
+   "atr": 16.839,
+   "risk_pct": 4.49,
    "adds": [
     {
-     "p": 452.513,
+     "p": 452.524,
      "text": "Add on a retest of week open that holds while Force Index stays above zero"
     },
     {
@@ -4142,8 +3856,8 @@
      "text": "Add when Force Index pulls back toward zero and turns up again with price still above 450.84"
     },
     {
-     "p": 554.003,
-     "text": "Add on a close through month open with Force Index rising; trail the stop to week open"
+     "p": 506.438,
+     "text": "Add on a close through prev month low with Force Index rising; trail the stop to week open"
     }
    ],
    "levels": [
@@ -4217,32 +3931,32 @@
      "name": "Prev year high",
      "p": 1370.546,
      "tf": "Y",
-     "since": "2025-05-05"
+     "since": "2025-05-06"
     },
     {
      "name": "Prev year low",
-     "p": 584.61,
+     "p": 593.599,
      "tf": "Y",
-     "since": "2025-05-05"
+     "since": "2025-05-06"
     },
     {
      "name": "Prev year close",
      "p": 863.257,
      "tf": "Y",
-     "since": "2025-05-05"
+     "since": "2025-05-06"
     },
     {
      "name": "Prev year open",
-     "p": 585.995,
+     "p": 597.69,
      "tf": "Y",
-     "since": "2025-05-05"
+     "since": "2025-05-06"
     }
    ],
    "confluence": [
     "levels within \u00bd ATR: Prev week high, Prev week close, Prev week open",
     "Force Index crossed zero in the last 5 sessions"
    ],
-   "score": 8.67
+   "score": 8.73
   },
   {
    "key": "S_ALVOF",
@@ -5250,149 +4964,6 @@
    "score": 7.7
   },
   {
-   "key": "S_LINKUSD",
-   "name": "Chainlink",
-   "ticker": "LINKUSD",
-   "group": "Crypto",
-   "dir": "long",
-   "setups": [
-    "Break & hold \u00b7 Week open"
-   ],
-   "kind": "Break & hold",
-   "level": {
-    "name": "Week open",
-    "p": 7.857,
-    "tf": "W"
-   },
-   "cluster": [
-    "Prev week close",
-    "Prev month low"
-   ],
-   "fi": 8.41,
-   "fi_cross": true,
-   "date": "2026-12-25",
-   "close": 7.946,
-   "entry": 7.946,
-   "entry_note": "at market",
-   "stop": 7.489,
-   "target": 9.218,
-   "target_name": "Month open",
-   "rr": 2.78,
-   "atr": 0.368,
-   "risk_pct": 5.75,
-   "adds": [
-    {
-     "p": 7.894,
-     "text": "Add on a retest of week open that holds while Force Index stays above zero"
-    },
-    {
-     "p": null,
-     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 7.857"
-    },
-    {
-     "p": 9.218,
-     "text": "Add on a close through month open with Force Index rising; trail the stop to week open"
-    }
-   ],
-   "levels": [
-    {
-     "name": "Week open",
-     "p": 7.857,
-     "tf": "W",
-     "since": "2026-12-21"
-    },
-    {
-     "name": "Prev week high",
-     "p": 8.067,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week low",
-     "p": 6.714,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week close",
-     "p": 7.857,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week open",
-     "p": 7.21,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Month open",
-     "p": 9.218,
-     "tf": "M",
-     "since": "2026-12-01"
-    },
-    {
-     "name": "Prev month high",
-     "p": 11.826,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month low",
-     "p": 8.028,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month close",
-     "p": 9.218,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month open",
-     "p": 11.652,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Year open",
-     "p": 12.188,
-     "tf": "Y",
-     "since": "2026-01-01"
-    },
-    {
-     "name": "Prev year high",
-     "p": 27.735,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year low",
-     "p": 10.179,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year close",
-     "p": 12.188,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year open",
-     "p": 13.86,
-     "tf": "Y",
-     "since": "2025-05-05"
-    }
-   ],
-   "confluence": [
-    "levels within \u00bd ATR: Prev week close, Prev month low",
-    "Force Index crossed zero in the last 5 sessions"
-   ],
-   "score": 7.68
-  },
-  {
    "key": "S_TTI",
    "name": "TETRA Technologies, Inc.",
    "ticker": "TTI",
@@ -5537,149 +5108,6 @@
    "score": 7.68
   },
   {
-   "key": "S_CAKEUSD",
-   "name": "PancakeSwap",
-   "ticker": "CAKEUSD",
-   "group": "Crypto",
-   "dir": "long",
-   "setups": [
-    "Bounce \u00b7 Week open"
-   ],
-   "kind": "Bounce",
-   "level": {
-    "name": "Week open",
-    "p": 1.421,
-    "tf": "W"
-   },
-   "cluster": [
-    "Prev week close",
-    "Prev week open"
-   ],
-   "fi": 12.55,
-   "fi_cross": true,
-   "date": "2026-12-25",
-   "close": 1.512,
-   "entry": 1.535,
-   "entry_note": "stop order beyond the signal bar",
-   "stop": 1.415,
-   "target": 1.769,
-   "target_name": "Prev year low",
-   "rr": 1.95,
-   "atr": 0.054,
-   "risk_pct": 7.82,
-   "adds": [
-    {
-     "p": 1.426,
-     "text": "Add on a retest of week open that holds while Force Index stays above zero"
-    },
-    {
-     "p": null,
-     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 1.421"
-    },
-    {
-     "p": 1.769,
-     "text": "Add on a close through prev year low with Force Index rising; trail the stop to week open"
-    }
-   ],
-   "levels": [
-    {
-     "name": "Week open",
-     "p": 1.421,
-     "tf": "W",
-     "since": "2026-12-21"
-    },
-    {
-     "name": "Prev week high",
-     "p": 1.466,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week low",
-     "p": 1.323,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week close",
-     "p": 1.421,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week open",
-     "p": 1.398,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Month open",
-     "p": 1.54,
-     "tf": "M",
-     "since": "2026-12-01"
-    },
-    {
-     "name": "Prev month high",
-     "p": 2.043,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month low",
-     "p": 1.385,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month close",
-     "p": 1.54,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month open",
-     "p": 1.928,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Year open",
-     "p": 1.884,
-     "tf": "Y",
-     "since": "2026-01-01"
-    },
-    {
-     "name": "Prev year high",
-     "p": 4.57,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year low",
-     "p": 1.769,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year close",
-     "p": 1.884,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year open",
-     "p": 1.923,
-     "tf": "Y",
-     "since": "2025-05-05"
-    }
-   ],
-   "confluence": [
-    "levels within \u00bd ATR: Prev week close, Prev week open",
-    "Force Index crossed zero in the last 5 sessions"
-   ],
-   "score": 7.51
-  },
-  {
    "key": "S_STNG",
    "name": "Scorpio Tankers",
    "ticker": "STNG",
@@ -5820,149 +5248,6 @@
     "Force Index crossed zero in the last 5 sessions"
    ],
    "score": 7.34
-  },
-  {
-   "key": "S_ETCUSD",
-   "name": "Ethereum Classic",
-   "ticker": "ETCUSD",
-   "group": "Crypto",
-   "dir": "long",
-   "setups": [
-    "Bounce \u00b7 Prev week open"
-   ],
-   "kind": "Bounce",
-   "level": {
-    "name": "Prev week open",
-    "p": 4.942,
-    "tf": "W"
-   },
-   "cluster": [
-    "Week open",
-    "Prev week close"
-   ],
-   "fi": 11.62,
-   "fi_cross": true,
-   "date": "2026-12-25",
-   "close": 4.999,
-   "entry": 5.135,
-   "entry_note": "stop order beyond the signal bar",
-   "stop": 4.724,
-   "target": 5.759,
-   "target_name": "Month open",
-   "rr": 1.52,
-   "atr": 0.285,
-   "risk_pct": 8.0,
-   "adds": [
-    {
-     "p": 4.971,
-     "text": "Add on a retest of prev week open that holds while Force Index stays above zero"
-    },
-    {
-     "p": null,
-     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 4.942"
-    },
-    {
-     "p": 5.759,
-     "text": "Add on a close through month open with Force Index rising; trail the stop to prev week open"
-    }
-   ],
-   "levels": [
-    {
-     "name": "Week open",
-     "p": 5.02,
-     "tf": "W",
-     "since": "2026-12-21"
-    },
-    {
-     "name": "Prev week high",
-     "p": 5.127,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week low",
-     "p": 4.38,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week close",
-     "p": 5.02,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week open",
-     "p": 4.942,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Month open",
-     "p": 5.759,
-     "tf": "M",
-     "since": "2026-12-01"
-    },
-    {
-     "name": "Prev month high",
-     "p": 7.475,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month low",
-     "p": 5.137,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month close",
-     "p": 5.759,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month open",
-     "p": 7.09,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Year open",
-     "p": 11.461,
-     "tf": "Y",
-     "since": "2026-01-01"
-    },
-    {
-     "name": "Prev year high",
-     "p": 25.682,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year low",
-     "p": 10.237,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year close",
-     "p": 11.461,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year open",
-     "p": 16.011,
-     "tf": "Y",
-     "since": "2025-05-05"
-    }
-   ],
-   "confluence": [
-    "levels within \u00bd ATR: Week open, Prev week close",
-    "Force Index crossed zero in the last 5 sessions"
-   ],
-   "score": 7.32
   },
   {
    "key": "S_NBR",
@@ -6681,6 +5966,148 @@
    "score": 7.05
   },
   {
+   "key": "S_OKBUSD",
+   "name": "OKB",
+   "ticker": "OKBUSD",
+   "group": "Crypto",
+   "dir": "long",
+   "setups": [
+    "Bounce \u00b7 Week open"
+   ],
+   "kind": "Bounce",
+   "level": {
+    "name": "Week open",
+    "p": 80.698,
+    "tf": "W"
+   },
+   "cluster": [
+    "Prev week close"
+   ],
+   "fi": 15.05,
+   "fi_cross": true,
+   "date": "2026-12-26",
+   "close": 83.527,
+   "entry": 84.788,
+   "entry_note": "stop order beyond the signal bar",
+   "stop": 80.235,
+   "target": 98.447,
+   "target_name": "3R (next level, year open, is 5.4R away)",
+   "rr": 3.0,
+   "atr": 3.341,
+   "risk_pct": 5.37,
+   "adds": [
+    {
+     "p": 81.032,
+     "text": "Add on a retest of week open that holds while Force Index stays above zero"
+    },
+    {
+     "p": null,
+     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 80.698"
+    },
+    {
+     "p": 109.543,
+     "text": "Add on a close through year open with Force Index rising; trail the stop to week open"
+    }
+   ],
+   "levels": [
+    {
+     "name": "Week open",
+     "p": 80.698,
+     "tf": "W",
+     "since": "2026-12-21"
+    },
+    {
+     "name": "Prev week high",
+     "p": 86.037,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week low",
+     "p": 76.167,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week close",
+     "p": 80.698,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week open",
+     "p": 85.425,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Month open",
+     "p": 85.974,
+     "tf": "M",
+     "since": "2026-12-01"
+    },
+    {
+     "name": "Prev month high",
+     "p": 115.299,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month low",
+     "p": 73.73,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month close",
+     "p": 85.974,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month open",
+     "p": 110.334,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Year open",
+     "p": 109.543,
+     "tf": "Y",
+     "since": "2026-01-01"
+    },
+    {
+     "name": "Prev year high",
+     "p": 257.029,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year low",
+     "p": 44.447,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year close",
+     "p": 109.543,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year open",
+     "p": 50.798,
+     "tf": "Y",
+     "since": "2025-05-06"
+    }
+   ],
+   "confluence": [
+    "levels within \u00bd ATR: Prev week close",
+    "Force Index crossed zero in the last 5 sessions"
+   ],
+   "score": 7
+  },
+  {
    "key": "S_WMB",
    "name": "Williams Companies",
    "ticker": "WMB",
@@ -6835,21 +6262,21 @@
    "cluster": [
     "Prev week close"
    ],
-   "fi": 16.13,
+   "fi": 18.11,
    "fi_cross": true,
-   "date": "2026-12-25",
-   "close": 49856.129,
-   "entry": 50766.528,
+   "date": "2026-12-26",
+   "close": 49297.645,
+   "entry": 50192.771,
    "entry_note": "stop order beyond the signal bar",
-   "stop": 45519.339,
-   "target": 59535.66,
-   "target_name": "Month open",
-   "rr": 1.67,
-   "atr": 2307.439,
-   "risk_pct": 10.34,
+   "stop": 46300.626,
+   "target": 55149.566,
+   "target_name": "Prev month low",
+   "rr": 1.27,
+   "atr": 2315.262,
+   "risk_pct": 7.75,
    "adds": [
     {
-     "p": 46637.072,
+     "p": 46637.854,
      "text": "Add on a retest of week open that holds while Force Index stays above zero"
     },
     {
@@ -6857,8 +6284,8 @@
      "text": "Add when Force Index pulls back toward zero and turns up again with price still above 46406.328"
     },
     {
-     "p": 59535.66,
-     "text": "Add on a close through month open with Force Index rising; trail the stop to week open"
+     "p": 55149.566,
+     "text": "Add on a close through prev month low with Force Index rising; trail the stop to week open"
     }
    ],
    "levels": [
@@ -6932,25 +6359,25 @@
      "name": "Prev year high",
      "p": 126198.07,
      "tf": "Y",
-     "since": "2025-05-05"
+     "since": "2025-05-06"
     },
     {
      "name": "Prev year low",
      "p": 80659.812,
      "tf": "Y",
-     "since": "2025-05-05"
+     "since": "2025-05-06"
     },
     {
      "name": "Prev year close",
      "p": 87508.828,
      "tf": "Y",
-     "since": "2025-05-05"
+     "since": "2025-05-06"
     },
     {
      "name": "Prev year open",
-     "p": 94319.562,
+     "p": 94748.383,
      "tf": "Y",
-     "since": "2025-05-05"
+     "since": "2025-05-06"
     }
    ],
    "confluence": [
@@ -7102,148 +6529,6 @@
    "score": 6.61
   },
   {
-   "key": "S_OKBUSD",
-   "name": "OKB",
-   "ticker": "OKBUSD",
-   "group": "Crypto",
-   "dir": "long",
-   "setups": [
-    "Bounce \u00b7 Week open"
-   ],
-   "kind": "Bounce",
-   "level": {
-    "name": "Week open",
-    "p": 80.698,
-    "tf": "W"
-   },
-   "cluster": [
-    "Prev week close"
-   ],
-   "fi": 12.82,
-   "fi_cross": true,
-   "date": "2026-12-25",
-   "close": 82.345,
-   "entry": 84.27,
-   "entry_note": "stop order beyond the signal bar",
-   "stop": 79.79,
-   "target": 97.708,
-   "target_name": "3R (next level, year open, is 5.6R away)",
-   "rr": 3.0,
-   "atr": 3.43,
-   "risk_pct": 5.32,
-   "adds": [
-    {
-     "p": 81.041,
-     "text": "Add on a retest of week open that holds while Force Index stays above zero"
-    },
-    {
-     "p": null,
-     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 80.698"
-    },
-    {
-     "p": 109.543,
-     "text": "Add on a close through year open with Force Index rising; trail the stop to week open"
-    }
-   ],
-   "levels": [
-    {
-     "name": "Week open",
-     "p": 80.698,
-     "tf": "W",
-     "since": "2026-12-21"
-    },
-    {
-     "name": "Prev week high",
-     "p": 86.037,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week low",
-     "p": 76.167,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week close",
-     "p": 80.698,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week open",
-     "p": 85.425,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Month open",
-     "p": 85.974,
-     "tf": "M",
-     "since": "2026-12-01"
-    },
-    {
-     "name": "Prev month high",
-     "p": 115.299,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month low",
-     "p": 73.73,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month close",
-     "p": 85.974,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month open",
-     "p": 110.334,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Year open",
-     "p": 109.543,
-     "tf": "Y",
-     "since": "2026-01-01"
-    },
-    {
-     "name": "Prev year high",
-     "p": 257.029,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year low",
-     "p": 44.447,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year close",
-     "p": 109.543,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year open",
-     "p": 51.114,
-     "tf": "Y",
-     "since": "2025-05-05"
-    }
-   ],
-   "confluence": [
-    "levels within \u00bd ATR: Prev week close",
-    "Force Index crossed zero in the last 5 sessions"
-   ],
-   "score": 6.56
-  },
-  {
    "key": "S_BABA",
    "name": "Alibaba Group",
    "ticker": "BABA",
@@ -7381,6 +6666,148 @@
    ],
    "confluence": [
     "levels within \u00bd ATR: Prev year open",
+    "Force Index crossed zero in the last 5 sessions"
+   ],
+   "score": 6.52
+  },
+  {
+   "key": "S_YFIUSD",
+   "name": "yearn.finance",
+   "ticker": "YFIUSD",
+   "group": "Crypto",
+   "dir": "long",
+   "setups": [
+    "Break & hold \u00b7 Week open"
+   ],
+   "kind": "Break & hold",
+   "level": {
+    "name": "Week open",
+    "p": 1442.253,
+    "tf": "W"
+   },
+   "cluster": [
+    "Prev week close"
+   ],
+   "fi": 12.61,
+   "fi_cross": true,
+   "date": "2026-12-26",
+   "close": 1451.947,
+   "entry": 1451.947,
+   "entry_note": "at market",
+   "stop": 1376.615,
+   "target": 1570.295,
+   "target_name": "Month open",
+   "rr": 1.57,
+   "atr": 65.638,
+   "risk_pct": 5.19,
+   "adds": [
+    {
+     "p": 1448.817,
+     "text": "Add on a retest of week open that holds while Force Index stays above zero"
+    },
+    {
+     "p": null,
+     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 1442.253"
+    },
+    {
+     "p": 1570.295,
+     "text": "Add on a close through month open with Force Index rising; trail the stop to week open"
+    }
+   ],
+   "levels": [
+    {
+     "name": "Week open",
+     "p": 1442.253,
+     "tf": "W",
+     "since": "2026-12-21"
+    },
+    {
+     "name": "Prev week high",
+     "p": 1497.672,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week low",
+     "p": 1266.718,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week close",
+     "p": 1442.253,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week open",
+     "p": 1382.286,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Month open",
+     "p": 1570.295,
+     "tf": "M",
+     "since": "2026-12-01"
+    },
+    {
+     "name": "Prev month high",
+     "p": 2084.728,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month low",
+     "p": 1526.758,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month close",
+     "p": 1570.295,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month open",
+     "p": 1916.89,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Year open",
+     "p": 3260.036,
+     "tf": "Y",
+     "since": "2026-01-01"
+    },
+    {
+     "name": "Prev year high",
+     "p": 6577.615,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year low",
+     "p": 3059.951,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year close",
+     "p": 3260.036,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year open",
+     "p": 5241.203,
+     "tf": "Y",
+     "since": "2025-05-06"
+    }
+   ],
+   "confluence": [
+    "levels within \u00bd ATR: Prev week close",
     "Force Index crossed zero in the last 5 sessions"
    ],
    "score": 6.52
@@ -7671,9 +7098,9 @@
    "score": 6.45
   },
   {
-   "key": "S_SOLUSD",
-   "name": "Solana",
-   "ticker": "SOLUSD",
+   "key": "S_UNIUSD",
+   "name": "Uniswap",
+   "ticker": "UNIUSD",
    "group": "Crypto",
    "dir": "long",
    "setups": [
@@ -7682,135 +7109,278 @@
    "kind": "Break & hold",
    "level": {
     "name": "Week open",
-    "p": 59.443,
+    "p": 4.415,
     "tf": "W"
    },
    "cluster": [
     "Prev week close"
    ],
-   "fi": 10.72,
+   "fi": 12.25,
    "fi_cross": true,
-   "date": "2026-12-25",
-   "close": 61.361,
-   "entry": 59.732,
+   "date": "2026-12-26",
+   "close": 4.535,
+   "entry": 4.442,
    "entry_note": "limit on a retest of week open",
-   "stop": 56.551,
-   "target": 65.203,
-   "target_name": "Prev month low",
-   "rr": 1.72,
-   "atr": 2.892,
-   "risk_pct": 5.33,
+   "stop": 4.148,
+   "target": 4.822,
+   "target_name": "Month open",
+   "rr": 1.29,
+   "atr": 0.267,
+   "risk_pct": 6.62,
    "adds": [
     {
-     "p": 59.732,
+     "p": 4.442,
      "text": "Add on a retest of week open that holds while Force Index stays above zero"
     },
     {
      "p": null,
-     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 59.443"
+     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 4.415"
     },
     {
-     "p": 65.203,
-     "text": "Add on a close through prev month low with Force Index rising; trail the stop to week open"
+     "p": 4.822,
+     "text": "Add on a close through month open with Force Index rising; trail the stop to week open"
     }
    ],
    "levels": [
     {
      "name": "Week open",
-     "p": 59.443,
+     "p": 4.415,
      "tf": "W",
      "since": "2026-12-21"
     },
     {
      "name": "Prev week high",
-     "p": 61.339,
+     "p": 4.605,
      "tf": "W",
      "since": "2026-12-14"
     },
     {
      "name": "Prev week low",
-     "p": 53.003,
+     "p": 3.678,
      "tf": "W",
      "since": "2026-12-14"
     },
     {
      "name": "Prev week close",
-     "p": 59.443,
+     "p": 4.415,
      "tf": "W",
      "since": "2026-12-14"
     },
     {
      "name": "Prev week open",
-     "p": 57.474,
+     "p": 3.965,
      "tf": "W",
      "since": "2026-12-14"
     },
     {
      "name": "Month open",
-     "p": 72.469,
+     "p": 4.822,
      "tf": "M",
      "since": "2026-12-01"
     },
     {
      "name": "Prev month high",
-     "p": 97.695,
+     "p": 7.798,
      "tf": "M",
      "since": "2026-11-01"
     },
     {
      "name": "Prev month low",
-     "p": 65.203,
+     "p": 4.229,
      "tf": "M",
      "since": "2026-11-01"
     },
     {
      "name": "Prev month close",
-     "p": 72.469,
+     "p": 4.822,
      "tf": "M",
      "since": "2026-11-01"
     },
     {
      "name": "Prev month open",
-     "p": 95.348,
+     "p": 7.081,
      "tf": "M",
      "since": "2026-11-01"
     },
     {
      "name": "Year open",
-     "p": 124.485,
+     "p": 5.624,
      "tf": "Y",
      "since": "2026-01-01"
     },
     {
      "name": "Prev year high",
-     "p": 253.21,
+     "p": 12.256,
      "tf": "Y",
-     "since": "2025-05-05"
+     "since": "2025-05-06"
     },
     {
      "name": "Prev year low",
-     "p": 117.316,
+     "p": 2.875,
      "tf": "Y",
-     "since": "2025-05-05"
+     "since": "2025-05-06"
     },
     {
      "name": "Prev year close",
-     "p": 124.484,
+     "p": 5.624,
      "tf": "Y",
-     "since": "2025-05-05"
+     "since": "2025-05-06"
     },
     {
      "name": "Prev year open",
-     "p": 143.986,
+     "p": 4.975,
      "tf": "Y",
-     "since": "2025-05-05"
+     "since": "2025-05-06"
     }
    ],
    "confluence": [
     "levels within \u00bd ATR: Prev week close",
     "Force Index crossed zero in the last 5 sessions"
    ],
-   "score": 6.14
+   "score": 6.45
+  },
+  {
+   "key": "S_INJUSD",
+   "name": "Injective",
+   "ticker": "INJUSD",
+   "group": "Crypto",
+   "dir": "long",
+   "setups": [
+    "Bounce \u00b7 Week open"
+   ],
+   "kind": "Bounce",
+   "level": {
+    "name": "Week open",
+    "p": 4.904,
+    "tf": "W"
+   },
+   "cluster": [
+    "Prev week close",
+    "Prev week open"
+   ],
+   "fi": 6.92,
+   "fi_cross": true,
+   "date": "2026-12-26",
+   "close": 5.179,
+   "entry": 5.312,
+   "entry_note": "stop order beyond the signal bar",
+   "stop": 4.881,
+   "target": 6.095,
+   "target_name": "Month open",
+   "rr": 1.82,
+   "atr": 0.288,
+   "risk_pct": 8.11,
+   "adds": [
+    {
+     "p": 4.933,
+     "text": "Add on a retest of week open that holds while Force Index stays above zero"
+    },
+    {
+     "p": null,
+     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 4.904"
+    },
+    {
+     "p": 6.095,
+     "text": "Add on a close through month open with Force Index rising; trail the stop to week open"
+    }
+   ],
+   "levels": [
+    {
+     "name": "Week open",
+     "p": 4.904,
+     "tf": "W",
+     "since": "2026-12-21"
+    },
+    {
+     "name": "Prev week high",
+     "p": 5.215,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week low",
+     "p": 4.572,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week close",
+     "p": 4.904,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week open",
+     "p": 4.854,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Month open",
+     "p": 6.095,
+     "tf": "M",
+     "since": "2026-12-01"
+    },
+    {
+     "name": "Prev month high",
+     "p": 8.547,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month low",
+     "p": 5.559,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month close",
+     "p": 6.095,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month open",
+     "p": 7.217,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Year open",
+     "p": 4.187,
+     "tf": "Y",
+     "since": "2026-01-01"
+    },
+    {
+     "name": "Prev year high",
+     "p": 16.51,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year low",
+     "p": 3.745,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year close",
+     "p": 4.187,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year open",
+     "p": 9.336,
+     "tf": "Y",
+     "since": "2025-05-06"
+    }
+   ],
+   "confluence": [
+    "levels within \u00bd ATR: Prev week close, Prev week open",
+    "Force Index crossed zero in the last 5 sessions"
+   ],
+   "score": 6.38
   },
   {
    "key": "S_QCOM",
@@ -7956,6 +7526,148 @@
    "score": 6.06
   },
   {
+   "key": "S_SOLUSD",
+   "name": "Solana",
+   "ticker": "SOLUSD",
+   "group": "Crypto",
+   "dir": "long",
+   "setups": [
+    "Break & hold \u00b7 Week open"
+   ],
+   "kind": "Break & hold",
+   "level": {
+    "name": "Week open",
+    "p": 59.443,
+    "tf": "W"
+   },
+   "cluster": [
+    "Prev week close"
+   ],
+   "fi": 10.03,
+   "fi_cross": true,
+   "date": "2026-12-26",
+   "close": 59.928,
+   "entry": 59.928,
+   "entry_note": "at market",
+   "stop": 56.512,
+   "target": 65.203,
+   "target_name": "Prev month low",
+   "rr": 1.54,
+   "atr": 2.93,
+   "risk_pct": 5.7,
+   "adds": [
+    {
+     "p": 59.736,
+     "text": "Add on a retest of week open that holds while Force Index stays above zero"
+    },
+    {
+     "p": null,
+     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 59.443"
+    },
+    {
+     "p": 65.203,
+     "text": "Add on a close through prev month low with Force Index rising; trail the stop to week open"
+    }
+   ],
+   "levels": [
+    {
+     "name": "Week open",
+     "p": 59.443,
+     "tf": "W",
+     "since": "2026-12-21"
+    },
+    {
+     "name": "Prev week high",
+     "p": 61.339,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week low",
+     "p": 53.003,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week close",
+     "p": 59.443,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week open",
+     "p": 57.474,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Month open",
+     "p": 72.469,
+     "tf": "M",
+     "since": "2026-12-01"
+    },
+    {
+     "name": "Prev month high",
+     "p": 97.695,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month low",
+     "p": 65.203,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month close",
+     "p": 72.469,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month open",
+     "p": 95.348,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Year open",
+     "p": 124.485,
+     "tf": "Y",
+     "since": "2026-01-01"
+    },
+    {
+     "name": "Prev year high",
+     "p": 253.21,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year low",
+     "p": 117.316,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year close",
+     "p": 124.484,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year open",
+     "p": 146.696,
+     "tf": "Y",
+     "since": "2025-05-06"
+    }
+   ],
+   "confluence": [
+    "levels within \u00bd ATR: Prev week close",
+    "Force Index crossed zero in the last 5 sessions"
+   ],
+   "score": 6.01
+  },
+  {
    "key": "S_AVGO",
    "name": "Broadcom Inc.",
    "ticker": "AVGO",
@@ -8092,434 +7804,6 @@
     "levels within \u00bd ATR: Prev week high, Prev week close"
    ],
    "score": 6
-  },
-  {
-   "key": "S_RPLUSD",
-   "name": "Rocket Pool",
-   "ticker": "RPLUSD",
-   "group": "Crypto",
-   "dir": "long",
-   "setups": [
-    "Bounce \u00b7 Week open"
-   ],
-   "kind": "Bounce",
-   "level": {
-    "name": "Week open",
-    "p": 1.004,
-    "tf": "W"
-   },
-   "cluster": [
-    "Prev week low",
-    "Prev week close"
-   ],
-   "fi": 3.91,
-   "fi_cross": true,
-   "date": "2026-12-25",
-   "close": 1.034,
-   "entry": 1.053,
-   "entry_note": "stop order beyond the signal bar",
-   "stop": 0.982,
-   "target": 1.15,
-   "target_name": "Prev week open",
-   "rr": 1.36,
-   "atr": 0.061,
-   "risk_pct": 6.76,
-   "adds": [
-    {
-     "p": 1.01,
-     "text": "Add on a retest of week open that holds while Force Index stays above zero"
-    },
-    {
-     "p": null,
-     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 1.004"
-    },
-    {
-     "p": 1.15,
-     "text": "Add on a close through prev week open with Force Index rising; trail the stop to week open"
-    }
-   ],
-   "levels": [
-    {
-     "name": "Week open",
-     "p": 1.004,
-     "tf": "W",
-     "since": "2026-12-21"
-    },
-    {
-     "name": "Prev week high",
-     "p": 1.172,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week low",
-     "p": 0.983,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week close",
-     "p": 1.004,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week open",
-     "p": 1.15,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Month open",
-     "p": 1.269,
-     "tf": "M",
-     "since": "2026-12-01"
-    },
-    {
-     "name": "Prev month high",
-     "p": 1.546,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month low",
-     "p": 1.057,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month close",
-     "p": 1.269,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month open",
-     "p": 1.468,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Year open",
-     "p": 1.903,
-     "tf": "Y",
-     "since": "2026-01-01"
-    },
-    {
-     "name": "Prev year high",
-     "p": 9.393,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year low",
-     "p": 1.162,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year close",
-     "p": 1.903,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year open",
-     "p": 4.01,
-     "tf": "Y",
-     "since": "2025-05-05"
-    }
-   ],
-   "confluence": [
-    "levels within \u00bd ATR: Prev week low, Prev week close",
-    "Force Index crossed zero in the last 5 sessions"
-   ],
-   "score": 5.78
-  },
-  {
-   "key": "S_INJUSD",
-   "name": "Injective",
-   "ticker": "INJUSD",
-   "group": "Crypto",
-   "dir": "long",
-   "setups": [
-    "Bounce \u00b7 Week open"
-   ],
-   "kind": "Bounce",
-   "level": {
-    "name": "Week open",
-    "p": 4.904,
-    "tf": "W"
-   },
-   "cluster": [
-    "Prev week close",
-    "Prev week open"
-   ],
-   "fi": 3.63,
-   "fi_cross": true,
-   "date": "2026-12-25",
-   "close": 5.25,
-   "entry": 5.303,
-   "entry_note": "stop order beyond the signal bar",
-   "stop": 4.768,
-   "target": 6.095,
-   "target_name": "Month open",
-   "rr": 1.48,
-   "atr": 0.284,
-   "risk_pct": 10.08,
-   "adds": [
-    {
-     "p": 4.932,
-     "text": "Add on a retest of week open that holds while Force Index stays above zero"
-    },
-    {
-     "p": null,
-     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 4.904"
-    },
-    {
-     "p": 6.095,
-     "text": "Add on a close through month open with Force Index rising; trail the stop to week open"
-    }
-   ],
-   "levels": [
-    {
-     "name": "Week open",
-     "p": 4.904,
-     "tf": "W",
-     "since": "2026-12-21"
-    },
-    {
-     "name": "Prev week high",
-     "p": 5.215,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week low",
-     "p": 4.572,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week close",
-     "p": 4.904,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week open",
-     "p": 4.854,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Month open",
-     "p": 6.095,
-     "tf": "M",
-     "since": "2026-12-01"
-    },
-    {
-     "name": "Prev month high",
-     "p": 8.547,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month low",
-     "p": 5.559,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month close",
-     "p": 6.095,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month open",
-     "p": 7.217,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Year open",
-     "p": 4.187,
-     "tf": "Y",
-     "since": "2026-01-01"
-    },
-    {
-     "name": "Prev year high",
-     "p": 16.51,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year low",
-     "p": 3.745,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year close",
-     "p": 4.187,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year open",
-     "p": 9.297,
-     "tf": "Y",
-     "since": "2025-05-05"
-    }
-   ],
-   "confluence": [
-    "levels within \u00bd ATR: Prev week close, Prev week open",
-    "Force Index crossed zero in the last 5 sessions"
-   ],
-   "score": 5.73
-  },
-  {
-   "key": "S_ORDIUSD",
-   "name": "ORDI",
-   "ticker": "ORDIUSD",
-   "group": "Crypto",
-   "dir": "long",
-   "setups": [
-    "Bounce \u00b7 Week open"
-   ],
-   "kind": "Bounce",
-   "level": {
-    "name": "Week open",
-    "p": 2.228,
-    "tf": "W"
-   },
-   "cluster": [
-    "Prev week close"
-   ],
-   "fi": 8.66,
-   "fi_cross": true,
-   "date": "2026-12-25",
-   "close": 2.28,
-   "entry": 2.335,
-   "entry_note": "stop order beyond the signal bar",
-   "stop": 2.139,
-   "target": 2.619,
-   "target_name": "Month open",
-   "rr": 1.44,
-   "atr": 0.125,
-   "risk_pct": 8.4,
-   "adds": [
-    {
-     "p": 2.24,
-     "text": "Add on a retest of week open that holds while Force Index stays above zero"
-    },
-    {
-     "p": null,
-     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 2.228"
-    },
-    {
-     "p": 2.619,
-     "text": "Add on a close through month open with Force Index rising; trail the stop to week open"
-    }
-   ],
-   "levels": [
-    {
-     "name": "Week open",
-     "p": 2.228,
-     "tf": "W",
-     "since": "2026-12-21"
-    },
-    {
-     "name": "Prev week high",
-     "p": 2.334,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week low",
-     "p": 1.921,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week close",
-     "p": 2.228,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week open",
-     "p": 2.079,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Month open",
-     "p": 2.619,
-     "tf": "M",
-     "since": "2026-12-01"
-    },
-    {
-     "name": "Prev month high",
-     "p": 3.582,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month low",
-     "p": 2.319,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month close",
-     "p": 2.619,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month open",
-     "p": 3.494,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Year open",
-     "p": 4.154,
-     "tf": "Y",
-     "since": "2026-01-01"
-    },
-    {
-     "name": "Prev year high",
-     "p": 13.475,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year low",
-     "p": 1.409,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year close",
-     "p": 4.154,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year open",
-     "p": 7.387,
-     "tf": "Y",
-     "since": "2025-05-05"
-    }
-   ],
-   "confluence": [
-    "levels within \u00bd ATR: Prev week close",
-    "Force Index crossed zero in the last 5 sessions"
-   ],
-   "score": 5.73
   },
   {
    "key": "S_TSM",
@@ -8804,6 +8088,145 @@
    "score": 5.31
   },
   {
+   "key": "S_GMXUSD",
+   "name": "GMX",
+   "ticker": "GMXUSD",
+   "group": "Crypto",
+   "dir": "long",
+   "setups": [
+    "Bounce \u00b7 Prev month low"
+   ],
+   "kind": "Bounce",
+   "level": {
+    "name": "Prev month low",
+    "p": 6.69,
+    "tf": "M"
+   },
+   "cluster": [],
+   "fi": 6.47,
+   "fi_cross": true,
+   "date": "2026-12-26",
+   "close": 6.799,
+   "entry": 6.971,
+   "entry_note": "stop order beyond the signal bar",
+   "stop": 6.583,
+   "target": 7.778,
+   "target_name": "Year open",
+   "rr": 2.08,
+   "atr": 0.36,
+   "risk_pct": 5.56,
+   "adds": [
+    {
+     "p": 6.726,
+     "text": "Add on a retest of prev month low that holds while Force Index stays above zero"
+    },
+    {
+     "p": null,
+     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 6.69"
+    },
+    {
+     "p": 7.778,
+     "text": "Add on a close through year open with Force Index rising; trail the stop to prev month low"
+    }
+   ],
+   "levels": [
+    {
+     "name": "Week open",
+     "p": 7.196,
+     "tf": "W",
+     "since": "2026-12-21"
+    },
+    {
+     "name": "Prev week high",
+     "p": 7.31,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week low",
+     "p": 6.12,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week close",
+     "p": 7.196,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week open",
+     "p": 6.994,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Month open",
+     "p": 8.576,
+     "tf": "M",
+     "since": "2026-12-01"
+    },
+    {
+     "name": "Prev month high",
+     "p": 9.29,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month low",
+     "p": 6.69,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month close",
+     "p": 8.576,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month open",
+     "p": 8.274,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Year open",
+     "p": 7.778,
+     "tf": "Y",
+     "since": "2026-01-01"
+    },
+    {
+     "name": "Prev year high",
+     "p": 23.544,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year low",
+     "p": 4.878,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year close",
+     "p": 7.8,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year open",
+     "p": 13.045,
+     "tf": "Y",
+     "since": "2025-05-06"
+    }
+   ],
+   "confluence": [
+    "Force Index crossed zero in the last 5 sessions"
+   ],
+   "score": 5.29
+  },
+  {
    "key": "S_HMH",
    "name": "HMH Holding Inc.",
    "ticker": "HMH",
@@ -8920,145 +8343,6 @@
     "levels within \u00bd ATR: Week open, Prev week close"
    ],
    "score": 5.28
-  },
-  {
-   "key": "S_AVAXUSD",
-   "name": "Avalanche",
-   "ticker": "AVAXUSD",
-   "group": "Crypto",
-   "dir": "long",
-   "setups": [
-    "Bounce \u00b7 Prev week open"
-   ],
-   "kind": "Bounce",
-   "level": {
-    "name": "Prev week open",
-    "p": 5.748,
-    "tf": "W"
-   },
-   "cluster": [],
-   "fi": 10.22,
-   "fi_cross": true,
-   "date": "2026-12-25",
-   "close": 5.932,
-   "entry": 6.084,
-   "entry_note": "stop order beyond the signal bar",
-   "stop": 5.523,
-   "target": 7.767,
-   "target_name": "3R (next level, prev month open, is 4.4R away)",
-   "rr": 3.0,
-   "atr": 0.261,
-   "risk_pct": 9.22,
-   "adds": [
-    {
-     "p": 5.774,
-     "text": "Add on a retest of prev week open that holds while Force Index stays above zero"
-    },
-    {
-     "p": null,
-     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 5.748"
-    },
-    {
-     "p": 8.559,
-     "text": "Add on a close through prev month open with Force Index rising; trail the stop to prev week open"
-    }
-   ],
-   "levels": [
-    {
-     "name": "Week open",
-     "p": 5.976,
-     "tf": "W",
-     "since": "2026-12-21"
-    },
-    {
-     "name": "Prev week high",
-     "p": 6.202,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week low",
-     "p": 5.428,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week close",
-     "p": 5.976,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Prev week open",
-     "p": 5.748,
-     "tf": "W",
-     "since": "2026-12-14"
-    },
-    {
-     "name": "Month open",
-     "p": 6.58,
-     "tf": "M",
-     "since": "2026-12-01"
-    },
-    {
-     "name": "Prev month high",
-     "p": 9.093,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month low",
-     "p": 6.072,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month close",
-     "p": 6.58,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Prev month open",
-     "p": 8.559,
-     "tf": "M",
-     "since": "2026-11-01"
-    },
-    {
-     "name": "Year open",
-     "p": 12.305,
-     "tf": "Y",
-     "since": "2026-01-01"
-    },
-    {
-     "name": "Prev year high",
-     "p": 35.91,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year low",
-     "p": 10.639,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year close",
-     "p": 12.305,
-     "tf": "Y",
-     "since": "2025-05-05"
-    },
-    {
-     "name": "Prev year open",
-     "p": 19.901,
-     "tf": "Y",
-     "since": "2025-05-05"
-    }
-   ],
-   "confluence": [
-    "Force Index crossed zero in the last 5 sessions"
-   ],
-   "score": 5.04
   },
   {
    "key": "S_META",
@@ -9343,6 +8627,148 @@
    "score": 5
   },
   {
+   "key": "S_PENDLEUSD",
+   "name": "Pendle",
+   "ticker": "PENDLEUSD",
+   "group": "Crypto",
+   "dir": "long",
+   "setups": [
+    "Bounce \u00b7 Week open"
+   ],
+   "kind": "Bounce",
+   "level": {
+    "name": "Week open",
+    "p": 0.9084,
+    "tf": "W"
+   },
+   "cluster": [
+    "Prev week close"
+   ],
+   "fi": 4.9,
+   "fi_cross": true,
+   "date": "2026-12-26",
+   "close": 0.95286,
+   "entry": 0.9834,
+   "entry_note": "stop order beyond the signal bar",
+   "stop": 0.9006,
+   "target": 1.11162,
+   "target_name": "Prev month low",
+   "rr": 1.55,
+   "atr": 0.06341,
+   "risk_pct": 8.42,
+   "adds": [
+    {
+     "p": 0.91474,
+     "text": "Add on a retest of week open that holds while Force Index stays above zero"
+    },
+    {
+     "p": null,
+     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 0.9084"
+    },
+    {
+     "p": 1.11162,
+     "text": "Add on a close through prev month low with Force Index rising; trail the stop to week open"
+    }
+   ],
+   "levels": [
+    {
+     "name": "Week open",
+     "p": 0.9084,
+     "tf": "W",
+     "since": "2026-12-21"
+    },
+    {
+     "name": "Prev week high",
+     "p": 0.96997,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week low",
+     "p": 0.80205,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week close",
+     "p": 0.9084,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Prev week open",
+     "p": 0.94181,
+     "tf": "W",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Month open",
+     "p": 1.2021,
+     "tf": "M",
+     "since": "2026-12-01"
+    },
+    {
+     "name": "Prev month high",
+     "p": 1.90831,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month low",
+     "p": 1.11162,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month close",
+     "p": 1.2021,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Prev month open",
+     "p": 1.84665,
+     "tf": "M",
+     "since": "2026-11-01"
+    },
+    {
+     "name": "Year open",
+     "p": 1.88203,
+     "tf": "Y",
+     "since": "2026-01-01"
+    },
+    {
+     "name": "Prev year high",
+     "p": 6.25761,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year low",
+     "p": 1.6574,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year close",
+     "p": 1.88195,
+     "tf": "Y",
+     "since": "2025-05-06"
+    },
+    {
+     "name": "Prev year open",
+     "p": 3.23549,
+     "tf": "Y",
+     "since": "2025-05-06"
+    }
+   ],
+   "confluence": [
+    "levels within \u00bd ATR: Prev week close",
+    "Force Index crossed zero in the last 5 sessions"
+   ],
+   "score": 4.98
+  },
+  {
    "key": "S_EOG",
    "name": "EOG Resources, Inc.",
    "ticker": "EOG",
@@ -9486,43 +8912,37 @@
    "name": "Cosmos",
    "ticker": "ATOMUSD",
    "group": "Crypto",
-   "dir": "long",
+   "dir": "short",
    "setups": [
-    "Bounce \u00b7 Week open"
+    "Rejection \u00b7 Prev week open"
    ],
-   "kind": "Bounce",
+   "kind": "Rejection",
    "level": {
-    "name": "Week open",
-    "p": 0.937,
+    "name": "Prev week open",
+    "p": 0.976,
     "tf": "W"
    },
-   "cluster": [
-    "Prev week close"
-   ],
-   "fi": 3.47,
+   "cluster": [],
+   "fi": -7.1,
    "fi_cross": true,
-   "date": "2026-12-25",
-   "close": 0.961,
-   "entry": 0.978,
+   "date": "2026-12-26",
+   "close": 0.939,
+   "entry": 0.932,
    "entry_note": "stop order beyond the signal bar",
-   "stop": 0.926,
-   "target": 1.131,
-   "target_name": "Prev month low",
-   "rr": 2.9,
-   "atr": 0.042,
-   "risk_pct": 5.37,
+   "stop": 0.987,
+   "target": 0.823,
+   "target_name": "2R (no level beyond)",
+   "rr": 2.0,
+   "atr": 0.043,
+   "risk_pct": 5.86,
    "adds": [
     {
-     "p": 0.941,
-     "text": "Add on a retest of week open that holds while Force Index stays above zero"
+     "p": 0.972,
+     "text": "Add on a retest of prev week open that holds while Force Index stays below zero"
     },
     {
      "p": null,
-     "text": "Add when Force Index pulls back toward zero and turns up again with price still above 0.937"
-    },
-    {
-     "p": 1.131,
-     "text": "Add on a close through prev month low with Force Index rising; trail the stop to week open"
+     "text": "Add when Force Index pulls back toward zero and turns down again with price still below 0.976"
     }
    ],
    "levels": [
@@ -9596,32 +9016,31 @@
      "name": "Prev year high",
      "p": 5.477,
      "tf": "Y",
-     "since": "2025-05-05"
+     "since": "2025-05-06"
     },
     {
      "name": "Prev year low",
      "p": 1.835,
      "tf": "Y",
-     "since": "2025-05-05"
+     "since": "2025-05-06"
     },
     {
      "name": "Prev year close",
      "p": 1.927,
      "tf": "Y",
-     "since": "2025-05-05"
+     "since": "2025-05-06"
     },
     {
      "name": "Prev year open",
-     "p": 4.095,
+     "p": 4.07,
      "tf": "Y",
-     "since": "2025-05-05"
+     "since": "2025-05-06"
     }
    ],
    "confluence": [
-    "levels within \u00bd ATR: Prev week close",
     "Force Index crossed zero in the last 5 sessions"
    ],
-   "score": 4.69
+   "score": 4.42
   },
   {
    "key": "S_PBT",
