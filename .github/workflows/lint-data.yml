@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install test deps
-        run: pip install -r requirements.txt pytest jsonschema openpyxl
+        run: pip install --only-binary :all: --require-hashes -r requirements.lock
       - name: Run contract tests
         run: pytest pipeline/tests/
       - name: Secret scan (gitleaks)

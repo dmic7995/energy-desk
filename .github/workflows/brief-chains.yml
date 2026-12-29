@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install deps
-        run: pip install -r requirements.txt pytest pyyaml numpy scipy
+        run: pip install --only-binary :all: --require-hashes -r requirements.lock
       - name: Gate and wiring tests
         run: pytest -q pipeline/tests/test_brief_gates.py
       - name: Chains resolve against ai-skills-library

@@ -162,6 +162,8 @@ def probe() -> int:
     out: Dict[str, Any] = {}
     for name, fn in (
         ("eia_api WCESTUS1", lambda: eia_api(key, "petroleum/stoc/wstk/data/", "WCESTUS1", "2026-10-01", "2026-12-31")),
+        ("eia_api WCRRIUS2", lambda: eia_api(key, "petroleum/pnp/wiup/data/", "WCRRIUS2", "2026-10-01", "2026-12-31")),
+        ("eia_api WPULEUS3", lambda: eia_api(key, "petroleum/pnp/wiup/data/", "WPULEUS3", "2026-10-01", "2026-12-31")),
         ("eia_api NW2_EPG0_SWO_R48_BCF", lambda: eia_api(key, "natural-gas/stor/wkly/data/", "NW2_EPG0_SWO_R48_BCF", "2026-10-01", "2026-12-31")),
         ("eia_release gas", eia_release_gas),
     ):
