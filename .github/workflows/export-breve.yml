@@ -24,7 +24,7 @@ jobs:
           fi
       - name: Install deps
         if: steps.gate.outputs.ok == 'true'
-        run: pip install -r requirements.txt
+        run: pip install --only-binary ":all:" --require-hashes -r requirements.lock
       - name: Sparse-checkout Fincept Terminal scripts
         if: steps.gate.outputs.ok == 'true'
         run: |

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Pull corporate fundamentals snapshot, company news, and optional EIA petroleum data
-from Fincept Terminal scripts to enrich Tabula Mercatuum, energy-desk, and Breve Matutinum.
+"""Pull corporate fundamentals snapshot and company news from Fincept Terminal scripts, and
+weekly U.S. crude stocks and refinery runs from EIA, to enrich Tabula Mercatuum, energy-desk, and Breve Matutinum.
 
 Purely additive — writes:
   - data/fincept/corporate_snapshot.json
@@ -24,6 +24,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from pipeline import eia_sources
 from pipeline.export_breve import DEFAULT_DESK_STOCKS
 from pipeline.fincept_bridge import find_scripts_dir, run_fincept_script, to_yahoo_symbol
 
@@ -115,8 +116,11 @@ def fetch_sector_gnews(sdir: Path, max_per_query: int = 8) -> List[Dict[str, Any
     for tag, q in queries:
         res = run_fincept_script("fetch_company_news.py", ["search", q, str(max_per_query)], timeout=30, scripts_dir=sdir)
         data = res["data"] if res["ok"] else None
-        articles = data.get("articles") if isinstance(data, dict) else (data if isinstance(data, list) else [])
-        for it in articles or []:
+        articles = data.get("data") if isinstance(data, dict) else data
+        if not isinstance(articles, list):
+            print(f"sector news {tag}: no articles ({res.get('error') or 'unexpected shape'})", file=sys.stderr)
+            continue
+        for it in articles:
             if not isinstance(it, dict) or not it.get("title"):
                 continue
             pub = it.get("publisher")
@@ -136,18 +140,46 @@ def fetch_sector_gnews(sdir: Path, max_per_query: int = 8) -> List[Dict[str, Any
     return out
 
 
-def fetch_eia_if_configured(sdir: Path) -> Dict[str, Any] | None:
-    if not os.environ.get("EIA_API_KEY", "").strip():
+# U.S. totals. Asked of EIA directly: Fincept's eia_petroleum_data.py filters on 'paddistrict',
+# which the EIA API rejects (HTTP 400), so its stocks and refinery commands cannot work.
+EIA_SERIES = {
+    "crude_stocks": ("petroleum/stoc/wstk/data/", "WCESTUS1", "U.S. commercial crude oil stocks (ex-SPR)"),
+    "refinery_runs": ("petroleum/pnp/wiup/data/", "WCRRIUS2", "U.S. refiner net input of crude oil"),
+    "refinery_utilization": ("petroleum/pnp/wiup/data/", "WPULEUS3", "U.S. percent utilization of refinery operable capacity"),
+}
+
+
+def fetch_eia_if_configured(previous: Dict[str, Any] | None = None) -> Dict[str, Any] | None:
+    """Last 90 days of each EIA series. A failed series keeps its last good rows, with the error beside them."""
+    key = os.environ.get("EIA_API_KEY", "").strip()
+    if not key:
         return None
-    end = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    start = (datetime.now(timezone.utc) - timedelta(days=90)).strftime("%Y-%m-%d")
-    crude = run_fincept_script("eia_petroleum_data.py", ["crude_stocks", "1", start, end], timeout=35, scripts_dir=sdir)
-    refinery = run_fincept_script("eia_petroleum_data.py", ["refinery", "1", start, end], timeout=35, scripts_dir=sdir)
-    return {
-        "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "crude_stocks": crude["data"] if crude["ok"] else {"error": crude["error"]},
-        "refinery_runs": refinery["data"] if refinery["ok"] else {"error": refinery["error"]},
-    }
+    now = datetime.now(timezone.utc)
+    end, start = now.strftime("%Y-%m-%d"), (now - timedelta(days=90)).strftime("%Y-%m-%d")
+    out: Dict[str, Any] = {"fetched_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "source": "U.S. Energy Information Administration, API v2"}
+    for name, (route, series_id, label) in EIA_SERIES.items():
+        try:
+            rows, unit, _ = eia_sources.eia_api(key, route, series_id, start, end)
+            if not rows:
+                raise ValueError("EIA returned no rows")
+            out[name] = {"series_id": series_id, "label": label, "unit": unit, "latest_period": rows[-1][0],
+                         "rows": [{"period": d, "value": v} for d, v in rows]}
+        except Exception as exc:
+            err = eia_sources.error_text(exc, key)      # masks the key: this file is published
+            print(f"eia {name}: {err}", file=sys.stderr)
+            old = (previous or {}).get(name)
+            out[name] = {**(old if isinstance(old, dict) and old.get("rows") else {}), "error": err}
+    return out
+
+
+MAX_NEWS = 150
+
+
+def cap_news(items: List[Dict[str, Any]], limit: int = MAX_NEWS) -> List[Dict[str, Any]]:
+    """Newest `limit` items, but always keep the few sector items: ticker news alone overfills the cap."""
+    sector = [it for it in items if it.get("topic")][:limit]
+    keep = {id(it) for it in sector + [it for it in items if not it.get("topic")][:limit - len(sector)]}
+    return [it for it in items if id(it) in keep]
 
 
 def main() -> int:
@@ -221,7 +253,7 @@ def main() -> int:
                 "date": today,
                 "provider": "FinceptTerminal",
                 "count": len(deduped),
-                "items": deduped[:150],
+                "items": cap_news(deduped),
             },
             indent=2,
             ensure_ascii=False,
@@ -231,9 +263,9 @@ def main() -> int:
     )
 
     written = ["data/fincept/corporate_snapshot.json", "data/news/fincept_news.json"]
-    eia = fetch_eia_if_configured(sdir)
+    eia_path = REPO_ROOT / "data" / "fincept" / "eia_petroleum.json"
+    eia = fetch_eia_if_configured(load_json_safe(eia_path, {}))
     if eia is not None:
-        eia_path = REPO_ROOT / "data" / "fincept" / "eia_petroleum.json"
         eia_path.write_text(json.dumps(eia, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         written.append("data/fincept/eia_petroleum.json")
 

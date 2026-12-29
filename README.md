@@ -194,6 +194,12 @@ energy-desk/
 * `EIA_USER_AGENT` (or `EIA_API_KEY`) — Registered EIA API v2 key for weekly inventory series.
 * `GEMINI_API_KEY` — Optional key for cloud Gemini L2 workflows.
 
+### Locked Python packages
+GitHub Actions install the exact versions and file hashes in `requirements.lock`. `requirements.txt` holds the loose ranges and is for local use. To add or update a package, edit `requirements.txt`, then run this with a date about two weeks back (so a freshly hijacked release has time to be caught), review the diff and commit both files:
+```bash
+uv pip compile requirements.txt --universal --python-version 3.12 --generate-hashes --exclude-newer YYYY-MM-DD --upgrade -o requirements.lock
+```
+
 ### Run Tests & Local Preview
 ```bash
 python3 -m pip install -r requirements.txt

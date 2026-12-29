@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install deps
-        run: pip install feedparser requests
+        run: pip install --only-binary ":all:" --require-hashes -r requirements.lock
       - name: Pull RSS
         run: python pipeline/feeds.py
       - name: Commit if changed
