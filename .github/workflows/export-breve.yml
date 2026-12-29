@@ -28,8 +28,14 @@ jobs:
       - name: Sparse-checkout Fincept Terminal scripts
         if: steps.gate.outputs.ok == 'true'
         run: |
-          git clone --depth 1 --filter=blob:none --sparse https://github.com/Fincept-Corporation/FinceptTerminal.git .fincept_scripts
+          # Outside code that runs with write access to this repo: pinned to a commit whose scripts were checked
+          # (28 Dec 2026). Check the changes before moving it, and keep W8 and W12 on the same commit.
+          FINCEPT_SHA=5389d0b1f01e404b4acae5bf17d2baded6d73408
+          git init -q .fincept_scripts
+          git -C .fincept_scripts remote add origin https://github.com/Fincept-Corporation/FinceptTerminal.git
           git -C .fincept_scripts sparse-checkout set fincept-qt/scripts
+          git -C .fincept_scripts fetch -q --depth 1 --filter=blob:none origin "$FINCEPT_SHA"
+          git -C .fincept_scripts checkout -q --detach "$FINCEPT_SHA"
       - name: Refresh pre-market quotes, RSS feeds, and Fincept corporate/news data
         if: steps.gate.outputs.ok == 'true'
         env:
