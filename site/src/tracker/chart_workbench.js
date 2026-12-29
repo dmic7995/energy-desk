@@ -221,6 +221,15 @@
     return s;
   }
 
+  // delete one item of a chart list, with Undo (edUndo in app.js)
+  function removeAt(list, i, label, side) {
+    const [item] = list.splice(i, 1);
+    const show = () => { renderControls(side); draw(); };
+    show();
+    side.querySelector('button').focus({ preventScroll: true }); // the pressed button is gone; keep the keyboard here
+    window.edUndo(label, () => { list.splice(Math.min(i, list.length), 0, item); show(); });
+  }
+
   function renderControls(side) {
     side.replaceChildren();
     // series
@@ -229,9 +238,9 @@
       fs.appendChild(el('div', { class: 'wb-pick' },
         seriesSelect(p.id, (v) => { p.id = v; draw(); }),
         sel([['y', 'Left'], ['y1', 'Right']], p.axis, (v) => { p.axis = v; draw(); }, `Axis for series ${i + 1}`),
-        el('button', { type: 'button', class: 'btn-sm', title: 'Remove', 'aria-label': `Remove series ${i + 1}`, text: '×', onclick: () => { S.picks.splice(i, 1); renderControls(side); draw(); } })));
+        el('button', { type: 'button', class: 'btn-sm', title: 'Remove', 'aria-label': `Remove series ${i + 1}`, text: '×', onclick: () => removeAt(S.picks, i, `Removed the series ${(CAT.get(p.id) || { label: p.id }).label}.`, side) })));
     });
-    if (S.picks.length < 8) fs.appendChild(el('button', { type: 'button', class: 'btn-sm', text: '+ Add series', onclick: () => { S.picks.push({ id: 'bar:BRENT', axis: 'y1' }); renderControls(side); draw(); } }));
+    if (S.picks.length < 8) fs.appendChild(el('button', { type: 'button', class: 'btn-sm', text: '+ Add series', onclick: () => { window.edUndoDrop(); S.picks.push({ id: 'bar:BRENT', axis: 'y1' }); renderControls(side); draw(); } }));
     side.appendChild(fs);
     // transform
     side.appendChild(el('fieldset', {}, el('legend', { text: 'Transform' }),
@@ -260,8 +269,8 @@
     const ha = sel([['y', 'Left'], ['y1', 'Right']], 'y', () => {}, 'Horizontal line axis');
     const ed = el('input', { type: 'date', 'aria-label': 'Event date' }); const el2 = el('input', { type: 'text', placeholder: 'event label', 'aria-label': 'Event label' });
     const list = el('div');
-    S.hlines.forEach((h, i) => list.appendChild(el('div', { class: 'wb-row' }, `— ${h.label || ''} ${h.value} (${h.axis === 'y' ? 'L' : 'R'})`, el('button', { type: 'button', class: 'btn-sm', text: '×', onclick: () => { S.hlines.splice(i, 1); renderControls(side); draw(); } }))));
-    S.events.forEach((h, i) => list.appendChild(el('div', { class: 'wb-row' }, `| ${h.date} ${h.label || ''}`, el('button', { type: 'button', class: 'btn-sm', text: '×', onclick: () => { S.events.splice(i, 1); renderControls(side); draw(); } }))));
+    S.hlines.forEach((h, i) => list.appendChild(el('div', { class: 'wb-row' }, `— ${h.label || ''} ${h.value} (${h.axis === 'y' ? 'L' : 'R'})`, el('button', { type: 'button', class: 'btn-sm', 'aria-label': `Remove line ${h.label || h.value}`, text: '×', onclick: () => removeAt(S.hlines, i, `Removed the line ${h.label || h.value}.`, side) }))));
+    S.events.forEach((h, i) => list.appendChild(el('div', { class: 'wb-row' }, `| ${h.date} ${h.label || ''}`, el('button', { type: 'button', class: 'btn-sm', 'aria-label': `Remove event ${h.label || h.date}`, text: '×', onclick: () => removeAt(S.events, i, `Removed the event ${h.label || h.date}.`, side) }))));
     side.appendChild(el('fieldset', {}, el('legend', { text: 'Annotations' }),
       el('div', { class: 'wb-row' }, hv, ha), el('div', { class: 'wb-row' }, hl, el('button', { type: 'button', class: 'btn-sm', text: '+ Line', onclick: () => { if (hv.value !== '') { S.hlines.push({ value: +hv.value, label: hl.value, axis: ha.value }); renderControls(side); draw(); } } })),
       el('div', { class: 'wb-row' }, ed, el2, el('button', { type: 'button', class: 'btn-sm', text: '+ Event', onclick: () => { if (ed.value) { S.events.push({ date: ed.value, label: el2.value }); renderControls(side); draw(); } } })),
@@ -270,10 +279,15 @@
     // recipes
     const saved = store.load();
     const name = el('input', { type: 'text', placeholder: 'chart name' });
-    const pick = sel([['', 'Saved charts…'], ...Object.keys(saved).sort().map((k) => [k, k])], '', (v) => { if (v && saved[v]) { Object.assign(S, JSON.parse(JSON.stringify(saved[v]))); renderControls(side); draw(); } });
+    const pick = sel([['', 'Saved charts…'], ...Object.keys(saved).sort().map((k) => [k, k])], '', (v) => { if (v && saved[v]) { window.edUndoDrop(); Object.assign(S, JSON.parse(JSON.stringify(saved[v]))); renderControls(side); draw(); } });
     side.appendChild(el('fieldset', {}, el('legend', { text: 'Save, share & export' }),
       el('div', { class: 'wb-row' }, name, el('button', { type: 'button', class: 'btn-sm', text: 'Save', onclick: () => { if (!name.value) return; const s = store.load(); s[name.value] = S; msg(store.save(s) ? `Saved “${name.value}” in this browser.` : 'This browser blocks storage; use Copy link instead.'); renderControls(side); } })),
-      el('div', { class: 'wb-row' }, pick, el('button', { type: 'button', class: 'btn-sm', text: 'Delete', onclick: () => { const s = store.load(); if (pick.value && s[pick.value]) { delete s[pick.value]; store.save(s); renderControls(side); } } })),
+      el('div', { class: 'wb-row' }, pick, el('button', { type: 'button', class: 'btn-sm', text: 'Delete', onclick: () => {
+        const s = store.load(); const k = pick.value; const kept = s[k];
+        if (!k || !kept) return;
+        delete s[k]; store.save(s); renderControls(side);
+        window.edUndo(`Deleted the saved chart “${k}”.`, () => { const now = store.load(); if (!now[k]) { now[k] = kept; store.save(now); } renderControls(side); });
+      } })),
       el('div', { class: 'wb-row' },
         el('button', { type: 'button', class: 'btn-sm', text: 'Copy link', onclick: copyLink }),
         el('button', { type: 'button', class: 'btn-sm', text: 'PNG', onclick: exportPNG }),

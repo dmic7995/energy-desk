@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 — Slim header, bottom bar on phones, Undo for deletes
+- The header no longer stays at full height while scrolling: 46px instead of 187px on a laptop. The tabs are one row that scrolls sideways where it doesn't fit.
+- On phones the title bar is 58px instead of 345px and the tabs are a bottom bar: Overview, Markets, Coverage, Briefs, and More for the other five. All `#tab` links work as before.
+- Deleting a workbench series, line, event or saved chart, or a locally uploaded list, now offers Undo for 7 seconds (also Ctrl/Cmd+Z). The two confirm boxes for local lists are gone; replacing an archived list still asks.
+
 ## 2026-12-25 — Briefs: one section per topic
 - The analytical essay's Corporate, Financials, Technical Analysis and Conclusions sections no longer sit in §I apart from their charts: each now opens the section for the same topic (§II Corporate Overview, §III Financials, §IV Technical Analysis, §VII Conclusions & Outlook), and §I keeps the headline, standfirst and thesis.
 - The old §III (revenue and cash flow) and §IV (deflated record) are one Financials section with parts A and B; later sections are renumbered (§V Valuation, §VI Sources, §VII Conclusions).
