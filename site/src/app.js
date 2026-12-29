@@ -141,9 +141,72 @@
     }
   }
 
+  /* Slim header (DESIGN.md §5): the title scrolls away and the tab row stays. The sticky offset is the
+     height above the tabs, which changes with the width and the fonts, so it is measured. */
+  const topbar = $('.topbar');
+  const tabbar = $('.tabbar');
+  function measureHeader() {
+    const phone = getComputedStyle(tabbar).position === 'fixed';
+    const hide = phone ? 0 : tabbar.offsetTop;
+    document.documentElement.style.setProperty('--bar-hide', hide + 'px');
+    document.documentElement.style.setProperty('--bar-slim', (topbar.offsetHeight - hide) + 'px');
+    markEdges();
+  }
+  // fade the edge of the tab row where more tabs are waiting
+  function markEdges() {
+    const row = $('.primary-tabs');
+    row.classList.toggle('more-left', row.scrollLeft > 4);
+    row.classList.toggle('more-right', row.scrollLeft + row.clientWidth < row.scrollWidth - 4);
+  }
+  $('.primary-tabs').addEventListener('scroll', markEdges, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(measureHeader).observe(topbar);
+  measureHeader();
+
+  // keep the open tab in view when the row is wider than the screen
+  function revealTab() {
+    const row = $('.primary-tabs');
+    const t = row.querySelector('.ptab[aria-selected="true"]');
+    if (!t || row.scrollWidth <= row.clientWidth) return;
+    row.scrollLeft += t.getBoundingClientRect().left + t.offsetWidth / 2 - row.getBoundingClientRect().left - row.clientWidth / 2;
+  }
+
+  /* Undo for deletes that only touch this browser. The caller deletes at once and says how to put it
+     back; the bar offers that for 7 s, longer while it is hovered or focused. Ctrl/Cmd+Z works too.
+     Only the last delete can be undone. */
+  let undo = null;
+  function edUndo(label, putBack) {
+    dropUndo();
+    const slot = $('#undo-slot');
+    slot.innerHTML = `<div class="undo-bar"><span>${esc(label)}</span><button type="button" class="undo-btn">Undo</button>
+      <svg class="undo-ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" pathLength="1"/></svg></div>`;
+    const bar = slot.firstElementChild;
+    const life = bar.querySelector('circle').animate([{ strokeDashoffset: 0 }, { strokeDashoffset: 1 }], { duration: 7000, fill: 'forwards' });
+    const me = { run() { dropUndo(); putBack(); } };
+    undo = me;
+    life.onfinish = () => { if (undo === me) dropUndo(); };
+    const hold = () => life.pause();
+    const go = () => { if (undo === me && !bar.matches(':hover') && !bar.contains(document.activeElement)) life.play(); };
+    bar.addEventListener('pointerenter', hold); bar.addEventListener('focusin', hold);
+    bar.addEventListener('pointerleave', go); bar.addEventListener('focusout', () => setTimeout(go));
+    bar.querySelector('.undo-btn').addEventListener('click', me.run);
+  }
+  function dropUndo() { undo = null; $('#undo-slot').textContent = ''; }
+  document.addEventListener('keydown', (e) => {
+    if (!undo || e.key.toLowerCase() !== 'z' || !(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey) return;
+    if (e.target.closest('input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, [contenteditable]')) return;
+    e.preventDefault();
+    undo.run();
+  });
+  window.edUndo = edUndo;
+  window.edUndoDrop = dropUndo;
+
   function showTab(tabId, subId) {
     if (tabId === 'eia') tabId = 'inventories'; // old #eia links open the inventories tab
     $$('.ptab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tabId)));
+    const inMore = $(`#ptab-more .ptab[data-tab="${tabId}"]`);
+    $('#more-btn').classList.toggle('is-here', !!inMore);
+    $('#more-now').textContent = inMore ? `, now showing ${inMore.textContent}` : '';
+    revealTab();
     $$('.panel').forEach((p) => { p.hidden = p.id !== 'panel-' + tabId; });
     ensureTabLoaded(tabId);
     if (tabId === 'markets') {
@@ -185,7 +248,14 @@
     }
   }
 
-  $$('.ptab').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+  $$('.ptab').forEach((b) => b.addEventListener('click', () => {
+    const sheet = $('#ptab-more');
+    if (sheet.contains(b) && sheet.matches(':popover-open')) sheet.hidePopover();
+    showTab(b.dataset.tab);
+    // a new section starts at its top, with the slim header above it
+    const top = $('.workspace').offsetTop - parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar-slim'));
+    if (scrollY > top) scrollTo(0, top);
+  }));
   $$('.stab').forEach((b) => b.addEventListener('click', () => showSub(b.dataset.parent, b.dataset.sub)));
   $$('[data-jump]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.jump, b.dataset.sub)));
 
@@ -536,6 +606,21 @@
         }));
       }
     } catch (_) { STATE.ucLocal = []; }
+  }
+
+  function removeUcLocal(gone, label) {
+    const removed = STATE.ucLocal.filter(gone);
+    if (!removed.length) return;
+    STATE.ucLocal = STATE.ucLocal.filter((x) => !gone(x));
+    saveUcLocal();
+    renderUndercovered();
+    edUndo(label, () => {
+      // a list uploaded for the same date meanwhile is newer, so it stays
+      const have = new Set(STATE.ucLocal.map((x) => x.date));
+      STATE.ucLocal.push(...removed.filter((x) => !have.has(x.date)));
+      saveUcLocal();
+      renderUndercovered();
+    });
   }
 
   function saveUcLocal() {
@@ -1115,7 +1200,7 @@
             ${canEdit ? `<button type="button" class="btn-sm" data-uc-redate="${esc(s.date)}">Re-date</button>` : ''}
             <button type="button" class="btn-sm" data-uc-dl="${esc(s.date)}">CSV</button>
             ${canEdit ? `<button type="button" class="btn-sm" data-uc-push="${esc(s.date)}">Push GH</button>` : ''}
-            ${canEdit ? `<button type="button" class="btn-sm" data-uc-del="${esc(s.date)}">×</button>` : ''}
+            ${canEdit ? `<button type="button" class="btn-sm" data-uc-del="${esc(s.date)}" aria-label="Remove the local list for ${esc(s.date)}">×</button>` : ''}
           </td>
         </tr>`;
       }).join('') || '<tr><td colspan="9" class="muted">No lists archived yet. Upload today’s or historical CSVs above.</td></tr>';
@@ -1148,10 +1233,7 @@
       }));
       archTb.querySelectorAll('[data-uc-del]').forEach((b) => b.addEventListener('click', () => {
         const d = b.dataset.ucDel;
-        if (!window.confirm(`Remove local archived list for ${d}?`)) return;
-        STATE.ucLocal = STATE.ucLocal.filter((x) => x.date !== d);
-        saveUcLocal();
-        renderUndercovered();
+        removeUcLocal((x) => x.date === d, `Removed the local list for ${d}.`);
       }));
     }
 
@@ -1265,10 +1347,8 @@
   });
   $('#uc-search').addEventListener('input', renderUndercovered);
   $('#uc-clear').addEventListener('click', () => {
-    if (!window.confirm('Clear all locally uploaded lists from this browser? (GitHub-archived lists remain intact.)')) return;
-    STATE.ucLocal = [];
-    saveUcLocal();
-    renderUndercovered();
+    const n = STATE.ucLocal.length;
+    removeUcLocal(() => true, `Cleared ${n} local list${n === 1 ? '' : 's'}. GitHub-archived lists are untouched.`);
   });
   if ($('#uc-export-csv')) {
     $('#uc-export-csv').addEventListener('click', () => {

@@ -108,7 +108,9 @@ Rubric red (`--accent: #A11A1E`) is reserved for brand structure, active navigat
 - **Cards (`.card`):** `--surface` background, `1px solid var(--line)` border, `2px solid var(--rule)` top accent, `--space-4` padding. Every data card shows a source and as-of timestamp.
 - **Tables:** Sticky `--surface-alt` header (`--sc` or uppercase `--sans` `12px`), `1px solid var(--line)` row dividers, right-aligned `.num` columns with `tabular-nums`, horizontal scroll wrapper or `<600px` card-list collapse on mobile.
 - **Chips & Badges:** Compact `--surface-alt` pill with `1px solid var(--line)`, `--mono` `11.5px` for tickers and timestamps.
-- **Tabs:** Primary workspace tabs in `.topbar` (desktop) and bottom tab bar (`390×844` mobile) with `aria-selected` and visible `:focus-visible` outline (`2px solid var(--accent)`).
+- **Header (`.topbar`):** The title, date and theme button scroll away; the tab row (`46px`) stays. `app.js` measures the height above the tabs into `--bar-hide`, and what stays into `--bar-slim`, which jump targets use.
+- **Tabs:** One `.ptab` row with `aria-selected` and a visible `:focus-visible` outline (`2px solid var(--accent)`); it scrolls sideways and fades at the edge when it doesn't fit. Up to `640px` the same buttons are a fixed bottom bar: four sections with icon and label, the rest in the **More** sheet (Popover API; older browsers keep the row). Anything fixed to the bottom sits above `--bar-bottom`.
+- **Deletes:** Anything stored only in this browser is deleted at once with an Undo bar for `7s` (`edUndo(label, putBack)` in `app.js`, also `Ctrl/⌘+Z`). Keep a confirm box for replacing data or for anything outside this browser.
 - **Buttons:** Minimum `36px` touch/click target height (`44px` on mobile), explicit accessible name, never icon-only without `aria-label`.
 - **Ticker (`.ticker-strip`):** Fixed reserved height (`min-height: 38px`) before data loads to prevent CLS; monospace values with sign/arrow.
 
@@ -126,7 +128,7 @@ Rubric red (`--accent: #A11A1E`) is reserved for brand structure, active navigat
 
 ## 7. Motion (Preset C, Phase 7+)
 
-- **Preset C:** Rolling numbers (`T1`), signed trend indicators (`D3`), stat cards (`D1`), subtle hover lift (`D2`), smooth chart transitions (`D4`), skeletons & slow-load progress (`L1–L3`), command palette `⌘K` (`M6`), quick-action sidebar (`M7`), inline search (`M9`), confirmation pulse (`U1`), staggered entry (`T2`).
+- **Preset C:** Rolling numbers (`T1`), signed trend indicators (`D3`), stat cards (`D1`), subtle hover lift (`D2`), smooth chart transitions (`D4`), skeletons & slow-load progress (`L1–L3`), command palette `⌘K` (`M6`), quick-action sidebar (`M7`), inline search (`M9`), confirmation pulse (`U1`), staggered entry (`T2`), shrinking header (`S14`), bottom bar (`M11`), undo (`S16`).
 - **Performance:** Composite-only properties (`transform`, `opacity`).
 - **Easing:** every CSS transition uses `--ease-glide: cubic-bezier(0.32, 0.72, 0, 1)` (`site/src/tokens.css`), the iOS glide: fast at launch, then a long soft landing. No `linear` or bare `ease` for movement; progress bars glide over `0.5s`, hovers and state changes over `0.12–0.18s`.
 - **Reduced motion:** Under `@media (prefers-reduced-motion: reduce)`, all transitions and animations collapse to `0.01ms` / instant state changes.
