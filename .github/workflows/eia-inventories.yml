@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install deps
-        run: pip install --only-binary :all: --require-hashes -r requirements.lock
+        run: pip install --only-binary ":all:" --require-hashes -r requirements.lock
       - name: Probe sources
         if: ${{ inputs.probe }}
         env:

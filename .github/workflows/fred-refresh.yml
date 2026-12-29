@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install --only-binary :all: --require-hashes -r requirements.lock
+      - run: pip install --only-binary ":all:" --require-hashes -r requirements.lock
       - name: Snapshot deflator series
         run: python -c "import json;d=json.load(open('data/fincept/macro_deflators.json'));json.dump({k:v for k,v in d['series'].items() if k!='M2SL'},open('/tmp/before.json','w'),sort_keys=True)"
       - name: Fetch FRED series
