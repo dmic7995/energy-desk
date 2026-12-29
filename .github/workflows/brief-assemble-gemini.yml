@@ -19,11 +19,13 @@ permissions:
 
 jobs:
   run:
+    # The repo is public, so anyone can open an issue: only the owner's issues may start a brief.
     if: >
       github.event_name == 'workflow_dispatch' ||
-      contains(github.event.issue.title, 'Brief:') ||
+      (github.event.issue.user.login == github.repository_owner &&
+      (contains(github.event.issue.title, 'Brief:') ||
       contains(github.event.issue.title, 'Brief ') ||
-      endsWith(github.event.issue.title, 'Brief')
+      endsWith(github.event.issue.title, 'Brief')))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -60,8 +62,14 @@ jobs:
         run: pip install -r requirements.txt
       - name: Sparse-checkout Fincept Terminal scripts
         run: |
-          git clone --depth 1 --filter=blob:none --sparse https://github.com/Fincept-Corporation/FinceptTerminal.git .fincept_scripts
+          # Outside code that runs with write access to this repo: pinned to a commit whose scripts were checked
+          # (28 Dec 2026). Check the changes before moving it, and keep W8 and W12 on the same commit.
+          FINCEPT_SHA=5389d0b1f01e404b4acae5bf17d2baded6d73408
+          git init -q .fincept_scripts
+          git -C .fincept_scripts remote add origin https://github.com/Fincept-Corporation/FinceptTerminal.git
           git -C .fincept_scripts sparse-checkout set fincept-qt/scripts
+          git -C .fincept_scripts fetch -q --depth 1 --filter=blob:none origin "$FINCEPT_SHA"
+          git -C .fincept_scripts checkout -q --detach "$FINCEPT_SHA"
       - name: Pull Fincept fundamentals, SEC XBRL, QuantStats & macro deflators
         env:
           FINCEPT_SCRIPTS_DIR: ${{ github.workspace }}/.fincept_scripts/fincept-qt/scripts
