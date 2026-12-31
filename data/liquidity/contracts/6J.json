@@ -1,7 +1,7 @@
 {
  "kind": "contract",
  "contract": "6J",
- "generated_at": "2026-12-31T10:16-06:00",
+ "generated_at": "2026-12-31T10:21-06:00",
  "markdown": "# 6J \u2014 Japanese yen: liquidity brief\n\nDec 31, 2026. Research, not a recommendation. Front-month continuous futures (Yahoo 6J=F).\n\n## Where it trades\n- Close 0.0061650 USD per JPY on 2026-12-30.\n- Typical daily range (median, 60 sessions) 0.0000265 (0.42%); last session 0.0000250; last three sessions' swing 0.0000370.\n\n## Money-market regime\n- Funding pressure, at the ceiling: SOFR 4.20% is +5 bp to IORB 4.15%; standing repo rate 4.25%.\n- ON RRP buffer drained at $0.6 bn: drains now fall on reserves.\n- Reserves $3,006 bn on 2026-12-23 (+77 bn over 4 weeks).\n- TGA $914 bn vs Treasury's $850 bn assumption for 2026-12-31: $64 bn to run down (adds).\n\n## What the study found for this contract\nPre-registered test (research/liquidity/prereg.yml v1); discovery 2018-2023, holdout 2024 onward; BH q = 0.10 over all primary tests; fewer than 30 events = too few to judge.\n\n| Event | Window | 2018-23 | n | 2024-26 | n | Verdict |\n|---|---|---|---|---|---|---|\n| large net settlement (drain) | pre | -6.1% | 40 | -0.1% | 32 | not significant |\n| large net settlement (drain) | event | -2.4% | 40 | +23.0% | 32 | not significant |\n| large net settlement (drain) | post | -0.8% | 40 | +30.2% | 32 | not significant |\n| large net paydown (add) | pre | +4.0% | 34 | +20.6% | 23 | not significant |\n| large net paydown (add) | event | +0.9% | 34 | +16.4% | 23 | not significant |\n| large net paydown (add) | post | -10.8% | 34 | +1.8% | 23 | not significant |\n| tax due date | pre | +2.5% | 25 | +17.1% | 13 | too few to judge |\n| tax due date | event | -14.0% | 25 | +12.3% | 13 | too few to judge |\n| tax due date | post | -12.9% | 25 | +30.7% | 13 | too few to judge |\n| quarter-end | pre | -8.1% | 21 | -4.4% | 9 | too few to judge |\n| quarter-end | event | -2.6% | 21 | +9.2% | 9 | too few to judge |\n| quarter-end | post | -2.1% | 21 | -5.7% | 9 | too few to judge |\n| month-end | pre | +9.4% | 38 | +26.5% | 22 | not significant |\n| month-end | event | +16.3% | 38 | +54.5% | 21 | not significant |\n| month-end | post | +6.0% | 38 | +39.0% | 21 | not significant |\n| FOMC decision | pre | -18.9% | 39 | +14.9% | 21 | not significant |\n| FOMC decision | event | +22.0% | 39 | +82.0% | 21 | replicated |\n| FOMC decision | post | -11.6% | 39 | +13.8% | 21 | not significant |\n| buyback blackout turns heavy | pre | +3.1% | 19 | +11.0% | 10 | too few to judge |\n| buyback blackout turns heavy | event | -2.3% | 19 | +43.1% | 10 | too few to judge |\n| buyback blackout turns heavy | post | -10.6% | 19 | +12.8% | 10 | too few to judge |\n| buyback window reopens | pre | +4.7% | 19 | +56.1% | 11 | too few to judge |\n| buyback window reopens | event | -11.3% | 19 | +45.0% | 11 | too few to judge |\n| buyback window reopens | post | -21.2% | 19 | +7.0% | 11 | too few to judge |\n| scheduled drains (pooled) | pre | -3.9% | 65 | +1.3% | 39 | not significant |\n| scheduled drains (pooled) | event | -4.6% | 65 | +23.3% | 39 | not significant |\n| scheduled drains (pooled) | post | -6.2% | 65 | +29.7% | 39 | not significant |\n\n## Next 10 sessions for this contract\n- Thu 2026-12-31: Treasury settlement; Year-end, net +$61.7 bn (announced).\n- Mon 2027-01-04: no scheduled event.\n- Tue 2027-01-05: Treasury settlement, net -$3.8 bn (announced).\n- Wed 2027-01-06: no scheduled event.\n- Thu 2027-01-07: Treasury settlement, net +$20.9 bn (announced).\n- Fri 2027-01-08: no scheduled event.\n- Mon 2027-01-11: no scheduled event.\n- Tue 2027-01-12: Treasury settlement, net -$0.9 bn (est.).\n- Wed 2027-01-13: no scheduled event.\n- Thu 2027-01-14: Treasury settlement, net +$19.8 bn (est.).\n\n## Contract-specific context\n- USD/JPY 162.74 on 2026-12-30; 6J moves inversely (USD per JPY).\n- Japan 10-year yield 2.77% on 2026-12-25.\n\nSources: data/liquidity/ (calendar, regime, buybacks, swing_study, bars); method research/liquidity/METHOD.md.",
  "figures": [
   {
@@ -13,7 +13,7 @@
   },
   {
    "label": "6J median range",
-   "value": 0.0,
+   "value": 2.65e-05,
    "unit": "USD per JPY",
    "source": "data/liquidity/bars/6J.csv (60 sessions)",
    "confidence": "known"
@@ -27,14 +27,14 @@
   },
   {
    "label": "6J last range",
-   "value": 0.0,
+   "value": 2.5e-05,
    "unit": "USD per JPY",
    "source": "data/liquidity/bars/6J.csv (2026-12-30)",
    "confidence": "known"
   },
   {
    "label": "6J swing3",
-   "value": 0.0,
+   "value": 3.7e-05,
    "unit": "USD per JPY",
    "source": "data/liquidity/bars/6J.csv (last 3 sessions)",
    "confidence": "known"
