@@ -43,5 +43,5 @@ jobs:
         run: |
           git config user.name "energy-desk-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/bars/ data/summary.json data/manifest.json data/setups.json data/intraday/ data/_state/ data/_ready/prices-evening/ exports/breve/ data/_ready/breve-export/ || true
+          git add data/bars/ data/cpi.csv data/summary.json data/manifest.json data/setups.json data/intraday/ data/_state/ data/_ready/prices-evening/ exports/breve/ data/_ready/breve-export/ || true
           git diff --cached --quiet || (git commit -m "data(evening): closing prices and Breve export [skip ci]" && (git -c push.negotiate=true push || (git pull --rebase --autostash && git -c push.negotiate=true push)))
