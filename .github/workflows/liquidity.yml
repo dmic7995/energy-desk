@@ -21,6 +21,9 @@ on:
         description: "Email the morning brief (morning mode)"
         type: boolean
         default: true
+  push:   # temporary: one more full branch run before merge
+    branches: [feat/liquidity-desk]
+    paths: ["pipeline/liquidity/**"]
   schedule:
     - cron: '22 13 * * 1-5'   # 7:22 CST: backup for the morning brief (winter)
     - cron: '22 12 * * 1-5'   # 7:22 CDT: backup for the morning brief (summer)

@@ -111,7 +111,8 @@ def settle_thresholds() -> Optional[Tuple[float, float]]:
     if not p.exists():
         return None
     import numpy as np
-    today = dt.datetime.now(CT).date().isoformat()
+    cal = load("calendar.json") or {}
+    today = cal.get("as_of") or dt.datetime.now(CT).date().isoformat()
     with p.open() as f:
         rows = [r for r in csv.DictReader(f) if r["date"] < today][-252:]   # the previous 252 business days (prereg E1/E2)
     nets = [float(r["settle_net_mn"]) / 1e3 for r in rows if float(r["settle_gross_mn"] or 0) > 0]
@@ -291,12 +292,18 @@ def morning(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
         md += [f"- {k}: {reason(v)}." for k, v in list(errs.items())[:6]]
     if status.get("stale"):
         md.append(f"- Stale sources: {', '.join(status['stale'])}.")
+    eia_p = ROOT / "data" / "eia" / "inventories_5y.json"
+    eia_stale = []
+    if eia_p.exists():
+        eia_stale = [k for k, v in (json.loads(eia_p.read_text()).get("series") or {}).items() if v.get("stale")]
+        if eia_stale:
+            md.append(f"- EIA inventories (W18): the latest fetch failed for {', '.join(eia_stale)}; the last good week is kept.")
     chk = status.get("checks", {}).get("settle_vs_dts")
     if chk:
         F.add("settle vs DTS corr", chk["corr"], "corr", "data/liquidity/status.json", "known")
         F.add("settle vs DTS days", chk["n"], "days", "data/liquidity/status.json", "known")
         md.append(f"- Settlement amounts agree with the Daily Treasury Statement at a correlation of {chk['corr']:.2f} over {chk['n']} days.")
-    if not errs and not status.get("stale"):
+    if not errs and not status.get("stale") and not eia_stale:
         md.append("- All sources answered.")
     md += ["", "Sources: TreasuryDirect and Treasury Fiscal Data (auctions, Daily Treasury Statement), NY Fed Markets API, FRED (H.4.1, IORB), "
            "Federal Reserve Board (FOMC calendar), Treasury borrowing estimates, SEC EDGAR, Yahoo Finance (futures bars). "
@@ -427,8 +434,12 @@ def contract_extras(code: str, bb: Optional[Dict[str, Any]], cal: Dict[str, Any]
     if code == "ZN":
         cps = [(d["date"], i) for d in cal["days"] if not d["past"] for e in d["events"] if e["kind"] == "settlement"
                for i in e.get("issues", []) if (i.get("type") or "").lower() in ("note", "bond")]
-        if cps:
-            out.append("- Coupon supply settling in the next 10 sessions: " + ", ".join(f"{i['term']} {i['type'].lower()} {d[5:]} ({i['offering_mn'] / 1e3:,.0f} bn, {tag(i.get('label'))})" for d, i in cps) + ".")
+        nominal = [(d, i) for d, i in cps if not i.get("tips")]
+        tips = [(d, i) for d, i in cps if i.get("tips")]
+        if nominal:
+            out.append("- Nominal coupon supply settling in the next 10 sessions: " + ", ".join(f"{i['term']} {i['type'].lower()} {d[5:]} ({i['offering_mn'] / 1e3:,.0f} bn, {tag(i.get('label'))})" for d, i in nominal) + ".")
+        if tips:
+            out.append("- TIPS settling: " + ", ".join(f"{i['term']} TIPS {d[5:]} ({i['offering_mn'] / 1e3:,.0f} bn, {tag(i.get('label'))})" for d, i in tips) + ".")
             for d, i in cps:
                 F.add(f"coupon {i['term']} {d}", round(i["offering_mn"] / 1e3, 1), "$ bn", "data/liquidity/calendar.json", i.get("label", "announced"), derived="offering_mn / 1000")
         y = desk_close("US10Y")

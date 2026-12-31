@@ -492,9 +492,18 @@ NOT_FIGURES = re.compile(
     r"\bH\.4\.1\b|\b6J\b|\bUS10Y\b|\bJP10Y\b|\btop 50\b|\bNasdaq-100\b|\bS&P 500\b|\b10-year\b|\b[0-9]+(?:st|nd|rd|th)\b", re.I)
 
 
-def _signed_match(x: float, dec: int, scales: List[float], vals: List[float]) -> bool:
+def _signed_match(x: float, dec: int, scales: List[float], vals: List[Any], unit: Optional[str] = None) -> bool:
+    """vals: numbers, or (number, unit) pairs; with pairs, a printed bn/mn must match a figure in the same unit."""
     half = 0.5 * 10 ** (-dec) + 1e-9
-    return any(abs(v - x * sc) <= half * sc for sc in scales for v in vals)
+    u = (unit or "").lower()
+    want = "bn" if u.startswith("b") else "mn" if u.startswith("m") else None
+    for item in vals:
+        v, vu = (item if isinstance(item, tuple) else (item, None))
+        if want and vu is not None and want not in str(vu).lower().replace("billion", "bn").replace("million", "mn"):
+            continue
+        if any(abs(v - x * sc) <= half * sc for sc in scales):
+            return True
+    return False
 
 
 def trace_text(md: str, vals: List[float]) -> List[str]:
@@ -516,7 +525,7 @@ def trace_text(md: str, vals: List[float]) -> List[str]:
             continue                                       # ordinals and small counts in prose
         if SKIP_CONTEXT.search(text[max(0, m.start(1) - 12):m.start(1)]):
             continue
-        if not _signed_match(x, dec, scales + [1.0], vals):
+        if not _signed_match(x, dec, scales + [1.0], vals, unit):
             bad.append(f"{tok}{unit or ''}")
     return bad
 
@@ -629,8 +638,11 @@ def gate_contract(a) -> int:
         if not doc:
             per[name] = {"fail": [f"missing {p.relative_to(ROOT)} (run: python -m pipeline.liquidity.briefs {'morning' if name.lower() == 'morning' else 'contracts ' + name})"], "warn": []}
             continue
-        vals: List[float] = []
-        flatten_numbers([f.get("value") for f in doc.get("figures") or []], vals)   # the brief's own figures only
+        vals: List[Any] = []
+        for f in doc.get("figures") or []:                                         # the brief's own figures only, with units
+            nums: List[float] = []
+            flatten_numbers(f.get("value"), nums)
+            vals += [(n, f.get("unit") or "") for n in nums]
         flatten_numbers((load(LIQ / "buybacks.json") or {}).get("rule"), vals)      # the stated blackout rule (14 days)
         md = doc.get("markdown") or ""
         fail = list(common) + figure_check(doc)

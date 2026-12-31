@@ -188,3 +188,25 @@ def test_release_is_the_last_202_before_the_10q():
     periods = [{"period_end": "2026-09-30", "form": "10-Q", "filed": "2026-10-23"}]
     rel = bb.match_releases(periods, ["2026-10-02", "2026-10-22"])   # deliveries 8-K, then results
     assert rel[0]["release"] == "2026-10-22"
+
+
+@pytest.mark.parametrize("last,hist,fy,want", [
+    ("2026-11-22", ["2025-11-23", "2026-02-15", "2026-05-10", "2026-08-30", "2026-11-22"], ["2025-08-31", "2026-08-30"], "2027-02-14"),  # COST 12/12/12/16
+    ("2026-09-27", ["2025-12-28", "2026-03-29", "2026-06-28", "2026-09-27"], ["2021-01-03", "2024-12-29", "2025-12-28"], "2027-01-03"),  # JNJ
+])
+def test_next_quarter_end_uncommon_calendars(last, hist, fy, want):
+    D = dt.date.fromisoformat
+    assert bb.next_period_end(D(last), [D(x) for x in hist], [D(x) for x in fy]).isoformat() == want
+
+
+def test_refunded_maturity_is_not_counted_twice():
+    rows = [a("C0", "Note", "3-Year", "2019-04-15", "2022-04-15", 30e9, 30e9, 0),
+            a("N3", "Note", "3-Year", "2022-04-18", "2025-04-15", 46e9, 46e9, 0, 65.7e9)]
+    s = lc.settlements(rows, today=dt.date(2022, 4, 30))
+    assert "2022-04-15" not in s and s["2022-04-18"]["maturing_mn"] == pytest.approx(65_700)
+
+
+def test_trace_text_catches_unit_swaps():
+    from brief_gates import trace_text
+    assert trace_text("net +$54.5 bn", [(54.5, "$ bn")]) == []
+    assert trace_text("net +$54.5 mn", [(54.5, "$ bn")]) == ["+$54.5mn"]

@@ -197,6 +197,31 @@ def _brief_quote_for_ticker(tk: str) -> dict:
     return out
 
 
+def inject_liquidity_overview(dist_index: str) -> None:
+    """Write the Overview's "Liquidity Today" lines into the page at build time, so the card does not grow after
+    load (it sits above the fold and moved everything below it: CLS). The tab script leaves built content alone."""
+    import html as _h
+    try:
+        reg = json.load(open("data/liquidity/regime.json", encoding="utf-8"))
+        cal = json.load(open("data/liquidity/calendar.json", encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    lab = {"known": "known", "announced": "announced", "estimated": "est."}
+    lis = "".join(f"<li>{_h.escape(x)}</li>" for x in (reg.get("summary") or [])[:4])
+    nxt = [d for d in cal.get("days", []) if not d.get("past") and d.get("events")][:4]
+    def money(v):
+        return "" if v is None else f" {'+' if v >= 0 else '−'}${abs(v):,.1f} bn"
+    parts = " · ".join(f"{d['date'][5:]} {' + '.join(e['title'] for e in d['events'])}{money(d.get('net_bn'))}"
+                       + (f" ({lab.get(d.get('net_label'), '')})" if d.get("net_label") else "") for d in nxt)
+    body = (f'<div id="ov-liquidity-body" data-built="{_h.escape(str(reg.get("as_of")))}"><ul class="liq-summary">{lis}</ul>'
+            f'<p class="muted">Next: {_h.escape(parts)}</p></div>')
+    with open(dist_index, "r", encoding="utf-8") as f:
+        page = f.read()
+    page = re.sub(r'<div id="ov-liquidity-body">.*?</div>', lambda m: body, page, count=1, flags=re.S)
+    with open(dist_index, "w", encoding="utf-8") as f:
+        f.write(page)
+
+
 def publish_api_section(dist):
     cfg_path = "data/api/config.json"
     if not os.path.exists(cfg_path):
@@ -366,6 +391,7 @@ def main():
             shutil.copytree(src, os.path.join(dist, os.path.basename(src)))
 
     inject_tabula_adapter(os.path.join(dist, "tabula", "index.html"))
+    inject_liquidity_overview(os.path.join(dist, "index.html"))
 
     for rel in PUBLIC_DATA_ALLOWLIST:
         if os.path.exists(rel):

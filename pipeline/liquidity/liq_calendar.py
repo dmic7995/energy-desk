@@ -231,6 +231,18 @@ def settlements(auctions: List[Dict[str, Any]], soma_par: Optional[Dict[str, flo
         mat_comp[pay][o["type"]] += public / 1e6
         mat_list[pay].append({"cusip": c, "type": o["type"], "term": o["term"], "public_mn": round(public / 1e6, 1)})
         mat_basis[pay] = (f"par issued less the Fed's holdings as of {asof}" if asof else "par issued less the Fed's auction add-ons")
+    # A maturity on a business day with no issue that day is often refunded by the next settlement, and
+    # Treasury's maturing figure for that settlement already includes it (the Apr 15 coupons in the Apr 18,
+    # 2022 refunding): drop the computed group when an announced figure for it follows within 3 business days.
+    for m in list(mat_comp):
+        if m in by_day:
+            continue
+        horizon = {add_bdays(dt.date.fromisoformat(m), k).isoformat() for k in (1, 2, 3)}
+        for g in list(mat_comp[m]):
+            if any(g in tsy_mat.get(d, {}) for d in horizon):
+                del mat_comp[m][g]
+        if not mat_comp[m]:
+            del mat_comp[m]
     start = dt.date.fromisoformat("2017-10-01").isoformat()
     days = sorted(set(by_day) | {d for d in mat_comp if d >= start})
     out: Dict[str, Dict[str, Any]] = {}
@@ -336,7 +348,7 @@ def build_calendar(*, today: dt.date, auctions: List[Dict[str, Any]], soma: Opti
             gross = (s["gross_mn"] if s else 0.0) + sum(x["offering_mn"] for x in e)
             mat = s["maturing_mn"] if s else 0.0
             lab = weakest(([s["label"]] if s else []) + ["estimated"] * bool(e))
-            parts = [f"{i['term']} {i['type'].lower()}{' (CMB)' if i.get('cmb') else ''}" for i in (s["issues"] if s else [])]
+            parts = [f"{i['term']} {'TIPS' if i.get('tips') else i['type'].lower()}{' (CMB)' if i.get('cmb') else ''}" for i in (s["issues"] if s else [])]
             parts += [f"{x['term']} {x['type'].lower()} (estimated)" for x in e]
             ev.append({"kind": "settlement", "title": "Treasury settlement", "gross_bn": round(gross / 1e3, 1),
                        "maturing_bn": round(mat / 1e3, 1), "net_bn": round((gross - mat) / 1e3, 1), "label": lab,

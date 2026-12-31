@@ -249,7 +249,7 @@
 
   async function overview() {
     const host = document.getElementById('ov-liquidity-body');
-    if (!host) return;
+    if (!host || host.dataset.built) return;   // written into the page at build time (no layout shift)
     const [reg, cal] = await Promise.all([get('regime.json'), get('calendar.json')]);
     host.textContent = '';
     if (!reg || !cal) { host.append(el('p', { class: 'muted', text: 'Liquidity data not built yet (W19).' })); return; }

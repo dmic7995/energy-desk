@@ -110,32 +110,44 @@ def _nearest_weekday_to_month_end(y: int, m: int, wd: int) -> dt.date:
     return back if (end - back) <= (fwd - end) else fwd
 
 
+def _prev_month(y: int, m: int) -> Tuple[int, int]:
+    return (y - 1, 12) if m == 1 else (y, m - 1)
+
+
 def next_period_end(last: dt.date, history: List[dt.date], fy_ends: Optional[List[dt.date]] = None) -> dt.date:
-    """Month-end filers: three months on. 52/53-week filers: 13 weeks on, except that the fiscal-year quarter
-    ends where the company's own year ends - the last given weekday of its month, or that weekday nearest the
-    month-end - so it runs 13 or 14 weeks (NVDA: last Sunday of January; DIS: Saturday nearest Sept 30)."""
+    """Month-end filers: three months on. 52/53-week filers: the length of the same fiscal quarter a year earlier
+    (COST runs 12/12/12/16 weeks; most run 13), except that the fiscal-year quarter ends where the company's year
+    ends: the last given weekday of its month (NVDA) or that weekday nearest the month-end (JNJ, DIS; a year-end
+    nearest Dec 31 can fall on Jan 1-3). When both rules fit the history, the nearest-to-month-end rule wins only
+    if some year-end fell in the following month."""
     if _is_month_end(last):
         y, m = last.year + (last.month > 9), (last.month + 2) % 12 + 1
         return dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)
-    nxt = last + dt.timedelta(weeks=13)
-    fy = [f for f in (fy_ends or []) if not _is_month_end(f)]
-    if fy:
-        f = fy[-1]
-        target_month = f.month
-        cand_months = {(nxt + dt.timedelta(days=k)).month for k in (-10, 0, 10)}
-        if target_month in cand_months:
-            wd = f.weekday()
-            if all(_last_weekday_of_month(x.year, x.month, wd) == x for x in fy):
-                y = nxt.year if nxt.month >= target_month - 1 or target_month == 12 else nxt.year
-                c = _last_weekday_of_month(y if abs((dt.date(y, target_month, 15) - nxt).days) < 60 else y + 1, target_month, wd)
-                if abs((c - nxt).days) <= 10:
-                    return c
-            if all(_nearest_weekday_to_month_end(x.year, x.month, wd) == x or
-                   _nearest_weekday_to_month_end(x.year, (x.month - 2) % 12 + 1, wd) == x for x in fy):
-                for y in (nxt.year - 1, nxt.year, nxt.year + 1):
-                    c = _nearest_weekday_to_month_end(y, target_month, wd)
-                    if abs((c - nxt).days) <= 10:
-                        return c
+    h = sorted(set(history + [last]))
+    step = (h[-3] - h[-4]) if len(h) >= 4 and 77 <= (h[-3] - h[-4]).days <= 119 else dt.timedelta(weeks=13)
+    nxt = last + step
+    fy = sorted(f for f in (fy_ends or []) if not _is_month_end(f))
+    if not fy:
+        return nxt
+    f = fy[-1]
+    wd = f.weekday()
+    near_month = lambda x: x.month if x.day > 15 else _prev_month(x.year, x.month)[1]  # noqa: E731
+    target_month = near_month(f)
+    near_year = lambda x: x.year if x.day > 15 else _prev_month(x.year, x.month)[0]  # noqa: E731
+    if abs((nxt - (f + dt.timedelta(weeks=52))).days) > 45 and abs((nxt - (f + dt.timedelta(weeks=104))).days) > 45:
+        return nxt                                      # not the fiscal-year quarter
+    last_rule = all(_last_weekday_of_month(x.year, x.month, wd) == x for x in fy)
+    near_rule = all(_nearest_weekday_to_month_end(near_year(x), near_month(x), wd) == x for x in fy)
+    spilled = any(x.day <= 7 for x in fy)               # a year-end in the next month: only "nearest" explains it
+    for y in (nxt.year - 1, nxt.year, nxt.year + 1):
+        if near_rule and (spilled or not last_rule):
+            c = _nearest_weekday_to_month_end(y, target_month, wd)
+        elif last_rule:
+            c = _last_weekday_of_month(y, target_month, wd)
+        else:
+            return nxt
+        if abs((c - nxt).days) <= 10:
+            return c
     return nxt
 
 
@@ -320,30 +332,36 @@ def buyback_history(cik: str, today: Optional[dt.date] = None) -> Dict[str, Any]
         js = sec.get(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{cik}/us-gaap/{tag}.json", as_json=True, ttl_hours=24 * 3)
         facts = ((js or {}).get("units") or {}).get("USD") or []
         if facts:
-            found.append((max(f.get("end") or "" for f in facts), tag, facts))
-    for _, tag, facts in sorted(found, reverse=True)[:1]:   # the tag the company reports now (MS moved tags after 2013)
-        if facts:
-            qs = [q for q in derive_quarters(facts) if q["end"] >= HISTORY_FROM]
-            ttm, through, how = trailing_twelve(facts)
-            if ttm is None:
-                # the concept endpoint sometimes returns only part of a company's facts; company facts is complete
+            found.append((tag, facts))
+    full = None
+    results = []
+    for tag, facts in found:
+        ttm, through, how = trailing_twelve(facts)
+        if ttm is None:
+            # the concept endpoint sometimes returns only part of a company's facts; company facts is complete
+            if full is None:
                 full = sec.get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json", as_json=True, ttl_hours=24 * 3) or {}
-                ff = (((full.get("facts") or {}).get("us-gaap") or {}).get(tag) or {}).get("units", {}).get("USD") or []
-                if len(ff) > len(facts):
-                    facts = ff
-                    qs = [q for q in derive_quarters(facts) if q["end"] >= HISTORY_FROM]
-                    ttm, through, how = trailing_twelve(facts)
-                    how += " (company facts)"
-            if ttm is None and len(qs) >= 4:
-                last4 = qs[-4:]
-                span = (dt.date.fromisoformat(last4[-1]["end"]) - dt.date.fromisoformat(last4[0]["end"])).days
-                if 260 <= span <= 290:   # four consecutive quarters
-                    ttm, through, how = sum(q["usd"] for q in last4), last4[-1]["end"], "sum of four derived quarters"
-            stale = through is None or (today - dt.date.fromisoformat(through)).days > 200
-            recent = sorted(facts, key=lambda f: (f.get("end") or "", f.get("filed") or ""))[-8:]
-            return {"tag": tag, "quarters": qs, "ttm_usd": None if stale else ttm, "ttm_through": through, "ttm_method": how,
-                    "facts_n": len(facts), "facts_recent": [{k: f.get(k) for k in ("start", "end", "val", "form", "filed")} for f in recent],
-                    "stale": stale, "latest_quarter_usd": qs[-1]["usd"] if qs else None}
+            ff = (((full.get("facts") or {}).get("us-gaap") or {}).get(tag) or {}).get("units", {}).get("USD") or []
+            if len(ff) > len(facts):
+                facts = ff
+                ttm, through, how = trailing_twelve(facts)
+                how += " (company facts)"
+        qs = [q for q in derive_quarters(facts) if q["end"] >= HISTORY_FROM]
+        if ttm is None and len(qs) >= 4:
+            last4 = qs[-4:]
+            span = (dt.date.fromisoformat(last4[-1]["end"]) - dt.date.fromisoformat(last4[0]["end"])).days
+            if 260 <= span <= 290:   # four consecutive quarters
+                ttm, through, how = sum(q["usd"] for q in last4), last4[-1]["end"], "sum of four derived quarters"
+        newest = max(f.get("end") or "" for f in facts)
+        results.append((newest, ttm is not None, len(facts), tag, facts, qs, ttm, through, how))
+    # the tag the company reports now (MS left PaymentsForRepurchaseOfCommonStock in 2013); on a tie, the one
+    # that gives a trailing figure and has more facts (XOM files a thin PaymentsForRepurchaseOfEquity too)
+    for newest, _, _, tag, facts, qs, ttm, through, how in sorted(results, reverse=True)[:1]:
+        stale = through is None or (today - dt.date.fromisoformat(through)).days > 200
+        recent = sorted(facts, key=lambda f: (f.get("end") or "", f.get("filed") or ""))[-8:]
+        return {"tag": tag, "quarters": qs, "ttm_usd": None if stale else ttm, "ttm_through": through, "ttm_method": how,
+                "facts_n": len(facts), "facts_recent": [{k: f.get(k) for k in ("start", "end", "val", "form", "filed")} for f in recent],
+                "stale": stale, "latest_quarter_usd": qs[-1]["usd"] if qs else None, "tags_found": [r[3] for r in results]}
     return {"tag": None, "quarters": [], "ttm_usd": None}
 
 
