@@ -84,7 +84,8 @@ def num(v: Any) -> Optional[float]:
 
 # ---------------------------------------------------------------- Treasury Fiscal Data
 def fd_rows(endpoint: str, *, filters: Optional[List[str]] = None, sort: str = "record_date",
-            fields: Optional[List[str]] = None, page_size: int = 10000, max_pages: int = 80) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+            fields: Optional[List[str]] = None, page_size: int = 10000, max_pages: int = 80,
+            strict: bool = True) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     url = f"{FD}/{endpoint.strip('/')}"
     out: List[Dict[str, Any]] = []
     page, total = 1, 1
@@ -98,7 +99,7 @@ def fd_rows(endpoint: str, *, filters: Optional[List[str]] = None, sort: str = "
         out.extend(js.get("data") or [])
         total = int((js.get("meta") or {}).get("total-pages") or 1)
         page += 1
-    if total > max_pages:
+    if total > max_pages and strict:
         raise SourceError(f"{endpoint}: {total} pages, more than the limit {max_pages}")
     return out, prov("U.S. Treasury Fiscal Data API", url, len(out), filters=filters or [])
 
@@ -280,6 +281,7 @@ def parse_fomc_page(text: str, year_hint: Optional[int] = None) -> List[Dict[str
     Handles 'January 27-28', 'Apr/May 30-1', and notation-vote or unscheduled entries (kept, flagged)."""
     t = html.unescape(re.sub(r"<[^>]+>", " ", text))
     t = re.sub(r"\s+", " ", t)
+    t = re.sub(r"Released [A-Z][a-z]+ \d{1,2}, \d{4}", " ", t)   # minutes release dates are not meetings
     out: List[Dict[str, Any]] = []
     # the calendars page has one panel per year: "2026 FOMC Meetings ... January 27-28 ..."
     panels = re.split(r"(\d{4}) FOMC Meetings", t)
@@ -291,7 +293,7 @@ def parse_fomc_page(text: str, year_hint: Optional[int] = None) -> List[Dict[str
         blocks.append((year_hint, t))
     pat = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December|"
                      r"Jan/Feb|Feb/Mar|Mar/Apr|Apr/May|May/Jun|Jun/Jul|Jul/Aug|Aug/Sep|Sep/Oct|Oct/Nov|Nov/Dec)\s+"
-                     r"(\d{1,2})(?:\s*-\s*(\d{1,2}))?(\*)?\s*(\(notation vote\)|\(unscheduled\))?", re.I)
+                     r"(\d{1,2})(?:\s*-\s*(\d{1,2}))?(?!\s*,\s*\d{4})(?!\d)(\*)?\s*(\(notation vote\)|\(unscheduled\))?", re.I)
     for year, body in blocks:
         for m in pat.finditer(body):
             mon, d1, d2, star, note = m.group(1), int(m.group(2)), m.group(3), m.group(4), (m.group(5) or "").lower()
@@ -361,15 +363,39 @@ def futures_bars(code: str, rng: str = "10y") -> Tuple[List[Dict[str, Any]], Dic
 
 
 # ---------------------------------------------------------------- probe
+def _fed_text(url: str) -> str:
+    t = http_get(url, accept="text/html").text
+    t = html.unescape(re.sub(r"<[^>]+>", " | ", re.sub(r"(?s)<(script|style).*?</\1>", " ", t)))
+    t = re.sub(r"(\s*\|\s*)+", " | ", re.sub(r"\s+", " ", t))
+    i = t.find("FOMC Meetings")
+    return t[max(0, i - 200): i + 9000]
+
+
+def _yahoo_raw(sym: str) -> Dict[str, Any]:
+    import mercatus
+    rows = mercatus.fetch_yahoo(sym, rng="1mo")
+    vals = list(rows.values())
+    return {"n": len(rows), "last": vals[-3:] if vals else []}
+
+
+def _nasdaq_screener() -> Dict[str, Any]:
+    r = requests.get("https://api.nasdaq.com/api/screener/stocks", params={"tableonly": "true", "limit": 25, "offset": 0, "download": "true"},
+                     headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15",
+                              "Accept": "application/json, text/plain, */*", "Origin": "https://www.nasdaq.com", "Referer": "https://www.nasdaq.com/"}, timeout=40)
+    js = r.json()
+    rows = ((js.get("data") or {}).get("rows") or [])
+    return {"status": r.status_code, "n": len(rows), "sample": rows[:3]}
+
+
 def probe() -> int:
     today = dt.date.today()
     wk = (today - dt.timedelta(days=10)).isoformat()
     checks = {
-        "fd.auctions_query": lambda: fd_rows("v1/accounting/od/auctions_query", sort="-issue_date", page_size=3, max_pages=1),
-        "fd.upcoming_auctions": lambda: fd_rows("v1/accounting/od/upcoming_auctions", page_size=50, max_pages=1),
-        "fd.dts.operating_cash_balance": lambda: fd_rows("v1/accounting/dts/operating_cash_balance", sort="-record_date", page_size=6, max_pages=1),
+        "fd.auctions_query": lambda: fd_rows("v1/accounting/od/auctions_query", sort="-issue_date", page_size=3, max_pages=1, strict=False),
+        "fd.upcoming_auctions": lambda: fd_rows("v1/accounting/od/upcoming_auctions", page_size=50, max_pages=1, strict=False),
+        "fd.dts.operating_cash_balance": lambda: fd_rows("v1/accounting/dts/operating_cash_balance", sort="-record_date", page_size=6, max_pages=1, strict=False),
         "fd.dts.operating_cash_balance.2018": lambda: fd_rows("v1/accounting/dts/operating_cash_balance", filters=["record_date:eq:2018-01-02"], page_size=10, max_pages=1),
-        "fd.dts.deposits_withdrawals": lambda: fd_rows("v1/accounting/dts/deposits_withdrawals_operating_cash", filters=[f"record_date:gte:{wk}"], page_size=400, max_pages=1),
+        "fd.dts.deposits_withdrawals": lambda: fd_rows("v1/accounting/dts/deposits_withdrawals_operating_cash", filters=[f"record_date:gte:{wk}"], page_size=400, max_pages=1, strict=False),
         "fd.dts.deposits_withdrawals.2018": lambda: fd_rows("v1/accounting/dts/deposits_withdrawals_operating_cash", filters=["record_date:eq:2018-01-16"], page_size=400, max_pages=1),
         "nyfed.sofr": lambda: nyfed("rates/secured/sofr/search.json", {"startDate": wk, "endDate": today.isoformat()}),
         "nyfed.effr": lambda: nyfed("rates/unsecured/effr/search.json", {"startDate": wk, "endDate": today.isoformat()}),
@@ -383,8 +409,13 @@ def probe() -> int:
         "fred.IORB": lambda: fred("IORB", (today - dt.timedelta(days=30)).isoformat()),
         "fred.DFEDTARU": lambda: fred("DFEDTARU", (today - dt.timedelta(days=30)).isoformat()),
         "fed.fomc": lambda: fomc_calendar(2018),
-        "yahoo.ZN": lambda: futures_bars("ZN", "5d"),
-        "yahoo.6J": lambda: futures_bars("6J", "5d"),
+        "yahoo.ZN": lambda: futures_bars("ZN", "1mo"),
+        "yahoo.6J": lambda: futures_bars("6J", "1mo"),
+        "yahoo.ZN.raw": lambda: _yahoo_raw("ZN=F"),
+        "fd.auctions.maturing_2026_12_31": lambda: fd_rows("v1/accounting/od/auctions_query", filters=["issue_date:eq:2026-12-31"], page_size=50, max_pages=1, strict=False),
+        "fd.mspd.table3": lambda: fd_rows("v1/debt/mspd/mspd_table_3_market", sort="-record_date", page_size=3, max_pages=1, strict=False),
+        "nasdaq.screener": lambda: _nasdaq_screener(),
+        "fed.fomc.text": lambda: {"current": _fed_text(f"{FED}/fomccalendars.htm"), "h2018": _fed_text(f"{FED}/fomchistorical2018.htm")},
     }
     report: Dict[str, Any] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "checks": {}}
     for name, fn in checks.items():
@@ -420,6 +451,14 @@ def probe() -> int:
         buy = ((facts or {}).get("facts") or {}).get("us-gaap", {}).get("PaymentsForRepurchaseOfCommonStock", {})
         report["checks"]["sec.companyfacts.AAPL"] = {"ok": bool(facts), "dei_shares_last": (dei.get("units", {}).get("shares") or [])[-3:],
                                                      "buyback_last": (buy.get("units", {}).get("USD") or [])[-3:]}
+        for name, cik in (("GOOGL", "0001652044"), ("BRK", "0001067983"), ("META", "0001326801"), ("V", "0001403161")):
+            fx = sec_common.get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json", as_json=True, ttl_hours=24) or {}
+            de = (fx.get("facts") or {}).get("dei", {}).get("EntityCommonStockSharesOutstanding", {})
+            report["checks"][f"sec.dei.{name}"] = {"ok": bool(de), "last": (de.get("units", {}).get("shares") or [])[-6:]}
+        sb = sec_common.submissions("0001652044")
+        report["checks"]["sec.submissions.GOOGL.meta"] = {"ok": True, "tickers": sb.get("tickers"), "exchanges": sb.get("exchanges"),
+                                                         "addresses": sb.get("addresses"), "fiscalYearEnd": sb.get("fiscalYearEnd"),
+                                                         "n_filings": len(sb.get("_all") or []), "sample": (sb.get("_all") or [])[:2]}
     except Exception as e:  # noqa: BLE001
         report["checks"]["sec"] = {"ok": False, "error": _clean(str(e))[:300]}
     out.write_text(json.dumps(report, indent=1, default=str), encoding="utf-8")
