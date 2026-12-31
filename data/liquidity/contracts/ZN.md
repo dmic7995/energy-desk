@@ -58,7 +58,8 @@ Pre-registered test (research/liquidity/prereg.yml v1); discovery 2018-2023, hol
 - Thu 2027-01-14: Treasury settlement, net +$14.0 bn (est.).
 
 ## Contract-specific context
-- Coupon supply settling in the next 10 sessions: 7-Year note 12-31 (44 bn, known), 2-Year note 12-31 (69 bn, known), 5-Year note 12-31 (70 bn, known), 4-Year 10-Month note 12-31 (24 bn, known).
+- Nominal coupon supply settling in the next 10 sessions: 7-Year note 12-31 (44 bn, known), 2-Year note 12-31 (69 bn, known), 5-Year note 12-31 (70 bn, known).
+- TIPS settling: 4-Year 10-Month TIPS 12-31 (24 bn, known).
 - 10-year Treasury yield 5.06% on 2026-12-30.
 
 Sources: data/liquidity/ (calendar, regime, buybacks, swing_study, bars); method research/liquidity/METHOD.md.
