@@ -35,10 +35,17 @@ jobs:
       - name: Install deps
         run: pip install --only-binary ":all:" --require-hashes -r requirements.lock
       - name: Probe sources
+        if: ${{ inputs.mode == 'probe' }}
         env:
           FRED_USER_AGENT: ${{ secrets.FRED_USER_AGENT }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python -m pipeline.liquidity.sources --probe
+      - name: Fetch and build
+        if: ${{ inputs.mode != 'probe' }}
+        env:
+          FRED_USER_AGENT: ${{ secrets.FRED_USER_AGENT }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m pipeline.liquidity.build
       - name: Commit
         run: |
           git config user.name "energy-desk-bot"

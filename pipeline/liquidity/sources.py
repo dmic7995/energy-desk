@@ -112,12 +112,14 @@ AUCTION_FIELDS = ["record_date", "cusip", "security_type", "security_term", "reo
 
 def auctions(since: str = HISTORY_START) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     """Auction announcements and results (one row per auction; results fields are empty until it is held)."""
-    rows, p = fd_rows("v1/accounting/od/auctions_query", filters=[f"issue_date:gte:{since}"], sort="issue_date")
+    # every security still outstanding on the first study day, so its maturity can be counted
+    rows, p = fd_rows("v1/accounting/od/auctions_query", filters=[f"maturity_date:gte:{since}"], sort="issue_date")
     return [norm_auction(r) for r in rows], p
 
 
-def upcoming_auctions() -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
-    rows, p = fd_rows("v1/accounting/od/upcoming_auctions", sort="auction_date")
+def upcoming_auctions(since: Optional[str] = None) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    since = since or (dt.date.today() - dt.timedelta(days=10)).isoformat()
+    rows, p = fd_rows("v1/accounting/od/upcoming_auctions", filters=[f"issue_date:gte:{since}"], sort="auction_date")
     return [norm_auction(r) for r in rows], p
 
 
@@ -158,12 +160,16 @@ def dts_tga(since: str = HISTORY_START) -> Tuple[List[Dict[str, Any]], Dict[str,
     return res, p
 
 
+# First match wins, so "Not Withheld" is caught before "Withheld". Names changed with the 2022 DTS layout:
+# 2018 "Public Debt Cash Issues (Table III-B)", "Corporation Income Taxes", "Individual Income and Employment
+# Taxes, Not Withheld"; 2026 "Public Debt Cash Issues (Table IIIB)", "Taxes - Corporate Income",
+# "Taxes - Non Withheld Ind/SECA Electronic", "Taxes - Withheld Individual/FICA".
 FLOW_PATTERNS = {
     "debt_issues": re.compile(r"^Public Debt Cash Issues", re.I),
     "debt_redemptions": re.compile(r"^Public Debt Cash Redemp", re.I),
-    "tax_corporate": re.compile(r"Taxes\s*-\s*Corporate Income", re.I),
-    "tax_withheld": re.compile(r"Taxes\s*-\s*Withheld Individual", re.I),
-    "tax_nonwithheld": re.compile(r"Taxes\s*-\s*Non\s*Withheld", re.I),
+    "tax_corporate": re.compile(r"Corporat\w* Income", re.I),
+    "tax_nonwithheld": re.compile(r"Non\s*Withheld|Not\s*Withheld", re.I),
+    "tax_withheld": re.compile(r"Withheld", re.I),
 }
 
 
@@ -174,12 +180,17 @@ def dts_flows(since: str = HISTORY_START) -> Tuple[List[Dict[str, Any]], Dict[st
     days: Dict[str, Dict[str, float]] = {}
     for r in rows:
         cat = str(r.get("transaction_catg") or "")
+        if "refund" in cat.lower() or r.get("transaction_type") not in ("Deposits", "Withdrawals"):
+            continue
         for key, pat in FLOW_PATTERNS.items():
             if pat.search(cat):
+                if key.startswith("tax") and r.get("transaction_type") != "Deposits":
+                    break
                 v = num(r.get("transaction_today_amt"))
                 if v is not None:
                     d = days.setdefault(r["record_date"], {})
                     d[key] = d.get(key, 0.0) + v
+                break
     res = [{"date": d, **days[d]} for d in sorted(days)]
     p["rows"] = len(res)
     return res, p
@@ -248,6 +259,36 @@ def nyfed_soma_bills_notes() -> Tuple[Dict[str, float], Dict[str, Any]]:
     return hold, prov("Federal Reserve Bank of New York, SOMA holdings", f"{NYF}/soma/tsy/get/asof/{d}.json", len(hold), as_of=d)
 
 
+def nyfed_last_two_weeks() -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], Optional[float], Dict[str, Any]]:
+    """Repo operations (standing repo facility) and Treasury bill purchases from the last two weeks.
+    Returns (repo rows by date, bill purchase rows by date, the latest standing repo minimum bid rate, provenance).
+    The repo search endpoint answers HTTP 400, so history comes from FRED RPONTSYD instead."""
+    rp = nyfed("rp/repo/all/results/lastTwoWeeks.json")
+    repo: Dict[str, Dict[str, Any]] = {}
+    rate = None
+    for op in sorted(((rp.get("repo") or {}).get("operations") or []), key=lambda o: (o.get("operationDate") or "", o.get("releaseTime") or "")):
+        d = op.get("operationDate")
+        if not d or op.get("operationType") != "Repo":
+            continue
+        row = repo.setdefault(d, {"date": d, "accepted_bn": 0.0, "operations": 0})
+        row["accepted_bn"] += (num(op.get("totalAmtAccepted")) or 0.0) / 1e9
+        row["operations"] += 1
+        for det in op.get("details") or []:
+            if det.get("securityType") == "Treasury" and num(det.get("percentOfferingRate")) is not None:
+                rate = num(det.get("percentOfferingRate"))
+    ts = nyfed("tsy/all/results/details/lastTwoWeeks.json")
+    bills: Dict[str, Dict[str, Any]] = {}
+    for op in ((ts.get("treasury") or {}).get("auctions") or []):
+        if "Bill Purchase" not in str(op.get("operationType")) or op.get("auctionStatus") != "Results":
+            continue
+        d = op.get("operationDate")
+        row = bills.setdefault(d, {"date": d, "accepted_bn": 0.0})
+        row["accepted_bn"] += (num(op.get("totalParAmtAccepted")) or 0.0) / 1e9
+    return ([repo[d] for d in sorted(repo)], [bills[d] for d in sorted(bills)], rate,
+            prov("Federal Reserve Bank of New York, Markets Data API", f"{NYF}/rp/repo/all/results/lastTwoWeeks.json", len(repo),
+                 bill_purchase_days=len(bills)))
+
+
 # ---------------------------------------------------------------- FRED
 FRED_SERIES = {
     "WRESBAL": "Reserve balances with Federal Reserve Banks, Wednesday level ($ millions, H.4.1)",
@@ -277,35 +318,41 @@ MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "
 
 
 def parse_fomc_page(text: str, year_hint: Optional[int] = None) -> List[Dict[str, Any]]:
-    """Meetings from a Fed calendar page: the decision is announced on the last day of each meeting.
-    Handles 'January 27-28', 'Apr/May 30-1', and notation-vote or unscheduled entries (kept, flagged)."""
+    """Meetings from a Fed calendar page. The decision is announced on the last day of a meeting.
+
+    Year pages (fomchistoricalYYYY.htm) head each entry 'January 28-29 Meeting - 2020', 'March 15 (unscheduled)
+    Meeting - 2020', 'March 19 (notation vote) - 2020'. The calendars page (fomccalendars.htm) has one panel per
+    year, 'YYYY FOMC Meetings', with 'January | 27-28' and a '*' for meetings with projections. Minutes
+    release dates ('Released February 18, 2026') are not meetings and are removed first."""
     t = html.unescape(re.sub(r"<[^>]+>", " ", text))
     t = re.sub(r"\s+", " ", t)
-    t = re.sub(r"Released [A-Z][a-z]+ \d{1,2}, \d{4}", " ", t)   # minutes release dates are not meetings
+    t = re.sub(r"Released [A-Z][a-z]+ \d{1,2}, \d{4}", " ", t)
+    month = (r"January|February|March|April|May|June|July|August|September|October|November|December|"
+             r"Jan/Feb|Feb/Mar|Mar/Apr|Apr/May|May/Jun|Jun/Jul|Jul/Aug|Aug/Sep|Sep/Oct|Oct/Nov|Nov/Dec")
     out: List[Dict[str, Any]] = []
-    # the calendars page has one panel per year: "2026 FOMC Meetings ... January 27-28 ..."
-    panels = re.split(r"(\d{4}) FOMC Meetings", t)
-    blocks: List[Tuple[int, str]] = []
-    if len(panels) > 1:
-        for i in range(1, len(panels) - 1, 2):
-            blocks.append((int(panels[i]), panels[i + 1]))
-    elif year_hint:
-        blocks.append((year_hint, t))
-    pat = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December|"
-                     r"Jan/Feb|Feb/Mar|Mar/Apr|Apr/May|May/Jun|Jun/Jul|Jul/Aug|Aug/Sep|Sep/Oct|Oct/Nov|Nov/Dec)\s+"
-                     r"(\d{1,2})(?:\s*-\s*(\d{1,2}))?(?!\s*,\s*\d{4})(?!\d)(\*)?\s*(\(notation vote\)|\(unscheduled\))?", re.I)
-    for year, body in blocks:
-        for m in pat.finditer(body):
-            mon, d1, d2, star, note = m.group(1), int(m.group(2)), m.group(3), m.group(4), (m.group(5) or "").lower()
-            last_mon = mon.split("/")[-1].lower()
-            mnum = MONTHS.get(last_mon) or next(v for k, v in MONTHS.items() if k.startswith(last_mon[:3]))
-            day = int(d2) if d2 else d1
-            try:
-                date = dt.date(year, mnum, day)
-            except ValueError:
-                continue
-            out.append({"date": date.isoformat(), "sep": bool(star),
-                        "kind": "notation vote" if "notation" in note else "unscheduled" if "unscheduled" in note else "scheduled"})
+
+    def add(year: int, mon: str, d1: str, d2: Optional[str], star: bool, note: str) -> None:
+        last = mon.split("/")[-1].lower()
+        mnum = MONTHS.get(last) or next(v for k, v in MONTHS.items() if k.startswith(last[:3]))
+        try:
+            date = dt.date(year, mnum, int(d2 or d1))
+        except ValueError:
+            return
+        note = (note or "").lower()
+        kind = ("notation vote" if "notation" in note else "unscheduled" if "unscheduled" in note
+                else "cancelled" if "cancel" in note else "scheduled")
+        out.append({"date": date.isoformat(), "sep": star, "kind": kind})
+
+    hist = re.compile(rf"\b({month})\s+(\d{{1,2}})(?:\s*-\s*(\d{{1,2}}))?\s*(\((?:unscheduled|cancelled|notation vote)\))?\s*(?:Meeting\s*)?-\s*(\d{{4}})\b", re.I)
+    for m in hist.finditer(t):
+        add(int(m.group(5)), m.group(1), m.group(2), m.group(3), False, m.group(4))
+    if not out:
+        panels = re.split(r"(\d{4}) FOMC Meetings", t)
+        blocks = [(int(panels[i]), panels[i + 1]) for i in range(1, len(panels) - 1, 2)] or ([(year_hint, t)] if year_hint else [])
+        cur = re.compile(rf"\b({month})\s*\|?\s*(\d{{1,2}})(?:\s*-\s*(\d{{1,2}}))?(?![\d-])(?!\s*,\s*\d{{4}})(\*)?\s*\|?\s*(\((?:unscheduled|cancelled|notation vote)\))?", re.I)
+        for year, body in blocks:
+            for m in cur.finditer(body):
+                add(year, m.group(1), m.group(2), m.group(3), bool(m.group(4)), m.group(5))
     seen, res = set(), []
     for r in sorted(out, key=lambda r: r["date"]):
         if r["date"] not in seen:
