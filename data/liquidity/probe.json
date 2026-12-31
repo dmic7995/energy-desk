@@ -1,0 +1,1332 @@
+{
+ "at": "2026-12-31T15:34:44+00:00",
+ "checks": {
+  "fd.auctions_query": {
+   "ok": false,
+   "error": "v1/accounting/od/auctions_query: 3718 pages, more than the limit 1"
+  },
+  "fd.upcoming_auctions": {
+   "ok": false,
+   "error": "v1/accounting/od/upcoming_auctions: 3 pages, more than the limit 1"
+  },
+  "fd.dts.operating_cash_balance": {
+   "ok": false,
+   "error": "v1/accounting/dts/operating_cash_balance: 2817 pages, more than the limit 1"
+  },
+  "fd.dts.operating_cash_balance.2018": {
+   "ok": true,
+   "rows": 3,
+   "keys": [
+    "account_type",
+    "close_today_bal",
+    "open_fiscal_year_bal",
+    "open_month_bal",
+    "open_today_bal",
+    "record_calendar_day",
+    "record_calendar_month",
+    "record_calendar_quarter",
+    "record_calendar_year",
+    "record_date",
+    "record_fiscal_quarter",
+    "record_fiscal_year",
+    "src_line_nbr",
+    "sub_table_name",
+    "table_nbr",
+    "table_nm"
+   ],
+   "sample": [
+    {
+     "record_date": "2018-01-02",
+     "account_type": "Federal Reserve Account",
+     "close_today_bal": "190038",
+     "open_today_bal": "228933",
+     "open_month_bal": "228933",
+     "open_fiscal_year_bal": "159322",
+     "table_nbr": "I",
+     "table_nm": "Operating Cash Balance",
+     "sub_table_name": "Type of account",
+     "src_line_nbr": "1",
+     "record_fiscal_year": "2018",
+     "record_fiscal_quarter": "2",
+     "record_calendar_year": "2018",
+     "record_calendar_quarter": "1",
+     "record_calendar_month": "01",
+     "record_calendar_day": "02"
+    },
+    {
+     "record_date": "2018-01-02",
+     "account_type": "Supplementary Financing Program Account",
+     "close_today_bal": "0",
+     "open_today_bal": "0",
+     "open_month_bal": "0",
+     "open_fiscal_year_bal": "0",
+     "table_nbr": "I",
+     "table_nm": "Operating Cash Balance",
+     "sub_table_name": "Type of account",
+     "src_line_nbr": "2",
+     "record_fiscal_year": "2018",
+     "record_fiscal_quarter": "2",
+     "record_calendar_year": "2018",
+     "record_calendar_quarter": "1",
+     "record_calendar_month": "01",
+     "record_calendar_day": "02"
+    },
+    {
+     "record_date": "2018-01-02",
+     "account_type": "Short-Term Cash Investments (Table V)",
+     "close_today_bal": "0",
+     "open_today_bal": "0",
+     "open_month_bal": "0",
+     "open_fiscal_year_bal": "0",
+     "table_nbr": "I",
+     "table_nm": "Operating Cash Balance",
+     "sub_table_name": "Type of account",
+     "src_line_nbr": "3",
+     "record_fiscal_year": "2018",
+     "record_fiscal_quarter": "2",
+     "record_calendar_year": "2018",
+     "record_calendar_quarter": "1",
+     "record_calendar_month": "01",
+     "record_calendar_day": "02"
+    }
+   ]
+  },
+  "fd.dts.deposits_withdrawals": {
+   "ok": false,
+   "error": "v1/accounting/dts/deposits_withdrawals_operating_cash: 3 pages, more than the limit 1"
+  },
+  "fd.dts.deposits_withdrawals.2018": {
+   "ok": true,
+   "rows": 64,
+   "keys": [
+    "account_type",
+    "record_calendar_day",
+    "record_calendar_month",
+    "record_calendar_quarter",
+    "record_calendar_year",
+    "record_date",
+    "record_fiscal_quarter",
+    "record_fiscal_year",
+    "src_line_nbr",
+    "table_nbr",
+    "table_nm",
+    "transaction_catg",
+    "transaction_catg_desc",
+    "transaction_fytd_amt",
+    "transaction_mtd_amt",
+    "transaction_today_amt",
+    "transaction_type"
+   ],
+   "sample": [
+    {
+     "record_date": "2018-01-16",
+     "account_type": "Federal Reserve Account",
+     "transaction_type": "Deposits",
+     "transaction_catg": "Customs and Certain Excise Taxes",
+     "transaction_catg_desc": "null",
+     "transaction_today_amt": "85",
+     "transaction_mtd_amt": "775",
+     "transaction_fytd_amt": "12666",
+     "table_nbr": "II",
+     "table_nm": "Deposits and Withdrawals of Operating Cash",
+     "src_line_nbr": "5",
+     "record_fiscal_year": "2018",
+     "record_fiscal_quarter": "2",
+     "record_calendar_year": "2018",
+     "record_calendar_quarter": "1",
+     "record_calendar_month": "01",
+     "record_calendar_day": "16"
+    },
+    {
+     "record_date": "2018-01-16",
+     "account_type": "Federal Reserve Account",
+     "transaction_type": "Deposits",
+     "transaction_catg": "Estate and Gift Taxes",
+     "transaction_catg_desc": "null",
+     "transaction_today_amt": "28",
+     "transaction_mtd_amt": "1204",
+     "transaction_fytd_amt": "6629",
+     "table_nbr": "II",
+     "table_nm": "Deposits and Withdrawals of Operating Cash",
+     "src_line_nbr": "10",
+     "record_fiscal_year": "2018",
+     "record_fiscal_quarter": "2",
+     "record_calendar_year": "2018",
+     "record_calendar_quarter": "1",
+     "record_calendar_month": "01",
+     "record_calendar_day": "16"
+    },
+    {
+     "record_date": "2018-01-16",
+     "account_type": "Federal Reserve Account",
+     "transaction_type": "Deposits",
+     "transaction_catg": "Individual Income and Employment Taxes, Not Withheld",
+     "transaction_catg_desc": "null",
+     "transaction_today_amt": "2526",
+     "transaction_mtd_amt": "20255",
+     "transaction_fytd_amt": "57216",
+     "table_nbr": "II",
+     "table_nm": "Deposits and Withdrawals of Operating Cash",
+     "src_line_nbr": "14",
+     "record_fiscal_year": "2018",
+     "record_fiscal_quarter": "2",
+     "record_calendar_year": "2018",
+     "record_calendar_quarter": "1",
+     "record_calendar_month": "01",
+     "record_calendar_day": "16"
+    },
+    {
+     "record_date": "2018-01-16",
+     "account_type": "Federal Reserve Account",
+     "transaction_type": "Deposits",
+     "transaction_catg": "Public Debt Cash Issues (Table III-B)",
+     "transaction_catg_desc": "null",
+     "transaction_today_amt": "57946",
+     "transaction_mtd_amt": "463946",
+     "transaction_fytd_amt": "2800939",
+     "table_nbr": "II",
+     "table_nm": "Deposits and Withdrawals of Operating Cash",
+     "src_line_nbr": "18",
+     "record_fiscal_year": "2018",
+     "record_fiscal_quarter": "2",
+     "record_calendar_year": "2018",
+     "record_calendar_quarter": "1",
+     "record_calendar_month": "01",
+     "record_calendar_day": "16"
+    },
+    {
+     "record_date": "2018-01-16",
+     "account_type": "Federal Reserve Account",
+     "transaction_type": "Withdrawals",
+     "transaction_catg": "IRS Tax Refunds Business (EFT)",
+     "transaction_catg_desc": "null",
+     "transaction_today_amt": "44",
+     "transaction_mtd_amt": "347",
+     "transaction_fytd_amt": "10721",
+     "table_nbr": "II",
+     "table_nm": "Deposits and Withdrawals of Operating Cash",
+     "src_line_nbr": "42",
+     "record_fiscal_year": "2018",
+     "record_fiscal_quarter": "2",
+     "record_calendar_year": "2018",
+     "record_calendar_quarter": "1",
+     "record_calendar_month": "01",
+     "record_calendar_day": "16"
+    },
+    {
+     "record_date": "2018-01-16",
+     "account_type": "Federal Reserve Account",
+     "transaction_type": "Withdrawals",
+     "transaction_catg": "IRS Tax Refunds Individual (EFT)",
+     "transaction_catg_desc": "null",
+     "transaction_today_amt": "9",
+     "transaction_mtd_amt": "57",
+     "transaction_fytd_amt": "9452",
+     "table_nbr": "II",
+     "table_nm": "Deposits and Withdrawals of Operating Cash",
+     "src_line_nbr": "43",
+     "record_fiscal_year": "2018",
+     "record_fiscal_quarter": "2",
+     "record_calendar_year": "2018",
+     "record_calendar_quarter": "1",
+     "record_calendar_month": "01",
+     "record_calendar_day": "16"
+    },
+    {
+     "record_date": "2018-01-16",
+     "account_type": "Federal Reserve Account",
+     "transaction_type": "Withdrawals",
+     "transaction_catg": "Public Debt Cash Redemp. (Table III-B)",
+     "transaction_catg_desc": "null",
+     "transaction_today_amt": "45131",
+     "transaction_mtd_amt": "440283",
+     "transaction_fytd_amt": "2505754",
+     "table_nbr": "II",
+     "table_nm": "Deposits and Withdrawals of Operating Cash",
+     "src_line_nbr": "52",
+     "record_fiscal_year": "2018",
+     "record_fiscal_quarter": "2",
+     "record_calendar_year": "2018",
+     "record_calendar_quarter": "1",
+     "record_calendar_month": "01",
+     "record_calendar_day": "16"
+    }
+   ]
+  },
+  "nyfed.sofr": {
+   "ok": true,
+   "top_keys": [
+    "refRates"
+   ],
+   "sample": "{\"refRates\": [{\"effectiveDate\": \"2026-12-30\", \"type\": \"SOFR\", \"percentRate\": 4.2, \"percentPercentile1\": 4.15, \"percentPercentile25\": 4.18, \"percentPercentile75\": 4.26, \"percentPercentile99\": 4.29, \"volumeInBillions\": 3247, \"revisionIndicator\": \"\"}, {\"effectiveDate\": \"2026-12-29\", \"type\": \"SOFR\", \"percentRate\": 4.21, \"percentPercentile1\": 4.16, \"percentPercentile25\": 4.19, \"percentPercentile75\": 4.27, \"percentPercentile99\": 4.3, \"volumeInBillions\": 3277, \"revisionIndicator\": \"\"}, {\"effectiveDate\": \"2026-12-28\", \"type\": \"SOFR\", \"percentRate\": 4.22, \"percentPercentile1\": 4.15, \"percentPercentile25\": 4.2, \"percentPercentile75\": 4.28, \"percentPercentile99\": 4.3, \"volumeInBillions\": 3246, \"revisionIndicator\": \"\"}, {\"effectiveDate\": \"2026-12-24\", \"type\": \"SOFR\", \"percentRate\": 4.22, \"percentPercentile1\": 4.12, \"percentPercentile25\": 4.2, \"percentPercentile75\": 4.27, \"percentPercentile99\": 4.3, \"volumeInBillions\": 3244, \"revisionIndicator\": \"\"}, {\"effectiveDate\": \"2026-12-23\", \"type\": \"SOFR\", \"percentRate\": 4.19, \"percentPercentile1\": 4.12, \"percentPercentile25\": 4.17, \"percentPercentile75\": 4.25, \"percentPercentile99\": 4.27, \"volumeInBillions\": 3241, \"revisionIndicator\": \"\"}, {\"effectiveDate\": \"2026-12-22\", \"type\": \"SOFR\", \"percentRate\": 4.17, \"percentPercentile1\": 4.12, \"percentPercentile25\": 4.15, \"percentPercentile75\": 4.23, \"percentPercentile99\": 4.25, \"volumeInBillions\": 3255, \"revisionIndicator\": \"\"}, {\"effectiveDate\": \"2026-12-21\", \"type\": \"SOFR\", \"percentRate\": 4.17, \"percen"
+  },
+  "nyfed.effr": {
+   "ok": true,
+   "top_keys": [
+    "refRates"
+   ],
+   "sample": "{\"refRates\": [{\"effectiveDate\": \"2026-12-30\", \"type\": \"EFFR\", \"percentRate\": 4.14, \"percentPercentile1\": 4.11, \"percentPercentile25\": 4.13, \"percentPercentile75\": 4.15, \"percentPercentile99\": 4.2, \"targetRateFrom\": 4.0, \"targetRateTo\": 4.25, \"volumeInBillions\": 100, \"revisionIndicator\": \"\"}, {\"effectiveDate\": \"2026-12-29\", \"type\": \"EFFR\", \"percentRate\": 4.14, \"percentPercentile1\": 4.11, \"percentPercentile25\": 4.13, \"percentPercentile75\": 4.15, \"percentPercentile99\": 4.2, \"targetRateFrom\": 4.0, \"targetRateTo\": 4.25, \"volumeInBillions\": 100, \"revisionIndicator\": \"\"}, {\"effectiveDate\": \"2026-12-28\", \"type\": \"EFFR\", \"percentRate\": 4.14, \"percentPercentile1\": 4.11, \"percentPercentile25\": 4.13, \"percentPercentile75\": 4.15, \"percentPercentile99\": 4.2, \"targetRateFrom\": 4.0, \"targetRateTo\": 4.25, \"volumeInBillions\": 98, \"revisionIndicator\": \"\"}, {\"effectiveDate\": \"2026-12-24\", \"type\": \"EFFR\", \"percentRate\": 4.14, \"percentPercentile1\": 4.11, \"percentPercentile25\": 4.13, \"percentPercentile75\": 4.15, \"percentPercentile99\": 4.2, \"targetRateFrom\": 4.0, \"targetRateTo\": 4.25, \"volumeInBillions\": 101, \"revisionIndicator\": \"\"}, {\"effectiveDate\": \"2026-12-23\", \"type\": \"EFFR\", \"percentRate\": 4.14, \"percentPercentile1\": 4.11, \"percentPercentile25\": 4.13, \"percentPercentile75\": 4.15, \"percentPercentile99\": 4.2, \"targetRateFrom\": 4.0, \"targetRateTo\": 4.25, \"volumeInBillions\": 99, \"revisionIndicator\": \"\"}, {\"effectiveDate\": \"2026-12-22\", \"type\": \"EFFR\", \"percentRate\": 4.14, \"percentPercentile1\": 4."
+  },
+  "nyfed.rrp": {
+   "ok": true,
+   "top_keys": [
+    "repo"
+   ],
+   "sample": "{\"repo\": {\"operations\": [{\"operationId\": \"RP 123026 2\", \"operationDate\": \"2026-12-30\", \"operationType\": \"Reverse Repo\", \"note\": \"\", \"totalAmtAccepted\": 600000000}, {\"operationId\": \"RP 122926 2\", \"operationDate\": \"2026-12-29\", \"operationType\": \"Reverse Repo\", \"note\": \"\", \"totalAmtAccepted\": 725000000}, {\"operationId\": \"RP 122826 2\", \"operationDate\": \"2026-12-28\", \"operationType\": \"Reverse Repo\", \"note\": \"\", \"totalAmtAccepted\": 850000000}, {\"operationId\": \"RP 122426 2\", \"operationDate\": \"2026-12-24\", \"operationType\": \"Reverse Repo\", \"note\": \"\", \"totalAmtAccepted\": 850000000}, {\"operationId\": \"RP 122326 2\", \"operationDate\": \"2026-12-23\", \"operationType\": \"Reverse Repo\", \"note\": \"\", \"totalAmtAccepted\": 1415000000}, {\"operationId\": \"RP 122226 2\", \"operationDate\": \"2026-12-22\", \"operationType\": \"Reverse Repo\", \"note\": \"\", \"totalAmtAccepted\": 262000000}, {\"operationId\": \"RP 122126 2\", \"operationDate\": \"2026-12-21\", \"operationType\": \"Reverse Repo\", \"note\": \"\", \"totalAmtAccepted\": 296000000}]}}"
+  },
+  "nyfed.repo.results": {
+   "ok": false,
+   "error": "https://markets.newyorkfed.org/api/rp/repo/all/results/search.json: HTTP 400 from https://markets.newyorkfed.org/api/rp/repo/all/results/search.json: ''"
+  },
+  "nyfed.repo.last2w": {
+   "ok": true,
+   "top_keys": [
+    "repo"
+   ],
+   "sample": "{\"repo\": {\"operations\": [{\"operationId\": \"RP 123126 1\", \"auctionStatus\": \"Results\", \"operationDate\": \"2026-12-31\", \"settlementDate\": \"2026-12-31\", \"maturityDate\": \"2027-01-04\", \"operationType\": \"Repo\", \"operationMethod\": \"Full Allotment\", \"settlementType\": \"Same Day\", \"termCalenderDays\": 4, \"term\": \"Overnight\", \"releaseTime\": \"08:15\", \"closeTime\": \"08:30\", \"note\": \"\", \"lastUpdated\": \"2026-12-31 08:30:28\", \"totalAmtSubmitted\": 20500000000, \"totalAmtAccepted\": 20500000000, \"details\": [{\"securityType\": \"Treasury\", \"amtSubmitted\": 20000000000, \"amtAccepted\": 20000000000, \"percentOfferingRate\": 4.25}, {\"securityType\": \"Agency\", \"amtSubmitted\": 0, \"amtAccepted\": 0, \"percentOfferingRate\": 4.25}, {\"securityType\": \"Mortgage-Backed\", \"amtSubmitted\": 500000000, \"amtAccepted\": 500000000, \"percentOfferingRate\": 4.25}]}, {\"operationId\": \"RP 123026 1\", \"auctionStatus\": \"Results\", \"operationDate\": \"2026-12-30\", \"settlementDate\": \"2026-12-30\", \"maturityDate\": \"2026-12-31\", \"operationType\": \"Repo\", \"operationMethod\": \"Full Allotment\", \"settlementType\": \"Same Day\", \"termCalenderDays\": 1, \"term\": \"Overnight\", \"releaseTime\": \"08:15\", \"closeTime\": \"08:30\", \"note\": \"\", \"lastUpdated\": \"2026-12-30 08:30:20\", \"totalAmtSubmitted\": 0, \"totalAmtAccepted\": 0, \"details\": [{\"securityType\": \"Treasury\", \"amtSubmitted\": 0, \"amtAccepted\": 0, \"percentOfferingRate\": 4.25}, {\"securityType\": \"Agency\", \"amtSubmitted\": 0, \"amtAccepted\": 0, \"percentOfferingRate\": 4.25}, {\"securityType\": \"Mortgage-Backed\", \"amtSubmitte"
+  },
+  "nyfed.all.last2w": {
+   "ok": true,
+   "top_keys": [
+    "repo"
+   ],
+   "sample": "{\"repo\": {\"operations\": [{\"operationId\": \"RP 123126 1\", \"auctionStatus\": \"Results\", \"operationDate\": \"2026-12-31\", \"settlementDate\": \"2026-12-31\", \"maturityDate\": \"2027-01-04\", \"operationType\": \"Repo\", \"operationMethod\": \"Full Allotment\", \"settlementType\": \"Same Day\", \"termCalenderDays\": 4, \"term\": \"Overnight\", \"releaseTime\": \"08:15\", \"closeTime\": \"08:30\", \"note\": \"\", \"lastUpdated\": \"2026-12-31 08:30:28\", \"totalAmtSubmitted\": 20500000000, \"totalAmtAccepted\": 20500000000, \"details\": [{\"securityType\": \"Treasury\", \"amtSubmitted\": 20000000000, \"amtAccepted\": 20000000000, \"percentOfferingRate\": 4.25}, {\"securityType\": \"Agency\", \"amtSubmitted\": 0, \"amtAccepted\": 0, \"percentOfferingRate\": 4.25}, {\"securityType\": \"Mortgage-Backed\", \"amtSubmitted\": 500000000, \"amtAccepted\": 500000000, \"percentOfferingRate\": 4.25}]}, {\"operationId\": \"RP 123026 1\", \"auctionStatus\": \"Results\", \"operationDate\": \"2026-12-30\", \"settlementDate\": \"2026-12-30\", \"maturityDate\": \"2026-12-31\", \"operationType\": \"Repo\", \"operationMethod\": \"Full Allotment\", \"settlementType\": \"Same Day\", \"termCalenderDays\": 1, \"term\": \"Overnight\", \"releaseTime\": \"08:15\", \"closeTime\": \"08:30\", \"note\": \"\", \"lastUpdated\": \"2026-12-30 08:30:20\", \"totalAmtSubmitted\": 0, \"totalAmtAccepted\": 0, \"details\": [{\"securityType\": \"Treasury\", \"amtSubmitted\": 0, \"amtAccepted\": 0, \"percentOfferingRate\": 4.25}, {\"securityType\": \"Agency\", \"amtSubmitted\": 0, \"amtAccepted\": 0, \"percentOfferingRate\": 4.25}, {\"securityType\": \"Mortgage-Backed\", \"amtSubmitte"
+  },
+  "nyfed.soma.asof": {
+   "ok": true,
+   "top_keys": [
+    "soma"
+   ],
+   "sample": "{\"soma\": {\"asOfDates\": [\"2026-12-23\"]}}"
+  },
+  "nyfed.tsy.ops": {
+   "ok": true,
+   "top_keys": [
+    "treasury"
+   ],
+   "sample": "{\"treasury\": {\"auctions\": [{\"operationId\": \"OR 122126 1\", \"auctionStatus\": \"Results\", \"operationType\": \"Outright Bill Purchase\", \"operationDate\": \"2026-12-21\", \"settlementDate\": \"2026-12-22\", \"maturityRangeStart\": \"2027-01-21\", \"maturityRangeEnd\": \"2027-04-15\", \"operationDirection\": \"P\", \"auctionMethod\": \"Multiple Price\", \"releaseTime\": \"09:00\", \"closeTime\": \"09:20\", \"totalParAmtSubmitted\": \"41356000000\", \"totalParAmtAccepted\": \"4199000000\", \"note\": \"\", \"lastUpdated\": \"2026-12-21 09:20:46\", \"details\": [{\"inclusionIndicator\": \"I\", \"cusip\": \"912797TM9\", \"securityDescription\": \"B 01/21/27\", \"parAmountAccepted\": \"0\", \"weightedAvgAccptPrice\": \"NA\", \"leastFavoriteAccptPrice\": \"NA\", \"percentAllottedleastFavoriteAccptPrice\": \"NA\"}, {\"inclusionIndicator\": \"I\", \"cusip\": \"912797WR4\", \"securityDescription\": \"B 01/26/27\", \"parAmountAccepted\": \"0\", \"weightedAvgAccptPrice\": \"NA\", \"leastFavoriteAccptPrice\": \"NA\", \"percentAllottedleastFavoriteAccptPrice\": \"NA\"}, {\"inclusionIndicator\": \"I\", \"cusip\": \"912797VU8\", \"securityDescription\": \"B 01/28/27\", \"parAmountAccepted\": \"0\", \"weightedAvgAccptPrice\": \"NA\", \"leastFavoriteAccptPrice\": \"NA\", \"percentAllottedleastFavoriteAccptPrice\": \"NA\"}, {\"inclusionIndicator\": \"I\", \"cusip\": \"912797WS2\", \"securityDescription\": \"B 02/02/27\", \"parAmountAccepted\": \"0\", \"weightedAvgAccptPrice\": \"NA\", \"leastFavoriteAccptPrice\": \"NA\", \"percentAllottedleastFavoriteAccptPrice\": \"NA\"}, {\"inclusionIndicator\": \"I\", \"cusip\": \"912797VV6\", \"securityDescription\": \"B 02/04/27\", \""
+  },
+  "fred.WRESBAL": {
+   "ok": true,
+   "rows": 4,
+   "keys": [
+    "date",
+    "value"
+   ],
+   "sample": [
+    {
+     "date": "2026-12-02",
+     "value": 2905422.0
+    },
+    {
+     "date": "2026-12-09",
+     "value": 2992295.0
+    },
+    {
+     "date": "2026-12-16",
+     "value": 2995713.0
+    }
+   ]
+  },
+  "fred.IORB": {
+   "ok": true,
+   "rows": 31,
+   "keys": [
+    "date",
+    "value"
+   ],
+   "sample": [
+    {
+     "date": "2026-12-01",
+     "value": 3.9
+    },
+    {
+     "date": "2026-12-02",
+     "value": 3.9
+    },
+    {
+     "date": "2026-12-03",
+     "value": 3.9
+    }
+   ]
+  },
+  "fred.DFEDTARU": {
+   "ok": true,
+   "rows": 31,
+   "keys": [
+    "date",
+    "value"
+   ],
+   "sample": [
+    {
+     "date": "2026-12-01",
+     "value": 4.0
+    },
+    {
+     "date": "2026-12-02",
+     "value": 4.0
+    },
+    {
+     "date": "2026-12-03",
+     "value": 4.0
+    }
+   ]
+  },
+  "fed.fomc": {
+   "ok": true,
+   "rows": 167,
+   "keys": [
+    "date",
+    "kind",
+    "sep"
+   ],
+   "sample": [
+    {
+     "date": "2018-01-09",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2018-01-31",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2018-02-16",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2018-02-21",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2018-03-21",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2018-04-11",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2018-05-02",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2018-05-23",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2018-06-13",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2018-07-05",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2018-08-01",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2018-08-22",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2018-09-26",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2018-10-17",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2018-11-08",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2018-11-29",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2018-12-19",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2019-01-03",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2019-01-30",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2019-02-20",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2019-03-20",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2019-04-10",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2019-05-01",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2019-05-22",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2019-06-19",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2019-07-10",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2019-07-18",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2019-07-31",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2019-08-21",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2019-09-18",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2019-10-04",
+     "sep": false,
+     "kind": "unscheduled"
+    },
+    {
+     "date": "2019-10-09",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2019-10-11",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2019-10-30",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2019-11-20",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2019-12-11",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2020-01-06",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2020-01-16",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2020-01-29",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2020-02-19",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2020-03-02",
+     "sep": false,
+     "kind": "unscheduled"
+    },
+    {
+     "date": "2020-03-03",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2020-03-15",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2020-03-18",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2020-03-19",
+     "sep": false,
+     "kind": "notation vote"
+    },
+    {
+     "date": "2020-03-23",
+     "sep": false,
+     "kind": "notation vote"
+    },
+    {
+     "date": "2020-03-31",
+     "sep": false,
+     "kind": "notation vote"
+    },
+    {
+     "date": "2020-04-08",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2020-04-29",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2020-05-20",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2020-06-10",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2020-07-01",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2020-07-29",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2020-08-19",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2020-08-27",
+     "sep": false,
+     "kind": "notation vote"
+    },
+    {
+     "date": "2020-09-16",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2020-10-07",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2020-11-05",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2020-11-25",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2020-12-16",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2021-01-05",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2021-01-27",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2021-02-17",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2021-03-17",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2021-04-07",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2021-04-28",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2021-05-19",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2021-06-16",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2021-07-07",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2021-07-28",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2021-08-18",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2021-09-22",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2021-10-13",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2021-11-03",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2021-11-24",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2021-12-15",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2022-01-04",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2022-01-26",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2022-02-16",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2022-03-16",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2022-04-06",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2022-05-04",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2022-05-25",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2022-06-15",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2022-07-06",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2022-07-27",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2022-08-17",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2022-09-21",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2022-10-12",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2022-11-02",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2022-11-23",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2022-12-14",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2023-01-03",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2023-02-01",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2023-02-22",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2023-03-22",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2023-04-12",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2023-05-03",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2023-05-24",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2023-06-14",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2023-07-05",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2023-07-26",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2023-08-16",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2023-09-20",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2023-10-11",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2023-11-01",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2023-11-21",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2023-12-13",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2024-01-08",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2024-01-31",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2024-02-21",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2024-03-20",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2024-04-10",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2024-05-01",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2024-05-22",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2024-06-12",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2024-07-03",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2024-07-31",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2024-08-21",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2024-09-18",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2024-10-09",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2024-11-07",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2024-11-26",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2024-12-18",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2025-01-29",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2025-02-19",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2025-03-19",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2025-04-09",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2025-05-07",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2025-05-28",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2025-06-18",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2025-07-09",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2025-07-30",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2025-08-20",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2025-08-22",
+     "sep": false,
+     "kind": "notation vote"
+    },
+    {
+     "date": "2025-09-17",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2025-10-08",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2025-10-29",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2025-11-19",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2025-12-10",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2025-12-30",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2026-01-28",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2026-02-18",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2026-03-18",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2026-04-08",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2026-04-29",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2026-05-20",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2026-06-17",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2026-07-08",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2026-07-29",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2026-08-19",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2026-09-16",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2026-10-07",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2026-10-28",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2026-11-18",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2026-12-09",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2026-12-30",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2027-01-26",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2027-01-27",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2027-03-17",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2027-04-28",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2027-06-09",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2027-07-28",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2027-09-15",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2027-10-27",
+     "sep": false,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2027-11-17",
+     "sep": true,
+     "kind": "scheduled"
+    },
+    {
+     "date": "2027-12-30",
+     "sep": false,
+     "kind": "scheduled"
+    }
+   ]
+  },
+  "yahoo.ZN": {
+   "ok": true,
+   "rows": 0,
+   "keys": [],
+   "sample": []
+  },
+  "yahoo.6J": {
+   "ok": true,
+   "rows": 0,
+   "keys": [],
+   "sample": []
+  },
+  "sec.submissions.AAPL": {
+   "ok": true,
+   "keys": [
+    "_all",
+    "addresses",
+    "category",
+    "cik",
+    "description",
+    "ein",
+    "entityType",
+    "exchanges",
+    "filings",
+    "fiscalYearEnd",
+    "flags",
+    "formerNames",
+    "insiderTransactionForIssuerExists",
+    "insiderTransactionForOwnerExists",
+    "investorWebsite",
+    "lei",
+    "name",
+    "ownerOrg",
+    "phone",
+    "sic",
+    "sicDescription",
+    "stateOfIncorporation",
+    "stateOfIncorporationDescription",
+    "tickers",
+    "website"
+   ]
+  },
+  "sec.companyfacts.AAPL": {
+   "ok": true,
+   "dei_shares_last": [
+    {
+     "end": "2026-04-17",
+     "val": 14687356000,
+     "accn": "0000320193-26-000013",
+     "fy": 2026,
+     "fp": "Q2",
+     "form": "10-Q",
+     "filed": "2026-05-01",
+     "frame": "CY2026Q1I"
+    },
+    {
+     "end": "2026-07-17",
+     "val": 14594180000,
+     "accn": "0000320193-26-000020",
+     "fy": 2026,
+     "fp": "Q3",
+     "form": "10-Q",
+     "filed": "2026-07-31",
+     "frame": "CY2026Q2I"
+    },
+    {
+     "end": "2026-10-23",
+     "val": 14532182000,
+     "accn": "0000320193-26-000026",
+     "fy": 2026,
+     "fp": "FY",
+     "form": "10-K",
+     "filed": "2026-11-03",
+     "frame": "CY2026Q3I"
+    }
+   ],
+   "buyback_last": [
+    {
+     "start": "2025-09-28",
+     "end": "2026-03-28",
+     "val": 36989000000,
+     "accn": "0000320193-26-000013",
+     "fy": 2026,
+     "fp": "Q2",
+     "form": "10-Q",
+     "filed": "2026-05-01"
+    },
+    {
+     "start": "2025-09-28",
+     "end": "2026-06-27",
+     "val": 62094000000,
+     "accn": "0000320193-26-000020",
+     "fy": 2026,
+     "fp": "Q3",
+     "form": "10-Q",
+     "filed": "2026-07-31"
+    },
+    {
+     "start": "2025-09-28",
+     "end": "2026-09-26",
+     "val": 86390000000,
+     "accn": "0000320193-26-000026",
+     "fy": 2026,
+     "fp": "FY",
+     "form": "10-K",
+     "filed": "2026-11-03",
+     "frame": "CY2026"
+    }
+   ]
+  }
+ }
+}
