@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T09:49-06:00",
+ "generated_at": "2026-12-31T09:50-06:00",
  "today": "2026-12-31",
  "sources": {
   "auctions": {
@@ -9,7 +9,7 @@
     "source": "U.S. Treasury Fiscal Data API",
     "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query",
     "rows": 4328,
-    "retrieved_at": "2026-12-31T15:45:10+00:00",
+    "retrieved_at": "2026-12-31T15:50:22+00:00",
     "filters": [
      "maturity_date:gte:2017-10-01"
     ]
@@ -23,11 +23,23 @@
     "source": "U.S. Treasury Fiscal Data API",
     "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/upcoming_auctions",
     "rows": 0,
-    "retrieved_at": "2026-12-31T15:45:11+00:00",
+    "retrieved_at": "2026-12-31T15:50:22+00:00",
     "filters": [
      "issue_date:gte:2026-12-21"
     ]
    }
+  },
+  "td_auctions": {
+   "ok": true,
+   "rows": 499,
+   "provenance": {
+    "source": "TreasuryDirect Auction Data web service (TA_WS)",
+    "url": "https://www.treasurydirect.gov/TA_WS/securities/search",
+    "rows": 499,
+    "retrieved_at": "2026-12-31T15:50:24+00:00",
+    "date_field": "issueDate"
+   },
+   "latest": ""
   },
   "tga": {
    "ok": true,
@@ -36,7 +48,7 @@
     "source": "U.S. Treasury Fiscal Data API",
     "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance",
     "rows": 2183,
-    "retrieved_at": "2026-12-31T15:45:12+00:00",
+    "retrieved_at": "2026-12-31T15:50:25+00:00",
     "filters": [
      "record_date:gte:2017-10-01"
     ]
@@ -50,7 +62,7 @@
     "source": "U.S. Treasury Fiscal Data API",
     "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash",
     "rows": 2319,
-    "retrieved_at": "2026-12-31T15:46:25+00:00",
+    "retrieved_at": "2026-12-31T15:51:28+00:00",
     "filters": [
      "record_date:gte:2017-10-01"
     ]
@@ -64,7 +76,7 @@
     "source": "Federal Reserve Bank of New York, Markets Data API",
     "url": "https://markets.newyorkfed.org/api/rates/secured/sofr/search.json",
     "rows": 2184,
-    "retrieved_at": "2026-12-31T15:46:28+00:00"
+    "retrieved_at": "2026-12-31T15:51:31+00:00"
    },
    "latest": "2026-12-30"
   },
@@ -75,7 +87,7 @@
     "source": "Federal Reserve Bank of New York, Markets Data API",
     "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json",
     "rows": 2320,
-    "retrieved_at": "2026-12-31T15:46:30+00:00"
+    "retrieved_at": "2026-12-31T15:51:32+00:00"
    },
    "latest": "2026-12-30"
   },
@@ -86,7 +98,7 @@
     "source": "Federal Reserve Bank of New York, Markets Data API",
     "url": "https://markets.newyorkfed.org/api/rp/reverserepo/propositions/search.json",
     "rows": 2307,
-    "retrieved_at": "2026-12-31T15:46:35+00:00"
+    "retrieved_at": "2026-12-31T15:51:39+00:00"
    },
    "latest": "2026-12-30"
   },
@@ -97,7 +109,7 @@
     "source": "Board of Governors of the Federal Reserve System, FOMC calendars",
     "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
     "rows": 88,
-    "retrieved_at": "2026-12-31T15:46:36+00:00",
+    "retrieved_at": "2026-12-31T15:51:39+00:00",
     "pages": [
      "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
      "https://www.federalreserve.gov/monetarypolicy/fomchistorical2018.htm",
@@ -114,8 +126,21 @@
     "source": "FRED, Federal Reserve Bank of St. Louis",
     "url": "https://api.stlouisfed.org/fred/series/observations",
     "rows": 482,
-    "retrieved_at": "2026-12-31T15:46:36+00:00",
+    "retrieved_at": "2026-12-31T15:51:40+00:00",
     "series": "WRESBAL",
+    "title": "Reserve balances with Federal Reserve Banks, week average ($ millions, H.4.1)"
+   },
+   "latest": "2026-12-23"
+  },
+  "fred_WRBWFRBL": {
+   "ok": true,
+   "rows": 482,
+   "provenance": {
+    "source": "FRED, Federal Reserve Bank of St. Louis",
+    "url": "https://api.stlouisfed.org/fred/series/observations",
+    "rows": 482,
+    "retrieved_at": "2026-12-31T15:51:40+00:00",
+    "series": "WRBWFRBL",
     "title": "Reserve balances with Federal Reserve Banks, Wednesday level ($ millions, H.4.1)"
    },
    "latest": "2026-12-23"
@@ -127,8 +152,21 @@
     "source": "FRED, Federal Reserve Bank of St. Louis",
     "url": "https://api.stlouisfed.org/fred/series/observations",
     "rows": 482,
-    "retrieved_at": "2026-12-31T15:46:36+00:00",
+    "retrieved_at": "2026-12-31T15:51:40+00:00",
     "series": "WTREGEN",
+    "title": "Treasury General Account, week average ($ millions, H.4.1)"
+   },
+   "latest": "2026-12-23"
+  },
+  "fred_WDTGAL": {
+   "ok": true,
+   "rows": 482,
+   "provenance": {
+    "source": "FRED, Federal Reserve Bank of St. Louis",
+    "url": "https://api.stlouisfed.org/fred/series/observations",
+    "rows": 482,
+    "retrieved_at": "2026-12-31T15:51:41+00:00",
+    "series": "WDTGAL",
     "title": "Treasury General Account, Wednesday level ($ millions, H.4.1)"
    },
    "latest": "2026-12-23"
@@ -140,7 +178,7 @@
     "source": "FRED, Federal Reserve Bank of St. Louis",
     "url": "https://api.stlouisfed.org/fred/series/observations",
     "rows": 1982,
-    "retrieved_at": "2026-12-31T15:46:37+00:00",
+    "retrieved_at": "2026-12-31T15:51:41+00:00",
     "series": "IORB",
     "title": "Interest rate on reserve balances (%)"
    },
@@ -153,7 +191,7 @@
     "source": "FRED, Federal Reserve Bank of St. Louis",
     "url": "https://api.stlouisfed.org/fred/series/observations",
     "rows": 3379,
-    "retrieved_at": "2026-12-31T15:46:37+00:00",
+    "retrieved_at": "2026-12-31T15:51:41+00:00",
     "series": "DFEDTARU",
     "title": "Federal funds target range, upper limit (%)"
    },
@@ -166,7 +204,7 @@
     "source": "FRED, Federal Reserve Bank of St. Louis",
     "url": "https://api.stlouisfed.org/fred/series/observations",
     "rows": 3379,
-    "retrieved_at": "2026-12-31T15:46:37+00:00",
+    "retrieved_at": "2026-12-31T15:51:42+00:00",
     "series": "DFEDTARL",
     "title": "Federal funds target range, lower limit (%)"
    },
@@ -179,7 +217,7 @@
     "source": "FRED, Federal Reserve Bank of St. Louis",
     "url": "https://api.stlouisfed.org/fred/series/observations",
     "rows": 1819,
-    "retrieved_at": "2026-12-31T15:46:38+00:00",
+    "retrieved_at": "2026-12-31T15:51:42+00:00",
     "series": "RPONTSYD",
     "title": "Overnight repurchase agreements, Treasury securities purchased by the Fed ($ billions, daily)"
    },
@@ -192,7 +230,7 @@
     "source": "FRED, Federal Reserve Bank of St. Louis",
     "url": "https://api.stlouisfed.org/fred/series/observations",
     "rows": 2304,
-    "retrieved_at": "2026-12-31T15:46:38+00:00",
+    "retrieved_at": "2026-12-31T15:51:42+00:00",
     "series": "RRPONTSYD",
     "title": "Overnight reverse repurchase agreements, Treasury securities sold by the Fed ($ billions, daily)"
    },
@@ -205,7 +243,7 @@
     "source": "Federal Reserve Bank of New York, SOMA holdings",
     "url": "https://markets.newyorkfed.org/api/soma/tsy/get/asof/2026-12-23.json",
     "rows": 434,
-    "retrieved_at": "2026-12-31T15:46:39+00:00",
+    "retrieved_at": "2026-12-31T15:51:43+00:00",
     "as_of": "2026-12-23"
    },
    "latest": "2026-12-23"
@@ -217,7 +255,7 @@
     "source": "Federal Reserve Bank of New York, Markets Data API",
     "url": "https://markets.newyorkfed.org/api/rp/repo/all/results/lastTwoWeeks.json",
     "rows": 10,
-    "retrieved_at": "2026-12-31T15:46:39+00:00",
+    "retrieved_at": "2026-12-31T15:51:43+00:00",
     "bill_purchase_days": 2
    },
    "latest": "2026-12-31"
@@ -230,7 +268,7 @@
     "source": "Yahoo Finance chart API (ES=F, front-month continuous)",
     "url": "https://query1.finance.yahoo.com/v8/finance/chart/ES=F",
     "rows": 2515,
-    "retrieved_at": "2026-12-31T15:46:39+00:00"
+    "retrieved_at": "2026-12-31T15:51:43+00:00"
    }
   },
   "bars_NQ": {
@@ -241,7 +279,7 @@
     "source": "Yahoo Finance chart API (NQ=F, front-month continuous)",
     "url": "https://query1.finance.yahoo.com/v8/finance/chart/NQ=F",
     "rows": 2515,
-    "retrieved_at": "2026-12-31T15:46:39+00:00"
+    "retrieved_at": "2026-12-31T15:51:44+00:00"
    }
   },
   "bars_CL": {
@@ -252,7 +290,7 @@
     "source": "Yahoo Finance chart API (CL=F, front-month continuous)",
     "url": "https://query1.finance.yahoo.com/v8/finance/chart/CL=F",
     "rows": 2513,
-    "retrieved_at": "2026-12-31T15:46:40+00:00"
+    "retrieved_at": "2026-12-31T15:51:44+00:00"
    }
   },
   "bars_GC": {
@@ -263,7 +301,7 @@
     "source": "Yahoo Finance chart API (GC=F, front-month continuous)",
     "url": "https://query1.finance.yahoo.com/v8/finance/chart/GC=F",
     "rows": 2438,
-    "retrieved_at": "2026-12-31T15:46:40+00:00"
+    "retrieved_at": "2026-12-31T15:51:44+00:00"
    }
   },
   "bars_ZN": {
@@ -274,7 +312,7 @@
     "source": "Yahoo Finance chart API (ZN=F, front-month continuous)",
     "url": "https://query1.finance.yahoo.com/v8/finance/chart/ZN=F",
     "rows": 2515,
-    "retrieved_at": "2026-12-31T15:46:40+00:00"
+    "retrieved_at": "2026-12-31T15:51:44+00:00"
    }
   },
   "bars_6J": {
@@ -285,15 +323,19 @@
     "source": "Yahoo Finance chart API (6J=F, front-month continuous)",
     "url": "https://query1.finance.yahoo.com/v8/finance/chart/6J=F",
     "rows": 2509,
-    "retrieved_at": "2026-12-31T15:46:41+00:00"
+    "retrieved_at": "2026-12-31T15:51:44+00:00"
    }
   }
  },
  "checks": {
   "settle_vs_dts": {
-   "n": 1122,
-   "corr": 0.967,
-   "median_abs_diff_bn": 1.4
+   "n": 1144,
+   "corr": 0.581,
+   "median_abs_diff_bn": 1.5
+  },
+  "tga_h41_vs_dts": {
+   "n": 446,
+   "median_abs_diff_bn": 0.0
   }
  },
  "stale": {},

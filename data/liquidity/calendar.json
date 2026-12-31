@@ -27,29 +27,46 @@
     {
      "kind": "settlement",
      "title": "Treasury settlement",
-     "gross_bn": 54.0,
-     "maturing_bn": 205.1,
-     "net_bn": -151.1,
-     "label": "estimated",
-     "detail": "52-Week bill (estimated)",
+     "gross_bn": 136.0,
+     "maturing_bn": 282.1,
+     "net_bn": -146.1,
+     "label": "announced",
+     "detail": "52-Week bill, 26-Week bill",
      "maturing_basis": "par outstanding of the CUSIPs maturing, less the Fed's holdings as of 2026-12-23",
-     "estimated_rule": "repeats the 52-Week bill cycle (28-day) at its latest size (2026-09-29)",
+     "estimated_rule": null,
      "issues": [
       {
+       "cusip": "912797XL6",
        "type": "Bill",
        "term": "52-Week",
+       "reopening": false,
+       "cmb": false,
+       "auction_date": null,
        "offering_mn": 54000.0,
-       "label": "estimated",
-       "rule": "repeats the 52-Week bill cycle (28-day) at its latest size (2026-09-29)"
+       "label": "announced",
+       "high_rate": null,
+       "bid_to_cover": 3.25
+      },
+      {
+       "cusip": "912797XN2",
+       "type": "Bill",
+       "term": "26-Week",
+       "reopening": false,
+       "cmb": false,
+       "auction_date": null,
+       "offering_mn": 82000.0,
+       "label": "announced",
+       "high_rate": null,
+       "bid_to_cover": 2.69
       }
      ],
      "source": "Treasury Fiscal Data: auctions_query and upcoming_auctions; NY Fed SOMA holdings"
     }
    ],
-   "net_bn": -151.1,
-   "net_label": "estimated",
+   "net_bn": -146.1,
+   "net_label": "announced",
    "direction": "add",
-   "pct_of_reserves": -5.12,
+   "pct_of_reserves": -4.86,
    "rrp_cover": null,
    "flags": {
     "month_end": false,
@@ -88,7 +105,7 @@
    "net_bn": 28.0,
    "net_label": "estimated",
    "direction": "drain",
-   "pct_of_reserves": 0.95,
+   "pct_of_reserves": 0.93,
    "rrp_cover": 0.02,
    "flags": {
     "month_end": false,
@@ -105,21 +122,34 @@
     {
      "kind": "settlement",
      "title": "Treasury settlement",
-     "gross_bn": 0.0,
-     "maturing_bn": 58.3,
-     "net_bn": -58.3,
-     "label": "known",
-     "detail": "maturities only",
+     "gross_bn": 75.0,
+     "maturing_bn": 130.3,
+     "net_bn": -55.3,
+     "label": "announced",
+     "detail": "17-Week bill",
      "maturing_basis": "par outstanding of the CUSIPs maturing, less the Fed's holdings as of 2026-12-23",
      "estimated_rule": null,
-     "issues": [],
+     "issues": [
+      {
+       "cusip": "912797XT9",
+       "type": "Bill",
+       "term": "17-Week",
+       "reopening": false,
+       "cmb": false,
+       "auction_date": null,
+       "offering_mn": 75000.0,
+       "label": "announced",
+       "high_rate": null,
+       "bid_to_cover": 2.96
+      }
+     ],
      "source": "Treasury Fiscal Data: auctions_query and upcoming_auctions; NY Fed SOMA holdings"
     }
    ],
-   "net_bn": -58.3,
-   "net_label": "known",
+   "net_bn": -55.3,
+   "net_label": "announced",
    "direction": "add",
-   "pct_of_reserves": -1.98,
+   "pct_of_reserves": -1.84,
    "rrp_cover": null,
    "flags": {
     "month_end": false,
@@ -152,34 +182,61 @@
     {
      "kind": "settlement",
      "title": "Treasury settlement",
-     "gross_bn": 139.0,
-     "maturing_bn": 312.3,
-     "net_bn": -173.3,
-     "label": "estimated",
-     "detail": "7-Year note (estimated), 5-Year note (estimated), 2-Year note (estimated)",
+     "gross_bn": 265.0,
+     "maturing_bn": 391.3,
+     "net_bn": -126.3,
+     "label": "announced",
+     "detail": "7-Year note, 26-Week bill, 2-Year note, 5-Year note",
      "maturing_basis": "par outstanding of the CUSIPs maturing, less the Fed's holdings as of 2026-12-23",
-     "estimated_rule": "repeats the 7-Year note cycle (31-day) at its latest size (2026-09-24); repeats the 5-Year note cycle (31-day) at its latest size (2026-10-22); repeats the 2-Year note cycle (31-day) at its latest size (2026-09-22)",
+     "estimated_rule": null,
      "issues": [
       {
+       "cusip": "91282CSE2",
        "type": "Note",
        "term": "7-Year",
+       "reopening": false,
+       "cmb": false,
+       "auction_date": null,
        "offering_mn": 44000.0,
-       "label": "estimated",
-       "rule": "repeats the 7-Year note cycle (31-day) at its latest size (2026-09-24)"
+       "label": "announced",
+       "high_rate": 4.985,
+       "bid_to_cover": 2.3
       },
       {
-       "type": "Note",
-       "term": "5-Year",
-       "offering_mn": 26000.0,
-       "label": "estimated",
-       "rule": "repeats the 5-Year note cycle (31-day) at its latest size (2026-10-22)"
+       "cusip": "912797XP7",
+       "type": "Bill",
+       "term": "26-Week",
+       "reopening": false,
+       "cmb": false,
+       "auction_date": null,
+       "offering_mn": 82000.0,
+       "label": "announced",
+       "high_rate": null,
+       "bid_to_cover": 3.02
       },
       {
+       "cusip": "91282CSC6",
        "type": "Note",
        "term": "2-Year",
+       "reopening": false,
+       "cmb": false,
+       "auction_date": null,
        "offering_mn": 69000.0,
-       "label": "estimated",
-       "rule": "repeats the 2-Year note cycle (31-day) at its latest size (2026-09-22)"
+       "label": "announced",
+       "high_rate": 4.864,
+       "bid_to_cover": 2.47
+      },
+      {
+       "cusip": "91282CSD4",
+       "type": "Note",
+       "term": "5-Year",
+       "reopening": false,
+       "cmb": false,
+       "auction_date": null,
+       "offering_mn": 70000.0,
+       "label": "announced",
+       "high_rate": 4.888,
+       "bid_to_cover": 2.26
       }
      ],
      "source": "Treasury Fiscal Data: auctions_query and upcoming_auctions; NY Fed SOMA holdings"
@@ -192,10 +249,10 @@
      "source": "calendar (Fedwire business days)"
     }
    ],
-   "net_bn": -173.3,
-   "net_label": "estimated",
+   "net_bn": -126.3,
+   "net_label": "announced",
    "direction": "add",
-   "pct_of_reserves": -5.87,
+   "pct_of_reserves": -4.2,
    "rrp_cover": null,
    "flags": {
     "month_end": true,
@@ -227,21 +284,34 @@
     {
      "kind": "settlement",
      "title": "Treasury settlement",
-     "gross_bn": 0.0,
-     "maturing_bn": 53.8,
-     "net_bn": -53.8,
-     "label": "known",
-     "detail": "maturities only",
+     "gross_bn": 75.0,
+     "maturing_bn": 125.8,
+     "net_bn": -50.8,
+     "label": "announced",
+     "detail": "17-Week bill",
      "maturing_basis": "par outstanding of the CUSIPs maturing, less the Fed's holdings as of 2026-12-23",
      "estimated_rule": null,
-     "issues": [],
+     "issues": [
+      {
+       "cusip": "912797XU6",
+       "type": "Bill",
+       "term": "17-Week",
+       "reopening": false,
+       "cmb": false,
+       "auction_date": null,
+       "offering_mn": 75000.0,
+       "label": "announced",
+       "high_rate": null,
+       "bid_to_cover": 3.15
+      }
+     ],
      "source": "Treasury Fiscal Data: auctions_query and upcoming_auctions; NY Fed SOMA holdings"
     }
    ],
-   "net_bn": -53.8,
-   "net_label": "known",
+   "net_bn": -50.8,
+   "net_label": "announced",
    "direction": "add",
-   "pct_of_reserves": -1.82,
+   "pct_of_reserves": -1.69,
    "rrp_cover": null,
    "flags": {
     "month_end": false,
@@ -273,21 +343,29 @@
     {
      "kind": "settlement",
      "title": "Treasury settlement",
-     "gross_bn": 0.0,
-     "maturing_bn": 167.1,
-     "net_bn": -167.1,
-     "label": "known",
-     "detail": "maturities only",
+     "gross_bn": 82.0,
+     "maturing_bn": 246.1,
+     "net_bn": -164.1,
+     "label": "estimated",
+     "detail": "26-Week bill (estimated)",
      "maturing_basis": "par outstanding of the CUSIPs maturing, less the Fed's holdings as of 2026-12-23",
-     "estimated_rule": null,
-     "issues": [],
+     "estimated_rule": "repeats the 26-Week bill cycle (7-day) at its latest size (None)",
+     "issues": [
+      {
+       "type": "Bill",
+       "term": "26-Week",
+       "offering_mn": 82000.0,
+       "label": "estimated",
+       "rule": "repeats the 26-Week bill cycle (7-day) at its latest size (None)"
+      }
+     ],
      "source": "Treasury Fiscal Data: auctions_query and upcoming_auctions; NY Fed SOMA holdings"
     }
    ],
-   "net_bn": -167.1,
-   "net_label": "known",
+   "net_bn": -164.1,
+   "net_label": "estimated",
    "direction": "add",
-   "pct_of_reserves": -5.66,
+   "pct_of_reserves": -5.46,
    "rrp_cover": null,
    "flags": {
     "month_end": false,
@@ -335,21 +413,29 @@
     {
      "kind": "settlement",
      "title": "Treasury settlement",
-     "gross_bn": 0.0,
-     "maturing_bn": 50.9,
-     "net_bn": -50.9,
-     "label": "known",
-     "detail": "maturities only",
+     "gross_bn": 75.0,
+     "maturing_bn": 122.9,
+     "net_bn": -47.9,
+     "label": "estimated",
+     "detail": "17-Week bill (estimated)",
      "maturing_basis": "par outstanding of the CUSIPs maturing, less the Fed's holdings as of 2026-12-23",
-     "estimated_rule": null,
-     "issues": [],
+     "estimated_rule": "repeats the 17-Week bill cycle (7-day) at its latest size (None)",
+     "issues": [
+      {
+       "type": "Bill",
+       "term": "17-Week",
+       "offering_mn": 75000.0,
+       "label": "estimated",
+       "rule": "repeats the 17-Week bill cycle (7-day) at its latest size (None)"
+      }
+     ],
      "source": "Treasury Fiscal Data: auctions_query and upcoming_auctions; NY Fed SOMA holdings"
     }
    ],
-   "net_bn": -50.9,
-   "net_label": "known",
+   "net_bn": -47.9,
+   "net_label": "estimated",
    "direction": "add",
-   "pct_of_reserves": -1.73,
+   "pct_of_reserves": -1.59,
    "rrp_cover": null,
    "flags": {
     "month_end": false,
@@ -381,21 +467,29 @@
     {
      "kind": "settlement",
      "title": "Treasury settlement",
-     "gross_bn": 0.0,
-     "maturing_bn": 168.2,
-     "net_bn": -168.2,
-     "label": "known",
-     "detail": "maturities only",
+     "gross_bn": 82.0,
+     "maturing_bn": 247.2,
+     "net_bn": -165.2,
+     "label": "estimated",
+     "detail": "26-Week bill (estimated)",
      "maturing_basis": "par outstanding of the CUSIPs maturing, less the Fed's holdings as of 2026-12-23",
-     "estimated_rule": null,
-     "issues": [],
+     "estimated_rule": "repeats the 26-Week bill cycle (7-day) at its latest size (None)",
+     "issues": [
+      {
+       "type": "Bill",
+       "term": "26-Week",
+       "offering_mn": 82000.0,
+       "label": "estimated",
+       "rule": "repeats the 26-Week bill cycle (7-day) at its latest size (None)"
+      }
+     ],
      "source": "Treasury Fiscal Data: auctions_query and upcoming_auctions; NY Fed SOMA holdings"
     }
    ],
-   "net_bn": -168.2,
-   "net_label": "known",
+   "net_bn": -165.2,
+   "net_label": "estimated",
    "direction": "add",
-   "pct_of_reserves": -5.7,
+   "pct_of_reserves": -5.5,
    "rrp_cover": null,
    "flags": {
     "month_end": false,
@@ -409,5 +503,5 @@
   "rrp_cover = share of a drain the ON RRP balance could absorb before reserves fall (1 = fully).",
   "Labels: known (published), announced (published ahead), estimated (rule stated in the event)."
  ],
- "generated_at": "2026-12-31T09:49-06:00"
+ "generated_at": "2026-12-31T09:50-06:00"
 }
