@@ -1,13 +1,7 @@
 {
- "generated_at": "2026-12-31T20:22:28+00:00",
- "tickers": 31,
+ "generated_at": "2026-12-31T20:30:38+00:00",
+ "tickers": 54,
  "steps": [
-  {
-   "step": "prep",
-   "ok": true,
-   "seconds": 514,
-   "tail": ".py)\n  BDCO [\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591\u2591] 9/11 Fincept QuantStats 3Y risk vs SPY & XLE (quantstats_analysis.py)\n  BDCO [\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591] 10/11 daily 5Y bars for BDCO, peer PARR, & XLE\n  BDCO [\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588] 11/11 consolidating news & payload\n  => Saved BDCO.json: populated=['profile', 'info', 'ratios', 'financials', 'events', 'sec_filings', 'sec_xbrl', 'analytics', 'quantstats', 'news'] news=8 errors=[]\n"
-  },
   {
    "step": "workbooks",
    "ok": true,
@@ -17,61 +11,55 @@
   {
    "step": "workbooks-stale",
    "ok": true,
-   "seconds": 4,
-   "tail": "I_Reconciliation.xlsx  gaps {'operating_cash_flow': 2, 'fcf': 2}\nWHK      kept                       unchanged (classic subsector path) R2 None  WHK_PPI_Reconciliation.xlsx  gaps {'revenue': 5, 'eps_diluted': 3, 'operating_cash_flow': 3, 'fcf': 3}\nXPRO     kept                       unchanged (classic subsector path) R2 None  XPRO_PPI_Reconciliation.xlsx  gaps {'operating_cash_flow': 1, 'fcf': 1}\n"
-  },
-  {
-   "step": "dossier",
-   "ok": true,
-   "seconds": 14,
-   "tail": "ervices, PPI=CUSTOM_OFFSHORE_AVIATION)\n[\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591] 29/30 Rendering Mensura \u00d7 SA dossier for TTI ...\n  -> data/briefs/html/TTI.html (657,521 bytes, subsector=Completion Fluids & Energy Services, PPI=CUSTOM_CHEM_OFS)\n[\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588] 30/30 Rendering Mensura \u00d7 SA dossier for BDCO ...\n  -> data/briefs/html/BDCO.html (750,941 bytes, subsector=Refining & Marketing, PPI=PCU324110324110)\n"
-  },
-  {
-   "step": "quants",
-   "ok": true,
-   "seconds": 13,
-   "tail": "o_root\": \"/home/runner/work/energy-desk/energy-desk\",\n  \"symbols_processed\": 62,\n  \"symbols_with_bars\": 62,\n  \"missing_bar_tickers\": [],\n  \"unified_output\": \"/home/runner/work/energy-desk/energy-desk/data/briefs/quants.json\",\n  \"per_symbol_dir\": \"/home/runner/work/energy-desk/energy-desk/data/briefs/quants\",\n  \"breve_export\": \"/home/runner/work/energy-desk/energy-desk/exports/breve/quants.json\"\n}\n"
+   "seconds": 26,
+   "tail": "low': 3, 'fcf': 3}\nWMB      custom-fitted composite    CUSTOM_FIT_WMB           R2 0.817  WMB_PPI_Reconciliation.xlsx  gaps none\nXOM      kept                       unchanged (classic subsector path) R2 None  XOM_PPI_Reconciliation.xlsx  gaps none\nXPRO     kept                       unchanged (classic subsector path) R2 None  XPRO_PPI_Reconciliation.xlsx  gaps {'operating_cash_flow': 1, 'fcf': 1}\n"
   },
   {
    "step": "figures",
-   "ok": false,
+   "ok": true,
    "seconds": 0,
-   "tail": "se Pipelines\nok   PSX: 5 quarters, 4 years, 16 price distances, universe Refining\nok   VLO: 5 quarters, 4 years, 16 price distances, universe Refining\nok   VTOL: 5 quarters, 4 years, 16 price distances, universe Coverage (other)\nok   TTI: 5 quarters, 4 years, 16 price distances, universe Exploration & production\nok   BDCO: 5 quarters, 4 years, 16 price distances, universe Exploration & production\n"
+   "tail": "ge (other)\nok   VAL: 5 quarters, 4 years, 4 price distances, universe Coverage (other)\nok   VLERF: 5 quarters, 5 years, 16 price distances, universe Coverage (other)\nok   WBI: 5 quarters, 3 years, 16 price distances, universe Oilfield services\nok   WMB: 5 quarters, 4 years, 16 price distances, universe Gas transmission\nok   XPRO: 5 quarters, 4 years, 16 price distances, universe Oilfield services\n"
   }
  ],
  "missing_before": {
-  "data": [
-   "NUCL"
-  ],
-  "summaries": [
-   "NUCL"
-  ],
+  "data": [],
+  "summaries": [],
   "deflators": [
-   "ANNA",
-   "BKV",
+   "XOM",
+   "CNX",
+   "VLO",
+   "EOG",
+   "VTOL",
+   "PSX",
+   "PNRG",
+   "CLB",
    "CRC",
-   "EROK",
-   "ESOA",
-   "HMH",
    "INVX",
-   "PBT",
+   "ESOA",
    "REX",
+   "WHK",
+   "ANNA",
+   "AMPY",
+   "BKV",
+   "GEI:CA",
+   "HMH",
+   "JRNGF",
+   "NBR",
+   "PBT",
+   "PCCYF",
+   "RGSI:CA",
+   "RRC",
+   "SGY:CA",
+   "SOIL:CA",
    "TBN",
    "TGS",
-   "WBI",
-   "WHK",
-   "XPRO",
-   "PSX",
-   "VLO",
-   "VTOL",
    "TTI",
-   "BDCO"
+   "TWMIF",
+   "VLERF",
+   "WBI",
+   "XPRO"
   ],
-  "figures": [
-   "EROK",
-   "NUCL",
-   "BDCO"
-  ],
+  "figures": [],
   "quants": [],
   "quarterly": [],
   "history_gaps": [
@@ -110,12 +98,8 @@
   ],
   "stale_workbooks": [
    "ANNA",
-   "BKV",
-   "EC",
-   "ESOA",
    "HMH",
    "INVX",
-   "MPLX",
    "NUCL",
    "PBT",
    "PCCYF",
@@ -124,42 +108,49 @@
    "SOIL:CA",
    "STNG",
    "TBN",
-   "TTE",
    "TWMIF",
-   "VAL",
-   "WBI",
    "XPRO"
   ]
  },
  "missing_after": {
   "data": [],
-  "summaries": [
-   "NUCL"
-  ],
+  "summaries": [],
   "deflators": [
-   "ANNA",
-   "BKV",
+   "XOM",
+   "CNX",
+   "VLO",
+   "EOG",
+   "VTOL",
+   "PSX",
+   "PNRG",
+   "CLB",
    "CRC",
-   "EROK",
-   "ESOA",
-   "HMH",
    "INVX",
-   "PBT",
+   "ESOA",
    "REX",
+   "WHK",
+   "ANNA",
+   "AMPY",
+   "BKV",
+   "GEI:CA",
+   "HMH",
+   "JRNGF",
+   "NBR",
+   "PBT",
+   "PCCYF",
+   "RGSI:CA",
+   "RRC",
+   "SGY:CA",
+   "SOIL:CA",
    "TBN",
    "TGS",
-   "WBI",
-   "WHK",
-   "XPRO",
-   "PSX",
-   "VLO",
-   "VTOL",
    "TTI",
-   "BDCO"
+   "TWMIF",
+   "VLERF",
+   "WBI",
+   "XPRO"
   ],
-  "figures": [
-   "NUCL"
-  ],
+  "figures": [],
   "quants": [],
   "quarterly": [],
   "history_gaps": [
@@ -198,12 +189,10 @@
   ],
   "stale_workbooks": [
    "ANNA",
-   "EC",
    "HMH",
    "INVX",
    "NUCL",
    "PBT",
-   "PCCYF",
    "REX",
    "RGSI:CA",
    "SOIL:CA",
@@ -373,29 +362,30 @@
   }
  },
  "filled": {
-  "data": [
-   "NUCL"
-  ],
+  "data": [],
   "summaries": [],
   "deflators": [],
-  "figures": [
-   "BDCO",
-   "EROK"
-  ],
+  "figures": [],
   "quants": [],
   "quarterly": [],
   "history_gaps": [],
   "stale_workbooks": [
-   "BKV",
-   "ESOA",
-   "MPLX",
-   "TTE",
-   "VAL",
-   "WBI"
+   "PCCYF"
   ]
  },
  "not_automatable_here": {
-  "tsx_only_sedar": [],
+  "tsx_only_sedar": [
+   "AETUF",
+   "ALVOF",
+   "GEI:CA",
+   "JRNGF",
+   "PCCYF",
+   "RGSI:CA",
+   "SGY:CA",
+   "SOIL:CA",
+   "TWMIF",
+   "VLERF"
+  ],
   "note": "SEDAR+ needs a browser run on the Mac (runbooks/claude/history_backfill.md)"
  }
 }
