@@ -21,9 +21,6 @@ on:
         description: "Email the morning brief (morning mode)"
         type: boolean
         default: true
-  push:
-    branches: [feat/liquidity-desk]
-    paths: ["pipeline/liquidity/**", ".github/workflows/liquidity.yml"]
   schedule:
     - cron: '22 13 * * 1-5'   # 7:22 CST: backup for the morning brief (winter)
     - cron: '22 12 * * 1-5'   # 7:22 CDT: backup for the morning brief (summer)
