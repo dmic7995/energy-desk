@@ -73,7 +73,7 @@ def tga_target(today: dt.date) -> Optional[Dict[str, Any]]:
 def build_regime(*, today: dt.date, sofr: List[Dict[str, Any]], effr: List[Dict[str, Any]], iorb: List[Dict[str, Any]],
                  tgt_hi: List[Dict[str, Any]], tgt_lo: List[Dict[str, Any]], rrp: List[Dict[str, Any]],
                  srf: List[Dict[str, Any]], srf_rate: Optional[float], reserves: List[Dict[str, Any]], tga: List[Dict[str, Any]],
-                 bill_purchases: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
+                 reserves_source: str = "FRED (H.4.1)", bill_purchases: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
     s = last(sofr, "rate")
     e = last(effr, "rate")
     d = s["date"] if s else today.isoformat()
@@ -116,7 +116,7 @@ def build_regime(*, today: dt.date, sofr: List[Dict[str, Any]], effr: List[Dict[
     if rr:
         add("rrp", "ON RRP", round(rr["accepted_bn"], 1), "$ bn", rr["date"], "NY Fed reverse repo results")
     if res:
-        add("reserves", "Reserves (Wednesday level)", round(res["value"] / 1e3, 1), "$ bn", res["date"], "FRED WRESBAL (H.4.1)",
+        add("reserves", "Reserve balances", round(res["value"] / 1e3, 1), "$ bn", res["date"], reserves_source,
             change_4w_bn=round(res4, 1) if res4 is not None else None)
     if tg:
         add("tga", "Treasury General Account", round(tg["tga_mn"] / 1e3, 1), "$ bn", tg["date"], "Daily Treasury Statement")

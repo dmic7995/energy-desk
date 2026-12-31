@@ -142,10 +142,10 @@ def dedupe_auctions(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
 
 def type_group(r: Dict[str, Any]) -> str:
+    """Treasury states the publicly held amount maturing on an issue date twice: once for bills and once for
+    notes and bonds together (the same figure sits on every note, bond, TIPS and FRN row of that date)."""
     t = (r.get("type") or "").lower()
-    if r.get("cmb") or t == "cmb":
-        return "bill"
-    return "bill" if t.startswith("bill") else t or "other"
+    return "bill" if (r.get("cmb") or t in ("cmb",) or t.startswith("bill")) else "coupon"
 
 
 def outstanding_by_cusip(auctions: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:

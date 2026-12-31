@@ -117,6 +117,35 @@ def auctions(since: str = HISTORY_START) -> Tuple[List[Dict[str, Any]], Dict[str
     return [norm_auction(r) for r in rows], p
 
 
+TD = "https://www.treasurydirect.gov/TA_WS/securities"
+
+
+def norm_td(r: Dict[str, Any]) -> Dict[str, Any]:
+    """TreasuryDirect auction record (TA_WS) in the same shape as norm_auction."""
+    d = lambda k: (str(r.get(k) or "")[:10] or None)  # noqa: E731
+    yes = lambda k: str(r.get(k) or "").lower() in ("yes", "y", "true")  # noqa: E731
+    return {"cusip": r.get("cusip"), "type": r.get("securityType"), "term": r.get("securityTerm"), "reopening": yes("reopening"),
+            "cmb": yes("cashManagementBillCMB"), "frn": yes("floatingRate"), "tips": yes("tips"),
+            "announced": d("announcementDate"), "auction_date": d("auctionDate"), "issue_date": d("issueDate"),
+            "maturity_date": d("maturityDate"), "offering": num(r.get("offeringAmount")), "accepted": num(r.get("totalAccepted")),
+            "soma_accepted": num(r.get("somaAccepted")),
+            "public_maturing_by_type": num(r.get("estimatedAmountOfPubliclyHeldMaturingSecuritiesByType")),
+            "high_rate": num(r.get("highYield")) if num(r.get("highYield")) is not None else num(r.get("highDiscountRate")),
+            "bid_to_cover": num(r.get("bidToCoverRatio")), "src": "TreasuryDirect"}
+
+
+def treasurydirect(start: str, end: str, field: str = "issueDate") -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """TreasuryDirect's auction web service: announced and auctioned securities (the source of record;
+    Fiscal Data's auctions dataset is a copy that can lag)."""
+    out: List[Dict[str, Any]] = []
+    for a, b in _chunks(start, end, 180):
+        js = http_get(f"{TD}/search", {"startDate": a, "endDate": b, "dateFieldName": field, "format": "json"}).json()
+        out.extend(norm_td(r) for r in (js if isinstance(js, list) else []))
+    ann = http_get(f"{TD}/announced", {"format": "json", "pagesize": 250}).json()
+    out.extend(norm_td(r) for r in (ann if isinstance(ann, list) else []))
+    return out, prov("TreasuryDirect Auction Data web service (TA_WS)", f"{TD}/search", len(out), date_field=field)
+
+
 def upcoming_auctions(since: Optional[str] = None) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     since = since or (dt.date.today() - dt.timedelta(days=10)).isoformat()
     rows, p = fd_rows("v1/accounting/od/upcoming_auctions", filters=[f"issue_date:gte:{since}"], sort="auction_date")
@@ -291,8 +320,10 @@ def nyfed_last_two_weeks() -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], 
 
 # ---------------------------------------------------------------- FRED
 FRED_SERIES = {
-    "WRESBAL": "Reserve balances with Federal Reserve Banks, Wednesday level ($ millions, H.4.1)",
-    "WTREGEN": "Treasury General Account, Wednesday level ($ millions, H.4.1)",
+    "WRESBAL": "Reserve balances with Federal Reserve Banks, week average ($ millions, H.4.1)",
+    "WRBWFRBL": "Reserve balances with Federal Reserve Banks, Wednesday level ($ millions, H.4.1)",
+    "WTREGEN": "Treasury General Account, week average ($ millions, H.4.1)",
+    "WDTGAL": "Treasury General Account, Wednesday level ($ millions, H.4.1)",
     "RRPONTSYD": "Overnight reverse repurchase agreements, Treasury securities sold by the Fed ($ billions, daily)",
     "IORB": "Interest rate on reserve balances (%)",
     "DFEDTARU": "Federal funds target range, upper limit (%)",

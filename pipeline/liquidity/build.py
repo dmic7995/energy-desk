@@ -65,6 +65,7 @@ def fetch_all(today: dt.date, status: Dict[str, Any]) -> None:
     jobs = {
         "auctions": lambda: src.auctions(start),
         "upcoming": lambda: src.upcoming_auctions(),
+        "td_auctions": lambda: src.treasurydirect((today - dt.timedelta(days=200)).isoformat(), (today + dt.timedelta(days=60)).isoformat()),
         "tga": lambda: src.dts_tga(start),
         "flows": lambda: src.dts_flows(start),
         "sofr": lambda: src.nyfed_rate("sofr", "2018-04-02", end),
@@ -72,7 +73,7 @@ def fetch_all(today: dt.date, status: Dict[str, Any]) -> None:
         "rrp": lambda: src.nyfed_repo_ops("reverserepo", start, end),
         "fomc": lambda: src.fomc_calendar(2018),
     }
-    for sid in ("WRESBAL", "WTREGEN", "IORB", "DFEDTARU", "DFEDTARL", "RPONTSYD", "RRPONTSYD"):
+    for sid in ("WRESBAL", "WRBWFRBL", "WTREGEN", "WDTGAL", "IORB", "DFEDTARU", "DFEDTARL", "RPONTSYD", "RRPONTSYD"):
         jobs[f"fred_{sid}"] = (lambda s=sid: src.fred(s, start))
     for name, fn in jobs.items():
         try:
@@ -150,16 +151,39 @@ HISTORY_FIELDS = ["date", "settle_gross_mn", "settle_maturing_mn", "settle_net_m
                   "month_end", "quarter_end", "year_end", "tax_day", "fomc_day", "fomc_sep"]
 
 
+def all_auctions() -> List[Dict[str, Any]]:
+    """Fiscal Data history plus TreasuryDirect's recent and announced auctions (TreasuryDirect wins a tie)."""
+    fd, _ = load_raw("auctions")
+    up, _ = load_raw("upcoming")
+    td, _ = load_raw("td_auctions")
+    best: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    for r in fd + up + td:
+        k = (r.get("cusip") or "", r.get("auction_date") or "")
+        cur = best.get(k)
+        if cur is None or (r.get("accepted") is not None and cur.get("accepted") is None) or (r.get("src") == "TreasuryDirect" and
+                                                                                             (cur.get("accepted") is None) == (r.get("accepted") is None)):
+            best[k] = {**(cur or {}), **{f: v for f, v in r.items() if v is not None}}
+    return list(best.values())
+
+
+def reserves_series() -> Tuple[List[Dict[str, Any]], str]:
+    for sid, what in (("WRBWFRBL", "Wednesday level"), ("WRESBAL", "week average")):
+        rows, _ = load_raw(f"fred_{sid}")
+        if rows:
+            return rows, f"FRED {sid} (H.4.1, {what})"
+    return [], "unavailable"
+
+
 def history_panel(today: dt.date) -> List[Dict[str, Any]]:
-    auctions, _ = load_raw("auctions")
-    upcoming, _ = load_raw("upcoming")
+    auctions = all_auctions()
+    upcoming: List[Dict[str, Any]] = []
     flows, _ = load_raw("flows")
     tga, _ = load_raw("tga")
     sofr, _ = load_raw("sofr")
     effr, _ = load_raw("effr")
     rrp, _ = load_raw("rrp")
     fomc, _ = load_raw("fomc")
-    res, _ = load_raw("fred_WRESBAL")
+    res, _ = reserves_series()
     iorb, _ = load_raw("fred_IORB")
     srf, _ = load_raw("fred_RPONTSYD")
     days = [d.isoformat() for d in lc.bdays(dt.date.fromisoformat(src.HISTORY_START), today)]
@@ -215,7 +239,7 @@ def validate_history(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
         a, b = np.array(pairs).T
         out["settle_vs_dts"] = {"n": len(pairs), "corr": round(float(np.corrcoef(a, b)[0, 1]), 3),
                                 "median_abs_diff_bn": round(float(np.median(np.abs(a - b))) / 1e3, 1)}
-    wk, _ = load_raw("fred_WTREGEN")
+    wk, _ = load_raw("fred_WDTGAL")
     w = _series(wk)
     t = {r["date"]: r["tga_mn"] for r in rows if r["tga_mn"] is not None}
     both = [(w[d], t[d]) for d in w if d in t]
@@ -239,13 +263,12 @@ def main(argv: Optional[List[str]] = None) -> int:
         fetch_all(today, status)
     rows = history_panel(today)
     checks = validate_history(rows)
-    auctions, _ = load_raw("auctions")
-    upcoming, _ = load_raw("upcoming")
+    auctions, upcoming = all_auctions(), []
     soma_rows, soma_prov = load_raw("soma")
     soma = {r["cusip"]: r["par"] for r in soma_rows} if soma_rows else None
     flows, _ = load_raw("flows")
     fomc, _ = load_raw("fomc")
-    res, _ = load_raw("fred_WRESBAL")
+    res, res_src = reserves_series()
     rrp, _ = load_raw("rrp")
     reserves_mn = rg.last(res)["value"] if res else None
     rrp_bn = rg.last(rrp, "accepted_bn")["accepted_bn"] if rrp else None
@@ -265,7 +288,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     regime = rg.build_regime(today=today, sofr=load_raw("sofr")[0], effr=load_raw("effr")[0], iorb=load_raw("fred_IORB")[0],
                              tgt_hi=load_raw("fred_DFEDTARU")[0], tgt_lo=load_raw("fred_DFEDTARL")[0], rrp=rrp, srf=srf_rows,
                              srf_rate=(r2w or {}).get("srf_rate") if isinstance(r2w, dict) else None, reserves=res,
-                             tga=load_raw("tga")[0], bill_purchases=(r2w or {}).get("bills") if isinstance(r2w, dict) else None)
+                             tga=load_raw("tga")[0], reserves_source=res_src, bill_purchases=(r2w or {}).get("bills") if isinstance(r2w, dict) else None)
     regime["generated_at"] = now_ct.isoformat(timespec="minutes")
     (OUT / "regime.json").write_text(json.dumps(regime, indent=1))
     stale = {k: v.get("latest") for k, v in status.items() if v.get("latest") and k in ("sofr", "tga", "rrp", "flows")
