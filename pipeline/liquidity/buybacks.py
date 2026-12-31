@@ -248,17 +248,46 @@ def derive_quarters(facts: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 BUYBACK_TAGS = ["PaymentsForRepurchaseOfCommonStock", "PaymentsForRepurchaseOfEquity"]
 
 
-def buyback_history(cik: str) -> Dict[str, Any]:
+def trailing_twelve(facts: List[Dict[str, Any]]) -> Tuple[Optional[float], Optional[str], str]:
+    """Trailing four quarters from reported facts: the latest year-to-date figure, plus the prior fiscal year,
+    less the prior year's same year-to-date (no quarter needs deriving). A full-year latest fact is used as is."""
+    by: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    for f in facts:
+        if f.get("start") and f.get("end"):
+            k = (f["start"], f["end"])
+            if k not in by or (f.get("filed") or "") > (by[k].get("filed") or ""):
+                by[k] = f
+    if not by:
+        return None, None, "no facts"
+    days = lambda s, e: (dt.date.fromisoformat(e) - dt.date.fromisoformat(s)).days  # noqa: E731
+    latest = max(by.values(), key=lambda f: (f["end"], days(f["start"], f["end"])))
+    n = days(latest["start"], latest["end"])
+    if n >= 350:
+        return float(latest["val"]), latest["end"], "fiscal year"
+    s0 = dt.date.fromisoformat(latest["start"])
+    fy = next((f for f in by.values() if abs((dt.date.fromisoformat(f["end"]) - (s0 - dt.timedelta(days=1))).days) <= 7
+               and days(f["start"], f["end"]) >= 350), None)
+    prior = next((f for f in by.values() if abs((dt.date.fromisoformat(f["end"]) - (dt.date.fromisoformat(latest["end"]) - dt.timedelta(days=364))).days) <= 10
+                  and abs(days(f["start"], f["end"]) - n) <= 10), None)
+    if fy and prior:
+        return float(latest["val"]) + float(fy["val"]) - float(prior["val"]), latest["end"], "YTD + prior year - prior YTD"
+    return None, latest["end"], "prior-year facts missing"
+
+
+def buyback_history(cik: str, today: Optional[dt.date] = None) -> Dict[str, Any]:
+    """Repurchases from the first tag the company reports. A trailing figure older than 200 days (a company that
+    stopped reporting the line, or a one-off such as SPAC redemptions) is not used for the yield."""
     sec = _sec()
+    today = today or dt.date.today()
     for tag in BUYBACK_TAGS:
         js = sec.get(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{cik}/us-gaap/{tag}.json", as_json=True, ttl_hours=24 * 3)
         facts = ((js or {}).get("units") or {}).get("USD") or []
         if facts:
             qs = [q for q in derive_quarters(facts) if q["end"] >= HISTORY_FROM]
-            if qs:
-                ttm = qs[-4:]
-                return {"tag": tag, "quarters": qs, "ttm_usd": sum(q["usd"] for q in ttm) if len(ttm) == 4 else None,
-                        "ttm_through": ttm[-1]["end"], "latest_quarter_usd": qs[-1]["usd"]}
+            ttm, through, how = trailing_twelve(facts)
+            stale = through is None or (today - dt.date.fromisoformat(through)).days > 200
+            return {"tag": tag, "quarters": qs, "ttm_usd": None if stale else ttm, "ttm_through": through, "ttm_method": how,
+                    "stale": stale, "latest_quarter_usd": qs[-1]["usd"] if qs else None}
     return {"tag": None, "quarters": [], "ttm_usd": None}
 
 
@@ -306,7 +335,8 @@ def build(today: dt.date, coverage: List[str]) -> Dict[str, Any]:
             px, px_date, px_src = last_close(tk)
             cap = sh["shares"] * px if (sh.get("shares") and px) else None
             win = company_windows(sub, today)
-            files_q = any(r.get("form") == "10-Q" for r in (sub.get("_all") or [])[:400])
+            cutoff = (today - dt.timedelta(days=550)).isoformat()   # banks file thousands of prospectuses between 10-Qs
+            files_q = any(r.get("form") == "10-Q" and (r.get("filingDate") or "") >= cutoff for r in (sub.get("_all") or []))
             companies[cik] = {"cik": cik, "ticker": tk, "tickers_seen": [tk], "name": sub.get("name"), "role": role,
                               "exchange": (sub.get("exchanges") or [None])[0], "hq": addr.get("stateOrCountry"), "us_hq": us,
                               "sic": sub.get("sic"), "sic_description": sub.get("sicDescription"),
@@ -325,7 +355,7 @@ def build(today: dt.date, coverage: List[str]) -> Dict[str, Any]:
             c["role"] = sorted(set(c["role"] + ["top50"]))
     keep = [c for c in companies.values() if "top50" in c["role"] or "coverage" in c["role"]]
     for c in keep:
-        c["buybacks"] = buyback_history(c["cik"])
+        c["buybacks"] = buyback_history(c["cik"], today)
         t = c["buybacks"].get("ttm_usd")
         c["buyback_yield_pct"] = round(100 * t / (c["market_cap_bn"] * 1e9), 2) if (t and c.get("market_cap_bn")) else None
     groups = {"top50": [c for c in keep if "top50" in c["role"]],

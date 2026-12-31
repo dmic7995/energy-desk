@@ -134,3 +134,11 @@ def test_trace_text_flags_numbers_without_a_source():
     ok = trace_text("SOFR 4.20% is +5 bp to IORB 4.15% on 2026-12-30; net +$61.7 bn (n=46).", [4.2, 5.0, 4.15, 61.7])
     assert ok == []
     assert trace_text("ranges ran 33% wider", [15.0]) == ["33%"]
+
+
+def test_trailing_twelve_from_reported_facts():
+    facts = [{"start": "2025-01-01", "end": "2025-12-31", "val": 40e9, "filed": "2026-02-20"},
+             {"start": "2025-01-01", "end": "2025-09-30", "val": 30e9, "filed": "2025-11-01"},
+             {"start": "2026-01-01", "end": "2026-09-30", "val": 27e9, "filed": "2026-11-01"}]
+    ttm, through, how = bb.trailing_twelve(facts)
+    assert ttm == pytest.approx(37e9) and through == "2026-09-30"
