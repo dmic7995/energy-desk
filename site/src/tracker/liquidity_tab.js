@@ -49,8 +49,9 @@
       ['TGA vs Treasury plan', pick('tga_gap') && bn(pick('tga_gap').value), pick('tga_gap') && `plan ${bn(pick('tga_gap').target_bn, false)}`],
       ['Standing repo', pick('srf_rate') && pick('srf_rate').value.toFixed(2) + '%', pick('srf_take') && `take-up ${bn(pick('srf_take').value, false)}`],
     ];
+    const cap = (t) => (typeof t === 'string' && /^[a-z]/.test(t) ? t[0].toUpperCase() + t.slice(1) : t);
     for (const [k, v, sub] of chips) {
-      box.append(el('div', { class: 'kpi liq-chip' }, el('div', { class: 'k-label', text: k }), el('div', { class: 'k-val', text: v || '—' }), el('div', { class: 'k-sub', text: sub || '' })));
+      box.append(el('div', { class: 'kpi liq-chip' }, el('div', { class: 'k-label', text: k }), el('div', { class: 'k-val', text: cap(v) || '—' }), el('div', { class: 'k-sub', text: sub || '' })));
     }
     list.textContent = '';
     for (const s of reg.summary || []) list.append(el('li', { text: s }));
@@ -117,7 +118,7 @@
         el('td', { class: 'num', text: d.pct_of_reserves == null ? '' : pct(d.pct_of_reserves, 2) }),
         el('td', { class: 'num', text: d.rrp_cover == null ? '' : Math.round(100 * d.rrp_cover) + '%' })));
     }
-    host.append(el('div', { class: 'table-wrap' }, el('table', {},
+    host.append(el('div', { class: 'table-wrap', tabindex: '0', role: 'region', 'aria-label': 'Cash calendar table' }, el('table', {},
       el('thead', {}, el('tr', {}, ...['Day', 'Events', 'Net to TGA', 'Label', '% of reserves', 'RRP can absorb'].map((h, i) => el('th', { class: i >= 2 && i !== 3 ? 'num' : '', text: h })))), tb)));
   }
 
@@ -191,7 +192,7 @@
     sel.addEventListener('change', draw);
     draw();
     host.append(el('div', { class: 'liq-toolbar' }, sel, el('span', { class: 'muted', text: ` ${bb.universe_note}.` })),
-      el('div', { class: 'table-wrap' }, el('table', {}, el('thead', {}, el('tr', {}, ...['#', 'Ticker', 'Company', 'Mkt cap', 'Buybacks, 4Q', 'Yield', 'Today', 'Next release'].map((h, i) => el('th', { class: [0, 3, 4, 5].includes(i) ? 'num' : '', text: h })))), tb)));
+      el('div', { class: 'table-wrap', tabindex: '0', role: 'region', 'aria-label': 'Buyback windows table' }, el('table', {}, el('thead', {}, el('tr', {}, ...['#', 'Ticker', 'Company', 'Mkt cap', 'Buybacks, 4Q', 'Yield', 'Today', 'Next release'].map((h, i) => el('th', { class: [0, 3, 4, 5].includes(i) ? 'num' : '', text: h })))), tb)));
   }
 
   function studyCard(st) {
@@ -200,7 +201,7 @@
     host.textContent = '';
     if (!st) { host.append(el('p', { class: 'muted', text: 'The study runs in the evening build.' })); return; }
     const sel = el('select', { 'aria-label': 'Window' }, ...[['event', 'Event session and next two'], ['pre', 'Two sessions before'], ['post', 'Sessions 3–5 after'], ['swing3', '3-session swing (secondary)']].map(([v, t]) => el('option', { value: v, text: t })));
-    const tableHost = el('div', { class: 'table-wrap' });
+    const tableHost = el('div', { class: 'table-wrap', tabindex: '0', role: 'region', 'aria-label': 'Swing-range study results' });
     const draw = () => {
       const w = sel.value;
       const head = el('tr', {}, el('th', { text: 'Event' }), ...CONTRACTS.map((c) => el('th', { class: 'num', text: c })));
@@ -224,7 +225,7 @@
     const vc = Object.entries(st.verdict_counts || {}).map(([k, v]) => `${v} ${k}`).join(' · ');
     host.append(el('div', { class: 'liq-toolbar' }, sel, el('span', { class: 'muted', text: ` ${st.primary_tests} primary tests: ${vc}. Data through ${st.data_through}.` })),
       tableHost,
-      el('p', { class: 'muted' }, 'Cells: ranges against matched ordinary days, 2018–2023 (discovery). ✓ = significant after Benjamini–Hochberg (q 0.10) and confirmed 2024 onward. Dim = fewer than 30 events. Pre-registration v', String(st.prereg_version), ' (', String(st.prereg_sha256).slice(0, 12), '). Ranges, not direction.'));
+      el('p', { class: 'muted' }, 'Cells: ranges against matched ordinary days, 2018–2023 (discovery). ✓ = significant after Benjamini–Hochberg (q 0.10) and confirmed 2024 onward. Italic = fewer than 30 events (too few to judge). Pre-registration v', String(st.prereg_version), ' (', String(st.prereg_sha256).slice(0, 12), '). Ranges, not direction.'));
   }
 
   function contractsCard(brief) {

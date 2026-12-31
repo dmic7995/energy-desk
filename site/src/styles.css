@@ -932,17 +932,18 @@ tbody tr:hover { background: var(--surface-alt); }
 
 /* X. Liquidity (site/src/tracker/liquidity_tab.js) */
 .liq-chips { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); min-height: 0; }
-.liq-chip .k-val { font-size: 1.15rem; text-transform: capitalize; }
+.liq-chip .k-val { font-size: 1.15rem; }
 .liq-summary { margin: 8px 0 4px; padding-left: 1.1rem; }
 .liq-summary li { margin: 3px 0; }
 .liq-lab { font: 500 0.72rem/1 var(--mono); padding: 3px 7px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
 .liq-lab-known { color: var(--ink); background: var(--surface-alt); }
-.liq-lab-announced { color: var(--gilt); border-color: var(--gilt); }
+.liq-lab-announced { color: var(--ink); border-color: var(--gilt); border-width: 1.5px; }
 .liq-lab-estimated { color: var(--muted); border-style: dashed; }
 .liq-ev { margin: 0 4px 4px 0; display: inline-block; }
 .liq-ev-fomc, .liq-ev-quarter_end { border-color: var(--accent); color: var(--accent); }
 .liq-detail { font-size: 0.76rem; margin-top: 2px; }
-tr.liq-past td { opacity: 0.62; }
+tr.liq-past td { color: var(--muted); background: var(--surface-alt); }
+tr.liq-past .badge { color: var(--muted); }
 .liq-bars { width: 100%; max-height: 190px; display: block; margin: 6px 0 10px; }
 .liq-axis, .liq-grid { stroke: var(--line); stroke-width: 1; }
 .liq-grid { stroke-dasharray: 3 4; }
@@ -956,5 +957,5 @@ tr.liq-past td { opacity: 0.62; }
 .liq-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
 .liq-study-table td.liq-rep { color: var(--accent); font-weight: 600; }
 .liq-study-table td.liq-norep { color: var(--warn); }
-.liq-study-table td.liq-few { opacity: 0.5; }
+.liq-study-table td.liq-few { color: var(--muted); font-style: italic; }
 .liq-links { display: flex; flex-wrap: wrap; gap: 8px; }
