@@ -362,7 +362,8 @@ def source_numbers(tk: str) -> List[float]:
     vals: List[float] = []
     for p in (BRIEFS / "summaries" / f"{safe(tk)}.json", BRIEFS / "data" / f"{safe(tk)}.json",
               BRIEFS / "quants" / f"{safe(tk)}.json", BRIEFS / "deflators" / f"{safe(tk)}.json",
-              BRIEFS / "quarterly" / f"{safe(tk)}.json", BRIEFS / "figures" / f"{safe(tk)}.json"):
+              BRIEFS / "quarterly" / f"{safe(tk)}.json", BRIEFS / "figures" / f"{safe(tk)}.json",
+              BRIEFS / "liquidity" / f"{safe(tk)}.json"):
         flatten_numbers(load(p), vals)
     q = load(BRIEFS / "quants.json") or {}
     flatten_numbers(q.get("cross_sectional_ic"), vals)
@@ -478,15 +479,134 @@ def gate_draft(a) -> int:
     return finish("draft", rdir, per)
 
 
+# --------------------------------------------------------------------------------------------------
+# liquidity: the per-ticker context (equity briefs), the contract briefs and the morning brief
+LIQ = ROOT / "data" / "liquidity"
+LABELS = {"known", "announced", "estimated"}
+NOT_FIGURES = re.compile(
+    r"\b\d{4}-\d{2}-\d{2}\b|\b\d{2}-\d{2}\b|\b\d{1,2}:\d{2}\s*(?:AM|PM)\b|\bn=\d+|\bv\d+\b|\b(?:19|20)\d{2}-\d{2}\b|"
+    r"\b\d+\s+(?:sessions?|business days?|days|events|companies|weeks|quarters|months|classes)\b|\bq = 0\.10\b|\bQ[1-4] \d{4}\b|"
+    r"\b(?:E[1-8]|C1)\b|\b(?:50|30)% (?:up|down)\b|\b\d+-(?:Week|Year|Month)\b|\bITEM 2\.02\b|\bItem 2\.02\b|\b10b5-1\b|\b8-K\b|\b10-[QK]\b|"
+    r"\bH\.4\.1\b|\b6J\b|\bUS10Y\b|\bJP10Y\b|\btop 50\b|\bNasdaq-100\b|\bS&P 500\b|\b10-year\b|\b[0-9]+(?:st|nd|rd|th)\b", re.I)
+
+
+def trace_text(md: str, vals: List[float]) -> List[str]:
+    text = NOT_FIGURES.sub(" ", md)
+    text = re.sub(r"https?://\S+|research/\S+|data/\S+|pipeline/\S+", " ", text)
+    bad = []
+    for m in NUM.finditer(text):
+        tok, unit = m.group(1), m.group(2)
+        try:
+            x, dec, scales = parse_written(tok, unit)
+        except ValueError:
+            continue
+        if exempt(text, m.start(1), m.end(1), x, dec, unit):
+            continue
+        if not (matches(x, dec, scales, vals) or matches(abs(x), dec, scales, vals) or matches(x, dec, [1.0, 1e-3, 1e3, 100.0, 0.01], vals)):
+            bad.append(f"{tok}{unit or ''}")
+    return bad
+
+
+def figure_check(doc: Dict[str, Any]) -> List[str]:
+    fails = []
+    figs = doc.get("figures") or []
+    nolab = [f["label"] for f in figs if f.get("confidence") not in LABELS]
+    nosrc = [f["label"] for f in figs if not f.get("source")]
+    if nolab:
+        fails.append(f"{len(nolab)} figure(s) without a known/announced/estimated label: {nolab[:4]}")
+    if nosrc:
+        fails.append(f"{len(nosrc)} figure(s) without a source: {nosrc[:4]}")
+    for f in doc.get("sources") or []:
+        if not (ROOT / f).exists():
+            fails.append(f"source file missing: {f}")
+    return fails
+
+
+def wording_check(text: str) -> List[str]:
+    out = []
+    for m in RECO.finditer(text):
+        ctx = text[max(0, m.start() - 15):m.end() + 6]
+        if not RECO_OK.search(ctx):
+            out.append(ctx.strip())
+    return out
+
+
+def freshness(max_days: int = 4) -> List[str]:
+    fails = []
+    reg = load(LIQ / "regime.json") or {}
+    cal = load(LIQ / "calendar.json") or {}
+    today = datetime.now(timezone.utc).date()
+    for name, d in (("regime (SOFR)", reg.get("as_of")), ("calendar", cal.get("as_of"))):
+        if not d:
+            fails.append(f"{name}: missing")
+        elif (today - datetime.fromisoformat(d).date()).days > max_days:
+            fails.append(f"{name} is from {d}, more than {max_days} days old")
+    study = load(LIQ / "swing_study.json")
+    lock = load(ROOT / "research" / "liquidity" / "PREREG_LOCK.json") or {}
+    if study and study.get("prereg_sha256") != lock.get("sha256"):
+        fails.append("the swing study was run on a pre-registration that does not match the lock")
+    return fails
+
+
+def gate_liquidity(a) -> int:
+    """Per-ticker liquidity context for equity briefs (data/briefs/liquidity/<TK>.json)."""
+    rdir = run_dir(a.run_dir)
+    common = freshness()
+    per: Dict[str, Dict[str, Any]] = {}
+    for tk in a.tickers:
+        doc = load(BRIEFS / "liquidity" / f"{safe(tk)}.json")
+        if not doc:
+            per[tk] = {"fail": ["no liquidity context (run: python -m pipeline.liquidity.briefs tickers " + tk + ")"], "warn": []}
+            continue
+        fail = list(common) + figure_check(doc)
+        words = wording_check(" ".join(doc.get("text") or []))
+        if words:
+            fail.append(f"buy/sell wording: {words[:2]}")
+        warn = [] if doc.get("company") else ["no SEC quarterly filer under this ticker: context has the calendar and regime only"]
+        per[tk] = {"fail": fail, "warn": warn, "figures": len(doc.get("figures") or [])}
+    return finish("liquidity", rdir, per)
+
+
+def gate_contract(a) -> int:
+    """Contract briefs (data/liquidity/contracts/<C>.json) and the morning brief (name: morning)."""
+    rdir = run_dir(a.run_dir)
+    common = freshness()
+    per: Dict[str, Dict[str, Any]] = {}
+    for name in a.tickers:
+        p = LIQ / "brief" / "latest.json" if name.lower() == "morning" else LIQ / "contracts" / f"{name.upper()}.json"
+        doc = load(p)
+        if not doc:
+            per[name] = {"fail": [f"missing {p.relative_to(ROOT)} (run: python -m pipeline.liquidity.briefs {'morning' if name.lower() == 'morning' else 'contracts ' + name})"], "warn": []}
+            continue
+        vals: List[float] = []
+        flatten_numbers([f.get("value") for f in doc.get("figures") or []], vals)
+        flatten_numbers(load(LIQ / "regime.json"), vals)
+        flatten_numbers(load(LIQ / "calendar.json"), vals)
+        flatten_numbers(load(LIQ / "swing_study.json") and {"c": load(LIQ / "swing_study.json").get("contracts"),
+                                                            "t": [t.get("discovery") for t in load(LIQ / "swing_study.json").get("tests", [])] +
+                                                                 [t.get("holdout") for t in load(LIQ / "swing_study.json").get("tests", [])]}, vals)
+        flatten_numbers((load(LIQ / "buybacks.json") or {}).get("rule"), vals)
+        md = doc.get("markdown") or ""
+        fail = list(common) + figure_check(doc)
+        bad = trace_text(md, vals)
+        if bad:
+            fail.append(f"{len(bad)} number(s) not traced to a figure or data file: {bad[:6]}")
+        words = wording_check(md)
+        if words:
+            fail.append(f"buy/sell wording: {words[:2]}")
+        per[name] = {"fail": fail, "warn": [], "figures": len(doc.get("figures") or []), "untraced": bad}
+    return finish("contract", rdir, per)
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("gate", choices=["history", "quant", "recon", "summary", "draft"])
+    ap.add_argument("gate", choices=["history", "quant", "recon", "summary", "draft", "liquidity", "contract"])
     ap.add_argument("--tickers", nargs="+", required=True)
     ap.add_argument("--run-dir")
     a = ap.parse_args(argv)
     a.tickers = [t for tk in a.tickers for t in tk.split(",") if t]
     return {"history": gate_history, "quant": gate_quant, "recon": gate_recon,
-            "summary": gate_summary, "draft": gate_draft}[a.gate](a)
+            "summary": gate_summary, "draft": gate_draft, "liquidity": gate_liquidity, "contract": gate_contract}[a.gate](a)
 
 
 if __name__ == "__main__":

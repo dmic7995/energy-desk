@@ -1,0 +1,212 @@
+{
+ "ticker": "WMB",
+ "generated_at": "2026-12-31T09:55-06:00",
+ "regime": [
+  "Funding pressure, at the ceiling: SOFR 4.20% is +5 bp to IORB 4.15%; standing repo rate 4.25%.",
+  "ON RRP buffer drained at $0.6 bn: drains now fall on reserves.",
+  "Reserves $3,006 bn on 2026-12-23 (+77 bn over 4 weeks).",
+  "TGA $914 bn vs Treasury's $850 bn assumption for 2026-12-31: $64 bn to run down (adds)."
+ ],
+ "sources": [
+  "data/liquidity/buybacks.json",
+  "data/liquidity/regime.json",
+  "data/liquidity/calendar.json"
+ ],
+ "text": [
+  "No SEC quarterly filings under this ticker (foreign or TSX listing): no buyback window estimate."
+ ],
+ "next_sessions": [
+  {
+   "date": "2026-12-31",
+   "net_bn": 61.7,
+   "label": "announced",
+   "events": [
+    "Treasury settlement",
+    "Year-end"
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "net_bn": null,
+   "label": null,
+   "events": []
+  },
+  {
+   "date": "2027-01-05",
+   "net_bn": -3.8,
+   "label": "announced",
+   "events": [
+    "Treasury settlement"
+   ]
+  },
+  {
+   "date": "2027-01-06",
+   "net_bn": null,
+   "label": null,
+   "events": []
+  },
+  {
+   "date": "2027-01-07",
+   "net_bn": 9.9,
+   "label": "estimated",
+   "events": [
+    "Treasury settlement"
+   ]
+  },
+  {
+   "date": "2027-01-08",
+   "net_bn": null,
+   "label": null,
+   "events": []
+  },
+  {
+   "date": "2027-01-11",
+   "net_bn": null,
+   "label": null,
+   "events": []
+  },
+  {
+   "date": "2027-01-12",
+   "net_bn": -0.9,
+   "label": "estimated",
+   "events": [
+    "Treasury settlement"
+   ]
+  },
+  {
+   "date": "2027-01-13",
+   "net_bn": null,
+   "label": null,
+   "events": []
+  },
+  {
+   "date": "2027-01-14",
+   "net_bn": 8.8,
+   "label": "estimated",
+   "events": [
+    "Treasury settlement"
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "label": "net 2026-12-31",
+   "value": 61.7,
+   "unit": "$ bn",
+   "source": "data/liquidity/calendar.json",
+   "confidence": "announced"
+  },
+  {
+   "label": "net 2027-01-05",
+   "value": -3.8,
+   "unit": "$ bn",
+   "source": "data/liquidity/calendar.json",
+   "confidence": "announced"
+  },
+  {
+   "label": "net 2027-01-07",
+   "value": 9.9,
+   "unit": "$ bn",
+   "source": "data/liquidity/calendar.json",
+   "confidence": "estimated"
+  },
+  {
+   "label": "net 2027-01-12",
+   "value": -0.9,
+   "unit": "$ bn",
+   "source": "data/liquidity/calendar.json",
+   "confidence": "estimated"
+  },
+  {
+   "label": "net 2027-01-14",
+   "value": 8.8,
+   "unit": "$ bn",
+   "source": "data/liquidity/calendar.json",
+   "confidence": "estimated"
+  },
+  {
+   "label": "SOFR",
+   "value": 4.2,
+   "unit": "%",
+   "source": "data/liquidity/regime.json (NY Fed)",
+   "confidence": "known"
+  },
+  {
+   "label": "EFFR",
+   "value": 4.14,
+   "unit": "%",
+   "source": "data/liquidity/regime.json (NY Fed)",
+   "confidence": "known"
+  },
+  {
+   "label": "IORB",
+   "value": 4.15,
+   "unit": "%",
+   "source": "data/liquidity/regime.json (FRED (Federal Reserve Board))",
+   "confidence": "known"
+  },
+  {
+   "label": "Fed funds target range",
+   "value": "4.00-4.25",
+   "unit": "%",
+   "source": "data/liquidity/regime.json (FRED (Federal Reserve Board))",
+   "confidence": "known"
+  },
+  {
+   "label": "Standing repo minimum bid rate",
+   "value": 4.25,
+   "unit": "%",
+   "source": "data/liquidity/regime.json (NY Fed repo operation results)",
+   "confidence": "known"
+  },
+  {
+   "label": "SOFR minus IORB",
+   "value": 5.0,
+   "unit": "bp",
+   "source": "data/liquidity/regime.json (computed from NY Fed and FRED)",
+   "confidence": "known"
+  },
+  {
+   "label": "Standing repo take-up",
+   "value": 20.5,
+   "unit": "$ bn",
+   "source": "data/liquidity/regime.json (NY Fed repo operation results)",
+   "confidence": "known"
+  },
+  {
+   "label": "ON RRP",
+   "value": 0.6,
+   "unit": "$ bn",
+   "source": "data/liquidity/regime.json (NY Fed reverse repo results)",
+   "confidence": "known"
+  },
+  {
+   "label": "Reserve balances",
+   "value": 3006.2,
+   "unit": "$ bn",
+   "source": "data/liquidity/regime.json (FRED WRBWFRBL (H.4.1, Wednesday level))",
+   "confidence": "known"
+  },
+  {
+   "label": "Treasury General Account",
+   "value": 913.9,
+   "unit": "$ bn",
+   "source": "data/liquidity/regime.json (Daily Treasury Statement)",
+   "confidence": "known"
+  },
+  {
+   "label": "TGA vs Treasury's 2026-12-31 assumption",
+   "value": -63.9,
+   "unit": "$ bn",
+   "source": "data/liquidity/regime.json (U.S. Treasury press release sb0675, Treasury Announces Marketable Borrowing Estimates)",
+   "confidence": "announced"
+  },
+  {
+   "label": "Fed bill purchases, last 4 weeks",
+   "value": 7.0,
+   "unit": "$ bn",
+   "source": "data/liquidity/regime.json (NY Fed Treasury operations (reserve management purchases))",
+   "confidence": "known"
+  }
+ ]
+}
