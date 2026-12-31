@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "PBT — Volatility Clustering",
-        "summary": "Volatility clustering (PBT, as of 2026-12-29): regime `high_vol_cluster` (20d ann. vol 68.05%, 96.8th pct; 63d ann. vol 49.51%, 89.0th pct; EWMA vol 58.06%). Autocorrelation check (PBT): raw lag-1 -0.0744 vs. |r| lag-1 0.2047, lag-5 0.1275, lag-10 0.0959 (r^2 lag-1 0.1740, clustering spread 0.2791; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (PBT, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 63.51%, 96.0th pct; 63d ann. vol 51.15%, 90.5th pct; EWMA vol 60.15%). Autocorrelation check (PBT): raw lag-1 -0.0738 vs. |r| lag-1 0.2049, lag-5 0.1284, lag-10 0.0960 (r^2 lag-1 0.1739, clustering spread 0.2787; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "PBT — Regime Momentum",
-        "summary": "Regime momentum (PBT, as of 2026-12-29): `high_vol_rebound_crash_risk` (63d -10.15%, 20d +6.43%, 126d +15.62%; 20d vol 68.05%, 97th pct). Rebound vs. trend context (PBT): last 5 sessions +4.93% (elevated vol rebound/whipsaw watch, history 11637d/141d target)."
+        "summary": "Regime momentum (PBT, as of 2026-12-31): `volatile_trend` (63d +0.65%, 20d +3.36%, 126d +27.08%; 20d vol 63.51%, 96th pct). Rebound vs. trend context (PBT): last 5 sessions +10.97% (elevated vol rebound/whipsaw watch, history 11639d/141d target)."
       },
       {
         "title": "PBT — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +5.31% / ID +9.79%",
-        "metric_secondary": "Tot +15.62%",
-        "summary": "PBT [Energy / Tabula] (126d to 2026-12-29): overnight +5.31% vs. intraday +9.79% (total +15.62%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +11.73% / ID +13.73%",
+        "metric_secondary": "Tot +27.08%",
+        "summary": "PBT [Energy / Tabula] (126d to 2026-12-31): overnight +11.73% vs. intraday +13.73% (total +27.08%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (PBT, as of 2026-12-29): regime `high_vol_cluster` (20d ann. vol 68.05%, 96.8th pct; 63d ann. vol 49.51%, 89.0th pct; EWMA vol 58.06%). Autocorrelation check (PBT): raw lag-1 -0.0744 vs. |r| lag-1 0.2047, lag-5 0.1275, lag-10 0.0959 (r^2 lag-1 0.1740, clustering spread 0.2791; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (PBT, as of 2026-12-29): `high_vol_rebound_crash_risk` (63d -10.15%, 20d +6.43%, 126d +15.62%; 20d vol 68.05%, 97th pct). Rebound vs. trend context (PBT): last 5 sessions +4.93% (elevated vol rebound/whipsaw watch, history 11637d/141d target).",
-      "PBT [Energy / Tabula] (126d to 2026-12-29): overnight +5.31% vs. intraday +9.79% (total +15.62%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (PBT, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 63.51%, 96.0th pct; 63d ann. vol 51.15%, 90.5th pct; EWMA vol 60.15%). Autocorrelation check (PBT): raw lag-1 -0.0738 vs. |r| lag-1 0.2049, lag-5 0.1284, lag-10 0.0960 (r^2 lag-1 0.1739, clustering spread 0.2787; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (PBT, as of 2026-12-31): `volatile_trend` (63d +0.65%, 20d +3.36%, 126d +27.08%; 20d vol 63.51%, 96th pct). Rebound vs. trend context (PBT): last 5 sessions +10.97% (elevated vol rebound/whipsaw watch, history 11639d/141d target).",
+      "PBT [Energy / Tabula] (126d to 2026-12-31): overnight +11.73% vs. intraday +13.73% (total +27.08%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "PBT",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 11637,
+      "as_of": "2026-12-31",
+      "bars_count": 11639,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "high_vol_cluster",
       "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 68.05,
-      "med_annualized_vol_pct": 49.51,
-      "ewma_annualized_vol_pct": 58.06,
-      "vol_percentile": 96.82,
-      "med_vol_percentile": 88.98,
-      "autocorr_raw_lag1": -0.0744,
-      "autocorr_abs_lag1": 0.2047,
-      "autocorr_abs_lag5": 0.1275,
-      "autocorr_abs_lag10": 0.0959,
-      "autocorr_sq_lag1": 0.174,
-      "autocorr_sq_lag5": 0.0968,
-      "abs_minus_raw_lag1": 0.2791,
+      "annualized_vol_pct": 63.51,
+      "med_annualized_vol_pct": 51.15,
+      "ewma_annualized_vol_pct": 60.15,
+      "vol_percentile": 96.0,
+      "med_vol_percentile": 90.45,
+      "autocorr_raw_lag1": -0.0738,
+      "autocorr_abs_lag1": 0.2049,
+      "autocorr_abs_lag5": 0.1284,
+      "autocorr_abs_lag10": 0.096,
+      "autocorr_sq_lag1": 0.1739,
+      "autocorr_sq_lag5": 0.0975,
+      "abs_minus_raw_lag1": 0.2787,
       "brief_bullets": [
-        "Volatility clustering (PBT, as of 2026-12-29): regime `high_vol_cluster` (20d ann. vol 68.05%, 96.8th pct; 63d ann. vol 49.51%, 89.0th pct; EWMA vol 58.06%).",
-        "Autocorrelation check (PBT): raw lag-1 -0.0744 vs. |r| lag-1 0.2047, lag-5 0.1275, lag-10 0.0959 (r^2 lag-1 0.1740, clustering spread 0.2791; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (PBT, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 63.51%, 96.0th pct; 63d ann. vol 51.15%, 90.5th pct; EWMA vol 60.15%).",
+        "Autocorrelation check (PBT): raw lag-1 -0.0738 vs. |r| lag-1 0.2049, lag-5 0.1284, lag-10 0.0960 (r^2 lag-1 0.1739, clustering spread 0.2787; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "Volatility clustering (PBT, as of 2026-12-29): regime `high_vol_cluster` (20d ann. vol 68.05%, 96.8th pct; 63d ann. vol 49.51%, 89.0th pct; EWMA vol 58.06%). Autocorrelation check (PBT): raw lag-1 -0.0744 vs. |r| lag-1 0.2047, lag-5 0.1275, lag-10 0.0959 (r^2 lag-1 0.1740, clustering spread 0.2791; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (PBT, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 63.51%, 96.0th pct; 63d ann. vol 51.15%, 90.5th pct; EWMA vol 60.15%). Autocorrelation check (PBT): raw lag-1 -0.0738 vs. |r| lag-1 0.2049, lag-5 0.1284, lag-10 0.0960 (r^2 lag-1 0.1739, clustering spread 0.2787; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "PBT",
       "subsector": "energy",
       "pair_symbol": "EROK",
-      "normalized_distance": 0.1561,
-      "overlap_obs": 158,
-      "adf_t_stat": -2.05,
+      "normalized_distance": 0.1555,
+      "overlap_obs": 160,
+      "adf_t_stat": -2.161,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "PBT / EROK (energy): failed Engle-Granger cointegration (t=-2.05); half-life omitted."
+      "brief_summary": "PBT / EROK (energy): failed Engle-Granger cointegration (t=-2.16); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "PBT",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 11637,
+      "as_of": "2026-12-31",
+      "bars_count": 11639,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -10.15,
-      "momentum_20d_pct": 6.43,
-      "momentum_126d_pct": 15.62,
-      "recent_5d_pct": 4.93,
-      "ann_vol_pct": 68.05,
-      "vol_percentile": 96.8,
-      "regime": "high_vol_rebound_crash_risk",
+      "momentum_pct": 0.65,
+      "momentum_20d_pct": 3.36,
+      "momentum_126d_pct": 27.08,
+      "recent_5d_pct": 10.97,
+      "ann_vol_pct": 63.51,
+      "vol_percentile": 96.0,
+      "regime": "volatile_trend",
       "brief_bullets": [
-        "Regime momentum (PBT, as of 2026-12-29): `high_vol_rebound_crash_risk` (63d -10.15%, 20d +6.43%, 126d +15.62%; 20d vol 68.05%, 97th pct).",
-        "Rebound vs. trend context (PBT): last 5 sessions +4.93% (elevated vol rebound/whipsaw watch, history 11637d/141d target)."
+        "Regime momentum (PBT, as of 2026-12-31): `volatile_trend` (63d +0.65%, 20d +3.36%, 126d +27.08%; 20d vol 63.51%, 96th pct).",
+        "Rebound vs. trend context (PBT): last 5 sessions +10.97% (elevated vol rebound/whipsaw watch, history 11639d/141d target)."
       ],
-      "brief_summary": "Regime momentum (PBT, as of 2026-12-29): `high_vol_rebound_crash_risk` (63d -10.15%, 20d +6.43%, 126d +15.62%; 20d vol 68.05%, 97th pct). Rebound vs. trend context (PBT): last 5 sessions +4.93% (elevated vol rebound/whipsaw watch, history 11637d/141d target)."
+      "brief_summary": "Regime momentum (PBT, as of 2026-12-31): `volatile_trend` (63d +0.65%, 20d +3.36%, 126d +27.08%; 20d vol 63.51%, 96th pct). Rebound vs. trend context (PBT): last 5 sessions +10.97% (elevated vol rebound/whipsaw watch, history 11639d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,45 +129,45 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "sessions": 126,
-      "cum_overnight_pct": 5.31,
-      "cum_intraday_pct": 9.79,
-      "cum_close_to_close_pct": 15.62,
-      "overnight_ann_vol_pct": 17.03,
-      "intraday_ann_vol_pct": 43.51,
+      "cum_overnight_pct": 11.73,
+      "cum_intraday_pct": 13.73,
+      "cum_close_to_close_pct": 27.08,
+      "overnight_ann_vol_pct": 17.75,
+      "intraday_ann_vol_pct": 43.68,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "PBT [Energy / Tabula] (126d to 2026-12-29): overnight +5.31% vs. intraday +9.79% (total +15.62%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "PBT [Energy / Tabula] (126d to 2026-12-31): overnight +11.73% vs. intraday +13.73% (total +27.08%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "PBT — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +5.31% / ID +9.79%",
-        "metric_secondary": "Tot +15.62%",
-        "summary": "PBT [Energy / Tabula] (126d to 2026-12-29): overnight +5.31% vs. intraday +9.79% (total +15.62%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +11.73% / ID +13.73%",
+        "metric_secondary": "Tot +27.08%",
+        "summary": "PBT [Energy / Tabula] (126d to 2026-12-31): overnight +11.73% vs. intraday +13.73% (total +27.08%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "PBT",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 5255,
-          "mean_fwd_return_pct": -0.039,
+          "signals": 5257,
+          "mean_fwd_return_pct": -0.038,
           "win_rate_pct": 41.6
         },
         {
           "horizon_days": 5,
-          "signals": 5253,
-          "mean_fwd_return_pct": 0.112,
+          "signals": 5254,
+          "mean_fwd_return_pct": 0.113,
           "win_rate_pct": 45.0
         },
         {
           "horizon_days": 20,
-          "signals": 5248,
+          "signals": 5249,
           "mean_fwd_return_pct": 0.728,
           "win_rate_pct": 46.7
         },
@@ -186,40 +186,40 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "PBT",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "real_ohlc_bars": 11030,
+      "as_of": "2026-12-31",
+      "real_ohlc_bars": 11032,
       "excluded_close_only_bars": 607,
-      "observations": 11009,
+      "observations": 11011,
       "position_switches": 1253,
-      "gross_return_pct": -90.69,
+      "gross_return_pct": -89.87,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": -90.69,
+          "net_return_pct": -89.87,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": -97.35,
-          "drag_pct_pts": -6.65
+          "net_return_pct": -97.11,
+          "drag_pct_pts": -7.24
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": -99.6,
-          "drag_pct_pts": -8.9
+          "net_return_pct": -99.56,
+          "drag_pct_pts": -9.69
         },
         {
           "cost_bps": 50.0,
           "net_return_pct": -99.98,
-          "drag_pct_pts": -9.29
+          "drag_pct_pts": -10.11
         },
         {
           "cost_bps": 100.0,
           "net_return_pct": -100.0,
-          "drag_pct_pts": -9.31
+          "drag_pct_pts": -10.13
         }
       ],
-      "brief_summary": "PBT (real OHLC n=11030, excl=607): gross -90.69%, 1253 switches."
+      "brief_summary": "PBT (real OHLC n=11032, excl=607): gross -89.87%, 1253 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -431,38 +431,38 @@
         {
           "month": "2026-11",
           "date": "2026-11-30",
-          "n": 6,
-          "ic": 0.4286
+          "n": 60,
+          "ic": 0.0128
         }
       ],
-      "mean_ic": 0.0452,
-      "std_ic": 0.1487,
-      "icir": 0.304,
+      "mean_ic": 0.0279,
+      "std_ic": 0.1244,
+      "icir": 0.224,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0279, std 0.1244, ICIR +0.22."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "PBT",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
       "lower_vol_mult": 1.5,
-      "avg_upper_barrier_pct": 3.24,
-      "avg_lower_barrier_pct": 3.24,
+      "avg_upper_barrier_pct": 3.25,
+      "avg_lower_barrier_pct": 3.25,
       "max_holding_days": 10,
-      "events_labeled": 11616,
+      "events_labeled": 11618,
       "counts": {
-        "upper_hit": 4690,
+        "upper_hit": 4694,
         "lower_hit": 4632,
-        "vertical_expiry": 2294
+        "vertical_expiry": 2292
       },
       "upper_hit_pct": 40.4,
       "lower_hit_pct": 39.9,
-      "brief_summary": "PBT (vol-scaled avg +3.24%/-3.24%, 10d): upper 40.4%, lower 39.9%, expiry 2294."
+      "brief_summary": "PBT (vol-scaled avg +3.25%/-3.25%, 10d): upper 40.4%, lower 39.9%, expiry 2292."
     }
   }
 }

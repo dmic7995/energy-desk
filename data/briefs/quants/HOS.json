@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "HOS — Volatility Clustering",
-        "summary": "Volatility clustering (HOS, as of 2026-12-29): regime `normal_vol` (20d ann. vol 48.06%, 54.8th pct; 63d ann. vol 58.66%, 70.7th pct; EWMA vol 51.07%). Autocorrelation check (HOS): raw lag-1 0.0264 vs. |r| lag-1 0.2512, lag-5 0.2159, lag-10 0.1840 (r^2 lag-1 0.1847, clustering spread 0.2248; vol term structure: normal_or_flat)."
+        "summary": "Volatility clustering (HOS, as of 2026-12-31): regime `normal_vol` (20d ann. vol 47.23%, 53.1th pct; 63d ann. vol 58.92%, 71.4th pct; EWMA vol 50.12%). Autocorrelation check (HOS): raw lag-1 0.0264 vs. |r| lag-1 0.2511, lag-5 0.2159, lag-10 0.1840 (r^2 lag-1 0.1847, clustering spread 0.2247; vol term structure: normal_or_flat)."
       },
       {
         "title": "HOS — Regime Momentum",
-        "summary": "Regime momentum (HOS, as of 2026-12-29): `negative_or_choppy` (63d -27.37%, 20d +0.18%, 126d -35.93%; 20d vol 48.06%, 55th pct). Rebound vs. trend context (HOS): last 5 sessions -0.88% (sub-75th pct vol window, history 7420d/141d target)."
+        "summary": "Regime momentum (HOS, as of 2026-12-31): `negative_or_choppy` (63d -30.74%, 20d -8.40%, 126d -36.83%; 20d vol 47.23%, 53th pct). Rebound vs. trend context (HOS): last 5 sessions -0.46% (sub-75th pct vol window, history 7422d/141d target)."
       },
       {
         "title": "HOS — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +31.27% / ID -51.19%",
-        "metric_secondary": "Tot -35.93%",
-        "summary": "HOS [Energy / Tabula] (126d to 2026-12-29): overnight +31.27% vs. intraday -51.19% (total -35.93%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +28.76% / ID -50.94%",
+        "metric_secondary": "Tot -36.83%",
+        "summary": "HOS [Energy / Tabula] (126d to 2026-12-31): overnight +28.76% vs. intraday -50.94% (total -36.83%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (HOS, as of 2026-12-29): regime `normal_vol` (20d ann. vol 48.06%, 54.8th pct; 63d ann. vol 58.66%, 70.7th pct; EWMA vol 51.07%). Autocorrelation check (HOS): raw lag-1 0.0264 vs. |r| lag-1 0.2512, lag-5 0.2159, lag-10 0.1840 (r^2 lag-1 0.1847, clustering spread 0.2248; vol term structure: normal_or_flat).",
-      "Regime momentum (HOS, as of 2026-12-29): `negative_or_choppy` (63d -27.37%, 20d +0.18%, 126d -35.93%; 20d vol 48.06%, 55th pct). Rebound vs. trend context (HOS): last 5 sessions -0.88% (sub-75th pct vol window, history 7420d/141d target).",
-      "HOS [Energy / Tabula] (126d to 2026-12-29): overnight +31.27% vs. intraday -51.19% (total -35.93%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (HOS, as of 2026-12-31): regime `normal_vol` (20d ann. vol 47.23%, 53.1th pct; 63d ann. vol 58.92%, 71.4th pct; EWMA vol 50.12%). Autocorrelation check (HOS): raw lag-1 0.0264 vs. |r| lag-1 0.2511, lag-5 0.2159, lag-10 0.1840 (r^2 lag-1 0.1847, clustering spread 0.2247; vol term structure: normal_or_flat).",
+      "Regime momentum (HOS, as of 2026-12-31): `negative_or_choppy` (63d -30.74%, 20d -8.40%, 126d -36.83%; 20d vol 47.23%, 53th pct). Rebound vs. trend context (HOS): last 5 sessions -0.46% (sub-75th pct vol window, history 7422d/141d target).",
+      "HOS [Energy / Tabula] (126d to 2026-12-31): overnight +28.76% vs. intraday -50.94% (total -36.83%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "HOS",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 7420,
+      "as_of": "2026-12-31",
+      "bars_count": 7422,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "normal_or_flat",
-      "annualized_vol_pct": 48.06,
-      "med_annualized_vol_pct": 58.66,
-      "ewma_annualized_vol_pct": 51.07,
-      "vol_percentile": 54.78,
-      "med_vol_percentile": 70.74,
+      "annualized_vol_pct": 47.23,
+      "med_annualized_vol_pct": 58.92,
+      "ewma_annualized_vol_pct": 50.12,
+      "vol_percentile": 53.08,
+      "med_vol_percentile": 71.44,
       "autocorr_raw_lag1": 0.0264,
-      "autocorr_abs_lag1": 0.2512,
+      "autocorr_abs_lag1": 0.2511,
       "autocorr_abs_lag5": 0.2159,
       "autocorr_abs_lag10": 0.184,
       "autocorr_sq_lag1": 0.1847,
       "autocorr_sq_lag5": 0.0862,
-      "abs_minus_raw_lag1": 0.2248,
+      "abs_minus_raw_lag1": 0.2247,
       "brief_bullets": [
-        "Volatility clustering (HOS, as of 2026-12-29): regime `normal_vol` (20d ann. vol 48.06%, 54.8th pct; 63d ann. vol 58.66%, 70.7th pct; EWMA vol 51.07%).",
-        "Autocorrelation check (HOS): raw lag-1 0.0264 vs. |r| lag-1 0.2512, lag-5 0.2159, lag-10 0.1840 (r^2 lag-1 0.1847, clustering spread 0.2248; vol term structure: normal_or_flat)."
+        "Volatility clustering (HOS, as of 2026-12-31): regime `normal_vol` (20d ann. vol 47.23%, 53.1th pct; 63d ann. vol 58.92%, 71.4th pct; EWMA vol 50.12%).",
+        "Autocorrelation check (HOS): raw lag-1 0.0264 vs. |r| lag-1 0.2511, lag-5 0.2159, lag-10 0.1840 (r^2 lag-1 0.1847, clustering spread 0.2247; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (HOS, as of 2026-12-29): regime `normal_vol` (20d ann. vol 48.06%, 54.8th pct; 63d ann. vol 58.66%, 70.7th pct; EWMA vol 51.07%). Autocorrelation check (HOS): raw lag-1 0.0264 vs. |r| lag-1 0.2512, lag-5 0.2159, lag-10 0.1840 (r^2 lag-1 0.1847, clustering spread 0.2248; vol term structure: normal_or_flat)."
+      "brief_summary": "Volatility clustering (HOS, as of 2026-12-31): regime `normal_vol` (20d ann. vol 47.23%, 53.1th pct; 63d ann. vol 58.92%, 71.4th pct; EWMA vol 50.12%). Autocorrelation check (HOS): raw lag-1 0.0264 vs. |r| lag-1 0.2511, lag-5 0.2159, lag-10 0.1840 (r^2 lag-1 0.1847, clustering spread 0.2247; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "HOS",
       "subsector": "energy",
       "pair_symbol": "HMH",
-      "normalized_distance": 0.0916,
-      "overlap_obs": 188,
-      "adf_t_stat": -2.555,
+      "normalized_distance": 0.0918,
+      "overlap_obs": 190,
+      "adf_t_stat": -2.585,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "HOS / HMH (energy): failed Engle-Granger cointegration (t=-2.56); half-life omitted."
+      "brief_summary": "HOS / HMH (energy): failed Engle-Granger cointegration (t=-2.58); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "HOS",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 7420,
+      "as_of": "2026-12-31",
+      "bars_count": 7422,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -27.37,
-      "momentum_20d_pct": 0.18,
-      "momentum_126d_pct": -35.93,
-      "recent_5d_pct": -0.88,
-      "ann_vol_pct": 48.06,
-      "vol_percentile": 54.8,
+      "momentum_pct": -30.74,
+      "momentum_20d_pct": -8.4,
+      "momentum_126d_pct": -36.83,
+      "recent_5d_pct": -0.46,
+      "ann_vol_pct": 47.23,
+      "vol_percentile": 53.1,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (HOS, as of 2026-12-29): `negative_or_choppy` (63d -27.37%, 20d +0.18%, 126d -35.93%; 20d vol 48.06%, 55th pct).",
-        "Rebound vs. trend context (HOS): last 5 sessions -0.88% (sub-75th pct vol window, history 7420d/141d target)."
+        "Regime momentum (HOS, as of 2026-12-31): `negative_or_choppy` (63d -30.74%, 20d -8.40%, 126d -36.83%; 20d vol 47.23%, 53th pct).",
+        "Rebound vs. trend context (HOS): last 5 sessions -0.46% (sub-75th pct vol window, history 7422d/141d target)."
       ],
-      "brief_summary": "Regime momentum (HOS, as of 2026-12-29): `negative_or_choppy` (63d -27.37%, 20d +0.18%, 126d -35.93%; 20d vol 48.06%, 55th pct). Rebound vs. trend context (HOS): last 5 sessions -0.88% (sub-75th pct vol window, history 7420d/141d target)."
+      "brief_summary": "Regime momentum (HOS, as of 2026-12-31): `negative_or_choppy` (63d -30.74%, 20d -8.40%, 126d -36.83%; 20d vol 47.23%, 53th pct). Rebound vs. trend context (HOS): last 5 sessions -0.46% (sub-75th pct vol window, history 7422d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,41 +129,41 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "sessions": 126,
-      "cum_overnight_pct": 31.27,
-      "cum_intraday_pct": -51.19,
-      "cum_close_to_close_pct": -35.93,
-      "overnight_ann_vol_pct": 26.91,
-      "intraday_ann_vol_pct": 42.95,
+      "cum_overnight_pct": 28.76,
+      "cum_intraday_pct": -50.94,
+      "cum_close_to_close_pct": -36.83,
+      "overnight_ann_vol_pct": 26.78,
+      "intraday_ann_vol_pct": 42.97,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "HOS [Energy / Tabula] (126d to 2026-12-29): overnight +31.27% vs. intraday -51.19% (total -35.93%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "HOS [Energy / Tabula] (126d to 2026-12-31): overnight +28.76% vs. intraday -50.94% (total -36.83%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "HOS — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +31.27% / ID -51.19%",
-        "metric_secondary": "Tot -35.93%",
-        "summary": "HOS [Energy / Tabula] (126d to 2026-12-29): overnight +31.27% vs. intraday -51.19% (total -35.93%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +28.76% / ID -50.94%",
+        "metric_secondary": "Tot -36.83%",
+        "summary": "HOS [Energy / Tabula] (126d to 2026-12-31): overnight +28.76% vs. intraday -50.94% (total -36.83%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "HOS",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 3865,
-          "mean_fwd_return_pct": 0.11,
+          "signals": 3866,
+          "mean_fwd_return_pct": 0.109,
           "win_rate_pct": 49.9
         },
         {
           "horizon_days": 5,
-          "signals": 3861,
+          "signals": 3863,
           "mean_fwd_return_pct": 0.378,
-          "win_rate_pct": 51.2
+          "win_rate_pct": 51.1
         },
         {
           "horizon_days": 20,
@@ -186,40 +186,40 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "HOS",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "real_ohlc_bars": 7414,
+      "as_of": "2026-12-31",
+      "real_ohlc_bars": 7416,
       "excluded_close_only_bars": 6,
-      "observations": 7393,
-      "position_switches": 699,
-      "gross_return_pct": 742.08,
+      "observations": 7395,
+      "position_switches": 700,
+      "gross_return_pct": 710.51,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": 742.08,
+          "net_return_pct": 710.51,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": 318.89,
-          "drag_pct_pts": -423.19
+          "net_return_pct": 302.78,
+          "drag_pct_pts": -407.72
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": 46.78,
-          "drag_pct_pts": -695.31
+          "net_return_pct": 40.92,
+          "drag_pct_pts": -669.59
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -74.53,
-          "drag_pct_pts": -816.61
+          "net_return_pct": -75.61,
+          "drag_pct_pts": -786.11
         },
         {
           "cost_bps": 100.0,
-          "net_return_pct": -99.24,
-          "drag_pct_pts": -841.33
+          "net_return_pct": -99.28,
+          "drag_pct_pts": -809.78
         }
       ],
-      "brief_summary": "HOS (real OHLC n=7414, excl=6): gross +742.08%, 699 switches."
+      "brief_summary": "HOS (real OHLC n=7416, excl=6): gross +710.51%, 700 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -431,22 +431,22 @@
         {
           "month": "2026-11",
           "date": "2026-11-30",
-          "n": 6,
-          "ic": 0.4286
+          "n": 60,
+          "ic": 0.0128
         }
       ],
-      "mean_ic": 0.0452,
-      "std_ic": 0.1487,
-      "icir": 0.304,
+      "mean_ic": 0.0279,
+      "std_ic": 0.1244,
+      "icir": 0.224,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0279, std 0.1244, ICIR +0.22."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "HOS",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 5.0,
       "avg_lower_barrier_pct": 5.0,
       "max_holding_days": 10,
-      "events_labeled": 7399,
+      "events_labeled": 7401,
       "counts": {
         "upper_hit": 3499,
         "lower_hit": 3200,
-        "vertical_expiry": 700
+        "vertical_expiry": 702
       },
       "upper_hit_pct": 47.3,
       "lower_hit_pct": 43.2,
-      "brief_summary": "HOS (vol-scaled avg +5.0%/-5.0%, 10d): upper 47.3%, lower 43.2%, expiry 700."
+      "brief_summary": "HOS (vol-scaled avg +5.0%/-5.0%, 10d): upper 47.3%, lower 43.2%, expiry 702."
     }
   }
 }

@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "ESOA — Volatility Clustering",
-        "summary": "Volatility clustering (ESOA, as of 2026-12-29): regime `normal_vol` (20d ann. vol 74.77%, 63.8th pct; 63d ann. vol 56.45%, 32.5th pct; EWMA vol 68.17%). Autocorrelation check (ESOA): raw lag-1 -0.3183 vs. |r| lag-1 0.3329, lag-5 0.1312, lag-10 0.0699 (r^2 lag-1 0.4535, clustering spread 0.6512; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (ESOA, as of 2026-12-31): regime `normal_vol` (20d ann. vol 74.49%, 63.6th pct; 63d ann. vol 56.78%, 33.1th pct; EWMA vol 65.88%). Autocorrelation check (ESOA): raw lag-1 -0.3183 vs. |r| lag-1 0.3329, lag-5 0.1312, lag-10 0.0697 (r^2 lag-1 0.4535, clustering spread 0.6512; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "ESOA — Regime Momentum",
-        "summary": "Regime momentum (ESOA, as of 2026-12-29): `negative_or_choppy` (63d -20.20%, 20d +1.61%, 126d -54.45%; 20d vol 74.77%, 64th pct). Rebound vs. trend context (ESOA): last 5 sessions +1.61% (sub-75th pct vol window, history 5091d/141d target)."
+        "summary": "Regime momentum (ESOA, as of 2026-12-31): `negative_or_choppy` (63d -22.54%, 20d -1.28%, 126d -52.46%; 20d vol 74.49%, 64th pct). Rebound vs. trend context (ESOA): last 5 sessions -5.77% (sub-75th pct vol window, history 5093d/141d target)."
       },
       {
         "title": "ESOA — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON -7.97% / ID -50.50%",
-        "metric_secondary": "Tot -54.45%",
-        "summary": "ESOA [Energy / Tabula] (126d to 2026-12-29): overnight -7.97% vs. intraday -50.50% (total -54.45%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON -9.59% / ID -47.42%",
+        "metric_secondary": "Tot -52.46%",
+        "summary": "ESOA [Energy / Tabula] (126d to 2026-12-31): overnight -9.59% vs. intraday -47.42% (total -52.46%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (ESOA, as of 2026-12-29): regime `normal_vol` (20d ann. vol 74.77%, 63.8th pct; 63d ann. vol 56.45%, 32.5th pct; EWMA vol 68.17%). Autocorrelation check (ESOA): raw lag-1 -0.3183 vs. |r| lag-1 0.3329, lag-5 0.1312, lag-10 0.0699 (r^2 lag-1 0.4535, clustering spread 0.6512; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (ESOA, as of 2026-12-29): `negative_or_choppy` (63d -20.20%, 20d +1.61%, 126d -54.45%; 20d vol 74.77%, 64th pct). Rebound vs. trend context (ESOA): last 5 sessions +1.61% (sub-75th pct vol window, history 5091d/141d target).",
-      "ESOA [Energy / Tabula] (126d to 2026-12-29): overnight -7.97% vs. intraday -50.50% (total -54.45%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (ESOA, as of 2026-12-31): regime `normal_vol` (20d ann. vol 74.49%, 63.6th pct; 63d ann. vol 56.78%, 33.1th pct; EWMA vol 65.88%). Autocorrelation check (ESOA): raw lag-1 -0.3183 vs. |r| lag-1 0.3329, lag-5 0.1312, lag-10 0.0697 (r^2 lag-1 0.4535, clustering spread 0.6512; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (ESOA, as of 2026-12-31): `negative_or_choppy` (63d -22.54%, 20d -1.28%, 126d -52.46%; 20d vol 74.49%, 64th pct). Rebound vs. trend context (ESOA): last 5 sessions -5.77% (sub-75th pct vol window, history 5093d/141d target).",
+      "ESOA [Energy / Tabula] (126d to 2026-12-31): overnight -9.59% vs. intraday -47.42% (total -52.46%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "ESOA",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 5091,
+      "as_of": "2026-12-31",
+      "bars_count": 5093,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 74.77,
-      "med_annualized_vol_pct": 56.45,
-      "ewma_annualized_vol_pct": 68.17,
-      "vol_percentile": 63.79,
-      "med_vol_percentile": 32.46,
+      "annualized_vol_pct": 74.49,
+      "med_annualized_vol_pct": 56.78,
+      "ewma_annualized_vol_pct": 65.88,
+      "vol_percentile": 63.57,
+      "med_vol_percentile": 33.12,
       "autocorr_raw_lag1": -0.3183,
       "autocorr_abs_lag1": 0.3329,
       "autocorr_abs_lag5": 0.1312,
-      "autocorr_abs_lag10": 0.0699,
+      "autocorr_abs_lag10": 0.0697,
       "autocorr_sq_lag1": 0.4535,
       "autocorr_sq_lag5": 0.1818,
       "abs_minus_raw_lag1": 0.6512,
       "brief_bullets": [
-        "Volatility clustering (ESOA, as of 2026-12-29): regime `normal_vol` (20d ann. vol 74.77%, 63.8th pct; 63d ann. vol 56.45%, 32.5th pct; EWMA vol 68.17%).",
-        "Autocorrelation check (ESOA): raw lag-1 -0.3183 vs. |r| lag-1 0.3329, lag-5 0.1312, lag-10 0.0699 (r^2 lag-1 0.4535, clustering spread 0.6512; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (ESOA, as of 2026-12-31): regime `normal_vol` (20d ann. vol 74.49%, 63.6th pct; 63d ann. vol 56.78%, 33.1th pct; EWMA vol 65.88%).",
+        "Autocorrelation check (ESOA): raw lag-1 -0.3183 vs. |r| lag-1 0.3329, lag-5 0.1312, lag-10 0.0697 (r^2 lag-1 0.4535, clustering spread 0.6512; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "Volatility clustering (ESOA, as of 2026-12-29): regime `normal_vol` (20d ann. vol 74.77%, 63.8th pct; 63d ann. vol 56.45%, 32.5th pct; EWMA vol 68.17%). Autocorrelation check (ESOA): raw lag-1 -0.3183 vs. |r| lag-1 0.3329, lag-5 0.1312, lag-10 0.0699 (r^2 lag-1 0.4535, clustering spread 0.6512; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (ESOA, as of 2026-12-31): regime `normal_vol` (20d ann. vol 74.49%, 63.6th pct; 63d ann. vol 56.78%, 33.1th pct; EWMA vol 65.88%). Autocorrelation check (ESOA): raw lag-1 -0.3183 vs. |r| lag-1 0.3329, lag-5 0.1312, lag-10 0.0697 (r^2 lag-1 0.4535, clustering spread 0.6512; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "ESOA",
       "subsector": "energy",
       "pair_symbol": "HMH",
-      "normalized_distance": 0.1798,
-      "overlap_obs": 188,
-      "adf_t_stat": -1.929,
+      "normalized_distance": 0.1789,
+      "overlap_obs": 190,
+      "adf_t_stat": -1.955,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "ESOA / HMH (energy): failed Engle-Granger cointegration (t=-1.93); half-life omitted."
+      "brief_summary": "ESOA / HMH (energy): failed Engle-Granger cointegration (t=-1.96); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "ESOA",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 5091,
+      "as_of": "2026-12-31",
+      "bars_count": 5093,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -20.2,
-      "momentum_20d_pct": 1.61,
-      "momentum_126d_pct": -54.45,
-      "recent_5d_pct": 1.61,
-      "ann_vol_pct": 74.77,
-      "vol_percentile": 63.8,
+      "momentum_pct": -22.54,
+      "momentum_20d_pct": -1.28,
+      "momentum_126d_pct": -52.46,
+      "recent_5d_pct": -5.77,
+      "ann_vol_pct": 74.49,
+      "vol_percentile": 63.6,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (ESOA, as of 2026-12-29): `negative_or_choppy` (63d -20.20%, 20d +1.61%, 126d -54.45%; 20d vol 74.77%, 64th pct).",
-        "Rebound vs. trend context (ESOA): last 5 sessions +1.61% (sub-75th pct vol window, history 5091d/141d target)."
+        "Regime momentum (ESOA, as of 2026-12-31): `negative_or_choppy` (63d -22.54%, 20d -1.28%, 126d -52.46%; 20d vol 74.49%, 64th pct).",
+        "Rebound vs. trend context (ESOA): last 5 sessions -5.77% (sub-75th pct vol window, history 5093d/141d target)."
       ],
-      "brief_summary": "Regime momentum (ESOA, as of 2026-12-29): `negative_or_choppy` (63d -20.20%, 20d +1.61%, 126d -54.45%; 20d vol 74.77%, 64th pct). Rebound vs. trend context (ESOA): last 5 sessions +1.61% (sub-75th pct vol window, history 5091d/141d target)."
+      "brief_summary": "Regime momentum (ESOA, as of 2026-12-31): `negative_or_choppy` (63d -22.54%, 20d -1.28%, 126d -52.46%; 20d vol 74.49%, 64th pct). Rebound vs. trend context (ESOA): last 5 sessions -5.77% (sub-75th pct vol window, history 5093d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,40 +129,40 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "sessions": 126,
-      "cum_overnight_pct": -7.97,
-      "cum_intraday_pct": -50.5,
-      "cum_close_to_close_pct": -54.45,
-      "overnight_ann_vol_pct": 28.41,
-      "intraday_ann_vol_pct": 45.74,
+      "cum_overnight_pct": -9.59,
+      "cum_intraday_pct": -47.42,
+      "cum_close_to_close_pct": -52.46,
+      "overnight_ann_vol_pct": 28.35,
+      "intraday_ann_vol_pct": 45.0,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "ESOA [Energy / Tabula] (126d to 2026-12-29): overnight -7.97% vs. intraday -50.50% (total -54.45%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "ESOA [Energy / Tabula] (126d to 2026-12-31): overnight -9.59% vs. intraday -47.42% (total -52.46%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "ESOA — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON -7.97% / ID -50.50%",
-        "metric_secondary": "Tot -54.45%",
-        "summary": "ESOA [Energy / Tabula] (126d to 2026-12-29): overnight -7.97% vs. intraday -50.50% (total -54.45%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON -9.59% / ID -47.42%",
+        "metric_secondary": "Tot -52.46%",
+        "summary": "ESOA [Energy / Tabula] (126d to 2026-12-31): overnight -9.59% vs. intraday -47.42% (total -52.46%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "ESOA",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 2348,
-          "mean_fwd_return_pct": -0.329,
+          "signals": 2349,
+          "mean_fwd_return_pct": -0.328,
           "win_rate_pct": 33.9
         },
         {
           "horizon_days": 5,
-          "signals": 2345,
-          "mean_fwd_return_pct": -0.195,
+          "signals": 2346,
+          "mean_fwd_return_pct": -0.197,
           "win_rate_pct": 41.3
         },
         {
@@ -186,11 +186,11 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "ESOA",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "real_ohlc_bars": 3626,
+      "as_of": "2026-12-31",
+      "real_ohlc_bars": 3628,
       "excluded_close_only_bars": 1465,
-      "observations": 3605,
-      "position_switches": 565,
+      "observations": 3607,
+      "position_switches": 566,
       "gross_return_pct": -99.92,
       "scenarios": [
         {
@@ -219,7 +219,7 @@
           "drag_pct_pts": -0.08
         }
       ],
-      "brief_summary": "ESOA (real OHLC n=3626, excl=1465): gross -99.92%, 565 switches."
+      "brief_summary": "ESOA (real OHLC n=3628, excl=1465): gross -99.92%, 566 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -431,22 +431,22 @@
         {
           "month": "2026-11",
           "date": "2026-11-30",
-          "n": 6,
-          "ic": 0.4286
+          "n": 60,
+          "ic": 0.0128
         }
       ],
-      "mean_ic": 0.0452,
-      "std_ic": 0.1487,
-      "icir": 0.304,
+      "mean_ic": 0.0279,
+      "std_ic": 0.1244,
+      "icir": 0.224,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0279, std 0.1244, ICIR +0.22."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "ESOA",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 7.28,
       "avg_lower_barrier_pct": 7.28,
       "max_holding_days": 10,
-      "events_labeled": 5070,
+      "events_labeled": 5072,
       "counts": {
         "upper_hit": 1978,
         "lower_hit": 1841,
-        "vertical_expiry": 1251
+        "vertical_expiry": 1253
       },
       "upper_hit_pct": 39.0,
       "lower_hit_pct": 36.3,
-      "brief_summary": "ESOA (vol-scaled avg +7.28%/-7.28%, 10d): upper 39.0%, lower 36.3%, expiry 1251."
+      "brief_summary": "ESOA (vol-scaled avg +7.28%/-7.28%, 10d): upper 39.0%, lower 36.3%, expiry 1253."
     }
   }
 }

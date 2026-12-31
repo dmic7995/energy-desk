@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "EQT — Volatility Clustering",
-        "summary": "Volatility clustering (EQT, as of 2026-12-29): regime `normal_vol` (20d ann. vol 35.66%, 78.3th pct; 63d ann. vol 33.34%, 75.0th pct; EWMA vol 35.79%). Autocorrelation check (EQT): raw lag-1 0.0153 vs. |r| lag-1 0.2738, lag-5 0.2571, lag-10 0.2223 (r^2 lag-1 0.2031, clustering spread 0.2585; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (EQT, as of 2026-12-31): regime `normal_vol` (20d ann. vol 35.17%, 77.4th pct; 63d ann. vol 32.79%, 74.1th pct; EWMA vol 34.01%). Autocorrelation check (EQT): raw lag-1 0.0153 vs. |r| lag-1 0.2738, lag-5 0.2572, lag-10 0.2222 (r^2 lag-1 0.2031, clustering spread 0.2585; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "EQT — Regime Momentum",
-        "summary": "Regime momentum (EQT, as of 2026-12-29): `negative_or_choppy` (63d -2.45%, 20d -8.29%, 126d -10.33%; 20d vol 35.66%, 78th pct). Rebound vs. trend context (EQT): last 5 sessions +2.87% (elevated vol rebound/whipsaw watch, history 11792d/141d target)."
+        "summary": "Regime momentum (EQT, as of 2026-12-31): `negative_or_choppy` (63d -6.20%, 20d -11.03%, 126d -10.69%; 20d vol 35.17%, 77th pct). Rebound vs. trend context (EQT): last 5 sessions -2.60% (elevated vol rebound/whipsaw watch, history 11794d/141d target)."
       },
       {
         "title": "EQT — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +1.94% / ID -12.03%",
-        "metric_secondary": "Tot -10.33%",
-        "summary": "EQT [Energy / Tabula] (126d to 2026-12-29): overnight +1.94% vs. intraday -12.03% (total -10.33%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +1.16% / ID -11.72%",
+        "metric_secondary": "Tot -10.69%",
+        "summary": "EQT [Energy / Tabula] (126d to 2026-12-31): overnight +1.16% vs. intraday -11.72% (total -10.69%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (EQT, as of 2026-12-29): regime `normal_vol` (20d ann. vol 35.66%, 78.3th pct; 63d ann. vol 33.34%, 75.0th pct; EWMA vol 35.79%). Autocorrelation check (EQT): raw lag-1 0.0153 vs. |r| lag-1 0.2738, lag-5 0.2571, lag-10 0.2223 (r^2 lag-1 0.2031, clustering spread 0.2585; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (EQT, as of 2026-12-29): `negative_or_choppy` (63d -2.45%, 20d -8.29%, 126d -10.33%; 20d vol 35.66%, 78th pct). Rebound vs. trend context (EQT): last 5 sessions +2.87% (elevated vol rebound/whipsaw watch, history 11792d/141d target).",
-      "EQT [Energy / Tabula] (126d to 2026-12-29): overnight +1.94% vs. intraday -12.03% (total -10.33%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (EQT, as of 2026-12-31): regime `normal_vol` (20d ann. vol 35.17%, 77.4th pct; 63d ann. vol 32.79%, 74.1th pct; EWMA vol 34.01%). Autocorrelation check (EQT): raw lag-1 0.0153 vs. |r| lag-1 0.2738, lag-5 0.2572, lag-10 0.2222 (r^2 lag-1 0.2031, clustering spread 0.2585; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (EQT, as of 2026-12-31): `negative_or_choppy` (63d -6.20%, 20d -11.03%, 126d -10.69%; 20d vol 35.17%, 77th pct). Rebound vs. trend context (EQT): last 5 sessions -2.60% (elevated vol rebound/whipsaw watch, history 11794d/141d target).",
+      "EQT [Energy / Tabula] (126d to 2026-12-31): overnight +1.16% vs. intraday -11.72% (total -10.69%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "EQT",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 11792,
+      "as_of": "2026-12-31",
+      "bars_count": 11794,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 35.66,
-      "med_annualized_vol_pct": 33.34,
-      "ewma_annualized_vol_pct": 35.79,
-      "vol_percentile": 78.32,
-      "med_vol_percentile": 75.04,
+      "annualized_vol_pct": 35.17,
+      "med_annualized_vol_pct": 32.79,
+      "ewma_annualized_vol_pct": 34.01,
+      "vol_percentile": 77.44,
+      "med_vol_percentile": 74.08,
       "autocorr_raw_lag1": 0.0153,
       "autocorr_abs_lag1": 0.2738,
-      "autocorr_abs_lag5": 0.2571,
-      "autocorr_abs_lag10": 0.2223,
+      "autocorr_abs_lag5": 0.2572,
+      "autocorr_abs_lag10": 0.2222,
       "autocorr_sq_lag1": 0.2031,
       "autocorr_sq_lag5": 0.2114,
       "abs_minus_raw_lag1": 0.2585,
       "brief_bullets": [
-        "Volatility clustering (EQT, as of 2026-12-29): regime `normal_vol` (20d ann. vol 35.66%, 78.3th pct; 63d ann. vol 33.34%, 75.0th pct; EWMA vol 35.79%).",
-        "Autocorrelation check (EQT): raw lag-1 0.0153 vs. |r| lag-1 0.2738, lag-5 0.2571, lag-10 0.2223 (r^2 lag-1 0.2031, clustering spread 0.2585; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (EQT, as of 2026-12-31): regime `normal_vol` (20d ann. vol 35.17%, 77.4th pct; 63d ann. vol 32.79%, 74.1th pct; EWMA vol 34.01%).",
+        "Autocorrelation check (EQT): raw lag-1 0.0153 vs. |r| lag-1 0.2738, lag-5 0.2572, lag-10 0.2222 (r^2 lag-1 0.2031, clustering spread 0.2585; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "Volatility clustering (EQT, as of 2026-12-29): regime `normal_vol` (20d ann. vol 35.66%, 78.3th pct; 63d ann. vol 33.34%, 75.0th pct; EWMA vol 35.79%). Autocorrelation check (EQT): raw lag-1 0.0153 vs. |r| lag-1 0.2738, lag-5 0.2571, lag-10 0.2223 (r^2 lag-1 0.2031, clustering spread 0.2585; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (EQT, as of 2026-12-31): regime `normal_vol` (20d ann. vol 35.17%, 77.4th pct; 63d ann. vol 32.79%, 74.1th pct; EWMA vol 34.01%). Autocorrelation check (EQT): raw lag-1 0.0153 vs. |r| lag-1 0.2738, lag-5 0.2572, lag-10 0.2222 (r^2 lag-1 0.2031, clustering spread 0.2585; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -79,14 +79,14 @@
       "paper": "Gatev, Goetzmann & Rouwenhorst (2006), Pairs Trading",
       "symbol": "EQT",
       "subsector": "energy",
-      "pair_symbol": "CNX",
-      "normalized_distance": 0.0452,
-      "overlap_obs": 252,
-      "adf_t_stat": -2.28,
+      "pair_symbol": "WHK",
+      "normalized_distance": 0.0504,
+      "overlap_obs": 143,
+      "adf_t_stat": -2.015,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "EQT / CNX (energy): failed Engle-Granger cointegration (t=-2.28); half-life omitted."
+      "brief_summary": "EQT / WHK (energy): failed Engle-Granger cointegration (t=-2.01); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "EQT",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 11792,
+      "as_of": "2026-12-31",
+      "bars_count": 11794,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -2.45,
-      "momentum_20d_pct": -8.29,
-      "momentum_126d_pct": -10.33,
-      "recent_5d_pct": 2.87,
-      "ann_vol_pct": 35.66,
-      "vol_percentile": 78.3,
+      "momentum_pct": -6.2,
+      "momentum_20d_pct": -11.03,
+      "momentum_126d_pct": -10.69,
+      "recent_5d_pct": -2.6,
+      "ann_vol_pct": 35.17,
+      "vol_percentile": 77.4,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (EQT, as of 2026-12-29): `negative_or_choppy` (63d -2.45%, 20d -8.29%, 126d -10.33%; 20d vol 35.66%, 78th pct).",
-        "Rebound vs. trend context (EQT): last 5 sessions +2.87% (elevated vol rebound/whipsaw watch, history 11792d/141d target)."
+        "Regime momentum (EQT, as of 2026-12-31): `negative_or_choppy` (63d -6.20%, 20d -11.03%, 126d -10.69%; 20d vol 35.17%, 77th pct).",
+        "Rebound vs. trend context (EQT): last 5 sessions -2.60% (elevated vol rebound/whipsaw watch, history 11794d/141d target)."
       ],
-      "brief_summary": "Regime momentum (EQT, as of 2026-12-29): `negative_or_choppy` (63d -2.45%, 20d -8.29%, 126d -10.33%; 20d vol 35.66%, 78th pct). Rebound vs. trend context (EQT): last 5 sessions +2.87% (elevated vol rebound/whipsaw watch, history 11792d/141d target)."
+      "brief_summary": "Regime momentum (EQT, as of 2026-12-31): `negative_or_choppy` (63d -6.20%, 20d -11.03%, 126d -10.69%; 20d vol 35.17%, 77th pct). Rebound vs. trend context (EQT): last 5 sessions -2.60% (elevated vol rebound/whipsaw watch, history 11794d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,28 +129,28 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "sessions": 126,
-      "cum_overnight_pct": 1.94,
-      "cum_intraday_pct": -12.03,
-      "cum_close_to_close_pct": -10.33,
-      "overnight_ann_vol_pct": 14.67,
-      "intraday_ann_vol_pct": 28.96,
+      "cum_overnight_pct": 1.16,
+      "cum_intraday_pct": -11.72,
+      "cum_close_to_close_pct": -10.69,
+      "overnight_ann_vol_pct": 14.66,
+      "intraday_ann_vol_pct": 28.94,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "EQT [Energy / Tabula] (126d to 2026-12-29): overnight +1.94% vs. intraday -12.03% (total -10.33%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "EQT [Energy / Tabula] (126d to 2026-12-31): overnight +1.16% vs. intraday -11.72% (total -10.69%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "EQT — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +1.94% / ID -12.03%",
-        "metric_secondary": "Tot -10.33%",
-        "summary": "EQT [Energy / Tabula] (126d to 2026-12-29): overnight +1.94% vs. intraday -12.03% (total -10.33%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +1.16% / ID -11.72%",
+        "metric_secondary": "Tot -10.69%",
+        "summary": "EQT [Energy / Tabula] (126d to 2026-12-31): overnight +1.16% vs. intraday -11.72% (total -10.69%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "EQT",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
@@ -186,10 +186,10 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "EQT",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "real_ohlc_bars": 11746,
+      "as_of": "2026-12-31",
+      "real_ohlc_bars": 11748,
       "excluded_close_only_bars": 46,
-      "observations": 11725,
+      "observations": 11727,
       "position_switches": 1160,
       "gross_return_pct": 438.86,
       "scenarios": [
@@ -219,7 +219,7 @@
           "drag_pct_pts": -538.85
         }
       ],
-      "brief_summary": "EQT (real OHLC n=11746, excl=46): gross +438.86%, 1160 switches."
+      "brief_summary": "EQT (real OHLC n=11748, excl=46): gross +438.86%, 1160 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -431,22 +431,22 @@
         {
           "month": "2026-11",
           "date": "2026-11-30",
-          "n": 6,
-          "ic": 0.4286
+          "n": 60,
+          "ic": 0.0128
         }
       ],
-      "mean_ic": 0.0452,
-      "std_ic": 0.1487,
-      "icir": 0.304,
+      "mean_ic": 0.0279,
+      "std_ic": 0.1244,
+      "icir": 0.224,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0279, std 0.1244, ICIR +0.22."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "EQT",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 2.74,
       "avg_lower_barrier_pct": 2.74,
       "max_holding_days": 10,
-      "events_labeled": 11771,
+      "events_labeled": 11773,
       "counts": {
         "upper_hit": 5428,
         "lower_hit": 5019,
-        "vertical_expiry": 1324
+        "vertical_expiry": 1326
       },
       "upper_hit_pct": 46.1,
       "lower_hit_pct": 42.6,
-      "brief_summary": "EQT (vol-scaled avg +2.74%/-2.74%, 10d): upper 46.1%, lower 42.6%, expiry 1324."
+      "brief_summary": "EQT (vol-scaled avg +2.74%/-2.74%, 10d): upper 46.1%, lower 42.6%, expiry 1326."
     }
   }
 }

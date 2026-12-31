@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "STNG — Volatility Clustering",
-        "summary": "Volatility clustering (STNG, as of 2026-12-29): regime `normal_vol` (20d ann. vol 44.69%, 57.5th pct; 63d ann. vol 42.03%, 46.8th pct; EWMA vol 40.48%). Autocorrelation check (STNG): raw lag-1 -0.0494 vs. |r| lag-1 0.2013, lag-5 0.1598, lag-10 0.1467 (r^2 lag-1 0.1711, clustering spread 0.2507; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (STNG, as of 2026-12-31): regime `normal_vol` (20d ann. vol 44.70%, 57.5th pct; 63d ann. vol 41.80%, 46.3th pct; EWMA vol 38.30%). Autocorrelation check (STNG): raw lag-1 -0.0494 vs. |r| lag-1 0.2013, lag-5 0.1599, lag-10 0.1466 (r^2 lag-1 0.1711, clustering spread 0.2508; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "STNG — Regime Momentum",
-        "summary": "Regime momentum (STNG, as of 2026-12-29): `constructive_trend` (63d +1.46%, 20d +4.55%, 126d +22.42%; 20d vol 44.69%, 58th pct). Rebound vs. trend context (STNG): last 5 sessions +7.53% (sub-75th pct vol window, history 4213d/141d target)."
+        "summary": "Regime momentum (STNG, as of 2026-12-31): `negative_or_choppy` (63d -2.03%, 20d +4.91%, 126d +15.11%; 20d vol 44.70%, 57th pct). Rebound vs. trend context (STNG): last 5 sessions +3.72% (sub-75th pct vol window, history 4215d/141d target)."
       },
       {
         "title": "STNG — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +27.99% / ID -4.35%",
-        "metric_secondary": "Tot +22.42%",
-        "summary": "STNG [Energy / Tabula] (126d to 2026-12-29): overnight +27.99% vs. intraday -4.35% (total +22.42%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +23.16% / ID -6.53%",
+        "metric_secondary": "Tot +15.11%",
+        "summary": "STNG [Energy / Tabula] (126d to 2026-12-31): overnight +23.16% vs. intraday -6.53% (total +15.11%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (STNG, as of 2026-12-29): regime `normal_vol` (20d ann. vol 44.69%, 57.5th pct; 63d ann. vol 42.03%, 46.8th pct; EWMA vol 40.48%). Autocorrelation check (STNG): raw lag-1 -0.0494 vs. |r| lag-1 0.2013, lag-5 0.1598, lag-10 0.1467 (r^2 lag-1 0.1711, clustering spread 0.2507; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (STNG, as of 2026-12-29): `constructive_trend` (63d +1.46%, 20d +4.55%, 126d +22.42%; 20d vol 44.69%, 58th pct). Rebound vs. trend context (STNG): last 5 sessions +7.53% (sub-75th pct vol window, history 4213d/141d target).",
-      "STNG [Energy / Tabula] (126d to 2026-12-29): overnight +27.99% vs. intraday -4.35% (total +22.42%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (STNG, as of 2026-12-31): regime `normal_vol` (20d ann. vol 44.70%, 57.5th pct; 63d ann. vol 41.80%, 46.3th pct; EWMA vol 38.30%). Autocorrelation check (STNG): raw lag-1 -0.0494 vs. |r| lag-1 0.2013, lag-5 0.1599, lag-10 0.1466 (r^2 lag-1 0.1711, clustering spread 0.2508; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (STNG, as of 2026-12-31): `negative_or_choppy` (63d -2.03%, 20d +4.91%, 126d +15.11%; 20d vol 44.70%, 57th pct). Rebound vs. trend context (STNG): last 5 sessions +3.72% (sub-75th pct vol window, history 4215d/141d target).",
+      "STNG [Energy / Tabula] (126d to 2026-12-31): overnight +23.16% vs. intraday -6.53% (total +15.11%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "STNG",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 4213,
+      "as_of": "2026-12-31",
+      "bars_count": 4215,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 44.69,
-      "med_annualized_vol_pct": 42.03,
-      "ewma_annualized_vol_pct": 40.48,
+      "annualized_vol_pct": 44.7,
+      "med_annualized_vol_pct": 41.8,
+      "ewma_annualized_vol_pct": 38.3,
       "vol_percentile": 57.5,
-      "med_vol_percentile": 46.82,
+      "med_vol_percentile": 46.29,
       "autocorr_raw_lag1": -0.0494,
       "autocorr_abs_lag1": 0.2013,
-      "autocorr_abs_lag5": 0.1598,
-      "autocorr_abs_lag10": 0.1467,
+      "autocorr_abs_lag5": 0.1599,
+      "autocorr_abs_lag10": 0.1466,
       "autocorr_sq_lag1": 0.1711,
       "autocorr_sq_lag5": 0.1514,
-      "abs_minus_raw_lag1": 0.2507,
+      "abs_minus_raw_lag1": 0.2508,
       "brief_bullets": [
-        "Volatility clustering (STNG, as of 2026-12-29): regime `normal_vol` (20d ann. vol 44.69%, 57.5th pct; 63d ann. vol 42.03%, 46.8th pct; EWMA vol 40.48%).",
-        "Autocorrelation check (STNG): raw lag-1 -0.0494 vs. |r| lag-1 0.2013, lag-5 0.1598, lag-10 0.1467 (r^2 lag-1 0.1711, clustering spread 0.2507; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (STNG, as of 2026-12-31): regime `normal_vol` (20d ann. vol 44.70%, 57.5th pct; 63d ann. vol 41.80%, 46.3th pct; EWMA vol 38.30%).",
+        "Autocorrelation check (STNG): raw lag-1 -0.0494 vs. |r| lag-1 0.2013, lag-5 0.1599, lag-10 0.1466 (r^2 lag-1 0.1711, clustering spread 0.2508; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "Volatility clustering (STNG, as of 2026-12-29): regime `normal_vol` (20d ann. vol 44.69%, 57.5th pct; 63d ann. vol 42.03%, 46.8th pct; EWMA vol 40.48%). Autocorrelation check (STNG): raw lag-1 -0.0494 vs. |r| lag-1 0.2013, lag-5 0.1598, lag-10 0.1467 (r^2 lag-1 0.1711, clustering spread 0.2507; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (STNG, as of 2026-12-31): regime `normal_vol` (20d ann. vol 44.70%, 57.5th pct; 63d ann. vol 41.80%, 46.3th pct; EWMA vol 38.30%). Autocorrelation check (STNG): raw lag-1 -0.0494 vs. |r| lag-1 0.2013, lag-5 0.1599, lag-10 0.1466 (r^2 lag-1 0.1711, clustering spread 0.2508; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "STNG",
       "subsector": "energy",
       "pair_symbol": "WHK",
-      "normalized_distance": 0.084,
-      "overlap_obs": 141,
-      "adf_t_stat": -2.644,
+      "normalized_distance": 0.0845,
+      "overlap_obs": 143,
+      "adf_t_stat": -2.691,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "STNG / WHK (energy): failed Engle-Granger cointegration (t=-2.64); half-life omitted."
+      "brief_summary": "STNG / WHK (energy): failed Engle-Granger cointegration (t=-2.69); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "STNG",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 4213,
+      "as_of": "2026-12-31",
+      "bars_count": 4215,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": 1.46,
-      "momentum_20d_pct": 4.55,
-      "momentum_126d_pct": 22.42,
-      "recent_5d_pct": 7.53,
-      "ann_vol_pct": 44.69,
+      "momentum_pct": -2.03,
+      "momentum_20d_pct": 4.91,
+      "momentum_126d_pct": 15.11,
+      "recent_5d_pct": 3.72,
+      "ann_vol_pct": 44.7,
       "vol_percentile": 57.5,
-      "regime": "constructive_trend",
+      "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (STNG, as of 2026-12-29): `constructive_trend` (63d +1.46%, 20d +4.55%, 126d +22.42%; 20d vol 44.69%, 58th pct).",
-        "Rebound vs. trend context (STNG): last 5 sessions +7.53% (sub-75th pct vol window, history 4213d/141d target)."
+        "Regime momentum (STNG, as of 2026-12-31): `negative_or_choppy` (63d -2.03%, 20d +4.91%, 126d +15.11%; 20d vol 44.70%, 57th pct).",
+        "Rebound vs. trend context (STNG): last 5 sessions +3.72% (sub-75th pct vol window, history 4215d/141d target)."
       ],
-      "brief_summary": "Regime momentum (STNG, as of 2026-12-29): `constructive_trend` (63d +1.46%, 20d +4.55%, 126d +22.42%; 20d vol 44.69%, 58th pct). Rebound vs. trend context (STNG): last 5 sessions +7.53% (sub-75th pct vol window, history 4213d/141d target)."
+      "brief_summary": "Regime momentum (STNG, as of 2026-12-31): `negative_or_choppy` (63d -2.03%, 20d +4.91%, 126d +15.11%; 20d vol 44.70%, 57th pct). Rebound vs. trend context (STNG): last 5 sessions +3.72% (sub-75th pct vol window, history 4215d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,40 +129,40 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "sessions": 126,
-      "cum_overnight_pct": 27.99,
-      "cum_intraday_pct": -4.35,
-      "cum_close_to_close_pct": 22.42,
-      "overnight_ann_vol_pct": 20.57,
-      "intraday_ann_vol_pct": 30.94,
+      "cum_overnight_pct": 23.16,
+      "cum_intraday_pct": -6.53,
+      "cum_close_to_close_pct": 15.11,
+      "overnight_ann_vol_pct": 20.1,
+      "intraday_ann_vol_pct": 30.87,
       "dominant_session": "overnight_close_to_open",
-      "brief_summary": "STNG [Energy / Tabula] (126d to 2026-12-29): overnight +27.99% vs. intraday -4.35% (total +22.42%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "STNG [Energy / Tabula] (126d to 2026-12-31): overnight +23.16% vs. intraday -6.53% (total +15.11%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "STNG — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +27.99% / ID -4.35%",
-        "metric_secondary": "Tot +22.42%",
-        "summary": "STNG [Energy / Tabula] (126d to 2026-12-29): overnight +27.99% vs. intraday -4.35% (total +22.42%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +23.16% / ID -6.53%",
+        "metric_secondary": "Tot +15.11%",
+        "summary": "STNG [Energy / Tabula] (126d to 2026-12-31): overnight +23.16% vs. intraday -6.53% (total +15.11%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "STNG",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 2109,
+          "signals": 2111,
           "mean_fwd_return_pct": -0.011,
           "win_rate_pct": 47.6
         },
         {
           "horizon_days": 5,
-          "signals": 2105,
-          "mean_fwd_return_pct": 0.099,
+          "signals": 2107,
+          "mean_fwd_return_pct": 0.103,
           "win_rate_pct": 49.6
         },
         {
@@ -173,53 +173,53 @@
         },
         {
           "horizon_days": 60,
-          "signals": 2079,
-          "mean_fwd_return_pct": 3.01,
+          "signals": 2081,
+          "mean_fwd_return_pct": 3.005,
           "win_rate_pct": 50.7
         }
       ],
       "peak_horizon_days": 60,
-      "brief_summary": "STNG: peak forward edge at 60d (+3.01%, win rate 50.7%)."
+      "brief_summary": "STNG: peak forward edge at 60d (+3.00%, win rate 50.7%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "STNG",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "real_ohlc_bars": 4213,
+      "as_of": "2026-12-31",
+      "real_ohlc_bars": 4215,
       "excluded_close_only_bars": 0,
-      "observations": 4192,
+      "observations": 4194,
       "position_switches": 463,
-      "gross_return_pct": -67.9,
+      "gross_return_pct": -68.18,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": -67.9,
+          "net_return_pct": -68.18,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": -79.81,
-          "drag_pct_pts": -11.92
+          "net_return_pct": -79.99,
+          "drag_pct_pts": -11.81
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": -89.94,
-          "drag_pct_pts": -22.05
+          "net_return_pct": -90.03,
+          "drag_pct_pts": -21.85
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -96.86,
-          "drag_pct_pts": -28.96
+          "net_return_pct": -96.89,
+          "drag_pct_pts": -28.71
         },
         {
           "cost_bps": 100.0,
           "net_return_pct": -99.7,
-          "drag_pct_pts": -31.8
+          "drag_pct_pts": -31.52
         }
       ],
-      "brief_summary": "STNG (real OHLC n=4213, excl=0): gross -67.90%, 463 switches."
+      "brief_summary": "STNG (real OHLC n=4215, excl=0): gross -68.18%, 463 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -431,22 +431,22 @@
         {
           "month": "2026-11",
           "date": "2026-11-30",
-          "n": 6,
-          "ic": 0.4286
+          "n": 60,
+          "ic": 0.0128
         }
       ],
-      "mean_ic": 0.0452,
-      "std_ic": 0.1487,
-      "icir": 0.304,
+      "mean_ic": 0.0279,
+      "std_ic": 0.1244,
+      "icir": 0.224,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0279, std 0.1244, ICIR +0.22."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "STNG",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 4.3,
       "avg_lower_barrier_pct": 4.3,
       "max_holding_days": 10,
-      "events_labeled": 4192,
+      "events_labeled": 4194,
       "counts": {
         "upper_hit": 1840,
         "lower_hit": 1910,
-        "vertical_expiry": 442
+        "vertical_expiry": 444
       },
       "upper_hit_pct": 43.9,
-      "lower_hit_pct": 45.6,
-      "brief_summary": "STNG (vol-scaled avg +4.3%/-4.3%, 10d): upper 43.9%, lower 45.6%, expiry 442."
+      "lower_hit_pct": 45.5,
+      "brief_summary": "STNG (vol-scaled avg +4.3%/-4.3%, 10d): upper 43.9%, lower 45.5%, expiry 444."
     }
   }
 }

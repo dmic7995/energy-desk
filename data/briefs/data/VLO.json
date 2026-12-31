@@ -7,7 +7,10 @@
       "label": "Refining & Marketing",
       "ppi_series": "PCU324110324110",
       "ppi_name": "PPI: Petroleum Refineries (NAICS 324110)",
-      "ppi_caveat": "Refining PPI tracks gross refined-product output prices, not the crude-to-product crack spread itself; read alongside the Refining/Extraction PPI crack-margin proxy.",
+      "deflator_type": "Native BLS NAICS PPI",
+      "deflator_rationale": "Petroleum Refineries PPI (NAICS 324110) directly tracks wholesale selling prices of gasoline, diesel, jet fuel, and refined distillates sold by independent and integrated refiners.",
+      "cash_flow_basis_check": "PRE-APPLICATION CHECK: Because refiners earn the crude-to-product crack spread rather than gross product price, deflating Revenue by NAICS 324110 isolates physical throughput volume, while Operating Cash Flow (OCF) and FCF must be evaluated jointly under BOTH NAICS 324110 (real operating capture per refined barrel) and CPIAUCSL (shareholder purchasing power), alongside the Refining/Crude PPI crack-margin proxy (PCU324110324110 ÷ WPU0561).",
+      "ppi_caveat": "Refining PPI tracks gross refined-product output prices, not the crude-to-product crack spread itself; read alongside the Refining/Crude PPI crack-margin proxy.",
       "primary_commodity": "WTI",
       "secondary_commodity": "BRENT",
       "sector_etf": "XLE",
@@ -24,7 +27,8 @@
         "VLO": "MPC",
         "MPC": "VLO",
         "PARR": "VLO",
-        "DINO": "PSX"
+        "DINO": "PSX",
+        "BDCO": "PARR"
       },
       "dominant_cost_hint": "crude oil feedstock & purchased refined products",
       "key_ratios_next": [
@@ -41,8 +45,8 @@
           "Strips out common crack-spread moves to isolate operational/midstream alpha."
         ],
         [
-          "Refining PPI ÷ Extraction PPI",
-          "Macro real crack-margin proxy (PCU324110324110 ÷ PCU21112111)."
+          "Refining PPI ÷ Crude PPI",
+          "Macro real crack-margin proxy (PCU324110324110 ÷ WPU0561)."
         ],
         [
           "Stock ÷ WTI Crude (bbl)",
@@ -52,7 +56,7 @@
       "key": "refining",
       "primary_peer": "MPC"
     },
-    "retrieved_at": "2026-12-04T05:13:54Z",
+    "retrieved_at": "2026-12-31T20:21:12Z",
     "provider": "FinceptTerminal",
     "profile": {
       "symbol": "VLO",
@@ -66,26 +70,26 @@
       "city": "San Antonio",
       "address": "One Valero Way",
       "phone": "210 345 2000",
-      "marketCap": 99522691072,
+      "marketCap": 105504759808,
       "employees": 9785,
       "currency": "USD",
-      "beta": 0.552,
-      "price": 356.86,
-      "changes": 0.039242
+      "beta": 0.608,
+      "price": 378.31,
+      "changes": 0.84501326
     },
     "info": {
       "symbol": "VLO",
       "company_name": "Valero Energy Corporation",
       "sector": "Energy",
       "industry": "Oil & Gas Refining & Marketing",
-      "market_cap": 99522691072,
-      "pe_ratio": 8.115988,
-      "forward_pe": 6.9668055,
-      "dividend_yield": 1.35,
-      "beta": 0.552,
+      "market_cap": 105504759808,
+      "pe_ratio": 8.617539,
+      "forward_pe": 8.571622,
+      "dividend_yield": 1.28,
+      "beta": 0.608,
       "fifty_two_week_high": 461.52,
-      "fifty_two_week_low": 159.9,
-      "average_volume": 3199787,
+      "fifty_two_week_low": 162.08,
+      "average_volume": 2739153,
       "description": "Valero Energy Corporation manufactures, markets, and sells petroleum-based and low-carbon liquid transportation fuels and petrochemical products in the United States, Canada, the United Kingdom, Ireland, Latin America, Mexico, Peru, and internationally. It operates through three segments: Refining, Renewable Diesel, and Ethanol. The company produces California Reformulated Gasoline Blendstock for Oxygenate Blending (CARBOB) and Conventional Blendstock for Oxygenate Blending (CBOB) gasolines, CARB diesel, diesel, jet fuel, heating oil, and asphalt; feedstocks; aromatics; sulfur and residual fuel oil; intermediate oils; and sulfur, sweet, and sour crude oils. It sells its refined products through wholesale rack and bulk markets; and through outlets under the Valero, Beacon, Diamond Shamrock, Shamrock, Ultramar, and Texaco brands. The company also owns and operates renewable diesel and ethanol plants, as well as produces and sells renewable diesel, renewable naphtha, and neat sustainable aviation fuel under the Diamond Green Diesel brand name. In addition, it offers ethanol and various co-products, including dry distillers grains, syrup, and inedible distillers corn oil to animal feed customers. The company was formerly known as Valero Refining and Marketing Company and changed its name to Valero Energy Corporation in August 1997. Valero Energy Corporation was founded in 1980 and is headquartered in San Antonio, Texas.",
       "website": "https://www.valero.com",
       "country": "United States",
@@ -93,13 +97,13 @@
       "financial_currency": "USD",
       "exchange": "NYQ",
       "employees": 9785,
-      "current_price": 356.86,
+      "current_price": 378.31,
       "target_high_price": 530.0,
-      "target_low_price": 231.0,
-      "target_mean_price": 407.57895,
-      "recommendation_mean": 2.6,
-      "recommendation_key": "hold",
-      "number_of_analyst_opinions": 19,
+      "target_low_price": 238.0,
+      "target_mean_price": 396.99115,
+      "recommendation_mean": 2.36364,
+      "recommendation_key": "buy",
+      "number_of_analyst_opinions": 21,
       "total_cash": 9840000000,
       "total_debt": 11000999936,
       "total_revenue": 146528993280,
@@ -116,29 +120,29 @@
       "ebitda_margins": 0.1416,
       "profit_margins": 0.08834,
       "book_value": 100.306,
-      "price_to_book": 3.5577133,
-      "enterprise_value": 103793688576,
-      "enterprise_to_revenue": 0.708,
-      "enterprise_to_ebitda": 5.003,
+      "price_to_book": 3.771559,
+      "enterprise_value": 108891693056,
+      "enterprise_to_revenue": 0.743,
+      "enterprise_to_ebitda": 5.248,
       "shares_outstanding": 278884400,
-      "float_shares": 277211094,
+      "float_shares": 277213882,
       "held_percent_insiders": 0.0046,
-      "held_percent_institutions": 0.86794996,
-      "short_ratio": 2.37,
-      "short_percent_of_float": 0.0301,
-      "peg_ratio": 1.2046,
+      "held_percent_institutions": 0.86766,
+      "short_ratio": 3.53,
+      "short_percent_of_float": 0.0387,
+      "peg_ratio": null,
       "total_assets": null,
       "total_liabilities": null,
       "book_value_total": 27973778626.399998,
-      "timestamp": 1796361213
+      "timestamp": 1798748460
     },
     "ratios": {
       "symbol": "VLO",
-      "peRatio": 8.115988,
-      "forwardPE": 6.9668055,
-      "priceToBook": 3.5577133,
-      "priceToSales": 0.67920136,
-      "pegRatio": 1.2046,
+      "peRatio": 8.617539,
+      "forwardPE": 8.571622,
+      "priceToBook": 3.771559,
+      "priceToSales": 0.7200265,
+      "pegRatio": null,
       "debtToEquity": 35.391,
       "returnOnEquity": 0.46872002,
       "returnOnAssets": 0.17681,
@@ -147,13 +151,13 @@
       "grossMargin": 0.19519,
       "currentRatio": 1.724,
       "quickRatio": 1.129,
-      "dividendYield": 1.35,
+      "dividendYield": 1.28,
       "revenuePerShare": 497.13,
       "bookValuePerShare": 100.306,
       "freeCashFlowPerShare": 45.106055067977984,
       "revenueGrowth": 0.465,
       "earningsGrowth": 5.768,
-      "enterpriseToEbitda": 5.003
+      "enterpriseToEbitda": 5.248
     },
     "financials": {
       "symbol": "VLO",
@@ -167,7 +171,6 @@
           "Net Income From Continuing Operation Net Minority Interest": 2348000000.0,
           "Reconciled Depreciation": 3158000000.0,
           "Reconciled Cost Of Revenue": 117318000000.0,
-          "EBITDA": 6719000000.0,
           "EBIT": 3561000000.0,
           "Net Interest Income": -556000000.0,
           "Interest Expense": 556000000.0,
@@ -175,10 +178,6 @@
           "Net Income From Continuing And Discontinued Operation": 2348000000.0,
           "Total Expenses": 118375000000.0,
           "Total Operating Income As Reported": 3181000000.0,
-          "Diluted Average Shares": 309000000.0,
-          "Basic Average Shares": 309000000.0,
-          "Diluted EPS": 7.57,
-          "Basic EPS": 7.57,
           "Diluted NI Availto Com Stockholders": 2341000000.0,
           "Net Income Common Stockholders": 2341000000.0,
           "Otherunder Preferred Stock Dividend": 7000000.0,
@@ -202,7 +201,6 @@
           "Other Gand A": 1042000000.0,
           "Gross Profit": 5369000000.0,
           "Cost Of Revenue": 117318000000.0,
-          "Total Revenue": 122687000000.0,
           "Excise Taxes": 6748000000.0,
           "Operating Revenue": 129435000000.0
         },
@@ -215,7 +213,6 @@
           "Net Income From Continuing Operation Net Minority Interest": 2770000000.0,
           "Reconciled Depreciation": 2774000000.0,
           "Reconciled Cost Of Revenue": 125121000000.0,
-          "EBITDA": 7028000000.0,
           "EBIT": 4254000000.0,
           "Net Interest Income": -556000000.0,
           "Interest Expense": 556000000.0,
@@ -223,10 +220,6 @@
           "Net Income From Continuing And Discontinued Operation": 2770000000.0,
           "Total Expenses": 126126000000.0,
           "Total Operating Income As Reported": 3755000000.0,
-          "Diluted Average Shares": 322000000.0,
-          "Basic Average Shares": 322000000.0,
-          "Diluted EPS": 8.58,
-          "Basic EPS": 8.58,
           "Diluted NI Availto Com Stockholders": 2762000000.0,
           "Net Income Common Stockholders": 2762000000.0,
           "Otherunder Preferred Stock Dividend": 8000000.0,
@@ -250,7 +243,6 @@
           "Other Gand A": 961000000.0,
           "Gross Profit": 4760000000.0,
           "Cost Of Revenue": 125121000000.0,
-          "Total Revenue": 129881000000.0,
           "Excise Taxes": 5907000000.0,
           "Operating Revenue": 135788000000.0
         },
@@ -263,7 +255,6 @@
           "Net Income From Continuing Operation Net Minority Interest": 8835000000.0,
           "Reconciled Depreciation": 2701000000.0,
           "Reconciled Cost Of Revenue": 131877000000.0,
-          "EBITDA": 15061000000.0,
           "EBIT": 12360000000.0,
           "Net Interest Income": -592000000.0,
           "Interest Expense": 592000000.0,
@@ -272,10 +263,6 @@
           "Net Income From Continuing And Discontinued Operation": 8835000000.0,
           "Total Expenses": 132908000000.0,
           "Total Operating Income As Reported": 11858000000.0,
-          "Diluted Average Shares": 353000000.0,
-          "Basic Average Shares": 353000000.0,
-          "Diluted EPS": 24.92,
-          "Basic EPS": 24.93,
           "Diluted NI Availto Com Stockholders": 8808000000.0,
           "Net Income Common Stockholders": 8808000000.0,
           "Otherunder Preferred Stock Dividend": 27000000.0,
@@ -303,7 +290,6 @@
           "Salaries And Wages": 0.0,
           "Gross Profit": 12889000000.0,
           "Cost Of Revenue": 131877000000.0,
-          "Total Revenue": 144766000000.0,
           "Excise Taxes": 5765000000.0,
           "Operating Revenue": 150531000000.0
         },
@@ -316,7 +302,6 @@
           "Net Income From Continuing Operation Net Minority Interest": 11528000000.0,
           "Reconciled Depreciation": 2473000000.0,
           "Reconciled Cost Of Revenue": 159632000000.0,
-          "EBITDA": 18342000000.0,
           "EBIT": 15869000000.0,
           "Net Interest Income": -562000000.0,
           "Interest Expense": 562000000.0,
@@ -325,10 +310,6 @@
           "Net Income From Continuing And Discontinued Operation": 11528000000.0,
           "Total Expenses": 160632000000.0,
           "Total Operating Income As Reported": 15690000000.0,
-          "Diluted Average Shares": 396000000.0,
-          "Basic Average Shares": 395000000.0,
-          "Diluted EPS": 29.04,
-          "Basic EPS": 29.05,
           "Diluted NI Availto Com Stockholders": 11485000000.0,
           "Net Income Common Stockholders": 11485000000.0,
           "Otherunder Preferred Stock Dividend": 43000000.0,
@@ -357,16 +338,8 @@
           "Salaries And Wages": 58000000.0,
           "Gross Profit": 16751000000.0,
           "Cost Of Revenue": 159632000000.0,
-          "Total Revenue": 176383000000.0,
           "Excise Taxes": 5194000000.0,
           "Operating Revenue": 181577000000.0
-        },
-        "2021-12-31 00:00:00": {
-          "Interest Income": 171000000.0,
-          "Gain On Sale Of Business": 62000000.0,
-          "Other Special Charges": 193000000.0,
-          "Interest Income Non Operating": 171000000.0,
-          "Salaries And Wages": 0.0
         }
       },
       "balance_sheet": {
@@ -718,10 +691,6 @@
           "Gross Accounts Receivable": 10791000000.0,
           "Cash Cash Equivalents And Short Term Investments": 4862000000.0,
           "Cash And Cash Equivalents": 4862000000.0
-        },
-        "2021-12-31 00:00:00": {
-          "Tradeand Other Payables Non Current": 367000000.0,
-          "Prepaid Assets": 400000000.0
         }
       },
       "cash_flow": {
@@ -945,11 +914,6 @@
           "Operating Gains Losses": -14000000.0,
           "Gain Loss On Sale Of Business": 0.0,
           "Net Income From Continuing Operations": 11879000000.0
-        },
-        "2021-12-31 00:00:00": {
-          "Sale Of Business": 270000000.0,
-          "Operating Gains Losses": 131000000.0,
-          "Gain Loss On Sale Of Business": -62000000.0
         }
       },
       "row_order": {
@@ -962,7 +926,6 @@
           "Net Income From Continuing Operation Net Minority Interest",
           "Reconciled Depreciation",
           "Reconciled Cost Of Revenue",
-          "EBITDA",
           "EBIT",
           "Net Interest Income",
           "Interest Expense",
@@ -971,10 +934,6 @@
           "Net Income From Continuing And Discontinued Operation",
           "Total Expenses",
           "Total Operating Income As Reported",
-          "Diluted Average Shares",
-          "Basic Average Shares",
-          "Diluted EPS",
-          "Basic EPS",
           "Diluted NI Availto Com Stockholders",
           "Net Income Common Stockholders",
           "Otherunder Preferred Stock Dividend",
@@ -1003,7 +962,6 @@
           "Salaries And Wages",
           "Gross Profit",
           "Cost Of Revenue",
-          "Total Revenue",
           "Excise Taxes",
           "Operating Revenue"
         ],
@@ -1083,7 +1041,6 @@
           "Properties",
           "Current Assets",
           "Other Current Assets",
-          "Prepaid Assets",
           "Inventory",
           "Finished Goods",
           "Raw Materials",
@@ -1162,7 +1119,6 @@
           "Net Income From Continuing Operation Net Minority Interest",
           "Reconciled Depreciation",
           "Reconciled Cost Of Revenue",
-          "EBITDA",
           "EBIT",
           "Net Interest Income",
           "Interest Expense",
@@ -1170,10 +1126,6 @@
           "Net Income From Continuing And Discontinued Operation",
           "Total Expenses",
           "Total Operating Income As Reported",
-          "Diluted Average Shares",
-          "Basic Average Shares",
-          "Diluted EPS",
-          "Basic EPS",
           "Diluted NI Availto Com Stockholders",
           "Net Income Common Stockholders",
           "Otherunder Preferred Stock Dividend",
@@ -1198,7 +1150,6 @@
           "Other Gand A",
           "Gross Profit",
           "Cost Of Revenue",
-          "Total Revenue",
           "Excise Taxes",
           "Operating Revenue"
         ],
@@ -1344,7 +1295,7 @@
           "Net Income From Continuing Operations"
         ]
       },
-      "timestamp": 1796361215,
+      "timestamp": 1798748462,
       "quarterly": {
         "income_statement": {
           "2026-09-30 00:00:00": {
@@ -1356,7 +1307,6 @@
             "Net Income From Continuing Operation Net Minority Interest": 6828000000.0,
             "Reconciled Depreciation": 684000000.0,
             "Reconciled Cost Of Revenue": 36706000000.0,
-            "EBITDA": 9884000000.0,
             "EBIT": 9200000000.0,
             "Net Interest Income": -144000000.0,
             "Interest Expense": 144000000.0,
@@ -1364,10 +1314,6 @@
             "Net Income From Continuing And Discontinued Operation": 6828000000.0,
             "Total Expenses": 37025000000.0,
             "Total Operating Income As Reported": 9073000000.0,
-            "Diluted Average Shares": 285000000.0,
-            "Basic Average Shares": 285000000.0,
-            "Diluted EPS": 23.89,
-            "Basic EPS": 23.9,
             "Diluted NI Availto Com Stockholders": 6809000000.0,
             "Net Income Common Stockholders": 6809000000.0,
             "Otherunder Preferred Stock Dividend": 19000000.0,
@@ -1391,7 +1337,6 @@
             "Other Gand A": 308000000.0,
             "Gross Profit": 9392000000.0,
             "Cost Of Revenue": 36706000000.0,
-            "Total Revenue": 46098000000.0,
             "Excise Taxes": 1658000000.0,
             "Operating Revenue": 47756000000.0
           },
@@ -1404,7 +1349,6 @@
             "Net Income From Continuing Operation Net Minority Interest": 3720000000.0,
             "Reconciled Depreciation": 737000000.0,
             "Reconciled Cost Of Revenue": 39021000000.0,
-            "EBITDA": 6049000000.0,
             "EBIT": 5312000000.0,
             "Net Interest Income": -145000000.0,
             "Interest Expense": 145000000.0,
@@ -1412,10 +1356,6 @@
             "Net Income From Continuing And Discontinued Operation": 3720000000.0,
             "Total Expenses": 39280000000.0,
             "Total Operating Income As Reported": 5196000000.0,
-            "Diluted Average Shares": 294000000.0,
-            "Basic Average Shares": 294000000.0,
-            "Diluted EPS": 12.62,
-            "Basic EPS": 12.62,
             "Diluted NI Availto Com Stockholders": 3710000000.0,
             "Net Income Common Stockholders": 3710000000.0,
             "Otherunder Preferred Stock Dividend": 10000000.0,
@@ -1439,7 +1379,6 @@
             "Other Gand A": 233000000.0,
             "Gross Profit": 5455000000.0,
             "Cost Of Revenue": 39021000000.0,
-            "Total Revenue": 44476000000.0,
             "Excise Taxes": 1660000000.0,
             "Operating Revenue": 46136000000.0
           },
@@ -1452,7 +1391,6 @@
             "Net Income From Continuing Operation Net Minority Interest": 1263000000.0,
             "Reconciled Depreciation": 840000000.0,
             "Reconciled Cost Of Revenue": 30341000000.0,
-            "EBITDA": 2703000000.0,
             "EBIT": 1863000000.0,
             "Net Interest Income": -140000000.0,
             "Interest Expense": 140000000.0,
@@ -1460,10 +1398,6 @@
             "Net Income From Continuing And Discontinued Operation": 1263000000.0,
             "Total Expenses": 30650000000.0,
             "Total Operating Income As Reported": 1731000000.0,
-            "Diluted Average Shares": 298000000.0,
-            "Basic Average Shares": 298000000.0,
-            "Diluted EPS": 4.22,
-            "Basic EPS": 4.22,
             "Diluted NI Availto Com Stockholders": 1259000000.0,
             "Net Income Common Stockholders": 1259000000.0,
             "Otherunder Preferred Stock Dividend": 4000000.0,
@@ -1487,7 +1421,6 @@
             "Other Gand A": 285000000.0,
             "Gross Profit": 2040000000.0,
             "Cost Of Revenue": 30341000000.0,
-            "Total Revenue": 32381000000.0,
             "Excise Taxes": 1725000000.0,
             "Operating Revenue": 34106000000.0
           },
@@ -1500,7 +1433,6 @@
             "Net Income From Continuing Operation Net Minority Interest": 1134000000.0,
             "Reconciled Depreciation": 817000000.0,
             "Reconciled Cost Of Revenue": 28480000000.0,
-            "EBITDA": 2480000000.0,
             "EBIT": 1663000000.0,
             "Net Interest Income": -139000000.0,
             "Interest Expense": 139000000.0,
@@ -1508,10 +1440,6 @@
             "Net Income From Continuing And Discontinued Operation": 1134000000.0,
             "Total Expenses": 28797000000.0,
             "Total Operating Income As Reported": 1575000000.0,
-            "Diluted Average Shares": 303000000.0,
-            "Basic Average Shares": 303000000.0,
-            "Diluted EPS": 3.73,
-            "Basic EPS": 3.73,
             "Diluted NI Availto Com Stockholders": 1130000000.0,
             "Net Income Common Stockholders": 1130000000.0,
             "Otherunder Preferred Stock Dividend": 4000000.0,
@@ -1535,7 +1463,6 @@
             "Other Gand A": 315000000.0,
             "Gross Profit": 1892000000.0,
             "Cost Of Revenue": 28480000000.0,
-            "Total Revenue": 30372000000.0,
             "Excise Taxes": 1755000000.0,
             "Operating Revenue": 32127000000.0
           },
@@ -1548,7 +1475,6 @@
             "Net Income From Continuing Operation Net Minority Interest": 1095000000.0,
             "Reconciled Depreciation": 836000000.0,
             "Reconciled Cost Of Revenue": 30408000000.0,
-            "EBITDA": 2431000000.0,
             "EBIT": 1595000000.0,
             "Net Interest Income": -139000000.0,
             "Interest Expense": 139000000.0,
@@ -1556,10 +1482,6 @@
             "Net Income From Continuing And Discontinued Operation": 1095000000.0,
             "Total Expenses": 30659000000.0,
             "Total Operating Income As Reported": 1509000000.0,
-            "Diluted Average Shares": 309000000.0,
-            "Basic Average Shares": 309000000.0,
-            "Diluted EPS": 3.53,
-            "Basic EPS": 3.54,
             "Diluted NI Availto Com Stockholders": 1092000000.0,
             "Net Income Common Stockholders": 1092000000.0,
             "Otherunder Preferred Stock Dividend": 3000000.0,
@@ -1583,15 +1505,11 @@
             "Other Gand A": 246000000.0,
             "Gross Profit": 1760000000.0,
             "Cost Of Revenue": 30408000000.0,
-            "Total Revenue": 32168000000.0,
             "Excise Taxes": 1827000000.0,
             "Operating Revenue": 33995000000.0
           },
           "2025-06-30 00:00:00": {
             "Write Off": 0.0
-          },
-          "2025-03-31 00:00:00": {
-            "Write Off": 1131000000.0
           }
         },
         "balance_sheet": {
@@ -1898,9 +1816,6 @@
           },
           "2025-06-30 00:00:00": {
             "Treasury Shares Number": 362847666.0
-          },
-          "2025-03-31 00:00:00": {
-            "Treasury Shares Number": 360304072.0
           }
         },
         "cash_flow": {
@@ -2169,11 +2084,6 @@
             "Purchase Of Investment": -7000000.0,
             "Change In Other Current Liabilities": -59000000.0,
             "Other Non Cash Items": -246000000.0
-          },
-          "2025-03-31 00:00:00": {
-            "Net Investment Purchase And Sale": 4000000.0,
-            "Sale Of Investment": 9000000.0,
-            "Purchase Of Investment": -5000000.0
           }
         }
       },
@@ -2188,7 +2098,6 @@
             "Net Income From Continuing Operation Net Minority Interest": 12945000000.0,
             "Reconciled Depreciation": 3078000000.0,
             "Reconciled Cost Of Revenue": 134548000000.0,
-            "EBITDA": 21116000000.0,
             "EBIT": 18038000000.0,
             "Net Interest Income": -568000000.0,
             "Interest Expense": 568000000.0,
@@ -2196,10 +2105,6 @@
             "Net Income From Continuing And Discontinued Operation": 12945000000.0,
             "Total Expenses": 135752000000.0,
             "Total Operating Income As Reported": 17575000000.0,
-            "Diluted Average Shares": 294750000.0,
-            "Basic Average Shares": 294750000.0,
-            "Diluted EPS": 43.97,
-            "Basic EPS": 43.98,
             "Diluted NI Availto Com Stockholders": 12908000000.0,
             "Net Income Common Stockholders": 12908000000.0,
             "Otherunder Preferred Stock Dividend": 37000000.0,
@@ -2223,7 +2128,6 @@
             "Other Gand A": 1141000000.0,
             "Gross Profit": 18779000000.0,
             "Cost Of Revenue": 134548000000.0,
-            "Total Revenue": 153327000000.0,
             "Excise Taxes": 6798000000.0,
             "Operating Revenue": 160125000000.0
           }
@@ -2293,13 +2197,13 @@
       "exchange_tz": "America/New_York",
       "industry_key": "oil-gas-refining-marketing",
       "sector_key": "energy",
-      "trailing_eps": 43.97,
-      "forward_eps": 51.2229,
+      "trailing_eps": 43.9,
+      "forward_eps": 44.13517,
       "book_value": 100.306,
       "dividend_rate": 4.8,
       "trailing_dividend_rate": 4.73,
-      "dividend_yield_pct": 1.35,
-      "five_year_avg_yield_pct": 2.69,
+      "dividend_yield_pct": 1.28,
+      "five_year_avg_yield_pct": 2.63,
       "payout_ratio": 0.1076,
       "ex_dividend_date": "2026-11-24",
       "dividend_pay_date": "2026-12-21",
@@ -2309,14 +2213,14 @@
       "next_earnings": "2027-01-28",
       "next_earnings_end": null,
       "earnings_estimate": {
-        "avg": 19.29593,
-        "low": 12.55,
+        "avg": 17.27132,
+        "low": 11.16,
         "high": 25.91148
       },
       "revenue_estimate": {
-        "avg": 41488625390.0,
+        "avg": 41442791350.0,
         "low": 27809671680.0,
-        "high": 50233058000.0
+        "high": 50246000000.0
       },
       "dividends": [
         {
@@ -3324,7 +3228,7 @@
           "date_source": "reported"
         },
         {
-          "quarter": "2025-03-31",
+          "quarter": null,
           "eps_estimate": 0.41,
           "eps_actual": 0.89,
           "surprise_pct": 117.31,
@@ -3342,7 +3246,7 @@
         {
           "quarter": "2025-09-30",
           "eps_estimate": 3.05,
-          "eps_actual": 3.53,
+          "eps_actual": 3.66,
           "surprise_pct": 19.88,
           "report_date": "2025-10-23",
           "date_source": "reported"
@@ -3382,13 +3286,6 @@
       ],
       "eps_quarterly": [
         {
-          "period": "2025-03-31",
-          "eps_diluted": null,
-          "eps_basic": null,
-          "net_income": null,
-          "revenue": null
-        },
-        {
           "period": "2025-06-30",
           "eps_diluted": null,
           "eps_basic": null,
@@ -3397,75 +3294,68 @@
         },
         {
           "period": "2025-09-30",
-          "eps_diluted": 3.53,
-          "eps_basic": 3.54,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": 1092000000.0,
-          "revenue": 32168000000.0
+          "revenue": 33995000000.0
         },
         {
           "period": "2025-12-31",
-          "eps_diluted": 3.73,
-          "eps_basic": 3.73,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": 1130000000.0,
-          "revenue": 30372000000.0
+          "revenue": 32127000000.0
         },
         {
           "period": "2026-03-31",
-          "eps_diluted": 4.22,
-          "eps_basic": 4.22,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": 1259000000.0,
-          "revenue": 32381000000.0
+          "revenue": 34106000000.0
         },
         {
           "period": "2026-06-30",
-          "eps_diluted": 12.62,
-          "eps_basic": 12.62,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": 3710000000.0,
-          "revenue": 44476000000.0
+          "revenue": 46136000000.0
         },
         {
           "period": "2026-09-30",
-          "eps_diluted": 23.89,
-          "eps_basic": 23.9,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": 6809000000.0,
-          "revenue": 46098000000.0
+          "revenue": 47756000000.0
         }
       ],
       "eps_annual": [
         {
-          "period": "2021-12-31",
+          "period": "2022-12-31",
           "eps_diluted": null,
           "eps_basic": null,
-          "net_income": null,
-          "revenue": null
-        },
-        {
-          "period": "2022-12-31",
-          "eps_diluted": 29.04,
-          "eps_basic": 29.05,
           "net_income": 11485000000.0,
-          "revenue": 176383000000.0
+          "revenue": 181577000000.0
         },
         {
           "period": "2023-12-31",
-          "eps_diluted": 24.92,
-          "eps_basic": 24.93,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": 8808000000.0,
-          "revenue": 144766000000.0
+          "revenue": 150531000000.0
         },
         {
           "period": "2024-12-31",
-          "eps_diluted": 8.58,
-          "eps_basic": 8.58,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": 2762000000.0,
-          "revenue": 129881000000.0
+          "revenue": 135788000000.0
         },
         {
           "period": "2025-12-31",
-          "eps_diluted": 7.57,
-          "eps_basic": 7.57,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": 2341000000.0,
-          "revenue": 122687000000.0
+          "revenue": 129435000000.0
         }
       ]
     },
@@ -3482,7 +3372,7 @@
           "DINO",
           "SUN",
           "PBF",
-          "CVI"
+          "DK"
         ]
       },
       "comparison": {
@@ -3497,18 +3387,18 @@
             "exchange": "NYQ",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 356.86,
-            "change_pct": 0.039242,
-            "market_cap": 99522691072.0,
-            "market_cap_usd": 99522691072.0,
-            "enterprise_value": 103793688576.0,
-            "pe": 8.115988,
-            "forward_pe": 6.9668055,
-            "pb": 3.5577133,
-            "ps": 0.67920136,
-            "peg": 1.2046,
-            "ev_ebitda": 5.003,
-            "ev_revenue": 0.708,
+            "price": 379.19,
+            "change_pct": 1.0795937,
+            "market_cap": 105750183936.0,
+            "market_cap_usd": 105750183936.0,
+            "enterprise_value": 108891693056.0,
+            "pe": 8.617539,
+            "forward_pe": 8.571622,
+            "pb": 3.771559,
+            "ps": 0.7200265,
+            "peg": 0.59,
+            "ev_ebitda": 5.248,
+            "ev_revenue": 0.743,
             "roe": 0.46872002,
             "roa": 0.17681,
             "gross_margin": 0.19519,
@@ -3519,8 +3409,8 @@
             "debt_to_equity": 35.391,
             "current_ratio": 1.724,
             "quick_ratio": 1.129,
-            "dividend_yield_pct": 1.35,
-            "beta": 0.552
+            "dividend_yield_pct": 1.28,
+            "beta": 0.608
           },
           {
             "symbol": "MPC",
@@ -3531,18 +3421,18 @@
             "exchange": "NYQ",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 375.78,
-            "change_pct": -0.781537,
-            "market_cap": 102318235648.0,
-            "market_cap_usd": 102318235648.0,
-            "enterprise_value": 129806237696.0,
-            "pe": 7.503594,
-            "forward_pe": 6.55155,
-            "pb": 4.4525805,
-            "ps": 0.58334565,
-            "peg": 0.8467,
-            "ev_ebitda": 5.466,
-            "ev_revenue": 0.74,
+            "price": 379.49,
+            "change_pct": 0.8933043,
+            "market_cap": 103328399360.0,
+            "market_cap_usd": 103328399360.0,
+            "enterprise_value": 129901535232.0,
+            "pe": 7.5212007,
+            "forward_pe": 7.3534174,
+            "pb": 4.497784,
+            "ps": 0.58926785,
+            "peg": 0.06,
+            "ev_ebitda": 5.47,
+            "ev_revenue": 0.741,
             "roe": 0.6046,
             "roa": 0.13753,
             "gross_margin": 0.16202,
@@ -3554,7 +3444,7 @@
             "current_ratio": 1.446,
             "quick_ratio": 1.068,
             "dividend_yield_pct": 1.17,
-            "beta": 0.509
+            "beta": 0.571
           },
           {
             "symbol": "PSX",
@@ -3565,18 +3455,18 @@
             "exchange": "NYQ",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 251.23,
-            "change_pct": -0.617112,
-            "market_cap": 97997873152.0,
-            "market_cap_usd": 97997873152.0,
-            "enterprise_value": 111851880448.0,
-            "pe": 8.106809,
-            "forward_pe": 8.073001,
-            "pb": 2.854497,
-            "ps": 0.5826548,
-            "peg": 0.6152,
-            "ev_ebitda": 7.273,
-            "ev_revenue": 0.665,
+            "price": 260.475,
+            "change_pct": 0.12877353,
+            "market_cap": 101604098048.0,
+            "market_cap_usd": 101604098048.0,
+            "enterprise_value": 115327426560.0,
+            "pe": 8.352149,
+            "forward_pe": 9.18205,
+            "pb": 2.9589148,
+            "ps": 0.6039683,
+            "peg": 0.35,
+            "ev_ebitda": 7.499,
+            "ev_revenue": 0.686,
             "roe": 0.39835998,
             "roa": 0.10637,
             "gross_margin": 0.15079,
@@ -3587,7 +3477,7 @@
             "debt_to_equity": 52.193,
             "current_ratio": 1.344,
             "quick_ratio": 0.918,
-            "dividend_yield_pct": 2.12,
+            "dividend_yield_pct": 2.05,
             "beta": 0.717
           },
           {
@@ -3599,30 +3489,30 @@
             "exchange": "NYQ",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 91.39,
-            "change_pct": 0.0437886,
-            "market_cap": 15469691904.0,
-            "market_cap_usd": 15469691904.0,
-            "enterprise_value": 15753610240.0,
-            "pe": 4.658002,
-            "forward_pe": 5.215669,
-            "pb": 1.3476567,
-            "ps": 0.44409746,
-            "peg": 0.6643,
-            "ev_ebitda": 2.937,
-            "ev_revenue": 0.452,
+            "price": 89.915,
+            "change_pct": 0.40759113,
+            "market_cap": 15220017152.0,
+            "market_cap_usd": 15220017152.0,
+            "enterprise_value": 15438287872.0,
+            "pe": 4.5828233,
+            "forward_pe": 6.0475154,
+            "pb": 1.3259062,
+            "ps": 0.4369299,
+            "peg": 0.1,
+            "ev_ebitda": 2.85,
+            "ev_revenue": 0.443,
             "roe": 0.33206,
-            "roa": 0.15766,
+            "roa": 0.15944,
             "gross_margin": 0.18014,
-            "operating_margin": 0.13745,
+            "operating_margin": 0.139,
             "profit_margin": 0.10125,
             "revenue_growth": 0.497,
             "earnings_growth": 4.306,
             "debt_to_equity": 28.522,
             "current_ratio": 2.266,
             "quick_ratio": 1.378,
-            "dividend_yield_pct": 2.3,
-            "beta": 0.714
+            "dividend_yield_pct": 2.35,
+            "beta": 0.79
           },
           {
             "symbol": "SUN",
@@ -3633,18 +3523,18 @@
             "exchange": "TEX",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 64.78,
-            "change_pct": -1.4603,
-            "market_cap": 12205454336.0,
-            "market_cap_usd": 12205454336.0,
-            "enterprise_value": 24308170752.0,
-            "pe": 10.887395,
-            "forward_pe": 12.370717,
-            "pb": 1.260581,
-            "ps": 0.2366407,
-            "peg": 3.53,
-            "ev_ebitda": 6.921,
-            "ev_revenue": 0.471,
+            "price": 66.695,
+            "change_pct": -0.4255056,
+            "market_cap": 12566267904.0,
+            "market_cap_usd": 12566267904.0,
+            "enterprise_value": 24609343488.0,
+            "pe": 11.209244,
+            "forward_pe": 12.736415,
+            "pb": 1.2978458,
+            "ps": 0.2436362,
+            "peg": 3.6,
+            "ev_ebitda": 7.007,
+            "ev_revenue": 0.477,
             "roe": 0.21675,
             "roa": 0.06276,
             "gross_margin": 0.10929,
@@ -3655,8 +3545,8 @@
             "debt_to_equity": 172.968,
             "current_ratio": 1.285,
             "quick_ratio": 0.837,
-            "dividend_yield_pct": 6.27,
-            "beta": 0.407
+            "dividend_yield_pct": 6.06,
+            "beta": 0.445
           },
           {
             "symbol": "PBF",
@@ -3667,18 +3557,18 @@
             "exchange": "NYQ",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 61.21,
-            "change_pct": 1.52595,
-            "market_cap": 7426311680.0,
-            "market_cap_usd": 7426311680.0,
-            "enterprise_value": 7740811264.0,
-            "pe": 2.6787746,
-            "forward_pe": 3.3686357,
-            "pb": 0.9334208,
-            "ps": 0.19112934,
-            "peg": 1.87,
-            "ev_ebitda": 2.543,
-            "ev_revenue": 0.199,
+            "price": 65.035,
+            "change_pct": 3.738609,
+            "market_cap": 7890380800.0,
+            "market_cap_usd": 7890380800.0,
+            "enterprise_value": 7920372736.0,
+            "pe": 2.8913815,
+            "forward_pe": 4.52128,
+            "pb": 0.9925125,
+            "ps": 0.2032291,
+            "peg": 1.94,
+            "ev_ebitda": 2.602,
+            "ev_revenue": 0.204,
             "roe": 0.40652,
             "roa": 0.11375,
             "gross_margin": 0.09929,
@@ -3689,42 +3579,42 @@
             "debt_to_equity": 33.453,
             "current_ratio": 1.593,
             "quick_ratio": 0.914,
-            "dividend_yield_pct": 2.12,
-            "beta": 0.113
+            "dividend_yield_pct": 2.07,
+            "beta": 0.208
           },
           {
-            "symbol": "CVI",
-            "name": "CVR Energy, Inc.",
+            "symbol": "DK",
+            "name": "Delek US Holdings, Inc.",
             "sector": "Energy",
             "industry": "Oil & Gas Refining & Marketing",
             "country": "United States",
             "exchange": "NYQ",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 31.78,
-            "change_pct": -0.500939,
-            "market_cap": 3529037056.0,
-            "market_cap_usd": 3529037056.0,
-            "enterprise_value": 3886862336.0,
-            "pe": 12.08365,
-            "forward_pe": 3.9622183,
-            "pb": 2.9445012,
-            "ps": 0.35973874,
-            "peg": 0.2,
-            "ev_ebitda": 4.096,
-            "ev_revenue": 0.396,
-            "roe": 0.28982002,
-            "roa": 0.0808,
-            "gross_margin": 0.11366,
-            "operating_margin": 0.057800002,
-            "profit_margin": 0.02701,
-            "revenue_growth": 0.688,
-            "earnings_growth": 0.524,
-            "debt_to_equity": 143.039,
-            "current_ratio": 1.732,
-            "quick_ratio": 1.24,
-            "dividend_yield_pct": 1.25,
-            "beta": 0.811
+            "price": 57.835,
+            "change_pct": 1.340458,
+            "market_cap": 3505619456.0,
+            "market_cap_usd": 3505619456.0,
+            "enterprise_value": 6121949696.0,
+            "pe": 3.054411,
+            "forward_pe": 6.5314517,
+            "pb": 2.6874275,
+            "ps": 0.25849602,
+            "peg": 0.01,
+            "ev_ebitda": 2.718,
+            "ev_revenue": 0.451,
+            "roe": 1.1748201,
+            "roa": 0.14624,
+            "gross_margin": 0.18078,
+            "operating_margin": 0.13426,
+            "profit_margin": 0.08703,
+            "revenue_growth": 0.521,
+            "earnings_growth": 5.229,
+            "debt_to_equity": 218.211,
+            "current_ratio": 1.325,
+            "quick_ratio": 0.883,
+            "dividend_yield_pct": 2.1,
+            "beta": 0.653
           }
         ],
         "missing": []
@@ -6948,7 +6838,7 @@
           },
           {
             "metric_name": "Receivables Change / Revenue",
-            "value": -0.004271,
+            "value": -0.004048,
             "classification": null,
             "risk_level": "low",
             "analysis_type": "quality",
@@ -6976,7 +6866,7 @@
           },
           {
             "metric_name": "Deferred Revenue Change / Revenue",
-            "value": -0.000179,
+            "value": -0.00017,
             "classification": null,
             "risk_level": "low",
             "analysis_type": "quality",
@@ -6990,11 +6880,11 @@
           },
           {
             "metric_name": "Beneish M-Score",
-            "value": -2.909037,
+            "value": -2.903871,
             "classification": null,
             "risk_level": "low",
             "analysis_type": "quality",
-            "interpretation": "Low manipulation risk - M-Score below -2.22; probit probability 0.2%; indices DSRI 1.002, GMI 0.837, AQI 1.054, SGI 0.945, DEPI 0.843, SGAI 1.148, LVGI 0.978, TATA -0.060",
+            "interpretation": "Low manipulation risk - M-Score below -2.22; probit probability 0.2%; indices DSRI 0.993, GMI 0.845, AQI 1.054, SGI 0.953, DEPI 0.843, SGAI 1.138, LVGI 0.978, TATA -0.060",
             "methodology": "Beneish (1999): -4.84 + 0.920 DSRI + 0.528 GMI + 0.404 AQI + 0.892 SGI + 0.115 DEPI - 0.172 SGAI + 4.679 TATA - 0.327 LVGI; TATA = (net income - CFO) / total assets",
             "benchmark_comparison": null,
             "limitations": [
@@ -7021,7 +6911,7 @@
           },
           {
             "metric_name": "Days Sales Outstanding",
-            "value": 28.170752,
+            "value": 26.70209,
             "classification": null,
             "risk_level": "low",
             "analysis_type": "quality",
@@ -7091,7 +6981,7 @@
           },
           {
             "metric_name": "Revenue-Receivables Growth Divergence",
-            "value": 0.001541,
+            "value": -0.007062,
             "classification": null,
             "risk_level": "low",
             "analysis_type": "quality",
@@ -7105,7 +6995,7 @@
           },
           {
             "metric_name": "Operating Expense Ratio Trend",
-            "value": 0.002946,
+            "value": 0.002659,
             "classification": null,
             "risk_level": "low",
             "analysis_type": "quality",
@@ -7192,7 +7082,7 @@
             "cash_flow.dividends_paid"
           ],
           "values_ignored": [],
-          "history_periods": 4,
+          "history_periods": 3,
           "notes_keys": [
             "additional_paid_in_capital",
             "asset_impairment_charge",
@@ -7225,7 +7115,6 @@
             "depreciation_amortization_depletion",
             "diluted_ni_availto_com_stockholders",
             "ebit",
-            "ebitda",
             "effect_of_exchange_rate_changes",
             "employee_benefits",
             "excise_taxes",
@@ -7243,7 +7132,8 @@
             "long_term_debt_issuance",
             "long_term_debt_payments",
             "long_term_equity_investment",
-            "long_term_provisions"
+            "long_term_provisions",
+            "machinery_furniture_equipment"
           ]
         }
       },
@@ -7255,11 +7145,11 @@
         "results": [
           {
             "metric_name": "Overall Financial Health",
-            "value": 75.727017,
+            "value": 73.034972,
             "classification": "distressed",
             "risk_level": "high",
             "analysis_type": "quality",
-            "interpretation": "Overall financial health is distressed with composite score of 75.7 (components scored: efficiency, growth, leverage, liquidity, profitability, quality)",
+            "interpretation": "Overall financial health is distressed with composite score of 73.0 (components scored: efficiency, growth, leverage, liquidity, profitability, quality)",
             "methodology": "Weighted composite of the available component scores (weights re-normalised over the components that could be scored)",
             "benchmark_comparison": null,
             "limitations": null,
@@ -7273,7 +7163,7 @@
             "classification": "asset_heavy",
             "risk_level": "low",
             "analysis_type": "quality",
-            "interpretation": "Business model classified as asset_heavy (assets/revenue 0.47, net PPE/assets 0.49)",
+            "interpretation": "Business model classified as asset_heavy (assets/revenue 0.45, net PPE/assets 0.49)",
             "methodology": "Classification based on asset intensity, growth patterns, and profitability",
             "benchmark_comparison": null,
             "limitations": null,
@@ -7297,11 +7187,11 @@
           },
           {
             "metric_name": "Profitability Score",
-            "value": 60.0,
+            "value": 48.181818,
             "classification": null,
-            "risk_level": "moderate",
+            "risk_level": "high",
             "analysis_type": "quality",
-            "interpretation": "Profitability Score: 60.0/100",
+            "interpretation": "Profitability Score: 48.2/100",
             "methodology": "Mean of metric risk weights in the category (low 100, moderate 70, high 40, very high 20)",
             "benchmark_comparison": null,
             "limitations": null,
@@ -7339,11 +7229,11 @@
           },
           {
             "metric_name": "Growth Score",
-            "value": 34.359388,
+            "value": 34.932921,
             "classification": null,
             "risk_level": "high",
             "analysis_type": "quality",
-            "interpretation": "Growth Score: 34.4/100",
+            "interpretation": "Growth Score: 34.9/100",
             "methodology": "Mean of scaled revenue, net income and asset growth vs prior period",
             "benchmark_comparison": null,
             "limitations": null,
@@ -7353,11 +7243,11 @@
           },
           {
             "metric_name": "Quality Score",
-            "value": 80.588235,
+            "value": 82.352941,
             "classification": null,
             "risk_level": "low",
             "analysis_type": "quality",
-            "interpretation": "Quality Score: 80.6/100",
+            "interpretation": "Quality Score: 82.4/100",
             "methodology": "Mean of metric risk weights in the category (low 100, moderate 70, high 40, very high 20)",
             "benchmark_comparison": null,
             "limitations": null,
@@ -7388,12 +7278,12 @@
             "classification": null,
             "risk_level": "high",
             "analysis_type": "quality",
-            "interpretation": "Weak profitability performance requiring operational improvement (Gross Profit Margin, Operating Profit Margin, Net Profit Margin, EBITDA Margin); Financial reporting quality concerns requiring investigation (Revenue Growth Rate, Non-Recurring Items Impact, Earnings Volatility, Net Cash Change Reconciliation); High financial leverage creating elevated financial risk (Cash Coverage Ratio)",
+            "interpretation": "Weak profitability performance requiring operational improvement (Gross Profit Margin, Operating Profit Margin, Net Profit Margin, EBITDA Margin); Financial reporting quality concerns requiring investigation (Non-Recurring Items Impact, Earnings Volatility, Net Cash Change Reconciliation); High financial leverage creating elevated financial risk (Cash Coverage Ratio)",
             "methodology": null,
             "benchmark_comparison": null,
             "limitations": [
               "Weak profitability performance requiring operational improvement (Gross Profit Margin, Operating Profit Margin, Net Profit Margin, EBITDA Margin)",
-              "Financial reporting quality concerns requiring investigation (Revenue Growth Rate, Non-Recurring Items Impact, Earnings Volatility, Net Cash Change Reconciliation)",
+              "Financial reporting quality concerns requiring investigation (Non-Recurring Items Impact, Earnings Volatility, Net Cash Change Reconciliation)",
               "High financial leverage creating elevated financial risk (Cash Coverage Ratio)"
             ],
             "recommendations": null,
@@ -7453,7 +7343,7 @@
           },
           {
             "metric_name": "Statement Integration - Asset Efficiency",
-            "value": 2.077135,
+            "value": 2.191381,
             "classification": null,
             "risk_level": "low",
             "analysis_type": "activity",
@@ -7482,15 +7372,15 @@
           {
             "metric_name": "Business Lifecycle Stage",
             "value": null,
-            "classification": "Transition Stage",
+            "classification": "Mature Stage",
             "risk_level": "low",
             "analysis_type": "quality",
-            "interpretation": "Company appears to be in Transition Stage",
+            "interpretation": "Company appears to be in Mature Stage",
             "methodology": "Analysis of revenue growth and profitability trends over time",
             "benchmark_comparison": null,
             "limitations": null,
             "recommendations": [
-              "Declining revenue suggests maturity or decline phase",
+              "Stable revenue indicates mature stage",
               "Consistent profitability indicates mature business model"
             ],
             "trend": null,
@@ -7498,11 +7388,11 @@
           },
           {
             "metric_name": "Overall Risk Assessment",
-            "value": 0.241379,
+            "value": 0.240741,
             "classification": null,
             "risk_level": "moderate",
             "analysis_type": "quality",
-            "interpretation": "Moderate Risk - 24.1% of 58 assessed metrics show elevated risk",
+            "interpretation": "Moderate Risk - 24.1% of 54 assessed metrics show elevated risk",
             "methodology": "Proportion of assessed metrics at high or very high risk",
             "benchmark_comparison": null,
             "limitations": null,
@@ -7540,7 +7430,7 @@
           },
           {
             "metric_name": "Competitive Position Indicator",
-            "value": 0.043762,
+            "value": 0.04148,
             "classification": null,
             "risk_level": "high",
             "analysis_type": "profitability",
@@ -7569,7 +7459,7 @@
             "cash_flow.dividends_paid"
           ],
           "values_ignored": [],
-          "history_periods": 4,
+          "history_periods": 3,
           "notes_keys": [
             "additional_paid_in_capital",
             "asset_impairment_charge",
@@ -7602,7 +7492,6 @@
             "depreciation_amortization_depletion",
             "diluted_ni_availto_com_stockholders",
             "ebit",
-            "ebitda",
             "effect_of_exchange_rate_changes",
             "employee_benefits",
             "excise_taxes",
@@ -7620,7 +7509,8 @@
             "long_term_debt_issuance",
             "long_term_debt_payments",
             "long_term_equity_investment",
-            "long_term_provisions"
+            "long_term_provisions",
+            "machinery_furniture_equipment"
           ]
         }
       }
@@ -7632,167 +7522,167 @@
     },
     "news": [
       {
-        "title": "Valero Energy Gains 101.5% in a Year: Should You Buy the Strength?",
-        "url": "https://finance.yahoo.com/energy/articles/valero-energy-gains-101-5-161400920.html",
-        "published": "2026-12-03T16:14:00Z",
-        "source": "Zacks",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Bet on Winning DuPont Analysis & Pick 5 Top Stocks",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/bet-winning-dupont-analysis-pick-140100899.html",
-        "published": "2026-12-03T14:01:00Z",
-        "source": "Zacks",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Investors Heavily Search Valero Energy Corporation (VLO): Here is What You Need to Know",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/investors-heavily-search-valero-energy-130003856.html",
-        "published": "2026-12-03T13:00:03Z",
-        "source": "Zacks",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "U.S. Refineries Ran at 97.8% of Capacity in the Last Week of November",
-        "url": "https://finance.yahoo.com/energy/articles/u-refineries-ran-97-8-124500564.html",
-        "published": "2026-12-03T12:45:00Z",
-        "source": "CNW Group",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Valero (VLO) Stock Trades Near Fair Value Following Its 5 Year Run",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/valero-vlo-stock-trades-near-043500838.html",
-        "published": "2026-12-03T04:35:00Z",
+        "title": "Valero Energy (VLO) Leans On Complex Refineries, Is It Still Undervalued?",
+        "url": "https://finance.yahoo.com/energy/articles/valero-energy-vlo-leans-complex-021042762.html",
+        "published": "2026-12-30T02:10:42Z",
         "source": "Simply Wall St.",
         "provider": "fincept_yfinance",
         "summary": ""
       },
       {
-        "title": "Are Earnings Upgrades Altering The Investment Case For Valero Energy Stock (VLO)?",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/earnings-upgrades-altering-investment-case-221300931.html",
-        "published": "2026-12-02T22:13:00Z",
+        "title": "Valero (VLO) Stock May Be A Bargain Despite $100 Billion Milestone",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/valero-vlo-stock-may-bargain-001203134.html",
+        "published": "2026-12-30T00:12:03Z",
         "source": "Simply Wall St.",
         "provider": "fincept_yfinance",
         "summary": ""
       },
       {
-        "title": "Equinor Exercises Additional Well Option for Deepsea Atlantic Rig",
-        "url": "https://finance.yahoo.com/energy/articles/equinor-exercises-additional-well-option-153400467.html",
-        "published": "2026-12-02T15:34:00Z",
-        "source": "Zacks",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Goldman Sachs Adjusts Valero Energy Price Target to $384 From $496",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/goldman-sachs-adjusts-valero-energy-125334009.html",
-        "published": "2026-12-02T12:53:34Z",
-        "source": "MT Newswires",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Jet Fuel Supply-Demand Imbalance: 3 Refining Stocks to Keep an Eye On",
-        "url": "https://finance.yahoo.com/energy/articles/jet-fuel-supply-demand-imbalance-122100341.html",
-        "published": "2026-12-02T12:21:00Z",
-        "source": "Zacks",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Ken Fisher and 8 Other Big Funds Bought Marathon Petroleum Last Quarter, While 5 Sold. Who’s Right?",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/ken-fisher-8-other-big-100347543.html",
-        "published": "2026-12-02T10:03:47Z",
-        "source": "TIKR",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Delek US (DK) vs. PBF and VLO: Can Diesel Strength and Permian Access Drive a Refining Upside?",
-        "url": "https://finance.yahoo.com/energy/articles/delek-us-dk-vs-pbf-094041240.html",
-        "published": "2026-12-02T09:40:41Z",
-        "source": "Insider Monkey",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Valero Energy and HF Sinclair Stocks Look Like Bargains After 25% Pullbacks",
-        "url": "https://finance.yahoo.com/m/78befebc-6e8a-37d7-b69c-76323239ff63/valero-energy-and-hf-sinclair.html",
-        "published": "2026-12-01T17:57:00Z",
-        "source": "Barrons.com",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "3 Reasons Growth Investors Will Love Valero Energy (VLO)",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/3-reasons-growth-investors-love-164501900.html",
-        "published": "2026-12-01T16:45:01Z",
-        "source": "Zacks",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Valero Energy (VLO) Upgraded to Buy: Here's What You Should Know",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/valero-energy-vlo-upgraded-buy-160004425.html",
-        "published": "2026-12-01T16:00:04Z",
-        "source": "Zacks",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Valero Energy Corporation to Announce Fourth Quarter and Full Year 2026 Earnings Results on January 28, 2027",
-        "url": "https://finance.yahoo.com/energy/articles/valero-energy-corporation-announce-fourth-155700576.html",
-        "published": "2026-12-01T15:57:00Z",
-        "source": "Business Wire",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "3 High-Yield Energy Stocks With the Cash Flow to Keep Raising Dividends",
-        "url": "https://finance.yahoo.com/energy/articles/3-high-yield-energy-stocks-161717547.html",
-        "published": "2026-11-30T16:17:17Z",
+        "title": "Elliott Wanted to Break Up Phillips 66. The Stock Has More Than Doubled Since",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/elliott-wanted-break-phillips-66-164227608.html",
+        "published": "2026-12-29T16:42:27Z",
         "source": "24/7 Wall St.",
         "provider": "fincept_yfinance",
         "summary": ""
       },
       {
-        "title": "5 Oil Stocks to Watch as OPEC+ Leaves 2027 Wide Open",
-        "url": "https://finance.yahoo.com/energy/articles/5-oil-stocks-watch-opec-160000612.html",
-        "published": "2026-11-30T16:00:00Z",
-        "source": "Oilprice.com",
+        "title": "Can Valero's Feedstock Flexibility Drive Stronger Profitability?",
+        "url": "https://finance.yahoo.com/energy/articles/valeros-feedstock-flexibility-drive-stronger-160400406.html",
+        "published": "2026-12-29T16:04:00Z",
+        "source": "Zacks",
         "provider": "fincept_yfinance",
         "summary": ""
       },
       {
-        "title": "Ken Fisher and 9 Other Big Funds Bought Phillips 66 Last Quarter, While 7 Sold. Who’s Right?",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/ken-fisher-9-other-big-143507103.html",
-        "published": "2026-11-30T14:35:07Z",
+        "title": "Trump’s Energy Secretary Sees Gas “Well Below $3 a Gallon.” That’s a Squeeze on Exxon and Chevron",
+        "url": "https://finance.yahoo.com/energy/articles/trump-energy-secretary-sees-gas-133724960.html",
+        "published": "2026-12-29T13:37:24Z",
         "source": "TIKR",
         "provider": "fincept_yfinance",
         "summary": ""
       },
       {
-        "title": "3 Refining Stocks Retail Investors Are Watching As Lower Oil Reshapes Margins",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/3-refining-stocks-retail-investors-051119777.html",
-        "published": "2026-11-30T05:11:19Z",
+        "title": "Chevron Owners Are Watching The Wrong Price",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/chevron-owners-watching-wrong-price-132524607.html",
+        "published": "2026-12-29T13:25:24Z",
+        "source": "Trefis",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Is ExxonMobil Stock A Good Long-Term Investment?",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/exxonmobil-stock-good-long-term-151004690.html",
+        "published": "2026-12-28T15:10:04Z",
+        "source": "Trefis",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "A $129 Billion Hedge Fund Has $4.9 Billion, 31% of Its Stock Portfolio, in Phillips 66",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/129-billion-hedge-fund-4-081103428.html",
+        "published": "2026-12-27T08:11:03Z",
+        "source": "TIKR",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "How Reinvesting Valero Energy (VLO) Dividends Increased Quarterly Income by 16% Without a Dividend Hike",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/reinvesting-valero-energy-vlo-dividends-233930687.html",
+        "published": "2026-12-23T23:39:30Z",
+        "source": "Insider Monkey",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "How Investors Are Reacting To Valero Energy (VLO) EV Driven Fuel Demand Pressure",
+        "url": "https://finance.yahoo.com/energy/articles/investors-reacting-valero-energy-vlo-231424145.html",
+        "published": "2026-12-23T23:14:24Z",
         "source": "Simply Wall St.",
         "provider": "fincept_yfinance",
         "summary": ""
       },
       {
-        "title": "Crude Is Sliding But Diesel Isn’t—What That Means for Valero and Marathon",
-        "url": "https://finance.yahoo.com/energy/articles/crude-sliding-diesel-isn-t-160500544.html",
-        "published": "2026-11-27T16:05:00Z",
-        "source": "MarketBeat",
+        "title": "EVs and Plug-In Hybrids Now Displace “About 1.5 Million Barrels a Day,” per Javier Blas. That’s a Problem for Exxon",
+        "url": "https://finance.yahoo.com/energy/articles/evs-plug-hybrids-now-displace-134222029.html",
+        "published": "2026-12-23T13:42:22Z",
+        "source": "TIKR",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Even If We Exclude Its Dividends, Valero Energy (VLO) Still Beats Nvidia’s 5-Year Total Return",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/even-exclude-dividends-valero-energy-001309169.html",
+        "published": "2026-12-23T00:13:09Z",
+        "source": "Insider Monkey",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Why the Market Dipped But Valero Energy (VLO) Gained Today",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/why-market-dipped-valero-energy-220007094.html",
+        "published": "2026-12-22T22:00:07Z",
+        "source": "Zacks",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Valero Stock Just Topped a $100 Billion Market Cap in Its Best Year Since 2005. Time to Take Profits?",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/valero-stock-just-topped-100-203224776.html",
+        "published": "2026-12-22T20:32:24Z",
+        "source": "24/7 Wall St.",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Where Does Your Gas Money Go?",
+        "url": "https://finance.yahoo.com/energy/articles/where-does-gas-money-152016333.html",
+        "published": "2026-12-22T15:20:16Z",
+        "source": "Trefis",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Tight Product Markets & Crude Discounts Support DINO's Prospects",
+        "url": "https://finance.yahoo.com/energy/articles/tight-product-markets-crude-discounts-143500693.html",
+        "published": "2026-12-22T14:35:00Z",
+        "source": "Zacks",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Mizuho Just Upgraded ExxonMobil. Here’s What Changed",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/mizuho-just-upgraded-exxonmobil-changed-073921443.html",
+        "published": "2026-12-19T07:39:21Z",
+        "source": "TIKR",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Valero Energy Shares Rise After Mizuho Securities Upgrade",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/valero-energy-shares-rise-mizuho-195716097.html",
+        "published": "2026-12-18T19:57:16Z",
+        "source": "MT Newswires",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Mizuho outlines its preferred oil and gas stocks for 2027",
+        "url": "https://finance.yahoo.com/energy/articles/mizuho-outlines-preferred-oil-gas-160007728.html",
+        "published": "2026-12-18T16:00:07Z",
+        "source": "Investing.com",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Can Phillips 66's Diversified Business Ease Refining Pressures?",
+        "url": "https://finance.yahoo.com/energy/articles/phillips-66s-diversified-business-ease-142600072.html",
+        "published": "2026-12-18T14:26:00Z",
+        "source": "Zacks",
         "provider": "fincept_yfinance",
         "summary": ""
       }
     ],
     "errors": {}
   },
-  "fincept_updated_at": "2026-12-04T05:13:54Z"
+  "fincept_updated_at": "2026-12-31T20:21:12Z"
 }

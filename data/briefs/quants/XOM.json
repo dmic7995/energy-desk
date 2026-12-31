@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "XOM — Volatility Clustering",
-        "summary": "Volatility clustering (XOM, as of 2026-12-29): regime `high_vol_cluster` (20d ann. vol 28.66%, 86.2th pct; 63d ann. vol 27.56%, 85.2th pct; EWMA vol 27.43%). Autocorrelation check (XOM): raw lag-1 -0.0343 vs. |r| lag-1 0.2463, lag-5 0.2047, lag-10 0.1724 (r^2 lag-1 0.3187, clustering spread 0.2806; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (XOM, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 28.75%, 86.3th pct; 63d ann. vol 27.54%, 85.1th pct; EWMA vol 26.01%). Autocorrelation check (XOM): raw lag-1 -0.0344 vs. |r| lag-1 0.2463, lag-5 0.2047, lag-10 0.1723 (r^2 lag-1 0.3187, clustering spread 0.2806; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "XOM — Regime Momentum",
-        "summary": "Regime momentum (XOM, as of 2026-12-29): `volatile_trend` (63d +1.56%, 20d +0.83%, 126d +20.63%; 20d vol 28.66%, 86th pct). Rebound vs. trend context (XOM): last 5 sessions +4.45% (elevated vol rebound/whipsaw watch, history 16357d/141d target)."
+        "summary": "Regime momentum (XOM, as of 2026-12-31): `volatile_trend` (63d +0.04%, 20d -0.12%, 126d +20.32%; 20d vol 28.75%, 86th pct). Rebound vs. trend context (XOM): last 5 sessions +2.31% (elevated vol rebound/whipsaw watch, history 16359d/141d target)."
       },
       {
         "title": "XOM — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +16.70% / ID +3.37%",
-        "metric_secondary": "Tot +20.63%",
-        "summary": "XOM [Energy / Tabula] (126d to 2026-12-29): overnight +16.70% vs. intraday +3.37% (total +20.63%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +17.08% / ID +2.77%",
+        "metric_secondary": "Tot +20.32%",
+        "summary": "XOM [Energy / Tabula] (126d to 2026-12-31): overnight +17.08% vs. intraday +2.77% (total +20.32%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (XOM, as of 2026-12-29): regime `high_vol_cluster` (20d ann. vol 28.66%, 86.2th pct; 63d ann. vol 27.56%, 85.2th pct; EWMA vol 27.43%). Autocorrelation check (XOM): raw lag-1 -0.0343 vs. |r| lag-1 0.2463, lag-5 0.2047, lag-10 0.1724 (r^2 lag-1 0.3187, clustering spread 0.2806; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (XOM, as of 2026-12-29): `volatile_trend` (63d +1.56%, 20d +0.83%, 126d +20.63%; 20d vol 28.66%, 86th pct). Rebound vs. trend context (XOM): last 5 sessions +4.45% (elevated vol rebound/whipsaw watch, history 16357d/141d target).",
-      "XOM [Energy / Tabula] (126d to 2026-12-29): overnight +16.70% vs. intraday +3.37% (total +20.63%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (XOM, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 28.75%, 86.3th pct; 63d ann. vol 27.54%, 85.1th pct; EWMA vol 26.01%). Autocorrelation check (XOM): raw lag-1 -0.0344 vs. |r| lag-1 0.2463, lag-5 0.2047, lag-10 0.1723 (r^2 lag-1 0.3187, clustering spread 0.2806; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (XOM, as of 2026-12-31): `volatile_trend` (63d +0.04%, 20d -0.12%, 126d +20.32%; 20d vol 28.75%, 86th pct). Rebound vs. trend context (XOM): last 5 sessions +2.31% (elevated vol rebound/whipsaw watch, history 16359d/141d target).",
+      "XOM [Energy / Tabula] (126d to 2026-12-31): overnight +17.08% vs. intraday +2.77% (total +20.32%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "XOM",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 16357,
+      "as_of": "2026-12-31",
+      "bars_count": 16359,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "high_vol_cluster",
       "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 28.66,
-      "med_annualized_vol_pct": 27.56,
-      "ewma_annualized_vol_pct": 27.43,
-      "vol_percentile": 86.15,
-      "med_vol_percentile": 85.17,
-      "autocorr_raw_lag1": -0.0343,
+      "annualized_vol_pct": 28.75,
+      "med_annualized_vol_pct": 27.54,
+      "ewma_annualized_vol_pct": 26.01,
+      "vol_percentile": 86.31,
+      "med_vol_percentile": 85.13,
+      "autocorr_raw_lag1": -0.0344,
       "autocorr_abs_lag1": 0.2463,
       "autocorr_abs_lag5": 0.2047,
-      "autocorr_abs_lag10": 0.1724,
+      "autocorr_abs_lag10": 0.1723,
       "autocorr_sq_lag1": 0.3187,
       "autocorr_sq_lag5": 0.1786,
       "abs_minus_raw_lag1": 0.2806,
       "brief_bullets": [
-        "Volatility clustering (XOM, as of 2026-12-29): regime `high_vol_cluster` (20d ann. vol 28.66%, 86.2th pct; 63d ann. vol 27.56%, 85.2th pct; EWMA vol 27.43%).",
-        "Autocorrelation check (XOM): raw lag-1 -0.0343 vs. |r| lag-1 0.2463, lag-5 0.2047, lag-10 0.1724 (r^2 lag-1 0.3187, clustering spread 0.2806; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (XOM, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 28.75%, 86.3th pct; 63d ann. vol 27.54%, 85.1th pct; EWMA vol 26.01%).",
+        "Autocorrelation check (XOM): raw lag-1 -0.0344 vs. |r| lag-1 0.2463, lag-5 0.2047, lag-10 0.1723 (r^2 lag-1 0.3187, clustering spread 0.2806; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "Volatility clustering (XOM, as of 2026-12-29): regime `high_vol_cluster` (20d ann. vol 28.66%, 86.2th pct; 63d ann. vol 27.56%, 85.2th pct; EWMA vol 27.43%). Autocorrelation check (XOM): raw lag-1 -0.0343 vs. |r| lag-1 0.2463, lag-5 0.2047, lag-10 0.1724 (r^2 lag-1 0.3187, clustering spread 0.2806; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (XOM, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 28.75%, 86.3th pct; 63d ann. vol 27.54%, 85.1th pct; EWMA vol 26.01%). Autocorrelation check (XOM): raw lag-1 -0.0344 vs. |r| lag-1 0.2463, lag-5 0.2047, lag-10 0.1723 (r^2 lag-1 0.3187, clustering spread 0.2806; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "XOM",
       "subsector": "energy",
       "pair_symbol": "EOG",
-      "normalized_distance": 0.0599,
+      "normalized_distance": 0.0583,
       "overlap_obs": 252,
-      "adf_t_stat": -2.265,
+      "adf_t_stat": -2.344,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "XOM / EOG (energy): failed Engle-Granger cointegration (t=-2.26); half-life omitted."
+      "brief_summary": "XOM / EOG (energy): failed Engle-Granger cointegration (t=-2.34); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "XOM",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 16357,
+      "as_of": "2026-12-31",
+      "bars_count": 16359,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": 1.56,
-      "momentum_20d_pct": 0.83,
-      "momentum_126d_pct": 20.63,
-      "recent_5d_pct": 4.45,
-      "ann_vol_pct": 28.66,
-      "vol_percentile": 86.2,
+      "momentum_pct": 0.04,
+      "momentum_20d_pct": -0.12,
+      "momentum_126d_pct": 20.32,
+      "recent_5d_pct": 2.31,
+      "ann_vol_pct": 28.75,
+      "vol_percentile": 86.3,
       "regime": "volatile_trend",
       "brief_bullets": [
-        "Regime momentum (XOM, as of 2026-12-29): `volatile_trend` (63d +1.56%, 20d +0.83%, 126d +20.63%; 20d vol 28.66%, 86th pct).",
-        "Rebound vs. trend context (XOM): last 5 sessions +4.45% (elevated vol rebound/whipsaw watch, history 16357d/141d target)."
+        "Regime momentum (XOM, as of 2026-12-31): `volatile_trend` (63d +0.04%, 20d -0.12%, 126d +20.32%; 20d vol 28.75%, 86th pct).",
+        "Rebound vs. trend context (XOM): last 5 sessions +2.31% (elevated vol rebound/whipsaw watch, history 16359d/141d target)."
       ],
-      "brief_summary": "Regime momentum (XOM, as of 2026-12-29): `volatile_trend` (63d +1.56%, 20d +0.83%, 126d +20.63%; 20d vol 28.66%, 86th pct). Rebound vs. trend context (XOM): last 5 sessions +4.45% (elevated vol rebound/whipsaw watch, history 16357d/141d target)."
+      "brief_summary": "Regime momentum (XOM, as of 2026-12-31): `volatile_trend` (63d +0.04%, 20d -0.12%, 126d +20.32%; 20d vol 28.75%, 86th pct). Rebound vs. trend context (XOM): last 5 sessions +2.31% (elevated vol rebound/whipsaw watch, history 16359d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,40 +129,40 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "sessions": 126,
-      "cum_overnight_pct": 16.7,
-      "cum_intraday_pct": 3.37,
-      "cum_close_to_close_pct": 20.63,
-      "overnight_ann_vol_pct": 18.28,
-      "intraday_ann_vol_pct": 18.71,
+      "cum_overnight_pct": 17.08,
+      "cum_intraday_pct": 2.77,
+      "cum_close_to_close_pct": 20.32,
+      "overnight_ann_vol_pct": 18.32,
+      "intraday_ann_vol_pct": 18.73,
       "dominant_session": "overnight_close_to_open",
-      "brief_summary": "XOM [Energy / Tabula] (126d to 2026-12-29): overnight +16.70% vs. intraday +3.37% (total +20.63%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "XOM [Energy / Tabula] (126d to 2026-12-31): overnight +17.08% vs. intraday +2.77% (total +20.32%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "XOM — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +16.70% / ID +3.37%",
-        "metric_secondary": "Tot +20.63%",
-        "summary": "XOM [Energy / Tabula] (126d to 2026-12-29): overnight +16.70% vs. intraday +3.37% (total +20.63%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +17.08% / ID +2.77%",
+        "metric_secondary": "Tot +20.32%",
+        "summary": "XOM [Energy / Tabula] (126d to 2026-12-31): overnight +17.08% vs. intraday +2.77% (total +20.32%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "XOM",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 9083,
+          "signals": 9084,
           "mean_fwd_return_pct": 0.01,
           "win_rate_pct": 48.1
         },
         {
           "horizon_days": 5,
-          "signals": 9079,
-          "mean_fwd_return_pct": 0.065,
+          "signals": 9081,
+          "mean_fwd_return_pct": 0.066,
           "win_rate_pct": 50.6
         },
         {
@@ -173,7 +173,7 @@
         },
         {
           "horizon_days": 60,
-          "signals": 9057,
+          "signals": 9059,
           "mean_fwd_return_pct": 1.817,
           "win_rate_pct": 57.8
         }
@@ -186,40 +186,40 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "XOM",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "real_ohlc_bars": 16356,
+      "as_of": "2026-12-31",
+      "real_ohlc_bars": 16358,
       "excluded_close_only_bars": 1,
-      "observations": 16335,
-      "position_switches": 1763,
-      "gross_return_pct": 15.11,
+      "observations": 16337,
+      "position_switches": 1764,
+      "gross_return_pct": 14.39,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": 15.11,
+          "net_return_pct": 14.39,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": -80.27,
-          "drag_pct_pts": -95.38
+          "net_return_pct": -80.41,
+          "drag_pct_pts": -94.8
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": -98.6,
-          "drag_pct_pts": -113.72
+          "net_return_pct": -98.62,
+          "drag_pct_pts": -113.0
         },
         {
           "cost_bps": 50.0,
           "net_return_pct": -99.98,
-          "drag_pct_pts": -115.1
+          "drag_pct_pts": -114.37
         },
         {
           "cost_bps": 100.0,
           "net_return_pct": -100.0,
-          "drag_pct_pts": -115.11
+          "drag_pct_pts": -114.39
         }
       ],
-      "brief_summary": "XOM (real OHLC n=16356, excl=1): gross +15.11%, 1763 switches."
+      "brief_summary": "XOM (real OHLC n=16358, excl=1): gross +14.39%, 1764 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -431,22 +431,22 @@
         {
           "month": "2026-11",
           "date": "2026-11-30",
-          "n": 6,
-          "ic": 0.4286
+          "n": 60,
+          "ic": 0.0128
         }
       ],
-      "mean_ic": 0.0452,
-      "std_ic": 0.1487,
-      "icir": 0.304,
+      "mean_ic": 0.0279,
+      "std_ic": 0.1244,
+      "icir": 0.224,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0279, std 0.1244, ICIR +0.22."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "XOM",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 1.97,
       "avg_lower_barrier_pct": 1.97,
       "max_holding_days": 10,
-      "events_labeled": 16336,
+      "events_labeled": 16338,
       "counts": {
         "upper_hit": 7814,
         "lower_hit": 6727,
-        "vertical_expiry": 1795
+        "vertical_expiry": 1797
       },
       "upper_hit_pct": 47.8,
       "lower_hit_pct": 41.2,
-      "brief_summary": "XOM (vol-scaled avg +1.97%/-1.97%, 10d): upper 47.8%, lower 41.2%, expiry 1795."
+      "brief_summary": "XOM (vol-scaled avg +1.97%/-1.97%, 10d): upper 47.8%, lower 41.2%, expiry 1797."
     }
   }
 }

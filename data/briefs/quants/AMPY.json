@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "AMPY — Volatility Clustering",
-        "summary": "Volatility clustering (AMPY, as of 2026-12-29): regime `normal_vol` (20d ann. vol 49.10%, 37.3th pct; 63d ann. vol 61.03%, 49.1th pct; EWMA vol 52.24%). Autocorrelation check (AMPY): raw lag-1 0.0128 vs. |r| lag-1 0.1366, lag-5 0.0643, lag-10 0.0956 (r^2 lag-1 0.0029, clustering spread 0.1238; vol term structure: normal_or_flat)."
+        "summary": "Volatility clustering (AMPY, as of 2026-12-31): regime `normal_vol` (20d ann. vol 42.29%, 26.7th pct; 63d ann. vol 60.44%, 48.0th pct; EWMA vol 49.53%). Autocorrelation check (AMPY): raw lag-1 0.0128 vs. |r| lag-1 0.1367, lag-5 0.0643, lag-10 0.0957 (r^2 lag-1 0.0029, clustering spread 0.1238; vol term structure: normal_or_flat)."
       },
       {
         "title": "AMPY — Regime Momentum",
-        "summary": "Regime momentum (AMPY, as of 2026-12-29): `negative_or_choppy` (63d -16.63%, 20d -3.35%, 126d -13.07%; 20d vol 49.10%, 37th pct). Rebound vs. trend context (AMPY): last 5 sessions -0.57% (sub-75th pct vol window, history 3694d/141d target)."
+        "summary": "Regime momentum (AMPY, as of 2026-12-31): `negative_or_choppy` (63d -20.23%, 20d +2.46%, 126d -12.65%; 20d vol 42.29%, 27th pct). Rebound vs. trend context (AMPY): last 5 sessions +0.11% (sub-75th pct vol window, history 3696d/141d target)."
       },
       {
         "title": "AMPY — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +51.30% / ID -42.54%",
-        "metric_secondary": "Tot -13.07%",
-        "summary": "AMPY [Energy / Tabula] (126d to 2026-12-29): overnight +51.30% vs. intraday -42.54% (total -13.07%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +51.22% / ID -42.23%",
+        "metric_secondary": "Tot -12.65%",
+        "summary": "AMPY [Energy / Tabula] (126d to 2026-12-31): overnight +51.22% vs. intraday -42.23% (total -12.65%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (AMPY, as of 2026-12-29): regime `normal_vol` (20d ann. vol 49.10%, 37.3th pct; 63d ann. vol 61.03%, 49.1th pct; EWMA vol 52.24%). Autocorrelation check (AMPY): raw lag-1 0.0128 vs. |r| lag-1 0.1366, lag-5 0.0643, lag-10 0.0956 (r^2 lag-1 0.0029, clustering spread 0.1238; vol term structure: normal_or_flat).",
-      "Regime momentum (AMPY, as of 2026-12-29): `negative_or_choppy` (63d -16.63%, 20d -3.35%, 126d -13.07%; 20d vol 49.10%, 37th pct). Rebound vs. trend context (AMPY): last 5 sessions -0.57% (sub-75th pct vol window, history 3694d/141d target).",
-      "AMPY [Energy / Tabula] (126d to 2026-12-29): overnight +51.30% vs. intraday -42.54% (total -13.07%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (AMPY, as of 2026-12-31): regime `normal_vol` (20d ann. vol 42.29%, 26.7th pct; 63d ann. vol 60.44%, 48.0th pct; EWMA vol 49.53%). Autocorrelation check (AMPY): raw lag-1 0.0128 vs. |r| lag-1 0.1367, lag-5 0.0643, lag-10 0.0957 (r^2 lag-1 0.0029, clustering spread 0.1238; vol term structure: normal_or_flat).",
+      "Regime momentum (AMPY, as of 2026-12-31): `negative_or_choppy` (63d -20.23%, 20d +2.46%, 126d -12.65%; 20d vol 42.29%, 27th pct). Rebound vs. trend context (AMPY): last 5 sessions +0.11% (sub-75th pct vol window, history 3696d/141d target).",
+      "AMPY [Energy / Tabula] (126d to 2026-12-31): overnight +51.22% vs. intraday -42.23% (total -12.65%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "AMPY",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 3694,
+      "as_of": "2026-12-31",
+      "bars_count": 3696,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "normal_or_flat",
-      "annualized_vol_pct": 49.1,
-      "med_annualized_vol_pct": 61.03,
-      "ewma_annualized_vol_pct": 52.24,
-      "vol_percentile": 37.29,
-      "med_vol_percentile": 49.13,
+      "annualized_vol_pct": 42.29,
+      "med_annualized_vol_pct": 60.44,
+      "ewma_annualized_vol_pct": 49.53,
+      "vol_percentile": 26.66,
+      "med_vol_percentile": 47.98,
       "autocorr_raw_lag1": 0.0128,
-      "autocorr_abs_lag1": 0.1366,
+      "autocorr_abs_lag1": 0.1367,
       "autocorr_abs_lag5": 0.0643,
-      "autocorr_abs_lag10": 0.0956,
+      "autocorr_abs_lag10": 0.0957,
       "autocorr_sq_lag1": 0.0029,
       "autocorr_sq_lag5": -0.0002,
       "abs_minus_raw_lag1": 0.1238,
       "brief_bullets": [
-        "Volatility clustering (AMPY, as of 2026-12-29): regime `normal_vol` (20d ann. vol 49.10%, 37.3th pct; 63d ann. vol 61.03%, 49.1th pct; EWMA vol 52.24%).",
-        "Autocorrelation check (AMPY): raw lag-1 0.0128 vs. |r| lag-1 0.1366, lag-5 0.0643, lag-10 0.0956 (r^2 lag-1 0.0029, clustering spread 0.1238; vol term structure: normal_or_flat)."
+        "Volatility clustering (AMPY, as of 2026-12-31): regime `normal_vol` (20d ann. vol 42.29%, 26.7th pct; 63d ann. vol 60.44%, 48.0th pct; EWMA vol 49.53%).",
+        "Autocorrelation check (AMPY): raw lag-1 0.0128 vs. |r| lag-1 0.1367, lag-5 0.0643, lag-10 0.0957 (r^2 lag-1 0.0029, clustering spread 0.1238; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (AMPY, as of 2026-12-29): regime `normal_vol` (20d ann. vol 49.10%, 37.3th pct; 63d ann. vol 61.03%, 49.1th pct; EWMA vol 52.24%). Autocorrelation check (AMPY): raw lag-1 0.0128 vs. |r| lag-1 0.1366, lag-5 0.0643, lag-10 0.0956 (r^2 lag-1 0.0029, clustering spread 0.1238; vol term structure: normal_or_flat)."
+      "brief_summary": "Volatility clustering (AMPY, as of 2026-12-31): regime `normal_vol` (20d ann. vol 42.29%, 26.7th pct; 63d ann. vol 60.44%, 48.0th pct; EWMA vol 49.53%). Autocorrelation check (AMPY): raw lag-1 0.0128 vs. |r| lag-1 0.1367, lag-5 0.0643, lag-10 0.0957 (r^2 lag-1 0.0029, clustering spread 0.1238; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,15 +80,15 @@
       "symbol": "AMPY",
       "subsector": "energy",
       "pair_symbol": "EQT",
-      "as_of": "2026-12-29",
-      "normalized_distance": 0.1192,
+      "as_of": "2026-12-31",
+      "normalized_distance": 0.1212,
       "overlap_obs": 252,
-      "adf_t_stat": -3.918,
+      "adf_t_stat": -3.916,
       "cointegrated": true,
-      "half_life_days": 5.63,
-      "spread_z_score": -0.18,
+      "half_life_days": 5.64,
+      "spread_z_score": 0.28,
       "status": "ok",
-      "brief_summary": "AMPY / EQT (energy): cointegrated (t=-3.92), half-life 5.63d, z=-0.18."
+      "brief_summary": "AMPY / EQT (energy): cointegrated (t=-3.92), half-life 5.64d, z=+0.28."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -106,22 +106,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "AMPY",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 3694,
+      "as_of": "2026-12-31",
+      "bars_count": 3696,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -16.63,
-      "momentum_20d_pct": -3.35,
-      "momentum_126d_pct": -13.07,
-      "recent_5d_pct": -0.57,
-      "ann_vol_pct": 49.1,
-      "vol_percentile": 37.3,
+      "momentum_pct": -20.23,
+      "momentum_20d_pct": 2.46,
+      "momentum_126d_pct": -12.65,
+      "recent_5d_pct": 0.11,
+      "ann_vol_pct": 42.29,
+      "vol_percentile": 26.7,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (AMPY, as of 2026-12-29): `negative_or_choppy` (63d -16.63%, 20d -3.35%, 126d -13.07%; 20d vol 49.10%, 37th pct).",
-        "Rebound vs. trend context (AMPY): last 5 sessions -0.57% (sub-75th pct vol window, history 3694d/141d target)."
+        "Regime momentum (AMPY, as of 2026-12-31): `negative_or_choppy` (63d -20.23%, 20d +2.46%, 126d -12.65%; 20d vol 42.29%, 27th pct).",
+        "Rebound vs. trend context (AMPY): last 5 sessions +0.11% (sub-75th pct vol window, history 3696d/141d target)."
       ],
-      "brief_summary": "Regime momentum (AMPY, as of 2026-12-29): `negative_or_choppy` (63d -16.63%, 20d -3.35%, 126d -13.07%; 20d vol 49.10%, 37th pct). Rebound vs. trend context (AMPY): last 5 sessions -0.57% (sub-75th pct vol window, history 3694d/141d target)."
+      "brief_summary": "Regime momentum (AMPY, as of 2026-12-31): `negative_or_choppy` (63d -20.23%, 20d +2.46%, 126d -12.65%; 20d vol 42.29%, 27th pct). Rebound vs. trend context (AMPY): last 5 sessions +0.11% (sub-75th pct vol window, history 3696d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -131,28 +131,28 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "sessions": 126,
-      "cum_overnight_pct": 51.3,
-      "cum_intraday_pct": -42.54,
-      "cum_close_to_close_pct": -13.07,
-      "overnight_ann_vol_pct": 31.54,
-      "intraday_ann_vol_pct": 44.07,
+      "cum_overnight_pct": 51.22,
+      "cum_intraday_pct": -42.23,
+      "cum_close_to_close_pct": -12.65,
+      "overnight_ann_vol_pct": 31.7,
+      "intraday_ann_vol_pct": 44.08,
       "dominant_session": "overnight_close_to_open",
-      "brief_summary": "AMPY [Energy / Tabula] (126d to 2026-12-29): overnight +51.30% vs. intraday -42.54% (total -13.07%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "AMPY [Energy / Tabula] (126d to 2026-12-31): overnight +51.22% vs. intraday -42.23% (total -12.65%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "AMPY — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +51.30% / ID -42.54%",
-        "metric_secondary": "Tot -13.07%",
-        "summary": "AMPY [Energy / Tabula] (126d to 2026-12-29): overnight +51.30% vs. intraday -42.54% (total -13.07%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +51.22% / ID -42.23%",
+        "metric_secondary": "Tot -12.65%",
+        "summary": "AMPY [Energy / Tabula] (126d to 2026-12-31): overnight +51.22% vs. intraday -42.23% (total -12.65%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "AMPY",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
@@ -163,8 +163,8 @@
         },
         {
           "horizon_days": 5,
-          "signals": 1695,
-          "mean_fwd_return_pct": -0.095,
+          "signals": 1697,
+          "mean_fwd_return_pct": -0.096,
           "win_rate_pct": 44.0
         },
         {
@@ -188,10 +188,10 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "AMPY",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "real_ohlc_bars": 3658,
+      "as_of": "2026-12-31",
+      "real_ohlc_bars": 3660,
       "excluded_close_only_bars": 36,
-      "observations": 3637,
+      "observations": 3639,
       "position_switches": 314,
       "gross_return_pct": -88.47,
       "scenarios": [
@@ -221,7 +221,7 @@
           "drag_pct_pts": -11.04
         }
       ],
-      "brief_summary": "AMPY (real OHLC n=3658, excl=36): gross -88.47%, 314 switches."
+      "brief_summary": "AMPY (real OHLC n=3660, excl=36): gross -88.47%, 314 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -433,22 +433,22 @@
         {
           "month": "2026-11",
           "date": "2026-11-30",
-          "n": 6,
-          "ic": 0.4286
+          "n": 60,
+          "ic": 0.0128
         }
       ],
-      "mean_ic": 0.0452,
-      "std_ic": 0.1487,
-      "icir": 0.304,
+      "mean_ic": 0.0279,
+      "std_ic": 0.1244,
+      "icir": 0.224,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0279, std 0.1244, ICIR +0.22."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "AMPY",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -456,15 +456,15 @@
       "avg_upper_barrier_pct": 8.18,
       "avg_lower_barrier_pct": 8.18,
       "max_holding_days": 10,
-      "events_labeled": 3673,
+      "events_labeled": 3675,
       "counts": {
         "upper_hit": 1463,
         "lower_hit": 1651,
-        "vertical_expiry": 559
+        "vertical_expiry": 561
       },
       "upper_hit_pct": 39.8,
       "lower_hit_pct": 44.9,
-      "brief_summary": "AMPY (vol-scaled avg +8.18%/-8.18%, 10d): upper 39.8%, lower 44.9%, expiry 559."
+      "brief_summary": "AMPY (vol-scaled avg +8.18%/-8.18%, 10d): upper 39.8%, lower 44.9%, expiry 561."
     }
   }
 }

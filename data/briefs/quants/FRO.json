@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "FRO — Volatility Clustering",
-        "summary": "Volatility clustering (FRO, as of 2026-12-29): regime `normal_vol` (20d ann. vol 62.15%, 74.0th pct; 63d ann. vol 56.96%, 63.2th pct; EWMA vol 56.56%). Autocorrelation check (FRO): raw lag-1 0.0263 vs. |r| lag-1 0.2379, lag-5 0.1581, lag-10 0.1424 (r^2 lag-1 0.1678, clustering spread 0.2116; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (FRO, as of 2026-12-31): regime `normal_vol` (20d ann. vol 61.79%, 73.7th pct; 63d ann. vol 56.35%, 62.1th pct; EWMA vol 53.54%). Autocorrelation check (FRO): raw lag-1 0.0263 vs. |r| lag-1 0.2379, lag-5 0.1580, lag-10 0.1425 (r^2 lag-1 0.1678, clustering spread 0.2116; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "FRO — Regime Momentum",
-        "summary": "Regime momentum (FRO, as of 2026-12-29): `constructive_trend` (63d +10.83%, 20d +12.02%, 126d +55.88%; 20d vol 62.15%, 74th pct). Rebound vs. trend context (FRO): last 5 sessions +12.07% (sub-75th pct vol window, history 6387d/141d target)."
+        "summary": "Regime momentum (FRO, as of 2026-12-31): `constructive_trend` (63d +6.51%, 20d +12.40%, 126d +49.37%; 20d vol 61.79%, 74th pct). Rebound vs. trend context (FRO): last 5 sessions +8.36% (sub-75th pct vol window, history 6389d/141d target)."
       },
       {
         "title": "FRO — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +32.62% / ID +17.54%",
-        "metric_secondary": "Tot +55.88%",
-        "summary": "FRO [Energy / Tabula] (126d to 2026-12-29): overnight +32.62% vs. intraday +17.54% (total +55.88%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +32.80% / ID +12.48%",
+        "metric_secondary": "Tot +49.37%",
+        "summary": "FRO [Energy / Tabula] (126d to 2026-12-31): overnight +32.80% vs. intraday +12.48% (total +49.37%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (FRO, as of 2026-12-29): regime `normal_vol` (20d ann. vol 62.15%, 74.0th pct; 63d ann. vol 56.96%, 63.2th pct; EWMA vol 56.56%). Autocorrelation check (FRO): raw lag-1 0.0263 vs. |r| lag-1 0.2379, lag-5 0.1581, lag-10 0.1424 (r^2 lag-1 0.1678, clustering spread 0.2116; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (FRO, as of 2026-12-29): `constructive_trend` (63d +10.83%, 20d +12.02%, 126d +55.88%; 20d vol 62.15%, 74th pct). Rebound vs. trend context (FRO): last 5 sessions +12.07% (sub-75th pct vol window, history 6387d/141d target).",
-      "FRO [Energy / Tabula] (126d to 2026-12-29): overnight +32.62% vs. intraday +17.54% (total +55.88%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (FRO, as of 2026-12-31): regime `normal_vol` (20d ann. vol 61.79%, 73.7th pct; 63d ann. vol 56.35%, 62.1th pct; EWMA vol 53.54%). Autocorrelation check (FRO): raw lag-1 0.0263 vs. |r| lag-1 0.2379, lag-5 0.1580, lag-10 0.1425 (r^2 lag-1 0.1678, clustering spread 0.2116; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (FRO, as of 2026-12-31): `constructive_trend` (63d +6.51%, 20d +12.40%, 126d +49.37%; 20d vol 61.79%, 74th pct). Rebound vs. trend context (FRO): last 5 sessions +8.36% (sub-75th pct vol window, history 6389d/141d target).",
+      "FRO [Energy / Tabula] (126d to 2026-12-31): overnight +32.80% vs. intraday +12.48% (total +49.37%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "FRO",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 6387,
+      "as_of": "2026-12-31",
+      "bars_count": 6389,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 62.15,
-      "med_annualized_vol_pct": 56.96,
-      "ewma_annualized_vol_pct": 56.56,
-      "vol_percentile": 74.02,
-      "med_vol_percentile": 63.25,
+      "annualized_vol_pct": 61.79,
+      "med_annualized_vol_pct": 56.35,
+      "ewma_annualized_vol_pct": 53.54,
+      "vol_percentile": 73.67,
+      "med_vol_percentile": 62.12,
       "autocorr_raw_lag1": 0.0263,
       "autocorr_abs_lag1": 0.2379,
-      "autocorr_abs_lag5": 0.1581,
-      "autocorr_abs_lag10": 0.1424,
+      "autocorr_abs_lag5": 0.158,
+      "autocorr_abs_lag10": 0.1425,
       "autocorr_sq_lag1": 0.1678,
       "autocorr_sq_lag5": 0.0785,
       "abs_minus_raw_lag1": 0.2116,
       "brief_bullets": [
-        "Volatility clustering (FRO, as of 2026-12-29): regime `normal_vol` (20d ann. vol 62.15%, 74.0th pct; 63d ann. vol 56.96%, 63.2th pct; EWMA vol 56.56%).",
-        "Autocorrelation check (FRO): raw lag-1 0.0263 vs. |r| lag-1 0.2379, lag-5 0.1581, lag-10 0.1424 (r^2 lag-1 0.1678, clustering spread 0.2116; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (FRO, as of 2026-12-31): regime `normal_vol` (20d ann. vol 61.79%, 73.7th pct; 63d ann. vol 56.35%, 62.1th pct; EWMA vol 53.54%).",
+        "Autocorrelation check (FRO): raw lag-1 0.0263 vs. |r| lag-1 0.2379, lag-5 0.1580, lag-10 0.1425 (r^2 lag-1 0.1678, clustering spread 0.2116; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "Volatility clustering (FRO, as of 2026-12-29): regime `normal_vol` (20d ann. vol 62.15%, 74.0th pct; 63d ann. vol 56.96%, 63.2th pct; EWMA vol 56.56%). Autocorrelation check (FRO): raw lag-1 0.0263 vs. |r| lag-1 0.2379, lag-5 0.1581, lag-10 0.1424 (r^2 lag-1 0.1678, clustering spread 0.2116; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (FRO, as of 2026-12-31): regime `normal_vol` (20d ann. vol 61.79%, 73.7th pct; 63d ann. vol 56.35%, 62.1th pct; EWMA vol 53.54%). Autocorrelation check (FRO): raw lag-1 0.0263 vs. |r| lag-1 0.2379, lag-5 0.1580, lag-10 0.1425 (r^2 lag-1 0.1678, clustering spread 0.2116; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,15 +80,15 @@
       "symbol": "FRO",
       "subsector": "energy",
       "pair_symbol": "VLO",
-      "as_of": "2026-12-29",
-      "normalized_distance": 0.1752,
+      "as_of": "2026-12-31",
+      "normalized_distance": 0.1781,
       "overlap_obs": 252,
-      "adf_t_stat": -3.5,
+      "adf_t_stat": -3.518,
       "cointegrated": true,
-      "half_life_days": 7.41,
-      "spread_z_score": 1.31,
+      "half_life_days": 7.31,
+      "spread_z_score": 1.48,
       "status": "ok",
-      "brief_summary": "FRO / VLO (energy): cointegrated (t=-3.50), half-life 7.41d, z=+1.31."
+      "brief_summary": "FRO / VLO (energy): cointegrated (t=-3.52), half-life 7.31d, z=+1.48."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -106,22 +106,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "FRO",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 6387,
+      "as_of": "2026-12-31",
+      "bars_count": 6389,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": 10.83,
-      "momentum_20d_pct": 12.02,
-      "momentum_126d_pct": 55.88,
-      "recent_5d_pct": 12.07,
-      "ann_vol_pct": 62.15,
-      "vol_percentile": 74.0,
+      "momentum_pct": 6.51,
+      "momentum_20d_pct": 12.4,
+      "momentum_126d_pct": 49.37,
+      "recent_5d_pct": 8.36,
+      "ann_vol_pct": 61.79,
+      "vol_percentile": 73.7,
       "regime": "constructive_trend",
       "brief_bullets": [
-        "Regime momentum (FRO, as of 2026-12-29): `constructive_trend` (63d +10.83%, 20d +12.02%, 126d +55.88%; 20d vol 62.15%, 74th pct).",
-        "Rebound vs. trend context (FRO): last 5 sessions +12.07% (sub-75th pct vol window, history 6387d/141d target)."
+        "Regime momentum (FRO, as of 2026-12-31): `constructive_trend` (63d +6.51%, 20d +12.40%, 126d +49.37%; 20d vol 61.79%, 74th pct).",
+        "Rebound vs. trend context (FRO): last 5 sessions +8.36% (sub-75th pct vol window, history 6389d/141d target)."
       ],
-      "brief_summary": "Regime momentum (FRO, as of 2026-12-29): `constructive_trend` (63d +10.83%, 20d +12.02%, 126d +55.88%; 20d vol 62.15%, 74th pct). Rebound vs. trend context (FRO): last 5 sessions +12.07% (sub-75th pct vol window, history 6387d/141d target)."
+      "brief_summary": "Regime momentum (FRO, as of 2026-12-31): `constructive_trend` (63d +6.51%, 20d +12.40%, 126d +49.37%; 20d vol 61.79%, 74th pct). Rebound vs. trend context (FRO): last 5 sessions +8.36% (sub-75th pct vol window, history 6389d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -131,40 +131,40 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "sessions": 126,
-      "cum_overnight_pct": 32.62,
-      "cum_intraday_pct": 17.54,
-      "cum_close_to_close_pct": 55.88,
-      "overnight_ann_vol_pct": 30.92,
-      "intraday_ann_vol_pct": 35.69,
+      "cum_overnight_pct": 32.8,
+      "cum_intraday_pct": 12.48,
+      "cum_close_to_close_pct": 49.37,
+      "overnight_ann_vol_pct": 30.62,
+      "intraday_ann_vol_pct": 35.55,
       "dominant_session": "overnight_close_to_open",
-      "brief_summary": "FRO [Energy / Tabula] (126d to 2026-12-29): overnight +32.62% vs. intraday +17.54% (total +55.88%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "FRO [Energy / Tabula] (126d to 2026-12-31): overnight +32.80% vs. intraday +12.48% (total +49.37%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "FRO — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +32.62% / ID +17.54%",
-        "metric_secondary": "Tot +55.88%",
-        "summary": "FRO [Energy / Tabula] (126d to 2026-12-29): overnight +32.62% vs. intraday +17.54% (total +55.88%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +32.80% / ID +12.48%",
+        "metric_secondary": "Tot +49.37%",
+        "summary": "FRO [Energy / Tabula] (126d to 2026-12-31): overnight +32.80% vs. intraday +12.48% (total +49.37%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "FRO",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 3246,
+          "signals": 3248,
           "mean_fwd_return_pct": 0.031,
           "win_rate_pct": 48.6
         },
         {
           "horizon_days": 5,
-          "signals": 3242,
-          "mean_fwd_return_pct": 0.079,
+          "signals": 3244,
+          "mean_fwd_return_pct": 0.084,
           "win_rate_pct": 48.9
         },
         {
@@ -175,8 +175,8 @@
         },
         {
           "horizon_days": 60,
-          "signals": 3215,
-          "mean_fwd_return_pct": 4.268,
+          "signals": 3217,
+          "mean_fwd_return_pct": 4.267,
           "win_rate_pct": 53.2
         }
       ],
@@ -188,40 +188,40 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "FRO",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "real_ohlc_bars": 6387,
+      "as_of": "2026-12-31",
+      "real_ohlc_bars": 6389,
       "excluded_close_only_bars": 0,
-      "observations": 6366,
+      "observations": 6368,
       "position_switches": 631,
-      "gross_return_pct": -70.25,
+      "gross_return_pct": -69.89,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": -70.25,
+          "net_return_pct": -69.89,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": -84.19,
-          "drag_pct_pts": -13.93
+          "net_return_pct": -83.99,
+          "drag_pct_pts": -14.1
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": -93.88,
-          "drag_pct_pts": -23.62
+          "net_return_pct": -93.8,
+          "drag_pct_pts": -23.91
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -98.74,
-          "drag_pct_pts": -28.49
+          "net_return_pct": -98.73,
+          "drag_pct_pts": -28.84
         },
         {
           "cost_bps": 100.0,
           "net_return_pct": -99.95,
-          "drag_pct_pts": -29.69
+          "drag_pct_pts": -30.06
         }
       ],
-      "brief_summary": "FRO (real OHLC n=6387, excl=0): gross -70.25%, 631 switches."
+      "brief_summary": "FRO (real OHLC n=6389, excl=0): gross -69.89%, 631 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -433,22 +433,22 @@
         {
           "month": "2026-11",
           "date": "2026-11-30",
-          "n": 6,
-          "ic": 0.4286
+          "n": 60,
+          "ic": 0.0128
         }
       ],
-      "mean_ic": 0.0452,
-      "std_ic": 0.1487,
-      "icir": 0.304,
+      "mean_ic": 0.0279,
+      "std_ic": 0.1244,
+      "icir": 0.224,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0279, std 0.1244, ICIR +0.22."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "FRO",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -456,15 +456,15 @@
       "avg_upper_barrier_pct": 5.15,
       "avg_lower_barrier_pct": 5.15,
       "max_holding_days": 10,
-      "events_labeled": 6366,
+      "events_labeled": 6368,
       "counts": {
-        "upper_hit": 2991,
+        "upper_hit": 2992,
         "lower_hit": 2735,
-        "vertical_expiry": 640
+        "vertical_expiry": 641
       },
       "upper_hit_pct": 47.0,
-      "lower_hit_pct": 43.0,
-      "brief_summary": "FRO (vol-scaled avg +5.15%/-5.15%, 10d): upper 47.0%, lower 43.0%, expiry 640."
+      "lower_hit_pct": 42.9,
+      "brief_summary": "FRO (vol-scaled avg +5.15%/-5.15%, 10d): upper 47.0%, lower 42.9%, expiry 641."
     }
   }
 }

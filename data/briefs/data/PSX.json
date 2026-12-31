@@ -7,7 +7,10 @@
       "label": "Refining & Marketing",
       "ppi_series": "PCU324110324110",
       "ppi_name": "PPI: Petroleum Refineries (NAICS 324110)",
-      "ppi_caveat": "Refining PPI tracks gross refined-product output prices, not the crude-to-product crack spread itself; read alongside the Refining/Extraction PPI crack-margin proxy.",
+      "deflator_type": "Native BLS NAICS PPI",
+      "deflator_rationale": "Petroleum Refineries PPI (NAICS 324110) directly tracks wholesale selling prices of gasoline, diesel, jet fuel, and refined distillates sold by independent and integrated refiners.",
+      "cash_flow_basis_check": "PRE-APPLICATION CHECK: Because refiners earn the crude-to-product crack spread rather than gross product price, deflating Revenue by NAICS 324110 isolates physical throughput volume, while Operating Cash Flow (OCF) and FCF must be evaluated jointly under BOTH NAICS 324110 (real operating capture per refined barrel) and CPIAUCSL (shareholder purchasing power), alongside the Refining/Crude PPI crack-margin proxy (PCU324110324110 ÷ WPU0561).",
+      "ppi_caveat": "Refining PPI tracks gross refined-product output prices, not the crude-to-product crack spread itself; read alongside the Refining/Crude PPI crack-margin proxy.",
       "primary_commodity": "WTI",
       "secondary_commodity": "BRENT",
       "sector_etf": "XLE",
@@ -24,7 +27,8 @@
         "VLO": "MPC",
         "MPC": "VLO",
         "PARR": "VLO",
-        "DINO": "PSX"
+        "DINO": "PSX",
+        "BDCO": "PARR"
       },
       "dominant_cost_hint": "crude oil feedstock & purchased refined products",
       "key_ratios_next": [
@@ -41,8 +45,8 @@
           "Strips out common crack-spread moves to isolate operational/midstream alpha."
         ],
         [
-          "Refining PPI ÷ Extraction PPI",
-          "Macro real crack-margin proxy (PCU324110324110 ÷ PCU21112111)."
+          "Refining PPI ÷ Crude PPI",
+          "Macro real crack-margin proxy (PCU324110324110 ÷ WPU0561)."
         ],
         [
           "Stock ÷ WTI Crude (bbl)",
@@ -52,7 +56,7 @@
       "key": "refining",
       "primary_peer": "VLO"
     },
-    "retrieved_at": "2026-12-04T05:13:13Z",
+    "retrieved_at": "2026-12-31T20:20:59Z",
     "provider": "FinceptTerminal",
     "profile": {
       "symbol": "PSX",
@@ -66,26 +70,26 @@
       "city": "Houston",
       "address": "2331 CityWest Boulevard",
       "phone": "832 765 3010",
-      "marketCap": 97997873152,
+      "marketCap": 101582643200,
       "employees": 12600,
       "currency": "USD",
       "beta": 0.717,
-      "price": 251.23,
-      "changes": -0.617112
+      "price": 260.42,
+      "changes": 0.107633874
     },
     "info": {
       "symbol": "PSX",
       "company_name": "Phillips 66",
       "sector": "Energy",
       "industry": "Oil & Gas Refining & Marketing",
-      "market_cap": 97997873152,
-      "pe_ratio": 8.106809,
-      "forward_pe": 8.073001,
-      "dividend_yield": 2.12,
+      "market_cap": 101582643200,
+      "pe_ratio": 8.352149,
+      "forward_pe": 9.18205,
+      "dividend_yield": 2.05,
       "beta": 0.717,
       "fifty_two_week_high": 299.39,
-      "fifty_two_week_low": 127.16,
-      "average_volume": 3140716,
+      "fifty_two_week_low": 128.73,
+      "average_volume": 3050373,
       "description": "Phillips 66 operates as an integrated downstream energy provider in the United States, the United Kingdom, Germany, and internationally. It operates through five segments: Midstream, Chemicals, Refining, Marketing and Specialties (M&S), and Renewable Fuels. The Midstream segment provides crude oil and refined petroleum product transportation, terminaling, and storage services, as well as natural gas and natural gas liquids (NGL) gathering, processing, transportation, fractionation, storage and marketing services. It also exports liquefied petroleum gas. The Chemicals segment produces and markets ethylene and other olefin products; aromatics and styrenics products, such as benzene, cyclohexane, styrene, and polystyrene; various specialty chemical products, including organosulfur chemicals, solvents, catalysts, and chemicals used in drilling and mining; and petrochemicals and plastics. The Refining segment refines crude oil and other feedstocks into petroleum products, such as gasolines and distillates, including aviation fuels. The M&S segment purchases for resale and markets refined products, including gasolines, distillates, and aviation fuels. This segment also manufactures and markets specialty products, such as automotive, commercial, industrial, and specialty lubricants, as well as base oils. The Renewable Fuels segment processes renewable feedstocks into renewable products, as well as supplies sustainable aviation fuel. This segment also procures renewable feedstocks, manages certain regulatory credits, and markets renewable diesel, renewable jet fuel, and other renewable fuels. The company markets its products under the Phillips 66, Conoco and 76, JET, Kendall, Red Line, and other private label brands. Phillips 66 was founded in 1875 and is headquartered in Houston, Texas.",
       "website": "https://www.phillips66.com",
       "country": "United States",
@@ -93,13 +97,13 @@
       "financial_currency": "USD",
       "exchange": "NYQ",
       "employees": 12600,
-      "current_price": 251.23,
+      "current_price": 260.42,
       "target_high_price": 346.0,
       "target_low_price": 188.0,
-      "target_mean_price": 287.5263,
-      "recommendation_mean": 2.0,
+      "target_mean_price": 282.21686,
+      "recommendation_mean": 1.95455,
       "recommendation_key": "buy",
-      "number_of_analyst_opinions": 19,
+      "number_of_analyst_opinions": 21,
       "total_cash": 5848000000,
       "total_debt": 18530000896,
       "total_revenue": 168192000000,
@@ -116,29 +120,29 @@
       "ebitda_margins": 0.09144,
       "profit_margins": 0.07477,
       "book_value": 88.012,
-      "price_to_book": 2.854497,
-      "enterprise_value": 111851880448,
-      "enterprise_to_revenue": 0.665,
-      "enterprise_to_ebitda": 7.273,
+      "price_to_book": 2.9589148,
+      "enterprise_value": 115327426560,
+      "enterprise_to_revenue": 0.686,
+      "enterprise_to_ebitda": 7.499,
       "shares_outstanding": 390072362,
-      "float_shares": 388972358,
-      "held_percent_insiders": 0.0023999999,
-      "held_percent_institutions": 0.80851,
-      "short_ratio": 2.98,
-      "short_percent_of_float": 0.026700001,
-      "peg_ratio": 0.6152,
+      "float_shares": 389104983,
+      "held_percent_insiders": 0.0023100001,
+      "held_percent_institutions": 0.81205004,
+      "short_ratio": 1.74,
+      "short_percent_of_float": 0.0188,
+      "peg_ratio": null,
       "total_assets": null,
       "total_liabilities": null,
       "book_value_total": 34331048724.344,
-      "timestamp": 1796361172
+      "timestamp": 1798748449
     },
     "ratios": {
       "symbol": "PSX",
-      "peRatio": 8.106809,
-      "forwardPE": 8.073001,
-      "priceToBook": 2.854497,
-      "priceToSales": 0.5826548,
-      "pegRatio": 0.6152,
+      "peRatio": 8.352149,
+      "forwardPE": 9.18205,
+      "priceToBook": 2.9589148,
+      "priceToSales": 0.6039683,
+      "pegRatio": null,
       "debtToEquity": 52.193,
       "returnOnEquity": 0.39835998,
       "returnOnAssets": 0.10637,
@@ -147,13 +151,13 @@
       "grossMargin": 0.15079,
       "currentRatio": 1.344,
       "quickRatio": 0.918,
-      "dividendYield": 2.12,
+      "dividendYield": 2.05,
       "revenuePerShare": 419.542,
       "bookValuePerShare": 88.012,
       "freeCashFlowPerShare": 24.397395845235504,
       "revenueGrowth": 0.464,
       "earningsGrowth": 42.99,
-      "enterpriseToEbitda": 7.273
+      "enterpriseToEbitda": 7.499
     },
     "financials": {
       "symbol": "PSX",
@@ -167,7 +171,6 @@
           "Net Income From Continuing Operation Net Minority Interest": 4403000000.0,
           "Reconciled Depreciation": 3251000000.0,
           "Reconciled Cost Of Revenue": 119344000000.0,
-          "EBITDA": 9757000000.0,
           "EBIT": 6506000000.0,
           "Net Interest Income": -945000000.0,
           "Interest Expense": 1086000000.0,
@@ -175,10 +178,6 @@
           "Normalized Income": 2734657564.575646,
           "Net Income From Continuing And Discontinued Operation": 4403000000.0,
           "Total Expenses": 128995000000.0,
-          "Diluted Average Shares": 408053000.0,
-          "Basic Average Shares": 406008000.0,
-          "Diluted EPS": 10.79,
-          "Basic EPS": 10.82,
           "Diluted NI Availto Com Stockholders": 4401000000.0,
           "Average Dilution Earnings": 7000000.0,
           "Net Income Common Stockholders": 4394000000.0,
@@ -206,7 +205,6 @@
           "Selling General And Administration": 2437000000.0,
           "Gross Profit": 13032000000.0,
           "Cost Of Revenue": 119344000000.0,
-          "Total Revenue": 132376000000.0,
           "Operating Revenue": 132376000000.0
         },
         "2024-12-31 00:00:00": {
@@ -218,7 +216,6 @@
           "Net Income From Continuing Operation Net Minority Interest": 2117000000.0,
           "Reconciled Depreciation": 2363000000.0,
           "Reconciled Cost Of Revenue": 132325000000.0,
-          "EBITDA": 5985000000.0,
           "EBIT": 3622000000.0,
           "Net Interest Income": -789000000.0,
           "Interest Expense": 947000000.0,
@@ -226,10 +223,6 @@
           "Normalized Income": 2196682242.990654,
           "Net Income From Continuing And Discontinued Operation": 2117000000.0,
           "Total Expenses": 141407000000.0,
-          "Diluted Average Shares": 421888000.0,
-          "Basic Average Shares": 420174000.0,
-          "Diluted EPS": 4.99,
-          "Basic EPS": 5.01,
           "Diluted NI Availto Com Stockholders": 2107000000.0,
           "Net Income Common Stockholders": 2107000000.0,
           "Otherunder Preferred Stock Dividend": 10000000.0,
@@ -257,7 +250,6 @@
           "Selling General And Administration": 2814000000.0,
           "Gross Profit": 10828000000.0,
           "Cost Of Revenue": 132325000000.0,
-          "Total Revenue": 143153000000.0,
           "Operating Revenue": 143153000000.0
         },
         "2023-12-31 00:00:00": {
@@ -269,7 +261,6 @@
           "Net Income From Continuing Operation Net Minority Interest": 7015000000.0,
           "Reconciled Depreciation": 1977000000.0,
           "Reconciled Cost Of Revenue": 130063000000.0,
-          "EBITDA": 12372000000.0,
           "EBIT": 10395000000.0,
           "Net Interest Income": -657000000.0,
           "Interest Expense": 926000000.0,
@@ -277,10 +268,6 @@
           "Normalized Income": 6915680000.0,
           "Net Income From Continuing And Discontinued Operation": 7015000000.0,
           "Total Expenses": 139449000000.0,
-          "Diluted Average Shares": 453210000.0,
-          "Basic Average Shares": 450136000.0,
-          "Diluted EPS": 15.48,
-          "Basic EPS": 15.56,
           "Diluted NI Availto Com Stockholders": 7004000000.0,
           "Net Income Common Stockholders": 7004000000.0,
           "Otherunder Preferred Stock Dividend": 11000000.0,
@@ -309,7 +296,6 @@
           "Selling General And Administration": 2525000000.0,
           "Gross Profit": 17336000000.0,
           "Cost Of Revenue": 130063000000.0,
-          "Total Revenue": 147399000000.0,
           "Operating Revenue": 147399000000.0
         },
         "2022-12-31 00:00:00": {
@@ -321,7 +307,6 @@
           "Net Income From Continuing Operation Net Minority Interest": 11024000000.0,
           "Reconciled Depreciation": 1629000000.0,
           "Reconciled Cost Of Revenue": 151561000000.0,
-          "EBITDA": 16910000000.0,
           "EBIT": 15281000000.0,
           "Net Interest Income": -560000000.0,
           "Interest Expense": 642000000.0,
@@ -329,10 +314,6 @@
           "Normalized Income": 8989198100.96318,
           "Net Income From Continuing And Discontinued Operation": 11024000000.0,
           "Total Expenses": 160370000000.0,
-          "Diluted Average Shares": 473731000.0,
-          "Basic Average Shares": 471497000.0,
-          "Diluted EPS": 23.27,
-          "Basic EPS": 23.36,
           "Diluted NI Availto Com Stockholders": 11014000000.0,
           "Average Dilution Earnings": 10000000.0,
           "Net Income Common Stockholders": 11014000000.0,
@@ -362,13 +343,7 @@
           "Selling General And Administration": 2168000000.0,
           "Gross Profit": 18429000000.0,
           "Cost Of Revenue": 151561000000.0,
-          "Total Revenue": 169990000000.0,
           "Operating Revenue": 169990000000.0
-        },
-        "2021-12-31 00:00:00": {
-          "Average Dilution Earnings": 0.0,
-          "Impairment Of Capital Assets": 1288000000.0,
-          "Restructuring And Mergern Acquisition": 0.0
         }
       },
       "balance_sheet": {
@@ -640,15 +615,6 @@
           "Gross Accounts Receivable": 11052000000.0,
           "Cash Cash Equivalents And Short Term Investments": 6133000000.0,
           "Cash And Cash Equivalents": 6133000000.0
-        },
-        "2021-12-31 00:00:00": {
-          "Capital Lease Obligations": 290000000.0,
-          "Long Term Capital Lease Obligation": 257000000.0,
-          "Current Deferred Liabilities": 1254000000.0,
-          "Current Deferred Revenue": 1254000000.0,
-          "Current Capital Lease Obligation": 33000000.0,
-          "Other Current Borrowings": 1456000000.0,
-          "Prepaid Assets": 686000000.0
         }
       },
       "cash_flow": {
@@ -879,7 +845,6 @@
           "Net Income From Continuing Operation Net Minority Interest",
           "Reconciled Depreciation",
           "Reconciled Cost Of Revenue",
-          "EBITDA",
           "EBIT",
           "Net Interest Income",
           "Interest Expense",
@@ -887,10 +852,6 @@
           "Normalized Income",
           "Net Income From Continuing And Discontinued Operation",
           "Total Expenses",
-          "Diluted Average Shares",
-          "Basic Average Shares",
-          "Diluted EPS",
-          "Basic EPS",
           "Diluted NI Availto Com Stockholders",
           "Average Dilution Earnings",
           "Net Income Common Stockholders",
@@ -920,7 +881,6 @@
           "Selling General And Administration",
           "Gross Profit",
           "Cost Of Revenue",
-          "Total Revenue",
           "Operating Revenue"
         ],
         "balance_sheet": [
@@ -933,7 +893,6 @@
           "Invested Capital",
           "Working Capital",
           "Net Tangible Assets",
-          "Capital Lease Obligations",
           "Common Stock Equity",
           "Total Capitalization",
           "Total Equity Gross Minority Interest",
@@ -953,16 +912,13 @@
           "Non Current Deferred Liabilities",
           "Non Current Deferred Taxes Liabilities",
           "Long Term Debt And Capital Lease Obligation",
-          "Long Term Capital Lease Obligation",
           "Long Term Debt",
           "Long Term Provisions",
           "Current Liabilities",
           "Current Deferred Liabilities",
           "Current Deferred Revenue",
           "Current Debt And Capital Lease Obligation",
-          "Current Capital Lease Obligation",
           "Current Debt",
-          "Other Current Borrowings",
           "Pensionand Other Post Retirement Benefit Plans Current",
           "Payables And Accrued Expenses",
           "Current Accrued Expenses",
@@ -1059,17 +1015,12 @@
           "Net Income From Continuing Operation Net Minority Interest",
           "Reconciled Depreciation",
           "Reconciled Cost Of Revenue",
-          "EBITDA",
           "EBIT",
           "Net Interest Income",
           "Interest Expense",
           "Normalized Income",
           "Net Income From Continuing And Discontinued Operation",
           "Total Expenses",
-          "Diluted Average Shares",
-          "Basic Average Shares",
-          "Diluted EPS",
-          "Basic EPS",
           "Diluted NI Availto Com Stockholders",
           "Average Dilution Earnings",
           "Net Income Common Stockholders",
@@ -1096,7 +1047,6 @@
           "Selling General And Administration",
           "Gross Profit",
           "Cost Of Revenue",
-          "Total Revenue",
           "Operating Revenue"
         ],
         "quarterly_balance_sheet": [
@@ -1220,7 +1170,7 @@
           "Net Income From Continuing Operations"
         ]
       },
-      "timestamp": 1796359894,
+      "timestamp": 1798748450,
       "quarterly": {
         "income_statement": {
           "2026-09-30 00:00:00": {
@@ -1232,17 +1182,12 @@
             "Net Income From Continuing Operation Net Minority Interest": 5616000000.0,
             "Reconciled Depreciation": 591000000.0,
             "Reconciled Cost Of Revenue": 41405000000.0,
-            "EBITDA": 7956000000.0,
             "EBIT": 7365000000.0,
             "Net Interest Income": -257000000.0,
             "Interest Expense": 257000000.0,
             "Normalized Income": 5649319921.215532,
             "Net Income From Continuing And Discontinued Operation": 5616000000.0,
             "Total Expenses": 44098000000.0,
-            "Diluted Average Shares": 398953000.0,
-            "Basic Average Shares": 397011000.0,
-            "Diluted EPS": 14.08,
-            "Basic EPS": 14.14,
             "Diluted NI Availto Com Stockholders": 5614000000.0,
             "Average Dilution Earnings": 0.0,
             "Net Income Common Stockholders": 5614000000.0,
@@ -1269,7 +1214,6 @@
             "Selling General And Administration": 625000000.0,
             "Gross Profit": 9135000000.0,
             "Cost Of Revenue": 41405000000.0,
-            "Total Revenue": 50540000000.0,
             "Operating Revenue": 50540000000.0
           },
           "2026-06-30 00:00:00": {
@@ -1281,17 +1225,12 @@
             "Net Income From Continuing Operation Net Minority Interest": 3847000000.0,
             "Reconciled Depreciation": 585000000.0,
             "Reconciled Cost Of Revenue": 44249000000.0,
-            "EBITDA": 5883000000.0,
             "EBIT": 5298000000.0,
             "Net Interest Income": -327000000.0,
             "Interest Expense": 327000000.0,
             "Normalized Income": 3772869040.43452,
             "Net Income From Continuing And Discontinued Operation": 3847000000.0,
             "Total Expenses": 46724000000.0,
-            "Diluted Average Shares": 402618000.0,
-            "Basic Average Shares": 400954000.0,
-            "Diluted EPS": 9.55,
-            "Basic EPS": 9.59,
             "Diluted NI Availto Com Stockholders": 3847000000.0,
             "Average Dilution Earnings": 3000000.0,
             "Net Income Common Stockholders": 3844000000.0,
@@ -1318,7 +1257,6 @@
             "Selling General And Administration": 538000000.0,
             "Gross Profit": 6755000000.0,
             "Cost Of Revenue": 44249000000.0,
-            "Total Revenue": 51004000000.0,
             "Operating Revenue": 51004000000.0
           },
           "2026-03-31 00:00:00": {
@@ -1330,17 +1268,12 @@
             "Net Income From Continuing Operation Net Minority Interest": 207000000.0,
             "Reconciled Depreciation": 558000000.0,
             "Reconciled Cost Of Revenue": 29774000000.0,
-            "EBITDA": 1116000000.0,
             "EBIT": 558000000.0,
             "Net Interest Income": -298000000.0,
             "Interest Expense": 298000000.0,
             "Normalized Income": 217107692.307692,
             "Net Income From Continuing And Discontinued Operation": 207000000.0,
             "Total Expenses": 32426000000.0,
-            "Diluted Average Shares": 403273000.0,
-            "Basic Average Shares": 402036000.0,
-            "Diluted EPS": 0.51,
-            "Basic EPS": 0.51,
             "Diluted NI Availto Com Stockholders": 205000000.0,
             "Net Income Common Stockholders": 205000000.0,
             "Otherunder Preferred Stock Dividend": 2000000.0,
@@ -1366,7 +1299,6 @@
             "Selling General And Administration": 537000000.0,
             "Gross Profit": 2766000000.0,
             "Cost Of Revenue": 29774000000.0,
-            "Total Revenue": 32540000000.0,
             "Operating Revenue": 32540000000.0
           },
           "2025-12-31 00:00:00": {
@@ -1378,17 +1310,12 @@
             "Net Income From Continuing Operation Net Minority Interest": 2906000000.0,
             "Reconciled Depreciation": 818000000.0,
             "Reconciled Cost Of Revenue": 29955000000.0,
-            "EBITDA": 4579000000.0,
             "EBIT": 3761000000.0,
             "Net Interest Income": -167000000.0,
             "Interest Expense": 308000000.0,
             "Normalized Income": 1239483347.813496,
             "Net Income From Continuing And Discontinued Operation": 2906000000.0,
             "Total Expenses": 32487000000.0,
-            "Diluted Average Shares": 405146000.0,
-            "Basic Average Shares": 403122000.0,
-            "Diluted EPS": 7.17,
-            "Basic EPS": 7.2,
             "Diluted NI Availto Com Stockholders": 2904000000.0,
             "Average Dilution Earnings": 1000000.0,
             "Net Income Common Stockholders": 2903000000.0,
@@ -1415,7 +1342,6 @@
             "Selling General And Administration": 544000000.0,
             "Gross Profit": 4153000000.0,
             "Cost Of Revenue": 29955000000.0,
-            "Total Revenue": 34108000000.0,
             "Operating Revenue": 34108000000.0
           },
           "2025-09-30 00:00:00": {
@@ -1427,17 +1353,12 @@
             "Net Income From Continuing Operation Net Minority Interest": 133000000.0,
             "Reconciled Depreciation": 826000000.0,
             "Reconciled Cost Of Revenue": 31045000000.0,
-            "EBITDA": 1296000000.0,
             "EBIT": 470000000.0,
             "Net Interest Income": -271000000.0,
             "Interest Expense": 271000000.0,
             "Normalized Income": 928557788.944724,
             "Net Income From Continuing And Discontinued Operation": 133000000.0,
             "Total Expenses": 33550000000.0,
-            "Diluted Average Shares": 405549000.0,
-            "Basic Average Shares": 404508000.0,
-            "Diluted EPS": 0.32,
-            "Basic EPS": 0.32,
             "Diluted NI Availto Com Stockholders": 133000000.0,
             "Average Dilution Earnings": 2000000.0,
             "Net Income Common Stockholders": 131000000.0,
@@ -1464,7 +1385,6 @@
             "Selling General And Administration": 792000000.0,
             "Gross Profit": 3470000000.0,
             "Cost Of Revenue": 31045000000.0,
-            "Total Revenue": 34515000000.0,
             "Operating Revenue": 34515000000.0
           },
           "2025-06-30 00:00:00": {
@@ -1794,9 +1714,6 @@
             "Treasury Shares Number": 254136928.0,
             "Other Current Liabilities": 1425000000.0,
             "Assets Held For Sale Current": 1625000000.0
-          },
-          "2025-03-31 00:00:00": {
-            "Treasury Shares Number": 250591516.0
           }
         },
         "cash_flow": {
@@ -2073,17 +1990,12 @@
             "Net Income From Continuing Operation Net Minority Interest": 12576000000.0,
             "Reconciled Depreciation": 2552000000.0,
             "Reconciled Cost Of Revenue": 145383000000.0,
-            "EBITDA": 19534000000.0,
             "EBIT": 16982000000.0,
             "Net Interest Income": -1049000000.0,
             "Interest Expense": 1190000000.0,
             "Normalized Income": 10966536474.164133,
             "Net Income From Continuing And Discontinued Operation": 12576000000.0,
             "Total Expenses": 155735000000.0,
-            "Diluted Average Shares": 403728500.0,
-            "Basic Average Shares": 400894500.0,
-            "Diluted EPS": 31.18,
-            "Basic EPS": 31.31,
             "Diluted NI Availto Com Stockholders": 12568000000.0,
             "Average Dilution Earnings": 1000000.0,
             "Net Income Common Stockholders": 12567000000.0,
@@ -2110,7 +2022,6 @@
             "Selling General And Administration": 2244000000.0,
             "Gross Profit": 22809000000.0,
             "Cost Of Revenue": 145383000000.0,
-            "Total Revenue": 168192000000.0,
             "Operating Revenue": 168192000000.0
           }
         },
@@ -2180,28 +2091,28 @@
       "exchange_tz": "America/New_York",
       "industry_key": "oil-gas-refining-marketing",
       "sector_key": "energy",
-      "trailing_eps": 30.99,
-      "forward_eps": 31.11978,
+      "trailing_eps": 31.18,
+      "forward_eps": 28.36186,
       "book_value": 88.012,
       "dividend_rate": 5.32,
       "trailing_dividend_rate": 5.01,
-      "dividend_yield_pct": 2.12,
-      "five_year_avg_yield_pct": 3.35,
+      "dividend_yield_pct": 2.05,
+      "five_year_avg_yield_pct": 3.3,
       "payout_ratio": 0.1607,
       "ex_dividend_date": "2026-11-17",
       "dividend_pay_date": "2026-12-01",
       "last_fiscal_year_end": "2025-12-31",
       "most_recent_quarter": "2026-09-30",
       "shares_outstanding": 390072362.0,
-      "next_earnings": "2027-02-03",
+      "next_earnings": "2027-02-02",
       "next_earnings_end": null,
       "earnings_estimate": {
-        "avg": 10.75442,
+        "avg": 10.06775,
         "low": 6.73,
-        "high": 13.58
+        "high": 13.2
       },
       "revenue_estimate": {
-        "avg": 44829715130.0,
+        "avg": 44538660840.0,
         "low": 27355000000.0,
         "high": 57568847930.0
       },
@@ -2796,7 +2707,7 @@
         {
           "quarter": "2025-09-30",
           "eps_estimate": 2.16,
-          "eps_actual": 0.32,
+          "eps_actual": 2.52,
           "surprise_pct": 16.81,
           "report_date": "2025-10-29",
           "date_source": "reported"
@@ -2844,73 +2755,66 @@
         },
         {
           "period": "2025-09-30",
-          "eps_diluted": 0.32,
-          "eps_basic": 0.32,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": 131000000.0,
           "revenue": 34515000000.0
         },
         {
           "period": "2025-12-31",
-          "eps_diluted": 7.17,
-          "eps_basic": 7.2,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": 2903000000.0,
           "revenue": 34108000000.0
         },
         {
           "period": "2026-03-31",
-          "eps_diluted": 0.51,
-          "eps_basic": 0.51,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": 205000000.0,
           "revenue": 32540000000.0
         },
         {
           "period": "2026-06-30",
-          "eps_diluted": 9.55,
-          "eps_basic": 9.59,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": 3844000000.0,
           "revenue": 51004000000.0
         },
         {
           "period": "2026-09-30",
-          "eps_diluted": 14.08,
-          "eps_basic": 14.14,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": 5614000000.0,
           "revenue": 50540000000.0
         }
       ],
       "eps_annual": [
         {
-          "period": "2021-12-31",
+          "period": "2022-12-31",
           "eps_diluted": null,
           "eps_basic": null,
-          "net_income": null,
-          "revenue": null
-        },
-        {
-          "period": "2022-12-31",
-          "eps_diluted": 23.27,
-          "eps_basic": 23.36,
           "net_income": 11014000000.0,
           "revenue": 169990000000.0
         },
         {
           "period": "2023-12-31",
-          "eps_diluted": 15.48,
-          "eps_basic": 15.56,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": 7004000000.0,
           "revenue": 147399000000.0
         },
         {
           "period": "2024-12-31",
-          "eps_diluted": 4.99,
-          "eps_basic": 5.01,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": 2107000000.0,
           "revenue": 143153000000.0
         },
         {
           "period": "2025-12-31",
-          "eps_diluted": 10.79,
-          "eps_basic": 10.82,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": 4394000000.0,
           "revenue": 132376000000.0
         }
@@ -2924,12 +2828,12 @@
         "country": "United States",
         "region": "us",
         "peers": [
-          "MPC",
           "VLO",
+          "MPC",
           "DINO",
           "SUN",
           "PBF",
-          "CVI"
+          "DK"
         ]
       },
       "comparison": {
@@ -2944,18 +2848,18 @@
             "exchange": "NYQ",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 251.23,
-            "change_pct": -0.617112,
-            "market_cap": 97997873152.0,
-            "market_cap_usd": 97997873152.0,
-            "enterprise_value": 111851880448.0,
-            "pe": 8.106809,
-            "forward_pe": 8.073001,
-            "pb": 2.854497,
-            "ps": 0.5826548,
-            "peg": 0.6152,
-            "ev_ebitda": 7.273,
-            "ev_revenue": 0.665,
+            "price": 260.475,
+            "change_pct": 0.12877353,
+            "market_cap": 101604098048.0,
+            "market_cap_usd": 101604098048.0,
+            "enterprise_value": 115327426560.0,
+            "pe": 8.352149,
+            "forward_pe": 9.18205,
+            "pb": 2.9589148,
+            "ps": 0.6039683,
+            "peg": 0.35,
+            "ev_ebitda": 7.499,
+            "ev_revenue": 0.686,
             "roe": 0.39835998,
             "roa": 0.10637,
             "gross_margin": 0.15079,
@@ -2966,7 +2870,7 @@
             "debt_to_equity": 52.193,
             "current_ratio": 1.344,
             "quick_ratio": 0.918,
-            "dividend_yield_pct": 2.12,
+            "dividend_yield_pct": 2.05,
             "beta": 0.717
           },
           {
@@ -2978,18 +2882,18 @@
             "exchange": "NYQ",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 356.86,
-            "change_pct": 0.039242,
-            "market_cap": 99522691072.0,
-            "market_cap_usd": 99522691072.0,
-            "enterprise_value": 103793688576.0,
-            "pe": 8.115988,
-            "forward_pe": 6.9668055,
-            "pb": 3.5577133,
-            "ps": 0.67920136,
-            "peg": 1.2046,
-            "ev_ebitda": 5.003,
-            "ev_revenue": 0.708,
+            "price": 379.19,
+            "change_pct": 1.0795937,
+            "market_cap": 105750183936.0,
+            "market_cap_usd": 105750183936.0,
+            "enterprise_value": 108891693056.0,
+            "pe": 8.617539,
+            "forward_pe": 8.571622,
+            "pb": 3.771559,
+            "ps": 0.7200265,
+            "peg": 0.59,
+            "ev_ebitda": 5.248,
+            "ev_revenue": 0.743,
             "roe": 0.46872002,
             "roa": 0.17681,
             "gross_margin": 0.19519,
@@ -3000,8 +2904,8 @@
             "debt_to_equity": 35.391,
             "current_ratio": 1.724,
             "quick_ratio": 1.129,
-            "dividend_yield_pct": 1.35,
-            "beta": 0.552
+            "dividend_yield_pct": 1.28,
+            "beta": 0.608
           },
           {
             "symbol": "MPC",
@@ -3012,18 +2916,18 @@
             "exchange": "NYQ",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 375.78,
-            "change_pct": -0.781537,
-            "market_cap": 102318235648.0,
-            "market_cap_usd": 102318235648.0,
-            "enterprise_value": 129806237696.0,
-            "pe": 7.503594,
-            "forward_pe": 6.55155,
-            "pb": 4.4525805,
-            "ps": 0.58334565,
-            "peg": 0.8467,
-            "ev_ebitda": 5.466,
-            "ev_revenue": 0.74,
+            "price": 379.49,
+            "change_pct": 0.8933043,
+            "market_cap": 103328399360.0,
+            "market_cap_usd": 103328399360.0,
+            "enterprise_value": 129901535232.0,
+            "pe": 7.5212007,
+            "forward_pe": 7.3534174,
+            "pb": 4.497784,
+            "ps": 0.58926785,
+            "peg": 0.06,
+            "ev_ebitda": 5.47,
+            "ev_revenue": 0.741,
             "roe": 0.6046,
             "roa": 0.13753,
             "gross_margin": 0.16202,
@@ -3035,7 +2939,7 @@
             "current_ratio": 1.446,
             "quick_ratio": 1.068,
             "dividend_yield_pct": 1.17,
-            "beta": 0.509
+            "beta": 0.571
           },
           {
             "symbol": "DINO",
@@ -3046,30 +2950,30 @@
             "exchange": "NYQ",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 91.39,
-            "change_pct": 0.0437886,
-            "market_cap": 15469691904.0,
-            "market_cap_usd": 15469691904.0,
-            "enterprise_value": 15753610240.0,
-            "pe": 4.658002,
-            "forward_pe": 5.215669,
-            "pb": 1.3476567,
-            "ps": 0.44409746,
-            "peg": 0.6643,
-            "ev_ebitda": 2.937,
-            "ev_revenue": 0.452,
+            "price": 89.915,
+            "change_pct": 0.40759113,
+            "market_cap": 15220017152.0,
+            "market_cap_usd": 15220017152.0,
+            "enterprise_value": 15438287872.0,
+            "pe": 4.5828233,
+            "forward_pe": 6.0475154,
+            "pb": 1.3259062,
+            "ps": 0.4369299,
+            "peg": 0.1,
+            "ev_ebitda": 2.85,
+            "ev_revenue": 0.443,
             "roe": 0.33206,
-            "roa": 0.15766,
+            "roa": 0.15944,
             "gross_margin": 0.18014,
-            "operating_margin": 0.13745,
+            "operating_margin": 0.139,
             "profit_margin": 0.10125,
             "revenue_growth": 0.497,
             "earnings_growth": 4.306,
             "debt_to_equity": 28.522,
             "current_ratio": 2.266,
             "quick_ratio": 1.378,
-            "dividend_yield_pct": 2.3,
-            "beta": 0.714
+            "dividend_yield_pct": 2.35,
+            "beta": 0.79
           },
           {
             "symbol": "SUN",
@@ -3080,18 +2984,18 @@
             "exchange": "TEX",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 64.78,
-            "change_pct": -1.4603,
-            "market_cap": 12205454336.0,
-            "market_cap_usd": 12205454336.0,
-            "enterprise_value": 24308170752.0,
-            "pe": 10.887395,
-            "forward_pe": 12.370717,
-            "pb": 1.260581,
-            "ps": 0.2366407,
-            "peg": 3.53,
-            "ev_ebitda": 6.921,
-            "ev_revenue": 0.471,
+            "price": 66.695,
+            "change_pct": -0.4255056,
+            "market_cap": 12566267904.0,
+            "market_cap_usd": 12566267904.0,
+            "enterprise_value": 24609343488.0,
+            "pe": 11.209244,
+            "forward_pe": 12.736415,
+            "pb": 1.2978458,
+            "ps": 0.2436362,
+            "peg": 3.6,
+            "ev_ebitda": 7.007,
+            "ev_revenue": 0.477,
             "roe": 0.21675,
             "roa": 0.06276,
             "gross_margin": 0.10929,
@@ -3102,8 +3006,8 @@
             "debt_to_equity": 172.968,
             "current_ratio": 1.285,
             "quick_ratio": 0.837,
-            "dividend_yield_pct": 6.27,
-            "beta": 0.407
+            "dividend_yield_pct": 6.06,
+            "beta": 0.445
           },
           {
             "symbol": "PBF",
@@ -3114,18 +3018,18 @@
             "exchange": "NYQ",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 61.21,
-            "change_pct": 1.52595,
-            "market_cap": 7426311680.0,
-            "market_cap_usd": 7426311680.0,
-            "enterprise_value": 7740811264.0,
-            "pe": 2.6787746,
-            "forward_pe": 3.3686357,
-            "pb": 0.9334208,
-            "ps": 0.19112934,
-            "peg": 1.87,
-            "ev_ebitda": 2.543,
-            "ev_revenue": 0.199,
+            "price": 65.035,
+            "change_pct": 3.738609,
+            "market_cap": 7890380800.0,
+            "market_cap_usd": 7890380800.0,
+            "enterprise_value": 7920372736.0,
+            "pe": 2.8913815,
+            "forward_pe": 4.52128,
+            "pb": 0.9925125,
+            "ps": 0.2032291,
+            "peg": 1.94,
+            "ev_ebitda": 2.602,
+            "ev_revenue": 0.204,
             "roe": 0.40652,
             "roa": 0.11375,
             "gross_margin": 0.09929,
@@ -3136,42 +3040,42 @@
             "debt_to_equity": 33.453,
             "current_ratio": 1.593,
             "quick_ratio": 0.914,
-            "dividend_yield_pct": 2.12,
-            "beta": 0.113
+            "dividend_yield_pct": 2.07,
+            "beta": 0.208
           },
           {
-            "symbol": "CVI",
-            "name": "CVR Energy, Inc.",
+            "symbol": "DK",
+            "name": "Delek US Holdings, Inc.",
             "sector": "Energy",
             "industry": "Oil & Gas Refining & Marketing",
             "country": "United States",
             "exchange": "NYQ",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 31.78,
-            "change_pct": -0.500939,
-            "market_cap": 3529037056.0,
-            "market_cap_usd": 3529037056.0,
-            "enterprise_value": 3886862336.0,
-            "pe": 12.08365,
-            "forward_pe": 3.9622183,
-            "pb": 2.9445012,
-            "ps": 0.35973874,
-            "peg": 0.2,
-            "ev_ebitda": 4.096,
-            "ev_revenue": 0.396,
-            "roe": 0.28982002,
-            "roa": 0.0808,
-            "gross_margin": 0.11366,
-            "operating_margin": 0.057800002,
-            "profit_margin": 0.02701,
-            "revenue_growth": 0.688,
-            "earnings_growth": 0.524,
-            "debt_to_equity": 143.039,
-            "current_ratio": 1.732,
-            "quick_ratio": 1.24,
-            "dividend_yield_pct": 1.25,
-            "beta": 0.811
+            "price": 57.835,
+            "change_pct": 1.340458,
+            "market_cap": 3505619456.0,
+            "market_cap_usd": 3505619456.0,
+            "enterprise_value": 6121949696.0,
+            "pe": 3.054411,
+            "forward_pe": 6.5314517,
+            "pb": 2.6874275,
+            "ps": 0.25849602,
+            "peg": 0.01,
+            "ev_ebitda": 2.718,
+            "ev_revenue": 0.451,
+            "roe": 1.1748201,
+            "roa": 0.14624,
+            "gross_margin": 0.18078,
+            "operating_margin": 0.13426,
+            "profit_margin": 0.08703,
+            "revenue_growth": 0.521,
+            "earnings_growth": 5.229,
+            "debt_to_equity": 218.211,
+            "current_ratio": 1.325,
+            "quick_ratio": 0.883,
+            "dividend_yield_pct": 2.1,
+            "beta": 0.653
           }
         ],
         "missing": []
@@ -3180,6 +3084,48 @@
     "sec_filings": {
       "success": true,
       "data": [
+        {
+          "accessionNumber": "0002021896-26-000014",
+          "filingDate": "2026-12-18",
+          "reportDate": "2026-12-17",
+          "acceptanceDateTime": "2026-12-18T22:14:00.000Z",
+          "act": "",
+          "form": "4",
+          "fileNumber": "",
+          "filmNumber": "",
+          "items": "",
+          "core_type": "4",
+          "size": 6023,
+          "isXBRL": 0,
+          "isInlineXBRL": 0,
+          "isXBRLNumeric": 0.0,
+          "primaryDocument": "xslF345X06/ownership.xml",
+          "primaryDocDescription": "4",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000202189626000014/xslF345X06/ownership.xml",
+          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0002021896-26-000014.txt",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0002021896-26-000014-index.htm"
+        },
+        {
+          "accessionNumber": "0001958244-26-000812",
+          "filingDate": "2026-12-17",
+          "reportDate": "",
+          "acceptanceDateTime": "2026-12-17T21:58:40.000Z",
+          "act": "33",
+          "form": "144",
+          "fileNumber": "001-35349",
+          "filmNumber": "261656538",
+          "items": "",
+          "core_type": "144",
+          "size": 4885,
+          "isXBRL": 0,
+          "isInlineXBRL": 0,
+          "isXBRLNumeric": 0.0,
+          "primaryDocument": "xsl144X01/primary_doc.xml",
+          "primaryDocDescription": "",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000195824426000812/xsl144X01/primary_doc.xml",
+          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001958244-26-000812.txt",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001958244-26-000812-index.htm"
+        },
         {
           "accessionNumber": "0001853212-26-000018",
           "filingDate": "2026-12-03",
@@ -3475,27 +3421,6 @@
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001932551-26-000008-index.htm"
         },
         {
-          "accessionNumber": "0001641265-26-000010",
-          "filingDate": "2026-08-12",
-          "reportDate": "2026-08-10",
-          "acceptanceDateTime": "2026-08-12T21:01:21.000Z",
-          "act": "",
-          "form": "4",
-          "fileNumber": "",
-          "filmNumber": "",
-          "items": "",
-          "core_type": "4",
-          "size": 13175,
-          "isXBRL": 0,
-          "isInlineXBRL": 0,
-          "isXBRLNumeric": 0.0,
-          "primaryDocument": "xslF345X06/wk-form4_1786568479.xml",
-          "primaryDocDescription": "FORM 4",
-          "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000164126526000010/xslF345X06/wk-form4_1786568479.xml",
-          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001641265-26-000010.txt",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001641265-26-000010-index.htm"
-        },
-        {
           "accessionNumber": "0001628280-26-056365",
           "filingDate": "2026-08-12",
           "reportDate": "",
@@ -3515,6 +3440,27 @@
           "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000162828026056365/xsl144X01/primary_doc.xml",
           "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001628280-26-056365.txt",
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001628280-26-056365-index.htm"
+        },
+        {
+          "accessionNumber": "0001641265-26-000010",
+          "filingDate": "2026-08-12",
+          "reportDate": "2026-08-10",
+          "acceptanceDateTime": "2026-08-12T21:01:21.000Z",
+          "act": "",
+          "form": "4",
+          "fileNumber": "",
+          "filmNumber": "",
+          "items": "",
+          "core_type": "4",
+          "size": 13175,
+          "isXBRL": 0,
+          "isInlineXBRL": 0,
+          "isXBRLNumeric": 0.0,
+          "primaryDocument": "xslF345X06/wk-form4_1786568479.xml",
+          "primaryDocDescription": "FORM 4",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000164126526000010/xslF345X06/wk-form4_1786568479.xml",
+          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001641265-26-000010.txt",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001641265-26-000010-index.htm"
         },
         {
           "accessionNumber": "0001628280-26-055724",
@@ -4105,27 +4051,6 @@
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001652795-26-000005-index.htm"
         },
         {
-          "accessionNumber": "0001193125-26-139106",
-          "filingDate": "2026-04-02",
-          "reportDate": "",
-          "acceptanceDateTime": "2026-04-02T12:53:24.000Z",
-          "act": "34",
-          "form": "DEFA14A",
-          "fileNumber": "001-35349",
-          "filmNumber": "26830807",
-          "items": "",
-          "core_type": "DEFA14A",
-          "size": 673062,
-          "isXBRL": 0,
-          "isInlineXBRL": 0,
-          "isXBRLNumeric": null,
-          "primaryDocument": "d64683ddefa14a.htm",
-          "primaryDocDescription": "DEFA14A",
-          "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000119312526139106/d64683ddefa14a.htm",
-          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001193125-26-139106.txt",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001193125-26-139106-index.htm"
-        },
-        {
           "accessionNumber": "0001534701-26-000010",
           "filingDate": "2026-04-02",
           "reportDate": "2026-05-13",
@@ -4145,6 +4070,27 @@
           "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm",
           "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001534701-26-000010.txt",
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001534701-26-000010-index.htm"
+        },
+        {
+          "accessionNumber": "0001193125-26-139106",
+          "filingDate": "2026-04-02",
+          "reportDate": "",
+          "acceptanceDateTime": "2026-04-02T12:53:24.000Z",
+          "act": "34",
+          "form": "DEFA14A",
+          "fileNumber": "001-35349",
+          "filmNumber": "26830807",
+          "items": "",
+          "core_type": "DEFA14A",
+          "size": 673062,
+          "isXBRL": 0,
+          "isInlineXBRL": 0,
+          "isXBRLNumeric": null,
+          "primaryDocument": "d64683ddefa14a.htm",
+          "primaryDocDescription": "DEFA14A",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000119312526139106/d64683ddefa14a.htm",
+          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001193125-26-139106.txt",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001193125-26-139106-index.htm"
         },
         {
           "accessionNumber": "0001193125-26-139125",
@@ -4462,27 +4408,6 @@
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001663211-26-000008-index.htm"
         },
         {
-          "accessionNumber": "0001628280-26-015210",
-          "filingDate": "2026-03-05",
-          "reportDate": "",
-          "acceptanceDateTime": "2026-03-05T21:16:45.000Z",
-          "act": "33",
-          "form": "144",
-          "fileNumber": "001-35349",
-          "filmNumber": "26726358",
-          "items": "",
-          "core_type": "144",
-          "size": 4213,
-          "isXBRL": 0,
-          "isInlineXBRL": 0,
-          "isXBRLNumeric": null,
-          "primaryDocument": "xsl144X01/primary_doc.xml",
-          "primaryDocDescription": "",
-          "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000162828026015210/xsl144X01/primary_doc.xml",
-          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001628280-26-015210.txt",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001628280-26-015210-index.htm"
-        },
-        {
           "accessionNumber": "0001628280-26-015213",
           "filingDate": "2026-03-05",
           "reportDate": "",
@@ -4502,6 +4427,27 @@
           "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000162828026015213/xsl144X01/primary_doc.xml",
           "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001628280-26-015213.txt",
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001628280-26-015213-index.htm"
+        },
+        {
+          "accessionNumber": "0001628280-26-015210",
+          "filingDate": "2026-03-05",
+          "reportDate": "",
+          "acceptanceDateTime": "2026-03-05T21:16:45.000Z",
+          "act": "33",
+          "form": "144",
+          "fileNumber": "001-35349",
+          "filmNumber": "26726358",
+          "items": "",
+          "core_type": "144",
+          "size": 4213,
+          "isXBRL": 0,
+          "isInlineXBRL": 0,
+          "isXBRLNumeric": null,
+          "primaryDocument": "xsl144X01/primary_doc.xml",
+          "primaryDocDescription": "",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000162828026015210/xsl144X01/primary_doc.xml",
+          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001628280-26-015210.txt",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001628280-26-015210-index.htm"
         },
         {
           "accessionNumber": "0001534701-26-000006",
@@ -4777,27 +4723,6 @@
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001932551-26-000003-index.htm"
         },
         {
-          "accessionNumber": "0001853212-26-000005",
-          "filingDate": "2026-02-09",
-          "reportDate": "2026-02-07",
-          "acceptanceDateTime": "2026-02-09T22:39:38.000Z",
-          "act": "",
-          "form": "4",
-          "fileNumber": "",
-          "filmNumber": "",
-          "items": "",
-          "core_type": "4",
-          "size": 6376,
-          "isXBRL": 0,
-          "isInlineXBRL": 0,
-          "isXBRLNumeric": null,
-          "primaryDocument": "xslF345X05/wk-form4_1770676776.xml",
-          "primaryDocDescription": "FORM 4",
-          "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000185321226000005/xslF345X05/wk-form4_1770676776.xml",
-          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001853212-26-000005.txt",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001853212-26-000005-index.htm"
-        },
-        {
           "accessionNumber": "0001641265-26-000003",
           "filingDate": "2026-02-09",
           "reportDate": "2026-02-07",
@@ -4817,6 +4742,27 @@
           "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000164126526000003/xslF345X05/wk-form4_1770676801.xml",
           "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001641265-26-000003.txt",
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001641265-26-000003-index.htm"
+        },
+        {
+          "accessionNumber": "0001853212-26-000005",
+          "filingDate": "2026-02-09",
+          "reportDate": "2026-02-07",
+          "acceptanceDateTime": "2026-02-09T22:39:38.000Z",
+          "act": "",
+          "form": "4",
+          "fileNumber": "",
+          "filmNumber": "",
+          "items": "",
+          "core_type": "4",
+          "size": 6376,
+          "isXBRL": 0,
+          "isInlineXBRL": 0,
+          "isXBRLNumeric": null,
+          "primaryDocument": "xslF345X05/wk-form4_1770676776.xml",
+          "primaryDocDescription": "FORM 4",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000185321226000005/xslF345X05/wk-form4_1770676776.xml",
+          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001853212-26-000005.txt",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001853212-26-000005-index.htm"
         },
         {
           "accessionNumber": "0001663211-26-000003",
@@ -5029,25 +4975,25 @@
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001194624-26-000002-index.htm"
         },
         {
-          "accessionNumber": "0001706213-26-000002",
+          "accessionNumber": "0001872850-26-000002",
           "filingDate": "2026-01-20",
           "reportDate": "2026-01-15",
-          "acceptanceDateTime": "2026-01-20T22:09:43.000Z",
+          "acceptanceDateTime": "2026-01-20T22:09:07.000Z",
           "act": "",
           "form": "4",
           "fileNumber": "",
           "filmNumber": "",
           "items": "",
           "core_type": "4",
-          "size": 4999,
+          "size": 4954,
           "isXBRL": 0,
           "isInlineXBRL": 0,
           "isXBRLNumeric": null,
-          "primaryDocument": "xslF345X05/wk-form4_1768946981.xml",
+          "primaryDocument": "xslF345X05/wk-form4_1768946944.xml",
           "primaryDocDescription": "FORM 4",
-          "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000170621326000002/xslF345X05/wk-form4_1768946981.xml",
-          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001706213-26-000002.txt",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001706213-26-000002-index.htm"
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000187285026000002/xslF345X05/wk-form4_1768946944.xml",
+          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001872850-26-000002.txt",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001872850-26-000002-index.htm"
         },
         {
           "accessionNumber": "0001518599-26-000002",
@@ -5071,25 +5017,25 @@
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001518599-26-000002-index.htm"
         },
         {
-          "accessionNumber": "0001872850-26-000002",
+          "accessionNumber": "0001706213-26-000002",
           "filingDate": "2026-01-20",
           "reportDate": "2026-01-15",
-          "acceptanceDateTime": "2026-01-20T22:09:07.000Z",
+          "acceptanceDateTime": "2026-01-20T22:09:43.000Z",
           "act": "",
           "form": "4",
           "fileNumber": "",
           "filmNumber": "",
           "items": "",
           "core_type": "4",
-          "size": 4954,
+          "size": 4999,
           "isXBRL": 0,
           "isInlineXBRL": 0,
           "isXBRLNumeric": null,
-          "primaryDocument": "xslF345X05/wk-form4_1768946944.xml",
+          "primaryDocument": "xslF345X05/wk-form4_1768946981.xml",
           "primaryDocDescription": "FORM 4",
-          "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000187285026000002/xslF345X05/wk-form4_1768946944.xml",
-          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001872850-26-000002.txt",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001872850-26-000002-index.htm"
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000170621326000002/xslF345X05/wk-form4_1768946981.xml",
+          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001706213-26-000002.txt",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001706213-26-000002-index.htm"
         },
         {
           "accessionNumber": "0002012212-26-000002",
@@ -5237,48 +5183,6 @@
           "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000177260326000002/xslF345X05/wk-form4_1768000229.xml",
           "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001772603-26-000002.txt",
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001772603-26-000002-index.htm"
-        },
-        {
-          "accessionNumber": "0001628280-26-001594",
-          "filingDate": "2026-01-09",
-          "reportDate": "",
-          "acceptanceDateTime": "2026-01-09T21:15:43.000Z",
-          "act": "33",
-          "form": "144",
-          "fileNumber": "001-35349",
-          "filmNumber": "26523250",
-          "items": "",
-          "core_type": "144",
-          "size": 4279,
-          "isXBRL": 0,
-          "isInlineXBRL": 0,
-          "isXBRLNumeric": null,
-          "primaryDocument": "xsl144X01/primary_doc.xml",
-          "primaryDocDescription": "",
-          "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000162828026001594/xsl144X01/primary_doc.xml",
-          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001628280-26-001594.txt",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001628280-26-001594-index.htm"
-        },
-        {
-          "accessionNumber": "0001193125-25-324868",
-          "filingDate": "2025-12-18",
-          "reportDate": "",
-          "acceptanceDateTime": "2025-12-18T21:22:29.000Z",
-          "act": "33",
-          "form": "S-8",
-          "fileNumber": "333-292242",
-          "filmNumber": "251583371",
-          "items": "",
-          "core_type": "S-8",
-          "size": 812183,
-          "isXBRL": 1,
-          "isInlineXBRL": 1,
-          "isXBRLNumeric": null,
-          "primaryDocument": "d14743ds8.htm",
-          "primaryDocDescription": "S-8",
-          "filing_url": "https://www.sec.gov/Archives/edgar/data/1534701/000119312525324868/d14743ds8.htm",
-          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001193125-25-324868.txt",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001193125-25-324868-index.htm"
         }
       ],
       "parameters": {
@@ -5501,6 +5405,14 @@
       "success": true,
       "data": [
         {
+          "filing_date": "2026-12-18",
+          "report_date": "2026-12-17",
+          "accession_number": "0002021896-26-000014",
+          "form": "4",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000202189626000014/xslF345X06/ownership.xml",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0002021896-26-000014-index.htm"
+        },
+        {
           "filing_date": "2026-12-03",
           "report_date": "2026-12-01",
           "accession_number": "0001853212-26-000018",
@@ -5695,6 +5607,46 @@
         {
           "filing_date": "2026-02-12",
           "report_date": "2026-02-10",
+          "accession_number": "0001663211-26-000006",
+          "form": "4",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000166321126000006/xslF345X05/wk-form4_1770938881.xml",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001663211-26-000006-index.htm"
+        },
+        {
+          "filing_date": "2026-02-12",
+          "report_date": "2026-02-10",
+          "accession_number": "0001641265-26-000006",
+          "form": "4",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000164126526000006/xslF345X05/wk-form4_1770938774.xml",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001641265-26-000006-index.htm"
+        },
+        {
+          "filing_date": "2026-02-12",
+          "report_date": "2026-02-10",
+          "accession_number": "0001772603-26-000010",
+          "form": "4",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000177260326000010/xslF345X05/wk-form4_1770938830.xml",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001772603-26-000010-index.htm"
+        },
+        {
+          "filing_date": "2026-02-12",
+          "report_date": "2026-02-10",
+          "accession_number": "0001453186-26-000006",
+          "form": "4",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000145318626000006/xslF345X05/wk-form4_1770938667.xml",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001453186-26-000006-index.htm"
+        },
+        {
+          "filing_date": "2026-02-12",
+          "report_date": "2026-02-10",
+          "accession_number": "0001853212-26-000008",
+          "form": "4",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000185321226000008/xslF345X05/wk-form4_1770938934.xml",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001853212-26-000008-index.htm"
+        },
+        {
+          "filing_date": "2026-02-12",
+          "report_date": "2026-02-10",
           "accession_number": "0002021896-26-000006",
           "form": "4",
           "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000202189626000006/xslF345X05/wk-form4_1770939021.xml",
@@ -5709,52 +5661,12 @@
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001932551-26-000006-index.htm"
         },
         {
-          "filing_date": "2026-02-12",
-          "report_date": "2026-02-10",
-          "accession_number": "0001853212-26-000008",
-          "form": "4",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000185321226000008/xslF345X05/wk-form4_1770938934.xml",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001853212-26-000008-index.htm"
-        },
-        {
-          "filing_date": "2026-02-12",
-          "report_date": "2026-02-10",
-          "accession_number": "0001663211-26-000006",
-          "form": "4",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000166321126000006/xslF345X05/wk-form4_1770938881.xml",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001663211-26-000006-index.htm"
-        },
-        {
-          "filing_date": "2026-02-12",
-          "report_date": "2026-02-10",
-          "accession_number": "0001772603-26-000010",
-          "form": "4",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000177260326000010/xslF345X05/wk-form4_1770938830.xml",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001772603-26-000010-index.htm"
-        },
-        {
-          "filing_date": "2026-02-12",
-          "report_date": "2026-02-10",
-          "accession_number": "0001641265-26-000006",
-          "form": "4",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000164126526000006/xslF345X05/wk-form4_1770938774.xml",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001641265-26-000006-index.htm"
-        },
-        {
-          "filing_date": "2026-02-12",
-          "report_date": "2026-02-10",
-          "accession_number": "0001453186-26-000006",
-          "form": "4",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000145318626000006/xslF345X05/wk-form4_1770938667.xml",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001453186-26-000006-index.htm"
-        },
-        {
           "filing_date": "2026-02-09",
           "report_date": "2026-02-07",
-          "accession_number": "0002021896-26-000003",
+          "accession_number": "0001853212-26-000005",
           "form": "4",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000202189626000003/xslF345X05/wk-form4_1770676743.xml",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0002021896-26-000003-index.htm"
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000185321226000005/xslF345X05/wk-form4_1770676776.xml",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001853212-26-000005-index.htm"
         },
         {
           "filing_date": "2026-02-09",
@@ -5767,6 +5679,14 @@
         {
           "filing_date": "2026-02-09",
           "report_date": "2026-02-07",
+          "accession_number": "0002021896-26-000003",
+          "form": "4",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000202189626000003/xslF345X05/wk-form4_1770676743.xml",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0002021896-26-000003-index.htm"
+        },
+        {
+          "filing_date": "2026-02-09",
+          "report_date": "2026-02-07",
           "accession_number": "0001932551-26-000003",
           "form": "4",
           "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000193255126000003/xslF345X05/wk-form4_1770676677.xml",
@@ -5775,18 +5695,10 @@
         {
           "filing_date": "2026-02-09",
           "report_date": "2026-02-07",
-          "accession_number": "0001772603-26-000007",
+          "accession_number": "0001641265-26-000003",
           "form": "4",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000177260326000007/xslF345X05/wk-form4_1770676885.xml",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001772603-26-000007-index.htm"
-        },
-        {
-          "filing_date": "2026-02-09",
-          "report_date": "2026-02-07",
-          "accession_number": "0001853212-26-000005",
-          "form": "4",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000185321226000005/xslF345X05/wk-form4_1770676776.xml",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001853212-26-000005-index.htm"
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000164126526000003/xslF345X05/wk-form4_1770676801.xml",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001641265-26-000003-index.htm"
         },
         {
           "filing_date": "2026-02-09",
@@ -5799,10 +5711,10 @@
         {
           "filing_date": "2026-02-09",
           "report_date": "2026-02-07",
-          "accession_number": "0001641265-26-000003",
+          "accession_number": "0001772603-26-000007",
           "form": "4",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000164126526000003/xslF345X05/wk-form4_1770676801.xml",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001641265-26-000003-index.htm"
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000177260326000007/xslF345X05/wk-form4_1770676885.xml",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001772603-26-000007-index.htm"
         },
         {
           "filing_date": "2026-02-05",
@@ -5811,14 +5723,6 @@
           "form": "4",
           "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000177260326000005/xslF345X05/wk-form4_1770329475.xml",
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001772603-26-000005-index.htm"
-        },
-        {
-          "filing_date": "2026-01-20",
-          "report_date": "2026-01-15",
-          "accession_number": "0001524595-26-000002",
-          "form": "4",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000152459526000002/xslF345X05/wk-form4_1768947047.xml",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001524595-26-000002-index.htm"
         },
         {
           "filing_date": "2026-01-20",
@@ -5835,6 +5739,14 @@
           "form": "4",
           "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000122791826000002/xslF345X05/wk-form4_1768946876.xml",
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001227918-26-000002-index.htm"
+        },
+        {
+          "filing_date": "2026-01-20",
+          "report_date": "2026-01-15",
+          "accession_number": "0001194624-26-000002",
+          "form": "4",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000119462426000002/xslF345X05/wk-form4_1768946910.xml",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001194624-26-000002-index.htm"
         },
         {
           "filing_date": "2026-01-20",
@@ -5863,10 +5775,10 @@
         {
           "filing_date": "2026-01-20",
           "report_date": "2026-01-15",
-          "accession_number": "0001194624-26-000002",
+          "accession_number": "0001524595-26-000002",
           "form": "4",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000119462426000002/xslF345X05/wk-form4_1768946910.xml",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001194624-26-000002-index.htm"
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000152459526000002/xslF345X05/wk-form4_1768947047.xml",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001524595-26-000002-index.htm"
         },
         {
           "filing_date": "2026-01-20",
@@ -5875,6 +5787,14 @@
           "form": "4",
           "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000201221226000002/xslF345X05/wk-form4_1768947079.xml",
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0002012212-26-000002-index.htm"
+        },
+        {
+          "filing_date": "2026-01-20",
+          "report_date": "2026-01-15",
+          "accession_number": "0001216478-26-000002",
+          "form": "4",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000121647826000002/xslF345X05/wk-form4_1768947113.xml",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001216478-26-000002-index.htm"
         },
         {
           "filing_date": "2026-01-20",
@@ -5909,14 +5829,6 @@
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001409860-26-000002-index.htm"
         },
         {
-          "filing_date": "2026-01-20",
-          "report_date": "2026-01-15",
-          "accession_number": "0001216478-26-000002",
-          "form": "4",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000121647826000002/xslF345X05/wk-form4_1768947113.xml",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001216478-26-000002-index.htm"
-        },
-        {
           "filing_date": "2026-01-09",
           "report_date": "2026-01-09",
           "accession_number": "0001772603-26-000002",
@@ -5927,26 +5839,10 @@
         {
           "filing_date": "2025-12-11",
           "report_date": "2025-12-10",
-          "accession_number": "0001663211-25-000006",
+          "accession_number": "0001453186-25-000003",
           "form": "4",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000166321125000006/xslF345X05/wk-form4_1765498045.xml",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001663211-25-000006-index.htm"
-        },
-        {
-          "filing_date": "2025-12-11",
-          "report_date": "2025-12-10",
-          "accession_number": "0001641265-25-000008",
-          "form": "4",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000164126525000008/xslF345X05/wk-form4_1765497937.xml",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001641265-25-000008-index.htm"
-        },
-        {
-          "filing_date": "2025-12-11",
-          "report_date": "2025-12-10",
-          "accession_number": "0002021896-25-000003",
-          "form": "4",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000202189625000003/xslF345X05/wk-form4_1765497990.xml",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0002021896-25-000003-index.htm"
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000145318625000003/xslF345X05/wk-form4_1765498214.xml",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001453186-25-000003-index.htm"
         },
         {
           "filing_date": "2025-12-11",
@@ -5967,10 +5863,26 @@
         {
           "filing_date": "2025-12-11",
           "report_date": "2025-12-10",
-          "accession_number": "0001453186-25-000003",
+          "accession_number": "0001663211-25-000006",
           "form": "4",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000145318625000003/xslF345X05/wk-form4_1765498214.xml",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001453186-25-000003-index.htm"
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000166321125000006/xslF345X05/wk-form4_1765498045.xml",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001663211-25-000006-index.htm"
+        },
+        {
+          "filing_date": "2025-12-11",
+          "report_date": "2025-12-10",
+          "accession_number": "0002021896-25-000003",
+          "form": "4",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000202189625000003/xslF345X05/wk-form4_1765497990.xml",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0002021896-25-000003-index.htm"
+        },
+        {
+          "filing_date": "2025-12-11",
+          "report_date": "2025-12-10",
+          "accession_number": "0001641265-25-000008",
+          "form": "4",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000164126525000008/xslF345X05/wk-form4_1765497937.xml",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001641265-25-000008-index.htm"
         },
         {
           "filing_date": "2025-12-02",
@@ -6062,19 +5974,19 @@
         },
         {
           "filing_date": "2025-08-01",
-          "report_date": "2025-07-30",
-          "accession_number": "0001534701-25-000143",
-          "form": "4",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000153470125000143/xslF345X05/wk-form4_1754085664.xml",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001534701-25-000143-index.htm"
-        },
-        {
-          "filing_date": "2025-08-01",
           "report_date": "2025-07-31",
           "accession_number": "0001534701-25-000142",
           "form": "4",
           "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000153470125000142/xslF345X05/wk-form4_1754085657.xml",
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001534701-25-000142-index.htm"
+        },
+        {
+          "filing_date": "2025-08-01",
+          "report_date": "2025-07-30",
+          "accession_number": "0001534701-25-000143",
+          "form": "4",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000153470125000143/xslF345X05/wk-form4_1754085664.xml",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001534701-25-000143-index.htm"
         },
         {
           "filing_date": "2025-07-09",
@@ -6255,18 +6167,18 @@
         {
           "filing_date": "2025-02-11",
           "report_date": "2025-02-08",
-          "accession_number": "0001534701-25-000045",
-          "form": "4",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000153470125000045/xslF345X05/wk-form4_1739311034.xml",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001534701-25-000045-index.htm"
-        },
-        {
-          "filing_date": "2025-02-11",
-          "report_date": "2025-02-08",
           "accession_number": "0001534701-25-000047",
           "form": "4",
           "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000153470125000047/xslF345X05/wk-form4_1739311056.xml",
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001534701-25-000047-index.htm"
+        },
+        {
+          "filing_date": "2025-02-11",
+          "report_date": "2025-02-08",
+          "accession_number": "0001534701-25-000045",
+          "form": "4",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000153470125000045/xslF345X05/wk-form4_1739311034.xml",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001534701-25-000045-index.htm"
         },
         {
           "filing_date": "2025-02-11",
@@ -6279,10 +6191,10 @@
         {
           "filing_date": "2025-02-11",
           "report_date": "2025-02-08",
-          "accession_number": "0001534701-25-000050",
+          "accession_number": "0001534701-25-000051",
           "form": "4",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000153470125000050/xslF345X05/wk-form4_1739311093.xml",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001534701-25-000050-index.htm"
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000153470125000051/xslF345X05/wk-form4_1739311105.xml",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001534701-25-000051-index.htm"
         },
         {
           "filing_date": "2025-02-11",
@@ -6291,14 +6203,6 @@
           "form": "4",
           "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000153470125000048/xslF345X05/wk-form4_1739311067.xml",
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001534701-25-000048-index.htm"
-        },
-        {
-          "filing_date": "2025-02-11",
-          "report_date": "2025-02-08",
-          "accession_number": "0001534701-25-000051",
-          "form": "4",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1534701/000153470125000051/xslF345X05/wk-form4_1739311105.xml",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1534701/0001534701-25-000051-index.htm"
         }
       ],
       "note": "Form 4 filing index only: transaction details (insider, code, shares, price) are not parsed - open document_url for them.",
@@ -6610,7 +6514,7 @@
             "cash_flow.dividends_paid"
           ],
           "values_ignored": [],
-          "history_periods": 4,
+          "history_periods": 3,
           "notes_keys": [
             "additional_paid_in_capital",
             "asset_impairment_charge",
@@ -6637,7 +6541,6 @@
             "earnings_from_equity_interest",
             "earnings_losses_from_equity_investments",
             "ebit",
-            "ebitda",
             "effect_of_exchange_rate_changes",
             "employee_benefits",
             "finished_goods",
@@ -6661,7 +6564,8 @@
             "net_income_from_continuing_and_discontinued_operation",
             "net_income_from_continuing_operation_net_minority_interest",
             "net_income_including_noncontrolling_interests",
-            "net_interest_income"
+            "net_interest_income",
+            "net_issuance_payments_of_debt"
           ]
         }
       },
@@ -6673,11 +6577,11 @@
         "results": [
           {
             "metric_name": "Overall Financial Health",
-            "value": 73.139198,
+            "value": 71.048289,
             "classification": "distressed",
             "risk_level": "high",
             "analysis_type": "quality",
-            "interpretation": "Overall financial health is distressed with composite score of 73.1 (components scored: efficiency, growth, leverage, liquidity, profitability, quality)",
+            "interpretation": "Overall financial health is distressed with composite score of 71.0 (components scored: efficiency, growth, leverage, liquidity, profitability, quality)",
             "methodology": "Weighted composite of the available component scores (weights re-normalised over the components that could be scored)",
             "benchmark_comparison": null,
             "limitations": null,
@@ -6715,11 +6619,11 @@
           },
           {
             "metric_name": "Profitability Score",
-            "value": 62.0,
+            "value": 53.636364,
             "classification": null,
             "risk_level": "moderate",
             "analysis_type": "quality",
-            "interpretation": "Profitability Score: 62.0/100",
+            "interpretation": "Profitability Score: 53.6/100",
             "methodology": "Mean of metric risk weights in the category (low 100, moderate 70, high 40, very high 20)",
             "benchmark_comparison": null,
             "limitations": null,
@@ -6918,11 +6822,11 @@
           },
           {
             "metric_name": "Overall Risk Assessment",
-            "value": 0.280702,
+            "value": 0.283019,
             "classification": null,
             "risk_level": "moderate",
             "analysis_type": "quality",
-            "interpretation": "Moderate Risk - 28.1% of 57 assessed metrics show elevated risk",
+            "interpretation": "Moderate Risk - 28.3% of 53 assessed metrics show elevated risk",
             "methodology": "Proportion of assessed metrics at high or very high risk",
             "benchmark_comparison": null,
             "limitations": null,
@@ -6932,11 +6836,11 @@
           },
           {
             "metric_name": "Risk Concentration",
-            "value": 9,
+            "value": 8,
             "classification": null,
             "risk_level": "high",
             "analysis_type": "quality",
-            "interpretation": "Highest risk concentration in profitability with 9 high-risk metrics",
+            "interpretation": "Highest risk concentration in profitability with 8 high-risk metrics",
             "methodology": "Analysis of risk distribution across financial areas",
             "benchmark_comparison": null,
             "limitations": null,
@@ -6988,7 +6892,7 @@
             "cash_flow.dividends_paid"
           ],
           "values_ignored": [],
-          "history_periods": 4,
+          "history_periods": 3,
           "notes_keys": [
             "additional_paid_in_capital",
             "asset_impairment_charge",
@@ -7015,7 +6919,6 @@
             "earnings_from_equity_interest",
             "earnings_losses_from_equity_investments",
             "ebit",
-            "ebitda",
             "effect_of_exchange_rate_changes",
             "employee_benefits",
             "finished_goods",
@@ -7039,7 +6942,8 @@
             "net_income_from_continuing_and_discontinued_operation",
             "net_income_from_continuing_operation_net_minority_interest",
             "net_income_including_noncontrolling_interests",
-            "net_interest_income"
+            "net_interest_income",
+            "net_issuance_payments_of_debt"
           ]
         }
       }
@@ -7051,167 +6955,167 @@
     },
     "news": [
       {
-        "title": "5 Best Stocks to Buy for 2027 According to Billionaire Singer",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/5-best-stocks-buy-2027-034041586.html",
-        "published": "2026-12-04T03:40:41Z",
+        "title": "A $1.8 Billion Fund Bought These 3 Dividend Stocks Last Quarter",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/1-8-billion-fund-bought-172151456.html",
+        "published": "2026-12-31T17:21:51Z",
+        "source": "TIKR",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "These 3 Energy Stocks Keep Raising Their Dividends and One Did It Twice in 2026",
+        "url": "https://finance.yahoo.com/energy/articles/3-energy-stocks-keep-raising-194746063.html",
+        "published": "2026-12-30T19:47:46Z",
+        "source": "24/7 Wall St.",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Phillips 66 (PSX) Gained as Global Refining Capacity Constraints Drive Margin Expansion",
+        "url": "https://finance.yahoo.com/energy/articles/phillips-66-psx-gained-global-163740614.html",
+        "published": "2026-12-30T16:37:40Z",
         "source": "Insider Monkey",
         "provider": "fincept_yfinance",
         "summary": ""
       },
       {
-        "title": "U.S. Refineries Ran at 97.8% of Capacity in the Last Week of November",
-        "url": "https://finance.yahoo.com/energy/articles/u-refineries-ran-97-8-124500564.html",
-        "published": "2026-12-03T12:45:00Z",
-        "source": "CNW Group",
+        "title": "Elliott Wanted to Break Up Phillips 66. The Stock Has More Than Doubled Since",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/elliott-wanted-break-phillips-66-164227608.html",
+        "published": "2026-12-29T16:42:27Z",
+        "source": "24/7 Wall St.",
         "provider": "fincept_yfinance",
         "summary": ""
       },
       {
-        "title": "Analyst Upgrade Might Change The Case For Investing In Phillips 66 Stock (PSX)",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/analyst-upgrade-might-change-case-221114654.html",
-        "published": "2026-12-02T22:11:14Z",
+        "title": "Will The Cuba Strike Raise Gas Prices From $3.32 A Gallon?",
+        "url": "https://finance.yahoo.com/energy/articles/cuba-strike-raise-gas-prices-175005475.html",
+        "published": "2026-12-28T17:50:05Z",
+        "source": "Trefis",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Here’s How Much Phillips 66 Stock You’d Need to Own to Collect $2,000 a Month in Passive Income",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/much-phillips-66-stock-d-200814881.html",
+        "published": "2026-12-27T20:08:14Z",
+        "source": "24/7 Wall St.",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "3 US Large Cap Value Stocks Built For Higher Rates",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/3-us-large-cap-value-110642255.html",
+        "published": "2026-12-27T11:06:42Z",
         "source": "Simply Wall St.",
         "provider": "fincept_yfinance",
         "summary": ""
       },
       {
-        "title": "Sector Update: Energy Stocks Rise Wednesday",
-        "url": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-rise-wednesday-210618016.html",
-        "published": "2026-12-02T21:06:18Z",
+        "title": "A $129 Billion Hedge Fund Has $4.9 Billion, 31% of Its Stock Portfolio, in Phillips 66",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/129-billion-hedge-fund-4-081103428.html",
+        "published": "2026-12-27T08:11:03Z",
+        "source": "TIKR",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "69% of a $129 Billion Hedge Fund’s Stock Portfolio Is in 3 Stocks. Triple Flag Precious Metals Is 26%",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/69-129-billion-hedge-fund-085657181.html",
+        "published": "2026-12-26T08:56:57Z",
+        "source": "TIKR",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "CVI Falls 18.9% in a Month as Debt Clouds Its Refinery Expansion",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/cvi-falls-18-9-month-140000407.html",
+        "published": "2026-12-23T14:00:00Z",
+        "source": "Zacks",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Is CVI's Low Valuation Enough to Offset Debt and Earnings Risks?",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/cvis-low-valuation-enough-offset-125600432.html",
+        "published": "2026-12-23T12:56:00Z",
+        "source": "Zacks",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Can CVI's Refinery Deal Deliver Lasting Cash Flow Growth?",
+        "url": "https://finance.yahoo.com/energy/articles/cvis-refinery-deal-deliver-lasting-125200340.html",
+        "published": "2026-12-23T12:52:00Z",
+        "source": "Zacks",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Should You Buy Chevron Stock For Its Cash?",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/buy-chevron-stock-cash-115012913.html",
+        "published": "2026-12-23T11:50:12Z",
+        "source": "Trefis",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Where Does Your Gas Money Go?",
+        "url": "https://finance.yahoo.com/energy/articles/where-does-gas-money-152016333.html",
+        "published": "2026-12-22T15:20:16Z",
+        "source": "Trefis",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Phillips 66 to Speak at Goldman Sachs Energy, CleanTech & Utilities Conference",
+        "url": "https://finance.yahoo.com/energy/articles/phillips-66-speak-goldman-sachs-213000679.html",
+        "published": "2026-12-21T21:30:00Z",
+        "source": "Business Wire",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Phillips 66 Insider Sold Shares Worth $480,091, According to a Recent SEC Filing",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/phillips-66-insider-sold-shares-221725899.html",
+        "published": "2026-12-18T22:17:25Z",
         "source": "MT Newswires",
         "provider": "fincept_yfinance",
         "summary": ""
       },
       {
-        "title": "Sector Update: Energy",
-        "url": "https://finance.yahoo.com/energy/articles/sector-energy-203927847.html",
-        "published": "2026-12-02T20:39:27Z",
-        "source": "MT Newswires",
+        "title": "Phillips 66 vs. HF Sinclair: Which Refining Stock Has the Edge?",
+        "url": "https://finance.yahoo.com/energy/articles/phillips-66-vs-hf-sinclair-162100340.html",
+        "published": "2026-12-18T16:21:00Z",
+        "source": "Zacks",
         "provider": "fincept_yfinance",
         "summary": ""
       },
       {
-        "title": "Phillips 66 Shares Rise After Goldman Sachs Upgrade",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/phillips-66-shares-rise-goldman-203540907.html",
-        "published": "2026-12-02T20:35:40Z",
-        "source": "MT Newswires",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Goldman lifts Phillips 66 to Buy, cuts Marathon Petroleum to Neutral",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/goldman-lifts-phillips-66-buy-153418131.html",
-        "published": "2026-12-02T15:34:18Z",
+        "title": "Mizuho outlines its preferred oil and gas stocks for 2027",
+        "url": "https://finance.yahoo.com/energy/articles/mizuho-outlines-preferred-oil-gas-160007728.html",
+        "published": "2026-12-18T16:00:07Z",
         "source": "Investing.com",
         "provider": "fincept_yfinance",
         "summary": ""
       },
       {
-        "title": "Delek Plunges 20.1% in a Month: Is the Stock a Buy Now?",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/delek-plunges-20-1-month-133000557.html",
-        "published": "2026-12-02T13:30:00Z",
+        "title": "Can Phillips 66's Diversified Business Ease Refining Pressures?",
+        "url": "https://finance.yahoo.com/energy/articles/phillips-66s-diversified-business-ease-142600072.html",
+        "published": "2026-12-18T14:26:00Z",
         "source": "Zacks",
         "provider": "fincept_yfinance",
         "summary": ""
       },
       {
-        "title": "Jet Fuel Supply-Demand Imbalance: 3 Refining Stocks to Keep an Eye On",
-        "url": "https://finance.yahoo.com/energy/articles/jet-fuel-supply-demand-imbalance-122100341.html",
-        "published": "2026-12-02T12:21:00Z",
+        "title": "Is Marathon Petroleum's Strategic Shift Creating New Value?",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/marathon-petroleums-strategic-shift-creating-135100351.html",
+        "published": "2026-12-18T13:51:00Z",
         "source": "Zacks",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Goldman Sachs Upgrades Phillips 66 to Buy From Neutral, Price Target is $305",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/goldman-sachs-upgrades-phillips-66-104857350.html",
-        "published": "2026-12-02T10:48:57Z",
-        "source": "MT Newswires",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Ken Fisher and 8 Other Big Funds Bought Marathon Petroleum Last Quarter, While 5 Sold. Who’s Right?",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/ken-fisher-8-other-big-100347543.html",
-        "published": "2026-12-02T10:03:47Z",
-        "source": "TIKR",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Valero Energy and HF Sinclair Stocks Look Like Bargains After 25% Pullbacks",
-        "url": "https://finance.yahoo.com/m/78befebc-6e8a-37d7-b69c-76323239ff63/valero-energy-and-hf-sinclair.html",
-        "published": "2026-12-01T17:57:00Z",
-        "source": "Barrons.com",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "3 High-Yield Energy Stocks With the Cash Flow to Keep Raising Dividends",
-        "url": "https://finance.yahoo.com/energy/articles/3-high-yield-energy-stocks-161717547.html",
-        "published": "2026-11-30T16:17:17Z",
-        "source": "24/7 Wall St.",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Ken Fisher and 9 Other Big Funds Bought Phillips 66 Last Quarter, While 7 Sold. Who’s Right?",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/ken-fisher-9-other-big-143507103.html",
-        "published": "2026-11-30T14:35:07Z",
-        "source": "TIKR",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Billionaire Paul Singer’s Elliott Has 30% of Its $16.1 Billion Stock Portfolio in Phillips 66",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/billionaire-paul-singer-elliott-30-165142657.html",
-        "published": "2026-11-29T16:51:42Z",
-        "source": "24/7 Wall St.",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "How Much Do You Need in a Taxable Account to Collect $4,425 a Month in Dividends and Pay $0 in Federal Tax?",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/much-taxable-account-collect-4-171259871.html",
-        "published": "2026-11-28T17:12:59Z",
-        "source": "24/7 Wall St.",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Why Is Phillips 66 (PSX) Down 13.7% Since Last Earnings Report?",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/why-phillips-66-psx-down-153018961.html",
-        "published": "2026-11-27T15:30:18Z",
-        "source": "Zacks",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "PBF Energy vs. Phillips 66: Which Refining Stock Holds the Edge?",
-        "url": "https://finance.yahoo.com/energy/articles/pbf-energy-vs-phillips-66-111200718.html",
-        "published": "2026-11-27T11:12:00Z",
-        "source": "Zacks",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "iShares Russell Mid-Cap (IWR) Adds Marathon Petroleum and Phillips 66 on Tuesday",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/ishares-russell-mid-cap-iwr-110535789.html",
-        "published": "2026-11-26T11:05:35Z",
-        "source": "GuruFocus.com",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Gasoline Prices Decline for 32nd Straight Day",
-        "url": "https://finance.yahoo.com/m/52d9f254-4e5b-3483-b7fc-15753baba8bd/gasoline-prices-decline-for.html",
-        "published": "2026-11-25T20:18:18Z",
-        "source": "The Wall Street Journal",
         "provider": "fincept_yfinance",
         "summary": ""
       }
     ],
     "errors": {}
   },
-  "fincept_updated_at": "2026-12-04T05:13:13Z"
+  "fincept_updated_at": "2026-12-31T20:20:59Z"
 }

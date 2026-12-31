@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "VLO — Volatility Clustering",
-        "summary": "Volatility clustering (VLO, as of 2026-12-29): regime `normal_vol` (20d ann. vol 30.44%, 37.6th pct; 63d ann. vol 44.15%, 72.1th pct; EWMA vol 35.76%). Autocorrelation check (VLO): raw lag-1 0.0239 vs. |r| lag-1 0.1706, lag-5 0.1618, lag-10 0.1569 (r^2 lag-1 0.0945, clustering spread 0.1468; vol term structure: normal_or_flat)."
+        "summary": "Volatility clustering (VLO, as of 2026-12-31): regime `normal_vol` (20d ann. vol 28.42%, 31.4th pct; 63d ann. vol 42.86%, 69.2th pct; EWMA vol 33.80%). Autocorrelation check (VLO): raw lag-1 0.0238 vs. |r| lag-1 0.1706, lag-5 0.1618, lag-10 0.1569 (r^2 lag-1 0.0945, clustering spread 0.1468; vol term structure: normal_or_flat)."
       },
       {
         "title": "VLO — Regime Momentum",
-        "summary": "Regime momentum (VLO, as of 2026-12-29): `negative_or_choppy` (63d -2.58%, 20d +11.21%, 126d +45.03%; 20d vol 30.44%, 38th pct). Rebound vs. trend context (VLO): last 5 sessions +4.63% (sub-75th pct vol window, history 11338d/141d target)."
+        "summary": "Regime momentum (VLO, as of 2026-12-31): `negative_or_choppy` (63d -7.59%, 20d +5.81%, 126d +40.96%; 20d vol 28.42%, 31th pct). Rebound vs. trend context (VLO): last 5 sessions +2.76% (sub-75th pct vol window, history 11340d/141d target)."
       },
       {
         "title": "VLO — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +16.68% / ID +24.29%",
-        "metric_secondary": "Tot +45.03%",
-        "summary": "VLO [Energy / Tabula] (126d to 2026-12-29): overnight +16.68% vs. intraday +24.29% (total +45.03%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +16.65% / ID +20.85%",
+        "metric_secondary": "Tot +40.96%",
+        "summary": "VLO [Energy / Tabula] (126d to 2026-12-31): overnight +16.65% vs. intraday +20.85% (total +40.96%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (VLO, as of 2026-12-29): regime `normal_vol` (20d ann. vol 30.44%, 37.6th pct; 63d ann. vol 44.15%, 72.1th pct; EWMA vol 35.76%). Autocorrelation check (VLO): raw lag-1 0.0239 vs. |r| lag-1 0.1706, lag-5 0.1618, lag-10 0.1569 (r^2 lag-1 0.0945, clustering spread 0.1468; vol term structure: normal_or_flat).",
-      "Regime momentum (VLO, as of 2026-12-29): `negative_or_choppy` (63d -2.58%, 20d +11.21%, 126d +45.03%; 20d vol 30.44%, 38th pct). Rebound vs. trend context (VLO): last 5 sessions +4.63% (sub-75th pct vol window, history 11338d/141d target).",
-      "VLO [Energy / Tabula] (126d to 2026-12-29): overnight +16.68% vs. intraday +24.29% (total +45.03%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (VLO, as of 2026-12-31): regime `normal_vol` (20d ann. vol 28.42%, 31.4th pct; 63d ann. vol 42.86%, 69.2th pct; EWMA vol 33.80%). Autocorrelation check (VLO): raw lag-1 0.0238 vs. |r| lag-1 0.1706, lag-5 0.1618, lag-10 0.1569 (r^2 lag-1 0.0945, clustering spread 0.1468; vol term structure: normal_or_flat).",
+      "Regime momentum (VLO, as of 2026-12-31): `negative_or_choppy` (63d -7.59%, 20d +5.81%, 126d +40.96%; 20d vol 28.42%, 31th pct). Rebound vs. trend context (VLO): last 5 sessions +2.76% (sub-75th pct vol window, history 11340d/141d target).",
+      "VLO [Energy / Tabula] (126d to 2026-12-31): overnight +16.65% vs. intraday +20.85% (total +40.96%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,19 +38,19 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "VLO",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 11338,
+      "as_of": "2026-12-31",
+      "bars_count": 11340,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "normal_or_flat",
-      "annualized_vol_pct": 30.44,
-      "med_annualized_vol_pct": 44.15,
-      "ewma_annualized_vol_pct": 35.76,
-      "vol_percentile": 37.59,
-      "med_vol_percentile": 72.14,
-      "autocorr_raw_lag1": 0.0239,
+      "annualized_vol_pct": 28.42,
+      "med_annualized_vol_pct": 42.86,
+      "ewma_annualized_vol_pct": 33.8,
+      "vol_percentile": 31.4,
+      "med_vol_percentile": 69.19,
+      "autocorr_raw_lag1": 0.0238,
       "autocorr_abs_lag1": 0.1706,
       "autocorr_abs_lag5": 0.1618,
       "autocorr_abs_lag10": 0.1569,
@@ -58,10 +58,10 @@
       "autocorr_sq_lag5": 0.1015,
       "abs_minus_raw_lag1": 0.1468,
       "brief_bullets": [
-        "Volatility clustering (VLO, as of 2026-12-29): regime `normal_vol` (20d ann. vol 30.44%, 37.6th pct; 63d ann. vol 44.15%, 72.1th pct; EWMA vol 35.76%).",
-        "Autocorrelation check (VLO): raw lag-1 0.0239 vs. |r| lag-1 0.1706, lag-5 0.1618, lag-10 0.1569 (r^2 lag-1 0.0945, clustering spread 0.1468; vol term structure: normal_or_flat)."
+        "Volatility clustering (VLO, as of 2026-12-31): regime `normal_vol` (20d ann. vol 28.42%, 31.4th pct; 63d ann. vol 42.86%, 69.2th pct; EWMA vol 33.80%).",
+        "Autocorrelation check (VLO): raw lag-1 0.0238 vs. |r| lag-1 0.1706, lag-5 0.1618, lag-10 0.1569 (r^2 lag-1 0.0945, clustering spread 0.1468; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (VLO, as of 2026-12-29): regime `normal_vol` (20d ann. vol 30.44%, 37.6th pct; 63d ann. vol 44.15%, 72.1th pct; EWMA vol 35.76%). Autocorrelation check (VLO): raw lag-1 0.0239 vs. |r| lag-1 0.1706, lag-5 0.1618, lag-10 0.1569 (r^2 lag-1 0.0945, clustering spread 0.1468; vol term structure: normal_or_flat)."
+      "brief_summary": "Volatility clustering (VLO, as of 2026-12-31): regime `normal_vol` (20d ann. vol 28.42%, 31.4th pct; 63d ann. vol 42.86%, 69.2th pct; EWMA vol 33.80%). Autocorrelation check (VLO): raw lag-1 0.0238 vs. |r| lag-1 0.1706, lag-5 0.1618, lag-10 0.1569 (r^2 lag-1 0.0945, clustering spread 0.1468; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "VLO",
       "subsector": "energy",
       "pair_symbol": "DINO",
-      "normalized_distance": 0.1042,
+      "normalized_distance": 0.1243,
       "overlap_obs": 252,
-      "adf_t_stat": -1.549,
+      "adf_t_stat": -1.639,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "VLO / DINO (energy): failed Engle-Granger cointegration (t=-1.55); half-life omitted."
+      "brief_summary": "VLO / DINO (energy): failed Engle-Granger cointegration (t=-1.64); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "VLO",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 11338,
+      "as_of": "2026-12-31",
+      "bars_count": 11340,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -2.58,
-      "momentum_20d_pct": 11.21,
-      "momentum_126d_pct": 45.03,
-      "recent_5d_pct": 4.63,
-      "ann_vol_pct": 30.44,
-      "vol_percentile": 37.6,
+      "momentum_pct": -7.59,
+      "momentum_20d_pct": 5.81,
+      "momentum_126d_pct": 40.96,
+      "recent_5d_pct": 2.76,
+      "ann_vol_pct": 28.42,
+      "vol_percentile": 31.4,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (VLO, as of 2026-12-29): `negative_or_choppy` (63d -2.58%, 20d +11.21%, 126d +45.03%; 20d vol 30.44%, 38th pct).",
-        "Rebound vs. trend context (VLO): last 5 sessions +4.63% (sub-75th pct vol window, history 11338d/141d target)."
+        "Regime momentum (VLO, as of 2026-12-31): `negative_or_choppy` (63d -7.59%, 20d +5.81%, 126d +40.96%; 20d vol 28.42%, 31th pct).",
+        "Rebound vs. trend context (VLO): last 5 sessions +2.76% (sub-75th pct vol window, history 11340d/141d target)."
       ],
-      "brief_summary": "Regime momentum (VLO, as of 2026-12-29): `negative_or_choppy` (63d -2.58%, 20d +11.21%, 126d +45.03%; 20d vol 30.44%, 38th pct). Rebound vs. trend context (VLO): last 5 sessions +4.63% (sub-75th pct vol window, history 11338d/141d target)."
+      "brief_summary": "Regime momentum (VLO, as of 2026-12-31): `negative_or_choppy` (63d -7.59%, 20d +5.81%, 126d +40.96%; 20d vol 28.42%, 31th pct). Rebound vs. trend context (VLO): last 5 sessions +2.76% (sub-75th pct vol window, history 11340d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,41 +129,41 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "sessions": 126,
-      "cum_overnight_pct": 16.68,
-      "cum_intraday_pct": 24.29,
-      "cum_close_to_close_pct": 45.03,
-      "overnight_ann_vol_pct": 19.03,
-      "intraday_ann_vol_pct": 35.68,
+      "cum_overnight_pct": 16.65,
+      "cum_intraday_pct": 20.85,
+      "cum_close_to_close_pct": 40.96,
+      "overnight_ann_vol_pct": 19.07,
+      "intraday_ann_vol_pct": 35.54,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "VLO [Energy / Tabula] (126d to 2026-12-29): overnight +16.68% vs. intraday +24.29% (total +45.03%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "VLO [Energy / Tabula] (126d to 2026-12-31): overnight +16.65% vs. intraday +20.85% (total +40.96%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "VLO — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +16.68% / ID +24.29%",
-        "metric_secondary": "Tot +45.03%",
-        "summary": "VLO [Energy / Tabula] (126d to 2026-12-29): overnight +16.68% vs. intraday +24.29% (total +45.03%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +16.65% / ID +20.85%",
+        "metric_secondary": "Tot +40.96%",
+        "summary": "VLO [Energy / Tabula] (126d to 2026-12-31): overnight +16.65% vs. intraday +20.85% (total +40.96%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "VLO",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 6175,
+          "signals": 6177,
           "mean_fwd_return_pct": 0.109,
           "win_rate_pct": 48.2
         },
         {
           "horizon_days": 5,
-          "signals": 6171,
-          "mean_fwd_return_pct": 0.48,
-          "win_rate_pct": 52.4
+          "signals": 6173,
+          "mean_fwd_return_pct": 0.481,
+          "win_rate_pct": 52.5
         },
         {
           "horizon_days": 20,
@@ -173,53 +173,53 @@
         },
         {
           "horizon_days": 60,
-          "signals": 6149,
-          "mean_fwd_return_pct": 4.337,
+          "signals": 6151,
+          "mean_fwd_return_pct": 4.333,
           "win_rate_pct": 56.6
         }
       ],
       "peak_horizon_days": 60,
-      "brief_summary": "VLO: peak forward edge at 60d (+4.34%, win rate 56.6%)."
+      "brief_summary": "VLO: peak forward edge at 60d (+4.33%, win rate 56.6%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "VLO",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "real_ohlc_bars": 11336,
+      "as_of": "2026-12-31",
+      "real_ohlc_bars": 11338,
       "excluded_close_only_bars": 2,
-      "observations": 11315,
+      "observations": 11317,
       "position_switches": 1003,
-      "gross_return_pct": 12452.72,
+      "gross_return_pct": 12443.91,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": 12452.72,
+          "net_return_pct": 12443.91,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": 4502.87,
-          "drag_pct_pts": -7949.85
+          "net_return_pct": 4499.64,
+          "drag_pct_pts": -7944.27
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": 920.11,
-          "drag_pct_pts": -11532.61
+          "net_return_pct": 919.39,
+          "drag_pct_pts": -11524.52
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -17.62,
-          "drag_pct_pts": -12470.34
+          "net_return_pct": -17.68,
+          "drag_pct_pts": -12461.59
         },
         {
           "cost_bps": 100.0,
           "net_return_pct": -99.47,
-          "drag_pct_pts": -12552.19
+          "drag_pct_pts": -12543.39
         }
       ],
-      "brief_summary": "VLO (real OHLC n=11336, excl=2): gross +12452.72%, 1003 switches."
+      "brief_summary": "VLO (real OHLC n=11338, excl=2): gross +12443.91%, 1003 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -431,22 +431,22 @@
         {
           "month": "2026-11",
           "date": "2026-11-30",
-          "n": 6,
-          "ic": 0.4286
+          "n": 60,
+          "ic": 0.0128
         }
       ],
-      "mean_ic": 0.0452,
-      "std_ic": 0.1487,
-      "icir": 0.304,
+      "mean_ic": 0.0279,
+      "std_ic": 0.1244,
+      "icir": 0.224,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0279, std 0.1244, ICIR +0.22."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "VLO",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 3.61,
       "avg_lower_barrier_pct": 3.61,
       "max_holding_days": 10,
-      "events_labeled": 11317,
+      "events_labeled": 11319,
       "counts": {
         "upper_hit": 5409,
         "lower_hit": 4813,
-        "vertical_expiry": 1095
+        "vertical_expiry": 1097
       },
       "upper_hit_pct": 47.8,
       "lower_hit_pct": 42.5,
-      "brief_summary": "VLO (vol-scaled avg +3.61%/-3.61%, 10d): upper 47.8%, lower 42.5%, expiry 1095."
+      "brief_summary": "VLO (vol-scaled avg +3.61%/-3.61%, 10d): upper 47.8%, lower 42.5%, expiry 1097."
     }
   }
 }

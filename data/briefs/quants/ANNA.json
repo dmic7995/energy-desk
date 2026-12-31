@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "ANNA — Volatility Clustering",
-        "summary": "Volatility clustering (ANNA, as of 2026-12-29): regime `normal_vol` (20d ann. vol 88.07%, 79.6th pct; 63d ann. vol 77.25%, 71.7th pct; EWMA vol 83.70%). Autocorrelation check (ANNA): raw lag-1 -0.1538 vs. |r| lag-1 0.4926, lag-5 0.4538, lag-10 0.3632 (r^2 lag-1 0.2176, clustering spread 0.6464; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (ANNA, as of 2026-12-31): regime `normal_vol` (20d ann. vol 85.58%, 78.6th pct; 63d ann. vol 77.21%, 71.7th pct; EWMA vol 78.69%). Autocorrelation check (ANNA): raw lag-1 -0.1538 vs. |r| lag-1 0.4925, lag-5 0.4536, lag-10 0.3632 (r^2 lag-1 0.2176, clustering spread 0.6464; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "ANNA — Regime Momentum",
-        "summary": "Regime momentum (ANNA, as of 2026-12-29): `volatile_trend` (63d +9.62%, 20d +44.67%, 126d -1.72%; 20d vol 88.07%, 80th pct). Rebound vs. trend context (ANNA): last 5 sessions +0.71% (elevated vol rebound/whipsaw watch, history 1218d/141d target)."
+        "summary": "Regime momentum (ANNA, as of 2026-12-31): `volatile_trend` (63d +8.33%, 20d +32.41%, 126d +5.54%; 20d vol 85.58%, 79th pct). Rebound vs. trend context (ANNA): last 5 sessions +6.72% (elevated vol rebound/whipsaw watch, history 1220d/141d target)."
       },
       {
         "title": "ANNA — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +52.78% / ID -35.68%",
-        "metric_secondary": "Tot -1.72%",
-        "summary": "ANNA [Energy / Tabula] (126d to 2026-12-29): overnight +52.78% vs. intraday -35.68% (total -1.72%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +52.76% / ID -30.91%",
+        "metric_secondary": "Tot +5.54%",
+        "summary": "ANNA [Energy / Tabula] (126d to 2026-12-31): overnight +52.76% vs. intraday -30.91% (total +5.54%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (ANNA, as of 2026-12-29): regime `normal_vol` (20d ann. vol 88.07%, 79.6th pct; 63d ann. vol 77.25%, 71.7th pct; EWMA vol 83.70%). Autocorrelation check (ANNA): raw lag-1 -0.1538 vs. |r| lag-1 0.4926, lag-5 0.4538, lag-10 0.3632 (r^2 lag-1 0.2176, clustering spread 0.6464; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (ANNA, as of 2026-12-29): `volatile_trend` (63d +9.62%, 20d +44.67%, 126d -1.72%; 20d vol 88.07%, 80th pct). Rebound vs. trend context (ANNA): last 5 sessions +0.71% (elevated vol rebound/whipsaw watch, history 1218d/141d target).",
-      "ANNA [Energy / Tabula] (126d to 2026-12-29): overnight +52.78% vs. intraday -35.68% (total -1.72%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (ANNA, as of 2026-12-31): regime `normal_vol` (20d ann. vol 85.58%, 78.6th pct; 63d ann. vol 77.21%, 71.7th pct; EWMA vol 78.69%). Autocorrelation check (ANNA): raw lag-1 -0.1538 vs. |r| lag-1 0.4925, lag-5 0.4536, lag-10 0.3632 (r^2 lag-1 0.2176, clustering spread 0.6464; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (ANNA, as of 2026-12-31): `volatile_trend` (63d +8.33%, 20d +32.41%, 126d +5.54%; 20d vol 85.58%, 79th pct). Rebound vs. trend context (ANNA): last 5 sessions +6.72% (elevated vol rebound/whipsaw watch, history 1220d/141d target).",
+      "ANNA [Energy / Tabula] (126d to 2026-12-31): overnight +52.76% vs. intraday -30.91% (total +5.54%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "ANNA",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 1218,
+      "as_of": "2026-12-31",
+      "bars_count": 1220,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 88.07,
-      "med_annualized_vol_pct": 77.25,
-      "ewma_annualized_vol_pct": 83.7,
-      "vol_percentile": 79.63,
-      "med_vol_percentile": 71.69,
+      "annualized_vol_pct": 85.58,
+      "med_annualized_vol_pct": 77.21,
+      "ewma_annualized_vol_pct": 78.69,
+      "vol_percentile": 78.58,
+      "med_vol_percentile": 71.65,
       "autocorr_raw_lag1": -0.1538,
-      "autocorr_abs_lag1": 0.4926,
-      "autocorr_abs_lag5": 0.4538,
+      "autocorr_abs_lag1": 0.4925,
+      "autocorr_abs_lag5": 0.4536,
       "autocorr_abs_lag10": 0.3632,
       "autocorr_sq_lag1": 0.2176,
       "autocorr_sq_lag5": 0.1593,
       "abs_minus_raw_lag1": 0.6464,
       "brief_bullets": [
-        "Volatility clustering (ANNA, as of 2026-12-29): regime `normal_vol` (20d ann. vol 88.07%, 79.6th pct; 63d ann. vol 77.25%, 71.7th pct; EWMA vol 83.70%).",
-        "Autocorrelation check (ANNA): raw lag-1 -0.1538 vs. |r| lag-1 0.4926, lag-5 0.4538, lag-10 0.3632 (r^2 lag-1 0.2176, clustering spread 0.6464; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (ANNA, as of 2026-12-31): regime `normal_vol` (20d ann. vol 85.58%, 78.6th pct; 63d ann. vol 77.21%, 71.7th pct; EWMA vol 78.69%).",
+        "Autocorrelation check (ANNA): raw lag-1 -0.1538 vs. |r| lag-1 0.4925, lag-5 0.4536, lag-10 0.3632 (r^2 lag-1 0.2176, clustering spread 0.6464; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "Volatility clustering (ANNA, as of 2026-12-29): regime `normal_vol` (20d ann. vol 88.07%, 79.6th pct; 63d ann. vol 77.25%, 71.7th pct; EWMA vol 83.70%). Autocorrelation check (ANNA): raw lag-1 -0.1538 vs. |r| lag-1 0.4926, lag-5 0.4538, lag-10 0.3632 (r^2 lag-1 0.2176, clustering spread 0.6464; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (ANNA, as of 2026-12-31): regime `normal_vol` (20d ann. vol 85.58%, 78.6th pct; 63d ann. vol 77.21%, 71.7th pct; EWMA vol 78.69%). Autocorrelation check (ANNA): raw lag-1 -0.1538 vs. |r| lag-1 0.4925, lag-5 0.4536, lag-10 0.3632 (r^2 lag-1 0.2176, clustering spread 0.6464; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "ANNA",
       "subsector": "energy",
       "pair_symbol": "WHK",
-      "normalized_distance": 0.191,
-      "overlap_obs": 141,
-      "adf_t_stat": -2.956,
+      "normalized_distance": 0.1899,
+      "overlap_obs": 143,
+      "adf_t_stat": -2.911,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "ANNA / WHK (energy): failed Engle-Granger cointegration (t=-2.96); half-life omitted."
+      "brief_summary": "ANNA / WHK (energy): failed Engle-Granger cointegration (t=-2.91); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "ANNA",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 1218,
+      "as_of": "2026-12-31",
+      "bars_count": 1220,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": 9.62,
-      "momentum_20d_pct": 44.67,
-      "momentum_126d_pct": -1.72,
-      "recent_5d_pct": 0.71,
-      "ann_vol_pct": 88.07,
-      "vol_percentile": 79.6,
+      "momentum_pct": 8.33,
+      "momentum_20d_pct": 32.41,
+      "momentum_126d_pct": 5.54,
+      "recent_5d_pct": 6.72,
+      "ann_vol_pct": 85.58,
+      "vol_percentile": 78.6,
       "regime": "volatile_trend",
       "brief_bullets": [
-        "Regime momentum (ANNA, as of 2026-12-29): `volatile_trend` (63d +9.62%, 20d +44.67%, 126d -1.72%; 20d vol 88.07%, 80th pct).",
-        "Rebound vs. trend context (ANNA): last 5 sessions +0.71% (elevated vol rebound/whipsaw watch, history 1218d/141d target)."
+        "Regime momentum (ANNA, as of 2026-12-31): `volatile_trend` (63d +8.33%, 20d +32.41%, 126d +5.54%; 20d vol 85.58%, 79th pct).",
+        "Rebound vs. trend context (ANNA): last 5 sessions +6.72% (elevated vol rebound/whipsaw watch, history 1220d/141d target)."
       ],
-      "brief_summary": "Regime momentum (ANNA, as of 2026-12-29): `volatile_trend` (63d +9.62%, 20d +44.67%, 126d -1.72%; 20d vol 88.07%, 80th pct). Rebound vs. trend context (ANNA): last 5 sessions +0.71% (elevated vol rebound/whipsaw watch, history 1218d/141d target)."
+      "brief_summary": "Regime momentum (ANNA, as of 2026-12-31): `volatile_trend` (63d +8.33%, 20d +32.41%, 126d +5.54%; 20d vol 85.58%, 79th pct). Rebound vs. trend context (ANNA): last 5 sessions +6.72% (elevated vol rebound/whipsaw watch, history 1220d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,41 +129,41 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "sessions": 126,
-      "cum_overnight_pct": 52.78,
-      "cum_intraday_pct": -35.68,
-      "cum_close_to_close_pct": -1.72,
-      "overnight_ann_vol_pct": 29.05,
-      "intraday_ann_vol_pct": 69.52,
+      "cum_overnight_pct": 52.76,
+      "cum_intraday_pct": -30.91,
+      "cum_close_to_close_pct": 5.54,
+      "overnight_ann_vol_pct": 29.0,
+      "intraday_ann_vol_pct": 69.23,
       "dominant_session": "overnight_close_to_open",
-      "brief_summary": "ANNA [Energy / Tabula] (126d to 2026-12-29): overnight +52.78% vs. intraday -35.68% (total -1.72%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "ANNA [Energy / Tabula] (126d to 2026-12-31): overnight +52.76% vs. intraday -30.91% (total +5.54%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "ANNA — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +52.78% / ID -35.68%",
-        "metric_secondary": "Tot -1.72%",
-        "summary": "ANNA [Energy / Tabula] (126d to 2026-12-29): overnight +52.78% vs. intraday -35.68% (total -1.72%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +52.76% / ID -30.91%",
+        "metric_secondary": "Tot +5.54%",
+        "summary": "ANNA [Energy / Tabula] (126d to 2026-12-31): overnight +52.76% vs. intraday -30.91% (total +5.54%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "ANNA",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 645,
+          "signals": 647,
           "mean_fwd_return_pct": 0.088,
-          "win_rate_pct": 30.2
+          "win_rate_pct": 30.3
         },
         {
           "horizon_days": 5,
-          "signals": 641,
-          "mean_fwd_return_pct": 0.406,
-          "win_rate_pct": 53.7
+          "signals": 643,
+          "mean_fwd_return_pct": 0.416,
+          "win_rate_pct": 53.8
         },
         {
           "horizon_days": 20,
@@ -179,47 +179,47 @@
         }
       ],
       "peak_horizon_days": 5,
-      "brief_summary": "ANNA: peak forward edge at 5d (+0.41%, win rate 53.7%)."
+      "brief_summary": "ANNA: peak forward edge at 5d (+0.42%, win rate 53.8%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "ANNA",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "real_ohlc_bars": 730,
+      "as_of": "2026-12-31",
+      "real_ohlc_bars": 732,
       "excluded_close_only_bars": 488,
-      "observations": 709,
+      "observations": 711,
       "position_switches": 59,
-      "gross_return_pct": -19.0,
+      "gross_return_pct": -18.72,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": -19.0,
+          "net_return_pct": -18.72,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": -23.65,
-          "drag_pct_pts": -4.65
+          "net_return_pct": -23.39,
+          "drag_pct_pts": -4.67
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": -30.14,
-          "drag_pct_pts": -11.14
+          "net_return_pct": -29.9,
+          "drag_pct_pts": -11.18
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -39.77,
-          "drag_pct_pts": -20.76
+          "net_return_pct": -39.56,
+          "drag_pct_pts": -20.84
         },
         {
           "cost_bps": 100.0,
-          "net_return_pct": -55.28,
-          "drag_pct_pts": -36.27
+          "net_return_pct": -55.12,
+          "drag_pct_pts": -36.4
         }
       ],
-      "brief_summary": "ANNA (real OHLC n=730, excl=488): gross -19.00%, 59 switches."
+      "brief_summary": "ANNA (real OHLC n=732, excl=488): gross -18.72%, 59 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -431,22 +431,22 @@
         {
           "month": "2026-11",
           "date": "2026-11-30",
-          "n": 6,
-          "ic": 0.4286
+          "n": 60,
+          "ic": 0.0128
         }
       ],
-      "mean_ic": 0.0452,
-      "std_ic": 0.1487,
-      "icir": 0.304,
+      "mean_ic": 0.0279,
+      "std_ic": 0.1244,
+      "icir": 0.224,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0279, std 0.1244, ICIR +0.22."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "ANNA",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 4.58,
       "avg_lower_barrier_pct": 4.58,
       "max_holding_days": 10,
-      "events_labeled": 1187,
+      "events_labeled": 1189,
       "counts": {
         "upper_hit": 538,
         "lower_hit": 376,
-        "vertical_expiry": 273
+        "vertical_expiry": 275
       },
-      "upper_hit_pct": 45.3,
-      "lower_hit_pct": 31.7,
-      "brief_summary": "ANNA (vol-scaled avg +4.58%/-4.58%, 10d): upper 45.3%, lower 31.7%, expiry 273."
+      "upper_hit_pct": 45.2,
+      "lower_hit_pct": 31.6,
+      "brief_summary": "ANNA (vol-scaled avg +4.58%/-4.58%, 10d): upper 45.2%, lower 31.6%, expiry 275."
     }
   }
 }

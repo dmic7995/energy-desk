@@ -6,8 +6,11 @@
     "subsector": {
       "label": "Natural Gas E&P",
       "ppi_series": "PCU211211",
-      "ppi_name": "PPI: Oil & Gas Extraction — Natural Gas / Total (NAICS 211)",
-      "ppi_caveat": "Extraction PPI blends crude oil and natural gas; Appalachian gas producers with NGL exposure should also be read against Henry Hub, basis differentials, and NGL realizations.",
+      "ppi_name": "PPI: Natural Gas Wellhead Commodity (BLS WPU0531)",
+      "deflator_type": "Native BLS Commodity PPI",
+      "deflator_rationale": "Natural Gas Wellhead PPI (BLS WPU0531) isolates pure dry natural gas price swings without crude-oil contamination, fitting dry-gas-focused E&Ps and development-stage gas operators.",
+      "cash_flow_basis_check": "PRE-APPLICATION CHECK: Dry-gas E&P cash flows are heavily influenced by hedging books, Appalachian/Barnett basis differentials, and GP&T fixed fees. Because WPU0531 tracks unhedged spot/wellhead gas, deflating quarterly OCF by WPU0531 reveals real unhedged volume/hedge-alpha trends; always cross-check against CPIAUCSL real FCF and watch derivative mark-to-market noise.",
+      "ppi_caveat": "US Natural Gas PPI (WPU0531) reflects Henry Hub/US wellhead gas; European/Italian (ANNA) and Australian Beetaloo (TBN) developers face TTF/East-Coast Australia gas benchmarks and pre-production cash-flow profiles.",
       "primary_commodity": "NG",
       "secondary_commodity": "WTI",
       "sector_etf": "XOP",
@@ -23,7 +26,10 @@
         "RRC": "EQT",
         "AR": "RRC",
         "EQT": "RRC",
-        "EXE": "EQT"
+        "CNX": "EQT",
+        "BKV": "CNX",
+        "ANNA": "TBN",
+        "TBN": "BKV"
       },
       "dominant_cost_hint": "gathering, processing & transportation (GP&T) plus DD&A",
       "key_ratios_next": [
@@ -37,7 +43,7 @@
         ],
         [
           "Stock ÷ Primary Gas Peer (e.g., RRC/EQT)",
-          "Isolates Appalachian/Haynesville inventory depth & NGL uplift."
+          "Isolates Appalachian/Barnett inventory depth & hedge discipline."
         ],
         [
           "Stock ÷ XOP",
@@ -45,13 +51,13 @@
         ],
         [
           "Stock ÷ Silver (oz)",
-          "Tests for Tri-Peak Fractal accumulation structure."
+          "Tests for cyclical Tri-Peak Fractal accumulation structure."
         ]
       ],
       "key": "gas_ep",
-      "primary_peer": "RRC"
+      "primary_peer": "BKV"
     },
-    "retrieved_at": "2026-12-05T22:00:04Z",
+    "retrieved_at": "2026-12-31T20:18:22Z",
     "provider": "FinceptTerminal",
     "profile": {
       "symbol": "TBN",
@@ -65,26 +71,26 @@
       "city": "Sydney",
       "address": "Tower One, International Towers",
       "phone": "61 2 8330 6626",
-      "marketCap": 856520192,
+      "marketCap": 742900160,
       "employees": 45,
       "currency": "USD",
       "beta": 0.562,
-      "price": 24.5,
-      "changes": -2.62321
+      "price": 21.25,
+      "changes": -0.23473822
     },
     "info": {
       "symbol": "TBN",
       "company_name": "Tamboran Resources Corporation",
       "sector": "Energy",
       "industry": "Oil & Gas E&P",
-      "market_cap": 856520192,
+      "market_cap": 742900160,
       "pe_ratio": null,
-      "forward_pe": -50.690002,
+      "forward_pe": -43.96582,
       "dividend_yield": 0.0,
       "beta": 0.562,
       "fifty_two_week_high": 52.21,
-      "fifty_two_week_low": 21.13,
-      "average_volume": 196223,
+      "fifty_two_week_low": 19.21,
+      "average_volume": 200811,
       "description": "Tamboran Resources Corporation, a natural gas company, engages in developing unconventional gas resources in the Northern Territory of Australia. Its assets include a 25% non-operated working interest in EP 161; a 61.25% working interest in EPs 76, 98, and 117; and a 100% working interest in EPs 136 and 143, located in the Betaloo Basin. The company was founded in 2009 and is headquartered in Sydney, Australia.",
       "website": "https://www.tamboran.com",
       "country": "Australia",
@@ -92,13 +98,13 @@
       "financial_currency": "USD",
       "exchange": "NYQ",
       "employees": 45,
-      "current_price": 24.5,
+      "current_price": 21.25,
       "target_high_price": 75.0,
       "target_low_price": 45.0,
-      "target_mean_price": 58.57143,
-      "recommendation_mean": null,
-      "recommendation_key": "none",
-      "number_of_analyst_opinions": 7,
+      "target_mean_price": 59.55375,
+      "recommendation_mean": 1.25,
+      "recommendation_key": "strong_buy",
+      "number_of_analyst_opinions": 8,
       "total_cash": 160092000,
       "total_debt": 97233000,
       "total_revenue": null,
@@ -115,27 +121,27 @@
       "ebitda_margins": 0.0,
       "profit_margins": 0.0,
       "book_value": 22.8,
-      "price_to_book": 1.0745615,
-      "enterprise_value": 1000484160,
+      "price_to_book": 0.93201756,
+      "enterprise_value": 888612096,
       "enterprise_to_revenue": null,
-      "enterprise_to_ebitda": -28.911,
+      "enterprise_to_ebitda": -25.678,
       "shares_outstanding": 34960006,
       "float_shares": 29427235,
       "held_percent_insiders": 0.22672,
-      "held_percent_institutions": 0.38567,
-      "short_ratio": 2.21,
-      "short_percent_of_float": 0.0173,
+      "held_percent_institutions": 0.38849,
+      "short_ratio": 3.43,
+      "short_percent_of_float": 0.0238,
       "peg_ratio": null,
       "total_assets": null,
       "total_liabilities": null,
       "book_value_total": 797088136.8000001,
-      "timestamp": 1796507984
+      "timestamp": 1798748291
     },
     "ratios": {
       "symbol": "TBN",
       "peRatio": 0,
-      "forwardPE": -50.690002,
-      "priceToBook": 1.0745615,
+      "forwardPE": -43.96582,
+      "priceToBook": 0.93201756,
       "priceToSales": 0,
       "pegRatio": null,
       "debtToEquity": 9.655,
@@ -152,7 +158,7 @@
       "freeCashFlowPerShare": -5.92589280448064,
       "revenueGrowth": 0,
       "earningsGrowth": 0,
-      "enterpriseToEbitda": -28.911
+      "enterpriseToEbitda": -25.678
     },
     "financials": {
       "symbol": "TBN",
@@ -166,7 +172,6 @@
           "Net Income From Continuing Operation Net Minority Interest": -26073000.0,
           "Reconciled Depreciation": 7000.0,
           "Reconciled Cost Of Revenue": 7000.0,
-          "EBITDA": -32663000.0,
           "EBIT": -32670000.0,
           "Net Interest Income": 2659000.0,
           "Interest Income": 2659000.0,
@@ -174,10 +179,6 @@
           "Net Income From Continuing And Discontinued Operation": -26073000.0,
           "Total Expenses": 32670000.0,
           "Total Operating Income As Reported": -32670000.0,
-          "Diluted Average Shares": 22463972.0,
-          "Basic Average Shares": 22463972.0,
-          "Diluted EPS": -1.161,
-          "Basic EPS": -1.161,
           "Diluted NI Availto Com Stockholders": -26073000.0,
           "Net Income Common Stockholders": -26073000.0,
           "Net Income": -26073000.0,
@@ -202,7 +203,6 @@
           "Salaries And Wages": 12539000.0,
           "Gross Profit": -7000.0,
           "Cost Of Revenue": 7000.0,
-          "Total Revenue": 0.0,
           "Operating Revenue": 0.0
         },
         "2025-06-30 00:00:00": {
@@ -214,7 +214,6 @@
           "Net Income From Continuing Operation Net Minority Interest": -36902000.0,
           "Reconciled Depreciation": 86000.0,
           "Reconciled Cost Of Revenue": 86000.0,
-          "EBITDA": -32904000.0,
           "EBIT": -32990000.0,
           "Net Interest Income": 1551000.0,
           "Interest Income": 1551000.0,
@@ -222,10 +221,6 @@
           "Net Income From Continuing And Discontinued Operation": -36902000.0,
           "Total Expenses": 32990000.0,
           "Total Operating Income As Reported": -39316000.0,
-          "Diluted Average Shares": 14661192.0,
-          "Basic Average Shares": 14661192.0,
-          "Diluted EPS": -2.517,
-          "Basic EPS": -2.517,
           "Diluted NI Availto Com Stockholders": -36902000.0,
           "Net Income Common Stockholders": -36902000.0,
           "Net Income": -36902000.0,
@@ -251,7 +246,6 @@
           "Salaries And Wages": 9397000.0,
           "Gross Profit": -86000.0,
           "Cost Of Revenue": 86000.0,
-          "Total Revenue": 0.0,
           "Operating Revenue": 0.0
         },
         "2024-06-30 00:00:00": {
@@ -263,7 +257,6 @@
           "Net Income From Continuing Operation Net Minority Interest": -21918471.0,
           "Reconciled Depreciation": 120444.0,
           "Reconciled Cost Of Revenue": 120444.0,
-          "EBITDA": -20370159.0,
           "EBIT": -20490603.0,
           "Net Interest Income": 690834.0,
           "Interest Income": 690834.0,
@@ -271,10 +264,6 @@
           "Net Income From Continuing And Discontinued Operation": -21918471.0,
           "Total Expenses": 20490603.0,
           "Total Operating Income As Reported": -20516208.0,
-          "Diluted Average Shares": 9630910.0,
-          "Basic Average Shares": 9630910.0,
-          "Diluted EPS": -2.275498,
-          "Basic EPS": -2.275498,
           "Diluted NI Availto Com Stockholders": -21918471.0,
           "Net Income Common Stockholders": -21918471.0,
           "Net Income": -21918471.0,
@@ -302,7 +291,6 @@
           "Salaries And Wages": 5407123.0,
           "Gross Profit": -120444.0,
           "Cost Of Revenue": 120444.0,
-          "Total Revenue": 0.0,
           "Operating Revenue": 0.0
         },
         "2023-06-30 00:00:00": {
@@ -314,7 +302,6 @@
           "Net Income From Continuing Operation Net Minority Interest": -32033347.0,
           "Reconciled Depreciation": 118331.0,
           "Reconciled Cost Of Revenue": 118331.0,
-          "EBITDA": -19316396.0,
           "EBIT": -19434727.0,
           "Net Interest Income": 31001.0,
           "Interest Expense": 226283.981916,
@@ -324,10 +311,6 @@
           "Total Expenses": 19434727.0,
           "Rent Expense Supplemental": 174452.086078,
           "Total Operating Income As Reported": -32019495.0,
-          "Diluted Average Shares": 1261207033.0,
-          "Basic Average Shares": 1261207033.0,
-          "Diluted EPS": -0.022679,
-          "Basic EPS": -0.022679,
           "Diluted NI Availto Com Stockholders": -32033347.0,
           "Net Income Common Stockholders": -32033347.0,
           "Net Income": -32033347.0,
@@ -359,7 +342,6 @@
           "Salaries And Wages": 6341272.0,
           "Gross Profit": -118331.0,
           "Cost Of Revenue": 118331.0,
-          "Total Revenue": 0.0,
           "Operating Revenue": 0.0
         },
         "2022-06-30 00:00:00": {
@@ -840,7 +822,6 @@
           "Net Income From Continuing Operation Net Minority Interest",
           "Reconciled Depreciation",
           "Reconciled Cost Of Revenue",
-          "EBITDA",
           "EBIT",
           "Net Interest Income",
           "Interest Expense",
@@ -850,10 +831,6 @@
           "Total Expenses",
           "Rent Expense Supplemental",
           "Total Operating Income As Reported",
-          "Diluted Average Shares",
-          "Basic Average Shares",
-          "Diluted EPS",
-          "Basic EPS",
           "Diluted NI Availto Com Stockholders",
           "Net Income Common Stockholders",
           "Net Income",
@@ -888,7 +865,6 @@
           "Salaries And Wages",
           "Gross Profit",
           "Cost Of Revenue",
-          "Total Revenue",
           "Operating Revenue"
         ],
         "balance_sheet": [
@@ -1029,7 +1005,6 @@
           "Net Income From Continuing Operation Net Minority Interest",
           "Reconciled Depreciation",
           "Reconciled Cost Of Revenue",
-          "EBITDA",
           "EBIT",
           "Net Interest Income",
           "Interest Income",
@@ -1037,10 +1012,6 @@
           "Net Income From Continuing And Discontinued Operation",
           "Total Expenses",
           "Total Operating Income As Reported",
-          "Diluted Average Shares",
-          "Basic Average Shares",
-          "Diluted EPS",
-          "Basic EPS",
           "Diluted NI Availto Com Stockholders",
           "Net Income Common Stockholders",
           "Net Income",
@@ -1067,7 +1038,6 @@
           "Salaries And Wages",
           "Gross Profit",
           "Cost Of Revenue",
-          "Total Revenue",
           "Operating Revenue"
         ],
         "quarterly_balance_sheet": [
@@ -1177,7 +1147,7 @@
           "Net Income From Continuing Operations"
         ]
       },
-      "timestamp": 1796507986,
+      "timestamp": 1798748292,
       "quarterly": {
         "income_statement": {
           "2026-09-30 00:00:00": {
@@ -1189,17 +1159,12 @@
             "Net Income From Continuing Operation Net Minority Interest": -12116000.0,
             "Reconciled Depreciation": 2000.0,
             "Reconciled Cost Of Revenue": 2000.0,
-            "EBITDA": -11853000.0,
             "EBIT": -11855000.0,
             "Net Interest Income": 1428000.0,
             "Normalized Income": -10008000.0,
             "Net Income From Continuing And Discontinued Operation": -12116000.0,
             "Total Expenses": 11855000.0,
             "Total Operating Income As Reported": -11855000.0,
-            "Diluted Average Shares": 34943175.0,
-            "Basic Average Shares": 34943175.0,
-            "Diluted EPS": -0.347,
-            "Basic EPS": -0.347,
             "Diluted NI Availto Com Stockholders": -12116000.0,
             "Net Income Common Stockholders": -12116000.0,
             "Net Income": -12116000.0,
@@ -1221,7 +1186,6 @@
             "Salaries And Wages": 3394000.0,
             "Gross Profit": -2000.0,
             "Cost Of Revenue": 2000.0,
-            "Total Revenue": 0.0,
             "Operating Revenue": 0.0
           },
           "2026-06-30 00:00:00": {
@@ -1233,7 +1197,6 @@
             "Net Income From Continuing Operation Net Minority Interest": -1870000.0,
             "Reconciled Depreciation": 2000.0,
             "Reconciled Cost Of Revenue": 2000.0,
-            "EBITDA": -8289000.0,
             "EBIT": -8291000.0,
             "Net Interest Income": 2068000.0,
             "Interest Income": 2068000.0,
@@ -1265,7 +1228,6 @@
             "Salaries And Wages": 3586000.0,
             "Gross Profit": -2000.0,
             "Cost Of Revenue": 2000.0,
-            "Total Revenue": 0.0,
             "Operating Revenue": 0.0
           },
           "2026-03-31 00:00:00": {
@@ -1277,7 +1239,6 @@
             "Net Income From Continuing Operation Net Minority Interest": -9407000.0,
             "Reconciled Depreciation": 2000.0,
             "Reconciled Cost Of Revenue": 2000.0,
-            "EBITDA": -8370000.0,
             "EBIT": -8372000.0,
             "Net Interest Income": 658000.0,
             "Interest Income": 658000.0,
@@ -1285,10 +1246,6 @@
             "Net Income From Continuing And Discontinued Operation": -9407000.0,
             "Total Expenses": 8372000.0,
             "Total Operating Income As Reported": -8372000.0,
-            "Diluted Average Shares": 22825268.0,
-            "Basic Average Shares": 22825268.0,
-            "Diluted EPS": -0.412121,
-            "Basic EPS": -0.412121,
             "Diluted NI Availto Com Stockholders": -9407000.0,
             "Net Income Common Stockholders": -9407000.0,
             "Net Income": -9407000.0,
@@ -1313,7 +1270,6 @@
             "Salaries And Wages": 3638000.0,
             "Gross Profit": -2000.0,
             "Cost Of Revenue": 2000.0,
-            "Total Revenue": 0.0,
             "Operating Revenue": 0.0
           },
           "2025-12-31 00:00:00": {
@@ -1325,17 +1281,12 @@
             "Net Income From Continuing Operation Net Minority Interest": -6613000.0,
             "Reconciled Depreciation": 1000.0,
             "Reconciled Cost Of Revenue": 2000.0,
-            "EBITDA": -7802000.0,
             "EBIT": -7803000.0,
             "Net Interest Income": 238000.0,
             "Normalized Income": -6621000.0,
             "Net Income From Continuing And Discontinued Operation": -6613000.0,
             "Total Expenses": 7803000.0,
             "Total Operating Income As Reported": -7802000.0,
-            "Diluted Average Shares": 20409273.0,
-            "Basic Average Shares": 20409273.0,
-            "Diluted EPS": -0.32381,
-            "Basic EPS": -0.32381,
             "Diluted NI Availto Com Stockholders": -6613000.0,
             "Net Income Common Stockholders": -6613000.0,
             "Net Income": -6613000.0,
@@ -1360,7 +1311,6 @@
             "Salaries And Wages": 3320000.0,
             "Gross Profit": -2000.0,
             "Cost Of Revenue": 2000.0,
-            "Total Revenue": 0.0,
             "Operating Revenue": 0.0
           },
           "2025-09-30 00:00:00": {
@@ -1372,17 +1322,12 @@
             "Net Income From Continuing Operation Net Minority Interest": -8182000.0,
             "Reconciled Depreciation": 2000.0,
             "Reconciled Cost Of Revenue": 2000.0,
-            "EBITDA": -8205000.0,
             "EBIT": -8207000.0,
             "Net Interest Income": -305000.0,
             "Normalized Income": -7631000.0,
             "Net Income From Continuing And Discontinued Operation": -8182000.0,
             "Total Expenses": 8207000.0,
             "Total Operating Income As Reported": -8205000.0,
-            "Diluted Average Shares": 17525363.0,
-            "Basic Average Shares": 17525363.0,
-            "Diluted EPS": -0.467,
-            "Basic EPS": -0.467,
             "Diluted NI Availto Com Stockholders": -8182000.0,
             "Net Income Common Stockholders": -8182000.0,
             "Net Income": -8182000.0,
@@ -1406,7 +1351,6 @@
             "Salaries And Wages": 1994000.0,
             "Gross Profit": -2000.0,
             "Cost Of Revenue": 2000.0,
-            "Total Revenue": 0.0,
             "Operating Revenue": 0.0
           },
           "2025-06-30 00:00:00": {
@@ -1417,16 +1361,6 @@
             "Restructuring And Mergern Acquisition": 0.0,
             "Interest Income Non Operating": -1512.0,
             "Research And Development": 824462.0
-          },
-          "2025-03-31 00:00:00": {
-            "Interest Income": 51000.0,
-            "Diluted Average Shares": 14814682.0,
-            "Basic Average Shares": 14814682.0,
-            "Diluted EPS": -0.449408,
-            "Basic EPS": -0.449408,
-            "Other Non Operating Income Expenses": 435000.0,
-            "Restructuring And Mergern Acquisition": 0.0,
-            "Interest Income Non Operating": 51000.0
           }
         },
         "balance_sheet": {
@@ -1712,10 +1646,6 @@
             "Leases": 535000.0,
             "Assets Held For Sale Current": 0.0,
             "Taxes Receivable": 222349.0
-          },
-          "2025-03-31 00:00:00": {
-            "Assets Held For Sale Current": 0.0,
-            "Taxes Receivable": 39172.0
           }
         },
         "cash_flow": {
@@ -1930,10 +1860,6 @@
           "2025-06-30 00:00:00": {
             "Net Other Investing Changes": -7990000.0,
             "Depreciation": 1315.0
-          },
-          "2025-03-31 00:00:00": {
-            "Net Other Investing Changes": 0.0,
-            "Depreciation": 23217.0
           }
         }
       },
@@ -1948,17 +1874,12 @@
             "Net Income From Continuing Operation Net Minority Interest": -30007000.0,
             "Reconciled Depreciation": 7000.0,
             "Reconciled Cost Of Revenue": 7000.0,
-            "EBITDA": -36311000.0,
             "EBIT": -36318000.0,
             "Net Interest Income": 4392000.0,
             "Normalized Income": -27964000.0,
             "Net Income From Continuing And Discontinued Operation": -30007000.0,
             "Total Expenses": 36318000.0,
             "Total Operating Income As Reported": -36320000.0,
-            "Diluted Average Shares": 26818425.0,
-            "Basic Average Shares": 26818425.0,
-            "Diluted EPS": -1.041,
-            "Basic EPS": -1.041,
             "Diluted NI Availto Com Stockholders": -30007000.0,
             "Net Income Common Stockholders": -30007000.0,
             "Net Income": -30007000.0,
@@ -1978,7 +1899,6 @@
             "Salaries And Wages": 13939000.0,
             "Gross Profit": -7000.0,
             "Cost Of Revenue": 7000.0,
-            "Total Revenue": 0.0,
             "Operating Revenue": 0.0
           }
         },
@@ -2053,9 +1973,9 @@
       "next_earnings": "2027-02-11",
       "next_earnings_end": null,
       "earnings_estimate": {
-        "avg": -0.26333,
+        "avg": -0.21,
         "low": -0.33,
-        "high": -0.16
+        "high": 0.0
       },
       "revenue_estimate": {
         "avg": 8354250.0,
@@ -2090,9 +2010,9 @@
           "date_source": "reported"
         },
         {
-          "quarter": "2025-03-31",
+          "quarter": null,
           "eps_estimate": -0.37,
-          "eps_actual": -0.449408,
+          "eps_actual": -0.32,
           "surprise_pct": 12.97,
           "report_date": "2025-05-14",
           "date_source": "reported"
@@ -2108,7 +2028,7 @@
         {
           "quarter": "2025-09-30",
           "eps_estimate": -0.29,
-          "eps_actual": -0.467,
+          "eps_actual": -0.36,
           "surprise_pct": -25.17,
           "report_date": "2025-11-13",
           "date_source": "reported"
@@ -2148,13 +2068,6 @@
       ],
       "eps_quarterly": [
         {
-          "period": "2025-03-31",
-          "eps_diluted": -0.449408,
-          "eps_basic": -0.449408,
-          "net_income": null,
-          "revenue": null
-        },
-        {
           "period": "2025-06-30",
           "eps_diluted": null,
           "eps_basic": null,
@@ -2163,22 +2076,22 @@
         },
         {
           "period": "2025-09-30",
-          "eps_diluted": -0.467,
-          "eps_basic": -0.467,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": -8182000.0,
           "revenue": 0.0
         },
         {
           "period": "2025-12-31",
-          "eps_diluted": -0.32381,
-          "eps_basic": -0.32381,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": -6613000.0,
           "revenue": 0.0
         },
         {
           "period": "2026-03-31",
-          "eps_diluted": -0.412121,
-          "eps_basic": -0.412121,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": -9407000.0,
           "revenue": 0.0
         },
@@ -2191,8 +2104,8 @@
         },
         {
           "period": "2026-09-30",
-          "eps_diluted": -0.347,
-          "eps_basic": -0.347,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": -12116000.0,
           "revenue": 0.0
         }
@@ -2207,29 +2120,29 @@
         },
         {
           "period": "2023-06-30",
-          "eps_diluted": -0.022679,
-          "eps_basic": -0.022679,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": -32033347.0,
           "revenue": 0.0
         },
         {
           "period": "2024-06-30",
-          "eps_diluted": -2.275498,
-          "eps_basic": -2.275498,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": -21918471.0,
           "revenue": 0.0
         },
         {
           "period": "2025-06-30",
-          "eps_diluted": -2.517,
-          "eps_basic": -2.517,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": -36902000.0,
           "revenue": 0.0
         },
         {
           "period": "2026-06-30",
-          "eps_diluted": -1.161,
-          "eps_basic": -1.161,
+          "eps_diluted": null,
+          "eps_basic": null,
           "net_income": -26073000.0,
           "revenue": 0.0
         }
@@ -2263,17 +2176,17 @@
             "exchange": "NYQ",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 24.5,
-            "change_pct": -2.62321,
-            "market_cap": 856520192.0,
-            "market_cap_usd": 856520192.0,
-            "enterprise_value": 1000484160.0,
+            "price": 21.335,
+            "change_pct": 0.16431853,
+            "market_cap": 745871744.0,
+            "market_cap_usd": 745871744.0,
+            "enterprise_value": 888612096.0,
             "pe": null,
-            "forward_pe": -50.690002,
-            "pb": 1.0745615,
+            "forward_pe": -43.96582,
+            "pb": 0.93201756,
             "ps": null,
             "peg": null,
-            "ev_ebitda": -28.911,
+            "ev_ebitda": -25.678,
             "ev_revenue": null,
             "roe": -0.04776,
             "roa": -0.02701,
@@ -2289,38 +2202,38 @@
             "beta": 0.562
           },
           {
-            "symbol": "RRC",
-            "name": "Range Resources Corporation",
+            "symbol": "BKV",
+            "name": "BKV Corporation",
             "sector": "Energy",
             "industry": "Oil & Gas E&P",
             "country": "United States",
             "exchange": "NYQ",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 49.1,
-            "change_pct": -2.308,
-            "market_cap": 11474219008.0,
-            "market_cap_usd": 11474219008.0,
-            "enterprise_value": 12392022016.0,
-            "pe": 13.023872,
-            "forward_pe": 12.114393,
-            "pb": 2.3550289,
-            "ps": 3.3753254,
-            "peg": 0.8681,
-            "ev_ebitda": 7.449,
-            "ev_revenue": 3.645,
-            "roe": 0.19643,
-            "roa": 0.10597,
-            "gross_margin": 0.52337,
-            "operating_margin": 0.37015,
-            "profit_margin": 0.26221,
-            "revenue_growth": 0.197,
-            "earnings_growth": 0.236,
-            "debt_to_equity": 18.848,
-            "current_ratio": 0.741,
-            "quick_ratio": 0.48,
-            "dividend_yield_pct": 0.8,
-            "beta": 0.646
+            "price": 10.86,
+            "change_pct": 2.1636834,
+            "market_cap": 1151282944.0,
+            "market_cap_usd": 1151282944.0,
+            "enterprise_value": 2720993024.0,
+            "pe": 5.027907,
+            "forward_pe": 3.974747,
+            "pb": 0.51876384,
+            "ps": 0.81668866,
+            "peg": 0.02,
+            "ev_ebitda": 4.486,
+            "ev_revenue": 1.939,
+            "roe": 0.11132,
+            "roa": 0.06163,
+            "gross_margin": 0.33611,
+            "operating_margin": 0.28031,
+            "profit_margin": 0.15619999,
+            "revenue_growth": 0.375,
+            "earnings_growth": -0.725,
+            "debt_to_equity": 83.416,
+            "current_ratio": 3.246,
+            "quick_ratio": 2.503,
+            "dividend_yield_pct": 0.0,
+            "beta": 1.249
           },
           {
             "symbol": "COP",
@@ -2331,18 +2244,18 @@
             "exchange": "NYQ",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 137.33,
-            "change_pct": -0.130894,
-            "market_cap": 162370076672.0,
-            "market_cap_usd": 162370076672.0,
-            "enterprise_value": 175703080960.0,
-            "pe": 14.471023,
-            "forward_pe": 11.948597,
-            "pb": 2.4604938,
-            "ps": 2.3543496,
-            "peg": 0.9033,
-            "ev_ebitda": 5.889,
-            "ev_revenue": 2.548,
+            "price": 139.3,
+            "change_pct": 0.65756464,
+            "market_cap": 164699291648.0,
+            "market_cap_usd": 164699291648.0,
+            "enterprise_value": 176956342272.0,
+            "pe": 14.356701,
+            "forward_pe": 12.578229,
+            "pb": 2.4950728,
+            "ps": 2.3874369,
+            "peg": 0.63,
+            "ev_ebitda": 5.931,
+            "ev_revenue": 2.566,
             "roe": 0.17656,
             "roa": 0.08975001,
             "gross_margin": 0.49008,
@@ -2353,7 +2266,7 @@
             "debt_to_equity": 35.25,
             "current_ratio": 1.518,
             "quick_ratio": 1.298,
-            "dividend_yield_pct": 2.71,
+            "dividend_yield_pct": 2.69,
             "beta": 0.2
           },
           {
@@ -2365,18 +2278,18 @@
             "exchange": "NYQ",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 149.91,
-            "change_pct": 0.106847,
-            "market_cap": 77725974528.0,
-            "market_cap_usd": 77725974528.0,
-            "enterprise_value": 80240967680.0,
-            "pe": 9.677857,
-            "forward_pe": 8.812637,
-            "pb": 2.354706,
-            "ps": 2.6642208,
-            "peg": 1.1161,
-            "ev_ebitda": 4.996,
-            "ev_revenue": 2.75,
+            "price": 149.45,
+            "change_pct": -0.006697287,
+            "market_cap": 77487464448.0,
+            "market_cap_usd": 77487464448.0,
+            "enterprise_value": 80007651328.0,
+            "pe": 9.4664345,
+            "forward_pe": 9.014859,
+            "pb": 2.3478732,
+            "ps": 2.6564898,
+            "peg": 0.39,
+            "ev_ebitda": 4.981,
+            "ev_revenue": 2.742,
             "roe": 0.25829,
             "roa": 0.11903,
             "gross_margin": 0.62984,
@@ -2399,18 +2312,18 @@
             "exchange": "NYQ",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 54.56,
-            "change_pct": -0.799998,
-            "market_cap": 54554255360.0,
-            "market_cap_usd": 54554255360.0,
-            "enterprise_value": 72213258240.0,
-            "pe": 12.151448,
-            "forward_pe": 10.221918,
-            "pb": 1.5639063,
-            "ps": 2.184442,
-            "peg": 0.684,
-            "ev_ebitda": 4.911,
-            "ev_revenue": 2.892,
+            "price": 53.28,
+            "change_pct": 0.8326999,
+            "market_cap": 53274390528.0,
+            "market_cap_usd": 53274390528.0,
+            "enterprise_value": 70493437952.0,
+            "pe": 11.867484,
+            "forward_pe": 10.311283,
+            "pb": 1.5273597,
+            "ps": 2.1333945,
+            "peg": 0.07,
+            "ev_ebitda": 4.794,
+            "ev_revenue": 2.823,
             "roe": 0.13181,
             "roa": 0.05605,
             "gross_margin": 0.74489,
@@ -2421,7 +2334,7 @@
             "debt_to_equity": 28.803,
             "current_ratio": 1.385,
             "quick_ratio": 1.043,
-            "dividend_yield_pct": 2.04,
+            "dividend_yield_pct": 2.12,
             "beta": 0.201
           },
           {
@@ -2433,18 +2346,18 @@
             "exchange": "NMS",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 182.37,
-            "change_pct": 0.479336,
-            "market_cap": 50911838208.0,
-            "market_cap_usd": 50911838208.0,
-            "enterprise_value": 69750841344.0,
-            "pe": 24.545088,
-            "forward_pe": 8.586053,
-            "pb": 1.3069183,
-            "ps": 2.8825638,
-            "peg": 1.0938,
-            "ev_ebitda": 5.459,
-            "ev_revenue": 3.949,
+            "price": 175.29,
+            "change_pct": 0.34346032,
+            "market_cap": 51662839808.0,
+            "market_cap_usd": 51662839808.0,
+            "enterprise_value": 67606831104.0,
+            "pe": 23.581429,
+            "forward_pe": 8.453075,
+            "pb": 1.2556076,
+            "ps": 2.92375,
+            "peg": 0.78,
+            "ev_ebitda": 5.291,
+            "ev_revenue": 3.828,
             "roe": 0.04856,
             "roa": 0.02066,
             "gross_margin": 0.73621005,
@@ -2455,7 +2368,7 @@
             "debt_to_equity": 29.313,
             "current_ratio": 0.548,
             "quick_ratio": 0.509,
-            "dividend_yield_pct": 2.6,
+            "dividend_yield_pct": 2.7,
             "beta": 0.513
           },
           {
@@ -2467,18 +2380,18 @@
             "exchange": "NYQ",
             "currency": "USD",
             "financial_currency": "USD",
-            "price": 43.59,
-            "change_pct": 0.391529,
-            "market_cap": 49680146432.0,
-            "market_cap_usd": 49680146432.0,
-            "enterprise_value": 60529147904.0,
-            "pe": 10.232394,
-            "forward_pe": 8.479653,
-            "pb": 1.1837388,
-            "ps": 2.2467504,
-            "peg": 0.52,
-            "ev_ebitda": 5.932,
-            "ev_revenue": 2.737,
+            "price": 44.18,
+            "change_pct": 0.34068027,
+            "market_cap": 50352578560.0,
+            "market_cap_usd": 50352578560.0,
+            "enterprise_value": 61030621184.0,
+            "pe": 10.105264,
+            "forward_pe": 8.933774,
+            "pb": 1.1992178,
+            "ps": 2.27613,
+            "peg": 0.53,
+            "ev_ebitda": 5.981,
+            "ev_revenue": 2.76,
             "roe": 0.12555,
             "roa": 0.06505,
             "gross_margin": 0.53478,
@@ -2489,7 +2402,7 @@
             "debt_to_equity": 26.661,
             "current_ratio": 0.704,
             "quick_ratio": 0.568,
-            "dividend_yield_pct": 2.95,
+            "dividend_yield_pct": 2.91,
             "beta": 0.528
           }
         ],
@@ -2499,6 +2412,27 @@
     "sec_filings": {
       "success": true,
       "data": [
+        {
+          "accessionNumber": "0001193125-26-508522",
+          "filingDate": "2026-12-23",
+          "reportDate": "2026-12-21",
+          "acceptanceDateTime": "2026-12-23T21:00:52.000Z",
+          "act": "34",
+          "form": "8-K",
+          "fileNumber": "001-42149",
+          "filmNumber": "261676254",
+          "items": "5.02,7.01,9.01",
+          "core_type": "XBRL",
+          "size": 277668,
+          "isXBRL": 1,
+          "isInlineXBRL": 1,
+          "isXBRLNumeric": 0.0,
+          "primaryDocument": "d42626d8k.htm",
+          "primaryDocDescription": "8-K",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/1997652/000119312526508522/d42626d8k.htm",
+          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-26-508522.txt",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-26-508522-index.htm"
+        },
         {
           "accessionNumber": "0001193125-26-470248",
           "filingDate": "2026-11-20",
@@ -3235,27 +3169,6 @@
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-26-245899-index.htm"
         },
         {
-          "accessionNumber": "0001193125-26-245903",
-          "filingDate": "2026-05-28",
-          "reportDate": "2026-05-26",
-          "acceptanceDateTime": "2026-05-29T01:04:18.000Z",
-          "act": "",
-          "form": "4",
-          "fileNumber": "",
-          "filmNumber": "",
-          "items": "",
-          "core_type": "4",
-          "size": 6480,
-          "isXBRL": 0,
-          "isInlineXBRL": 0,
-          "isXBRLNumeric": 0.0,
-          "primaryDocument": "xslF345X06/ownership.xml",
-          "primaryDocDescription": "4",
-          "filing_url": "https://www.sec.gov/Archives/edgar/data/1997652/000119312526245903/xslF345X06/ownership.xml",
-          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-26-245903.txt",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-26-245903-index.htm"
-        },
-        {
           "accessionNumber": "0001193125-26-245913",
           "filingDate": "2026-05-28",
           "reportDate": "2026-05-26",
@@ -3296,6 +3209,27 @@
           "filing_url": "https://www.sec.gov/Archives/edgar/data/1997652/000119312526245916/xslF345X06/ownership.xml",
           "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-26-245916.txt",
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-26-245916-index.htm"
+        },
+        {
+          "accessionNumber": "0001193125-26-245903",
+          "filingDate": "2026-05-28",
+          "reportDate": "2026-05-26",
+          "acceptanceDateTime": "2026-05-29T01:04:18.000Z",
+          "act": "",
+          "form": "4",
+          "fileNumber": "",
+          "filmNumber": "",
+          "items": "",
+          "core_type": "4",
+          "size": 6480,
+          "isXBRL": 0,
+          "isInlineXBRL": 0,
+          "isXBRLNumeric": 0.0,
+          "primaryDocument": "xslF345X06/ownership.xml",
+          "primaryDocDescription": "4",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/1997652/000119312526245903/xslF345X06/ownership.xml",
+          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-26-245903.txt",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-26-245903-index.htm"
         },
         {
           "accessionNumber": "0001062993-26-002640",
@@ -3382,6 +3316,27 @@
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001628280-26-029793-index.htm"
         },
         {
+          "accessionNumber": "0001193125-26-159849",
+          "filingDate": "2026-04-16",
+          "reportDate": "2026-04-14",
+          "acceptanceDateTime": "2026-04-17T01:00:05.000Z",
+          "act": "",
+          "form": "4",
+          "fileNumber": "",
+          "filmNumber": "",
+          "items": "",
+          "core_type": "4",
+          "size": 5403,
+          "isXBRL": 0,
+          "isInlineXBRL": 0,
+          "isXBRLNumeric": 0.0,
+          "primaryDocument": "xslF345X06/ownership.xml",
+          "primaryDocDescription": "4",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/1997652/000119312526159849/xslF345X06/ownership.xml",
+          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-26-159849.txt",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-26-159849-index.htm"
+        },
+        {
           "accessionNumber": "0001193125-26-159116",
           "filingDate": "2026-04-16",
           "reportDate": "",
@@ -3466,25 +3421,25 @@
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-26-159848-index.htm"
         },
         {
-          "accessionNumber": "0001193125-26-159849",
+          "accessionNumber": "0001193125-26-159851",
           "filingDate": "2026-04-16",
           "reportDate": "2026-04-14",
-          "acceptanceDateTime": "2026-04-17T01:00:05.000Z",
+          "acceptanceDateTime": "2026-04-17T01:00:08.000Z",
           "act": "",
           "form": "4",
           "fileNumber": "",
           "filmNumber": "",
           "items": "",
           "core_type": "4",
-          "size": 5403,
+          "size": 4721,
           "isXBRL": 0,
           "isInlineXBRL": 0,
           "isXBRLNumeric": 0.0,
           "primaryDocument": "xslF345X06/ownership.xml",
           "primaryDocDescription": "4",
-          "filing_url": "https://www.sec.gov/Archives/edgar/data/1997652/000119312526159849/xslF345X06/ownership.xml",
-          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-26-159849.txt",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-26-159849-index.htm"
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/1997652/000119312526159851/xslF345X06/ownership.xml",
+          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-26-159851.txt",
+          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-26-159851-index.htm"
         },
         {
           "accessionNumber": "0001193125-26-159850",
@@ -3506,27 +3461,6 @@
           "filing_url": "https://www.sec.gov/Archives/edgar/data/1997652/000119312526159850/xslF345X06/ownership.xml",
           "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-26-159850.txt",
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-26-159850-index.htm"
-        },
-        {
-          "accessionNumber": "0001193125-26-159851",
-          "filingDate": "2026-04-16",
-          "reportDate": "2026-04-14",
-          "acceptanceDateTime": "2026-04-17T01:00:08.000Z",
-          "act": "",
-          "form": "4",
-          "fileNumber": "",
-          "filmNumber": "",
-          "items": "",
-          "core_type": "4",
-          "size": 4721,
-          "isXBRL": 0,
-          "isInlineXBRL": 0,
-          "isXBRLNumeric": 0.0,
-          "primaryDocument": "xslF345X06/ownership.xml",
-          "primaryDocDescription": "4",
-          "filing_url": "https://www.sec.gov/Archives/edgar/data/1997652/000119312526159851/xslF345X06/ownership.xml",
-          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-26-159851.txt",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-26-159851-index.htm"
         },
         {
           "accessionNumber": "0001193125-26-159853",
@@ -4577,27 +4511,6 @@
           "filing_url": "https://www.sec.gov/Archives/edgar/data/1997652/000162828025055839/trc-20251204.htm",
           "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001628280-25-055839.txt",
           "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001628280-25-055839-index.htm"
-        },
-        {
-          "accessionNumber": "0001193125-25-297866",
-          "filingDate": "2025-11-25",
-          "reportDate": "2025-11-21",
-          "acceptanceDateTime": "2025-11-26T02:00:04.000Z",
-          "act": "",
-          "form": "4",
-          "fileNumber": "",
-          "filmNumber": "",
-          "items": "",
-          "core_type": "4",
-          "size": 4379,
-          "isXBRL": 0,
-          "isInlineXBRL": 0,
-          "isXBRLNumeric": null,
-          "primaryDocument": "xslF345X05/ownership.xml",
-          "primaryDocDescription": "4",
-          "filing_url": "https://www.sec.gov/Archives/edgar/data/1997652/000119312525297866/xslF345X05/ownership.xml",
-          "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-25-297866.txt",
-          "filing_detail_url": "https://www.sec.gov/Archives/edgar/data/1997652/0001193125-25-297866-index.htm"
         }
       ],
       "parameters": {
@@ -5551,7 +5464,6 @@
             "diluted_ni_availto_com_stockholders",
             "dueto_related_parties_current",
             "ebit",
-            "ebitda",
             "effect_of_exchange_rate_changes",
             "free_cash_flow",
             "gain_on_sale_of_security",
@@ -5581,7 +5493,8 @@
             "net_other_financing_charges",
             "net_other_investing_changes",
             "net_ppe_purchase_and_sale",
-            "net_tangible_assets"
+            "net_tangible_assets",
+            "normalized_ebitda"
           ]
         }
       },
@@ -5593,11 +5506,11 @@
         "results": [
           {
             "metric_name": "Overall Financial Health",
-            "value": 75.395455,
+            "value": 72.895455,
             "classification": "distressed",
             "risk_level": "high",
             "analysis_type": "quality",
-            "interpretation": "Overall financial health is distressed with composite score of 75.4 (components scored: efficiency, growth, leverage, liquidity, profitability, quality)",
+            "interpretation": "Overall financial health is distressed with composite score of 72.9 (components scored: efficiency, growth, leverage, liquidity, profitability, quality)",
             "methodology": "Weighted composite of the available component scores (weights re-normalised over the components that could be scored)",
             "benchmark_comparison": null,
             "limitations": null,
@@ -5635,11 +5548,11 @@
           },
           {
             "metric_name": "Profitability Score",
-            "value": 50.0,
+            "value": 40.0,
             "classification": null,
             "risk_level": "high",
             "analysis_type": "quality",
-            "interpretation": "Profitability Score: 50.0/100",
+            "interpretation": "Profitability Score: 40.0/100",
             "methodology": "Mean of metric risk weights in the category (low 100, moderate 70, high 40, very high 20)",
             "benchmark_comparison": null,
             "limitations": null,
@@ -5709,12 +5622,12 @@
             "classification": null,
             "risk_level": "high",
             "analysis_type": "quality",
-            "interpretation": "Weak profitability performance requiring operational improvement (Basic EPS, Diluted EPS, Return on Equity, Cash Return on Assets); Financial reporting quality concerns requiring investigation (Non-Recurring Items Frequency, Retained Earnings Ratio, Cash Flow Quality Score, Net Cash Change Reconciliation); Liquidity concerns - potential difficulty meeting short-term obligations (Operating Cash Flow Ratio); Inefficient asset utilization and operational inefficiencies (Working Capital Impact); High financial leverage creating elevated financial risk (Debt Coverage Ratio, Capital Expenditure Coverage)",
+            "interpretation": "Financial reporting quality concerns requiring investigation (Non-Recurring Items Frequency, Retained Earnings Ratio, Cash Flow Quality Score, Net Cash Change Reconciliation); Weak profitability performance requiring operational improvement (Return on Equity, Cash Return on Assets, Free Cash Flow to Equity); Liquidity concerns - potential difficulty meeting short-term obligations (Operating Cash Flow Ratio); Inefficient asset utilization and operational inefficiencies (Working Capital Impact); High financial leverage creating elevated financial risk (Debt Coverage Ratio, Capital Expenditure Coverage)",
             "methodology": null,
             "benchmark_comparison": null,
             "limitations": [
-              "Weak profitability performance requiring operational improvement (Basic EPS, Diluted EPS, Return on Equity, Cash Return on Assets)",
               "Financial reporting quality concerns requiring investigation (Non-Recurring Items Frequency, Retained Earnings Ratio, Cash Flow Quality Score, Net Cash Change Reconciliation)",
+              "Weak profitability performance requiring operational improvement (Return on Equity, Cash Return on Assets, Free Cash Flow to Equity)",
               "Liquidity concerns - potential difficulty meeting short-term obligations (Operating Cash Flow Ratio)",
               "Inefficient asset utilization and operational inefficiencies (Working Capital Impact)",
               "High financial leverage creating elevated financial risk (Debt Coverage Ratio, Capital Expenditure Coverage)"
@@ -5729,12 +5642,12 @@
             "classification": null,
             "risk_level": "high",
             "analysis_type": "quality",
-            "interpretation": "Multiple high-risk profitability indicators require immediate attention; Multiple high-risk quality indicators require immediate attention; Multiple high-risk solvency indicators require immediate attention; Combined liquidity and solvency risks create financial distress potential",
+            "interpretation": "Multiple high-risk quality indicators require immediate attention; Multiple high-risk profitability indicators require immediate attention; Multiple high-risk solvency indicators require immediate attention; Combined liquidity and solvency risks create financial distress potential",
             "methodology": null,
             "benchmark_comparison": null,
             "limitations": [
-              "Multiple high-risk profitability indicators require immediate attention",
               "Multiple high-risk quality indicators require immediate attention",
+              "Multiple high-risk profitability indicators require immediate attention",
               "Multiple high-risk solvency indicators require immediate attention",
               "Combined liquidity and solvency risks create financial distress potential"
             ],
@@ -5807,11 +5720,11 @@
           },
           {
             "metric_name": "Overall Risk Assessment",
-            "value": 0.342105,
+            "value": 0.314286,
             "classification": null,
             "risk_level": "high",
             "analysis_type": "quality",
-            "interpretation": "High Risk - 34.2% of 38 assessed metrics show elevated risk",
+            "interpretation": "High Risk - 31.4% of 35 assessed metrics show elevated risk",
             "methodology": "Proportion of assessed metrics at high or very high risk",
             "benchmark_comparison": null,
             "limitations": null,
@@ -5821,11 +5734,11 @@
           },
           {
             "metric_name": "Risk Concentration",
-            "value": 5,
+            "value": 4,
             "classification": null,
             "risk_level": "high",
             "analysis_type": "quality",
-            "interpretation": "Highest risk concentration in profitability with 5 high-risk metrics",
+            "interpretation": "Highest risk concentration in quality with 4 high-risk metrics",
             "methodology": "Analysis of risk distribution across financial areas",
             "benchmark_comparison": null,
             "limitations": null,
@@ -5834,7 +5747,7 @@
             "quality_score": null
           }
         ],
-        "summary": "13 metrics computed, 3 not available from the supplied data. Overall Financial Health: Overall financial health is distressed with composite score  | Liquidity Score: Liquidity Score: 88.0/100 | Profitability Score: Profitability Score: 50.0/100",
+        "summary": "13 metrics computed, 3 not available from the supplied data. Overall Financial Health: Overall financial health is distressed with composite score  | Liquidity Score: Liquidity Score: 88.0/100 | Profitability Score: Profitability Score: 40.0/100",
         "data_quality": {
           "validation_warnings": [
             "Cash flow net change doesn't match ending - beginning cash"
@@ -5868,7 +5781,6 @@
             "diluted_ni_availto_com_stockholders",
             "dueto_related_parties_current",
             "ebit",
-            "ebitda",
             "effect_of_exchange_rate_changes",
             "free_cash_flow",
             "gain_on_sale_of_security",
@@ -5898,7 +5810,8 @@
             "net_other_financing_charges",
             "net_other_investing_changes",
             "net_ppe_purchase_and_sale",
-            "net_tangible_assets"
+            "net_tangible_assets",
+            "normalized_ebitda"
           ]
         }
       }
@@ -5909,6 +5822,54 @@
       "sector_benchmark": "XOP"
     },
     "news": [
+      {
+        "title": "Tamboran Resources recruits US shale veteran to drive Beetaloo Basin development",
+        "url": "https://finance.yahoo.com/energy/articles/tamboran-resources-recruits-us-shale-225200077.html",
+        "published": "2026-12-21T22:52:00Z",
+        "source": "Proactive",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Tamboran Resources Appoints Dale Kokoski as COO",
+        "url": "https://finance.yahoo.com/energy/articles/tamboran-resources-appoints-dale-kokoski-132257092.html",
+        "published": "2026-12-21T13:22:57Z",
+        "source": "MT Newswires",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Tamboran Resources Expands Executive Leadership Team",
+        "url": "https://finance.yahoo.com/energy/articles/tamboran-resources-expands-executive-leadership-130000102.html",
+        "published": "2026-12-21T13:00:00Z",
+        "source": "Business Wire",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Tamboran Resources' Board Appoints Scott Sheffield as Chairman",
+        "url": "https://finance.yahoo.com/energy/articles/tamboran-resources-apos-board-appoints-132957594.html",
+        "published": "2026-12-14T13:29:57Z",
+        "source": "MT Newswires",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Appointment of Mr. Scott Sheffield as Chairman, Mr. Dick Stoneburner as Lead Independent Director and Board Committee Changes",
+        "url": "https://finance.yahoo.com/energy/articles/appointment-mr-scott-sheffield-chairman-130000272.html",
+        "published": "2026-12-14T13:00:00Z",
+        "source": "Business Wire",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
+      {
+        "title": "Tamboran Resources taps US shale veteran Scott Sheffield to lead next phase of Beetaloo growth",
+        "url": "https://finance.yahoo.com/energy/articles/tamboran-resources-taps-us-shale-231100739.html",
+        "published": "2026-12-13T23:11:00Z",
+        "source": "Proactive",
+        "provider": "fincept_yfinance",
+        "summary": ""
+      },
       {
         "title": "Tamboran Resources Q1 Earnings Call Highlights",
         "url": "https://finance.yahoo.com/energy/articles/tamboran-resources-q1-earnings-call-081446861.html",
@@ -6020,57 +5981,9 @@
         "source": "Simply Wall St.",
         "provider": "fincept_yfinance",
         "summary": ""
-      },
-      {
-        "title": "How Investors Are Reacting To Tamboran Resources (ASX:TBN) Auditor’s Going Concern Warning Amid Narrowing Losses",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/investors-reacting-tamboran-resources-asx-080556867.html",
-        "published": "2026-10-04T08:05:56Z",
-        "source": "Simply Wall St.",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "3 Australian Energy Stocks With Gas Catalysts Retail Investors Are Watching",
-        "url": "https://finance.yahoo.com/energy/articles/3-australian-energy-stocks-gas-090955270.html",
-        "published": "2026-09-30T09:09:55Z",
-        "source": "Simply Wall St.",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Tamboran Resources' Q4, Market Update Show Strong Operational Progress, RBC Says",
-        "url": "https://finance.yahoo.com/energy/articles/tamboran-resources-apos-q4-market-152034015.html",
-        "published": "2026-09-28T15:20:34Z",
-        "source": "MT Newswires",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Tamboran Resources Corp Q4 2026 Earnings Call Summary",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/tamboran-resources-corp-q4-2026-123000343.html",
-        "published": "2026-09-28T12:30:00Z",
-        "source": "Moby",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Tamboran Resources Q4 Earnings Call Highlights",
-        "url": "https://finance.yahoo.com/energy/articles/tamboran-resources-q4-earnings-call-210211068.html",
-        "published": "2026-09-27T21:02:11Z",
-        "source": "MarketBeat",
-        "provider": "fincept_yfinance",
-        "summary": ""
-      },
-      {
-        "title": "Tamboran Resources Corp Q1 2027 Earnings Call Summary",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/tamboran-resources-corp-q1-2027-123000263.html",
-        "published": "2026-09-27T12:30:00Z",
-        "source": "Moby",
-        "provider": "fincept_yfinance",
-        "summary": ""
       }
     ],
     "errors": {}
   },
-  "fincept_updated_at": "2026-12-05T22:00:04Z"
+  "fincept_updated_at": "2026-12-31T20:18:22Z"
 }

@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "PSX — Volatility Clustering",
-        "summary": "Volatility clustering (PSX, as of 2026-12-29): regime `normal_vol` (20d ann. vol 27.34%, 49.8th pct; 63d ann. vol 35.71%, 78.8th pct; EWMA vol 30.55%). Autocorrelation check (PSX): raw lag-1 -0.0010 vs. |r| lag-1 0.2521, lag-5 0.2005, lag-10 0.1995 (r^2 lag-1 0.3382, clustering spread 0.2531; vol term structure: normal_or_flat)."
+        "summary": "Volatility clustering (PSX, as of 2026-12-31): regime `normal_vol` (20d ann. vol 26.72%, 46.8th pct; 63d ann. vol 34.98%, 76.5th pct; EWMA vol 28.82%). Autocorrelation check (PSX): raw lag-1 -0.0011 vs. |r| lag-1 0.2520, lag-5 0.2006, lag-10 0.1993 (r^2 lag-1 0.3381, clustering spread 0.2531; vol term structure: normal_or_flat)."
       },
       {
         "title": "PSX — Regime Momentum",
-        "summary": "Regime momentum (PSX, as of 2026-12-29): `constructive_trend` (63d +3.81%, 20d +6.48%, 126d +54.90%; 20d vol 27.34%, 50th pct). Rebound vs. trend context (PSX): last 5 sessions +5.33% (sub-75th pct vol window, history 3700d/141d target)."
+        "summary": "Regime momentum (PSX, as of 2026-12-31): `negative_or_choppy` (63d -1.57%, 20d +2.88%, 126d +47.42%; 20d vol 26.72%, 47th pct). Rebound vs. trend context (PSX): last 5 sessions +3.30% (sub-75th pct vol window, history 3702d/141d target)."
       },
       {
         "title": "PSX — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +22.49% / ID +26.45%",
-        "metric_secondary": "Tot +54.90%",
-        "summary": "PSX [Energy / Tabula] (126d to 2026-12-29): overnight +22.49% vs. intraday +26.45% (total +54.90%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +21.84% / ID +20.99%",
+        "metric_secondary": "Tot +47.42%",
+        "summary": "PSX [Energy / Tabula] (126d to 2026-12-31): overnight +21.84% vs. intraday +20.99% (total +47.42%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (PSX, as of 2026-12-29): regime `normal_vol` (20d ann. vol 27.34%, 49.8th pct; 63d ann. vol 35.71%, 78.8th pct; EWMA vol 30.55%). Autocorrelation check (PSX): raw lag-1 -0.0010 vs. |r| lag-1 0.2521, lag-5 0.2005, lag-10 0.1995 (r^2 lag-1 0.3382, clustering spread 0.2531; vol term structure: normal_or_flat).",
-      "Regime momentum (PSX, as of 2026-12-29): `constructive_trend` (63d +3.81%, 20d +6.48%, 126d +54.90%; 20d vol 27.34%, 50th pct). Rebound vs. trend context (PSX): last 5 sessions +5.33% (sub-75th pct vol window, history 3700d/141d target).",
-      "PSX [Energy / Tabula] (126d to 2026-12-29): overnight +22.49% vs. intraday +26.45% (total +54.90%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (PSX, as of 2026-12-31): regime `normal_vol` (20d ann. vol 26.72%, 46.8th pct; 63d ann. vol 34.98%, 76.5th pct; EWMA vol 28.82%). Autocorrelation check (PSX): raw lag-1 -0.0011 vs. |r| lag-1 0.2520, lag-5 0.2006, lag-10 0.1993 (r^2 lag-1 0.3381, clustering spread 0.2531; vol term structure: normal_or_flat).",
+      "Regime momentum (PSX, as of 2026-12-31): `negative_or_choppy` (63d -1.57%, 20d +2.88%, 126d +47.42%; 20d vol 26.72%, 47th pct). Rebound vs. trend context (PSX): last 5 sessions +3.30% (sub-75th pct vol window, history 3702d/141d target).",
+      "PSX [Energy / Tabula] (126d to 2026-12-31): overnight +21.84% vs. intraday +20.99% (total +47.42%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "PSX",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 3700,
+      "as_of": "2026-12-31",
+      "bars_count": 3702,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "normal_or_flat",
-      "annualized_vol_pct": 27.34,
-      "med_annualized_vol_pct": 35.71,
-      "ewma_annualized_vol_pct": 30.55,
-      "vol_percentile": 49.81,
-      "med_vol_percentile": 78.8,
-      "autocorr_raw_lag1": -0.001,
-      "autocorr_abs_lag1": 0.2521,
-      "autocorr_abs_lag5": 0.2005,
-      "autocorr_abs_lag10": 0.1995,
-      "autocorr_sq_lag1": 0.3382,
+      "annualized_vol_pct": 26.72,
+      "med_annualized_vol_pct": 34.98,
+      "ewma_annualized_vol_pct": 28.82,
+      "vol_percentile": 46.82,
+      "med_vol_percentile": 76.5,
+      "autocorr_raw_lag1": -0.0011,
+      "autocorr_abs_lag1": 0.252,
+      "autocorr_abs_lag5": 0.2006,
+      "autocorr_abs_lag10": 0.1993,
+      "autocorr_sq_lag1": 0.3381,
       "autocorr_sq_lag5": 0.1893,
       "abs_minus_raw_lag1": 0.2531,
       "brief_bullets": [
-        "Volatility clustering (PSX, as of 2026-12-29): regime `normal_vol` (20d ann. vol 27.34%, 49.8th pct; 63d ann. vol 35.71%, 78.8th pct; EWMA vol 30.55%).",
-        "Autocorrelation check (PSX): raw lag-1 -0.0010 vs. |r| lag-1 0.2521, lag-5 0.2005, lag-10 0.1995 (r^2 lag-1 0.3382, clustering spread 0.2531; vol term structure: normal_or_flat)."
+        "Volatility clustering (PSX, as of 2026-12-31): regime `normal_vol` (20d ann. vol 26.72%, 46.8th pct; 63d ann. vol 34.98%, 76.5th pct; EWMA vol 28.82%).",
+        "Autocorrelation check (PSX): raw lag-1 -0.0011 vs. |r| lag-1 0.2520, lag-5 0.2006, lag-10 0.1993 (r^2 lag-1 0.3381, clustering spread 0.2531; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (PSX, as of 2026-12-29): regime `normal_vol` (20d ann. vol 27.34%, 49.8th pct; 63d ann. vol 35.71%, 78.8th pct; EWMA vol 30.55%). Autocorrelation check (PSX): raw lag-1 -0.0010 vs. |r| lag-1 0.2521, lag-5 0.2005, lag-10 0.1995 (r^2 lag-1 0.3382, clustering spread 0.2531; vol term structure: normal_or_flat)."
+      "brief_summary": "Volatility clustering (PSX, as of 2026-12-31): regime `normal_vol` (20d ann. vol 26.72%, 46.8th pct; 63d ann. vol 34.98%, 76.5th pct; EWMA vol 28.82%). Autocorrelation check (PSX): raw lag-1 -0.0011 vs. |r| lag-1 0.2520, lag-5 0.2006, lag-10 0.1993 (r^2 lag-1 0.3381, clustering spread 0.2531; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,7 +80,7 @@
       "symbol": "PSX",
       "subsector": "energy",
       "pair_symbol": "DHT",
-      "normalized_distance": 0.179,
+      "normalized_distance": 0.1741,
       "overlap_obs": 252,
       "adf_t_stat": -2.679,
       "cointegrated": false,
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "PSX",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 3700,
+      "as_of": "2026-12-31",
+      "bars_count": 3702,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": 3.81,
-      "momentum_20d_pct": 6.48,
-      "momentum_126d_pct": 54.9,
-      "recent_5d_pct": 5.33,
-      "ann_vol_pct": 27.34,
-      "vol_percentile": 49.8,
-      "regime": "constructive_trend",
+      "momentum_pct": -1.57,
+      "momentum_20d_pct": 2.88,
+      "momentum_126d_pct": 47.42,
+      "recent_5d_pct": 3.3,
+      "ann_vol_pct": 26.72,
+      "vol_percentile": 46.8,
+      "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (PSX, as of 2026-12-29): `constructive_trend` (63d +3.81%, 20d +6.48%, 126d +54.90%; 20d vol 27.34%, 50th pct).",
-        "Rebound vs. trend context (PSX): last 5 sessions +5.33% (sub-75th pct vol window, history 3700d/141d target)."
+        "Regime momentum (PSX, as of 2026-12-31): `negative_or_choppy` (63d -1.57%, 20d +2.88%, 126d +47.42%; 20d vol 26.72%, 47th pct).",
+        "Rebound vs. trend context (PSX): last 5 sessions +3.30% (sub-75th pct vol window, history 3702d/141d target)."
       ],
-      "brief_summary": "Regime momentum (PSX, as of 2026-12-29): `constructive_trend` (63d +3.81%, 20d +6.48%, 126d +54.90%; 20d vol 27.34%, 50th pct). Rebound vs. trend context (PSX): last 5 sessions +5.33% (sub-75th pct vol window, history 3700d/141d target)."
+      "brief_summary": "Regime momentum (PSX, as of 2026-12-31): `negative_or_choppy` (63d -1.57%, 20d +2.88%, 126d +47.42%; 20d vol 26.72%, 47th pct). Rebound vs. trend context (PSX): last 5 sessions +3.30% (sub-75th pct vol window, history 3702d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,41 +129,41 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "sessions": 126,
-      "cum_overnight_pct": 22.49,
-      "cum_intraday_pct": 26.45,
-      "cum_close_to_close_pct": 54.9,
-      "overnight_ann_vol_pct": 18.63,
-      "intraday_ann_vol_pct": 30.62,
-      "dominant_session": "intraday_open_to_close",
-      "brief_summary": "PSX [Energy / Tabula] (126d to 2026-12-29): overnight +22.49% vs. intraday +26.45% (total +54.90%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "cum_overnight_pct": 21.84,
+      "cum_intraday_pct": 20.99,
+      "cum_close_to_close_pct": 47.42,
+      "overnight_ann_vol_pct": 18.66,
+      "intraday_ann_vol_pct": 30.45,
+      "dominant_session": "overnight_close_to_open",
+      "brief_summary": "PSX [Energy / Tabula] (126d to 2026-12-31): overnight +21.84% vs. intraday +20.99% (total +47.42%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "PSX — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +22.49% / ID +26.45%",
-        "metric_secondary": "Tot +54.90%",
-        "summary": "PSX [Energy / Tabula] (126d to 2026-12-29): overnight +22.49% vs. intraday +26.45% (total +54.90%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +21.84% / ID +20.99%",
+        "metric_secondary": "Tot +47.42%",
+        "summary": "PSX [Energy / Tabula] (126d to 2026-12-31): overnight +21.84% vs. intraday +20.99% (total +47.42%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "PSX",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 2102,
+          "signals": 2104,
           "mean_fwd_return_pct": 0.083,
           "win_rate_pct": 52.5
         },
         {
           "horizon_days": 5,
-          "signals": 2098,
-          "mean_fwd_return_pct": 0.451,
-          "win_rate_pct": 55.8
+          "signals": 2100,
+          "mean_fwd_return_pct": 0.454,
+          "win_rate_pct": 55.9
         },
         {
           "horizon_days": 20,
@@ -173,53 +173,53 @@
         },
         {
           "horizon_days": 60,
-          "signals": 2072,
-          "mean_fwd_return_pct": 3.847,
+          "signals": 2074,
+          "mean_fwd_return_pct": 3.84,
           "win_rate_pct": 60.2
         }
       ],
       "peak_horizon_days": 60,
-      "brief_summary": "PSX: peak forward edge at 60d (+3.85%, win rate 60.2%)."
+      "brief_summary": "PSX: peak forward edge at 60d (+3.84%, win rate 60.2%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "PSX",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "real_ohlc_bars": 3700,
+      "as_of": "2026-12-31",
+      "real_ohlc_bars": 3702,
       "excluded_close_only_bars": 0,
-      "observations": 3679,
+      "observations": 3681,
       "position_switches": 329,
-      "gross_return_pct": 292.91,
+      "gross_return_pct": 290.24,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": 292.91,
+          "net_return_pct": 290.24,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": 182.77,
-          "drag_pct_pts": -110.14
+          "net_return_pct": 180.85,
+          "drag_pct_pts": -109.4
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": 72.53,
-          "drag_pct_pts": -220.38
+          "net_return_pct": 71.36,
+          "drag_pct_pts": -218.89
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -24.4,
-          "drag_pct_pts": -317.31
+          "net_return_pct": -24.91,
+          "drag_pct_pts": -315.15
         },
         {
           "cost_bps": 100.0,
-          "net_return_pct": -85.57,
-          "drag_pct_pts": -378.49
+          "net_return_pct": -85.67,
+          "drag_pct_pts": -375.91
         }
       ],
-      "brief_summary": "PSX (real OHLC n=3700, excl=0): gross +292.91%, 329 switches."
+      "brief_summary": "PSX (real OHLC n=3702, excl=0): gross +290.24%, 329 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -431,22 +431,22 @@
         {
           "month": "2026-11",
           "date": "2026-11-30",
-          "n": 6,
-          "ic": 0.4286
+          "n": 60,
+          "ic": 0.0128
         }
       ],
-      "mean_ic": 0.0452,
-      "std_ic": 0.1487,
-      "icir": 0.304,
+      "mean_ic": 0.0279,
+      "std_ic": 0.1244,
+      "icir": 0.224,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0279, std 0.1244, ICIR +0.22."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "PSX",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 2.82,
       "avg_lower_barrier_pct": 2.82,
       "max_holding_days": 10,
-      "events_labeled": 3679,
+      "events_labeled": 3681,
       "counts": {
         "upper_hit": 1858,
         "lower_hit": 1483,
-        "vertical_expiry": 338
+        "vertical_expiry": 340
       },
       "upper_hit_pct": 50.5,
       "lower_hit_pct": 40.3,
-      "brief_summary": "PSX (vol-scaled avg +2.82%/-2.82%, 10d): upper 50.5%, lower 40.3%, expiry 338."
+      "brief_summary": "PSX (vol-scaled avg +2.82%/-2.82%, 10d): upper 50.5%, lower 40.3%, expiry 340."
     }
   }
 }

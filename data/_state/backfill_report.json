@@ -1,229 +1,76 @@
 {
- "generated_at": "2026-12-31T20:03:23+00:00",
- "tickers": 54,
+ "generated_at": "2026-12-31T20:22:28+00:00",
+ "tickers": 31,
  "steps": [
-  {
-   "step": "deflators",
-   "ok": true,
-   "seconds": 1,
-   "tail": "31120531120           : 2017-01 -> 2026-11 (119 mos, latest=177.44)\n  [BLS   ] WPU051                    : 2017-01 -> 2026-11 (119 mos, latest=286.55)\n  [BLS   ] WPU0532                   : 2017-01 -> 2026-11 (119 mos, latest=230.42)\n  [BLS   ] WPU0561                   : 2017-01 -> 2026-11 (119 mos, latest=250.46)\n  [BLS   ] WPUIP2311001              : 2017-01 -> 2026-11 (119 mos, latest=350.92)\n"
-  },
-  {
-   "step": "history",
-   "ok": true,
-   "seconds": 6,
-   "tail": " | Q= 9 rev= 9 ocf= 8 fcf= 8 | SEC EDGAR XBRL (0002064947), StockAnalysis (stocks/wbi)\n  WMB      | 2018Q1..2026Q2 | Q=34 rev=34 ocf=34 fcf=34 | SEC EDGAR XBRL (0000107263)\n  XPRO     | 2018Q1..2026Q3 | Q=35 rev=35 ocf=35 fcf=35 | SEC EDGAR XBRL (0001575828+0002126198)\n{\n  \"tickers\": 44,\n  \"full_2018_plus\": 31,\n  \"total_quarters\": 1291,\n  \"total_ocf_quarters\": 1275,\n  \"total_fcf_quarters\": 1230\n}\n"
-  },
-  {
-   "step": "foreign",
-   "ok": true,
-   "seconds": 1443,
-   "tail": "venue': 1, 'eps_diluted': 1} rejected 0\nTK       facts 1269 quarters 41 filled {'revenue': 21, 'net_income': 15, 'operating_cash_flow': 14, 'capex': 14, 'fcf': 14, 'eps_diluted': 5} rejected 12\nTVK:CA   skip: not an SEC registrant\nTWMIF    skip: not an SEC registrant\nVAL      skip: not an SEC registrant\nVLERF    skip: not an SEC registrant\nWBI      skip: files no 6-Ks\nWHK      skip: files no 6-Ks\n"
-  },
-  {
-   "step": "fill-tags",
-   "ok": true,
-   "seconds": 0,
-   "tail": ""
-  },
-  {
-   "step": "fill-instances",
-   "ok": false,
-   "seconds": 0,
-   "tail": "eline/xbrl_instance_fill.py\", line 180, in <module>\n    rep = run(tk, [q for q in a.replace.split(\",\") if q])\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/energy-desk/energy-desk/pipeline/xbrl_instance_fill.py\", line 108, in run\n    for field, (elements, member, note) in RULES[tk].items():\n                                           ~~~~~^^^^\nKeyError: 'ANNA'\n"
-  },
-  {
-   "step": "fill-pbt",
-   "ok": true,
-   "seconds": 6,
-   "tail": "PBT filled 16: 2018Q1 9.72/9.31M [V]; 2018Q2 7.62/7.05M [V]; 2018Q3 7.24/7.06M [V]; 2018Q4 7.51/7.37M [V]; 2019Q1 4.53/4.24M [V]; 2019Q2 4.77/4.31M [V]; 2019Q3 6.06/5.95M [V]; 2019Q4 5.13/4.92M [V]; 2020Q1 6.25/5.93M [V]; 2020Q2 2.45/1.93M [V]; 2020Q3 1.36/1.25M [V]; 2020Q4 1.98/1.85M [V]; 2021Q1 2.12/1.84M [V]; 2021Q2 2.94/2.66M [V]; 2021Q3 3.34/2.98M [V]; 2026Q3 4.96/3.82M [S]\n"
-  },
-  {
-   "step": "fill-dht",
-   "ok": true,
-   "seconds": 121,
-   "tail": "DHT revenue set for 13 quarters: 2021Q1=87.0M; 2021Q2=65.9M; 2022Q1=76.4M; 2022Q2=99.2M; 2022Q3=108.2M; 2022Q4=166.5M; 2023Q3=130.3M; 2023Q4=142.3M; 2024Q3=141.1M; 2024Q4=130.8M; 2025Q3=107.2M; 2025Q4=143.9M; 2026Q3=332.1M [S]\nyears failing the 2% check (left unchanged): none\nquarters found: 39 | missing 2018Q1+: []\n"
-  },
-  {
-   "step": "fill-apa",
-   "ok": true,
-   "seconds": 5,
-   "tail": "[S]; 2024Q1=1,903M RevenuesAndOther [V]; 2024Q2=2,792M RevenuesAndOther [V]; 2024Q3=2,540M RevenuesAndOther [V]; 2024Q4=2,502M RevenuesAndOther [S]; 2025Q1=2,612M RevenuesAndOther [V]; 2025Q2=2,612M RevenuesAndOther [V]; 2025Q3=2,018M RevenuesAndOther [V]; 2025Q4=1,978M RevenuesAndOther [S]; 2026Q1=2,215M RevenuesAndOther [S]; 2026Q2=2,399M RevenuesAndOther [S]; 2026Q3=2,812M RevenuesAndOther [S]\n"
-  },
-  {
-   "step": "actions",
-   "ok": true,
-   "seconds": 18,
-   "tail": "name or delisting found since 2023-06-01\nVLERF    No merger, acquisition, rename or delisting found since 2023-06-01\nWBI      No merger, acquisition, rename or delisting found since 2023-06-01\nWMB      A security class was delisted or deregistered (15-15D, 2025-03-04) but the company still files reports (often notes or an exchange move)\nXPRO     Merger proxy/registration on file (S-4, 2026-04-01)\n"
-  },
   {
    "step": "prep",
    "ok": true,
-   "seconds": 334,
-   "tail": "cli.py)\n  WMB [\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591\u2591] 9/11 Fincept QuantStats 3Y risk vs SPY & AMLP (quantstats_analysis.py)\n  WMB [\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591] 10/11 daily 5Y bars for WMB, peer KMI, & AMLP\n  WMB [\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588] 11/11 consolidating news & payload\n  => Saved WMB.json: populated=['profile', 'info', 'ratios', 'financials', 'events', 'sec_filings', 'sec_xbrl', 'analytics', 'quantstats', 'news'] news=20 errors=[]\n"
+   "seconds": 514,
+   "tail": ".py)\n  BDCO [\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591\u2591] 9/11 Fincept QuantStats 3Y risk vs SPY & XLE (quantstats_analysis.py)\n  BDCO [\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591] 10/11 daily 5Y bars for BDCO, peer PARR, & XLE\n  BDCO [\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588] 11/11 consolidating news & payload\n  => Saved BDCO.json: populated=['profile', 'info', 'ratios', 'financials', 'events', 'sec_filings', 'sec_xbrl', 'analytics', 'quantstats', 'news'] news=8 errors=[]\n"
   },
   {
    "step": "workbooks",
    "ok": true,
    "seconds": 1,
-   "tail": "AETUF    generic industry index     PCU211211                R2 0.0  AETUF_PPI_Reconciliation.xlsx  gaps none\nALVOF    generic industry index     WPU0561                  R2 0.0  ALVOF_PPI_Reconciliation.xlsx  gaps none\n"
+   "tail": ""
+  },
+  {
+   "step": "workbooks-stale",
+   "ok": true,
+   "seconds": 4,
+   "tail": "I_Reconciliation.xlsx  gaps {'operating_cash_flow': 2, 'fcf': 2}\nWHK      kept                       unchanged (classic subsector path) R2 None  WHK_PPI_Reconciliation.xlsx  gaps {'revenue': 5, 'eps_diluted': 3, 'operating_cash_flow': 3, 'fcf': 3}\nXPRO     kept                       unchanged (classic subsector path) R2 None  XPRO_PPI_Reconciliation.xlsx  gaps {'operating_cash_flow': 1, 'fcf': 1}\n"
   },
   {
    "step": "dossier",
    "ok": true,
-   "seconds": 13,
-   "tail": "PI=CUSTOM_INTEGRATED_OG)\n[\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591] 19/20 Rendering Mensura \u00d7 SA dossier for VAL ...\n  -> data/briefs/html/VAL.html (134,774 bytes, subsector=Contract Drilling & Rig Equipment, PPI=PCU213111213111)\n[\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588] 20/20 Rendering Mensura \u00d7 SA dossier for WMB ...\n  -> data/briefs/html/WMB.html (652,122 bytes, subsector=Midstream & LNG Infrastructure, PPI=CUSTOM_GAS_PIPE_SPLICED)\n"
+   "seconds": 14,
+   "tail": "ervices, PPI=CUSTOM_OFFSHORE_AVIATION)\n[\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591] 29/30 Rendering Mensura \u00d7 SA dossier for TTI ...\n  -> data/briefs/html/TTI.html (657,521 bytes, subsector=Completion Fluids & Energy Services, PPI=CUSTOM_CHEM_OFS)\n[\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588] 30/30 Rendering Mensura \u00d7 SA dossier for BDCO ...\n  -> data/briefs/html/BDCO.html (750,941 bytes, subsector=Refining & Marketing, PPI=PCU324110324110)\n"
   },
   {
    "step": "quants",
    "ok": true,
-   "seconds": 16,
+   "seconds": 13,
    "tail": "o_root\": \"/home/runner/work/energy-desk/energy-desk\",\n  \"symbols_processed\": 62,\n  \"symbols_with_bars\": 62,\n  \"missing_bar_tickers\": [],\n  \"unified_output\": \"/home/runner/work/energy-desk/energy-desk/data/briefs/quants.json\",\n  \"per_symbol_dir\": \"/home/runner/work/energy-desk/energy-desk/data/briefs/quants\",\n  \"breve_export\": \"/home/runner/work/energy-desk/energy-desk/exports/breve/quants.json\"\n}\n"
   },
   {
    "step": "figures",
-   "ok": true,
+   "ok": false,
    "seconds": 0,
-   "tail": "ge (other)\nok   VAL: 5 quarters, 4 years, 4 price distances, universe Coverage (other)\nok   VLERF: 5 quarters, 5 years, 16 price distances, universe Coverage (other)\nok   WBI: 5 quarters, 3 years, 16 price distances, universe Oilfield services\nok   WMB: 5 quarters, 4 years, 16 price distances, universe Gas transmission\nok   XPRO: 5 quarters, 5 years, 16 price distances, universe Oilfield services\n"
+   "tail": "se Pipelines\nok   PSX: 5 quarters, 4 years, 16 price distances, universe Refining\nok   VLO: 5 quarters, 4 years, 16 price distances, universe Refining\nok   VTOL: 5 quarters, 4 years, 16 price distances, universe Coverage (other)\nok   TTI: 5 quarters, 4 years, 16 price distances, universe Exploration & production\nok   BDCO: 5 quarters, 4 years, 16 price distances, universe Exploration & production\n"
   }
  ],
  "missing_before": {
   "data": [
-   "DINO",
-   "LNG",
-   "PARR",
-   "AR",
-   "MPLX",
-   "HOS",
-   "AETUF",
-   "ALVOF",
-   "APA",
-   "DHT",
-   "EC",
-   "EQT",
-   "FRO",
-   "HP",
-   "NESR",
-   "PBF",
-   "STNG",
-   "TTE",
-   "VAL",
-   "WMB"
+   "NUCL"
   ],
   "summaries": [
-   "DINO",
-   "LNG",
-   "PARR",
-   "AR",
-   "MPLX",
-   "HOS",
-   "AETUF",
-   "ALVOF",
-   "APA",
-   "DHT",
-   "EC",
-   "EQT",
-   "FRO",
-   "HP",
-   "NESR",
-   "PBF",
-   "STNG",
-   "TTE",
-   "VAL",
-   "WMB"
+   "NUCL"
   ],
   "deflators": [
-   "XOM",
-   "CNX",
-   "VLO",
-   "EOG",
-   "VTOL",
-   "PSX",
-   "PNRG",
-   "CLB",
-   "CRC",
-   "INVX",
-   "ESOA",
-   "REX",
-   "WHK",
    "ANNA",
-   "AETUF",
-   "ALVOF",
-   "AMPY",
    "BKV",
-   "GEI:CA",
+   "CRC",
+   "EROK",
+   "ESOA",
    "HMH",
-   "JRNGF",
-   "NBR",
+   "INVX",
    "PBT",
-   "PCCYF",
-   "RGSI:CA",
-   "RRC",
-   "SGY:CA",
-   "SOIL:CA",
+   "REX",
    "TBN",
    "TGS",
-   "TTI",
-   "TWMIF",
-   "VLERF",
    "WBI",
-   "XPRO"
+   "WHK",
+   "XPRO",
+   "PSX",
+   "VLO",
+   "VTOL",
+   "TTI",
+   "BDCO"
   ],
   "figures": [
-   "XOM",
-   "CNX",
-   "VLO",
-   "DINO",
-   "EOG",
-   "LNG",
-   "VTOL",
-   "PSX",
-   "PNRG",
-   "CLB",
-   "PARR",
-   "CRC",
-   "INVX",
-   "AR",
-   "ESOA",
-   "MPLX",
-   "REX",
-   "WHK",
-   "ANNA",
-   "HOS",
-   "AETUF",
-   "ALVOF",
-   "AMPY",
-   "APA",
-   "BKV",
-   "DHT",
-   "EC",
-   "EQT",
-   "FRO",
-   "GEI:CA",
-   "HMH",
-   "HP",
-   "JRNGF",
-   "NBR",
-   "NESR",
-   "PBF",
-   "PBT",
-   "PCCYF",
-   "RGSI:CA",
-   "RRC",
-   "SGY:CA",
-   "SOIL:CA",
-   "STNG",
-   "TBN",
-   "TGS",
-   "TK",
-   "TTE",
-   "TTI",
-   "TWMIF",
-   "VAL",
-   "VLERF",
-   "WBI",
-   "WMB",
-   "XPRO"
+   "EROK",
+   "NUCL",
+   "BDCO"
   ],
   "quants": [],
   "quarterly": [],
@@ -260,47 +107,59 @@
    "VLERF",
    "WBI",
    "WHK"
+  ],
+  "stale_workbooks": [
+   "ANNA",
+   "BKV",
+   "EC",
+   "ESOA",
+   "HMH",
+   "INVX",
+   "MPLX",
+   "NUCL",
+   "PBT",
+   "PCCYF",
+   "REX",
+   "RGSI:CA",
+   "SOIL:CA",
+   "STNG",
+   "TBN",
+   "TTE",
+   "TWMIF",
+   "VAL",
+   "WBI",
+   "XPRO"
   ]
  },
  "missing_after": {
   "data": [],
-  "summaries": [],
+  "summaries": [
+   "NUCL"
+  ],
   "deflators": [
-   "XOM",
-   "CNX",
-   "VLO",
-   "EOG",
-   "VTOL",
-   "PSX",
-   "PNRG",
-   "CLB",
-   "CRC",
-   "INVX",
-   "ESOA",
-   "REX",
-   "WHK",
    "ANNA",
-   "AMPY",
    "BKV",
-   "GEI:CA",
+   "CRC",
+   "EROK",
+   "ESOA",
    "HMH",
-   "JRNGF",
-   "NBR",
+   "INVX",
    "PBT",
-   "PCCYF",
-   "RGSI:CA",
-   "RRC",
-   "SGY:CA",
-   "SOIL:CA",
+   "REX",
    "TBN",
    "TGS",
-   "TTI",
-   "TWMIF",
-   "VLERF",
    "WBI",
-   "XPRO"
+   "WHK",
+   "XPRO",
+   "PSX",
+   "VLO",
+   "VTOL",
+   "TTI",
+   "BDCO"
   ],
-  "figures": [],
+  "figures": [
+   "NUCL"
+  ],
   "quants": [],
   "quarterly": [],
   "history_gaps": [
@@ -318,12 +177,10 @@
    "HMH",
    "INVX",
    "JRNGF",
-   "MPLX",
    "NESR",
    "NUCL",
    "PBT",
    "PCCYF",
-   "PSX",
    "REX",
    "RGSI:CA",
    "SGY:CA",
@@ -332,15 +189,27 @@
    "TBN",
    "TGS",
    "TK",
-   "TTE",
    "TVK:CA",
    "TWMIF",
    "VAL",
    "VLERF",
-   "VLO",
-   "VTOL",
    "WBI",
-   "WHK",
+   "WHK"
+  ],
+  "stale_workbooks": [
+   "ANNA",
+   "EC",
+   "HMH",
+   "INVX",
+   "NUCL",
+   "PBT",
+   "PCCYF",
+   "REX",
+   "RGSI:CA",
+   "SOIL:CA",
+   "STNG",
+   "TBN",
+   "TWMIF",
    "XPRO"
   ]
  },
@@ -358,19 +227,15 @@
    "fcf": "all"
   },
   "ANNA": {
-   "revenue": 26,
-   "eps_diluted": 27,
-   "operating_cash_flow": 14,
-   "fcf": 20
+   "revenue": 12,
+   "eps_diluted": 13,
+   "fcf": 6
   },
   "BDCO": {
    "fcf": 4
   },
   "BKV": {
-   "revenue": 22,
-   "eps_diluted": 22,
-   "operating_cash_flow": 15,
-   "fcf": 15
+   "eps_diluted": 6
   },
   "CRC": {
    "revenue": 1,
@@ -400,10 +265,7 @@
    "fcf": 15
   },
   "HMH": {
-   "revenue": 29,
-   "eps_diluted": 29,
-   "operating_cash_flow": 15,
-   "fcf": 15
+   "eps_diluted": 14
   },
   "INVX": {
    "fcf": 4
@@ -413,9 +275,6 @@
    "eps_diluted": 30,
    "operating_cash_flow": 15,
    "fcf": 15
-  },
-  "MPLX": {
-   "eps_diluted": 13
   },
   "NESR": {
    "revenue": 6,
@@ -428,22 +287,16 @@
    "eps_diluted": 5
   },
   "PBT": {
-   "revenue": 15,
    "eps_diluted": 30,
-   "operating_cash_flow": 15,
-   "fcf": 15
+   "operating_cash_flow": 1,
+   "fcf": 1
   },
   "PCCYF": {
    "eps_diluted": 22,
    "fcf": 6
   },
-  "PSX": {
-   "fcf": 15
-  },
   "REX": {
-   "eps_diluted": 21,
-   "operating_cash_flow": 1,
-   "fcf": 1
+   "eps_diluted": 5
   },
   "RGSI:CA": {
    "revenue": 25,
@@ -468,14 +321,12 @@
    "fcf": 11
   },
   "TBN": {
-   "revenue": 22,
-   "eps_diluted": 22,
-   "operating_cash_flow": 15,
-   "fcf": 15
+   "revenue": 7,
+   "eps_diluted": 7
   },
   "TGS": {
-   "revenue": 29,
-   "eps_diluted": 29,
+   "revenue": 15,
+   "eps_diluted": 15,
    "operating_cash_flow": 15,
    "fcf": 15
   },
@@ -484,12 +335,6 @@
    "eps_diluted": 20,
    "operating_cash_flow": 4,
    "fcf": 4
-  },
-  "TTE": {
-   "revenue": 19,
-   "eps_diluted": 19,
-   "operating_cash_flow": 7,
-   "fcf": 15
   },
   "TVK:CA": {
    "revenue": 29,
@@ -504,10 +349,10 @@
    "fcf": 15
   },
   "VAL": {
-   "revenue": 35,
-   "eps_diluted": 35,
-   "operating_cash_flow": 15,
-   "fcf": 15
+   "revenue": 1,
+   "eps_diluted": 2,
+   "operating_cash_flow": 1,
+   "fcf": 1
   },
   "VLERF": {
    "revenue": 18,
@@ -515,150 +360,42 @@
    "operating_cash_flow": 15,
    "fcf": 15
   },
-  "VLO": {
-   "fcf": 5
-  },
-  "VTOL": {
-   "eps_diluted": 1
-  },
   "WBI": {
-   "revenue": 26,
-   "eps_diluted": 30,
-   "operating_cash_flow": 27,
-   "fcf": 27
+   "eps_diluted": 5,
+   "operating_cash_flow": 2,
+   "fcf": 2
   },
   "WHK": {
-   "revenue": 29,
-   "eps_diluted": 30,
-   "operating_cash_flow": 28,
-   "fcf": 28
-  },
-  "XPRO": {
-   "eps_diluted": 11
+   "revenue": 5,
+   "eps_diluted": 3,
+   "operating_cash_flow": 3,
+   "fcf": 3
   }
  },
  "filled": {
   "data": [
-   "AETUF",
-   "ALVOF",
-   "APA",
-   "AR",
-   "DHT",
-   "DINO",
-   "EC",
-   "EQT",
-   "FRO",
-   "HOS",
-   "HP",
-   "LNG",
-   "MPLX",
-   "NESR",
-   "PARR",
-   "PBF",
-   "STNG",
-   "TTE",
-   "VAL",
-   "WMB"
+   "NUCL"
   ],
-  "summaries": [
-   "AETUF",
-   "ALVOF",
-   "APA",
-   "AR",
-   "DHT",
-   "DINO",
-   "EC",
-   "EQT",
-   "FRO",
-   "HOS",
-   "HP",
-   "LNG",
-   "MPLX",
-   "NESR",
-   "PARR",
-   "PBF",
-   "STNG",
-   "TTE",
-   "VAL",
-   "WMB"
-  ],
-  "deflators": [
-   "AETUF",
-   "ALVOF"
-  ],
+  "summaries": [],
+  "deflators": [],
   "figures": [
-   "AETUF",
-   "ALVOF",
-   "AMPY",
-   "ANNA",
-   "APA",
-   "AR",
-   "BKV",
-   "CLB",
-   "CNX",
-   "CRC",
-   "DHT",
-   "DINO",
-   "EC",
-   "EOG",
-   "EQT",
-   "ESOA",
-   "FRO",
-   "GEI:CA",
-   "HMH",
-   "HOS",
-   "HP",
-   "INVX",
-   "JRNGF",
-   "LNG",
-   "MPLX",
-   "NBR",
-   "NESR",
-   "PARR",
-   "PBF",
-   "PBT",
-   "PCCYF",
-   "PNRG",
-   "PSX",
-   "REX",
-   "RGSI:CA",
-   "RRC",
-   "SGY:CA",
-   "SOIL:CA",
-   "STNG",
-   "TBN",
-   "TGS",
-   "TK",
-   "TTE",
-   "TTI",
-   "TWMIF",
-   "VAL",
-   "VLERF",
-   "VLO",
-   "VTOL",
-   "WBI",
-   "WHK",
-   "WMB",
-   "XOM",
-   "XPRO"
+   "BDCO",
+   "EROK"
   ],
   "quants": [],
   "quarterly": [],
-  "history_gaps": []
+  "history_gaps": [],
+  "stale_workbooks": [
+   "BKV",
+   "ESOA",
+   "MPLX",
+   "TTE",
+   "VAL",
+   "WBI"
+  ]
  },
  "not_automatable_here": {
-  "tsx_only_sedar": [
-   "AETUF",
-   "ALVOF",
-   "GEI:CA",
-   "JRNGF",
-   "PCCYF",
-   "RGSI:CA",
-   "SGY:CA",
-   "SOIL:CA",
-   "TWMIF",
-   "VLERF"
-  ],
+  "tsx_only_sedar": [],
   "note": "SEDAR+ needs a browser run on the Mac (runbooks/claude/history_backfill.md)"
  }
 }

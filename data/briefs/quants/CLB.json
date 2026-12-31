@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "CLB — Volatility Clustering",
-        "summary": "Volatility clustering (CLB, as of 2026-12-29): regime `high_vol_cluster` (20d ann. vol 63.95%, 87.9th pct; 63d ann. vol 55.17%, 77.7th pct; EWMA vol 60.47%). Autocorrelation check (CLB): raw lag-1 0.0239 vs. |r| lag-1 0.1915, lag-5 0.1361, lag-10 0.1010 (r^2 lag-1 0.0517, clustering spread 0.1676; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (CLB, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 64.52%, 88.2th pct; 63d ann. vol 55.46%, 78.0th pct; EWMA vol 58.23%). Autocorrelation check (CLB): raw lag-1 0.0239 vs. |r| lag-1 0.1915, lag-5 0.1361, lag-10 0.1009 (r^2 lag-1 0.0517, clustering spread 0.1676; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "CLB — Regime Momentum",
-        "summary": "Regime momentum (CLB, as of 2026-12-29): `high_vol_rebound_crash_risk` (63d -12.26%, 20d +0.47%, 126d -26.87%; 20d vol 63.95%, 88th pct). Rebound vs. trend context (CLB): last 5 sessions +3.27% (elevated vol rebound/whipsaw watch, history 7869d/141d target)."
+        "summary": "Regime momentum (CLB, as of 2026-12-31): `negative_or_choppy` (63d -16.19%, 20d -1.33%, 126d -28.62%; 20d vol 64.52%, 88th pct). Rebound vs. trend context (CLB): last 5 sessions +2.51% (elevated vol rebound/whipsaw watch, history 7871d/141d target)."
       },
       {
         "title": "CLB — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +24.25% / ID -41.14%",
-        "metric_secondary": "Tot -26.87%",
-        "summary": "CLB [Energy / Tabula] (126d to 2026-12-29): overnight +24.25% vs. intraday -41.14% (total -26.87%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +23.84% / ID -42.36%",
+        "metric_secondary": "Tot -28.62%",
+        "summary": "CLB [Energy / Tabula] (126d to 2026-12-31): overnight +23.84% vs. intraday -42.36% (total -28.62%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (CLB, as of 2026-12-29): regime `high_vol_cluster` (20d ann. vol 63.95%, 87.9th pct; 63d ann. vol 55.17%, 77.7th pct; EWMA vol 60.47%). Autocorrelation check (CLB): raw lag-1 0.0239 vs. |r| lag-1 0.1915, lag-5 0.1361, lag-10 0.1010 (r^2 lag-1 0.0517, clustering spread 0.1676; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (CLB, as of 2026-12-29): `high_vol_rebound_crash_risk` (63d -12.26%, 20d +0.47%, 126d -26.87%; 20d vol 63.95%, 88th pct). Rebound vs. trend context (CLB): last 5 sessions +3.27% (elevated vol rebound/whipsaw watch, history 7869d/141d target).",
-      "CLB [Energy / Tabula] (126d to 2026-12-29): overnight +24.25% vs. intraday -41.14% (total -26.87%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (CLB, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 64.52%, 88.2th pct; 63d ann. vol 55.46%, 78.0th pct; EWMA vol 58.23%). Autocorrelation check (CLB): raw lag-1 0.0239 vs. |r| lag-1 0.1915, lag-5 0.1361, lag-10 0.1009 (r^2 lag-1 0.0517, clustering spread 0.1676; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (CLB, as of 2026-12-31): `negative_or_choppy` (63d -16.19%, 20d -1.33%, 126d -28.62%; 20d vol 64.52%, 88th pct). Rebound vs. trend context (CLB): last 5 sessions +2.51% (elevated vol rebound/whipsaw watch, history 7871d/141d target).",
+      "CLB [Energy / Tabula] (126d to 2026-12-31): overnight +23.84% vs. intraday -42.36% (total -28.62%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "CLB",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 7869,
+      "as_of": "2026-12-31",
+      "bars_count": 7871,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "high_vol_cluster",
       "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 63.95,
-      "med_annualized_vol_pct": 55.17,
-      "ewma_annualized_vol_pct": 60.47,
-      "vol_percentile": 87.88,
-      "med_vol_percentile": 77.66,
+      "annualized_vol_pct": 64.52,
+      "med_annualized_vol_pct": 55.46,
+      "ewma_annualized_vol_pct": 58.23,
+      "vol_percentile": 88.15,
+      "med_vol_percentile": 78.01,
       "autocorr_raw_lag1": 0.0239,
       "autocorr_abs_lag1": 0.1915,
       "autocorr_abs_lag5": 0.1361,
-      "autocorr_abs_lag10": 0.101,
+      "autocorr_abs_lag10": 0.1009,
       "autocorr_sq_lag1": 0.0517,
       "autocorr_sq_lag5": 0.0348,
       "abs_minus_raw_lag1": 0.1676,
       "brief_bullets": [
-        "Volatility clustering (CLB, as of 2026-12-29): regime `high_vol_cluster` (20d ann. vol 63.95%, 87.9th pct; 63d ann. vol 55.17%, 77.7th pct; EWMA vol 60.47%).",
-        "Autocorrelation check (CLB): raw lag-1 0.0239 vs. |r| lag-1 0.1915, lag-5 0.1361, lag-10 0.1010 (r^2 lag-1 0.0517, clustering spread 0.1676; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (CLB, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 64.52%, 88.2th pct; 63d ann. vol 55.46%, 78.0th pct; EWMA vol 58.23%).",
+        "Autocorrelation check (CLB): raw lag-1 0.0239 vs. |r| lag-1 0.1915, lag-5 0.1361, lag-10 0.1009 (r^2 lag-1 0.0517, clustering spread 0.1676; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "Volatility clustering (CLB, as of 2026-12-29): regime `high_vol_cluster` (20d ann. vol 63.95%, 87.9th pct; 63d ann. vol 55.17%, 77.7th pct; EWMA vol 60.47%). Autocorrelation check (CLB): raw lag-1 0.0239 vs. |r| lag-1 0.1915, lag-5 0.1361, lag-10 0.1010 (r^2 lag-1 0.0517, clustering spread 0.1676; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (CLB, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 64.52%, 88.2th pct; 63d ann. vol 55.46%, 78.0th pct; EWMA vol 58.23%). Autocorrelation check (CLB): raw lag-1 0.0239 vs. |r| lag-1 0.1915, lag-5 0.1361, lag-10 0.1009 (r^2 lag-1 0.0517, clustering spread 0.1676; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "CLB",
       "subsector": "energy",
       "pair_symbol": "TVK:CA",
-      "normalized_distance": 0.1518,
+      "normalized_distance": 0.1491,
       "overlap_obs": 252,
-      "adf_t_stat": -2.279,
+      "adf_t_stat": -2.259,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "CLB / TVK:CA (energy): failed Engle-Granger cointegration (t=-2.28); half-life omitted."
+      "brief_summary": "CLB / TVK:CA (energy): failed Engle-Granger cointegration (t=-2.26); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "CLB",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 7869,
+      "as_of": "2026-12-31",
+      "bars_count": 7871,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -12.26,
-      "momentum_20d_pct": 0.47,
-      "momentum_126d_pct": -26.87,
-      "recent_5d_pct": 3.27,
-      "ann_vol_pct": 63.95,
-      "vol_percentile": 87.9,
-      "regime": "high_vol_rebound_crash_risk",
+      "momentum_pct": -16.19,
+      "momentum_20d_pct": -1.33,
+      "momentum_126d_pct": -28.62,
+      "recent_5d_pct": 2.51,
+      "ann_vol_pct": 64.52,
+      "vol_percentile": 88.2,
+      "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (CLB, as of 2026-12-29): `high_vol_rebound_crash_risk` (63d -12.26%, 20d +0.47%, 126d -26.87%; 20d vol 63.95%, 88th pct).",
-        "Rebound vs. trend context (CLB): last 5 sessions +3.27% (elevated vol rebound/whipsaw watch, history 7869d/141d target)."
+        "Regime momentum (CLB, as of 2026-12-31): `negative_or_choppy` (63d -16.19%, 20d -1.33%, 126d -28.62%; 20d vol 64.52%, 88th pct).",
+        "Rebound vs. trend context (CLB): last 5 sessions +2.51% (elevated vol rebound/whipsaw watch, history 7871d/141d target)."
       ],
-      "brief_summary": "Regime momentum (CLB, as of 2026-12-29): `high_vol_rebound_crash_risk` (63d -12.26%, 20d +0.47%, 126d -26.87%; 20d vol 63.95%, 88th pct). Rebound vs. trend context (CLB): last 5 sessions +3.27% (elevated vol rebound/whipsaw watch, history 7869d/141d target)."
+      "brief_summary": "Regime momentum (CLB, as of 2026-12-31): `negative_or_choppy` (63d -16.19%, 20d -1.33%, 126d -28.62%; 20d vol 64.52%, 88th pct). Rebound vs. trend context (CLB): last 5 sessions +2.51% (elevated vol rebound/whipsaw watch, history 7871d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,40 +129,40 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "sessions": 126,
-      "cum_overnight_pct": 24.25,
-      "cum_intraday_pct": -41.14,
-      "cum_close_to_close_pct": -26.87,
-      "overnight_ann_vol_pct": 21.63,
-      "intraday_ann_vol_pct": 47.5,
+      "cum_overnight_pct": 23.84,
+      "cum_intraday_pct": -42.36,
+      "cum_close_to_close_pct": -28.62,
+      "overnight_ann_vol_pct": 21.62,
+      "intraday_ann_vol_pct": 47.69,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "CLB [Energy / Tabula] (126d to 2026-12-29): overnight +24.25% vs. intraday -41.14% (total -26.87%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "CLB [Energy / Tabula] (126d to 2026-12-31): overnight +23.84% vs. intraday -42.36% (total -28.62%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "CLB — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +24.25% / ID -41.14%",
-        "metric_secondary": "Tot -26.87%",
-        "summary": "CLB [Energy / Tabula] (126d to 2026-12-29): overnight +24.25% vs. intraday -41.14% (total -26.87%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +23.84% / ID -42.36%",
+        "metric_secondary": "Tot -28.62%",
+        "summary": "CLB [Energy / Tabula] (126d to 2026-12-31): overnight +23.84% vs. intraday -42.36% (total -28.62%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "CLB",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 4234,
+          "signals": 4235,
           "mean_fwd_return_pct": 0.095,
           "win_rate_pct": 49.6
         },
         {
           "horizon_days": 5,
-          "signals": 4233,
-          "mean_fwd_return_pct": 0.288,
+          "signals": 4234,
+          "mean_fwd_return_pct": 0.289,
           "win_rate_pct": 51.5
         },
         {
@@ -186,40 +186,40 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "CLB",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "real_ohlc_bars": 7771,
+      "as_of": "2026-12-31",
+      "real_ohlc_bars": 7773,
       "excluded_close_only_bars": 98,
-      "observations": 7750,
-      "position_switches": 694,
-      "gross_return_pct": 1107.41,
+      "observations": 7752,
+      "position_switches": 696,
+      "gross_return_pct": 1096.07,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": 1107.41,
+          "net_return_pct": 1096.07,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": 503.37,
-          "drag_pct_pts": -604.04
+          "net_return_pct": 496.5,
+          "drag_pct_pts": -599.57
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": 112.86,
-          "drag_pct_pts": -994.54
+          "net_return_pct": 109.81,
+          "drag_pct_pts": -986.26
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -62.64,
-          "drag_pct_pts": -1170.04
+          "net_return_pct": -63.36,
+          "drag_pct_pts": -1159.43
         },
         {
           "cost_bps": 100.0,
-          "net_return_pct": -98.86,
-          "drag_pct_pts": -1206.27
+          "net_return_pct": -98.9,
+          "drag_pct_pts": -1194.97
         }
       ],
-      "brief_summary": "CLB (real OHLC n=7771, excl=98): gross +1107.41%, 694 switches."
+      "brief_summary": "CLB (real OHLC n=7773, excl=98): gross +1096.07%, 696 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -431,22 +431,22 @@
         {
           "month": "2026-11",
           "date": "2026-11-30",
-          "n": 6,
-          "ic": 0.4286
+          "n": 60,
+          "ic": 0.0128
         }
       ],
-      "mean_ic": 0.0452,
-      "std_ic": 0.1487,
-      "icir": 0.304,
+      "mean_ic": 0.0279,
+      "std_ic": 0.1244,
+      "icir": 0.224,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0279, std 0.1244, ICIR +0.22."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "CLB",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 4.16,
       "avg_lower_barrier_pct": 4.16,
       "max_holding_days": 10,
-      "events_labeled": 7848,
+      "events_labeled": 7850,
       "counts": {
         "upper_hit": 3588,
         "lower_hit": 3194,
-        "vertical_expiry": 1066
+        "vertical_expiry": 1068
       },
       "upper_hit_pct": 45.7,
       "lower_hit_pct": 40.7,
-      "brief_summary": "CLB (vol-scaled avg +4.16%/-4.16%, 10d): upper 45.7%, lower 40.7%, expiry 1066."
+      "brief_summary": "CLB (vol-scaled avg +4.16%/-4.16%, 10d): upper 45.7%, lower 40.7%, expiry 1068."
     }
   }
 }

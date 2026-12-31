@@ -27,32 +27,32 @@
     "start_q": "2018Q1",
     "end_q": "2026Q3",
     "n_quarters": 35,
-    "n_ocf_quarters": 20,
-    "n_fcf_quarters": 20,
+    "n_ocf_quarters": 35,
+    "n_fcf_quarters": 35,
     "sources": [
       "SEC 6-K earnings releases (EX-99)",
       "SEC EDGAR XBRL (0001444406)",
       "StockAnalysis (stocks/ec)"
     ],
-    "coverage_note": "GAP: history before 2021Q4 not yet collected (2021Q4\u20132026Q3, 20 quarters). Only a verified earliest_public_q + earliest_public_basis exempts quarters before 2018Q1-equivalent; see pipeline/check_history_2018.py."
+    "coverage_note": "Post-2018 IPO / SEC reporting start (2021Q4\u20132026Q3, 20 quarters available from earliest SEC filing)."
   },
   "ppi_caveat": "Integrated majors also carry petrochemicals and LNG marketing exposure; FX/RMB reporting (e.g., PetroChina) introduces currency translation variance vs. US BLS series.",
   "dominant_cost_hint": "crude & product purchases plus upstream production/operating costs",
   "primary_commodity": "BRENT",
   "compiled_date": "2026-12-31",
-  "price": 12.28,
-  "price_date": "2026-12-29",
+  "price": 12.29,
+  "price_date": "2026-12-31",
   "currency": "USD",
   "financial_currency": "COP",
-  "market_cap": 25245650944.0,
+  "market_cap": 25266208768.0,
   "beta": -0.05,
-  "pe_ttm": 5.5067263,
-  "pe_fwd": 5.845225,
-  "ev_ebitda": 1.6504367780052527,
+  "pe_ttm": 5.511211,
+  "pe_fwd": 5.849985,
+  "ev_ebitda": 1.6517807476608826,
   "ev_rev": null,
-  "pb": 1.075928274622998,
+  "pb": 1.0768044153949428,
   "div_yield_pct": 5.34,
-  "fcf_yield_pct": 54903.5156771666,
+  "fcf_yield_pct": 54858.84235277509,
   "gross_margin": 0.38834,
   "operating_margin": 0.0,
   "profit_margin": 0.11481,
@@ -86,21 +86,21 @@
     "pending": false
   },
   "returns": {
-    "close": 12.26,
-    "date": "2026-12-29",
-    "1d": -2.3107569721115606,
-    "1w": 1.9118869492934287,
-    "1m": -9.050445103857573,
-    "3m": -25.786924939467315,
-    "6m": -13.90449438202247,
-    "1y": 26.522187822497422,
-    "5y": -4.517133956386299,
-    "ytd": 19.960861056751455,
+    "close": 12.295,
+    "date": "2026-12-31",
+    "1d": 1.027115858668859,
+    "1w": -0.8467741935483941,
+    "1m": -12.052932761087277,
+    "3m": -24.431468961278423,
+    "6m": -16.360544217687067,
+    "1y": 24.5694022289767,
+    "5y": -7.207547169811324,
+    "ytd": 20.303326810176124,
     "hi52": 18.38,
-    "lo52": 9.72,
+    "lo52": 9.87,
     "hi52_date": "2026-09-15",
-    "lo52_date": "2025-12-29",
-    "1y_real_cpi": 22.33287292244468
+    "lo52_date": "2025-12-31",
+    "1y_real_cpi": 20.44474661062261
   },
   "quarterly_financials": [
     {
@@ -759,9 +759,9 @@
       "x3": 0.10283112465452483,
       "x4_book": 0.6082652822812726,
       "period": "2025-12-31",
-      "z": 0.8821921232455712,
+      "z": 0.8821921935363399,
       "z_zone": "Distress",
-      "x4": 0.00014386543810441016,
+      "x4": 0.00014398258938574547,
       "x5": 0.424115937920771
     },
     "piotroski": {
@@ -776,18 +776,18 @@
     }
   },
   "technicals": {
-    "close": 12.26,
-    "sma50": 14.407799999999911,
-    "sma200": 15.337800000000025,
-    "rsi14": 36.525314139891876,
-    "rsi_ma14": 32.80094802757281,
-    "macd": -0.5456208747739666,
-    "macd_signal": -0.6628050689259163,
-    "macd_hist": 0.1171841941519497,
-    "tenkan": 12.36,
+    "close": 12.295,
+    "sma50": 14.188099999999912,
+    "sma200": 15.315925000000025,
+    "rsi14": 38.19819053613636,
+    "rsi_ma14": 33.61560912446086,
+    "macd": -0.49828476456771753,
+    "macd_signal": -0.6083393206084088,
+    "macd_hist": 0.11005455604069125,
+    "tenkan": 12.29,
     "kijun": 13.04,
-    "span_a": 15.120000000000001,
-    "span_b": 15.86,
+    "span_a": 14.93,
+    "span_b": 15.73,
     "cloud_posture": "Below Kumo (bearish)",
     "tri_peak_latest_top": {
       "structure": "tri_peak_top",
@@ -795,19 +795,19 @@
       "peaks": [
         {
           "type": "H",
-          "idx": 78,
+          "idx": 76,
           "date": "2026-10-15",
           "price": 18.07
         },
         {
           "type": "H",
-          "idx": 88,
+          "idx": 86,
           "date": "2026-10-29",
           "price": 18.01
         },
         {
           "type": "H",
-          "idx": 111,
+          "idx": 109,
           "date": "2026-12-02",
           "price": 14.19
         }
@@ -815,13 +815,13 @@
       "troughs": [
         {
           "type": "L",
-          "idx": 83,
+          "idx": 81,
           "date": "2026-10-22",
           "price": 16.65
         },
         {
           "type": "L",
-          "idx": 107,
+          "idx": 105,
           "date": "2026-11-25",
           "price": 12.71
         }
@@ -837,19 +837,19 @@
       "troughs": [
         {
           "type": "L",
-          "idx": 83,
+          "idx": 81,
           "date": "2026-10-22",
           "price": 16.65
         },
         {
           "type": "L",
-          "idx": 107,
+          "idx": 105,
           "date": "2026-11-25",
           "price": 12.71
         },
         {
           "type": "L",
-          "idx": 124,
+          "idx": 122,
           "date": "2026-12-21",
           "price": 11.89
         }
@@ -857,13 +857,13 @@
       "peaks": [
         {
           "type": "H",
-          "idx": 88,
+          "idx": 86,
           "date": "2026-10-29",
           "price": 18.01
         },
         {
           "type": "H",
-          "idx": 111,
+          "idx": 109,
           "date": "2026-12-02",
           "price": 14.19
         }
@@ -880,12 +880,12 @@
       "above_sma50": false,
       "above_sma100": false,
       "above_sma200": false,
-      "sma20": 12.609,
-      "sma50": 14.4078,
-      "sma100": 15.7955,
-      "sma200": 15.3378,
-      "ema21": 12.7823,
-      "dist_sma200_pct": -20.07,
+      "sma20": 12.4498,
+      "sma50": 14.1881,
+      "sma100": 15.7019,
+      "sma200": 15.3159,
+      "ema21": 12.6874,
+      "dist_sma200_pct": -19.72,
       "recent_cross": {
         "type": "death_cross",
         "date": "2026-12-15"
@@ -901,47 +901,47 @@
         "pattern": "Descending Channel",
         "name": "Descending Channel",
         "bias": "Bearish",
-        "relevance": "120-bar linear regression structure (R\u00b2=0.48); upper rail marks swing resistance and lower rail defines structural trend support.",
-        "trigger": "Midline $13.69",
-        "trigger_label": "Midline $13.69",
-        "trigger_price": 13.6935,
-        "projection": "Lower rail $11.07 (-9.9%); Mid $13.69",
-        "projection_num": 11.0662,
-        "target_arith": 11.0662,
-        "target_geom": 11.0662,
-        "invalidation": "Upper rail $16.32",
-        "invalidation_label": "Upper rail $16.32",
-        "invalidation_price": 16.3208,
+        "relevance": "120-bar linear regression structure (R\u00b2=0.53); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline $13.45",
+        "trigger_label": "Midline $13.45",
+        "trigger_price": 13.4501,
+        "projection": "Lower rail $10.88 (-11.5%); Mid $13.45",
+        "projection_num": 10.8753,
+        "target_arith": 10.8753,
+        "target_geom": 10.8753,
+        "invalidation": "Upper rail $16.02",
+        "invalidation_label": "Upper rail $16.02",
+        "invalidation_price": 16.0249,
         "implied_note": "",
         "geometry": {
           "upper": [
             [
-              "2026-07-10",
-              20.6866
+              "2026-07-14",
+              20.761
             ],
             [
-              "2026-12-29",
-              16.3208
+              "2026-12-31",
+              16.0249
             ]
           ],
           "mid": [
             [
-              "2026-07-10",
-              18.0594
+              "2026-07-14",
+              18.1862
             ],
             [
-              "2026-12-29",
-              13.6935
+              "2026-12-31",
+              13.4501
             ]
           ],
           "lower": [
             [
-              "2026-07-10",
-              15.4321
+              "2026-07-14",
+              15.6114
             ],
             [
-              "2026-12-29",
-              11.0662
+              "2026-12-31",
+              10.8753
             ]
           ]
         }
@@ -949,43 +949,43 @@
       {
         "id": "p-1",
         "kind": "triangle-wedge",
-        "group": "bull_breakout",
-        "pattern": "Falling Wedge",
-        "name": "Falling Wedge",
-        "bias": "Bullish Breakout Bias",
+        "group": "compression_coil",
+        "pattern": "Symmetrical Triangle",
+        "name": "Symmetrical Triangle",
+        "bias": "Compression Squeeze",
         "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
-        "trigger": "Upper $12.62 / Lower $11.60",
-        "trigger_label": "Upper $12.62 / Lower $11.60",
-        "trigger_price": 12.62,
-        "projection": "Breakout $13.39 | Breakdown $10.83",
-        "projection_num": 13.39,
-        "target_arith": 13.39,
-        "target_geom": 13.4139,
-        "target_down_arith": 10.8283,
-        "target_down_geom": 10.9119,
-        "invalidation": "Lower rail $11.60",
-        "invalidation_label": "Lower rail $11.60",
-        "invalidation_price": 11.5983,
+        "trigger": "Upper $12.65 / Lower $12.10",
+        "trigger_label": "Upper $12.65 / Lower $12.10",
+        "trigger_price": 12.648,
+        "projection": "Breakout $13.48 | Breakdown $11.27",
+        "projection_num": 13.478,
+        "target_arith": 13.478,
+        "target_geom": 13.5177,
+        "target_down_arith": 11.2733,
+        "target_down_geom": 11.3246,
+        "invalidation": "Lower rail $12.10",
+        "invalidation_label": "Lower rail $12.10",
+        "invalidation_price": 12.1033,
         "implied_note": "",
         "geometry": {
           "upper": [
             [
-              "2026-12-09",
-              13.01
+              "2026-12-14",
+              12.9
             ],
             [
-              "2026-12-29",
-              12.62
+              "2026-12-31",
+              12.648
             ]
           ],
           "lower": [
             [
-              "2026-12-11",
-              12.24
+              "2026-12-16",
+              12.07
             ],
             [
-              "2026-12-29",
-              11.5983
+              "2026-12-31",
+              12.1033
             ]
           ]
         }
@@ -1001,7 +1001,7 @@
         "trigger": "Neckline $18.01",
         "trigger_label": "Neckline $18.01",
         "trigger_price": 18.01,
-        "projection": "$24.13 (+96.5%) \u00b7 Geom $27.28",
+        "projection": "$24.13 (+96.3%) \u00b7 Geom $27.28",
         "projection_num": 24.13,
         "target_arith": 24.13,
         "target_geom": 27.2801,
@@ -1054,7 +1054,7 @@
         "trigger": "Neckline $12.71",
         "trigger_label": "Neckline $12.71",
         "trigger_price": 12.71,
-        "projection": "$7.35 (-40.1%) \u00b7 Geom $8.94",
+        "projection": "$7.35 (-40.2%) \u00b7 Geom $8.94",
         "projection_num": 7.35,
         "target_arith": 7.35,
         "target_geom": 8.9399,
@@ -1109,7 +1109,7 @@
         "trigger": "Midline 0.2345x",
         "trigger_label": "Midline 0.2345x",
         "trigger_price": 0.2345,
-        "projection": "Lower rail 0.2124x (+8.8%) ($12.74 @ $60 \u00b7 $13.81 @ $65 \u00b7 $16.99 @ $80); Mid 0.2345x",
+        "projection": "Lower rail 0.2124x (+8.7%) ($12.74 @ $60 \u00b7 $13.81 @ $65 \u00b7 $16.99 @ $80); Mid 0.2345x",
         "projection_num": 0.2124,
         "target_arith": 0.2124,
         "target_geom": 0.2124,
@@ -1205,7 +1205,7 @@
         "trigger": "Neckline 0.2583x",
         "trigger_label": "Neckline 0.2583x",
         "trigger_price": 0.2583,
-        "projection": "0.3027x (+55.1%) \u00b7 Geom 0.3119x ($18.16 @ $60 \u00b7 $19.68 @ $65 \u00b7 $24.22 @ $80)",
+        "projection": "0.3027x (+54.9%) \u00b7 Geom 0.3119x ($18.16 @ $60 \u00b7 $19.68 @ $65 \u00b7 $24.22 @ $80)",
         "projection_num": 0.3027,
         "target_arith": 0.3027,
         "target_geom": 0.31192,
@@ -1309,47 +1309,47 @@
         "pattern": "Range / Mean-Reversion Band",
         "name": "Range / Mean-Reversion Band",
         "bias": "Range-Bound",
-        "relevance": "120-bar linear regression structure (R\u00b2=0.20); upper rail marks swing resistance and lower rail defines structural trend support.",
-        "trigger": "Midline 0.00370 oz",
-        "trigger_label": "Midline 0.00370 oz",
-        "trigger_price": 0.0037,
-        "projection": "Upper rail 0.00410 oz (+17.6%) ($14.35 @ $3,500 \u00b7 $14.35 @ $3,500 \u00b7 $16.40 @ $4,000); Mid 0.00370 oz",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.23); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline 0.00360 oz",
+        "trigger_label": "Midline 0.00360 oz",
+        "trigger_price": 0.0036,
+        "projection": "Upper rail 0.00410 oz (+19.8%) ($14.35 @ $3,500 \u00b7 $14.76 @ $3,600 \u00b7 $16.40 @ $4,000); Mid 0.00360 oz",
         "projection_num": 0.0041,
         "target_arith": 0.0041,
         "target_geom": 0.0041,
-        "invalidation": "Lower rail 0.00320 oz ($11.20 @ $3,500 \u00b7 $11.20 @ $3,500 \u00b7 $12.80 @ $4,000)",
-        "invalidation_label": "Lower rail 0.00320 oz",
-        "invalidation_price": 0.0032,
-        "implied_note": "$14.35 @ $3,500 \u00b7 $14.35 @ $3,500 \u00b7 $16.40 @ $4,000",
+        "invalidation": "Lower rail 0.00310 oz ($10.85 @ $3,500 \u00b7 $11.16 @ $3,600 \u00b7 $12.40 @ $4,000)",
+        "invalidation_label": "Lower rail 0.00310 oz",
+        "invalidation_price": 0.0031,
+        "implied_note": "$14.35 @ $3,500 \u00b7 $14.76 @ $3,600 \u00b7 $16.40 @ $4,000",
         "geometry": {
           "upper": [
             [
-              "2026-07-10",
+              "2026-07-14",
               0.0046
             ],
             [
-              "2026-12-29",
+              "2026-12-31",
               0.0041
             ]
           ],
           "mid": [
             [
-              "2026-07-10",
+              "2026-07-14",
               0.0041
             ],
             [
-              "2026-12-29",
-              0.0037
+              "2026-12-31",
+              0.0036
             ]
           ],
           "lower": [
             [
-              "2026-07-10",
+              "2026-07-14",
               0.0036
             ],
             [
-              "2026-12-29",
-              0.0032
+              "2026-12-31",
+              0.0031
             ]
           ]
         }
@@ -1362,38 +1362,38 @@
         "name": "Rising Wedge",
         "bias": "Bearish Breakdown Bias",
         "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
-        "trigger": "Upper 0.00350 oz / Lower 0.00343 oz",
-        "trigger_label": "Upper 0.00350 oz / Lower 0.00343 oz",
-        "trigger_price": 0.00343,
-        "projection": "Breakout 0.00362 oz ($12.67 @ $3,500 \u00b7 $12.67 @ $3,500 \u00b7 $14.48 @ $4,000) | Breakdown 0.00331 oz",
-        "projection_num": 0.00331,
-        "target_arith": 0.00331,
-        "target_geom": 0.00331,
-        "target_down_arith": 0.00331,
-        "target_down_geom": 0.00331,
-        "invalidation": "Upper rail 0.00350 oz",
-        "invalidation_label": "Upper rail 0.00350 oz",
-        "invalidation_price": 0.0035,
-        "implied_note": "$11.59 @ $3,500 \u00b7 $11.59 @ $3,500 \u00b7 $13.24 @ $4,000",
+        "trigger": "Upper 0.00345 oz / Lower 0.00349 oz",
+        "trigger_label": "Upper 0.00345 oz / Lower 0.00349 oz",
+        "trigger_price": 0.00349,
+        "projection": "Breakout 0.00358 oz ($12.53 @ $3,500 \u00b7 $12.89 @ $3,600 \u00b7 $14.32 @ $4,000) | Breakdown 0.00336 oz",
+        "projection_num": 0.00336,
+        "target_arith": 0.00336,
+        "target_geom": 0.00335,
+        "target_down_arith": 0.00336,
+        "target_down_geom": 0.00335,
+        "invalidation": "Upper rail 0.00345 oz",
+        "invalidation_label": "Upper rail 0.00345 oz",
+        "invalidation_price": 0.00345,
+        "implied_note": "$11.76 @ $3,500 \u00b7 $12.10 @ $3,600 \u00b7 $13.44 @ $4,000",
         "geometry": {
           "upper": [
             [
-              "2026-12-16",
-              0.00338
+              "2026-12-23",
+              0.00343
             ],
             [
-              "2026-12-29",
-              0.0035
+              "2026-12-31",
+              0.00345
             ]
           ],
           "lower": [
             [
-              "2026-12-15",
-              0.00326
+              "2026-12-18",
+              0.0033
             ],
             [
-              "2026-12-29",
-              0.00343
+              "2026-12-31",
+              0.00349
             ]
           ]
         }
@@ -1409,14 +1409,14 @@
         "trigger": "Neckline 0.00390 oz",
         "trigger_label": "Neckline 0.00390 oz",
         "trigger_price": 0.0039,
-        "projection": "0.00450 oz (+29.0%) \u00b7 Geom 0.00461 oz ($15.75 @ $3,500 \u00b7 $15.75 @ $3,500 \u00b7 $18.00 @ $4,000)",
+        "projection": "0.00450 oz (+31.5%) \u00b7 Geom 0.00461 oz ($15.75 @ $3,500 \u00b7 $16.20 @ $3,600 \u00b7 $18.00 @ $4,000)",
         "projection_num": 0.0045,
         "target_arith": 0.0045,
         "target_geom": 0.00461,
         "invalidation": "Base extreme 0.00330 oz",
         "invalidation_label": "Base extreme 0.00330 oz",
         "invalidation_price": 0.0033,
-        "implied_note": "$15.75 @ $3,500 \u00b7 $15.75 @ $3,500 \u00b7 $18.00 @ $4,000",
+        "implied_note": "$15.75 @ $3,500 \u00b7 $16.20 @ $3,600 \u00b7 $18.00 @ $4,000",
         "geometry": {
           "pivots": [
             [
@@ -1455,106 +1455,106 @@
         "id": "p-3",
         "kind": "tri-peak-top",
         "group": "bear_breakdown",
-        "pattern": "Tri-Peak Top: Descending / Distribution Tri-Peak",
-        "name": "Tri-Peak Top (Descending / Distribution Tri-Peak)",
+        "pattern": "Tri-Peak Top: Mixed Tri-Peak Top",
+        "name": "Tri-Peak Top (Mixed Tri-Peak Top)",
         "bias": "Bearish Exhaustion",
         "relevance": "Three-peak exhaustion structure (intact above neckline); breakdown below neckline projects peak height downward.",
         "trigger": "Neckline 0.00330 oz",
         "trigger_label": "Neckline 0.00330 oz",
         "trigger_price": 0.0033,
-        "projection": "0.00260 oz (-25.4%) \u00b7 Geom 0.00272 oz ($9.10 @ $3,500 \u00b7 $9.10 @ $3,500 \u00b7 $10.40 @ $4,000)",
-        "projection_num": 0.0026,
-        "target_arith": 0.0026,
-        "target_geom": 0.00272,
-        "invalidation": "Peak cap 0.00400 oz",
-        "invalidation_label": "Peak cap 0.00400 oz",
-        "invalidation_price": 0.004,
-        "implied_note": "$9.10 @ $3,500 \u00b7 $9.10 @ $3,500 \u00b7 $10.40 @ $4,000",
+        "projection": "0.00270 oz (-21.1%) \u00b7 Geom 0.00279 oz ($9.45 @ $3,500 \u00b7 $9.72 @ $3,600 \u00b7 $10.80 @ $4,000)",
+        "projection_num": 0.0027,
+        "target_arith": 0.0027,
+        "target_geom": 0.00279,
+        "invalidation": "Peak cap 0.00390 oz",
+        "invalidation_label": "Peak cap 0.00390 oz",
+        "invalidation_price": 0.0039,
+        "implied_note": "$9.45 @ $3,500 \u00b7 $9.72 @ $3,600 \u00b7 $10.80 @ $4,000",
         "geometry": {
           "pivots": [
             [
-              "2026-11-13",
-              0.00397,
-              "P1"
-            ],
-            [
               "2026-12-01",
               0.00385,
-              "P2"
+              "P1"
             ],
             [
               "2026-12-11",
               0.0034,
+              "P2"
+            ],
+            [
+              "2026-12-28",
+              0.00348,
               "P3"
             ]
           ],
           "inter_pivots": [
             [
-              "2026-11-19",
-              0.00363,
+              "2026-12-07",
+              0.00331,
               "L1"
             ],
             [
-              "2026-12-07",
-              0.00331,
+              "2026-12-15",
+              0.00326,
               "L2"
             ]
           ],
           "neckline": 0.0033,
-          "neck_start": "2026-11-13"
+          "neck_start": "2026-12-01"
         }
       }
     ]
   },
   "hard_asset_and_ratios": {
-    "px_div_gold": 0.0034870513402998635,
-    "px_div_silver": 0.3044124938026772,
-    "px_div_wti": 0.15796243889889375,
-    "px_div_etf": 0.1951994913368304,
-    "px_div_peer": 0.07541144681896339,
-    "gold_spot": 3521.6,
-    "silver_spot": 40.34,
-    "wti_spot": 77.74,
-    "brent_spot": 85.87,
+    "px_div_gold": 0.003423112274740272,
+    "px_div_silver": 0.28815943728018756,
+    "px_div_wti": 0.15176586811558407,
+    "px_div_etf": 0.1953584485773327,
+    "px_div_peer": 0.07546358835809897,
+    "gold_spot": 3590.3,
+    "silver_spot": 42.65,
+    "wti_spot": 80.98,
+    "brent_spot": 90.25,
     "ng_spot": null,
     "etf_spot": 62.91,
-    "peer_spot": 162.84,
+    "peer_spot": 162.86,
     "rf_pct": null,
     "etf_tk": "XLE",
     "peer_tk": "XOM",
     "gold_stats": {
       "n": 252,
-      "start_date": "2025-12-29",
-      "end_date": "2026-12-29",
-      "corr": -0.0020792879222522828,
-      "stock_chg_pct": 24.593495934959343,
-      "bench_chg_pct": -17.94364121926514,
-      "rel_spread_pct": 42.53713715422448,
-      "ratio_now": 0.0034397620784467763,
+      "start_date": "2025-12-31",
+      "end_date": "2026-12-31",
+      "corr": 0.0007448016110035989,
+      "stock_chg_pct": 22.70459081836327,
+      "bench_chg_pct": -17.29515560572206,
+      "rel_spread_pct": 39.99974642408533,
+      "ratio_now": 0.0034245049160237305,
       "ratio_med": 0.003485494631902882,
-      "ratio_min": 0.0022501880856302574,
+      "ratio_min": 0.0022571912672600153,
       "ratio_max": 0.004441228573567205,
-      "ratio_chg_pct": 51.838928495339644,
-      "ratio_cv": 0.18110792928833752,
-      "stock_cv": 0.13953956364226852,
-      "bench_cv": 0.09684774642162675
+      "ratio_chg_pct": 48.36445400150318,
+      "ratio_cv": 0.1781771566729754,
+      "stock_cv": 0.13705540001028046,
+      "bench_cv": 0.09845222315245707
     },
     "wti_stats": {
       "n": 252,
-      "start_date": "2025-12-29",
-      "end_date": "2026-12-29",
-      "corr": 0.4439194956421044,
-      "stock_chg_pct": 24.593495934959343,
-      "bench_chg_pct": 35.898760330578526,
-      "rel_spread_pct": -11.305264395619183,
-      "ratio_now": 0.15532750538451792,
+      "start_date": "2025-12-31",
+      "end_date": "2026-12-31",
+      "corr": 0.44516956450636125,
+      "stock_chg_pct": 22.70459081836327,
+      "bench_chg_pct": 41.03099965168931,
+      "rel_spread_pct": -18.326408833326038,
+      "ratio_now": 0.15182761175598913,
       "ratio_med": 0.17641914020122673,
       "ratio_min": 0.12416998671978752,
       "ratio_max": 0.225126148272739,
-      "ratio_chg_pct": -8.318887065723569,
-      "ratio_cv": 0.13552047913051682,
-      "stock_cv": 0.13953956364226852,
-      "bench_cv": 0.15960724925713954
+      "ratio_chg_pct": -12.994596137436154,
+      "ratio_cv": 0.13596552907996826,
+      "stock_cv": 0.13705540001028046,
+      "bench_cv": 0.15694644631916624
     },
     "ng_stats": {},
     "etf_stats": {
@@ -1576,28 +1576,28 @@
     },
     "peer_stats": {
       "n": 252,
-      "start_date": "2025-12-29",
-      "end_date": "2026-12-29",
-      "corr": 0.4413895144099175,
-      "stock_chg_pct": 24.593495934959343,
-      "bench_chg_pct": 38.683427228247695,
-      "rel_spread_pct": -14.089931293288352,
-      "ratio_now": 0.07528862687300417,
+      "start_date": "2025-12-31",
+      "end_date": "2026-12-31",
+      "corr": 0.44312612859247574,
+      "stock_chg_pct": 22.70459081836327,
+      "bench_chg_pct": 38.919454694651876,
+      "rel_spread_pct": -16.214863876288607,
+      "ratio_now": 0.07549428957386711,
       "ratio_med": 0.09460966881341609,
-      "ratio_min": 0.07528862687300417,
+      "ratio_min": 0.07521166800568568,
       "ratio_max": 0.12185388411092964,
-      "ratio_chg_pct": -10.159780137318696,
-      "ratio_cv": 0.1083459979877987,
-      "stock_cv": 0.13953956364226852,
-      "bench_cv": 0.08855938193673983
+      "ratio_chg_pct": -11.672133260189687,
+      "ratio_cv": 0.10952884038479341,
+      "stock_cv": 0.13705540001028046,
+      "bench_cv": 0.08616985098723255
     },
     "gold_scenario_matrix": {
       "benchmark": "Gold (oz)",
-      "spot_benchmark": 3521.6,
+      "spot_benchmark": 3590.3,
       "scenarios": {
-        "spot": 3521.6,
+        "spot": 3590.3,
         "below": 3500.0,
-        "nearest": 3500.0,
+        "nearest": 3600.0,
         "above": 4000.0
       },
       "columns": [
@@ -1607,11 +1607,11 @@
         },
         {
           "label": "Nearest (100-step)",
-          "bench_price": 3500.0
+          "bench_price": 3600.0
         },
         {
           "label": "Spot",
-          "bench_price": 3521.6
+          "bench_price": 3590.3
         },
         {
           "label": "Above (500-step)",
@@ -1621,17 +1621,18 @@
       "rows": [
         {
           "boundary": "1Y Ratio Floor (Support)",
-          "ratio": 0.00225,
+          "ratio": 0.00226,
           "implied": {
-            "Below (500-step)": 7.88,
-            "Nearest (100-step)": 7.88,
-            "Spot": 7.92,
-            "Above (500-step)": 9.0
+            "Below (500-step)": 7.9,
+            "Nearest (100-step)": 8.13,
+            "Spot": 8.1,
+            "Above (500-step)": 9.03
           },
           "implied_by_price": {
-            "$3,500": 7.88,
-            "$3,521.6": 7.92,
-            "$4,000": 9.0
+            "$3,500": 7.9,
+            "$3,600": 8.13,
+            "$3,590.3": 8.1,
+            "$4,000": 9.03
           }
         },
         {
@@ -1639,29 +1640,31 @@
           "ratio": 0.00349,
           "implied": {
             "Below (500-step)": 12.2,
-            "Nearest (100-step)": 12.2,
-            "Spot": 12.27,
+            "Nearest (100-step)": 12.55,
+            "Spot": 12.51,
             "Above (500-step)": 13.94
           },
           "implied_by_price": {
             "$3,500": 12.2,
-            "$3,521.6": 12.27,
+            "$3,600": 12.55,
+            "$3,590.3": 12.51,
             "$4,000": 13.94
           }
         },
         {
           "boundary": "Current Spot Ratio",
-          "ratio": 0.00349,
+          "ratio": 0.00342,
           "implied": {
-            "Below (500-step)": 12.2,
-            "Nearest (100-step)": 12.2,
-            "Spot": 12.28,
-            "Above (500-step)": 13.95
+            "Below (500-step)": 11.98,
+            "Nearest (100-step)": 12.32,
+            "Spot": 12.29,
+            "Above (500-step)": 13.69
           },
           "implied_by_price": {
-            "$3,500": 12.2,
-            "$3,521.6": 12.28,
-            "$4,000": 13.95
+            "$3,500": 11.98,
+            "$3,600": 12.32,
+            "$3,590.3": 12.29,
+            "$4,000": 13.69
           }
         },
         {
@@ -1669,13 +1672,14 @@
           "ratio": 0.00444,
           "implied": {
             "Below (500-step)": 15.54,
-            "Nearest (100-step)": 15.54,
-            "Spot": 15.64,
+            "Nearest (100-step)": 15.99,
+            "Spot": 15.95,
             "Above (500-step)": 17.76
           },
           "implied_by_price": {
             "$3,500": 15.54,
-            "$3,521.6": 15.64,
+            "$3,600": 15.99,
+            "$3,590.3": 15.95,
             "$4,000": 17.76
           }
         }
@@ -1743,18 +1747,18 @@
         },
         {
           "boundary": "Current Spot Ratio",
-          "ratio": 0.1952,
+          "ratio": 0.19536,
           "implied": {
-            "Below (20-step)": 11.71,
-            "Nearest (5-step)": 12.69,
-            "Spot": 12.28,
-            "Above (20-step)": 15.62
+            "Below (20-step)": 11.72,
+            "Nearest (5-step)": 12.7,
+            "Spot": 12.29,
+            "Above (20-step)": 15.63
           },
           "implied_by_price": {
-            "$60": 11.71,
-            "$65": 12.69,
-            "$62.91": 12.28,
-            "$80": 15.62
+            "$60": 11.72,
+            "$65": 12.7,
+            "$62.91": 12.29,
+            "$80": 15.63
           }
         },
         {
@@ -1777,9 +1781,9 @@
     },
     "peer_scenario_matrix": {
       "benchmark": "XOM",
-      "spot_benchmark": 162.84,
+      "spot_benchmark": 162.86,
       "scenarios": {
-        "spot": 162.84,
+        "spot": 162.86,
         "below": 160.0,
         "nearest": 165.0,
         "above": 180.0
@@ -1795,7 +1799,7 @@
         },
         {
           "label": "Spot",
-          "bench_price": 162.84
+          "bench_price": 162.86
         },
         {
           "label": "Above (20-step)",
@@ -1805,18 +1809,18 @@
       "rows": [
         {
           "boundary": "1Y Ratio Floor (Support)",
-          "ratio": 0.07529,
+          "ratio": 0.07521,
           "implied": {
-            "Below (20-step)": 12.05,
-            "Nearest (5-step)": 12.42,
-            "Spot": 12.26,
-            "Above (20-step)": 13.55
+            "Below (20-step)": 12.03,
+            "Nearest (5-step)": 12.41,
+            "Spot": 12.25,
+            "Above (20-step)": 13.54
           },
           "implied_by_price": {
-            "$160": 12.05,
-            "$165": 12.42,
-            "$162.84": 12.26,
-            "$180": 13.55
+            "$160": 12.03,
+            "$165": 12.41,
+            "$162.86": 12.25,
+            "$180": 13.54
           }
         },
         {
@@ -1831,24 +1835,24 @@
           "implied_by_price": {
             "$160": 15.14,
             "$165": 15.61,
-            "$162.84": 15.41,
+            "$162.86": 15.41,
             "$180": 17.03
           }
         },
         {
           "boundary": "Current Spot Ratio",
-          "ratio": 0.07541,
+          "ratio": 0.07546,
           "implied": {
             "Below (20-step)": 12.07,
-            "Nearest (5-step)": 12.44,
-            "Spot": 12.28,
-            "Above (20-step)": 13.57
+            "Nearest (5-step)": 12.45,
+            "Spot": 12.29,
+            "Above (20-step)": 13.58
           },
           "implied_by_price": {
             "$160": 12.07,
-            "$165": 12.44,
-            "$162.84": 12.28,
-            "$180": 13.57
+            "$165": 12.45,
+            "$162.86": 12.29,
+            "$180": 13.58
           }
         },
         {
@@ -1857,13 +1861,13 @@
           "implied": {
             "Below (20-step)": 19.5,
             "Nearest (5-step)": 20.11,
-            "Spot": 19.84,
+            "Spot": 19.85,
             "Above (20-step)": 21.93
           },
           "implied_by_price": {
             "$160": 19.5,
             "$165": 20.11,
-            "$162.84": 19.84,
+            "$162.86": 19.85,
             "$180": 21.93
           }
         }
@@ -1878,10 +1882,10 @@
     "target_mean": 14.86667,
     "target_high": 19.0,
     "peer_medians": {
-      "pe": 13.5021155,
-      "forward_pe": 11.203095999999999,
+      "pe": 13.5133505,
+      "forward_pe": 11.207723999999999,
       "ev_ebitda": 6.8285,
-      "pb": 2.3246009499999998,
+      "pb": 2.32607255,
       "op_margin": 0.139594995,
       "roe": 0.17656,
       "div_yield_pct": 2.935

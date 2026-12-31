@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "TTE — Volatility Clustering",
-        "summary": "Volatility clustering (TTE, as of 2026-12-29): regime `normal_vol` (20d ann. vol 27.87%, 70.8th pct; 63d ann. vol 24.51%, 52.8th pct; EWMA vol 24.76%). Autocorrelation check (TTE): raw lag-1 -0.0166 vs. |r| lag-1 0.2353, lag-5 0.2147, lag-10 0.1958 (r^2 lag-1 0.2438, clustering spread 0.2519; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (TTE, as of 2026-12-31): regime `normal_vol` (20d ann. vol 26.33%, 64.8th pct; 63d ann. vol 23.93%, 49.0th pct; EWMA vol 23.54%). Autocorrelation check (TTE): raw lag-1 -0.0166 vs. |r| lag-1 0.2353, lag-5 0.2147, lag-10 0.1958 (r^2 lag-1 0.2438, clustering spread 0.2519; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "TTE — Regime Momentum",
-        "summary": "Regime momentum (TTE, as of 2026-12-29): `negative_or_choppy` (63d -1.80%, 20d -0.02%, 126d +10.76%; 20d vol 27.87%, 71th pct). Rebound vs. trend context (TTE): last 5 sessions +3.47% (sub-75th pct vol window, history 8856d/141d target)."
+        "summary": "Regime momentum (TTE, as of 2026-12-31): `constructive_trend` (63d +0.63%, 20d -4.63%, 126d +10.89%; 20d vol 26.33%, 65th pct). Rebound vs. trend context (TTE): last 5 sessions +0.94% (sub-75th pct vol window, history 8858d/141d target)."
       },
       {
         "title": "TTE — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +31.50% / ID -15.77%",
-        "metric_secondary": "Tot +10.76%",
-        "summary": "TTE [Energy / Tabula] (126d to 2026-12-29): overnight +31.50% vs. intraday -15.77% (total +10.76%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +32.16% / ID -16.09%",
+        "metric_secondary": "Tot +10.89%",
+        "summary": "TTE [Energy / Tabula] (126d to 2026-12-31): overnight +32.16% vs. intraday -16.09% (total +10.89%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (TTE, as of 2026-12-29): regime `normal_vol` (20d ann. vol 27.87%, 70.8th pct; 63d ann. vol 24.51%, 52.8th pct; EWMA vol 24.76%). Autocorrelation check (TTE): raw lag-1 -0.0166 vs. |r| lag-1 0.2353, lag-5 0.2147, lag-10 0.1958 (r^2 lag-1 0.2438, clustering spread 0.2519; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (TTE, as of 2026-12-29): `negative_or_choppy` (63d -1.80%, 20d -0.02%, 126d +10.76%; 20d vol 27.87%, 71th pct). Rebound vs. trend context (TTE): last 5 sessions +3.47% (sub-75th pct vol window, history 8856d/141d target).",
-      "TTE [Energy / Tabula] (126d to 2026-12-29): overnight +31.50% vs. intraday -15.77% (total +10.76%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (TTE, as of 2026-12-31): regime `normal_vol` (20d ann. vol 26.33%, 64.8th pct; 63d ann. vol 23.93%, 49.0th pct; EWMA vol 23.54%). Autocorrelation check (TTE): raw lag-1 -0.0166 vs. |r| lag-1 0.2353, lag-5 0.2147, lag-10 0.1958 (r^2 lag-1 0.2438, clustering spread 0.2519; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (TTE, as of 2026-12-31): `constructive_trend` (63d +0.63%, 20d -4.63%, 126d +10.89%; 20d vol 26.33%, 65th pct). Rebound vs. trend context (TTE): last 5 sessions +0.94% (sub-75th pct vol window, history 8858d/141d target).",
+      "TTE [Energy / Tabula] (126d to 2026-12-31): overnight +32.16% vs. intraday -16.09% (total +10.89%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,18 +38,18 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "TTE",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 8856,
+      "as_of": "2026-12-31",
+      "bars_count": 8858,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 27.87,
-      "med_annualized_vol_pct": 24.51,
-      "ewma_annualized_vol_pct": 24.76,
-      "vol_percentile": 70.79,
-      "med_vol_percentile": 52.78,
+      "annualized_vol_pct": 26.33,
+      "med_annualized_vol_pct": 23.93,
+      "ewma_annualized_vol_pct": 23.54,
+      "vol_percentile": 64.83,
+      "med_vol_percentile": 49.04,
       "autocorr_raw_lag1": -0.0166,
       "autocorr_abs_lag1": 0.2353,
       "autocorr_abs_lag5": 0.2147,
@@ -58,10 +58,10 @@
       "autocorr_sq_lag5": 0.3392,
       "abs_minus_raw_lag1": 0.2519,
       "brief_bullets": [
-        "Volatility clustering (TTE, as of 2026-12-29): regime `normal_vol` (20d ann. vol 27.87%, 70.8th pct; 63d ann. vol 24.51%, 52.8th pct; EWMA vol 24.76%).",
+        "Volatility clustering (TTE, as of 2026-12-31): regime `normal_vol` (20d ann. vol 26.33%, 64.8th pct; 63d ann. vol 23.93%, 49.0th pct; EWMA vol 23.54%).",
         "Autocorrelation check (TTE): raw lag-1 -0.0166 vs. |r| lag-1 0.2353, lag-5 0.2147, lag-10 0.1958 (r^2 lag-1 0.2438, clustering spread 0.2519; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "Volatility clustering (TTE, as of 2026-12-29): regime `normal_vol` (20d ann. vol 27.87%, 70.8th pct; 63d ann. vol 24.51%, 52.8th pct; EWMA vol 24.76%). Autocorrelation check (TTE): raw lag-1 -0.0166 vs. |r| lag-1 0.2353, lag-5 0.2147, lag-10 0.1958 (r^2 lag-1 0.2438, clustering spread 0.2519; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (TTE, as of 2026-12-31): regime `normal_vol` (20d ann. vol 26.33%, 64.8th pct; 63d ann. vol 23.93%, 49.0th pct; EWMA vol 23.54%). Autocorrelation check (TTE): raw lag-1 -0.0166 vs. |r| lag-1 0.2353, lag-5 0.2147, lag-10 0.1958 (r^2 lag-1 0.2438, clustering spread 0.2519; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,9 +80,9 @@
       "symbol": "TTE",
       "subsector": "energy",
       "pair_symbol": "WHK",
-      "normalized_distance": 0.069,
-      "overlap_obs": 141,
-      "adf_t_stat": -1.89,
+      "normalized_distance": 0.0686,
+      "overlap_obs": 143,
+      "adf_t_stat": -1.892,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "TTE",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 8856,
+      "as_of": "2026-12-31",
+      "bars_count": 8858,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -1.8,
-      "momentum_20d_pct": -0.02,
-      "momentum_126d_pct": 10.76,
-      "recent_5d_pct": 3.47,
-      "ann_vol_pct": 27.87,
-      "vol_percentile": 70.8,
-      "regime": "negative_or_choppy",
+      "momentum_pct": 0.63,
+      "momentum_20d_pct": -4.63,
+      "momentum_126d_pct": 10.89,
+      "recent_5d_pct": 0.94,
+      "ann_vol_pct": 26.33,
+      "vol_percentile": 64.8,
+      "regime": "constructive_trend",
       "brief_bullets": [
-        "Regime momentum (TTE, as of 2026-12-29): `negative_or_choppy` (63d -1.80%, 20d -0.02%, 126d +10.76%; 20d vol 27.87%, 71th pct).",
-        "Rebound vs. trend context (TTE): last 5 sessions +3.47% (sub-75th pct vol window, history 8856d/141d target)."
+        "Regime momentum (TTE, as of 2026-12-31): `constructive_trend` (63d +0.63%, 20d -4.63%, 126d +10.89%; 20d vol 26.33%, 65th pct).",
+        "Rebound vs. trend context (TTE): last 5 sessions +0.94% (sub-75th pct vol window, history 8858d/141d target)."
       ],
-      "brief_summary": "Regime momentum (TTE, as of 2026-12-29): `negative_or_choppy` (63d -1.80%, 20d -0.02%, 126d +10.76%; 20d vol 27.87%, 71th pct). Rebound vs. trend context (TTE): last 5 sessions +3.47% (sub-75th pct vol window, history 8856d/141d target)."
+      "brief_summary": "Regime momentum (TTE, as of 2026-12-31): `constructive_trend` (63d +0.63%, 20d -4.63%, 126d +10.89%; 20d vol 26.33%, 65th pct). Rebound vs. trend context (TTE): last 5 sessions +0.94% (sub-75th pct vol window, history 8858d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,28 +129,28 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "sessions": 126,
-      "cum_overnight_pct": 31.5,
-      "cum_intraday_pct": -15.77,
-      "cum_close_to_close_pct": 10.76,
-      "overnight_ann_vol_pct": 19.63,
-      "intraday_ann_vol_pct": 15.26,
+      "cum_overnight_pct": 32.16,
+      "cum_intraday_pct": -16.09,
+      "cum_close_to_close_pct": 10.89,
+      "overnight_ann_vol_pct": 19.04,
+      "intraday_ann_vol_pct": 15.17,
       "dominant_session": "overnight_close_to_open",
-      "brief_summary": "TTE [Energy / Tabula] (126d to 2026-12-29): overnight +31.50% vs. intraday -15.77% (total +10.76%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "TTE [Energy / Tabula] (126d to 2026-12-31): overnight +32.16% vs. intraday -16.09% (total +10.89%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "TTE — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +31.50% / ID -15.77%",
-        "metric_secondary": "Tot +10.76%",
-        "summary": "TTE [Energy / Tabula] (126d to 2026-12-29): overnight +31.50% vs. intraday -15.77% (total +10.76%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +32.16% / ID -16.09%",
+        "metric_secondary": "Tot +10.89%",
+        "summary": "TTE [Energy / Tabula] (126d to 2026-12-31): overnight +32.16% vs. intraday -16.09% (total +10.89%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "TTE",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
@@ -161,9 +161,9 @@
         },
         {
           "horizon_days": 5,
-          "signals": 4840,
-          "mean_fwd_return_pct": -0.032,
-          "win_rate_pct": 50.1
+          "signals": 4841,
+          "mean_fwd_return_pct": -0.031,
+          "win_rate_pct": 50.2
         },
         {
           "horizon_days": 20,
@@ -186,10 +186,10 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "TTE",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "real_ohlc_bars": 8854,
+      "as_of": "2026-12-31",
+      "real_ohlc_bars": 8856,
       "excluded_close_only_bars": 2,
-      "observations": 8833,
+      "observations": 8835,
       "position_switches": 924,
       "gross_return_pct": -19.5,
       "scenarios": [
@@ -219,7 +219,7 @@
           "drag_pct_pts": -80.5
         }
       ],
-      "brief_summary": "TTE (real OHLC n=8854, excl=2): gross -19.50%, 924 switches."
+      "brief_summary": "TTE (real OHLC n=8856, excl=2): gross -19.50%, 924 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -431,22 +431,22 @@
         {
           "month": "2026-11",
           "date": "2026-11-30",
-          "n": 6,
-          "ic": 0.4286
+          "n": 60,
+          "ic": 0.0128
         }
       ],
-      "mean_ic": 0.0452,
-      "std_ic": 0.1487,
-      "icir": 0.304,
+      "mean_ic": 0.0279,
+      "std_ic": 0.1244,
+      "icir": 0.224,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0279, std 0.1244, ICIR +0.22."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "TTE",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 2.42,
       "avg_lower_barrier_pct": 2.42,
       "max_holding_days": 10,
-      "events_labeled": 8835,
+      "events_labeled": 8837,
       "counts": {
         "upper_hit": 4304,
         "lower_hit": 3785,
-        "vertical_expiry": 746
+        "vertical_expiry": 748
       },
       "upper_hit_pct": 48.7,
       "lower_hit_pct": 42.8,
-      "brief_summary": "TTE (vol-scaled avg +2.42%/-2.42%, 10d): upper 48.7%, lower 42.8%, expiry 746."
+      "brief_summary": "TTE (vol-scaled avg +2.42%/-2.42%, 10d): upper 48.7%, lower 42.8%, expiry 748."
     }
   }
 }

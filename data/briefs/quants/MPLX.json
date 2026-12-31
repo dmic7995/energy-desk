@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "MPLX — Volatility Clustering",
-        "summary": "Volatility clustering (MPLX, as of 2026-12-29): regime `normal_vol` (20d ann. vol 21.96%, 46.1th pct; 63d ann. vol 19.00%, 26.2th pct; EWMA vol 19.19%). Autocorrelation check (MPLX): raw lag-1 0.0621 vs. |r| lag-1 0.3647, lag-5 0.3103, lag-10 0.2551 (r^2 lag-1 0.2019, clustering spread 0.3026; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (MPLX, as of 2026-12-31): regime `normal_vol` (20d ann. vol 22.32%, 47.6th pct; 63d ann. vol 19.06%, 26.4th pct; EWMA vol 18.91%). Autocorrelation check (MPLX): raw lag-1 0.0621 vs. |r| lag-1 0.3648, lag-5 0.3103, lag-10 0.2550 (r^2 lag-1 0.2019, clustering spread 0.3027; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "MPLX — Regime Momentum",
-        "summary": "Regime momentum (MPLX, as of 2026-12-29): `constructive_trend` (63d +4.15%, 20d +5.84%, 126d +5.49%; 20d vol 21.96%, 46th pct). Rebound vs. trend context (MPLX): last 5 sessions +2.82% (sub-75th pct vol window, history 3562d/141d target)."
+        "summary": "Regime momentum (MPLX, as of 2026-12-31): `constructive_trend` (63d +3.44%, 20d +1.82%, 126d +1.98%; 20d vol 22.32%, 48th pct). Rebound vs. trend context (MPLX): last 5 sessions -0.60% (sub-75th pct vol window, history 3564d/141d target)."
       },
       {
         "title": "MPLX — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +18.70% / ID -11.13%",
-        "metric_secondary": "Tot +5.49%",
-        "summary": "MPLX [Energy / Tabula] (126d to 2026-12-29): overnight +18.70% vs. intraday -11.13% (total +5.49%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +19.35% / ID -14.55%",
+        "metric_secondary": "Tot +1.98%",
+        "summary": "MPLX [Energy / Tabula] (126d to 2026-12-31): overnight +19.35% vs. intraday -14.55% (total +1.98%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (MPLX, as of 2026-12-29): regime `normal_vol` (20d ann. vol 21.96%, 46.1th pct; 63d ann. vol 19.00%, 26.2th pct; EWMA vol 19.19%). Autocorrelation check (MPLX): raw lag-1 0.0621 vs. |r| lag-1 0.3647, lag-5 0.3103, lag-10 0.2551 (r^2 lag-1 0.2019, clustering spread 0.3026; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (MPLX, as of 2026-12-29): `constructive_trend` (63d +4.15%, 20d +5.84%, 126d +5.49%; 20d vol 21.96%, 46th pct). Rebound vs. trend context (MPLX): last 5 sessions +2.82% (sub-75th pct vol window, history 3562d/141d target).",
-      "MPLX [Energy / Tabula] (126d to 2026-12-29): overnight +18.70% vs. intraday -11.13% (total +5.49%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (MPLX, as of 2026-12-31): regime `normal_vol` (20d ann. vol 22.32%, 47.6th pct; 63d ann. vol 19.06%, 26.4th pct; EWMA vol 18.91%). Autocorrelation check (MPLX): raw lag-1 0.0621 vs. |r| lag-1 0.3648, lag-5 0.3103, lag-10 0.2550 (r^2 lag-1 0.2019, clustering spread 0.3027; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (MPLX, as of 2026-12-31): `constructive_trend` (63d +3.44%, 20d +1.82%, 126d +1.98%; 20d vol 22.32%, 48th pct). Rebound vs. trend context (MPLX): last 5 sessions -0.60% (sub-75th pct vol window, history 3564d/141d target).",
+      "MPLX [Energy / Tabula] (126d to 2026-12-31): overnight +19.35% vs. intraday -14.55% (total +1.98%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "MPLX",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 3562,
+      "as_of": "2026-12-31",
+      "bars_count": 3564,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 21.96,
-      "med_annualized_vol_pct": 19.0,
-      "ewma_annualized_vol_pct": 19.19,
-      "vol_percentile": 46.08,
-      "med_vol_percentile": 26.24,
+      "annualized_vol_pct": 22.32,
+      "med_annualized_vol_pct": 19.06,
+      "ewma_annualized_vol_pct": 18.91,
+      "vol_percentile": 47.63,
+      "med_vol_percentile": 26.42,
       "autocorr_raw_lag1": 0.0621,
-      "autocorr_abs_lag1": 0.3647,
+      "autocorr_abs_lag1": 0.3648,
       "autocorr_abs_lag5": 0.3103,
-      "autocorr_abs_lag10": 0.2551,
+      "autocorr_abs_lag10": 0.255,
       "autocorr_sq_lag1": 0.2019,
-      "autocorr_sq_lag5": 0.1907,
-      "abs_minus_raw_lag1": 0.3026,
+      "autocorr_sq_lag5": 0.1908,
+      "abs_minus_raw_lag1": 0.3027,
       "brief_bullets": [
-        "Volatility clustering (MPLX, as of 2026-12-29): regime `normal_vol` (20d ann. vol 21.96%, 46.1th pct; 63d ann. vol 19.00%, 26.2th pct; EWMA vol 19.19%).",
-        "Autocorrelation check (MPLX): raw lag-1 0.0621 vs. |r| lag-1 0.3647, lag-5 0.3103, lag-10 0.2551 (r^2 lag-1 0.2019, clustering spread 0.3026; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (MPLX, as of 2026-12-31): regime `normal_vol` (20d ann. vol 22.32%, 47.6th pct; 63d ann. vol 19.06%, 26.4th pct; EWMA vol 18.91%).",
+        "Autocorrelation check (MPLX): raw lag-1 0.0621 vs. |r| lag-1 0.3648, lag-5 0.3103, lag-10 0.2550 (r^2 lag-1 0.2019, clustering spread 0.3027; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "Volatility clustering (MPLX, as of 2026-12-29): regime `normal_vol` (20d ann. vol 21.96%, 46.1th pct; 63d ann. vol 19.00%, 26.2th pct; EWMA vol 19.19%). Autocorrelation check (MPLX): raw lag-1 0.0621 vs. |r| lag-1 0.3647, lag-5 0.3103, lag-10 0.2551 (r^2 lag-1 0.2019, clustering spread 0.3026; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (MPLX, as of 2026-12-31): regime `normal_vol` (20d ann. vol 22.32%, 47.6th pct; 63d ann. vol 19.06%, 26.4th pct; EWMA vol 18.91%). Autocorrelation check (MPLX): raw lag-1 0.0621 vs. |r| lag-1 0.3648, lag-5 0.3103, lag-10 0.2550 (r^2 lag-1 0.2019, clustering spread 0.3027; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,15 +80,15 @@
       "symbol": "MPLX",
       "subsector": "energy",
       "pair_symbol": "WHK",
-      "as_of": "2026-12-29",
-      "normalized_distance": 0.04,
-      "overlap_obs": 141,
-      "adf_t_stat": -3.403,
+      "as_of": "2026-12-31",
+      "normalized_distance": 0.0402,
+      "overlap_obs": 143,
+      "adf_t_stat": -3.545,
       "cointegrated": true,
-      "half_life_days": 4.05,
-      "spread_z_score": 1.43,
+      "half_life_days": 3.95,
+      "spread_z_score": 0.58,
       "status": "ok",
-      "brief_summary": "MPLX / WHK (energy): cointegrated (t=-3.40), half-life 4.05d, z=+1.43."
+      "brief_summary": "MPLX / WHK (energy): cointegrated (t=-3.54), half-life 3.95d, z=+0.58."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -106,22 +106,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "MPLX",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 3562,
+      "as_of": "2026-12-31",
+      "bars_count": 3564,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": 4.15,
-      "momentum_20d_pct": 5.84,
-      "momentum_126d_pct": 5.49,
-      "recent_5d_pct": 2.82,
-      "ann_vol_pct": 21.96,
-      "vol_percentile": 46.1,
+      "momentum_pct": 3.44,
+      "momentum_20d_pct": 1.82,
+      "momentum_126d_pct": 1.98,
+      "recent_5d_pct": -0.6,
+      "ann_vol_pct": 22.32,
+      "vol_percentile": 47.6,
       "regime": "constructive_trend",
       "brief_bullets": [
-        "Regime momentum (MPLX, as of 2026-12-29): `constructive_trend` (63d +4.15%, 20d +5.84%, 126d +5.49%; 20d vol 21.96%, 46th pct).",
-        "Rebound vs. trend context (MPLX): last 5 sessions +2.82% (sub-75th pct vol window, history 3562d/141d target)."
+        "Regime momentum (MPLX, as of 2026-12-31): `constructive_trend` (63d +3.44%, 20d +1.82%, 126d +1.98%; 20d vol 22.32%, 48th pct).",
+        "Rebound vs. trend context (MPLX): last 5 sessions -0.60% (sub-75th pct vol window, history 3564d/141d target)."
       ],
-      "brief_summary": "Regime momentum (MPLX, as of 2026-12-29): `constructive_trend` (63d +4.15%, 20d +5.84%, 126d +5.49%; 20d vol 21.96%, 46th pct). Rebound vs. trend context (MPLX): last 5 sessions +2.82% (sub-75th pct vol window, history 3562d/141d target)."
+      "brief_summary": "Regime momentum (MPLX, as of 2026-12-31): `constructive_trend` (63d +3.44%, 20d +1.82%, 126d +1.98%; 20d vol 22.32%, 48th pct). Rebound vs. trend context (MPLX): last 5 sessions -0.60% (sub-75th pct vol window, history 3564d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -131,41 +131,41 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "sessions": 126,
-      "cum_overnight_pct": 18.7,
-      "cum_intraday_pct": -11.13,
-      "cum_close_to_close_pct": 5.49,
+      "cum_overnight_pct": 19.35,
+      "cum_intraday_pct": -14.55,
+      "cum_close_to_close_pct": 1.98,
       "overnight_ann_vol_pct": 8.57,
-      "intraday_ann_vol_pct": 17.87,
+      "intraday_ann_vol_pct": 17.77,
       "dominant_session": "overnight_close_to_open",
-      "brief_summary": "MPLX [Energy / Tabula] (126d to 2026-12-29): overnight +18.70% vs. intraday -11.13% (total +5.49%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "MPLX [Energy / Tabula] (126d to 2026-12-31): overnight +19.35% vs. intraday -14.55% (total +1.98%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "MPLX — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +18.70% / ID -11.13%",
-        "metric_secondary": "Tot +5.49%",
-        "summary": "MPLX [Energy / Tabula] (126d to 2026-12-29): overnight +18.70% vs. intraday -11.13% (total +5.49%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +19.35% / ID -14.55%",
+        "metric_secondary": "Tot +1.98%",
+        "summary": "MPLX [Energy / Tabula] (126d to 2026-12-31): overnight +19.35% vs. intraday -14.55% (total +1.98%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "MPLX",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 1989,
-          "mean_fwd_return_pct": 0.05,
+          "signals": 1991,
+          "mean_fwd_return_pct": 0.049,
           "win_rate_pct": 50.7
         },
         {
           "horizon_days": 5,
-          "signals": 1985,
+          "signals": 1987,
           "mean_fwd_return_pct": 0.161,
-          "win_rate_pct": 53.7
+          "win_rate_pct": 53.6
         },
         {
           "horizon_days": 20,
@@ -188,40 +188,40 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "MPLX",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "real_ohlc_bars": 3562,
+      "as_of": "2026-12-31",
+      "real_ohlc_bars": 3564,
       "excluded_close_only_bars": 0,
-      "observations": 3541,
+      "observations": 3543,
       "position_switches": 371,
-      "gross_return_pct": 99.06,
+      "gross_return_pct": 95.27,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": 99.06,
+          "net_return_pct": 95.27,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": 37.35,
-          "drag_pct_pts": -61.71
+          "net_return_pct": 34.74,
+          "drag_pct_pts": -60.53
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": -21.33,
-          "drag_pct_pts": -120.39
+          "net_return_pct": -22.83,
+          "drag_pct_pts": -118.1
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -68.98,
-          "drag_pct_pts": -168.04
+          "net_return_pct": -69.57,
+          "drag_pct_pts": -164.84
         },
         {
           "cost_bps": 100.0,
-          "net_return_pct": -95.21,
-          "drag_pct_pts": -194.27
+          "net_return_pct": -95.3,
+          "drag_pct_pts": -190.57
         }
       ],
-      "brief_summary": "MPLX (real OHLC n=3562, excl=0): gross +99.06%, 371 switches."
+      "brief_summary": "MPLX (real OHLC n=3564, excl=0): gross +95.27%, 371 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -433,22 +433,22 @@
         {
           "month": "2026-11",
           "date": "2026-11-30",
-          "n": 6,
-          "ic": 0.4286
+          "n": 60,
+          "ic": 0.0128
         }
       ],
-      "mean_ic": 0.0452,
-      "std_ic": 0.1487,
-      "icir": 0.304,
+      "mean_ic": 0.0279,
+      "std_ic": 0.1244,
+      "icir": 0.224,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0279, std 0.1244, ICIR +0.22."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "MPLX",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -456,15 +456,15 @@
       "avg_upper_barrier_pct": 2.63,
       "avg_lower_barrier_pct": 2.63,
       "max_holding_days": 10,
-      "events_labeled": 3541,
+      "events_labeled": 3543,
       "counts": {
         "upper_hit": 1753,
         "lower_hit": 1360,
-        "vertical_expiry": 428
+        "vertical_expiry": 430
       },
       "upper_hit_pct": 49.5,
       "lower_hit_pct": 38.4,
-      "brief_summary": "MPLX (vol-scaled avg +2.63%/-2.63%, 10d): upper 49.5%, lower 38.4%, expiry 428."
+      "brief_summary": "MPLX (vol-scaled avg +2.63%/-2.63%, 10d): upper 49.5%, lower 38.4%, expiry 430."
     }
   }
 }

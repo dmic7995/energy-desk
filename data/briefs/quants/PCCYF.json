@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "PCCYF — Volatility Clustering",
-        "summary": "Volatility clustering (PCCYF, as of 2026-12-30): regime `normal_vol` (20d ann. vol 47.36%, 69.0th pct; 63d ann. vol 65.48%, 92.8th pct; EWMA vol 57.76%). Autocorrelation check (PCCYF): raw lag-1 -0.2295 vs. |r| lag-1 0.2086, lag-5 0.0547, lag-10 0.0249 (r^2 lag-1 0.4395, clustering spread 0.4382; vol term structure: normal_or_flat)."
+        "summary": "Volatility clustering (PCCYF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 51.09%, 75.7th pct; 63d ann. vol 66.51%, 93.6th pct; EWMA vol 60.44%). Autocorrelation check (PCCYF): raw lag-1 -0.2295 vs. |r| lag-1 0.2087, lag-5 0.0551, lag-10 0.0251 (r^2 lag-1 0.4395, clustering spread 0.4381; vol term structure: normal_or_flat)."
       },
       {
         "title": "PCCYF — Regime Momentum",
-        "summary": "Regime momentum (PCCYF, as of 2026-12-30): `constructive_trend` (63d +2.50%, 20d +2.50%, 126d +14.95%; 20d vol 47.36%, 69th pct). Rebound vs. trend context (PCCYF): last 5 sessions +4.24% (sub-75th pct vol window, history 4497d/141d target)."
+        "summary": "Regime momentum (PCCYF, as of 2026-12-31): `volatile_trend` (63d +5.79%, 20d +4.07%, 126d +19.63%; 20d vol 51.09%, 76th pct). Rebound vs. trend context (PCCYF): last 5 sessions +4.92% (elevated vol rebound/whipsaw watch, history 4498d/141d target)."
       },
       {
         "title": "PCCYF — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +87.65% / ID -38.74%",
-        "metric_secondary": "Tot +14.95%",
-        "summary": "PCCYF [Energy / Tabula] (126d to 2026-12-30): overnight +87.65% vs. intraday -38.74% (total +14.95%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +77.39% / ID -32.56%",
+        "metric_secondary": "Tot +19.63%",
+        "summary": "PCCYF [Energy / Tabula] (126d to 2026-12-31): overnight +77.39% vs. intraday -32.56% (total +19.63%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (PCCYF, as of 2026-12-30): regime `normal_vol` (20d ann. vol 47.36%, 69.0th pct; 63d ann. vol 65.48%, 92.8th pct; EWMA vol 57.76%). Autocorrelation check (PCCYF): raw lag-1 -0.2295 vs. |r| lag-1 0.2086, lag-5 0.0547, lag-10 0.0249 (r^2 lag-1 0.4395, clustering spread 0.4382; vol term structure: normal_or_flat).",
-      "Regime momentum (PCCYF, as of 2026-12-30): `constructive_trend` (63d +2.50%, 20d +2.50%, 126d +14.95%; 20d vol 47.36%, 69th pct). Rebound vs. trend context (PCCYF): last 5 sessions +4.24% (sub-75th pct vol window, history 4497d/141d target).",
-      "PCCYF [Energy / Tabula] (126d to 2026-12-30): overnight +87.65% vs. intraday -38.74% (total +14.95%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (PCCYF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 51.09%, 75.7th pct; 63d ann. vol 66.51%, 93.6th pct; EWMA vol 60.44%). Autocorrelation check (PCCYF): raw lag-1 -0.2295 vs. |r| lag-1 0.2087, lag-5 0.0551, lag-10 0.0251 (r^2 lag-1 0.4395, clustering spread 0.4381; vol term structure: normal_or_flat).",
+      "Regime momentum (PCCYF, as of 2026-12-31): `volatile_trend` (63d +5.79%, 20d +4.07%, 126d +19.63%; 20d vol 51.09%, 76th pct). Rebound vs. trend context (PCCYF): last 5 sessions +4.92% (elevated vol rebound/whipsaw watch, history 4498d/141d target).",
+      "PCCYF [Energy / Tabula] (126d to 2026-12-31): overnight +77.39% vs. intraday -32.56% (total +19.63%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "PCCYF",
       "status": "ok",
-      "as_of": "2026-12-30",
-      "bars_count": 4497,
+      "as_of": "2026-12-31",
+      "bars_count": 4498,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "normal_or_flat",
-      "annualized_vol_pct": 47.36,
-      "med_annualized_vol_pct": 65.48,
-      "ewma_annualized_vol_pct": 57.76,
-      "vol_percentile": 69.0,
-      "med_vol_percentile": 92.78,
+      "annualized_vol_pct": 51.09,
+      "med_annualized_vol_pct": 66.51,
+      "ewma_annualized_vol_pct": 60.44,
+      "vol_percentile": 75.68,
+      "med_vol_percentile": 93.62,
       "autocorr_raw_lag1": -0.2295,
-      "autocorr_abs_lag1": 0.2086,
-      "autocorr_abs_lag5": 0.0547,
-      "autocorr_abs_lag10": 0.0249,
+      "autocorr_abs_lag1": 0.2087,
+      "autocorr_abs_lag5": 0.0551,
+      "autocorr_abs_lag10": 0.0251,
       "autocorr_sq_lag1": 0.4395,
       "autocorr_sq_lag5": -0.0019,
-      "abs_minus_raw_lag1": 0.4382,
+      "abs_minus_raw_lag1": 0.4381,
       "brief_bullets": [
-        "Volatility clustering (PCCYF, as of 2026-12-30): regime `normal_vol` (20d ann. vol 47.36%, 69.0th pct; 63d ann. vol 65.48%, 92.8th pct; EWMA vol 57.76%).",
-        "Autocorrelation check (PCCYF): raw lag-1 -0.2295 vs. |r| lag-1 0.2086, lag-5 0.0547, lag-10 0.0249 (r^2 lag-1 0.4395, clustering spread 0.4382; vol term structure: normal_or_flat)."
+        "Volatility clustering (PCCYF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 51.09%, 75.7th pct; 63d ann. vol 66.51%, 93.6th pct; EWMA vol 60.44%).",
+        "Autocorrelation check (PCCYF): raw lag-1 -0.2295 vs. |r| lag-1 0.2087, lag-5 0.0551, lag-10 0.0251 (r^2 lag-1 0.4395, clustering spread 0.4381; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (PCCYF, as of 2026-12-30): regime `normal_vol` (20d ann. vol 47.36%, 69.0th pct; 63d ann. vol 65.48%, 92.8th pct; EWMA vol 57.76%). Autocorrelation check (PCCYF): raw lag-1 -0.2295 vs. |r| lag-1 0.2086, lag-5 0.0547, lag-10 0.0249 (r^2 lag-1 0.4395, clustering spread 0.4382; vol term structure: normal_or_flat)."
+      "brief_summary": "Volatility clustering (PCCYF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 51.09%, 75.7th pct; 63d ann. vol 66.51%, 93.6th pct; EWMA vol 60.44%). Autocorrelation check (PCCYF): raw lag-1 -0.2295 vs. |r| lag-1 0.2087, lag-5 0.0551, lag-10 0.0251 (r^2 lag-1 0.4395, clustering spread 0.4381; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -79,16 +79,16 @@
       "paper": "Gatev, Goetzmann & Rouwenhorst (2006), Pairs Trading",
       "symbol": "PCCYF",
       "subsector": "energy",
-      "pair_symbol": "WHK",
-      "as_of": "2026-12-29",
-      "normalized_distance": 0.0913,
-      "overlap_obs": 141,
-      "adf_t_stat": -5.005,
+      "pair_symbol": "WMB",
+      "as_of": "2026-12-31",
+      "normalized_distance": 0.0856,
+      "overlap_obs": 252,
+      "adf_t_stat": -4.292,
       "cointegrated": true,
-      "half_life_days": 1.95,
-      "spread_z_score": 0.02,
+      "half_life_days": 4.7,
+      "spread_z_score": 0.17,
       "status": "ok",
-      "brief_summary": "PCCYF / WHK (energy): cointegrated (t=-5.00), half-life 1.95d, z=+0.02."
+      "brief_summary": "PCCYF / WMB (energy): cointegrated (t=-4.29), half-life 4.7d, z=+0.17."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -106,22 +106,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "PCCYF",
       "status": "ok",
-      "as_of": "2026-12-30",
-      "bars_count": 4497,
+      "as_of": "2026-12-31",
+      "bars_count": 4498,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": 2.5,
-      "momentum_20d_pct": 2.5,
-      "momentum_126d_pct": 14.95,
-      "recent_5d_pct": 4.24,
-      "ann_vol_pct": 47.36,
-      "vol_percentile": 69.0,
-      "regime": "constructive_trend",
+      "momentum_pct": 5.79,
+      "momentum_20d_pct": 4.07,
+      "momentum_126d_pct": 19.63,
+      "recent_5d_pct": 4.92,
+      "ann_vol_pct": 51.09,
+      "vol_percentile": 75.7,
+      "regime": "volatile_trend",
       "brief_bullets": [
-        "Regime momentum (PCCYF, as of 2026-12-30): `constructive_trend` (63d +2.50%, 20d +2.50%, 126d +14.95%; 20d vol 47.36%, 69th pct).",
-        "Rebound vs. trend context (PCCYF): last 5 sessions +4.24% (sub-75th pct vol window, history 4497d/141d target)."
+        "Regime momentum (PCCYF, as of 2026-12-31): `volatile_trend` (63d +5.79%, 20d +4.07%, 126d +19.63%; 20d vol 51.09%, 76th pct).",
+        "Rebound vs. trend context (PCCYF): last 5 sessions +4.92% (elevated vol rebound/whipsaw watch, history 4498d/141d target)."
       ],
-      "brief_summary": "Regime momentum (PCCYF, as of 2026-12-30): `constructive_trend` (63d +2.50%, 20d +2.50%, 126d +14.95%; 20d vol 47.36%, 69th pct). Rebound vs. trend context (PCCYF): last 5 sessions +4.24% (sub-75th pct vol window, history 4497d/141d target)."
+      "brief_summary": "Regime momentum (PCCYF, as of 2026-12-31): `volatile_trend` (63d +5.79%, 20d +4.07%, 126d +19.63%; 20d vol 51.09%, 76th pct). Rebound vs. trend context (PCCYF): last 5 sessions +4.92% (elevated vol rebound/whipsaw watch, history 4498d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -131,34 +131,34 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-30",
+      "as_of": "2026-12-31",
       "sessions": 126,
-      "cum_overnight_pct": 87.65,
-      "cum_intraday_pct": -38.74,
-      "cum_close_to_close_pct": 14.95,
-      "overnight_ann_vol_pct": 77.41,
-      "intraday_ann_vol_pct": 72.85,
+      "cum_overnight_pct": 77.39,
+      "cum_intraday_pct": -32.56,
+      "cum_close_to_close_pct": 19.63,
+      "overnight_ann_vol_pct": 78.67,
+      "intraday_ann_vol_pct": 73.5,
       "dominant_session": "overnight_close_to_open",
-      "brief_summary": "PCCYF [Energy / Tabula] (126d to 2026-12-30): overnight +87.65% vs. intraday -38.74% (total +14.95%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "PCCYF [Energy / Tabula] (126d to 2026-12-31): overnight +77.39% vs. intraday -32.56% (total +19.63%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "PCCYF — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +87.65% / ID -38.74%",
-        "metric_secondary": "Tot +14.95%",
-        "summary": "PCCYF [Energy / Tabula] (126d to 2026-12-30): overnight +87.65% vs. intraday -38.74% (total +14.95%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +77.39% / ID -32.56%",
+        "metric_secondary": "Tot +19.63%",
+        "summary": "PCCYF [Energy / Tabula] (126d to 2026-12-31): overnight +77.39% vs. intraday -32.56% (total +19.63%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "PCCYF",
-      "as_of": "2026-12-30",
+      "as_of": "2026-12-31",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 2202,
-          "mean_fwd_return_pct": -0.136,
+          "signals": 2203,
+          "mean_fwd_return_pct": -0.134,
           "win_rate_pct": 18.7
         },
         {
@@ -188,40 +188,40 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "PCCYF",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "real_ohlc_bars": 1091,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 1092,
       "excluded_close_only_bars": 3406,
-      "observations": 1070,
-      "position_switches": 144,
-      "gross_return_pct": -70.08,
+      "observations": 1071,
+      "position_switches": 145,
+      "gross_return_pct": -70.57,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": -70.08,
+          "net_return_pct": -70.57,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": -74.12,
-          "drag_pct_pts": -4.04
+          "net_return_pct": -74.57,
+          "drag_pct_pts": -4.0
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": -79.19,
-          "drag_pct_pts": -9.1
+          "net_return_pct": -79.58,
+          "drag_pct_pts": -9.01
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -85.53,
-          "drag_pct_pts": -15.45
+          "net_return_pct": -85.84,
+          "drag_pct_pts": -15.27
         },
         {
           "cost_bps": 100.0,
-          "net_return_pct": -93.03,
-          "drag_pct_pts": -22.95
+          "net_return_pct": -93.21,
+          "drag_pct_pts": -22.65
         }
       ],
-      "brief_summary": "PCCYF (real OHLC n=1091, excl=3406): gross -70.08%, 144 switches."
+      "brief_summary": "PCCYF (real OHLC n=1092, excl=3406): gross -70.57%, 145 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -433,22 +433,22 @@
         {
           "month": "2026-11",
           "date": "2026-11-30",
-          "n": 6,
-          "ic": 0.4286
+          "n": 60,
+          "ic": 0.0128
         }
       ],
-      "mean_ic": 0.0452,
-      "std_ic": 0.1487,
-      "icir": 0.304,
+      "mean_ic": 0.0279,
+      "std_ic": 0.1244,
+      "icir": 0.224,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0279, std 0.1244, ICIR +0.22."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "PCCYF",
       "status": "ok",
-      "as_of": "2026-12-30",
+      "as_of": "2026-12-31",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -456,15 +456,15 @@
       "avg_upper_barrier_pct": 3.97,
       "avg_lower_barrier_pct": 3.97,
       "max_holding_days": 10,
-      "events_labeled": 4395,
+      "events_labeled": 4396,
       "counts": {
-        "upper_hit": 1628,
-        "lower_hit": 1558,
-        "vertical_expiry": 1209
+        "upper_hit": 1630,
+        "lower_hit": 1559,
+        "vertical_expiry": 1207
       },
-      "upper_hit_pct": 37.0,
-      "lower_hit_pct": 35.4,
-      "brief_summary": "PCCYF (vol-scaled avg +3.97%/-3.97%, 10d): upper 37.0%, lower 35.4%, expiry 1209."
+      "upper_hit_pct": 37.1,
+      "lower_hit_pct": 35.5,
+      "brief_summary": "PCCYF (vol-scaled avg +3.97%/-3.97%, 10d): upper 37.1%, lower 35.5%, expiry 1207."
     }
   }
 }

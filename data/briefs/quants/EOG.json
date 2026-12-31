@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "EOG — Volatility Clustering",
-        "summary": "Volatility clustering (EOG, as of 2026-12-29): regime `normal_vol` (20d ann. vol 30.26%, 43.6th pct; 63d ann. vol 30.04%, 34.9th pct; EWMA vol 29.10%). Autocorrelation check (EOG): raw lag-1 -0.0111 vs. |r| lag-1 0.1859, lag-5 0.1575, lag-10 0.1363 (r^2 lag-1 0.1621, clustering spread 0.1970; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (EOG, as of 2026-12-31): regime `normal_vol` (20d ann. vol 30.11%, 43.1th pct; 63d ann. vol 29.52%, 32.7th pct; EWMA vol 27.47%). Autocorrelation check (EOG): raw lag-1 -0.0111 vs. |r| lag-1 0.1859, lag-5 0.1576, lag-10 0.1363 (r^2 lag-1 0.1621, clustering spread 0.1971; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "EOG — Regime Momentum",
-        "summary": "Regime momentum (EOG, as of 2026-12-29): `constructive_trend` (63d +7.72%, 20d -0.71%, 126d +15.96%; 20d vol 30.26%, 44th pct). Rebound vs. trend context (EOG): last 5 sessions +4.79% (sub-75th pct vol window, history 9377d/141d target)."
+        "summary": "Regime momentum (EOG, as of 2026-12-31): `constructive_trend` (63d +5.76%, 20d -2.59%, 126d +14.27%; 20d vol 30.11%, 43th pct). Rebound vs. trend context (EOG): last 5 sessions +2.10% (sub-75th pct vol window, history 9379d/141d target)."
       },
       {
         "title": "EOG — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +16.48% / ID -0.44%",
-        "metric_secondary": "Tot +15.96%",
-        "summary": "EOG [Energy / Tabula] (126d to 2026-12-29): overnight +16.48% vs. intraday -0.44% (total +15.96%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +17.41% / ID -2.67%",
+        "metric_secondary": "Tot +14.27%",
+        "summary": "EOG [Energy / Tabula] (126d to 2026-12-31): overnight +17.41% vs. intraday -2.67% (total +14.27%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (EOG, as of 2026-12-29): regime `normal_vol` (20d ann. vol 30.26%, 43.6th pct; 63d ann. vol 30.04%, 34.9th pct; EWMA vol 29.10%). Autocorrelation check (EOG): raw lag-1 -0.0111 vs. |r| lag-1 0.1859, lag-5 0.1575, lag-10 0.1363 (r^2 lag-1 0.1621, clustering spread 0.1970; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (EOG, as of 2026-12-29): `constructive_trend` (63d +7.72%, 20d -0.71%, 126d +15.96%; 20d vol 30.26%, 44th pct). Rebound vs. trend context (EOG): last 5 sessions +4.79% (sub-75th pct vol window, history 9377d/141d target).",
-      "EOG [Energy / Tabula] (126d to 2026-12-29): overnight +16.48% vs. intraday -0.44% (total +15.96%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (EOG, as of 2026-12-31): regime `normal_vol` (20d ann. vol 30.11%, 43.1th pct; 63d ann. vol 29.52%, 32.7th pct; EWMA vol 27.47%). Autocorrelation check (EOG): raw lag-1 -0.0111 vs. |r| lag-1 0.1859, lag-5 0.1576, lag-10 0.1363 (r^2 lag-1 0.1621, clustering spread 0.1971; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (EOG, as of 2026-12-31): `constructive_trend` (63d +5.76%, 20d -2.59%, 126d +14.27%; 20d vol 30.11%, 43th pct). Rebound vs. trend context (EOG): last 5 sessions +2.10% (sub-75th pct vol window, history 9379d/141d target).",
+      "EOG [Energy / Tabula] (126d to 2026-12-31): overnight +17.41% vs. intraday -2.67% (total +14.27%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "EOG",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 9377,
+      "as_of": "2026-12-31",
+      "bars_count": 9379,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 30.26,
-      "med_annualized_vol_pct": 30.04,
-      "ewma_annualized_vol_pct": 29.1,
-      "vol_percentile": 43.64,
-      "med_vol_percentile": 34.92,
+      "annualized_vol_pct": 30.11,
+      "med_annualized_vol_pct": 29.52,
+      "ewma_annualized_vol_pct": 27.47,
+      "vol_percentile": 43.12,
+      "med_vol_percentile": 32.66,
       "autocorr_raw_lag1": -0.0111,
       "autocorr_abs_lag1": 0.1859,
-      "autocorr_abs_lag5": 0.1575,
+      "autocorr_abs_lag5": 0.1576,
       "autocorr_abs_lag10": 0.1363,
       "autocorr_sq_lag1": 0.1621,
       "autocorr_sq_lag5": 0.1178,
-      "abs_minus_raw_lag1": 0.197,
+      "abs_minus_raw_lag1": 0.1971,
       "brief_bullets": [
-        "Volatility clustering (EOG, as of 2026-12-29): regime `normal_vol` (20d ann. vol 30.26%, 43.6th pct; 63d ann. vol 30.04%, 34.9th pct; EWMA vol 29.10%).",
-        "Autocorrelation check (EOG): raw lag-1 -0.0111 vs. |r| lag-1 0.1859, lag-5 0.1575, lag-10 0.1363 (r^2 lag-1 0.1621, clustering spread 0.1970; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (EOG, as of 2026-12-31): regime `normal_vol` (20d ann. vol 30.11%, 43.1th pct; 63d ann. vol 29.52%, 32.7th pct; EWMA vol 27.47%).",
+        "Autocorrelation check (EOG): raw lag-1 -0.0111 vs. |r| lag-1 0.1859, lag-5 0.1576, lag-10 0.1363 (r^2 lag-1 0.1621, clustering spread 0.1971; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "Volatility clustering (EOG, as of 2026-12-29): regime `normal_vol` (20d ann. vol 30.26%, 43.6th pct; 63d ann. vol 30.04%, 34.9th pct; EWMA vol 29.10%). Autocorrelation check (EOG): raw lag-1 -0.0111 vs. |r| lag-1 0.1859, lag-5 0.1575, lag-10 0.1363 (r^2 lag-1 0.1621, clustering spread 0.1970; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (EOG, as of 2026-12-31): regime `normal_vol` (20d ann. vol 30.11%, 43.1th pct; 63d ann. vol 29.52%, 32.7th pct; EWMA vol 27.47%). Autocorrelation check (EOG): raw lag-1 -0.0111 vs. |r| lag-1 0.1859, lag-5 0.1576, lag-10 0.1363 (r^2 lag-1 0.1621, clustering spread 0.1971; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "EOG",
       "subsector": "energy",
       "pair_symbol": "XOM",
-      "normalized_distance": 0.0599,
+      "normalized_distance": 0.0583,
       "overlap_obs": 252,
-      "adf_t_stat": -1.97,
+      "adf_t_stat": -1.987,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "EOG / XOM (energy): failed Engle-Granger cointegration (t=-1.97); half-life omitted."
+      "brief_summary": "EOG / XOM (energy): failed Engle-Granger cointegration (t=-1.99); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "EOG",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "bars_count": 9377,
+      "as_of": "2026-12-31",
+      "bars_count": 9379,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": 7.72,
-      "momentum_20d_pct": -0.71,
-      "momentum_126d_pct": 15.96,
-      "recent_5d_pct": 4.79,
-      "ann_vol_pct": 30.26,
-      "vol_percentile": 43.6,
+      "momentum_pct": 5.76,
+      "momentum_20d_pct": -2.59,
+      "momentum_126d_pct": 14.27,
+      "recent_5d_pct": 2.1,
+      "ann_vol_pct": 30.11,
+      "vol_percentile": 43.1,
       "regime": "constructive_trend",
       "brief_bullets": [
-        "Regime momentum (EOG, as of 2026-12-29): `constructive_trend` (63d +7.72%, 20d -0.71%, 126d +15.96%; 20d vol 30.26%, 44th pct).",
-        "Rebound vs. trend context (EOG): last 5 sessions +4.79% (sub-75th pct vol window, history 9377d/141d target)."
+        "Regime momentum (EOG, as of 2026-12-31): `constructive_trend` (63d +5.76%, 20d -2.59%, 126d +14.27%; 20d vol 30.11%, 43th pct).",
+        "Rebound vs. trend context (EOG): last 5 sessions +2.10% (sub-75th pct vol window, history 9379d/141d target)."
       ],
-      "brief_summary": "Regime momentum (EOG, as of 2026-12-29): `constructive_trend` (63d +7.72%, 20d -0.71%, 126d +15.96%; 20d vol 30.26%, 44th pct). Rebound vs. trend context (EOG): last 5 sessions +4.79% (sub-75th pct vol window, history 9377d/141d target)."
+      "brief_summary": "Regime momentum (EOG, as of 2026-12-31): `constructive_trend` (63d +5.76%, 20d -2.59%, 126d +14.27%; 20d vol 30.11%, 43th pct). Rebound vs. trend context (EOG): last 5 sessions +2.10% (sub-75th pct vol window, history 9379d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,28 +129,28 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "sessions": 126,
-      "cum_overnight_pct": 16.48,
-      "cum_intraday_pct": -0.44,
-      "cum_close_to_close_pct": 15.96,
-      "overnight_ann_vol_pct": 19.92,
-      "intraday_ann_vol_pct": 23.24,
+      "cum_overnight_pct": 17.41,
+      "cum_intraday_pct": -2.67,
+      "cum_close_to_close_pct": 14.27,
+      "overnight_ann_vol_pct": 19.96,
+      "intraday_ann_vol_pct": 23.27,
       "dominant_session": "overnight_close_to_open",
-      "brief_summary": "EOG [Energy / Tabula] (126d to 2026-12-29): overnight +16.48% vs. intraday -0.44% (total +15.96%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "EOG [Energy / Tabula] (126d to 2026-12-31): overnight +17.41% vs. intraday -2.67% (total +14.27%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "EOG — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +16.48% / ID -0.44%",
-        "metric_secondary": "Tot +15.96%",
-        "summary": "EOG [Energy / Tabula] (126d to 2026-12-29): overnight +16.48% vs. intraday -0.44% (total +15.96%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +17.41% / ID -2.67%",
+        "metric_secondary": "Tot +14.27%",
+        "summary": "EOG [Energy / Tabula] (126d to 2026-12-31): overnight +17.41% vs. intraday -2.67% (total +14.27%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "EOG",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
@@ -161,7 +161,7 @@
         },
         {
           "horizon_days": 5,
-          "signals": 5079,
+          "signals": 5080,
           "mean_fwd_return_pct": 0.192,
           "win_rate_pct": 51.0
         },
@@ -186,10 +186,10 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "EOG",
       "status": "ok",
-      "as_of": "2026-12-29",
-      "real_ohlc_bars": 9368,
+      "as_of": "2026-12-31",
+      "real_ohlc_bars": 9370,
       "excluded_close_only_bars": 9,
-      "observations": 9347,
+      "observations": 9349,
       "position_switches": 978,
       "gross_return_pct": 94.81,
       "scenarios": [
@@ -219,7 +219,7 @@
           "drag_pct_pts": -194.8
         }
       ],
-      "brief_summary": "EOG (real OHLC n=9368, excl=9): gross +94.81%, 978 switches."
+      "brief_summary": "EOG (real OHLC n=9370, excl=9): gross +94.81%, 978 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -431,22 +431,22 @@
         {
           "month": "2026-11",
           "date": "2026-11-30",
-          "n": 6,
-          "ic": 0.4286
+          "n": 60,
+          "ic": 0.0128
         }
       ],
-      "mean_ic": 0.0452,
-      "std_ic": 0.1487,
-      "icir": 0.304,
+      "mean_ic": 0.0279,
+      "std_ic": 0.1244,
+      "icir": 0.224,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0279, std 0.1244, ICIR +0.22."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "EOG",
       "status": "ok",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 3.32,
       "avg_lower_barrier_pct": 3.32,
       "max_holding_days": 10,
-      "events_labeled": 9356,
+      "events_labeled": 9358,
       "counts": {
         "upper_hit": 4429,
         "lower_hit": 3995,
-        "vertical_expiry": 932
+        "vertical_expiry": 934
       },
       "upper_hit_pct": 47.3,
       "lower_hit_pct": 42.7,
-      "brief_summary": "EOG (vol-scaled avg +3.32%/-3.32%, 10d): upper 47.3%, lower 42.7%, expiry 932."
+      "brief_summary": "EOG (vol-scaled avg +3.32%/-3.32%, 10d): upper 47.3%, lower 42.7%, expiry 934."
     }
   }
 }
