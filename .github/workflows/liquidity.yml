@@ -1,0 +1,49 @@
+name: W19 Liquidity Desk
+# Treasury and Fed cash-flow calendar, regime, buyback windows, the swing-range study and the briefs.
+#   pipeline/liquidity/ (see its __init__.py); output in data/liquidity/; method in research/liquidity/.
+# The weekday morning brief is due at 7:20 AM CT. A scheduled task in Claude starts this workflow at
+# 7:20 CT (mode=morning); the cron below is the backup, gated so the brief goes out once per day.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "probe | build | morning | study | briefs"
+        type: choice
+        options: [build, morning, probe, study, briefs]
+        default: build
+      send_mail:
+        description: "Email the morning brief (mode=morning)"
+        type: boolean
+        default: true
+  push:
+    branches: [feat/liquidity-desk]
+    paths: ["pipeline/liquidity/**", ".github/workflows/liquidity.yml", "research/liquidity/**"]
+permissions:
+  contents: write
+concurrency:
+  group: liquidity
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install --only-binary ":all:" --require-hashes -r requirements.lock
+      - name: Probe sources
+        env:
+          FRED_USER_AGENT: ${{ secrets.FRED_USER_AGENT }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m pipeline.liquidity.sources --probe
+      - name: Commit
+        run: |
+          git config user.name "energy-desk-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/liquidity/
+          git diff --cached --quiet && exit 0
+          git commit -m "data(liquidity): probe"
+          git -c push.negotiate=true push || (git pull --rebase --autostash && git -c push.negotiate=true push)

@@ -1,0 +1,435 @@
+#!/usr/bin/env python3
+"""Fetchers for the liquidity desk, each from the source of record.
+
+  Treasury Fiscal Data API   auctions (results and announced), Daily Treasury Statement (TGA, cash flows)
+  NY Fed Markets API         SOFR, EFFR, ON RRP, repo operations (standing repo facility), SOMA holdings
+  FRED (St. Louis Fed)       reserves (H.4.1), IORB, target range, TGA weekly (cross-check)
+  Federal Reserve Board      FOMC meeting calendar pages
+  Yahoo Finance chart API    ES, NQ, CL, GC, ZN, 6J daily bars (front-month futures; see swing_study for rolls)
+  SEC EDGAR                  via pipeline/sec_common.py (needs SEC_USER_AGENT)
+
+    python -m pipeline.liquidity.sources --probe      # one small request per source; prints what answered
+
+Every fetch returns plain rows (dicts) plus a provenance record; nothing here writes files.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import html
+import json
+import os
+import re
+import sys
+import time
+from pathlib import Path
+from typing import Any, Dict, Iterable, List, Optional, Tuple
+
+import requests
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "pipeline"))
+
+# EIA's CDN refused a bare user agent; a contact URL in it is what public data servers expect (napkin 7).
+UA = "dmic7995-energy-desk/1.0 (+https://github.com/dmic7995/energy-desk)"
+FD = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service"
+NYF = "https://markets.newyorkfed.org/api"
+FRED_API = "https://api.stlouisfed.org/fred/series/observations"
+FED = "https://www.federalreserve.gov/monetarypolicy"
+
+HISTORY_START = "2017-10-01"   # one quarter before Q1 2018, so trailing windows exist on the first test day
+
+
+class SourceError(RuntimeError):
+    pass
+
+
+def _clean(msg: str) -> str:
+    """Error text without query strings (a FRED key travels in the URL)."""
+    return re.sub(r"\?[^\s'\"]*", "?…", str(msg))
+
+
+def http_get(url: str, params: Optional[Dict[str, Any]] = None, *, accept: str = "application/json",
+             tries: int = 4, timeout: int = 45) -> requests.Response:
+    last: Optional[Exception] = None
+    for i in range(tries):
+        try:
+            r = requests.get(url, params=params, headers={"User-Agent": UA, "Accept": accept}, timeout=timeout)
+            if r.status_code in (429, 500, 502, 503, 504):
+                raise SourceError(f"HTTP {r.status_code}")
+            if r.status_code != 200:
+                raise SourceError(f"HTTP {r.status_code} from {url.split('?')[0]}: {r.text[:160]!r}")
+            return r
+        except (requests.RequestException, SourceError) as e:
+            last = e
+            if isinstance(e, SourceError) and "HTTP 4" in str(e) and "429" not in str(e):
+                break
+            time.sleep(2 * (i + 1))
+    raise SourceError(_clean(f"{url.split('?')[0]}: {last}"))
+
+
+def prov(source: str, url: str, rows: int, **extra) -> Dict[str, Any]:
+    return {"source": source, "url": url.split("?")[0], "rows": rows,
+            "retrieved_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), **extra}
+
+
+def num(v: Any) -> Optional[float]:
+    if v in (None, "", "null", "NaN", "."):
+        return None
+    try:
+        return float(str(v).replace(",", ""))
+    except ValueError:
+        return None
+
+
+# ---------------------------------------------------------------- Treasury Fiscal Data
+def fd_rows(endpoint: str, *, filters: Optional[List[str]] = None, sort: str = "record_date",
+            fields: Optional[List[str]] = None, page_size: int = 10000, max_pages: int = 80) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    url = f"{FD}/{endpoint.strip('/')}"
+    out: List[Dict[str, Any]] = []
+    page, total = 1, 1
+    while page <= min(total, max_pages):
+        params: Dict[str, Any] = {"page[size]": page_size, "page[number]": page, "sort": sort, "format": "json"}
+        if filters:
+            params["filter"] = ",".join(filters)
+        if fields:
+            params["fields"] = ",".join(fields)
+        js = http_get(url, params).json()
+        out.extend(js.get("data") or [])
+        total = int((js.get("meta") or {}).get("total-pages") or 1)
+        page += 1
+    if total > max_pages:
+        raise SourceError(f"{endpoint}: {total} pages, more than the limit {max_pages}")
+    return out, prov("U.S. Treasury Fiscal Data API", url, len(out), filters=filters or [])
+
+
+AUCTION_FIELDS = ["record_date", "cusip", "security_type", "security_term", "reopening", "announcemt_date",
+                  "auction_date", "issue_date", "maturity_date", "offering_amt", "total_accepted", "soma_accepted",
+                  "soma_holdings", "est_pub_held_mat_by_type_amt", "high_yield", "high_discnt_rate", "bid_to_cover_ratio",
+                  "cash_management_bill_cmb", "floating_rate", "inflation_index_security"]
+
+
+def auctions(since: str = HISTORY_START) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """Auction announcements and results (one row per auction; results fields are empty until it is held)."""
+    rows, p = fd_rows("v1/accounting/od/auctions_query", filters=[f"issue_date:gte:{since}"], sort="issue_date")
+    return [norm_auction(r) for r in rows], p
+
+
+def upcoming_auctions() -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    rows, p = fd_rows("v1/accounting/od/upcoming_auctions", sort="auction_date")
+    return [norm_auction(r) for r in rows], p
+
+
+def norm_auction(r: Dict[str, Any]) -> Dict[str, Any]:
+    g = lambda k: r.get(k)  # noqa: E731
+    return {
+        "cusip": g("cusip"), "type": g("security_type"), "term": g("security_term"),
+        "reopening": str(g("reopening") or "").lower() in ("yes", "y", "true"),
+        "cmb": str(g("cash_management_bill_cmb") or "").lower() in ("yes", "y", "true"),
+        "frn": str(g("floating_rate") or "").lower() in ("yes", "y", "true"),
+        "tips": str(g("inflation_index_security") or "").lower() in ("yes", "y", "true"),
+        "announced": g("announcemt_date"), "auction_date": g("auction_date"), "issue_date": g("issue_date"),
+        "maturity_date": g("maturity_date"), "offering": num(g("offering_amt")), "accepted": num(g("total_accepted")),
+        "soma_accepted": num(g("soma_accepted")), "public_maturing_by_type": num(g("est_pub_held_mat_by_type_amt")),
+        "high_rate": num(g("high_yield")) if num(g("high_yield")) is not None else num(g("high_discnt_rate")),
+        "bid_to_cover": num(g("bid_to_cover_ratio")),
+    }
+
+
+def dts_tga(since: str = HISTORY_START) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """TGA closing balance by day ($ millions). The DTS changed its layout on 2021-10-01: before it, the
+    closing balance is the 'Federal Reserve Account' row's close_today_bal; after it, the 'Treasury General
+    Account (TGA) Closing Balance' row carries the figure in open_today_bal."""
+    rows, p = fd_rows("v1/accounting/dts/operating_cash_balance", filters=[f"record_date:gte:{since}"])
+    out: Dict[str, float] = {}
+    for r in rows:
+        acct = str(r.get("account_type") or "")
+        if "Closing Balance" in acct and "Treasury General Account" in acct:
+            v = num(r.get("open_today_bal")) if num(r.get("open_today_bal")) is not None else num(r.get("close_today_bal"))
+        elif acct.strip() == "Federal Reserve Account":
+            v = num(r.get("close_today_bal"))
+        else:
+            continue
+        if v is not None:
+            out[r["record_date"]] = v
+    res = [{"date": d, "tga_mn": out[d]} for d in sorted(out)]
+    p["rows"] = len(res)
+    return res, p
+
+
+FLOW_PATTERNS = {
+    "debt_issues": re.compile(r"^Public Debt Cash Issues", re.I),
+    "debt_redemptions": re.compile(r"^Public Debt Cash Redemp", re.I),
+    "tax_corporate": re.compile(r"Taxes\s*-\s*Corporate Income", re.I),
+    "tax_withheld": re.compile(r"Taxes\s*-\s*Withheld Individual", re.I),
+    "tax_nonwithheld": re.compile(r"Taxes\s*-\s*Non\s*Withheld", re.I),
+}
+
+
+def dts_flows(since: str = HISTORY_START) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """Daily cash flows through the TGA that move reserves: public debt issues and redemptions (DTS
+    Table IIIB totals) and tax receipts. $ millions, one row per day."""
+    rows, p = fd_rows("v1/accounting/dts/deposits_withdrawals_operating_cash", filters=[f"record_date:gte:{since}"])
+    days: Dict[str, Dict[str, float]] = {}
+    for r in rows:
+        cat = str(r.get("transaction_catg") or "")
+        for key, pat in FLOW_PATTERNS.items():
+            if pat.search(cat):
+                v = num(r.get("transaction_today_amt"))
+                if v is not None:
+                    d = days.setdefault(r["record_date"], {})
+                    d[key] = d.get(key, 0.0) + v
+    res = [{"date": d, **days[d]} for d in sorted(days)]
+    p["rows"] = len(res)
+    return res, p
+
+
+# ---------------------------------------------------------------- NY Fed
+def nyfed(path: str, params: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    return http_get(f"{NYF}/{path.lstrip('/')}", params).json()
+
+
+def _chunks(start: str, end: str, days: int = 360) -> Iterable[Tuple[str, str]]:
+    a, b = dt.date.fromisoformat(start), dt.date.fromisoformat(end)
+    while a <= b:
+        c = min(b, a + dt.timedelta(days=days))
+        yield a.isoformat(), c.isoformat()
+        a = c + dt.timedelta(days=1)
+
+
+def nyfed_rate(kind: str, start: str, end: str) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """kind: sofr (secured) or effr (unsecured). percentRate plus the 1st/99th percentiles and volume."""
+    group = "secured" if kind == "sofr" else "unsecured"
+    out: Dict[str, Dict[str, Any]] = {}
+    for a, b in _chunks(start, end):
+        js = nyfed(f"rates/{group}/{kind}/search.json", {"startDate": a, "endDate": b})
+        for r in js.get("refRates") or []:
+            out[r["effectiveDate"]] = {"date": r["effectiveDate"], "rate": num(r.get("percentRate")),
+                                       "p1": num(r.get("percentPercentile1")), "p99": num(r.get("percentPercentile99")),
+                                       "volume_bn": num(r.get("volumeInBillions")),
+                                       "target_low": num(r.get("targetRateFrom")), "target_high": num(r.get("targetRateTo"))}
+    res = [out[d] for d in sorted(out)]
+    return res, prov("Federal Reserve Bank of New York, Markets Data API", f"{NYF}/rates/{group}/{kind}/search.json", len(res))
+
+
+def nyfed_repo_ops(kind: str, start: str, end: str) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """kind: reverserepo (ON RRP) or repo (standing repo facility and other repo operations).
+    One row per operation date: accepted totals in $ billions."""
+    out: Dict[str, Dict[str, Any]] = {}
+    path = f"rp/{kind}/propositions/search.json" if kind == "reverserepo" else "rp/repo/all/results/search.json"
+    for a, b in _chunks(start, end, 120):
+        js = nyfed(path, {"startDate": a, "endDate": b})
+        for op in ((js.get("repo") or {}).get("operations") or []):
+            d = op.get("operationDate")
+            if not d:
+                continue
+            amt = num(op.get("totalAmtAccepted"))
+            row = out.setdefault(d, {"date": d, "accepted_bn": 0.0, "operations": 0, "counterparties": 0})
+            row["accepted_bn"] += (amt or 0.0) / 1e9
+            row["operations"] += 1
+            row["counterparties"] += int(num(op.get("acceptedCpty") or op.get("participatingCpty")) or 0)
+    res = [out[d] for d in sorted(out)]
+    return res, prov("Federal Reserve Bank of New York, Markets Data API", f"{NYF}/{path}", len(res))
+
+
+def nyfed_soma_bills_notes() -> Tuple[Dict[str, float], Dict[str, Any]]:
+    """SOMA Treasury holdings by CUSIP (par, $) as of the latest weekly date."""
+    asof = nyfed("soma/asofdates/latest.json")
+    d = ((asof.get("soma") or {}).get("asOfDates") or [None])[0] or (asof.get("soma") or {}).get("asOfDate")
+    if not d:
+        raise SourceError("SOMA as-of date missing")
+    js = nyfed(f"soma/tsy/get/asof/{d}.json")
+    hold = {}
+    for h in ((js.get("soma") or {}).get("holdings") or []):
+        par = num(h.get("parValue"))
+        if h.get("cusip") and par is not None:
+            hold[h["cusip"]] = par
+    return hold, prov("Federal Reserve Bank of New York, SOMA holdings", f"{NYF}/soma/tsy/get/asof/{d}.json", len(hold), as_of=d)
+
+
+# ---------------------------------------------------------------- FRED
+FRED_SERIES = {
+    "WRESBAL": "Reserve balances with Federal Reserve Banks, Wednesday level ($ millions, H.4.1)",
+    "WTREGEN": "Treasury General Account, Wednesday level ($ millions, H.4.1)",
+    "RRPONTSYD": "Overnight reverse repurchase agreements, Treasury securities sold by the Fed ($ billions, daily)",
+    "IORB": "Interest rate on reserve balances (%)",
+    "DFEDTARU": "Federal funds target range, upper limit (%)",
+    "DFEDTARL": "Federal funds target range, lower limit (%)",
+    "RPONTSYD": "Overnight repurchase agreements, Treasury securities purchased by the Fed ($ billions, daily)",
+    "WALCL": "Total assets of the Federal Reserve, Wednesday level ($ millions)",
+}
+
+
+def fred(series: str, start: str = HISTORY_START) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    key = (os.environ.get("FRED_API_KEY") or os.environ.get("FRED_USER_AGENT") or "").strip()
+    if not key:
+        raise SourceError("FRED key missing (FRED_API_KEY or FRED_USER_AGENT)")
+    js = http_get(FRED_API, {"series_id": series, "api_key": key, "file_type": "json", "observation_start": start}).json()
+    res = [{"date": o["date"], "value": num(o.get("value"))} for o in js.get("observations") or [] if num(o.get("value")) is not None]
+    return res, prov("FRED, Federal Reserve Bank of St. Louis", f"{FRED_API}?series_id={series}", len(res),
+                     series=series, title=FRED_SERIES.get(series, series))
+
+
+# ---------------------------------------------------------------- FOMC calendar
+MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
+                                       "september", "october", "november", "december"], 1)}
+
+
+def parse_fomc_page(text: str, year_hint: Optional[int] = None) -> List[Dict[str, Any]]:
+    """Meetings from a Fed calendar page: the decision is announced on the last day of each meeting.
+    Handles 'January 27-28', 'Apr/May 30-1', and notation-vote or unscheduled entries (kept, flagged)."""
+    t = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    t = re.sub(r"\s+", " ", t)
+    out: List[Dict[str, Any]] = []
+    # the calendars page has one panel per year: "2026 FOMC Meetings ... January 27-28 ..."
+    panels = re.split(r"(\d{4}) FOMC Meetings", t)
+    blocks: List[Tuple[int, str]] = []
+    if len(panels) > 1:
+        for i in range(1, len(panels) - 1, 2):
+            blocks.append((int(panels[i]), panels[i + 1]))
+    elif year_hint:
+        blocks.append((year_hint, t))
+    pat = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December|"
+                     r"Jan/Feb|Feb/Mar|Mar/Apr|Apr/May|May/Jun|Jun/Jul|Jul/Aug|Aug/Sep|Sep/Oct|Oct/Nov|Nov/Dec)\s+"
+                     r"(\d{1,2})(?:\s*-\s*(\d{1,2}))?(\*)?\s*(\(notation vote\)|\(unscheduled\))?", re.I)
+    for year, body in blocks:
+        for m in pat.finditer(body):
+            mon, d1, d2, star, note = m.group(1), int(m.group(2)), m.group(3), m.group(4), (m.group(5) or "").lower()
+            last_mon = mon.split("/")[-1].lower()
+            mnum = MONTHS.get(last_mon) or next(v for k, v in MONTHS.items() if k.startswith(last_mon[:3]))
+            day = int(d2) if d2 else d1
+            try:
+                date = dt.date(year, mnum, day)
+            except ValueError:
+                continue
+            out.append({"date": date.isoformat(), "sep": bool(star),
+                        "kind": "notation vote" if "notation" in note else "unscheduled" if "unscheduled" in note else "scheduled"})
+    seen, res = set(), []
+    for r in sorted(out, key=lambda r: r["date"]):
+        if r["date"] not in seen:
+            seen.add(r["date"])
+            res.append(r)
+    return res
+
+
+def fomc_calendar(first_year: int = 2018) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    meets: Dict[str, Dict[str, Any]] = {}
+    urls = []
+    cur = http_get(f"{FED}/fomccalendars.htm", accept="text/html").text
+    urls.append(f"{FED}/fomccalendars.htm")
+    for r in parse_fomc_page(cur):
+        meets[r["date"]] = r
+    years_on_page = {int(r["date"][:4]) for r in meets.values()}
+    for y in range(first_year, (min(years_on_page) if years_on_page else dt.date.today().year)):
+        u = f"{FED}/fomchistorical{y}.htm"
+        try:
+            txt = http_get(u, accept="text/html").text
+        except SourceError:
+            continue
+        urls.append(u)
+        for r in parse_fomc_page(txt, year_hint=y):
+            if r["date"][:4] == str(y):
+                meets.setdefault(r["date"], r)
+    res = [meets[d] for d in sorted(meets) if int(d[:4]) >= first_year]
+    return res, prov("Board of Governors of the Federal Reserve System, FOMC calendars", urls[0], len(res), pages=urls)
+
+
+# ---------------------------------------------------------------- futures bars
+CONTRACTS = {  # desk code: (Yahoo symbol, name, unit)
+    "ES": ("ES=F", "E-mini S&P 500", "index points"),
+    "NQ": ("NQ=F", "E-mini Nasdaq-100", "index points"),
+    "CL": ("CL=F", "WTI crude oil", "USD/bbl"),
+    "GC": ("GC=F", "Gold", "USD/oz"),
+    "ZN": ("ZN=F", "10-year Treasury note", "points (32nds as decimals)"),
+    "6J": ("6J=F", "Japanese yen", "USD per JPY"),
+}
+
+
+def futures_bars(code: str, rng: str = "10y") -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    import mercatus  # noqa: E402  (pipeline/ is on sys.path)
+    sym = CONTRACTS[code][0]
+    rows = mercatus.fetch_yahoo(sym, rng=rng)
+    res = []
+    for d in sorted(rows):
+        r = rows[d]
+        g = (lambda k: r[k]) if isinstance(r, dict) else (lambda k: r[mercatus.FIELDS.index(k)])
+        if int(g("final")) != 1 or int(g("q")) != 0:   # partial session or a flat placeholder row
+            continue
+        res.append({"date": d, "open": float(g("open")), "high": float(g("high")), "low": float(g("low")),
+                    "close": float(g("close")), "volume": float(g("volume") or 0)})
+    return res, prov(f"Yahoo Finance chart API ({sym}, front-month continuous)", f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}", len(res))
+
+
+# ---------------------------------------------------------------- probe
+def probe() -> int:
+    today = dt.date.today()
+    wk = (today - dt.timedelta(days=10)).isoformat()
+    checks = {
+        "fd.auctions_query": lambda: fd_rows("v1/accounting/od/auctions_query", sort="-issue_date", page_size=3, max_pages=1),
+        "fd.upcoming_auctions": lambda: fd_rows("v1/accounting/od/upcoming_auctions", page_size=50, max_pages=1),
+        "fd.dts.operating_cash_balance": lambda: fd_rows("v1/accounting/dts/operating_cash_balance", sort="-record_date", page_size=6, max_pages=1),
+        "fd.dts.operating_cash_balance.2018": lambda: fd_rows("v1/accounting/dts/operating_cash_balance", filters=["record_date:eq:2018-01-02"], page_size=10, max_pages=1),
+        "fd.dts.deposits_withdrawals": lambda: fd_rows("v1/accounting/dts/deposits_withdrawals_operating_cash", filters=[f"record_date:gte:{wk}"], page_size=400, max_pages=1),
+        "fd.dts.deposits_withdrawals.2018": lambda: fd_rows("v1/accounting/dts/deposits_withdrawals_operating_cash", filters=["record_date:eq:2018-01-16"], page_size=400, max_pages=1),
+        "nyfed.sofr": lambda: nyfed("rates/secured/sofr/search.json", {"startDate": wk, "endDate": today.isoformat()}),
+        "nyfed.effr": lambda: nyfed("rates/unsecured/effr/search.json", {"startDate": wk, "endDate": today.isoformat()}),
+        "nyfed.rrp": lambda: nyfed("rp/reverserepo/propositions/search.json", {"startDate": wk, "endDate": today.isoformat()}),
+        "nyfed.repo.results": lambda: nyfed("rp/repo/all/results/search.json", {"startDate": wk, "endDate": today.isoformat()}),
+        "nyfed.repo.last2w": lambda: nyfed("rp/repo/all/results/lastTwoWeeks.json"),
+        "nyfed.all.last2w": lambda: nyfed("rp/all/all/results/lastTwoWeeks.json"),
+        "nyfed.soma.asof": lambda: nyfed("soma/asofdates/latest.json"),
+        "nyfed.tsy.ops": lambda: nyfed("tsy/all/results/details/lastTwoWeeks.json"),
+        "fred.WRESBAL": lambda: fred("WRESBAL", (today - dt.timedelta(days=30)).isoformat()),
+        "fred.IORB": lambda: fred("IORB", (today - dt.timedelta(days=30)).isoformat()),
+        "fred.DFEDTARU": lambda: fred("DFEDTARU", (today - dt.timedelta(days=30)).isoformat()),
+        "fed.fomc": lambda: fomc_calendar(2018),
+        "yahoo.ZN": lambda: futures_bars("ZN", "5d"),
+        "yahoo.6J": lambda: futures_bars("6J", "5d"),
+    }
+    report: Dict[str, Any] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "checks": {}}
+    for name, fn in checks.items():
+        try:
+            res = fn()
+            if isinstance(res, tuple):
+                data, p = res
+            else:
+                data, p = res, {}
+            if isinstance(data, list):
+                sample = data[:3] if name.startswith(("fd.dts.deposits",)) is False else [r for r in data if "Tax" in str(r.get("transaction_catg")) or "Public Debt" in str(r.get("transaction_catg"))][:12]
+                info = {"ok": True, "rows": len(data), "keys": sorted(data[0].keys()) if data and isinstance(data[0], dict) else [], "sample": sample}
+            else:
+                info = {"ok": True, "top_keys": sorted(data.keys()), "sample": json.dumps(data)[:1500]}
+            if name == "fd.dts.deposits_withdrawals" and isinstance(data, list):
+                info["categories"] = sorted({str(r.get("transaction_type")) + " | " + str(r.get("transaction_catg")) for r in data})[:200]
+            if name == "fed.fomc":
+                info["sample"] = data
+        except Exception as e:  # noqa: BLE001
+            info = {"ok": False, "error": _clean(str(e))[:300]}
+        report["checks"][name] = info
+        print(f"{'ok ' if info['ok'] else 'ERR'} {name}: {info.get('rows', info.get('top_keys', info.get('error')))}")
+    out = ROOT / "data" / "liquidity" / "probe.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, indent=1, default=str), encoding="utf-8")
+    try:
+        # SEC last: needs SEC_USER_AGENT
+        import sec_common
+        sub = sec_common.submissions("0000320193")
+        report["checks"]["sec.submissions.AAPL"] = {"ok": bool(sub), "keys": sorted(sub.keys())[:30] if isinstance(sub, dict) else str(type(sub))}
+        facts = sec_common.get("https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json", as_json=True, ttl_hours=24)
+        dei = ((facts or {}).get("facts") or {}).get("dei", {}).get("EntityCommonStockSharesOutstanding", {})
+        buy = ((facts or {}).get("facts") or {}).get("us-gaap", {}).get("PaymentsForRepurchaseOfCommonStock", {})
+        report["checks"]["sec.companyfacts.AAPL"] = {"ok": bool(facts), "dei_shares_last": (dei.get("units", {}).get("shares") or [])[-3:],
+                                                     "buyback_last": (buy.get("units", {}).get("USD") or [])[-3:]}
+    except Exception as e:  # noqa: BLE001
+        report["checks"]["sec"] = {"ok": False, "error": _clean(str(e))[:300]}
+    out.write_text(json.dumps(report, indent=1, default=str), encoding="utf-8")
+    bad = [k for k, v in report["checks"].items() if not v.get("ok")]
+    print("probe written to", out.relative_to(ROOT), "| failed:", ", ".join(bad) or "none")
+    return 0
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--probe", action="store_true")
+    a = ap.parse_args()
+    sys.exit(probe() if a.probe else 0)
