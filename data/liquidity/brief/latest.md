@@ -1,4 +1,4 @@
-# Liquidity brief — Thu Dec 31, 2026, 9:56 AM CT
+# Liquidity brief — Thu Dec 31, 2026, 10:12 AM CT
 
 Data as of 2026-12-30 (SOFR), calendar from 2026-12-31. Research, not a recommendation. Labels: known / announced / est.
 
@@ -20,17 +20,19 @@ Data as of 2026-12-30 (SOFR), calendar from 2026-12-31. Research, not a recommen
 | Mon 01-04 | — | n/a |  |  |  |  |
 | Tue 01-05 | Treasury settlement (4-Week bill, 8-Week bill, 17-Week bill) | -$3.8 bn | announced | -0.13% |  |  |
 | Wed 01-06 | — | n/a |  |  |  |  |
-| Thu 01-07 | Treasury settlement (26-Week bill (estimated), 13-Week bill (estimated), 6-Week b) | +$9.9 bn | est. | +0.33% | 6% |  |
+| Thu 01-07 | Treasury settlement (6-Week bill, 13-Week bill, 26-Week bill) | +$20.9 bn | announced | +0.70% | 3% |  |
 | Fri 01-08 | — | n/a |  |  |  |  |
 | Mon 01-11 | — | n/a |  |  |  |  |
 | Tue 01-12 | Treasury settlement (4-Week bill (estimated), 8-Week bill (estimated), 17-Week bi) | -$0.9 bn | est. | -0.03% |  |  |
 | Wed 01-13 | — | n/a |  |  |  |  |
-| Thu 01-14 | Treasury settlement (26-Week bill (estimated), 13-Week bill (estimated), 6-Week b) | +$8.8 bn | est. | +0.29% | 7% |  |
+| Thu 01-14 | Treasury settlement (26-Week bill (estimated), 13-Week bill (estimated), 6-Week b) | +$19.8 bn | est. | +0.66% | 3% |  |
 
 Large-settlement classes use the last 252 business days: drains above +57.0 bn, paydowns below -19.4 bn.
 
 ## Buyback windows (top 50, estimated)
-- Buyback windows not built yet (data/liquidity/buybacks.json).
+- 34 of 45 companies, 76% of their market cap, are in an estimated blackout today.
+- Estimated releases in the next 10 sessions: TSLA 01-04, ABBV 01-07.
+- Rule: blackout from 14 days before the quarter-end through the first business day after the earnings 8-K; open from the second business day after it. 10b5-1 plans keep buying through blackouts.
 
 ## Contracts
 - **ES** (E-mini S&P 500) 7,391.50 on 2026-12-30; typical daily range 114.88 (1.55%).
@@ -38,8 +40,7 @@ Large-settlement classes use the last 252 business days: drains above +57.0 bn, 
 - **NQ** (E-mini Nasdaq-100) 27,819.25 on 2026-12-30; typical daily range 694.12 (2.52%).
   - No replicated range effect falls in the next 10 sessions.
 - **CL** (WTI crude oil) 76.36 on 2026-12-30; typical daily range 3.29 (3.69%).
-  - 12-31: large net settlement (drain): ranges over the event session and the next two ran +15% against matched days (2018-23, n=46; 2024-26 +15%, n=36), about 0.51 USD/bbl at the current typical daily range; replicated.
-  - 12-31: scheduled drains (pooled): ranges over the event session and the next two ran +12% against matched days (2018-23, n=73; 2024-26 +17%, n=43), about 0.39 USD/bbl at the current typical daily range; replicated.
+  - No replicated range effect falls in the next 10 sessions.
 - **GC** (Gold) 3,533.6 on 2026-12-30; typical daily range 83.4 (2.13%).
   - No replicated range effect falls in the next 10 sessions.
 - **ZN** (10-year Treasury note) 105.8125 on 2026-12-30; typical daily range 0.4688 (0.45%).

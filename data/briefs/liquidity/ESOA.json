@@ -1,6 +1,6 @@
 {
  "ticker": "ESOA",
- "generated_at": "2026-12-31T09:55-06:00",
+ "generated_at": "2026-12-31T10:12-06:00",
  "regime": [
   "Funding pressure, at the ceiling: SOFR 4.20% is +5 bp to IORB 4.15%; standing repo rate 4.25%.",
   "ON RRP buffer drained at $0.6 bn: drains now fall on reserves.",
@@ -12,8 +12,96 @@
   "data/liquidity/regime.json",
   "data/liquidity/calendar.json"
  ],
+ "company": {
+  "name": "Energy Services of America CORP",
+  "rank": null,
+  "market_cap_bn": 0.2,
+  "buyback_yield_pct": 0.42,
+  "status_today": "blackout (estimated)",
+  "fiscal_year_end": "0930",
+  "note": null
+ },
+ "next_window": {
+  "period_end": "2026-12-31",
+  "period_label": "estimated",
+  "fiscal_year_end_quarter": false,
+  "release": "2027-02-10",
+  "release_label": "estimated",
+  "release_rule": "quarter-end plus 41 days (median of its last four interim lags)",
+  "blackout_start": "2026-12-17",
+  "blackout_end": "2027-02-11",
+  "label": "estimated"
+ },
+ "current_window": {
+  "period_end": "2026-12-31",
+  "period_label": "estimated",
+  "fiscal_year_end_quarter": false,
+  "release": "2027-02-10",
+  "release_label": "estimated",
+  "release_rule": "quarter-end plus 41 days (median of its last four interim lags)",
+  "blackout_start": "2026-12-17",
+  "blackout_end": "2027-02-11",
+  "label": "estimated"
+ },
+ "buybacks": {
+  "tag": "PaymentsForRepurchaseOfCommonStock",
+  "ttm_usd_bn": 0.0,
+  "ttm_through": "2026-09-30",
+  "quarters": [
+   {
+    "end": "2019-12-31",
+    "usd_bn": 0.0
+   },
+   {
+    "end": "2020-03-31",
+    "usd_bn": 0.0
+   },
+   {
+    "end": "2020-06-30",
+    "usd_bn": 0.0
+   },
+   {
+    "end": "2020-09-30",
+    "usd_bn": 0.0
+   },
+   {
+    "end": "2023-06-30",
+    "usd_bn": 0.0
+   },
+   {
+    "end": "2023-09-30",
+    "usd_bn": 0.0
+   },
+   {
+    "end": "2024-09-30",
+    "usd_bn": 0.0
+   },
+   {
+    "end": "2025-09-30",
+    "usd_bn": 0.0
+   },
+   {
+    "end": "2025-12-31",
+    "usd_bn": 0.001
+   },
+   {
+    "end": "2026-03-31",
+    "usd_bn": 0.0
+   },
+   {
+    "end": "2026-06-30",
+    "usd_bn": 0.0
+   },
+   {
+    "end": "2026-09-30",
+    "usd_bn": 0.0
+   }
+  ]
+ },
  "text": [
-  "No SEC quarterly filings under this ticker (foreign or TSX listing): no buyback window estimate."
+  "Buyback window today: blackout (estimated).",
+  "Next estimated release 2027-02-10 (quarter-end plus 41 days (median of its last four interim lags)); estimated blackout 2026-12-17 to 2027-02-11.",
+  "Repurchases over the four quarters to 2026-09-30: 0.00 bn, 0.42% of market cap."
  ],
  "next_sessions": [
   {
@@ -47,8 +135,8 @@
   },
   {
    "date": "2027-01-07",
-   "net_bn": 9.9,
-   "label": "estimated",
+   "net_bn": 20.9,
+   "label": "announced",
    "events": [
     "Treasury settlement"
    ]
@@ -81,7 +169,7 @@
   },
   {
    "date": "2027-01-14",
-   "net_bn": 8.8,
+   "net_bn": 19.8,
    "label": "estimated",
    "events": [
     "Treasury settlement"
@@ -89,6 +177,34 @@
   }
  ],
  "figures": [
+  {
+   "label": "market cap",
+   "value": 0.2,
+   "unit": "$ bn",
+   "source": "data/liquidity/buybacks.json (close x cover shares)",
+   "confidence": "known"
+  },
+  {
+   "label": "buybacks ttm",
+   "value": 0.0,
+   "unit": "$ bn",
+   "source": "data/liquidity/buybacks.json (SEC XBRL PaymentsForRepurchaseOfCommonStock)",
+   "confidence": "known"
+  },
+  {
+   "label": "buyback yield",
+   "value": 0.42,
+   "unit": "%",
+   "source": "data/liquidity/buybacks.json",
+   "confidence": "known"
+  },
+  {
+   "label": "next release",
+   "value": "2027-02-10",
+   "unit": "date",
+   "source": "data/liquidity/buybacks.json",
+   "confidence": "estimated"
+  },
   {
    "label": "net 2026-12-31",
    "value": 61.7,
@@ -105,10 +221,10 @@
   },
   {
    "label": "net 2027-01-07",
-   "value": 9.9,
+   "value": 20.9,
    "unit": "$ bn",
    "source": "data/liquidity/calendar.json",
-   "confidence": "estimated"
+   "confidence": "announced"
   },
   {
    "label": "net 2027-01-12",
@@ -119,7 +235,7 @@
   },
   {
    "label": "net 2027-01-14",
-   "value": 8.8,
+   "value": 19.8,
    "unit": "$ bn",
    "source": "data/liquidity/calendar.json",
    "confidence": "estimated"

@@ -1,6 +1,6 @@
 {
  "ticker": "TGS",
- "generated_at": "2026-12-31T09:55-06:00",
+ "generated_at": "2026-12-31T10:12-06:00",
  "regime": [
   "Funding pressure, at the ceiling: SOFR 4.20% is +5 bp to IORB 4.15%; standing repo rate 4.25%.",
   "ON RRP buffer drained at $0.6 bn: drains now fall on reserves.",
@@ -12,8 +12,25 @@
   "data/liquidity/regime.json",
   "data/liquidity/calendar.json"
  ],
+ "company": {
+  "name": "GAS TRANSPORTER OF THE SOUTH INC",
+  "rank": null,
+  "market_cap_bn": 18.0,
+  "buyback_yield_pct": null,
+  "status_today": "no estimate",
+  "fiscal_year_end": "1231",
+  "note": "files 20-F/40-F (no 10-Q): no window estimate"
+ },
+ "next_window": null,
+ "current_window": null,
+ "buybacks": {
+  "tag": null,
+  "ttm_usd_bn": null,
+  "ttm_through": null,
+  "quarters": []
+ },
  "text": [
-  "No SEC quarterly filings under this ticker (foreign or TSX listing): no buyback window estimate."
+  "Buyback window today: no estimate."
  ],
  "next_sessions": [
   {
@@ -47,8 +64,8 @@
   },
   {
    "date": "2027-01-07",
-   "net_bn": 9.9,
-   "label": "estimated",
+   "net_bn": 20.9,
+   "label": "announced",
    "events": [
     "Treasury settlement"
    ]
@@ -81,7 +98,7 @@
   },
   {
    "date": "2027-01-14",
-   "net_bn": 8.8,
+   "net_bn": 19.8,
    "label": "estimated",
    "events": [
     "Treasury settlement"
@@ -89,6 +106,13 @@
   }
  ],
  "figures": [
+  {
+   "label": "market cap",
+   "value": 18.0,
+   "unit": "$ bn",
+   "source": "data/liquidity/buybacks.json (close x cover shares)",
+   "confidence": "known"
+  },
   {
    "label": "net 2026-12-31",
    "value": 61.7,
@@ -105,10 +129,10 @@
   },
   {
    "label": "net 2027-01-07",
-   "value": 9.9,
+   "value": 20.9,
    "unit": "$ bn",
    "source": "data/liquidity/calendar.json",
-   "confidence": "estimated"
+   "confidence": "announced"
   },
   {
    "label": "net 2027-01-12",
@@ -119,7 +143,7 @@
   },
   {
    "label": "net 2027-01-14",
-   "value": 8.8,
+   "value": 19.8,
    "unit": "$ bn",
    "source": "data/liquidity/calendar.json",
    "confidence": "estimated"
