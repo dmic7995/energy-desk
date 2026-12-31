@@ -82,7 +82,11 @@ def match_releases(periods: List[Dict[str, Any]], releases: List[str]) -> List[D
     out = []
     for p in periods:
         pe = dt.date.fromisoformat(p["period_end"])
-        rel = next((r for r in releases if pe < dt.date.fromisoformat(r) <= pe + dt.timedelta(days=75)), None)
+        # the results release is the last Item 2.02 8-K between the quarter-end and the 10-Q/10-K itself:
+        # earlier 2.02s in the window are deliveries, pre-announcements or charges (TSLA, ABBV)
+        filed = dt.date.fromisoformat(p["filed"]) if p.get("filed") else pe + dt.timedelta(days=75)
+        inside = [r for r in releases if pe < dt.date.fromisoformat(r) <= min(filed, pe + dt.timedelta(days=75))]
+        rel = inside[-1] if inside else next((r for r in releases if pe < dt.date.fromisoformat(r) <= pe + dt.timedelta(days=75)), None)
         how = "Item 2.02 8-K"
         if rel is None and p.get("filed"):
             rel, how = p["filed"], f"{p['form']} filing date (no Item 2.02 8-K)"
@@ -94,14 +98,45 @@ def _is_month_end(d: dt.date) -> bool:
     return (d + dt.timedelta(days=1)).month != d.month
 
 
-def next_period_end(last: dt.date, history: List[dt.date]) -> dt.date:
+def _last_weekday_of_month(y: int, m: int, wd: int) -> dt.date:
+    d = dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)
+    return d - dt.timedelta(days=(d.weekday() - wd) % 7)
+
+
+def _nearest_weekday_to_month_end(y: int, m: int, wd: int) -> dt.date:
+    end = dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)
+    back = end - dt.timedelta(days=(end.weekday() - wd) % 7)
+    fwd = back + dt.timedelta(days=7)
+    return back if (end - back) <= (fwd - end) else fwd
+
+
+def next_period_end(last: dt.date, history: List[dt.date], fy_ends: Optional[List[dt.date]] = None) -> dt.date:
+    """Month-end filers: three months on. 52/53-week filers: 13 weeks on, except that the fiscal-year quarter
+    ends where the company's own year ends - the last given weekday of its month, or that weekday nearest the
+    month-end - so it runs 13 or 14 weeks (NVDA: last Sunday of January; DIS: Saturday nearest Sept 30)."""
     if _is_month_end(last):
         y, m = last.year + (last.month > 9), (last.month + 2) % 12 + 1
         return dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)
-    # 52/53-week year: four quarters ago plus 52 weeks keeps the company's own weekday pattern
-    if len(history) >= 4 and 350 <= (last - history[-4]).days + 91 <= 380:
-        return history[-4] + dt.timedelta(weeks=52)
-    return last + dt.timedelta(weeks=13)
+    nxt = last + dt.timedelta(weeks=13)
+    fy = [f for f in (fy_ends or []) if not _is_month_end(f)]
+    if fy:
+        f = fy[-1]
+        target_month = f.month
+        cand_months = {(nxt + dt.timedelta(days=k)).month for k in (-10, 0, 10)}
+        if target_month in cand_months:
+            wd = f.weekday()
+            if all(_last_weekday_of_month(x.year, x.month, wd) == x for x in fy):
+                y = nxt.year if nxt.month >= target_month - 1 or target_month == 12 else nxt.year
+                c = _last_weekday_of_month(y if abs((dt.date(y, target_month, 15) - nxt).days) < 60 else y + 1, target_month, wd)
+                if abs((c - nxt).days) <= 10:
+                    return c
+            if all(_nearest_weekday_to_month_end(x.year, x.month, wd) == x or
+                   _nearest_weekday_to_month_end(x.year, (x.month - 2) % 12 + 1, wd) == x for x in fy):
+                for y in (nxt.year - 1, nxt.year, nxt.year + 1):
+                    c = _nearest_weekday_to_month_end(y, target_month, wd)
+                    if abs((c - nxt).days) <= 10:
+                        return c
+    return nxt
 
 
 def blackout_for(pe: dt.date, release: dt.date) -> Tuple[dt.date, dt.date]:
@@ -128,11 +163,12 @@ def company_windows(sub: Dict[str, Any], today: dt.date) -> Dict[str, Any]:
     lags_q = [p["lag_days"] for p in q if p["form"] == "10-Q" and p["lag_days"] is not None]
     nxt: Optional[Dict[str, Any]] = None
     # the next quarter not yet reported (a 10-Q or 10-K exists only once it has been)
-    target = next_period_end(last, hist)
+    fy_ends = [dt.date.fromisoformat(p["period_end"]) for p in q if p["form"] == "10-K"]
+    target = next_period_end(last, hist, fy_ends)
     is_fy = any(p["form"] == "10-K" and abs((dt.date.fromisoformat(p["period_end"]) - (target - dt.timedelta(weeks=52))).days) <= 8
                 for p in q) or (target.month, target.day) == tuple(int(x) for x in ((sub.get("fiscalYearEnd") or "0000")[:2], (sub.get("fiscalYearEnd") or "0000")[2:]))
     while target < today - dt.timedelta(days=100):
-        target = next_period_end(target, hist + [target])
+        target = next_period_end(target, hist + [target], fy_ends)
     lag = (lags_fy[-1] if (is_fy and lags_fy) else statistics.median(lags_q[-4:]) if lags_q else statistics.median(lags_fy) if lags_fy else None)
     if lag is not None:
         rel = lc.next_bday(target + dt.timedelta(days=int(lag)))
@@ -279,9 +315,13 @@ def buyback_history(cik: str, today: Optional[dt.date] = None) -> Dict[str, Any]
     stopped reporting the line, or a one-off such as SPAC redemptions) is not used for the yield."""
     sec = _sec()
     today = today or dt.date.today()
+    found = []
     for tag in BUYBACK_TAGS:
         js = sec.get(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{cik}/us-gaap/{tag}.json", as_json=True, ttl_hours=24 * 3)
         facts = ((js or {}).get("units") or {}).get("USD") or []
+        if facts:
+            found.append((max(f.get("end") or "" for f in facts), tag, facts))
+    for _, tag, facts in sorted(found, reverse=True)[:1]:   # the tag the company reports now (MS moved tags after 2013)
         if facts:
             qs = [q for q in derive_quarters(facts) if q["end"] >= HISTORY_FROM]
             ttm, through, how = trailing_twelve(facts)
@@ -349,7 +389,10 @@ def build(today: dt.date, coverage: List[str]) -> Dict[str, Any]:
             us = not addr.get("isForeignLocation") and (addr.get("stateOrCountry") or "") in US_STATES
             sh = shares_outstanding(cik, sub)
             px, px_date, px_src = last_close(tk)
-            cap = sh["shares"] * px if (sh.get("shares") and px) else None
+            files_q_now = any(r.get("form") == "10-Q" and (r.get("filingDate") or "") >= (today - dt.timedelta(days=550)).isoformat()
+                              for r in (sub.get("_all") or []))
+            # a 20-F/40-F filer's cover counts ordinary shares while the US price is per ADR: no cap without the ratio
+            cap = sh["shares"] * px if (sh.get("shares") and px and files_q_now) else None
             win = company_windows(sub, today)
             cutoff = (today - dt.timedelta(days=550)).isoformat()   # banks file thousands of prospectuses between 10-Qs
             files_q = any(r.get("form") == "10-Q" and (r.get("filingDate") or "") >= cutoff for r in (sub.get("_all") or []))

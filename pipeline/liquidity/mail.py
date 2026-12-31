@@ -99,8 +99,12 @@ def main(argv=None) -> int:
                 s.starttls(context=ctx)
                 s.login(user, pwd)
                 s.send_message(msg)
+    except smtplib.SMTPRecipientsRefused as e:
+        print(f"FAIL: SMTP refused {len(getattr(e, 'recipients', {}) or {})} of {len(to)} recipients (addresses not printed)")
+        return 1
     except (smtplib.SMTPException, OSError) as e:
-        print(f"FAIL: SMTP {type(e).__name__}: {str(e)[:120]}")
+        code = getattr(e, "smtp_code", None)
+        print(f"FAIL: SMTP {type(e).__name__}" + (f" (code {code})" if code else "") + " - details not printed, they can contain addresses")
         return 1
     sent[today] = {"sent_at": dt.datetime.now(CT).isoformat(timespec="minutes"), "recipients": len(to), "subject": msg["Subject"]}
     SENT.write_text(json.dumps(dict(sorted(sent.items())[-60:]), indent=1))

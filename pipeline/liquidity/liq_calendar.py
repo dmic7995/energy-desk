@@ -111,10 +111,23 @@ TAX_DATES = [  # (month, day, who pays): IRS due dates for estimated and annual 
 ]
 
 
+def emancipation_day(year: int) -> dt.date:
+    """DC Emancipation Day (April 16; Saturday -> Friday, Sunday -> Monday) moves the IRS April deadline."""
+    d = dt.date(year, 4, 16)
+    return d - dt.timedelta(days=1) if d.weekday() == 5 else d + dt.timedelta(days=1) if d.weekday() == 6 else d
+
+
 def tax_days(year: int) -> List[Tuple[dt.date, str]]:
-    """Due dates moved to the next business day when they fall on a weekend or holiday. (In 2020 the IRS
-    moved the April and June dates to July 15; the swing study keeps the statutory dates and says so.)"""
-    return [(next_bday(dt.date(year, m, d)), who) for m, d, who in TAX_DATES]
+    """Due dates moved to the next business day when they fall on a weekend, a federal holiday or DC
+    Emancipation Day (April 2022 and 2023 fell on the 18th). In 2020 and 2021 the IRS postponed April to
+    July 15 and May 17; the swing study keeps the statutory dates and says so."""
+    out = []
+    for m, d, who in TAX_DATES:
+        x = next_bday(dt.date(year, m, d))
+        while x == emancipation_day(year):
+            x = next_bday(x + dt.timedelta(days=1))
+        out.append((x, who))
+    return out
 
 
 # ---------------------------------------------------------------- Treasury settlements
@@ -163,13 +176,26 @@ def outstanding_by_cusip(auctions: List[Dict[str, Any]]) -> Dict[str, Dict[str, 
     return out
 
 
-def settlements(auctions: List[Dict[str, Any]], soma_par: Optional[Dict[str, float]] = None,
-                soma_asof: Optional[str] = None, today: Optional[dt.date] = None) -> Dict[str, Dict[str, Any]]:
-    """Per issue date: public issuance, public maturities and the net, $ millions.
+def _soma_before(soma_hist: Optional[Dict[str, Dict[str, float]]], day: str) -> Tuple[Optional[Dict[str, float]], Optional[str]]:
+    if not soma_hist:
+        return None, None
+    ds = [d for d in soma_hist if d < day]
+    if not ds:
+        return None, None
+    d = max(ds)
+    return soma_hist[d], d
 
-    Issuance is the public offering amount (Fed add-ons are not new cash). Maturities are Treasury's own
-    figure for publicly held securities maturing on the issue date, by security type, when the announcement
-    carries it; otherwise par outstanding of the CUSIPs maturing that day less the Fed's current holdings."""
+
+def settlements(auctions: List[Dict[str, Any]], soma_par: Optional[Dict[str, float]] = None,
+                soma_asof: Optional[str] = None, today: Optional[dt.date] = None,
+                soma_hist: Optional[Dict[str, Dict[str, float]]] = None) -> Dict[str, Dict[str, Any]]:
+    """Per settlement date: public issuance, public maturities and the net, $ millions.
+
+    Issuance is the public offering amount (Fed add-ons are not new cash). Maturities are Treasury's own figure
+    for publicly held securities maturing on the issue date, per group (bills; notes and bonds together), when
+    an announcement carries it. Otherwise, per group: par issued for the CUSIPs maturing that day (moved to the
+    next business day when they mature on a weekend or holiday) less what the Fed held - from the weekly SOMA
+    holdings just before the date, or the latest holdings for dates ahead - labelled estimated."""
     today = today or dt.date.today()
     auctions = dedupe_auctions(auctions)
     by_day: Dict[str, Dict[str, Any]] = {}
@@ -183,7 +209,7 @@ def settlements(auctions: List[Dict[str, Any]], soma_par: Optional[Dict[str, flo
         lab = "known" if held else "announced"
         amt = r["offering"] / 1e6
         day["issues"].append({"cusip": r.get("cusip"), "type": r.get("type"), "term": r.get("term"), "reopening": r.get("reopening"),
-                              "cmb": r.get("cmb"), "auction_date": r.get("auction_date"), "offering_mn": round(amt, 1),
+                              "cmb": r.get("cmb"), "tips": r.get("tips"), "auction_date": r.get("auction_date"), "offering_mn": round(amt, 1),
                               "label": lab, "high_rate": r.get("high_rate"), "bid_to_cover": r.get("bid_to_cover")})
         day["gross_mn"] += amt
         day["labels"].append(lab)
@@ -192,28 +218,38 @@ def settlements(auctions: List[Dict[str, Any]], soma_par: Optional[Dict[str, flo
             g = type_group(r)
             tsy_mat[d][g] = max(tsy_mat[d].get(g, 0.0), pm / 1e6)
     outs = outstanding_by_cusip(auctions)
-    mat_comp: Dict[str, float] = defaultdict(float)
+    mat_comp: Dict[str, Dict[str, float]] = defaultdict(lambda: defaultdict(float))
     mat_list: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    mat_basis: Dict[str, str] = {}
     for c, o in outs.items():
-        held_by_fed = (soma_par or {}).get(c)
-        public = o["issued"] - (held_by_fed if held_by_fed is not None else o["soma_at_auction"])
-        mat_comp[o["maturity_date"]] += public / 1e6
-        mat_list[o["maturity_date"]].append({"cusip": c, "type": o["type"], "term": o["term"], "public_mn": round(public / 1e6, 1)})
-    days = sorted(set(by_day) | {d for d in mat_comp if d >= (today - dt.timedelta(days=400)).isoformat()})
+        pay = next_bday(dt.date.fromisoformat(o["maturity_date"])).isoformat()
+        hold, asof = _soma_before(soma_hist, pay)
+        if hold is None and soma_par is not None and pay >= (soma_asof or ""):
+            hold, asof = soma_par, soma_asof
+        fed = (hold or {}).get(c) if hold is not None else None
+        public = o["issued"] - (fed if fed is not None else (0.0 if hold is not None else o["soma_at_auction"]))
+        mat_comp[pay][o["type"]] += public / 1e6
+        mat_list[pay].append({"cusip": c, "type": o["type"], "term": o["term"], "public_mn": round(public / 1e6, 1)})
+        mat_basis[pay] = (f"par issued less the Fed's holdings as of {asof}" if asof else "par issued less the Fed's auction add-ons")
+    start = dt.date.fromisoformat("2017-10-01").isoformat()
+    days = sorted(set(by_day) | {d for d in mat_comp if d >= start})
     out: Dict[str, Dict[str, Any]] = {}
     for d in days:
         day = by_day.get(d, {"date": d, "issues": [], "gross_mn": 0.0, "labels": []})
-        if d in tsy_mat and tsy_mat[d]:
-            maturing, mlab, how = sum(tsy_mat[d].values()), "announced", "Treasury's announced publicly held amount maturing on the issue date"
-            if all(l == "known" for l in day["labels"]):
-                mlab = "known"
-        else:
-            maturing, mlab = mat_comp.get(d, 0.0), "known"
-            how = (f"par outstanding of the CUSIPs maturing, less the Fed's holdings as of {soma_asof}" if soma_par
-                   else "par issued at auction less the Fed's add-ons (current Fed holdings unavailable)")
+        groups = set(tsy_mat.get(d, {})) | set(mat_comp.get(d, {}))
+        maturing, labs, how = 0.0, [], []
+        for g in sorted(groups):
+            if g in tsy_mat.get(d, {}):
+                maturing += tsy_mat[d][g]
+                labs.append("known" if day["labels"] and all(l == "known" for l in day["labels"]) else "announced")
+                how.append(f"{g}s: Treasury's announced publicly held amount")
+            else:
+                maturing += mat_comp[d][g]
+                labs.append("estimated")
+                how.append(f"{g}s: {mat_basis.get(d, 'par issued')}")
         out[d] = {"date": d, "gross_mn": round(day["gross_mn"], 1), "maturing_mn": round(maturing, 1),
-                  "net_mn": round(day["gross_mn"] - maturing, 1), "label": weakest(day["labels"] + [mlab]) if day["labels"] else mlab,
-                  "maturing_basis": how, "issues": day["issues"], "maturing_detail": mat_list.get(d, [])[:12],
+                  "net_mn": round(day["gross_mn"] - maturing, 1), "label": weakest(day["labels"] + labs),
+                  "maturing_basis": "; ".join(how) or "nothing maturing", "issues": day["issues"], "maturing_detail": mat_list.get(d, [])[:12],
                   "maturing_by_type_mn": {k: round(v, 1) for k, v in tsy_mat.get(d, {}).items()}}
     return out
 
@@ -271,10 +307,11 @@ def project_unannounced(auctions: List[Dict[str, Any]], known_days: Dict[str, Di
 # ---------------------------------------------------------------- the calendar
 def build_calendar(*, today: dt.date, auctions: List[Dict[str, Any]], soma: Optional[Dict[str, float]], soma_asof: Optional[str],
                    flows: List[Dict[str, Any]], fomc: List[Dict[str, Any]], reserves_mn: Optional[float], rrp_bn: Optional[float],
-                   ahead: int = 10, back: int = 5, buyback_share: Optional[Dict[str, Dict[str, Any]]] = None) -> Dict[str, Any]:
+                   ahead: int = 10, back: int = 5, buyback_share: Optional[Dict[str, Dict[str, Any]]] = None,
+                   soma_hist: Optional[Dict[str, Dict[str, float]]] = None) -> Dict[str, Any]:
     start = add_bdays(next_bday(today), -back)
     horizon = bdays(next_bday(today), add_bdays(next_bday(today), ahead - 1))
-    sett = settlements(auctions, soma, soma_asof, today)
+    sett = settlements(auctions, soma, soma_asof, today, soma_hist)
     est = project_unannounced(auctions, sett, horizon)
     flows_by = {r["date"]: r for r in flows}
     fomc_by = {r["date"]: r for r in fomc if r.get("kind") == "scheduled"}
@@ -286,7 +323,16 @@ def build_calendar(*, today: dt.date, auctions: List[Dict[str, Any]], soma: Opti
         ev: List[Dict[str, Any]] = []
         s = sett.get(ds)
         e = est.get(ds, [])
-        if s or e:
+        f_dts = flows_by.get(ds) if past else None
+        if f_dts and (s or e):
+            # after the fact the Daily Treasury Statement is the known figure; the auction-based estimate stays in the detail
+            dts = (f_dts.get("debt_issues", 0) - f_dts.get("debt_redemptions", 0)) / 1e3
+            ev.append({"kind": "settlement", "title": "Treasury settlement", "gross_bn": round(f_dts.get("debt_issues", 0) / 1e3, 1),
+                       "maturing_bn": round(f_dts.get("debt_redemptions", 0) / 1e3, 1), "net_bn": round(dts, 1), "label": "known",
+                       "detail": "Daily Treasury Statement: public debt cash issues less redemptions"
+                                 + (f"; auction-based estimate was {s['net_mn'] / 1e3:+,.1f} bn" if s else ""),
+                       "issues": s["issues"] if s else [], "source": "Treasury Daily Treasury Statement (Table IIIB totals)"})
+        elif s or e:
             gross = (s["gross_mn"] if s else 0.0) + sum(x["offering_mn"] for x in e)
             mat = s["maturing_mn"] if s else 0.0
             lab = weakest(([s["label"]] if s else []) + ["estimated"] * bool(e))

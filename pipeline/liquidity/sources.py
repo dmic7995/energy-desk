@@ -121,20 +121,24 @@ TD = "https://www.treasurydirect.gov/TA_WS/securities"
 
 
 def norm_td(r: Dict[str, Any]) -> Dict[str, Any]:
-    """TreasuryDirect auction record (TA_WS) in the same shape as norm_auction. Key names are matched without
-    regard to case, since the service's capitalisation has varied (auctionDate / AuctionDate)."""
+    """TreasuryDirect auction record (TA_WS) in the same shape as norm_auction. The service names the auction
+    date competitiveAuctionCloseDate, splits awards inside and outside the offering (the Fed's add-ons are
+    outside), and does not carry Treasury's publicly held maturing amount (Fiscal Data does); key case varies."""
     low = {k.lower(): v for k, v in r.items()}
-    r = type("R", (), {"get": staticmethod(lambda k, default=None: low.get(k.lower(), default))})()
-    d = lambda k: (str(r.get(k) or "")[:10] or None)  # noqa: E731
-    yes = lambda k: str(r.get(k) or "").lower() in ("yes", "y", "true")  # noqa: E731
-    return {"cusip": r.get("cusip"), "type": r.get("securityType"), "term": r.get("securityTerm"), "reopening": yes("reopening"),
-            "cmb": yes("cashManagementBillCMB"), "frn": yes("floatingRate"), "tips": yes("tips"),
-            "announced": d("announcementDate"), "auction_date": d("auctionDate"), "issue_date": d("issueDate"),
-            "maturity_date": d("maturityDate"), "offering": num(r.get("offeringAmount")), "accepted": num(r.get("totalAccepted")),
-            "soma_accepted": num(r.get("somaAccepted")),
-            "public_maturing_by_type": num(r.get("estimatedAmountOfPubliclyHeldMaturingSecuritiesByType")),
-            "high_rate": num(r.get("highYield")) if num(r.get("highYield")) is not None else num(r.get("highDiscountRate")),
-            "bid_to_cover": num(r.get("bidToCoverRatio")), "src": "TreasuryDirect"}
+    g = lambda k: low.get(k.lower())  # noqa: E731
+    d = lambda k: (str(g(k) or "")[:10] or None)  # noqa: E731
+    yes = lambda k: str(g(k) or "").lower() in ("yes", "y", "true")  # noqa: E731
+    inside, outside = num(g("totalParAwardedInsideOfOfferingAmount")), num(g("totalParAwardedOutsideOfOfferingAmount"))
+    accepted = None if inside is None else inside + (outside or 0.0)
+    rate = next((num(g(k)) for k in ("highYield", "highDiscountRate", "highRate", "highDiscountMargin") if num(g(k)) is not None), None)
+    return {"cusip": g("cusip"), "type": g("securityType"), "term": g("securityTerm"), "reopening": yes("reopening"),
+            "cmb": yes("cashManagementBill") or yes("cashManagementBillCMB"), "frn": yes("floatingRate"),
+            "tips": yes("inflationProtected") or yes("tips"),
+            "announced": d("announcementDate"), "auction_date": d("competitiveAuctionCloseDate") or d("auctionDate"),
+            "issue_date": d("issueDate"), "maturity_date": d("maturityDate"), "offering": num(g("offeringAmount")), "accepted": accepted,
+            "soma_accepted": num(g("somaNoncompetitiveParAwarded")) if accepted is not None else None,
+            "public_maturing_by_type": num(g("estimatedAmountOfPubliclyHeldMaturingSecuritiesByType")),
+            "high_rate": rate, "bid_to_cover": num(g("bidToCoverRatio")), "src": "TreasuryDirect"}
 
 
 def treasurydirect(start: str, end: str, field: str = "issueDate") -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
@@ -324,6 +328,18 @@ def nyfed_last_two_weeks() -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], 
                  bill_purchase_days=len(bills)))
 
 
+def nyfed_soma_history(since: str) -> Tuple[Dict[str, Dict[str, float]], Dict[str, Any]]:
+    """SOMA holdings by CUSIP for every weekly as-of date since `since` (to net maturities on dates Treasury's
+    own maturing figure does not cover, with what the Fed held at the time)."""
+    js = nyfed("soma/asofdates/list.json")
+    dates = sorted(d for d in ((js.get("soma") or {}).get("asOfDates") or []) if d >= since)
+    out: Dict[str, Dict[str, float]] = {}
+    for d in dates:
+        h = nyfed(f"soma/tsy/get/asof/{d}.json")
+        out[d] = {x["cusip"]: num(x.get("parValue")) for x in ((h.get("soma") or {}).get("holdings") or []) if x.get("cusip") and num(x.get("parValue")) is not None}
+    return out, prov("Federal Reserve Bank of New York, SOMA holdings", f"{NYF}/soma/tsy/get/asof/", len(out), as_of_dates=dates)
+
+
 # ---------------------------------------------------------------- FRED
 FRED_SERIES = {
     "WRESBAL": "Reserve balances with Federal Reserve Banks, week average ($ millions, H.4.1)",
@@ -426,7 +442,7 @@ CONTRACTS = {  # desk code: (Yahoo symbol, name, unit)
     "NQ": ("NQ=F", "E-mini Nasdaq-100", "index points"),
     "CL": ("CL=F", "WTI crude oil", "USD/bbl"),
     "GC": ("GC=F", "Gold", "USD/oz"),
-    "ZN": ("ZN=F", "10-year Treasury note", "points (32nds as decimals)"),
+    "ZN": ("ZN=F", "10-year Treasury note", "points"),
     "6J": ("6J=F", "Japanese yen", "USD per JPY"),
 }
 

@@ -91,6 +91,15 @@ def fetch_all(today: dt.date, status: Dict[str, Any]) -> None:
     except Exception as e:  # noqa: BLE001
         status["soma"] = {"ok": False, "error": src._clean(str(e))[:300]}
     try:
+        fd, _ = load_raw("auctions")
+        covered = max((r["issue_date"] for r in fd if r.get("public_maturing_by_type") is not None and r.get("issue_date")), default="2026-01-01")
+        since = (dt.date.fromisoformat(covered) - dt.timedelta(days=14)).isoformat()
+        hist, prov = src.nyfed_soma_history(since)
+        save_raw("soma_hist", hist, prov, status)
+        status["soma_hist"]["latest"] = max(hist) if hist else None
+    except Exception as e:  # noqa: BLE001
+        status["soma_hist"] = {"ok": False, "error": src._clean(str(e))[:300]}
+    try:
         repo, bills, rate, prov = src.nyfed_last_two_weeks()
         save_raw("repo_2w", {"repo": repo, "bills": bills, "srf_rate": rate}, prov, status)
         status["repo_2w"]["latest"] = repo[-1]["date"] if repo else None
@@ -157,13 +166,26 @@ def all_auctions() -> List[Dict[str, Any]]:
     up, _ = load_raw("upcoming")
     td, _ = load_raw("td_auctions")
     best: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    flags = ("reopening", "cmb", "frn", "tips")
     for r in fd + up + td:
         k = (r.get("cusip") or "", r.get("issue_date") or "")
         cur = best.get(k)
-        if cur is None or (r.get("accepted") is not None and cur.get("accepted") is None) or (r.get("src") == "TreasuryDirect" and
-                                                                                             (cur.get("accepted") is None) == (r.get("accepted") is None)):
-            best[k] = {**(cur or {}), **{f: v for f, v in r.items() if v is not None}}
+        if cur is None:
+            best[k] = dict(r)
+            continue
+        newer = (r.get("accepted") is not None and cur.get("accepted") is None) or (r.get("src") == "TreasuryDirect" and
+                                                                                    (cur.get("accepted") is None) == (r.get("accepted") is None))
+        merged = {**cur, **{f: v for f, v in r.items() if v is not None and f not in flags}} if newer else \
+            {**r, **{f: v for f, v in cur.items() if v is not None and f not in flags}}
+        for f in flags:   # a flag set by either source stays set (TreasuryDirect's names differ from Fiscal Data's)
+            merged[f] = bool(cur.get(f)) or bool(r.get(f))
+        best[k] = merged
     return list(best.values())
+
+
+def soma_history() -> Dict[str, Dict[str, float]]:
+    h, _ = load_raw("soma_hist")
+    return h if isinstance(h, dict) else {}
 
 
 def reserves_series() -> Tuple[List[Dict[str, Any]], str]:
@@ -187,7 +209,7 @@ def history_panel(today: dt.date) -> List[Dict[str, Any]]:
     iorb, _ = load_raw("fred_IORB")
     srf, _ = load_raw("fred_RPONTSYD")
     days = [d.isoformat() for d in lc.bdays(dt.date.fromisoformat(src.HISTORY_START), today)]
-    sett = lc.settlements(auctions + upcoming, None, None, today)
+    sett = lc.settlements(auctions + upcoming, None, None, today, soma_history())
     fl = {r["date"]: r for r in flows}
     tg = _series(tga, "tga_mn")
     sf = {r["date"]: r for r in sofr}
@@ -278,7 +300,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         bb = json.loads(bbp.read_text())
         bb_share = {r["date"]: r for r in bb.get("daily", [])}
     cal = lc.build_calendar(today=today, auctions=auctions + upcoming, soma=soma, soma_asof=soma_prov.get("as_of"), flows=flows, fomc=fomc,
-                            reserves_mn=reserves_mn, rrp_bn=rrp_bn, buyback_share=bb_share)
+                            reserves_mn=reserves_mn, rrp_bn=rrp_bn, buyback_share=bb_share, soma_hist=soma_history())
     cal["generated_at"] = now_ct.isoformat(timespec="minutes")
     (OUT / "calendar.json").write_text(json.dumps(cal, indent=1))
     r2w, _ = load_raw("repo_2w")

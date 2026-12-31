@@ -63,6 +63,17 @@ def desk_close(key: str) -> Optional[Tuple[str, float]]:
     return (rows[-1]["date"], float(rows[-1]["close"])) if rows else None
 
 
+def regime_figures(reg: Dict[str, Any], F: "Figures") -> None:
+    for it in reg["items"]:
+        F.add(it["label"], it["value"], it["unit"], f"data/liquidity/regime.json ({it['source']}, {it['as_of']})", it.get("confidence", "known"))
+        if it.get("change_4w_bn") is not None:
+            F.add(it["label"] + " 4-week change", it["change_4w_bn"], "$ bn", "data/liquidity/regime.json", "known")
+        if it.get("target_bn") is not None:
+            F.add(it["label"] + " target", it["target_bn"], "$ bn", "data/liquidity/regime.json", "announced")
+        if it["key"] == "tga_gap" and isinstance(it["value"], (int, float)):
+            F.add("TGA gap size", abs(it["value"]), "$ bn", "data/liquidity/regime.json", "announced", derived="abs(gap)")
+
+
 class Figures:
     """Every number a brief prints, with where it came from. The gate checks the text against this list."""
 
@@ -100,8 +111,9 @@ def settle_thresholds() -> Optional[Tuple[float, float]]:
     if not p.exists():
         return None
     import numpy as np
+    today = dt.datetime.now(CT).date().isoformat()
     with p.open() as f:
-        rows = list(csv.DictReader(f))[-252:]
+        rows = [r for r in csv.DictReader(f) if r["date"] < today][-252:]   # the previous 252 business days (prereg E1/E2)
     nets = [float(r["settle_net_mn"]) / 1e3 for r in rows if float(r["settle_gross_mn"] or 0) > 0]
     if len(nets) < 60:
         return None
@@ -140,7 +152,10 @@ def finding_line(t: Dict[str, Any], pts: float, unit: str, code: str = "", F: Op
     d, h = t["discovery"], t["holdout"]
     if F is not None:
         F.add(f"{code} {t['event']} {t['window']} points", round(abs(pts * d["pct"] / 100), DECIMALS.get(code, 2) + 1), unit,
-              "data/liquidity/swing_study.json pct x the 60-session median range (data/liquidity/bars)", "estimated")
+              "data/liquidity/swing_study.json pct x the 60-session median range (data/liquidity/bars)", "estimated",
+              derived="abs(pct / 100 x median daily range)")
+        F.add(f"{code} {t['event']} {t['window']} n", d["n"], "events", "data/liquidity/swing_study.json", "known")
+        F.add(f"{code} {t['event']} {t['window']} holdout n", h["n"], "events", "data/liquidity/swing_study.json", "known")
         if "pct" in h:
             F.add(f"{code} {t['event']} {t['window']} holdout pct", round(h["pct"], 1), "%", "data/liquidity/swing_study.json", "known")
     return (f"{EVENT_NAMES[t['event']]}: ranges over {WINDOW_NAMES.get(t['window'], t['window'])} ran {d['pct']:+.0f}% against matched days "
@@ -186,8 +201,7 @@ def morning(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
     md: List[str] = [f"# Liquidity brief — {now.strftime('%a %b %-d, %Y')}, {now.strftime('%-I:%M %p')} CT", ""]
     md.append(f"Data as of {reg['as_of']} (SOFR), calendar from {cal['as_of']}. Research, not a recommendation. Labels: known / announced / est.")
     md += ["", "## Regime"]
-    for it in reg["items"]:
-        F.add(it["label"], it["value"], it["unit"], f"data/liquidity/regime.json ({it['source']}, {it['as_of']})", it.get("confidence", "known"))
+    regime_figures(reg, F)
     for line in reg["summary"]:
         md.append(f"- {line}")
     if (reg.get("target") or {}).get("stale"):
@@ -213,8 +227,8 @@ def morning(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
                   f"{'' if d.get('pct_of_reserves') is None else f'{d['pct_of_reserves']:+.2f}%'} | "
                   f"{'' if d.get('rrp_cover') is None else f'{100 * d['rrp_cover']:.0f}%'} | {', '.join(EVENT_NAMES[c] for c in cls if not c.startswith('C')) or ''} |")
     if thr:
-        F.add("E1 threshold", round(thr[0], 1), "$ bn", "data/liquidity/history.csv (top decile, last 252 business days)", "known")
-        F.add("E2 threshold", round(thr[1], 1), "$ bn", "data/liquidity/history.csv (bottom decile, last 252 business days)", "known")
+        F.add("E1 threshold", round(thr[0], 1), "$ bn", "data/liquidity/history.csv (top decile, previous 252 business days)", "known", derived="90th percentile of settlement-day nets")
+        F.add("E2 threshold", round(thr[1], 1), "$ bn", "data/liquidity/history.csv (bottom decile, previous 252 business days)", "known", derived="10th percentile of settlement-day nets")
         md.append(f"\nLarge-settlement classes use the last 252 business days: drains above {thr[0]:+,.1f} bn, paydowns below {thr[1]:+,.1f} bn.")
     md += ["", "## Buyback windows (top 50, estimated)"]
     bt = buyback_track(bb, today)
@@ -222,6 +236,7 @@ def morning(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
         tdy = bt["today"]
         F.add("blackout share cap", tdy.get("share_cap"), "share", "data/liquidity/buybacks.json", "estimated")
         F.add("blackout count", tdy.get("in_blackout"), "companies", "data/liquidity/buybacks.json", "estimated")
+        F.add("blackout universe", tdy.get("n"), "companies", "data/liquidity/buybacks.json", "known")
         md.append(f"- {tdy['in_blackout']} of {tdy['n']} companies, {100 * (tdy.get('share_cap') or 0):.0f}% of their market cap, are in an estimated blackout today.")
         for c in bt["crossings"]:
             md.append(f"- The cap-weighted share crosses a study threshold (50% up / 30% down) on {c}.")
@@ -239,7 +254,8 @@ def morning(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
             continue
         name, unit = CONTRACTS[code][1], CONTRACTS[code][2]
         F.add(f"{code} close", st["close"], unit, f"data/liquidity/bars/{code}.csv ({st['date']})")
-        F.add(f"{code} median range", round(st["median_range"], DECIMALS.get(code, 2) + 2), unit, f"data/liquidity/bars/{code}.csv (60 sessions)")
+        F.add(f"{code} median range", round(st["median_range"], DECIMALS.get(code, 2) + 2), unit, f"data/liquidity/bars/{code}.csv (60 sessions)", derived="median of high - low, last 60 sessions")
+        F.add(f"{code} median range pct", round(st["median_range_pct"], 2), "%", f"data/liquidity/bars/{code}.csv (60 sessions)", derived="median of log(high/low) x 100")
         fd = findings(study, code)
         hits = []
         for d, cls in upcoming:
@@ -269,6 +285,7 @@ def morning(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
     chk = status.get("checks", {}).get("settle_vs_dts")
     if chk:
         F.add("settle vs DTS corr", chk["corr"], "corr", "data/liquidity/status.json", "known")
+        F.add("settle vs DTS days", chk["n"], "days", "data/liquidity/status.json", "known")
         md.append(f"- Settlement amounts agree with the Daily Treasury Statement at a correlation of {chk['corr']:.2f} over {chk['n']} days.")
     if not errs and not status.get("stale"):
         md.append("- All sources answered.")
@@ -312,17 +329,17 @@ def contract_brief(code: str, now: Optional[dt.datetime] = None) -> Dict[str, An
     md = [f"# {code} — {name}: liquidity brief", "", f"{now.strftime('%b %-d, %Y')}. Research, not a recommendation. Front-month continuous futures (Yahoo {CONTRACTS[code][0]})."]
     if st:
         F.add(f"{code} close", st["close"], unit, f"data/liquidity/bars/{code}.csv ({st['date']})")
-        F.add(f"{code} median range", round(st["median_range"], DECIMALS.get(code, 2) + 2), unit, f"data/liquidity/bars/{code}.csv (60 sessions)")
-        F.add(f"{code} median range pct", round(st["median_range_pct"], 2), "%", f"data/liquidity/bars/{code}.csv (60 sessions)")
-        F.add(f"{code} last range", round(st["last_range"], DECIMALS.get(code, 2) + 2), unit, f"data/liquidity/bars/{code}.csv ({st['date']})")
-        F.add(f"{code} swing3", round(st["swing3"], DECIMALS.get(code, 2) + 2), unit, f"data/liquidity/bars/{code}.csv (last 3 sessions)")
+        F.add(f"{code} median range", round(st["median_range"], DECIMALS.get(code, 2) + 2), unit, f"data/liquidity/bars/{code}.csv (60 sessions)", derived="median of high - low, last 60 sessions")
+        F.add(f"{code} median range pct", round(st["median_range_pct"], 2), "%", f"data/liquidity/bars/{code}.csv (60 sessions)", derived="median of log(high/low) x 100")
+        F.add(f"{code} last range", round(st["last_range"], DECIMALS.get(code, 2) + 2), unit, f"data/liquidity/bars/{code}.csv ({st['date']})", derived="high - low")
+        F.add(f"{code} swing3", round(st["swing3"], DECIMALS.get(code, 2) + 2), unit, f"data/liquidity/bars/{code}.csv (last 3 sessions)", derived="max high - min low, last 3 sessions")
         md += ["", "## Where it trades", f"- Close {px(code, st['close'])} {unit} on {st['date']}.",
                f"- Typical daily range (median, 60 sessions) {px(code, st['median_range'])} ({st['median_range_pct']:.2f}%); last session {px(code, st['last_range'])}; "
                f"last three sessions' swing {px(code, st['swing3'])}."]
     md += ["", "## Money-market regime"] + [f"- {x}" for x in reg["summary"]]
-    for it in reg["items"]:
-        F.add(it["label"], it["value"], it["unit"], f"data/liquidity/regime.json ({it['source']}, {it['as_of']})", it.get("confidence", "known"))
+    regime_figures(reg, F)
     fd = findings(study, code)
+    F.add("minimum events to judge", 30, "events", "research/liquidity/prereg.yml (inference.min_obs)", "known")
     md += ["", "## What the study found for this contract",
            f"Pre-registered test (research/liquidity/prereg.yml v{(study or {}).get('prereg_version', '?')}); discovery 2018-2023, holdout 2024 onward; "
            "BH q = 0.10 over all primary tests; fewer than 30 events = too few to judge.", "",
@@ -331,6 +348,8 @@ def contract_brief(code: str, now: Optional[dt.datetime] = None) -> Dict[str, An
         if not t["primary"]:
             continue
         d, h = t["discovery"], t["holdout"]
+        F.add(f"{code} {ev} {w} n", d["n"], "events", "data/liquidity/swing_study.json", "known")
+        F.add(f"{code} {ev} {w} holdout n", h["n"], "events", "data/liquidity/swing_study.json", "known")
         if "pct" in d:
             F.add(f"{code} {ev} {w} pct", round(d["pct"], 1), "%", "data/liquidity/swing_study.json", "known")
         if "pct" in h:
@@ -342,6 +361,8 @@ def contract_brief(code: str, now: Optional[dt.datetime] = None) -> Dict[str, An
         cls = classify_day(d, thr)
         rep = [fd[(c, w)] for c in cls for w in ("pre", "event", "post") if (c, w) in fd and fd[(c, w)]["verdict"] == "replicated"]
         evs = "; ".join(e["title"] for e in d["events"]) or "no scheduled event"
+        if d["net_bn"] is not None:
+            F.add(f"net {d['date']}", d["net_bn"], "$ bn", "data/liquidity/calendar.json", d["net_label"])
         net = f", net {fmt_bn(d['net_bn'])} ({tag(d['net_label'])})" if d["net_bn"] is not None else ""
         md.append(f"- {d['weekday']} {d['date']}: {evs}{net}." + ("" if not rep else " " + " ".join(finding_line(t, st.get('median_range', 0), unit, code, F) + "." for t in rep)))
     extra = contract_extras(code, bb, cal, F)
@@ -371,6 +392,8 @@ def contract_extras(code: str, bb: Optional[Dict[str, Any]], cal: Dict[str, Any]
         row = next((r for r in bb.get("daily", []) if r["date"] >= today), {}).get(grp)
         if row:
             F.add(f"{code} blackout share cap", row.get("share_cap"), "share", "data/liquidity/buybacks.json", "estimated")
+            F.add(f"{code} blackout count", row.get("in_blackout"), "companies", "data/liquidity/buybacks.json", "estimated")
+            F.add(f"{code} blackout universe", row.get("n"), "companies", "data/liquidity/buybacks.json", "known")
             F.add(f"{code} open-window buybacks ttm", row.get("ttm_buybacks_open_bn"), "$ bn", "data/liquidity/buybacks.json", "estimated")
             who = "the top 50" if code == "ES" else "the Nasdaq-listed members of the top 50 (a proxy for Nasdaq-100 weight)"
             out.append(f"- Buybacks: {row['in_blackout']} of {row['n']} of {who} are in an estimated blackout ({100 * (row.get('share_cap') or 0):.0f}% of their cap); "
@@ -380,20 +403,25 @@ def contract_extras(code: str, bb: Optional[Dict[str, Any]], cal: Dict[str, Any]
         if p.exists():
             inv = json.loads(p.read_text())
             s = (inv.get("series") or {})
-            crude = next((v for k, v in s.items() if "crude" in k.lower() and "spr" not in k.lower()), None)
-            if crude and crude.get("latest_period"):
-                lv, ch = crude.get("latest_value"), crude.get("weekly_change")
-                F.add("crude stocks", lv, crude.get("units", ""), "data/eia/inventories_5y.json", "known")
-                F.add("crude weekly change", ch, crude.get("units", ""), "data/eia/inventories_5y.json", "known")
-                out.append(f"- EIA commercial crude stocks {lv} ({crude.get('units', '')}) for the week of {crude['latest_period']}, change {ch}; "
-                           "the weekly report is Wednesday 10:30 AM ET (Thursday after a Monday holiday).")
+            crude = s.get("crude_commercial")
+            if crude and crude.get("latest_value") is not None:
+                lv, ch, avg = crude["latest_value"], crude.get("wow_delta"), crude.get("seasonal_vs_avg_pct")
+                F.add("crude stocks", lv, "thousand bbl", "data/eia/inventories_5y.json", "known")
+                if ch is not None:
+                    F.add("crude weekly change", ch, "thousand bbl", "data/eia/inventories_5y.json", "known")
+                if avg is not None:
+                    F.add("crude vs 5y avg", avg, "%", "data/eia/inventories_5y.json", "known")
+                out.append(f"- EIA commercial crude stocks (ex-SPR) {lv:,.0f} thousand barrels for the week to {crude['latest_period']}"
+                           + (f", {ch:+,.0f} on the week" if ch is not None else "") + (f", {avg:+.2f}% against the 5-year average" if avg is not None else "")
+                           + (" (last good week kept: the latest fetch failed)" if crude.get("stale") else "")
+                           + ". The weekly report is Wednesday 10:30 AM ET (Thursday after a Monday holiday).")
     if code == "ZN":
         cps = [(d["date"], i) for d in cal["days"] if not d["past"] for e in d["events"] if e["kind"] == "settlement"
                for i in e.get("issues", []) if (i.get("type") or "").lower() in ("note", "bond")]
         if cps:
             out.append("- Coupon supply settling in the next 10 sessions: " + ", ".join(f"{i['term']} {i['type'].lower()} {d[5:]} ({i['offering_mn'] / 1e3:,.0f} bn, {tag(i.get('label'))})" for d, i in cps) + ".")
             for d, i in cps:
-                F.add(f"coupon {i['term']} {d}", round(i["offering_mn"] / 1e3, 1), "$ bn", "data/liquidity/calendar.json", i.get("label", "announced"))
+                F.add(f"coupon {i['term']} {d}", round(i["offering_mn"] / 1e3, 1), "$ bn", "data/liquidity/calendar.json", i.get("label", "announced"), derived="offering_mn / 1000")
         y = desk_close("US10Y")
         if y:
             F.add("US10Y", y[1], "%", "data/bars/US10Y.csv", "known")
@@ -430,7 +458,7 @@ def ticker_context(tk: str, bb: Optional[Dict[str, Any]], reg: Dict[str, Any], c
         if c.get("market_cap_bn"):
             F.add("market cap", c["market_cap_bn"], "$ bn", "data/liquidity/buybacks.json (close x cover shares)", "known")
         if ctx["buybacks"]["ttm_usd_bn"] is not None:
-            F.add("buybacks ttm", ctx["buybacks"]["ttm_usd_bn"], "$ bn", f"data/liquidity/buybacks.json (SEC XBRL {b.get('tag')})", "known")
+            F.add("buybacks ttm", ctx["buybacks"]["ttm_usd_bn"], "$ bn", f"data/liquidity/buybacks.json (SEC XBRL {b.get('tag')})", "known", derived="ttm_usd / 1e9")
         if c.get("buyback_yield_pct") is not None:
             F.add("buyback yield", c["buyback_yield_pct"], "%", "data/liquidity/buybacks.json", "known")
         if c.get("next"):

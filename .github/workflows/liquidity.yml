@@ -118,7 +118,8 @@ jobs:
           mkdir -p /tmp/gates
           python pipeline/brief_gates.py contract --tickers morning ES NQ CL GC ZN 6J --run-dir /tmp/gates
       - name: Email the morning brief
-        if: ${{ steps.mode.outputs.mode == 'morning' && steps.gate.outputs.ok != 'false' && (github.event_name == 'schedule' || inputs.send_mail) }}
+        # only a brief that passed its gate goes to readers; a failed gate leaves it on the desk with the failure
+        if: ${{ steps.mode.outputs.mode == 'morning' && steps.gate.outputs.ok != 'false' && steps.briefs.outcome == 'success' && steps.gates.outcome == 'success' && (github.event_name == 'schedule' || inputs.send_mail) }}
         env:
           LIQUIDITY_BRIEF_TO: ${{ secrets.LIQUIDITY_BRIEF_TO }}
           MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}

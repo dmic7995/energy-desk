@@ -30,6 +30,21 @@ DATA = ROOT / "data" / "liquidity"
 OUT = DATA / "swing_study.json"
 
 
+# Choices the pre-registration does not spell out, and corrections made after an independent review
+# (2026-12-31) so the code does what prereg.yml says. Results always carry this list.
+IMPLEMENTATION_NOTES = [
+    "E1/E2 start once the full previous 252 business days exist (first eligible date about Oct 2018).",
+    "Dedupe drops an event within 5 sessions of the previous event of its class (not of the last kept one).",
+    "Controls exclude sessions within 3 of any event of any class before dedupe.",
+    "E7 is the first crossing above 50% in each calendar quarter; E8 the first fall below 30% after it.",
+    "Tax due dates skip DC Emancipation Day (April 18 in 2022 and 2023); the 2020 and 2021 IRS postponements are not applied (statutory dates).",
+    "The secondary swing needs at least 30 roll-free baseline swings; the roll-gap rule flags about 20 sessions a year on ES, so some volatile windows drop out of the secondary only.",
+    "Bars with high <= low (CL on 2020-04-20/21, negative prices) are excluded.",
+    "E7/E8 use today's top 50 and today's market caps for all years (survivorship; not point in time).",
+    "v1 results computed before the review were superseded on 2026-12-31 by this corrected run; the pre-registration file itself did not change.",
+]
+
+
 class PreregMismatch(SystemExit):
     pass
 
@@ -65,8 +80,10 @@ def event_dates(panel: List[Dict[str, Any]], buy: Optional[Dict[str, Any]], pre:
     settle_idx = [i for i, r in enumerate(panel) if (fnum(r["settle_gross_mn"]) or 0) > 0]
     nets = {i: fnum(panel[i]["settle_net_mn"]) or 0.0 for i in settle_idx}
     for i in settle_idx:
+        if i < 252:          # the decile needs the full previous 252 business days (prereg: E1/E2)
+            continue
         past = [nets[j] for j in settle_idx if i - 252 <= j < i]
-        if len(past) < 60:
+        if len(past) < 20:
             continue
         hi, lo = np.quantile(past, 0.9), np.quantile(past, 0.1)
         if nets[i] > 0 and nets[i] > hi:
@@ -85,10 +102,12 @@ def event_dates(panel: List[Dict[str, Any]], buy: Optional[Dict[str, Any]], pre:
             ev["E6_fomc"].append(d)
     if buy:
         rows = [(r["date"], (r.get("top50") or {}).get("share_cap")) for r in buy.get("daily", []) if (r.get("top50") or {}).get("share_cap") is not None]
-        armed, prev = False, None
+        armed, prev, quarters = False, None, set()
         for d, sh in rows:
-            if prev is not None and prev <= 0.5 < sh:
+            q = (d[:4], (int(d[5:7]) - 1) // 3)
+            if prev is not None and prev <= 0.5 < sh and q not in quarters:   # first crossing of each calendar quarter
                 ev["E7_blackout_heavy"].append(d)
+                quarters.add(q)
                 armed = True
             elif armed and sh < 0.3:
                 ev["E8_window_reopen"].append(d)
@@ -146,10 +165,13 @@ def to_index(dates: np.ndarray, d: str) -> Optional[int]:
 
 
 def dedupe(idx: List[int], k: int) -> List[int]:
+    """Drop an event within k sessions of the previous event of its class (prereg: dedupe_sessions)."""
     out: List[int] = []
+    prev = None
     for i in sorted(set(idx)):
-        if not out or i - out[-1] > k:
+        if prev is None or i - prev > k:
             out.append(i)
+        prev = i
     return out
 
 
@@ -204,9 +226,10 @@ def run() -> Dict[str, Any]:
         b = read_bars(code)
         dates = b["date"]
         oc = outcomes(b, pre)
-        idx = {c: dedupe([i for i in (to_index(dates, d) for d in ds) if i is not None], k_dedupe) for c, ds in evd.items()}
+        raw_idx = {c: [i for i in (to_index(dates, d) for d in ds) if i is not None] for c, ds in evd.items()}
+        idx = {c: dedupe(v, k_dedupe) for c, v in raw_idx.items()}
         all_ev = set()
-        for c, ii in idx.items():
+        for c, ii in raw_idx.items():      # every event of every class, before dedupe, blocks controls (prereg)
             if c.startswith("E"):
                 all_ev |= set(ii)
         blocked = np.zeros(len(dates), bool)
@@ -236,7 +259,7 @@ def run() -> Dict[str, Any]:
                 disc = np.array([r[1] for r in rows if disc0 <= r[0] <= disc1])
                 hold = np.array([r[1] for r in rows if r[0] >= hold0])
                 t: Dict[str, Any] = {"contract": code, "event": c, "window": w, "primary": w != "swing3"}
-                if len(disc) >= 5:
+                if len(disc) >= 2:
                     lo_ci, hi_ci = boot_ci(disc, rng, draws)
                     t["discovery"] = {"n": int(len(disc)), "effect": float(disc.mean()), "pct": float(100 * (np.exp(disc.mean()) - 1)),
                                       "ci95_pct": [float(100 * (np.exp(lo_ci) - 1)), float(100 * (np.exp(hi_ci) - 1))],
@@ -291,7 +314,8 @@ def run() -> Dict[str, Any]:
             "event_dates": evd, "overlaps": overlaps, "contracts": per_contract, "tests": tests,
             "notes": ["Effects are log ratios against matched ordinary days; pct = exp(effect) - 1.",
                       "Ranges, not direction. A replicated widening says the swing tends to be larger, not which way it goes.",
-                      f"Benjamini-Hochberg over all {len(prim)} primary tests (q = 0.10); tests with fewer than 5 events count with p = 1."]}
+                      f"Benjamini-Hochberg over all {len(prim)} primary tests (q = 0.10); tests with fewer than 2 events count with p = 1."],
+            "implementation_notes": IMPLEMENTATION_NOTES}
 
 
 def main() -> int:

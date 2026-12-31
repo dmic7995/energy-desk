@@ -85,11 +85,15 @@ def test_dts_category_patterns_cover_both_layouts(cat, key):
     assert next(k for k, p in src.FLOW_PATTERNS.items() if p.search(cat)) == key
 
 
-def test_treasurydirect_keys_are_case_insensitive():
+def test_treasurydirect_fields_as_the_service_names_them():
     r = src.norm_td({"CUSIP": "912797XY1", "SecurityType": "Bill", "securityTerm": "4-Week", "issueDate": "2027-01-05T00:00:00",
-                     "AuctionDate": "2026-12-31T00:00:00", "offeringAmount": "90000000000", "totalAccepted": "95000000000",
-                     "EstimatedAmountOfPubliclyHeldMaturingSecuritiesByType": "80000000000"})
-    assert r["issue_date"] == "2027-01-05" and r["auction_date"] == "2026-12-31" and r["accepted"] == 95e9 and r["public_maturing_by_type"] == 80e9
+                     "competitiveAuctionCloseDate": "2026-12-31T00:00:00", "offeringAmount": "90000000000",
+                     "totalParAwardedInsideOfOfferingAmount": "90000000000", "totalParAwardedOutsideOfOfferingAmount": "5000000000",
+                     "somaNoncompetitiveParAwarded": "5000000000", "inflationProtected": "No", "cashManagementBill": "Yes", "highDiscountRate": "3.9"})
+    assert r["issue_date"] == "2027-01-05" and r["auction_date"] == "2026-12-31" and r["accepted"] == 95e9 and r["soma_accepted"] == 5e9
+    assert r["cmb"] is True and r["tips"] is False and r["high_rate"] == 3.9 and r["public_maturing_by_type"] is None
+    ann = src.norm_td({"cusip": "X", "offeringAmount": "1", "somaNoncompetitiveParAwarded": "0"})
+    assert ann["accepted"] is None and ann["soma_accepted"] is None
 
 
 def test_buyback_quarters_unaccumulate_ytd():
@@ -129,11 +133,13 @@ def test_recipient_parsing_drops_junk_and_duplicates():
     assert mail.recipients("a@x.com; b@y.org\nA@x.com, not-an-address") == ["a@x.com", "b@y.org"]
 
 
-def test_trace_text_flags_numbers_without_a_source():
+def test_trace_text_flags_numbers_without_a_figure_and_wrong_signs():
     from brief_gates import trace_text
-    ok = trace_text("SOFR 4.20% is +5 bp to IORB 4.15% on 2026-12-30; net +$61.7 bn (n=46).", [4.2, 5.0, 4.15, 61.7])
-    assert ok == []
+    assert trace_text("SOFR 4.20% is +5 bp to IORB 4.15% on 2026-12-30; net +$61.7 bn (n=46).", [4.2, 5.0, 4.15, 61.7, 46]) == []
     assert trace_text("ranges ran 33% wider", [15.0]) == ["33%"]
+    assert trace_text("net -$61.7 bn to the TGA", [61.7]) == ["-$61.7bn"]          # a drain printed as an add
+    assert trace_text("GC at 2,045 on Thu Dec 31, 2026", [3533.6]) == ["2,045"]    # a comma number is not a year
+    assert trace_text("n=46 events", [30.0]) == ["46"]
 
 
 def test_trailing_twelve_from_reported_facts():
@@ -142,3 +148,43 @@ def test_trailing_twelve_from_reported_facts():
              {"start": "2026-01-01", "end": "2026-09-30", "val": 27e9, "filed": "2026-11-01"}]
     ttm, through, how = bb.trailing_twelve(facts)
     assert ttm == pytest.approx(37e9) and through == "2026-09-30"
+
+
+def test_weekend_maturities_are_paid_the_next_business_day():
+    rows = [a("W1", "Note", "2-Year", "2024-10-31", "2026-10-31", 69e9, 70e9, 1e9)]   # Saturday maturity
+    s = lc.settlements(rows, today=dt.date(2026, 11, 3))
+    assert "2026-10-31" not in s and s["2026-11-02"]["maturing_mn"] == pytest.approx(69_000)
+    assert s["2026-11-02"]["label"] == "estimated"
+
+
+def test_one_group_announced_the_other_computed():
+    rows = [a("T1", "Bill", "13-Week", "2026-04-30", "2026-07-30", 89e9, 90e9, 1e9, 249.865e9),
+            a("N0", "Note", "2-Year", "2024-04-30", "2026-04-30", 60e9, 60e9, 0)]
+    s = lc.settlements(rows, today=dt.date(2026, 4, 30))["2026-04-30"]
+    assert s["maturing_mn"] == pytest.approx(249_865 + 60_000) and s["label"] == "estimated"
+
+
+def test_fed_holdings_at_the_time_are_used():
+    rows = [a("B9", "Bill", "4-Week", "2026-11-03", "2026-12-01", 80e9, 84e9, 4e9)]
+    s = lc.settlements(rows, today=dt.date(2026, 12, 31), soma_hist={"2026-11-25": {"B9": 10e9}, "2026-12-02": {}})
+    assert s["2026-12-01"]["maturing_mn"] == pytest.approx(74_000)   # 84 issued - 10 held on Nov 25
+
+
+def test_april_deadline_skips_dc_emancipation_day():
+    assert dt.date(2022, 4, 18) in dict(lc.tax_days(2022)) and dt.date(2023, 4, 18) in dict(lc.tax_days(2023))
+
+
+@pytest.mark.parametrize("last,hist,fy,want", [
+    ("2026-10-25", ["2026-01-25", "2026-04-26", "2026-07-26", "2026-10-25"], ["2025-01-26", "2026-01-25"], "2027-01-31"),   # NVDA
+    ("2026-10-03", ["2026-03-28", "2026-06-27", "2026-10-03"], ["2025-09-27", "2026-10-03"], "2027-01-02"),                   # DIS
+    ("2026-12-03", ["2026-05-28", "2026-09-03", "2026-12-03"], ["2025-08-28", "2026-09-03"], "2027-03-04"),                   # MU
+    ("2026-09-30", [], [], "2026-12-31")])
+def test_next_quarter_end_follows_the_company_calendar(last, hist, fy, want):
+    D = dt.date.fromisoformat
+    assert bb.next_period_end(D(last), [D(x) for x in hist], [D(x) for x in fy]).isoformat() == want
+
+
+def test_release_is_the_last_202_before_the_10q():
+    periods = [{"period_end": "2026-09-30", "form": "10-Q", "filed": "2026-10-23"}]
+    rel = bb.match_releases(periods, ["2026-10-02", "2026-10-22"])   # deliveries 8-K, then results
+    assert rel[0]["release"] == "2026-10-22"

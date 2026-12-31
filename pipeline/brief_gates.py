@@ -484,13 +484,23 @@ def gate_draft(a) -> int:
 LIQ = ROOT / "data" / "liquidity"
 LABELS = {"known", "announced", "estimated"}
 NOT_FIGURES = re.compile(
-    r"\b\d{4}-\d{2}-\d{2}\b|\b\d{2}-\d{2}\b|\b\d{1,2}:\d{2}\s*(?:AM|PM)\b|\bn=\d+|\bv\d+\b|\b(?:19|20)\d{2}-\d{2}\b|"
-    r"\b\d+\s+(?:sessions?|business days?|days|events|companies|weeks|quarters|months|classes)\b|\bq = 0\.10\b|\bQ[1-4] \d{4}\b|"
+    r"\b\d{4}-\d{2}-\d{2}\b|\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{2}-\d{2}\b|\b\d{2}-\d{2}:|\b[A-Z]{1,5}(?:-[A-Z])? \d{2}-\d{2}\b|"
+    r"\b\d{1,2}:\d{2}\s*(?:AM|PM)\b|\bv\d+\b|\b(?:2018-23|2024-26|2018-2023|2024 onward)\b|"
+    r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{1,2}, \d{4}\b|"
+    r"\b(?:10|60|252)\s+(?:sessions?|business days?)\b|\b(?:14|75)\s+(?:calendar )?days\b|\bq = 0\.10\b|\bQ[1-4] \d{4}\b|"
     r"\b(?:E[1-8]|C1)\b|\b(?:50|30)% (?:up|down)\b|\b\d+-(?:Week|Year|Month)\b|\bITEM 2\.02\b|\bItem 2\.02\b|\b10b5-1\b|\b8-K\b|\b10-[QK]\b|"
     r"\bH\.4\.1\b|\b6J\b|\bUS10Y\b|\bJP10Y\b|\btop 50\b|\bNasdaq-100\b|\bS&P 500\b|\b10-year\b|\b[0-9]+(?:st|nd|rd|th)\b", re.I)
 
 
+def _signed_match(x: float, dec: int, scales: List[float], vals: List[float]) -> bool:
+    half = 0.5 * 10 ** (-dec) + 1e-9
+    return any(abs(v - x * sc) <= half * sc for sc in scales for v in vals)
+
+
 def trace_text(md: str, vals: List[float]) -> List[str]:
+    """Every number printed in a liquidity brief must equal one of the brief's own figures, sign included
+    (a drain printed as an add fails). Dates, clock times, version tags and labels are not figures; a
+    comma-free four-digit number from 1990 to 2100 is read as a year."""
     text = NOT_FIGURES.sub(" ", md)
     text = re.sub(r"https?://\S+|research/\S+|data/\S+|pipeline/\S+", " ", text)
     bad = []
@@ -500,17 +510,57 @@ def trace_text(md: str, vals: List[float]) -> List[str]:
             x, dec, scales = parse_written(tok, unit)
         except ValueError:
             continue
-        if exempt(text, m.start(1), m.end(1), x, dec, unit):
+        if dec == 0 and not unit and "," not in tok and 1990 <= x <= 2100:
             continue
-        # figures store $ bn as bn and shares as 0.12 or 12: the unit's own scales plus 1
-        if not (matches(x, dec, scales + [1.0], vals) or matches(abs(x), dec, scales + [1.0], vals)):
+        if dec == 0 and not unit and 0 <= x <= 10 and not tok.startswith(("+", "-", "−", "$")):
+            continue                                       # ordinals and small counts in prose
+        if SKIP_CONTEXT.search(text[max(0, m.start(1) - 12):m.start(1)]):
+            continue
+        if not _signed_match(x, dec, scales + [1.0], vals):
             bad.append(f"{tok}{unit or ''}")
     return bad
 
 
+def _source_numbers(src: str, cache: Dict[str, List[float]]) -> Optional[List[float]]:
+    m = re.match(r"(data/\S+?\.(?:json|csv))", src or "")
+    if not m:
+        return None
+    path = m.group(1)
+    if path not in cache:
+        p = ROOT / path
+        vals: List[float] = []
+        if p.suffix == ".json" and p.exists():
+            flatten_numbers(load(p), vals)
+        elif p.suffix == ".csv" and p.exists():
+            for line in p.read_text(encoding="utf-8").splitlines()[-400:]:
+                for cell in line.split(","):
+                    try:
+                        vals.append(float(cell))
+                    except ValueError:
+                        pass
+        cache[path] = vals
+    return cache[path]
+
+
 def figure_check(doc: Dict[str, Any]) -> List[str]:
+    """Labels and sources present, and every figure that is not marked derived found again in its source file."""
     fails = []
     figs = doc.get("figures") or []
+    cache: Dict[str, List[float]] = {}
+    unfound = []
+    for f in figs:
+        v = f.get("value")
+        if f.get("derived") or isinstance(v, bool) or not isinstance(v, (int, float)):
+            continue
+        nums = _source_numbers(f.get("source", ""), cache)
+        if nums is None:
+            continue
+        dec = len(repr(float(v)).split(".")[1].rstrip("0")) if "." in repr(float(v)) else 0
+        tol = 0.5 * 10 ** (-min(dec, 6)) + 1e-9
+        if not any(abs(n - v) <= max(tol, 1e-9 * abs(v)) for n in nums):
+            unfound.append(f"{f['label']}={v}")
+    if unfound:
+        fails.append(f"{len(unfound)} figure(s) not found in their source file: {unfound[:5]}")
     nolab = [f["label"] for f in figs if f.get("confidence") not in LABELS]
     nosrc = [f["label"] for f in figs if not f.get("source")]
     if nolab:
@@ -580,13 +630,8 @@ def gate_contract(a) -> int:
             per[name] = {"fail": [f"missing {p.relative_to(ROOT)} (run: python -m pipeline.liquidity.briefs {'morning' if name.lower() == 'morning' else 'contracts ' + name})"], "warn": []}
             continue
         vals: List[float] = []
-        flatten_numbers([f.get("value") for f in doc.get("figures") or []], vals)
-        flatten_numbers(load(LIQ / "regime.json"), vals)
-        flatten_numbers(load(LIQ / "calendar.json"), vals)
-        flatten_numbers(load(LIQ / "swing_study.json") and {"c": load(LIQ / "swing_study.json").get("contracts"),
-                                                            "t": [t.get("discovery") for t in load(LIQ / "swing_study.json").get("tests", [])] +
-                                                                 [t.get("holdout") for t in load(LIQ / "swing_study.json").get("tests", [])]}, vals)
-        flatten_numbers((load(LIQ / "buybacks.json") or {}).get("rule"), vals)
+        flatten_numbers([f.get("value") for f in doc.get("figures") or []], vals)   # the brief's own figures only
+        flatten_numbers((load(LIQ / "buybacks.json") or {}).get("rule"), vals)      # the stated blackout rule (14 days)
         md = doc.get("markdown") or ""
         fail = list(common) + figure_check(doc)
         bad = trace_text(md, vals)
