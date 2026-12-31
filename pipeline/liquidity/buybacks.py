@@ -285,6 +285,15 @@ def buyback_history(cik: str, today: Optional[dt.date] = None) -> Dict[str, Any]
         if facts:
             qs = [q for q in derive_quarters(facts) if q["end"] >= HISTORY_FROM]
             ttm, through, how = trailing_twelve(facts)
+            if ttm is None:
+                # the concept endpoint sometimes returns only part of a company's facts; company facts is complete
+                full = sec.get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json", as_json=True, ttl_hours=24 * 3) or {}
+                ff = (((full.get("facts") or {}).get("us-gaap") or {}).get(tag) or {}).get("units", {}).get("USD") or []
+                if len(ff) > len(facts):
+                    facts = ff
+                    qs = [q for q in derive_quarters(facts) if q["end"] >= HISTORY_FROM]
+                    ttm, through, how = trailing_twelve(facts)
+                    how += " (company facts)"
             if ttm is None and len(qs) >= 4:
                 last4 = qs[-4:]
                 span = (dt.date.fromisoformat(last4[-1]["end"]) - dt.date.fromisoformat(last4[0]["end"])).days
