@@ -567,16 +567,35 @@ def cmd_update(a):
             summ[key] = {"name": name, "unit": unit, "group": group, **sm}
     # CPI-U for the real-dollar view
     cpi_path = os.path.join(a.out, "data", "cpi.csv")
-    try:
+    cpi = {}
+    pp = os.path.join(a.prev or "", "data", "cpi.csv")
+    if a.prev and os.path.exists(pp):
+        cpi = {r["month"]: r["cpi"] for r in csv.DictReader(open(pp)) if r.get("cpi")}
+    try:   # long history (1913 on) from the datahub copy of BLS CUUR0000SA0, kept only where BLS has not answered
         txt = get(GH + "datasets/cpi-us/main/data/cpiai.csv")
-        rows = [(r["Date"][:7], r["Index"]) for r in csv.DictReader(io.StringIO(txt)) if r["Index"]]
-        with open(cpi_path, "w") as f:
-            f.write("month,cpi\n" + "".join(f"{m},{v}\n" for m, v in rows))
+        for r in csv.DictReader(io.StringIO(txt)):
+            if r["Index"] and r["Date"][:7] not in cpi:
+                cpi[r["Date"][:7]] = r["Index"]
     except Exception as e:
-        errors["CPI"] = f"{type(e).__name__}: {e}"[:160]
-        pp = os.path.join(a.prev or "", "data", "cpi.csv")
-        if a.prev and os.path.exists(pp):
-            open(cpi_path, "w").write(open(pp).read())
+        errors["CPI_HISTORY"] = f"{type(e).__name__}: {e}"[:160]
+    try:   # the source of record: BLS CPI-U all items, not seasonally adjusted (CUUR0000SA0), last three years
+        y = dt.date.today().year
+        req = urllib.request.Request("https://api.bls.gov/publicAPI/v1/timeseries/data/",
+                                     data=json.dumps({"seriesid": ["CUUR0000SA0"], "startyear": str(y - 2), "endyear": str(y)}).encode(),
+                                     headers={"Content-Type": "application/json", "User-Agent": "dmic7995-energy-desk/1.0 (+https://github.com/dmic7995/energy-desk)"})
+        body = json.loads(urllib.request.urlopen(req, timeout=40).read())
+        n = 0
+        for row in ((body.get("Results") or {}).get("series") or [{}])[0].get("data") or []:
+            if str(row.get("period", "")).startswith("M") and row["period"] != "M13" and row.get("value") not in (None, "", "-"):
+                cpi[f"{row['year']}-{row['period'][1:]}"] = row["value"]
+                n += 1
+        if not n:
+            errors["CPI"] = f"BLS answered without CPI rows: {str(body.get('message'))[:120]}"
+    except Exception as e:
+        errors["CPI"] = f"BLS {type(e).__name__}: {e}"[:160]
+    if cpi:
+        with open(cpi_path, "w") as f:
+            f.write("month,cpi\n" + "".join(f"{m},{cpi[m]}\n" for m in sorted(cpi)))
     try:
         write_setups(a.out, man)
     except Exception as e:
@@ -597,7 +616,7 @@ def cmd_update(a):
                 src_info[os.path.basename(sp_)] = d_["source"]
         except Exception:
             pass
-    json.dump({"updated_at": stamp, "series": man, "stocks_source": src_info, "cpi": "US CPI-U all items, BLS (via datahub core/cpi-us)"},
+    json.dump({"updated_at": stamp, "series": man, "stocks_source": src_info, "cpi": "US CPI-U all items, not seasonally adjusted: BLS CUUR0000SA0 (API) for the last three years, datahub core/cpi-us copy of it before"},
               open(os.path.join(a.out, "data", "manifest.json"), "w"), indent=1)
     json.dump({"updated_at": stamp, "series": summ, "errors": errors}, open(os.path.join(a.out, "data", "summary.json"), "w"), indent=1)
     print(json.dumps({"updated_at": stamp, "series": len(man), "rows": sum(m["rows"] for m in man), "errors": errors}))
