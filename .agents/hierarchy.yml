@@ -17,6 +17,8 @@ provides:
   calendar: data/bars/               # trading days as recorded in the bar files
   features: pipeline/quants/         # the desk's quant suite (01..10) computes the signals
   citation_format: pipeline/sa_essay_style.md   # Daniel's article structure and sourcing rules
+  liquidity_calendar: data/liquidity/calendar.json   # dated Treasury/Fed cash events with net amounts and labels (pipeline/liquidity/build.py)
+  buyback_windows: data/liquidity/buybacks.json      # estimated blackouts for the top 50 and the coverage list (pipeline/liquidity/buybacks.py)
 
 # This repo's local skills (also in .agents/skills/manifest.yml), with what they take and give.
 skills:
@@ -31,6 +33,8 @@ skills:
     provides: [reconciliation]
   sierra-acsil-flow:
     provides: [flow_study]
+  liquidity-desk:
+    provides: [liquidity_calendar, buyback_windows, event_study, liquidity_brief]
 
 chains:
   brief-prep:
@@ -74,3 +78,47 @@ chains:
       - "python3 pipeline/multi_model_brief_builder.py --tickers {tickers}"
     gate:
       - "python3 pipeline/brief_gates.py draft --tickers {tickers}"
+
+  # ---- liquidity desk (pipeline/liquidity/, W19; method research/liquidity/METHOD.md) ----
+  brief-liquidity:
+    result: "Per-ticker liquidity context for an equity brief: buyback window, trailing buybacks and yield, next estimated release, the cash calendar and regime"
+    steps: [skill-router, liquidity-desk, buyback-windows, energy-equity-research]
+    run:
+      - "python3 -m pipeline.liquidity.briefs tickers {tickers}"
+    gate:
+      - "python3 pipeline/brief_gates.py liquidity --tickers {tickers}"
+
+  liquidity-data:
+    result: "Treasury, NY Fed and FRED series since 2017-10, the cash calendar and the regime, cross-checked against the Daily Treasury Statement"
+    steps: [skill-router, liquidity-desk, treasury-liquidity, fred-prices, ml4t-calendar-ops]
+    run:
+      - "python3 -m pipeline.liquidity.build"
+    gate:
+      - "python3 -m pipeline.liquidity.check data"
+
+  liquidity-buybacks:
+    result: "Top 50 US companies by market cap plus the coverage list: fiscal quarters, releases, estimated blackouts, buyback dollars"
+    steps: [skill-router, liquidity-desk, buyback-windows, sec-edgar-filings]
+    run:
+      - "python3 -m pipeline.liquidity.buybacks"
+      - "python3 -m pipeline.liquidity.build --no-fetch"
+    gate:
+      - "python3 -m pipeline.liquidity.check buybacks"
+
+  liquidity-study:
+    result: "The pre-registered swing-range test since Q1 2018: matched controls, BH across every primary test, discovery and holdout"
+    steps: [skill-router, liquidity-desk, event-study-ranges, ml4t-continuous-futures, ml4t-calendar-ops, ml4t-point-in-time, ml4t-lookahead-bias, ml4t-backtest-overfitting]
+    run:
+      - "python3 -m pipeline.liquidity.swing_study"
+    gate:
+      - "python3 -m pipeline.liquidity.check study"
+
+  contract-brief:
+    result: "ES NQ CL GC ZN 6J briefs with every number traced to data/liquidity/ and each amount labelled"
+    steps: [skill-router, liquidity-desk, newsletter-review]
+    run:
+      - "python3 -m pipeline.liquidity.briefs priority"
+      - "python3 -m pipeline.liquidity.briefs contracts {tickers}"
+      - "python3 -m pipeline.liquidity.briefs morning"
+    gate:
+      - "python3 pipeline/brief_gates.py contract --tickers morning {tickers}"

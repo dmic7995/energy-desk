@@ -63,7 +63,7 @@ jobs:
         run: pip install --only-binary ":all:" --require-hashes -r requirements.lock
       - name: SEC cache
         if: ${{ steps.mode.outputs.mode == 'build' }}
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: work/sec_cache
           key: sec-liquidity-${{ github.run_id }}
@@ -80,17 +80,29 @@ jobs:
           FRED_USER_AGENT: ${{ secrets.FRED_USER_AGENT }}
         run: python -m pipeline.liquidity.build
       - name: Buyback windows (SEC)
+        id: buybacks
         if: ${{ steps.mode.outputs.mode == 'build' }}
+        continue-on-error: true
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python -m pipeline.liquidity.buybacks && python -m pipeline.liquidity.build --no-fetch
+      - name: Save SEC cache
+        if: ${{ always() && steps.mode.outputs.mode == 'build' }}
+        uses: actions/cache/save@v4
+        with:
+          path: work/sec_cache
+          key: sec-liquidity-${{ github.run_id }}
       - name: Swing-range study (pre-registered)
+        id: study
         if: ${{ steps.mode.outputs.mode == 'build' || steps.mode.outputs.mode == 'study' }}
+        continue-on-error: true
         run: |
           if [ "${{ steps.mode.outputs.mode }}" = "study" ]; then python -m pipeline.liquidity.build --no-fetch; fi
           python -m pipeline.liquidity.swing_study
       - name: Briefs
+        id: briefs
         if: ${{ steps.gate.outputs.ok != 'false' && steps.mode.outputs.mode != 'probe' }}
+        continue-on-error: true
         run: |
           if [ "${{ steps.mode.outputs.mode }}" = "morning" ]; then
             python -m pipeline.liquidity.briefs morning
@@ -116,16 +128,17 @@ jobs:
           MAIL_FROM: ${{ secrets.MAIL_FROM }}
         run: python -m pipeline.liquidity.mail
       - name: Commit
-        if: ${{ steps.gate.outputs.ok != 'false' && steps.mode.outputs.mode != 'probe' }}
+        if: ${{ always() && steps.gate.outputs.ok != 'false' && steps.mode.outputs.mode != 'probe' }}
         run: |
           git config user.name "energy-desk-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/liquidity/ data/briefs/liquidity/ data/lists/priority.json 2>/dev/null || true
+          git add data/liquidity/ data/briefs/liquidity/ data/lists/priority.json data/stocks.json 2>/dev/null || true
           git diff --cached --quiet && { echo "Nothing new."; exit 0; }
           git commit -m "data(liquidity): ${{ steps.mode.outputs.mode }} $(TZ=America/Chicago date +%F)"
           git -c push.negotiate=true push || (git pull --rebase --autostash && git -c push.negotiate=true push)
-      - name: Fail on a failed gate
-        if: ${{ steps.gates.outcome == 'failure' }}
+      - name: Fail on a failed step or gate
+        if: ${{ steps.gates.outcome == 'failure' || steps.briefs.outcome == 'failure' || steps.study.outcome == 'failure' || steps.buybacks.outcome == 'failure' }}
         run: |
-          echo "A brief gate failed: see the Gates step. The data and briefs were committed; the briefs say what failed."
+          echo "buybacks=${{ steps.buybacks.outcome }} study=${{ steps.study.outcome }} briefs=${{ steps.briefs.outcome }} gates=${{ steps.gates.outcome }}"
+          echo "What ran was committed; see the failed step's log."
           exit 1

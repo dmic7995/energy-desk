@@ -197,10 +197,10 @@ def earliest_reset_for_chain(quota: Dict[str, Dict[str, Any]], chain: List[str])
 
 
 PART_STAGES = {  # which stage packets and gate reports each part's model reads (pipeline/brief_pipeline.py)
-    "partA": ["prep", "draft"],
+    "partA": ["prep", "liquidity", "draft"],
     "partB": ["recon", "draft"],
-    "partC": ["quant", "draft"],
-    "partD": ["quant", "recon", "draft"],
+    "partC": ["quant", "liquidity", "draft"],
+    "partD": ["quant", "recon", "liquidity", "draft"],
 }
 
 
@@ -215,6 +215,12 @@ def skills_note(part: str, tickers: List[str]) -> str:
         pk = rd / f"{st}.packet.md"
         if pk.exists():
             lines.append(f"- Read {pk} first; load only the SKILL.md files it lists, in its frame order.")
+    for tk in tickers:
+        lp = Path(__file__).resolve().parent.parent / "data" / "briefs" / "liquidity" / f"{tk.replace(':', '_')}.json"
+        if part in ("partA", "partC", "partD") and lp.exists():
+            ctx = json.loads(lp.read_text())
+            lines.append(f"- Liquidity context for {tk} (data/briefs/liquidity/{tk.replace(':', '_')}.json): " + " ".join(ctx.get("text") or [])
+                         + " Say 'estimated' for any blackout or release date; buyback dollars are from SEC filings. No trading calls.")
     q = rd / "quant_gate.json"
     if part in ("partC", "partD") and q.exists():
         cite = {t: v.get("cite") for t, v in json.loads(q.read_text()).get("tickers", {}).items() if t in tickers}

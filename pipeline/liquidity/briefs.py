@@ -462,12 +462,27 @@ def priority_list(bb: Optional[Dict[str, Any]]) -> Dict[str, Any]:
         return (0 if (c.get("rank") or 999) <= 50 else 1, -(c.get("buyback_yield_pct") or 0.0), cov.index(tk))
 
     ranked = sorted(cov, key=key)
-    affected = [t for t in ranked if (by.get(t) or {}).get("rank", 999) <= 50 or ((by.get(t) or {}).get("buyback_yield_pct") or 0) >= 1.0]
+    affected = [t for t in ranked if ((by.get(t) or {}).get("rank") or 999) <= 50 or ((by.get(t) or {}).get("buyback_yield_pct") or 0) >= 1.0]
     return {"generated_at": dt.datetime.now(CT).isoformat(timespec="minutes"),
             "rule": "contracts ES NQ CL GC ZN 6J first; then coverage names in the top 50 by market cap; then by buyback yield (trailing repurchases / market cap), highest first; then the rest in coverage order",
             "contracts": list(CONTRACTS), "most_affected": affected, "order": list(CONTRACTS) + ranked,
             "reasons": {t: {"rank": (by.get(t) or {}).get("rank"), "buyback_yield_pct": (by.get(t) or {}).get("buyback_yield_pct"),
                             "status_today": (by.get(t) or {}).get("status_today")} for t in ranked}}
+
+
+def reorder_stocks(order: List[str]) -> None:
+    """Put data/stocks.json in the priority order (Coverage first, as stocklist.py does), adding a priority
+    field; no entry is added or removed. The futures contracts lead the priority list but are not stocks."""
+    p = ROOT / "data" / "stocks.json"
+    js = json.loads(p.read_text())
+    rank = {t: i for i, t in enumerate(order)}
+    before = [s["ticker"] for s in js.get("stocks", [])]
+    js["stocks"].sort(key=lambda x: (0 if x.get("group") == "Coverage" else 1, rank.get(x["ticker"], len(rank)), x["ticker"]))
+    for x in js["stocks"]:
+        if x["ticker"] in rank:
+            x["priority"] = rank[x["ticker"]] + 1
+    assert sorted(before) == sorted(s["ticker"] for s in js["stocks"])
+    p.write_text(json.dumps(js, indent=2) + "\n")
 
 
 # ---------------------------------------------------------------- html
@@ -537,6 +552,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         PRIORITY.parent.mkdir(parents=True, exist_ok=True)
         PRIORITY.write_text(json.dumps(pr, indent=1))
         print("priority:", " ".join(pr["order"][:16]), "...")
+        reorder_stocks(pr["order"])
     if a.what in ("morning", "all"):
         m = morning()
         print(f"morning brief: {len(m['figures'])} figures -> data/liquidity/brief/latest.html")

@@ -46,6 +46,12 @@ PUBLIC_DATA_ALLOWLIST = [
     "data/undercovered/history.json",
     "data/mining_expansion_plan.json",
     "data/runs/task-runs.jsonl",
+    "data/liquidity/regime.json",  # X. Liquidity tab (pipeline/liquidity/, W19): money-market regime
+    "data/liquidity/calendar.json",  # dated cash events with net amounts and labels
+    "data/liquidity/buybacks.json",  # estimated buyback windows, top 50 + coverage (from SEC filings)
+    "data/liquidity/swing_study.json",  # pre-registered swing-range study results
+    "data/liquidity/status.json",  # which sources answered
+    "data/lists/priority.json",  # brief priority: contracts, then the most affected coverage names
 ]
 
 PUBLIC_DIR_ALLOWLIST = [
@@ -59,6 +65,8 @@ PUBLIC_DIR_ALLOWLIST = [
     "data/briefs/data",
     "data/briefs/corp_intel",
     "data/briefs/quarterly",
+    "data/liquidity/brief",  # the weekday morning brief (HTML/JSON/MD) and its archive; sent.json holds only counts
+    "data/liquidity/contracts",  # ES NQ CL GC ZN 6J briefs
 ]
 
 
@@ -292,6 +300,28 @@ def build_briefs_index(dist: str, include_workbooks: bool) -> None:
                 "bytes": os.path.getsize(wb),
                 "href": f"./data/workbooks/xlsx/{name}",
             })
+
+    # Liquidity briefs first (the morning brief, then ES NQ CL GC ZN 6J), then every other brief in the
+    # priority order of data/lists/priority.json (the coverage names most affected by buyback windows first).
+    liq = []
+    if os.path.exists("data/liquidity/brief/latest.json"):
+        mb = json.load(open("data/liquidity/brief/latest.json", encoding="utf-8"))
+        liq.append({"ticker": "LIQUIDITY", "company": "Morning liquidity brief", "name": "latest.html", "kind": "Liquidity brief",
+                    "date": mb.get("date"), "bytes": os.path.getsize("data/liquidity/brief/latest.html") if os.path.exists("data/liquidity/brief/latest.html") else None,
+                    "href": "./data/liquidity/brief/latest.html", "priority": 0})
+    for i, code in enumerate(["ES", "NQ", "CL", "GC", "ZN", "6J"], 1):
+        hp = f"data/liquidity/contracts/{code}.html"
+        if os.path.exists(hp):
+            cj = json.load(open(f"data/liquidity/contracts/{code}.json", encoding="utf-8"))
+            liq.append({"ticker": code, "company": cj.get("markdown", "").split("\n", 1)[0].lstrip("# ").split(":")[0], "name": f"{code}.html",
+                        "kind": "Contract brief", "date": (cj.get("generated_at") or "")[:10], "bytes": os.path.getsize(hp),
+                        "href": f"./{hp}", "priority": i})
+    order = []
+    if os.path.exists("data/lists/priority.json"):
+        order = json.load(open("data/lists/priority.json", encoding="utf-8")).get("order") or []
+    rank = {t: i for i, t in enumerate(order)}
+    files.sort(key=lambda f: rank.get(str(f.get("ticker") or "").upper(), len(rank)))   # stable: keeps date order within a ticker
+    files = liq + files
 
     out = os.path.join(dist, "data/briefs/index.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)

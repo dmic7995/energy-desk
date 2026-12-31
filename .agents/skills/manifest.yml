@@ -31,6 +31,15 @@ shared_from_hub:
   - name: boem-offshore
     source: dmic7995/ai-skills-library/.agents/skills/boem-offshore/SKILL.md
     models: [claude, gemini]
+  - name: treasury-liquidity
+    source: dmic7995/ai-skills-library/.agents/skills/treasury-liquidity/SKILL.md
+    models: [claude, gemini]
+  - name: buyback-windows
+    source: dmic7995/ai-skills-library/.agents/skills/buyback-windows/SKILL.md
+    models: [claude, gemini]
+  - name: event-study-ranges
+    source: dmic7995/ai-skills-library/.agents/skills/event-study-ranges/SKILL.md
+    models: [claude, gemini]
 
 skills:
   - name: energy-equity-research
@@ -84,3 +93,15 @@ skills:
       - data/workbooks/xlsx/
     description: "Choose and test PPI/CPI deflators (industry match, circularity) and build the PPI reconciliation workbook before a brief cites real figures. Not for prose drafting or market-data fetches."
     char_count: 187
+
+  - name: liquidity-desk
+    source: local
+    models: [claude, gemini]
+    triggers_files:
+      - pipeline/liquidity/
+      - research/liquidity/
+      - .github/workflows/liquidity.yml
+      - site/src/tracker/liquidity_tab.js
+      - data/liquidity/
+    description: "Run the liquidity desk: Treasury/Fed cash calendar, money-market regime, buyback windows, the pre-registered swing-range study, contract and morning briefs (pipeline/liquidity/, W19). Not for equity valuation or EIA feeds."
+    char_count: 214
