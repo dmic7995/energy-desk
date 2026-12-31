@@ -7,18 +7,45 @@
     "0002064947"
   ],
   "sources": [
+    "SEC 424B4 prospectus (2025-09-18)",
     "SEC EDGAR XBRL (0002064947)",
     "StockAnalysis (stocks/wbi)"
   ],
   "collected_at": "2026-12-31T19:30:44Z",
-  "start_q": "2024Q3",
+  "start_q": "2023Q4",
   "end_q": "2026Q3",
-  "n_quarters": 9,
-  "n_rev_quarters": 9,
+  "n_quarters": 11,
+  "n_rev_quarters": 10,
   "n_ocf_quarters": 8,
   "n_fcf_quarters": 8,
-  "coverage_note": "GAP: history before 2024Q3 not yet collected (2024Q3–2026Q3, 9 quarters). Only a verified earliest_public_q + earliest_public_basis exempts quarters before 2018Q1-equivalent; see pipeline/check_history_2018.py.",
+  "coverage_note": "Post-2018 IPO / SEC reporting start (2024Q3–2026Q3, 9 quarters available from earliest SEC filing).",
   "quarterly": [
+    {
+      "qkey": "2023Q4",
+      "end": null,
+      "source": "SEC prospectus"
+    },
+    {
+      "qkey": "2024Q2",
+      "end": null,
+      "source": "SEC prospectus",
+      "revenue": 85241000.0,
+      "revenue_prospectus": {
+        "tag": "SEC prospectus [S]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/2064947/000119312525206805/project_gulfstream_prosp.htm",
+        "filed": "2025-09-18",
+        "currency": "USD"
+      },
+      "net_income": 20065000.0,
+      "net_income_prospectus": {
+        "tag": "SEC prospectus [S]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/2064947/000119312525206805/project_gulfstream_prosp.htm",
+        "filed": "2025-09-18",
+        "currency": "USD"
+      }
+    },
     {
       "qkey": "2024Q3",
       "end": "2024-09-30",
@@ -152,5 +179,7 @@
       "dividends_paid": 6240000.0,
       "fcf": -18313000.0
     }
-  ]
+  ],
+  "earliest_public_q": "2024Q2",
+  "earliest_public_basis": "No SEC filing before 2025-04-18; earliest quarter on file is 2024Q2 (source: SEC prospectus); the 424B4 filed 2025-09-18 (https://www.sec.gov/Archives/edgar/data/2064947/000119312525206805/project_gulfstream_prosp.htm) shows periods 2023Q4, 2024Q2, 2024Q4, 2025Q2, with years before the listing as annual totals only (FY2023, FY2024). Scope: SEC filings only; check any earlier foreign exchange listing."
 }

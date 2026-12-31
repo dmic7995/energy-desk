@@ -22,7 +22,7 @@
       "qkey": "2018Q1",
       "end": "2018-03-31",
       "source": "SEC XBRL [V]",
-      "revenue": 0.0,
+      "revenue": 199381000,
       "rev_source": "SEC XBRL [V]",
       "cost_of_revenue": 171398000.0,
       "net_income": -53648000.0,
@@ -30,13 +30,18 @@
       "operating_cash_flow": -31261000.0,
       "ocf_source": "SEC XBRL [V]",
       "capex": 28892000.0,
-      "fcf": -60153000.0
+      "fcf": -60153000.0,
+      "revenue_fix": {
+        "source": "SEC XBRL RevenueFromContractWithCustomerIncludingAssessedTax, 10-Q 0000844965-18-000007",
+        "reason": "stored 0 came from an unused us-gaap:Revenues tag",
+        "on": "2026-12-11"
+      }
     },
     {
       "qkey": "2018Q2",
       "end": "2018-06-30",
       "source": "SEC XBRL [V]",
-      "revenue": 0.0,
+      "revenue": 260072000,
       "rev_source": "SEC XBRL [V]",
       "cost_of_revenue": 212271000.0,
       "net_income": -5965000.0,
@@ -44,7 +49,12 @@
       "operating_cash_flow": 19134000.0,
       "ocf_source": "SEC XBRL YTD-diff [V]",
       "capex": 38549000.0,
-      "fcf": -19415000.0
+      "fcf": -19415000.0,
+      "revenue_fix": {
+        "source": "SEC XBRL RevenueFromContractWithCustomerIncludingAssessedTax, 10-Q 0000844965-18-000012",
+        "reason": "stored 0 came from an unused us-gaap:Revenues tag",
+        "on": "2026-12-11"
+      }
     },
     {
       "qkey": "2018Q3",
@@ -120,7 +130,7 @@
       "qkey": "2019Q4",
       "end": "2019-12-31",
       "source": "SEC XBRL Q4-derived [V]",
-      "revenue": -217230000.0,
+      "revenue": 259462000,
       "rev_source": "SEC XBRL Q4-derived [V]",
       "cost_of_revenue": 297199000.0,
       "net_income": -113831000.0,
@@ -128,7 +138,12 @@
       "operating_cash_flow": 6642000.0,
       "ocf_source": "SEC XBRL Q4-derived [V]",
       "capex": 19081000.0,
-      "fcf": -12439000.0
+      "fcf": -12439000.0,
+      "revenue_fix": {
+        "source": "SEC XBRL RevenueFromContractWithCustomerIncludingAssessedTax: 10-K 0000844965-20-000002 year minus 10-Q 0000844965-19-000015 nine months",
+        "reason": "year and nine months taken from the same (pre-restatement) vintage",
+        "on": "2026-12-11"
+      }
     },
     {
       "qkey": "2020Q1",
@@ -519,6 +534,35 @@
       "ocf_source": "SEC XBRL YTD-diff [V]",
       "capex": 35311000.0,
       "fcf": -26552000.0
+    }
+  ],
+  "corrections": [
+    {
+      "qkey": "2018Q1",
+      "field": "revenue",
+      "old": 0.0,
+      "new": 199381000,
+      "on": "2026-12-11",
+      "reason": "stored 0 came from an unused us-gaap:Revenues tag",
+      "source": "SEC XBRL RevenueFromContractWithCustomerIncludingAssessedTax, 10-Q 0000844965-18-000007"
+    },
+    {
+      "qkey": "2018Q2",
+      "field": "revenue",
+      "old": 0.0,
+      "new": 260072000,
+      "on": "2026-12-11",
+      "reason": "stored 0 came from an unused us-gaap:Revenues tag",
+      "source": "SEC XBRL RevenueFromContractWithCustomerIncludingAssessedTax, 10-Q 0000844965-18-000012"
+    },
+    {
+      "qkey": "2019Q4",
+      "field": "revenue",
+      "old": -217230000.0,
+      "new": 259462000,
+      "on": "2026-12-11",
+      "reason": "year and nine months taken from the same (pre-restatement) vintage",
+      "source": "SEC XBRL RevenueFromContractWithCustomerIncludingAssessedTax: 10-K 0000844965-20-000002 year minus 10-Q 0000844965-19-000015 nine months"
     }
   ]
 }

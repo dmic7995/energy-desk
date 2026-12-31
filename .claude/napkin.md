@@ -46,3 +46,6 @@
 ## Domain Behavior Guardrails
 1. **[2026-12-21] Private data (`data/news/inbox_facts/`, `data/lists/tradify247.json`, secrets)**
    Do instead: Never publish `inbox_facts/` to `site/dist`, never overwrite `tradify247.json`, and never use buy/sell language anywhere on the site or in briefs.
+
+2. **[2026-12-31] History rebuilds (`data/briefs/quarterly/`)**
+   Do instead: Merge, never overwrite — `quarterly_history_2018.py` goes through `pipeline/history_merge.py` (stored non-empty cells, `earliest_public_q` and corrections win) and `data_backfill.py` merges the committed file back for any ticker whose gaps grew. Undo a past loss with `python pipeline/history_merge.py --restore <rev>`; rebuild lagging workbooks with `build_workbooks_sec.py --keep-deflator`.

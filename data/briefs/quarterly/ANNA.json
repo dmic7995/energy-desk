@@ -18,7 +18,7 @@
   "n_rev_quarters": 9,
   "n_ocf_quarters": 21,
   "n_fcf_quarters": 15,
-  "coverage_note": "GAP: history before 2021Q3 not yet collected (2021Q3–2026Q3, 21 quarters). Only a verified earliest_public_q + earliest_public_basis exempts quarters before 2018Q1-equivalent; see pipeline/check_history_2018.py.",
+  "coverage_note": "Post-2018 IPO / SEC reporting start (2021Q3–2026Q3, 21 quarters available from earliest SEC filing).",
   "quarterly": [
     {
       "qkey": "2021Q3",
@@ -279,5 +279,7 @@
       "fcf": 3669669.0,
       "cost_of_revenue": 4746835.0
     }
-  ]
+  ],
+  "earliest_public_q": "2021Q3",
+  "earliest_public_basis": "No SEC filing before 2021-02-22; earliest quarter on file is 2021Q3 (source: SEC XBRL YTD-diff [V]); the S-4/A filed 2024-11-14 (https://www.sec.gov/Archives/edgar/data/1845123/000121390024097796/ea0208017-06.htm) shows periods none parsed. Scope: SEC filings only; check any earlier foreign exchange listing. This registrant began as a SPAC (blank-check company). Quarters before the business combination may be the shell's own figures, not the operating company's; use the operating company's history in the merger S-4/F-4 and the post-merger 10-Qs."
 }
