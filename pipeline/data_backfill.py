@@ -16,9 +16,10 @@ The order follows runbooks/claude/history_backfill.md and runbooks/claude/brief_
                 apa_instance_fill
   5 actions     corporate_actions.py                  mergers, renames, delistings from filings
   6 prep        fincept_brief_prep.py                 per-ticker fundamentals for tickers with no data file
-  7 workbooks   build_workbooks_sec.py --only-missing deflator choice and reconciliation workbooks;
-                              --keep-deflator     workbooks that lag the history are rebuilt
-  8 dossier     render_mensura_brief.py               summaries for tickers with a data file but no summary
+  7 dossier     render_mensura_brief.py               summaries for tickers with a data file but no summary
+  8 workbooks   build_workbooks_sec.py --only-missing deflator choice and reconciliation workbooks;
+                              --keep-deflator     workbooks that lag the history are rebuilt, kept only if
+                                                  at least as complete as the stored one
   9 quants      quants/run_quants.py                  diagnostics a brief may cite
  10 figures     brief_figures.py                      derived figures for every coverage ticker
  11 check       check_history_2018.py                 the history floor (CONTRACTS.md §E.1)
@@ -188,15 +189,15 @@ def main(argv=None) -> int:
     prep_tks = [t for t in tickers if t not in TSX_ONLY] if a.force else before["data"]
     if "prep" in want and prep_tks and os.environ.get("FINCEPT_SCRIPTS_DIR"):
         run("prep", s("fincept_brief_prep.py", "--tickers", *prep_tks), log, 3600)
-    if "workbooks" in want and sec_ok:
-        run("workbooks", s("build_workbooks_sec.py", "--only-missing", *tickers), log, 2400)
-        stale = sorted(set(stale_workbooks(history_json())) & set(tickers) | (set(tickers) if a.force else set()))
-        if stale:
-            run("workbooks-stale", s("build_workbooks_sec.py", "--keep-deflator", *stale), log, 2400)
     with_data = [t for t in tickers if t.replace(":", "_") in have("data")]
     need_summary = with_data if a.force else [t for t in with_data if t.replace(":", "_") not in have("summaries")]
     if "dossier" in want and need_summary:
         run("dossier", s("render_mensura_brief.py", "--tickers", *need_summary), log, 2400)
+    if "workbooks" in want and sec_ok:  # after the dossier, so the fitted deflator and the completeness guard have the last word
+        run("workbooks", s("build_workbooks_sec.py", "--only-missing", *tickers), log, 2400)
+        stale = sorted(set(stale_workbooks(history_json())) & set(tickers) | (set(tickers) if a.force else set()))
+        if stale:
+            run("workbooks-stale", s("build_workbooks_sec.py", "--keep-deflator", *stale), log, 2400)
     if "quants" in want:
         run("quants", s("quants/run_quants.py"), log, 2400)
     if "figures" in want:

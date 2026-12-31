@@ -3148,8 +3148,10 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     }
     (summaries_dir / f"{safe_tk}.json").write_text(json.dumps(summary_payload, indent=2, default=str) + "\n", encoding="utf-8")
 
-    # Always generate accompanying Dual-Base PPI & CPI Reconciliation Excel Workbook (.xlsx)
-    if build_ppi_workbook is not None:
+    # Dual-Base PPI & CPI Reconciliation Workbook (.xlsx): built here only when none exists. Rebuilds belong to
+    # pipeline/build_workbooks_sec.py, which applies the fitted deflator and keeps the stored workbook when a rebuild
+    # is less complete (2026-12-31: a rebuild here replaced CUSTOM_FIT_WMB with the generic index and dropped quarters).
+    if build_ppi_workbook is not None and not (REPO_ROOT / "data" / "workbooks" / "xlsx" / f"{safe_tk}_PPI_Reconciliation.xlsx").exists():
         try:
             build_ppi_workbook(tk_u, fincept_doc=fincept, macro_doc=macro_doc, summary_doc=summary_payload)
         except Exception as _wb_err:
