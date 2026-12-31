@@ -1,0 +1,151 @@
+{
+ "as_of": "2026-12-30",
+ "state": {
+  "funding": "pressure, at the ceiling",
+  "buffer": "drained",
+  "at_ceiling": true
+ },
+ "items": [
+  {
+   "key": "sofr",
+   "label": "SOFR",
+   "value": 4.2,
+   "unit": "%",
+   "as_of": "2026-12-30",
+   "source": "NY Fed",
+   "confidence": "known",
+   "p1": 4.15,
+   "p99": 4.29,
+   "volume_bn": 3247.0
+  },
+  {
+   "key": "effr",
+   "label": "EFFR",
+   "value": 4.14,
+   "unit": "%",
+   "as_of": "2026-12-30",
+   "source": "NY Fed",
+   "confidence": "known"
+  },
+  {
+   "key": "iorb",
+   "label": "IORB",
+   "value": 4.15,
+   "unit": "%",
+   "as_of": "2026-12-30",
+   "source": "FRED (Federal Reserve Board)",
+   "confidence": "known"
+  },
+  {
+   "key": "target",
+   "label": "Fed funds target range",
+   "value": "4.00-4.25",
+   "unit": "%",
+   "as_of": "2026-12-30",
+   "source": "FRED (Federal Reserve Board)",
+   "confidence": "known"
+  },
+  {
+   "key": "srf_rate",
+   "label": "Standing repo minimum bid rate",
+   "value": 4.25,
+   "unit": "%",
+   "as_of": "2026-12-31",
+   "source": "NY Fed repo operation results",
+   "confidence": "known"
+  },
+  {
+   "key": "sofr_iorb",
+   "label": "SOFR minus IORB",
+   "value": 5.0,
+   "unit": "bp",
+   "as_of": "2026-12-30",
+   "source": "computed from NY Fed and FRED",
+   "confidence": "known"
+  },
+  {
+   "key": "srf_take",
+   "label": "Standing repo take-up",
+   "value": 20.5,
+   "unit": "$ bn",
+   "as_of": "2026-12-31",
+   "source": "NY Fed repo operation results",
+   "confidence": "known"
+  },
+  {
+   "key": "rrp",
+   "label": "ON RRP",
+   "value": 0.6,
+   "unit": "$ bn",
+   "as_of": "2026-12-30",
+   "source": "NY Fed reverse repo results",
+   "confidence": "known"
+  },
+  {
+   "key": "reserves",
+   "label": "Reserves (Wednesday level)",
+   "value": 2950.4,
+   "unit": "$ bn",
+   "as_of": "2026-12-23",
+   "source": "FRED WRESBAL (H.4.1)",
+   "confidence": "known",
+   "change_4w_bn": -13.3
+  },
+  {
+   "key": "tga",
+   "label": "Treasury General Account",
+   "value": 913.9,
+   "unit": "$ bn",
+   "as_of": "2026-12-29",
+   "source": "Daily Treasury Statement",
+   "confidence": "known"
+  },
+  {
+   "key": "tga_gap",
+   "label": "TGA vs Treasury's 2026-12-31 assumption",
+   "value": -63.9,
+   "unit": "$ bn",
+   "as_of": "2026-12-29",
+   "source": "U.S. Treasury press release sb0675, Treasury Announces Marketable Borrowing Estimates",
+   "confidence": "announced",
+   "target_bn": 850,
+   "url": "https://home.treasury.gov/news/press-releases/sb0675",
+   "stale": false,
+   "meaning": "Treasury plans to run this much cash down by the quarter-end (adds reserves)"
+  },
+  {
+   "key": "fed_bills",
+   "label": "Fed bill purchases, last 4 weeks",
+   "value": 7.0,
+   "unit": "$ bn",
+   "as_of": "2026-12-21",
+   "source": "NY Fed Treasury operations (reserve management purchases)",
+   "confidence": "known"
+  }
+ ],
+ "summary": [
+  "Funding pressure, at the ceiling: SOFR 4.20% is +5 bp to IORB 4.15%; standing repo rate 4.25%.",
+  "ON RRP buffer drained at $0.6 bn: drains now fall on reserves.",
+  "Reserves $2,950 bn on 2026-12-23 (-13 bn over 4 weeks).",
+  "TGA $914 bn vs Treasury's $850 bn assumption for 2026-12-31: $64 bn to run down (adds)."
+ ],
+ "thresholds": {
+  "soft_bp": -5.0,
+  "pressure_bp": 2.0,
+  "rrp_ample_bn": 200.0,
+  "rrp_thin_bn": 50.0,
+  "srf_busy_bn": 1.0
+ },
+ "target": {
+  "quarter_end": "2026-12-31",
+  "cash_balance_bn": 850,
+  "net_borrowing_bn": 618,
+  "quarter": "October-December 2026",
+  "announced": "2026-11-02",
+  "source": "U.S. Treasury press release sb0675, Treasury Announces Marketable Borrowing Estimates",
+  "url": "https://home.treasury.gov/news/press-releases/sb0675",
+  "age_days": 59,
+  "stale": false
+ },
+ "generated_at": "2026-12-31T09:45-06:00"
+}
