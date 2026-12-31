@@ -27,11 +27,12 @@ This repo's skills are listed in `.agents/skills/manifest.yml`; Claude Code load
 - `energy-data-pipeline`: Operate feeds, anomaly scans, EIA 5Y inventories, FRED, Kraken flow, and stocks.json rebuilds in pipeline/. Do not use for prose drafting, UI styling, or Cursus.
 - `sierra-acsil-flow`: Edit or test Sierra Chart ACSIL C++ studies (sierra/MetricsOutlier*.cpp) and order-flow zone logic. Do not use for Python pipeline scripts or crypto API fetchers.
 - `brief-reconciliation`: Choose and test PPI/CPI deflators (industry match, circularity) and build the PPI reconciliation workbook before a brief cites real figures. Not for prose drafting or market-data fetches.
+- `liquidity-desk`: Run the liquidity desk: Treasury/Fed cash calendar, money-market regime, buyback windows, the pre-registered swing-range study, contract and morning briefs (pipeline/liquidity/, W19). Not for equity valuation or EIA feeds.
 
-**Shared skills named for this repo:** `newsletter-review`, `eia-data`, `bls-data`, `database-lookup`, `fred-prices`, `bea-data`, `worldbank-energy`, `iea-open`, `tx-rrc`, `boem-offshore`.
+**Shared skills named for this repo:** `newsletter-review`, `eia-data`, `bls-data`, `database-lookup`, `fred-prices`, `bea-data`, `worldbank-energy`, `iea-open`, `tx-rrc`, `boem-offshore`, `treasury-liquidity`, `buyback-windows`, `event-study-ranges`.
 
-**Order for website and drawing work:**
-0. Resolve the 3-layer Matryoshka packet first (see `~/ai-skills-library/AGENTS.md`): `python3 ~/ai-skills-library/tools/resolve_chain.py --repo . --model claude --task "<task>"`.
+**Order for every request except quick questions:**
+0. Resolve the 3-layer Matryoshka packet first (see `~/ai-skills-library/AGENTS.md`): `python3 ~/ai-skills-library/tools/resolve_chain.py --repo . --model claude --task "<task>"`. It logs the route for the probe, so do it even when you expect no skill to fit. Skip it for quick questions. Say in one line which skill you use; if none fits, run `python3 ~/ai-skills-library/tools/route_log.py used <route id> none`. If the library isn't on this machine, say so and carry on.
 1. This repo's own skill comes first when its job matches, and the repo's `DESIGN.md` (if any) overrides every skill on palette, fonts and tone.
 2. For anything it doesn't cover, run `skill-router` (or `directives/00-ROUTER.md` in `ai-skills-library` for non-web tasks), which picks one shared skill to work under the local skill.
 3. Finish page changes with `axe-accessibility`.
@@ -45,6 +46,11 @@ This repo's skills are listed in `.agents/skills/manifest.yml`; Claude Code load
 - `brief-reconciliation`: Deflator choice and Q1 2018+ reconciliation workbook, tested for industry match and circularity (energy-equity-research -> energy-data-pipeline -> brief-reconciliation)
 - `brief-dossier`: Mensura dossier, the per-ticker summary, and the derived figures the article may cite (energy-equity-research)
 - `brief-draft`: Seeking Alpha article sections with every number traced to a data file (energy-equity-research -> newsletter-review)
+- `brief-liquidity`: Per-ticker liquidity context for an equity brief: buyback window, trailing buybacks and yield, next estimated release, the cash calendar and regime (liquidity-desk -> buyback-windows -> energy-equity-research)
+- `liquidity-data`: Treasury, NY Fed and FRED series since 2017-10, the cash calendar and the regime, cross-checked against the Daily Treasury Statement (liquidity-desk -> treasury-liquidity -> fred-prices -> ml4t-calendar-ops)
+- `liquidity-buybacks`: Top 50 US companies by market cap plus the coverage list: fiscal quarters, releases, estimated blackouts, buyback dollars (liquidity-desk -> buyback-windows -> sec-edgar-filings)
+- `liquidity-study`: The pre-registered swing-range test since Q1 2018: matched controls, BH across every primary test, discovery and holdout (liquidity-desk -> event-study-ranges -> ml4t-continuous-futures -> ml4t-calendar-ops -> ml4t-point-in-time -> ml4t-lookahead-bias -> ml4t-backtest-overfitting)
+- `contract-brief`: ES NQ CL GC ZN 6J briefs with every number traced to data/liquidity/ and each amount labelled (liquidity-desk -> newsletter-review)
 
 Check the chains after editing them: `python3 ~/ai-skills-library/tools/verify_repo_hierarchy.py --repo .`
 

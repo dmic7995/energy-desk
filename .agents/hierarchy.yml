@@ -18,7 +18,7 @@ provides:
   features: pipeline/quants/         # the desk's quant suite (01..10) computes the signals
   citation_format: pipeline/sa_essay_style.md   # Daniel's article structure and sourcing rules
   liquidity_calendar: data/liquidity/calendar.json   # dated Treasury/Fed cash events with net amounts and labels (pipeline/liquidity/build.py)
-  buyback_windows: data/liquidity/buybacks.json      # estimated blackouts for the top 50 and the coverage list (pipeline/liquidity/buybacks.py)
+  backtest: research/liquidity/prereg.yml            # the pre-registered tests whose results (swing_study.json) ml4t-backtest-overfitting counts and corrects
 
 # This repo's local skills (also in .agents/skills/manifest.yml), with what they take and give.
 skills:

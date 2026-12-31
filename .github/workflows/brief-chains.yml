@@ -7,6 +7,9 @@ on:
       - "pipeline/skills_lib.py"
       - "pipeline/multi_model_brief_builder.py"
       - "pipeline/tests/test_brief_gates.py"
+      - "pipeline/tests/test_liquidity.py"
+      - "pipeline/liquidity/**"
+      - "research/liquidity/**"
       - "CLAUDE.md"
       - "GEMINI.md"
   workflow_dispatch:
@@ -24,7 +27,7 @@ jobs:
       - name: Install deps
         run: pip install --only-binary ":all:" --require-hashes -r requirements.lock
       - name: Gate and wiring tests
-        run: pytest -q pipeline/tests/test_brief_gates.py
+        run: pytest -q pipeline/tests/test_brief_gates.py pipeline/tests/test_liquidity.py
       - name: Chains resolve against ai-skills-library
         env:
           SKILLS_LIB_TOKEN: ${{ secrets.SKILLS_LIB_TOKEN }}

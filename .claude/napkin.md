@@ -28,6 +28,13 @@
 7. **[2026-12-23] EIA's CDN returns "Access Denied" for the user agent `dmic7995-energy-desk/1.0`**
    Do instead: Use `eia_sources.UA` (contact URL in the user agent). FRED does not carry the WPSR stock series (WCESTUS1 etc.) or weekly gas storage; `ir.eia.gov/wpsr/*` is refused from Actions, `ir.eia.gov/ngs/wngsr.json` is not.
 
+8. **[2026-12-31] Treasury Fiscal Data `auctions_query` was two months stale; FRED WRESBAL/WTREGEN are week averages**
+   Do instead: Take auctions from TreasuryDirect TA_WS (keys vary in case) and dedupe by (CUSIP, issue date). Use FRED WRBWFRBL/WDTGAL for Wednesday levels. Treasury's maturing amount is one figure per bills/coupons group, not per row. Keep the DTS cross-check ≥ 0.9.
+9. **[2026-12-31] SEC company facts drops the cover-page share count for multi-class issuers**
+   Do instead: Read `dei:EntityCommonStockSharesOutstanding` from the filing's XBRL instance (`buybacks._instant_shares_from_instance`); Berkshire A counts as 1,500 B. Never map a `:CA` ticker to SEC by its bare symbol.
+10. **[2026-12-31] A W19 step that fails must not lose the run's output**
+    Do instead: Every heavy step is `continue-on-error`, Commit runs `always()`, and a final step fails the job. The SEC cache is saved even on failure (actions/cache/save).
+
 ## Git & Collaboration
 1. **[2026-12-21] Scheduled data jobs push to `main` around the clock**
    Do instead: Merge `main` into your branch and use `git pull --rebase --autostash` before pushing or requesting review; push with `git -c push.negotiate=true push`.
