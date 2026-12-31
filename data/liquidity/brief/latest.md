@@ -1,10 +1,10 @@
-# Liquidity brief — Thu Dec 31, 2026, 11:05 AM CT
+# Liquidity brief — Thu Dec 31, 2026, 1:36 PM CT
 
 Data as of 2026-12-30 (SOFR), calendar from 2026-12-31. Research, not a recommendation. Labels: known / announced / est.
 
 ## Regime
 - Funding pressure, at the ceiling: SOFR 4.20% is +5 bp to IORB 4.15%; standing repo rate 4.25%.
-- ON RRP buffer drained at $0.6 bn: drains now fall on reserves.
+- ON RRP buffer drained at $22.3 bn: drains now fall on reserves.
 - Reserves $3,006 bn on 2026-12-23 (+77 bn over 4 weeks).
 - TGA $914 bn vs Treasury's $850 bn assumption for 2026-12-31: $64 bn to run down (adds).
 
@@ -16,16 +16,16 @@ Data as of 2026-12-30 (SOFR), calendar from 2026-12-31. Research, not a recommen
 
 | Date | Events | Net to TGA | Label | % of reserves | RRP can absorb | Study class |
 |---|---|---|---|---|---|---|
-| Thu 12-31 | Treasury settlement (6-Week bill, 7-Year note, 13-Week bill, 26-Week bill, 2-Year); Year-end | +$54.5 bn | est. | +1.81% | 1% | large net settlement (drain), quarter-end |
+| Thu 12-31 | Treasury settlement (6-Week bill, 7-Year note, 13-Week bill, 26-Week bill, 2-Year); Year-end | +$54.5 bn | est. | +1.81% | 41% | large net settlement (drain), quarter-end |
 | Mon 01-04 | — | n/a |  |  |  |  |
 | Tue 01-05 | Treasury settlement (4-Week bill, 8-Week bill, 17-Week bill) | -$22.0 bn | est. | -0.73% |  | large net paydown (add) |
 | Wed 01-06 | — | n/a |  |  |  |  |
-| Thu 01-07 | Treasury settlement (6-Week bill, 13-Week bill, 26-Week bill) | +$14.0 bn | est. | +0.47% | 4% |  |
+| Thu 01-07 | Treasury settlement (6-Week bill, 13-Week bill, 26-Week bill) | +$14.0 bn | est. | +0.47% | 100% |  |
 | Fri 01-08 | — | n/a |  |  |  |  |
 | Mon 01-11 | — | n/a |  |  |  |  |
 | Tue 01-12 | Treasury settlement (4-Week bill (estimated), 8-Week bill (estimated), 17-Week bi) | -$18.1 bn | est. | -0.60% |  |  |
 | Wed 01-13 | — | n/a |  |  |  |  |
-| Thu 01-14 | Treasury settlement (26-Week bill (estimated), 13-Week bill (estimated), 6-Week b) | +$14.0 bn | est. | +0.47% | 4% |  |
+| Thu 01-14 | Treasury settlement (26-Week bill (estimated), 13-Week bill (estimated), 6-Week b) | +$14.0 bn | est. | +0.47% | 100% |  |
 
 Large-settlement classes use the last 252 business days: drains above +53.8 bn, paydowns below -20.6 bn.
 
