@@ -1,6 +1,6 @@
 {
  "ticker": "WHK",
- "generated_at": "2026-12-31T10:12-06:00",
+ "generated_at": "2026-12-31T10:16-06:00",
  "regime": [
   "Funding pressure, at the ceiling: SOFR 4.20% is +5 bp to IORB 4.15%; standing repo rate 4.25%.",
   "ON RRP buffer drained at $0.6 bn: drains now fall on reserves.",
@@ -16,7 +16,7 @@
   "name": "WhiteHawk Minerals Corp.",
   "rank": null,
   "market_cap_bn": 0.8,
-  "buyback_yield_pct": null,
+  "buyback_yield_pct": 0.11,
   "status_today": "blackout (estimated)",
   "fiscal_year_end": "1231",
   "note": null
@@ -45,7 +45,7 @@
  },
  "buybacks": {
   "tag": "PaymentsForRepurchaseOfCommonStock",
-  "ttm_usd_bn": null,
+  "ttm_usd_bn": 0.0,
   "ttm_through": "2026-09-30",
   "quarters": [
    {
@@ -64,7 +64,8 @@
  },
  "text": [
   "Buyback window today: blackout (estimated).",
-  "Next estimated release 2027-02-12 (quarter-end plus 43 days (median of its last four interim lags)); estimated blackout 2026-12-17 to 2027-02-16."
+  "Next estimated release 2027-02-12 (quarter-end plus 43 days (median of its last four interim lags)); estimated blackout 2026-12-17 to 2027-02-16.",
+  "Repurchases over the four quarters to 2026-09-30: 0.00 bn, 0.11% of market cap."
  ],
  "next_sessions": [
   {
@@ -145,6 +146,20 @@
    "value": 0.8,
    "unit": "$ bn",
    "source": "data/liquidity/buybacks.json (close x cover shares)",
+   "confidence": "known"
+  },
+  {
+   "label": "buybacks ttm",
+   "value": 0.0,
+   "unit": "$ bn",
+   "source": "data/liquidity/buybacks.json (SEC XBRL PaymentsForRepurchaseOfCommonStock)",
+   "confidence": "known"
+  },
+  {
+   "label": "buyback yield",
+   "value": 0.11,
+   "unit": "%",
+   "source": "data/liquidity/buybacks.json",
    "confidence": "known"
   },
   {

@@ -17,33 +17,33 @@ Pre-registered test (research/liquidity/prereg.yml v1); discovery 2018-2023, hol
 
 | Event | Window | 2018-23 | n | 2024-26 | n | Verdict |
 |---|---|---|---|---|---|---|
-| large net settlement (drain) | pre | -2.2% | 40 | +4.6% | 32 | not significant |
-| large net settlement (drain) | event | +9.8% | 40 | +16.9% | 32 | not significant |
-| large net settlement (drain) | post | -1.1% | 40 | +3.3% | 32 | not significant |
-| large net paydown (add) | pre | +8.1% | 33 | +14.2% | 23 | not significant |
-| large net paydown (add) | event | +5.0% | 33 | +10.3% | 23 | not significant |
-| large net paydown (add) | post | -5.2% | 33 | +4.1% | 23 | not significant |
-| tax due date | pre | -9.9% | 25 | +27.2% | 13 | too few to judge |
-| tax due date | event | -4.6% | 25 | +18.6% | 13 | too few to judge |
-| tax due date | post | -2.8% | 25 | +7.4% | 13 | too few to judge |
-| quarter-end | pre | -4.3% | 21 | -3.7% | 9 | too few to judge |
-| quarter-end | event | +23.5% | 21 | +5.9% | 9 | too few to judge |
-| quarter-end | post | +16.3% | 21 | +1.6% | 9 | too few to judge |
-| month-end | pre | -1.3% | 38 | +4.7% | 22 | not significant |
-| month-end | event | +15.5% | 38 | +22.4% | 21 | replicated |
-| month-end | post | +6.5% | 38 | +5.2% | 21 | not significant |
-| FOMC decision | pre | +0.9% | 39 | +13.1% | 21 | not significant |
-| FOMC decision | event | +4.0% | 39 | +11.2% | 21 | not significant |
-| FOMC decision | post | +11.9% | 39 | +10.5% | 21 | replicated |
+| large net settlement (drain) | pre | -2.1% | 40 | +4.5% | 32 | not significant |
+| large net settlement (drain) | event | +10.2% | 40 | +16.7% | 32 | not significant |
+| large net settlement (drain) | post | -1.1% | 40 | +3.4% | 32 | not significant |
+| large net paydown (add) | pre | +10.8% | 34 | +14.1% | 23 | not significant |
+| large net paydown (add) | event | +7.1% | 34 | +10.4% | 23 | not significant |
+| large net paydown (add) | post | -4.4% | 34 | +4.1% | 23 | not significant |
+| tax due date | pre | -9.8% | 25 | +27.4% | 13 | too few to judge |
+| tax due date | event | -4.6% | 25 | +18.2% | 13 | too few to judge |
+| tax due date | post | -2.9% | 25 | +8.1% | 13 | too few to judge |
+| quarter-end | pre | -4.2% | 21 | -3.8% | 9 | too few to judge |
+| quarter-end | event | +24.2% | 21 | +5.9% | 9 | too few to judge |
+| quarter-end | post | +16.6% | 21 | +1.4% | 9 | too few to judge |
+| month-end | pre | -1.1% | 38 | +4.7% | 22 | not significant |
+| month-end | event | +15.8% | 38 | +22.5% | 21 | replicated |
+| month-end | post | +6.2% | 38 | +5.5% | 21 | not significant |
+| FOMC decision | pre | +1.0% | 39 | +13.0% | 21 | not significant |
+| FOMC decision | event | +4.3% | 39 | +11.0% | 21 | not significant |
+| FOMC decision | post | +11.7% | 39 | +10.8% | 21 | not significant |
 | buyback blackout turns heavy | pre | -4.7% | 19 | +9.7% | 10 | too few to judge |
-| buyback blackout turns heavy | event | +5.4% | 19 | +11.8% | 10 | too few to judge |
-| buyback blackout turns heavy | post | +2.3% | 19 | +4.2% | 10 | too few to judge |
-| buyback window reopens | pre | +9.3% | 19 | +19.2% | 11 | too few to judge |
-| buyback window reopens | event | +9.0% | 19 | +13.3% | 11 | too few to judge |
-| buyback window reopens | post | +4.9% | 19 | -0.5% | 11 | too few to judge |
-| scheduled drains (pooled) | pre | -6.3% | 65 | +8.4% | 39 | not significant |
-| scheduled drains (pooled) | event | +8.3% | 65 | +17.3% | 39 | not significant |
-| scheduled drains (pooled) | post | +2.7% | 65 | +7.3% | 39 | not significant |
+| buyback blackout turns heavy | event | +5.4% | 19 | +11.4% | 10 | too few to judge |
+| buyback blackout turns heavy | post | +2.2% | 19 | +4.2% | 10 | too few to judge |
+| buyback window reopens | pre | +8.6% | 19 | +22.2% | 11 | too few to judge |
+| buyback window reopens | event | +11.3% | 19 | +11.4% | 11 | too few to judge |
+| buyback window reopens | post | +2.9% | 19 | -0.4% | 11 | too few to judge |
+| scheduled drains (pooled) | pre | -6.2% | 65 | +8.4% | 39 | not significant |
+| scheduled drains (pooled) | event | +8.6% | 65 | +17.2% | 39 | not significant |
+| scheduled drains (pooled) | post | +2.7% | 65 | +7.6% | 39 | not significant |
 
 ## Next 10 sessions for this contract
 - Thu 2026-12-31: Treasury settlement; Year-end, net +$61.7 bn (announced).

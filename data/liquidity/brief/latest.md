@@ -1,4 +1,4 @@
-# Liquidity brief — Thu Dec 31, 2026, 10:12 AM CT
+# Liquidity brief — Thu Dec 31, 2026, 10:16 AM CT
 
 Data as of 2026-12-30 (SOFR), calendar from 2026-12-31. Research, not a recommendation. Labels: known / announced / est.
 
@@ -30,8 +30,8 @@ Data as of 2026-12-30 (SOFR), calendar from 2026-12-31. Research, not a recommen
 Large-settlement classes use the last 252 business days: drains above +57.0 bn, paydowns below -19.4 bn.
 
 ## Buyback windows (top 50, estimated)
-- 34 of 45 companies, 76% of their market cap, are in an estimated blackout today.
-- Estimated releases in the next 10 sessions: TSLA 01-04, ABBV 01-07.
+- 39 of 50 companies, 77% of their market cap, are in an estimated blackout today.
+- Estimated releases in the next 10 sessions: TSLA 01-04, ABBV 01-07, GS 01-08, JPM 01-13, BAC 01-14, WFC 01-14.
 - Rule: blackout from 14 days before the quarter-end through the first business day after the earnings 8-K; open from the second business day after it. 10b5-1 plans keep buying through blackouts.
 
 ## Contracts
