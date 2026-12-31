@@ -502,7 +502,8 @@ def trace_text(md: str, vals: List[float]) -> List[str]:
             continue
         if exempt(text, m.start(1), m.end(1), x, dec, unit):
             continue
-        if not (matches(x, dec, scales, vals) or matches(abs(x), dec, scales, vals) or matches(x, dec, [1.0, 1e-3, 1e3, 100.0, 0.01], vals)):
+        # figures store $ bn as bn and shares as 0.12 or 12: the unit's own scales plus 1
+        if not (matches(x, dec, scales + [1.0], vals) or matches(abs(x), dec, scales + [1.0], vals)):
             bad.append(f"{tok}{unit or ''}")
     return bad
 

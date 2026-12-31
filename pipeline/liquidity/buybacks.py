@@ -285,8 +285,15 @@ def buyback_history(cik: str, today: Optional[dt.date] = None) -> Dict[str, Any]
         if facts:
             qs = [q for q in derive_quarters(facts) if q["end"] >= HISTORY_FROM]
             ttm, through, how = trailing_twelve(facts)
+            if ttm is None and len(qs) >= 4:
+                last4 = qs[-4:]
+                span = (dt.date.fromisoformat(last4[-1]["end"]) - dt.date.fromisoformat(last4[0]["end"])).days
+                if 260 <= span <= 290:   # four consecutive quarters
+                    ttm, through, how = sum(q["usd"] for q in last4), last4[-1]["end"], "sum of four derived quarters"
             stale = through is None or (today - dt.date.fromisoformat(through)).days > 200
+            recent = sorted(facts, key=lambda f: (f.get("end") or "", f.get("filed") or ""))[-8:]
             return {"tag": tag, "quarters": qs, "ttm_usd": None if stale else ttm, "ttm_through": through, "ttm_method": how,
+                    "facts_n": len(facts), "facts_recent": [{k: f.get(k) for k in ("start", "end", "val", "form", "filed")} for f in recent],
                     "stale": stale, "latest_quarter_usd": qs[-1]["usd"] if qs else None}
     return {"tag": None, "quarters": [], "ttm_usd": None}
 

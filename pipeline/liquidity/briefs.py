@@ -136,8 +136,13 @@ def findings(study: Optional[Dict[str, Any]], code: str) -> Dict[Tuple[str, str]
     return {(t["event"], t["window"]): t for t in study.get("tests", []) if t["contract"] == code}
 
 
-def finding_line(t: Dict[str, Any], pts: float, unit: str, code: str = "") -> str:
+def finding_line(t: Dict[str, Any], pts: float, unit: str, code: str = "", F: Optional["Figures"] = None) -> str:
     d, h = t["discovery"], t["holdout"]
+    if F is not None:
+        F.add(f"{code} {t['event']} {t['window']} points", round(abs(pts * d["pct"] / 100), DECIMALS.get(code, 2) + 1), unit,
+              "data/liquidity/swing_study.json pct x the 60-session median range (data/liquidity/bars)", "estimated")
+        if "pct" in h:
+            F.add(f"{code} {t['event']} {t['window']} holdout pct", round(h["pct"], 1), "%", "data/liquidity/swing_study.json", "known")
     return (f"{EVENT_NAMES[t['event']]}: ranges over {WINDOW_NAMES.get(t['window'], t['window'])} ran {d['pct']:+.0f}% against matched days "
             f"(2018-23, n={d['n']}; 2024-26 {h.get('pct', float('nan')):+.0f}%, n={h['n']}), about {px(code, abs(pts * d['pct'] / 100))} {unit} "
             f"at the current typical daily range; {t['verdict']}")
@@ -234,7 +239,7 @@ def morning(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
             continue
         name, unit = CONTRACTS[code][1], CONTRACTS[code][2]
         F.add(f"{code} close", st["close"], unit, f"data/liquidity/bars/{code}.csv ({st['date']})")
-        F.add(f"{code} median range", round(st["median_range"], 4), unit, f"data/liquidity/bars/{code}.csv (60 sessions)")
+        F.add(f"{code} median range", round(st["median_range"], DECIMALS.get(code, 2) + 2), unit, f"data/liquidity/bars/{code}.csv (60 sessions)")
         fd = findings(study, code)
         hits = []
         for d, cls in upcoming:
@@ -252,7 +257,7 @@ def morning(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
                 continue
             seen.add(k)
             F.add(f"{code} {t['event']} {t['window']} pct", round(t["discovery"]["pct"], 1), "%", "data/liquidity/swing_study.json", "known")
-            md.append(f"  - {date[5:]}: " + finding_line(t, st["median_range"], unit, code) + ".")
+            md.append(f"  - {date[5:]}: " + finding_line(t, st["median_range"], unit, code, F) + ".")
         if not hits:
             md.append("  - No replicated range effect falls in the next 10 sessions.")
     errs = {k: v for k, v in (status.get("errors") or {}).items() if v}
@@ -307,10 +312,10 @@ def contract_brief(code: str, now: Optional[dt.datetime] = None) -> Dict[str, An
     md = [f"# {code} — {name}: liquidity brief", "", f"{now.strftime('%b %-d, %Y')}. Research, not a recommendation. Front-month continuous futures (Yahoo {CONTRACTS[code][0]})."]
     if st:
         F.add(f"{code} close", st["close"], unit, f"data/liquidity/bars/{code}.csv ({st['date']})")
-        F.add(f"{code} median range", round(st["median_range"], 4), unit, f"data/liquidity/bars/{code}.csv (60 sessions)")
+        F.add(f"{code} median range", round(st["median_range"], DECIMALS.get(code, 2) + 2), unit, f"data/liquidity/bars/{code}.csv (60 sessions)")
         F.add(f"{code} median range pct", round(st["median_range_pct"], 2), "%", f"data/liquidity/bars/{code}.csv (60 sessions)")
-        F.add(f"{code} last range", round(st["last_range"], 4), unit, f"data/liquidity/bars/{code}.csv ({st['date']})")
-        F.add(f"{code} swing3", round(st["swing3"], 4), unit, f"data/liquidity/bars/{code}.csv (last 3 sessions)")
+        F.add(f"{code} last range", round(st["last_range"], DECIMALS.get(code, 2) + 2), unit, f"data/liquidity/bars/{code}.csv ({st['date']})")
+        F.add(f"{code} swing3", round(st["swing3"], DECIMALS.get(code, 2) + 2), unit, f"data/liquidity/bars/{code}.csv (last 3 sessions)")
         md += ["", "## Where it trades", f"- Close {px(code, st['close'])} {unit} on {st['date']}.",
                f"- Typical daily range (median, 60 sessions) {px(code, st['median_range'])} ({st['median_range_pct']:.2f}%); last session {px(code, st['last_range'])}; "
                f"last three sessions' swing {px(code, st['swing3'])}."]
@@ -338,7 +343,7 @@ def contract_brief(code: str, now: Optional[dt.datetime] = None) -> Dict[str, An
         rep = [fd[(c, w)] for c in cls for w in ("pre", "event", "post") if (c, w) in fd and fd[(c, w)]["verdict"] == "replicated"]
         evs = "; ".join(e["title"] for e in d["events"]) or "no scheduled event"
         net = f", net {fmt_bn(d['net_bn'])} ({tag(d['net_label'])})" if d["net_bn"] is not None else ""
-        md.append(f"- {d['weekday']} {d['date']}: {evs}{net}." + ("" if not rep else " " + " ".join(finding_line(t, st.get('median_range', 0), unit, code) + "." for t in rep)))
+        md.append(f"- {d['weekday']} {d['date']}: {evs}{net}." + ("" if not rep else " " + " ".join(finding_line(t, st.get('median_range', 0), unit, code, F) + "." for t in rep)))
     extra = contract_extras(code, bb, cal, F)
     if extra:
         md += ["", "## Contract-specific context"] + extra
