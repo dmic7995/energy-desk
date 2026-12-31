@@ -482,7 +482,7 @@
       "qkey": "2024Q4",
       "end": "2024-12-31",
       "source": "SEC XBRL [V]",
-      "revenue": 28580000000.0,
+      "revenue": 6499884000,
       "rev_source": "SEC XBRL [V]",
       "cost_of_revenue": 6380000000.0,
       "operating_income": -226000000.0,
@@ -493,7 +493,12 @@
       "capex": 173000000.0,
       "dividends_paid": 95000000.0,
       "buybacks": 4000000.0,
-      "fcf": -313000000.0
+      "fcf": -313000000.0,
+      "revenue_fix": {
+        "source": "SEC XBRL RevenueFromContractWithCustomerExcludingAssessedTax: 10-K 0001915657-25-000019 year minus 10-Q 0001915657-24-000123 nine months",
+        "reason": "the 10-K tags the full-year total with a Q4 context",
+        "on": "2026-12-11"
+      }
     },
     {
       "qkey": "2025Q1",
@@ -613,6 +618,17 @@
       "dividends_paid": 93000000.0,
       "buybacks": 479000000.0,
       "fcf": 1647000000.0
+    }
+  ],
+  "corrections": [
+    {
+      "qkey": "2024Q4",
+      "field": "revenue",
+      "old": 28580000000.0,
+      "new": 6499884000,
+      "on": "2026-12-11",
+      "reason": "the 10-K tags the full-year total with a Q4 context",
+      "source": "SEC XBRL RevenueFromContractWithCustomerExcludingAssessedTax: 10-K 0001915657-25-000019 year minus 10-Q 0001915657-24-000123 nine months"
     }
   ]
 }

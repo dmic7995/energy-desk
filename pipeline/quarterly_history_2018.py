@@ -634,7 +634,24 @@ def collect_quarterly_for_ticker(tk: str, sec_ticker_map: Dict[str, str]) -> dic
 
     out_dir = ROOT / "data" / "briefs" / "quarterly"
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / f"{safe_tk}.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # never lose what the other fills, the evidenced floor or recorded corrections put in the stored file
+    # (2026-12-31: an overwrite here dropped quarters for 16 tickers); see pipeline/history_merge.py
+    try:
+        from history_merge import merge as _merge_history
+    except ImportError:
+        from pipeline.history_merge import merge as _merge_history
+    out_path = out_dir / f"{safe_tk}.json"
+    stored = None
+    if out_path.exists():
+        try:
+            stored = json.loads(out_path.read_text(encoding="utf-8"))
+        except ValueError:
+            stored = None
+    payload = _merge_history(stored, payload)
+    ordered = payload["quarterly"]
+    start_q, end_q = payload["start_q"], payload["end_q"]
+    n_rev, n_ocf, n_fcf = payload["n_rev_quarters"], payload["n_ocf_quarters"], payload["n_fcf_quarters"]
+    out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return {
         "ticker": tk_u,
         "start_q": start_q,

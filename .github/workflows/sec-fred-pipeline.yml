@@ -10,6 +10,13 @@ on:
       tickers:
         description: 'Space- or comma-separated tickers (blank = every coverage ticker that lacks something)'
         required: false
+      steps:
+        description: 'Comma list of steps (blank = all): deflators,history,foreign,fills,actions,prep,workbooks,dossier,quants,figures'
+        required: false
+      force:
+        description: 'Rebuild prep, workbook (recorded deflator kept) and dossier for the tickers given'
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -48,9 +55,15 @@ jobs:
           FRED_USER_AGENT: ${{ secrets.FRED_USER_AGENT }}
           FINCEPT_SCRIPTS_DIR: ${{ github.workspace }}/.fincept_scripts/fincept-qt/scripts
           TICKERS: ${{ inputs.tickers }}
+          STEPS: ${{ inputs.steps }}
+          FORCE: ${{ inputs.force }}
         run: |
           T=$(echo "$TICKERS" | tr ',' ' ')
-          if [ -n "$T" ]; then python pipeline/data_backfill.py --tickers $T; else python pipeline/data_backfill.py; fi
+          ARGS=()
+          [ -n "$T" ] && ARGS+=(--tickers $T)
+          [ -n "$STEPS" ] && ARGS+=(--steps "$STEPS")
+          [ "$FORCE" = "true" ] && ARGS+=(--force)
+          python pipeline/data_backfill.py "${ARGS[@]}"
       - name: Save SEC cache
         if: always()
         uses: actions/cache/save@v4

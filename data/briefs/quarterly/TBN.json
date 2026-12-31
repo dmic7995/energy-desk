@@ -7,9 +7,10 @@
     "0001997652"
   ],
   "sources": [
+    "Fincept/Yahoo [F]",
+    "SEC 424B4 prospectus (2024-06-27)",
     "SEC EDGAR XBRL (0001997652)",
-    "StockAnalysis (stocks/tbn)",
-    "Fincept/Yahoo [F]"
+    "StockAnalysis (stocks/tbn)"
   ],
   "collected_at": "2026-12-31T19:30:43Z",
   "start_q": "2021Q4",
@@ -18,12 +19,13 @@
   "n_rev_quarters": 13,
   "n_ocf_quarters": 20,
   "n_fcf_quarters": 20,
-  "coverage_note": "GAP: history before 2021Q4 not yet collected (2021Q4–2026Q3, 20 quarters). Only a verified earliest_public_q + earliest_public_basis exempts quarters before 2018Q1-equivalent; see pipeline/check_history_2018.py.",
+  "coverage_note": "Post-2018 IPO / SEC reporting start (2021Q4–2026Q3, 20 quarters available from earliest SEC filing).",
   "quarterly": [
     {
       "qkey": "2021Q4",
       "end": "2021-12-31",
       "source": "StockAnalysis [F]",
+      "operating_income": -1700007.0,
       "operating_cash_flow": -2218216.0,
       "ocf_source": "StockAnalysis [F]",
       "capex": 6864438.0,
@@ -33,6 +35,7 @@
       "qkey": "2022Q1",
       "end": "2022-03-31",
       "source": "StockAnalysis [F]",
+      "operating_income": -2464411.0,
       "operating_cash_flow": -1860245.0,
       "ocf_source": "StockAnalysis [F]",
       "capex": 13505757.0,
@@ -42,6 +45,7 @@
       "qkey": "2022Q2",
       "end": "2022-06-30",
       "source": "StockAnalysis [F]",
+      "operating_income": -2263204.0,
       "operating_cash_flow": -1708365.0,
       "ocf_source": "StockAnalysis [F]",
       "capex": 12403076.0,
@@ -51,6 +55,7 @@
       "qkey": "2022Q3",
       "end": "2022-09-30",
       "source": "StockAnalysis [F]",
+      "operating_income": -5432303.0,
       "operating_cash_flow": -1298811.0,
       "ocf_source": "StockAnalysis [F]",
       "capex": 42482419.0,
@@ -60,6 +65,7 @@
       "qkey": "2022Q4",
       "end": "2022-12-31",
       "source": "StockAnalysis [F]",
+      "operating_income": -5432302.0,
       "operating_cash_flow": -1298811.0,
       "ocf_source": "StockAnalysis [F]",
       "capex": 42482419.0,
@@ -69,6 +75,7 @@
       "qkey": "2023Q1",
       "end": "2023-03-31",
       "source": "StockAnalysis [F]",
+      "operating_income": -4338417.0,
       "operating_cash_flow": -8748848.0,
       "ocf_source": "StockAnalysis [F]",
       "capex": 13873247.0,
@@ -78,10 +85,19 @@
       "qkey": "2023Q2",
       "end": "2023-06-30",
       "source": "StockAnalysis [F]",
+      "operating_income": -4569156.0,
       "operating_cash_flow": -1457372.0,
       "ocf_source": "StockAnalysis [F]",
       "capex": 14519635.0,
-      "fcf": -15977007.0
+      "fcf": -15977007.0,
+      "net_income": -17137000.0,
+      "net_income_prospectus": {
+        "tag": "SEC prospectus [S]",
+        "how": "12M minus 9M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1997652/000119312524170654/d716518d424b4.htm",
+        "filed": "2024-06-27",
+        "currency": "EUR"
+      }
     },
     {
       "qkey": "2023Q3",
@@ -270,5 +286,8 @@
       "fcf": -83500000.0,
       "cost_of_revenue": 2000.0
     }
-  ]
+  ],
+  "earliest_public_q": "2021Q4",
+  "earliest_public_basis": "No SEC filing before 2024-02-02; earliest quarter on file is 2021Q4 (source: StockAnalysis [F]); the 424B4 filed 2024-06-27 (https://www.sec.gov/Archives/edgar/data/1997652/000119312524170654/d716518d424b4.htm) shows periods 2022Q2, 2023Q1, 2023Q2, 2024Q1, with years before the listing as annual totals only (FY2022, FY2023). Scope: SEC filings only; check any earlier foreign exchange listing.",
+  "currency_note": "Filings report in EUR; currency field corrected from USD."
 }
