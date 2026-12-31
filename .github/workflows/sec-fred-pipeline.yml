@@ -1,31 +1,72 @@
 name: W6 SEC/FRED Pipeline
+# Data backfill: fills every gap the desk can fill from sources of record, then reports what is still
+# missing (data/_state/backfill_report.json). Steps and order: pipeline/data_backfill.py and
+# runbooks/claude/history_backfill.md. W7 (Recon Datasets) follows this workflow.
 on:
   schedule:
-    - cron: '45 22,23 * * 0'
-  issues:
-    types: [labeled]
+    - cron: '45 22 * * 0'   # Sunday evening, after the week's filings
   workflow_dispatch:
     inputs:
       tickers:
-        description: 'Comma-separated tickers'
+        description: 'Space- or comma-separated tickers (blank = every coverage ticker that lacks something)'
         required: false
 permissions:
   contents: write
+concurrency:
+  group: data-backfill
+  cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run prep.py
+      - name: Install Python dependencies
+        run: pip install --only-binary ":all:" --require-hashes -r requirements.lock
+      - name: Sparse-checkout Fincept Terminal scripts
+        run: |
+          FINCEPT_SHA=5389d0b1f01e404b4acae5bf17d2baded6d73408
+          git init -q .fincept_scripts
+          git -C .fincept_scripts remote add origin https://github.com/Fincept-Corporation/FinceptTerminal.git
+          git -C .fincept_scripts sparse-checkout set fincept-qt/scripts
+          git -C .fincept_scripts fetch -q --depth 1 --filter=blob:none origin "$FINCEPT_SHA"
+          git -C .fincept_scripts checkout -q --detach "$FINCEPT_SHA"
+      - name: SEC cache
+        uses: actions/cache/restore@v4
+        with:
+          path: work/sec_cache
+          key: sec-backfill-${{ github.run_id }}
+          restore-keys: |
+            sec-backfill-
+            sec-liquidity-
+      - name: Backfill
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          FRED_USER_AGENT: ${{ secrets.FRED_USER_AGENT }}
+          FINCEPT_SCRIPTS_DIR: ${{ github.workspace }}/.fincept_scripts/fincept-qt/scripts
+          TICKERS: ${{ inputs.tickers }}
         run: |
-          if [ -f pipeline/prep.py ]; then
-            python pipeline/prep.py
-          else
-            echo "Awaiting pipeline/prep.py export (with SEC_USER_AGENT read from env)"
-          fi
+          T=$(echo "$TICKERS" | tr ',' ' ')
+          if [ -n "$T" ]; then python pipeline/data_backfill.py --tickers $T; else python pipeline/data_backfill.py; fi
+      - name: Save SEC cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: work/sec_cache
+          key: sec-backfill-${{ github.run_id }}
+      - name: History floor (CONTRACTS.md §E.1)
+        if: always()
+        run: python pipeline/check_history_2018.py --json data/briefs/quarterly/_coverage_2018.json | tail -3
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "energy-desk-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/briefs/ data/workbooks/ data/fincept/macro_deflators.json data/_state/backfill_report.json data/bars/ 2>/dev/null || true
+          git reset -q data/briefs/runs 2>/dev/null || true
+          git diff --cached --quiet && { echo "Nothing new."; exit 0; }
+          git commit -m "data(backfill): SEC history, fills, deflators, prep, workbooks, quants, figures $(date -u +%F)"
+          git pull --rebase --autostash -q && git -c push.negotiate=true push
