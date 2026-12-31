@@ -1,6 +1,6 @@
 {
  "ticker": "INVX",
- "generated_at": "2026-12-31T10:21-06:00",
+ "generated_at": "2026-12-31T10:40-06:00",
  "regime": [
   "Funding pressure, at the ceiling: SOFR 4.20% is +5 bp to IORB 4.15%; standing repo rate 4.25%.",
   "ON RRP buffer drained at $0.6 bn: drains now fall on reserves.",
@@ -16,7 +16,7 @@
   "name": "Innovex International, Inc.",
   "rank": null,
   "market_cap_bn": 1.5,
-  "buyback_yield_pct": null,
+  "buyback_yield_pct": 0.94,
   "status_today": "blackout (estimated)",
   "fiscal_year_end": "1231",
   "note": null
@@ -44,69 +44,66 @@
   "label": "estimated"
  },
  "buybacks": {
-  "tag": "PaymentsForRepurchaseOfCommonStock",
-  "ttm_usd_bn": null,
-  "ttm_through": "2023-12-31",
+  "tag": "PaymentsForRepurchaseOfEquity",
+  "ttm_usd_bn": 0.01,
+  "ttm_through": "2026-09-30",
   "quarters": [
    {
-    "end": "2021-03-31",
+    "end": "2024-03-31",
     "usd_bn": 0.0
    },
    {
-    "end": "2021-06-30",
+    "end": "2024-06-30",
     "usd_bn": 0.0
    },
    {
-    "end": "2021-09-30",
+    "end": "2024-09-30",
+    "usd_bn": 0.0
+   },
+   {
+    "end": "2024-12-31",
+    "usd_bn": 0.0
+   },
+   {
+    "end": "2025-03-31",
     "usd_bn": 0.001
    },
    {
-    "end": "2021-12-31",
-    "usd_bn": 0.023
+    "end": "2025-06-30",
+    "usd_bn": 0.009
    },
    {
-    "end": "2022-03-31",
-    "usd_bn": 0.006
-   },
-   {
-    "end": "2022-06-30",
-    "usd_bn": 0.004
-   },
-   {
-    "end": "2022-09-30",
-    "usd_bn": 0.011
-   },
-   {
-    "end": "2022-12-31",
+    "end": "2025-09-30",
     "usd_bn": 0.0
    },
    {
-    "end": "2023-03-31",
+    "end": "2025-12-31",
     "usd_bn": 0.0
    },
    {
-    "end": "2023-06-30",
-    "usd_bn": 0.0
+    "end": "2026-03-31",
+    "usd_bn": 0.014
    },
    {
-    "end": "2023-09-30",
-    "usd_bn": 0.0
+    "end": "2026-06-30",
+    "usd_bn": -0.0
    },
    {
-    "end": "2023-12-31",
+    "end": "2026-09-30",
     "usd_bn": 0.0
    }
   ]
  },
  "text": [
   "Buyback window today: blackout (estimated).",
-  "Next estimated release 2027-02-23 (quarter-end plus 54 days (its lag for the same fiscal quarter a year earlier)); estimated blackout 2026-12-17 to 2027-02-24."
+  "Next estimated release 2027-02-23 (quarter-end plus 54 days (its lag for the same fiscal quarter a year earlier)); estimated blackout 2026-12-17 to 2027-02-24.",
+  "Repurchases over the four quarters to 2026-09-30: 0.01 bn, 0.94% of market cap."
  ],
  "next_sessions": [
   {
    "date": "2026-12-31",
    "net_bn": 61.7,
-   "label": "announced",
+   "label": "estimated",
    "events": [
     "Treasury settlement",
     "Year-end"
@@ -121,7 +118,7 @@
   {
    "date": "2027-01-05",
    "net_bn": -3.8,
-   "label": "announced",
+   "label": "estimated",
    "events": [
     "Treasury settlement"
    ]
@@ -135,7 +132,7 @@
   {
    "date": "2027-01-07",
    "net_bn": 20.9,
-   "label": "announced",
+   "label": "estimated",
    "events": [
     "Treasury settlement"
    ]
@@ -184,6 +181,21 @@
    "confidence": "known"
   },
   {
+   "label": "buybacks ttm",
+   "value": 0.01,
+   "unit": "$ bn",
+   "source": "data/liquidity/buybacks.json (SEC XBRL PaymentsForRepurchaseOfEquity)",
+   "confidence": "known",
+   "derived": "ttm_usd / 1e9"
+  },
+  {
+   "label": "buyback yield",
+   "value": 0.94,
+   "unit": "%",
+   "source": "data/liquidity/buybacks.json",
+   "confidence": "known"
+  },
+  {
    "label": "next release",
    "value": "2027-02-23",
    "unit": "date",
@@ -195,21 +207,21 @@
    "value": 61.7,
    "unit": "$ bn",
    "source": "data/liquidity/calendar.json",
-   "confidence": "announced"
+   "confidence": "estimated"
   },
   {
    "label": "net 2027-01-05",
    "value": -3.8,
    "unit": "$ bn",
    "source": "data/liquidity/calendar.json",
-   "confidence": "announced"
+   "confidence": "estimated"
   },
   {
    "label": "net 2027-01-07",
    "value": 20.9,
    "unit": "$ bn",
    "source": "data/liquidity/calendar.json",
-   "confidence": "announced"
+   "confidence": "estimated"
   },
   {
    "label": "net 2027-01-12",
