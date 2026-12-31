@@ -224,6 +224,8 @@ def morning(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
             F.add(f"net {d['date']}", d["net_bn"], "$ bn", "data/liquidity/calendar.json", d["net_label"])
         if d.get("pct_of_reserves") is not None:
             F.add(f"pct reserves {d['date']}", d["pct_of_reserves"], "%", "data/liquidity/calendar.json", d["net_label"])
+        if d.get("rrp_cover") is not None:
+            F.add(f"rrp cover {d['date']}", d["rrp_cover"], "share", "data/liquidity/calendar.json", d["net_label"])
         md.append(f"| {d['weekday']} {d['date'][5:]} | {ev} | {fmt_bn(d['net_bn'])} | {tag(d['net_label'])} | "
                   f"{'' if d.get('pct_of_reserves') is None else f'{d['pct_of_reserves']:+.2f}%'} | "
                   f"{'' if d.get('rrp_cover') is None else f'{100 * d['rrp_cover']:.0f}%'} | {', '.join(EVENT_NAMES[c] for c in cls if not c.startswith('C')) or ''} |")
