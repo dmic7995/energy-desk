@@ -25,7 +25,7 @@ Cross-checks run on every build (`status.json`): the auction-based net settlemen
 
 **Direction.** Cash paid into the TGA leaves the banking system: it comes out of reserves, or out of ON RRP while RRP still holds money. Positive net = drain; negative = add.
 
-**Treasury settlements.** Gross = the public offering amounts settling that day (Fed add-ons are not new cash). Maturing = Treasury's own announced figure for publicly held securities maturing on the issue date. Treasury states it once for bills and once for notes and bonds together, so the two are summed, not each row. Where no announcement covers a date yet, maturing = par issued for the CUSIPs maturing that day less the Fed's current holdings of them (SOMA).
+**Treasury settlements.** Gross = the public offering amounts settling that day (Fed add-ons are not new cash). Maturing = Treasury's own announced figure for publicly held securities maturing on the issue date. Treasury states it once for bills and once for notes and bonds together, so the two are summed, not each row. Where a group has no announced figure (TreasuryDirect does not carry it, and Fiscal Data's copy lags), that group's maturing amount is estimated: par issued for the CUSIPs maturing, less what the Fed held in the weekly SOMA holdings just before the date (the latest holdings for dates ahead). Securities maturing on a weekend or holiday are paid the next business day, so that is where they count. After the fact, a day's settlement net is the Daily Treasury Statement's debt cash issues less redemptions (known); the auction-based figure stays in the detail.
 
 **Labels.**
 - *Known*: published after the fact (auction results, the Daily Treasury Statement, outstanding debt).
@@ -55,10 +55,11 @@ The bands label the state; they are not forecasts. A regime explains why the sam
 The universe is the top 50 US-headquartered companies by market cap, plus the energy coverage list (`data/stocks.json`, group Coverage). Market cap = latest close × shares on the latest 10-Q/10-K cover. Multi-class companies are read from the filing's XBRL instance; Berkshire's Class A counts as 1,500 Class B shares.
 
 - **Blackout:** from 14 calendar days before the fiscal quarter-end through the first business day after the earnings release. The window reopens on the second business day after it.
-- **Release:** the first 8-K with Item 2.02 filed after the quarter-end, within 75 days. Without one, the 10-Q/10-K filing date.
-- **Next quarter:** month-end filers add three months. 52/53-week filers take the quarter four back plus 52 weeks. The next release is the quarter-end plus the company's lag for the same fiscal quarter a year earlier, or the median of its last four interim lags.
+- **Release:** the last 8-K with Item 2.02 filed after the quarter-end and no later than that quarter's 10-Q/10-K (within 75 days). An earlier Item 2.02 in that window is usually deliveries, a pre-announcement or a charge (TSLA, ABBV). Without one, the 10-Q/10-K filing date.
+- **Next quarter:** month-end filers add three months. 52/53-week filers add 13 weeks, except that the fiscal-year quarter ends where the company's year ends: the last given weekday of its month (NVDA) or that weekday nearest the month-end (DIS), so it runs 13 or 14 weeks. The next release is the quarter-end plus the company's lag for the same fiscal quarter a year earlier, or the median of its last four interim lags.
 - **Cycles:** companies are grouped by quarter-end month: Mar/Jun/Sep/Dec, Jan/Apr/Jul/Oct, Feb/May/Aug/Nov.
-- **Buyback dollars:** us-gaap `PaymentsForRepurchaseOfCommonStock`, un-accumulated from year-to-date filings. Trailing four quarters, and as a share of market cap.
+- **Buyback dollars:** the repurchase tag the company reports now (`PaymentsForRepurchaseOfCommonStock` or `PaymentsForRepurchaseOfEquity`). Trailing four quarters = latest year-to-date + prior fiscal year − prior year's same year-to-date, from reported facts (company facts when the concept endpoint is partial). A figure older than 200 days is not used for the yield.
+- **Market cap** only for 10-Q filers: a 20-F/40-F cover counts ordinary shares while the US price is per ADR.
 
 Caveats:
 - Company policies differ and are rarely published.
@@ -69,6 +70,8 @@ Caveats:
 ## 5. Swing-range study
 
 The test is fixed in `prereg.yml` (questions, events, windows, controls, statistics, verdicts) and summarised here.
+
+Implementation notes (choices the file does not spell out, and corrections made after an independent review on 2026-12-31) are listed in `pipeline/liquidity/swing_study.py` and printed in every result file. The pre-registration itself did not change.
 
 **Primary outcome: daily log range.** The mean daily log(high/low) in a window, against its own median over sessions t0−62..t0−3. Each session's high and low come from one contract, so roll jumps between contracts do not enter. This follows `ml4t-continuous-futures`.
 
