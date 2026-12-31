@@ -71,8 +71,8 @@ def check_quarterly(doc: dict) -> dict:
     return res
 
 
-def check_workbook(tk: str, fl: str, end: str | None) -> dict:
-    p = ROOT / "data" / "workbooks" / "xlsx" / f"{tk.replace(':', '_')}_PPI_Reconciliation.xlsx"
+def check_workbook(tk: str, fl: str, end: str | None, path: Path | None = None) -> dict:
+    p = path or ROOT / "data" / "workbooks" / "xlsx" / f"{tk.replace(':', '_')}_PPI_Reconciliation.xlsx"
     if not p.exists():
         return {"workbook": "missing"}
     try:

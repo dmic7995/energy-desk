@@ -54,15 +54,43 @@ def company_doc(tk: str, cm) -> tuple[dict, str, str]:
     if doc is None:
         doc = {"ticker": tk, "fincept": {"profile": {"companyName": name, "industry": ind, "description": desc}, "info": {}, "financials": {}, "sec_xbrl": {}}}
     info = doc["fincept"].setdefault("info", {})
-    if cik and not info.get("shares_outstanding"):
+    if cik:
         # cover-page share count (dei:EntityCommonStockSharesOutstanding): lets the builder derive EPS = net income / shares
-        # for issuers whose releases print no per-share figure; the workbook marks those quarters as derived
+        # for issuers whose releases print no per-share figure; the workbook marks those quarters as derived. The filing is
+        # the source of record and counts ordinary shares; a vendor count can be ADRs (EC: 2.06bn ADRs vs 41.1bn shares).
         import sec_common as sec
         facts = sec.get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json", as_json=True, ttl_hours=24 * 7) or {}
         obs = ((facts.get("facts", {}).get("dei", {}).get("EntityCommonStockSharesOutstanding", {}) or {}).get("units", {}) or {}).get("shares", [])
         if obs:
             info["shares_outstanding"] = sorted(obs, key=lambda o: o.get("end", ""))[-1]["val"]
+            info["shares_outstanding_source"] = "SEC dei:EntityCommonStockSharesOutstanding"
     return doc, sic, f"{name} {ind} {desc[:600]}"
+
+
+def _gaps(wb: dict) -> int:
+    return sum(len(v) for v in (wb.get("missing") or {}).values())
+
+
+def guarded_build(tk: str, make) -> tuple:
+    """Build into a scratch folder and replace the stored workbook only if the new one is at least as complete,
+    measured on the current history window (a rebuild must never leave a workbook with fewer quarters)."""
+    import shutil
+    import tempfile
+    XLSX.mkdir(parents=True, exist_ok=True)
+    q = json.loads((chk.ROOT / "data/briefs/quarterly" / f"{tk.replace(':', '_')}.json").read_text())
+    fl, _ = chk.floor_for(q)
+    dest = XLSX / f"{tk.replace(':', '_')}_PPI_Reconciliation.xlsx"
+    with tempfile.TemporaryDirectory() as d:
+        built = make(Path(d))
+        if not built:
+            return None, {"workbook": "not built"}, ""
+        new = chk.check_workbook(tk, fl, q.get("end_q"), Path(built))
+        if dest.exists():
+            old = chk.check_workbook(tk, fl, q.get("end_q"), dest)
+            if _gaps(new) > _gaps(old):
+                return dest, old, f" (stored workbook kept: rebuild had {_gaps(new) - _gaps(old)} more gaps)"
+        shutil.move(str(built), dest)
+    return dest, new, ""
 
 
 def build(tk: str, cm, keep_deflator: bool = False) -> dict:
@@ -71,12 +99,8 @@ def build(tk: str, cm, keep_deflator: bool = False) -> dict:
     saved = dfit.OUT / f"{tk.replace(':', '_')}.json"
     if keep_deflator and not saved.exists():
         # workbook was built on the classic subsector path; rebuild it the same way so the deflator does not move
-        XLSX.mkdir(parents=True, exist_ok=True)
-        path = build_ppi_workbook(tk, fincept_doc=doc, out_dir=XLSX)
-        q = json.loads((chk.ROOT / "data/briefs/quarterly" / f"{tk.replace(':', '_')}.json").read_text())
-        fl, _ = chk.floor_for(q)
-        wb = chk.check_workbook(tk, fl, q.get("end_q")) if path else {"workbook": "not built"}
-        return {"ticker": tk, "deflator": "unchanged (classic subsector path)", "method": "kept", "r2": None,
+        path, wb, kept = guarded_build(tk, lambda d: build_ppi_workbook(tk, fincept_doc=doc, out_dir=d))
+        return {"ticker": tk, "deflator": "unchanged (classic subsector path)", "method": "kept" + kept, "r2": None,
                 "workbook": path.name if path else None, "workbook_gaps": {k: len(v) for k, v in (wb.get("missing") or {}).items()}}
     if keep_deflator:
         choice = json.loads(saved.read_text())  # reuse the recorded choice; no refit, file untouched
@@ -97,12 +121,8 @@ def build(tk: str, cm, keep_deflator: bool = False) -> dict:
                               + " Candidates scored (R² of revenue changes on price changes): "
                               + "; ".join(f"{c['series']} {c['r2']}" for c in choice["candidates"][:6]) + ".",
     }
-    XLSX.mkdir(parents=True, exist_ok=True)
-    path = build_ppi_workbook(tk, fincept_doc=doc, macro_doc=macro, out_dir=XLSX, deflator_override=override)
-    q = json.loads((chk.ROOT / "data/briefs/quarterly" / f"{tk.replace(':', '_')}.json").read_text())
-    fl, _ = chk.floor_for(q)
-    wb = chk.check_workbook(tk, fl, q.get("end_q")) if path else {"workbook": "not built"}
-    return {"ticker": tk, "deflator": sid, "method": choice["method"], "r2": choice.get("r2"), "workbook": path.name if path else None,
+    path, wb, kept = guarded_build(tk, lambda d: build_ppi_workbook(tk, fincept_doc=doc, macro_doc=macro, out_dir=d, deflator_override=override))
+    return {"ticker": tk, "deflator": sid, "method": choice["method"] + kept, "r2": choice.get("r2"), "workbook": path.name if path else None,
             "workbook_gaps": {k: len(v) for k, v in (wb.get("missing") or {}).items()}}
 
 
