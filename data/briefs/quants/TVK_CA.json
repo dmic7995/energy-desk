@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "TVK:CA — Volatility Clustering",
-        "summary": "Volatility clustering (TVK:CA, as of 2026-11-27): regime `high_vol_cluster` (20d ann. vol 47.20%, 90.4th pct; 63d ann. vol 37.44%, 79.8th pct; EWMA vol 43.43%). Autocorrelation check (TVK:CA): raw lag-1 -0.0684 vs. |r| lag-1 0.2102, lag-5 0.0902, lag-10 0.0896 (r^2 lag-1 0.0617, clustering spread 0.2786; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (TVK:CA, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 54.12%, 94.6th pct; 63d ann. vol 45.42%, 89.3th pct; EWMA vol 46.27%). Autocorrelation check (TVK:CA): raw lag-1 -0.0699 vs. |r| lag-1 0.2053, lag-5 0.0885, lag-10 0.0868 (r^2 lag-1 0.0610, clustering spread 0.2752; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "TVK:CA — Regime Momentum",
-        "summary": "Regime momentum (TVK:CA, as of 2026-11-27): `high_vol_rebound_crash_risk` (63d -4.76%, 20d +1.81%, 126d -28.77%; 20d vol 47.20%, 90th pct). Rebound vs. trend context (TVK:CA): last 5 sessions +7.50% (elevated vol rebound/whipsaw watch, history 3215d/141d target)."
+        "summary": "Regime momentum (TVK:CA, as of 2026-12-30): `volatile_trend` (63d +18.45%, 20d +17.43%, 126d +15.49%; 20d vol 54.12%, 95th pct). Rebound vs. trend context (TVK:CA): last 5 sessions -2.41% (elevated vol rebound/whipsaw watch, history 3236d/141d target)."
       },
       {
         "title": "TVK:CA — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +4.92% / ID -32.11%",
-        "metric_secondary": "Tot -28.77%",
-        "summary": "TVK:CA [Energy / Tabula] (126d to 2026-11-27): overnight +4.92% vs. intraday -32.11% (total -28.77%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +11.54% / ID +3.54%",
+        "metric_secondary": "Tot +15.49%",
+        "summary": "TVK:CA [Energy / Tabula] (126d to 2026-12-30): overnight +11.54% vs. intraday +3.54% (total +15.49%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (TVK:CA, as of 2026-11-27): regime `high_vol_cluster` (20d ann. vol 47.20%, 90.4th pct; 63d ann. vol 37.44%, 79.8th pct; EWMA vol 43.43%). Autocorrelation check (TVK:CA): raw lag-1 -0.0684 vs. |r| lag-1 0.2102, lag-5 0.0902, lag-10 0.0896 (r^2 lag-1 0.0617, clustering spread 0.2786; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (TVK:CA, as of 2026-11-27): `high_vol_rebound_crash_risk` (63d -4.76%, 20d +1.81%, 126d -28.77%; 20d vol 47.20%, 90th pct). Rebound vs. trend context (TVK:CA): last 5 sessions +7.50% (elevated vol rebound/whipsaw watch, history 3215d/141d target).",
-      "TVK:CA [Energy / Tabula] (126d to 2026-11-27): overnight +4.92% vs. intraday -32.11% (total -28.77%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (TVK:CA, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 54.12%, 94.6th pct; 63d ann. vol 45.42%, 89.3th pct; EWMA vol 46.27%). Autocorrelation check (TVK:CA): raw lag-1 -0.0699 vs. |r| lag-1 0.2053, lag-5 0.0885, lag-10 0.0868 (r^2 lag-1 0.0610, clustering spread 0.2752; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (TVK:CA, as of 2026-12-30): `volatile_trend` (63d +18.45%, 20d +17.43%, 126d +15.49%; 20d vol 54.12%, 95th pct). Rebound vs. trend context (TVK:CA): last 5 sessions -2.41% (elevated vol rebound/whipsaw watch, history 3236d/141d target).",
+      "TVK:CA [Energy / Tabula] (126d to 2026-12-30): overnight +11.54% vs. intraday +3.54% (total +15.49%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "TVK:CA",
       "status": "ok",
-      "as_of": "2026-11-27",
-      "bars_count": 3215,
+      "as_of": "2026-12-30",
+      "bars_count": 3236,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "high_vol_cluster",
       "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 47.2,
-      "med_annualized_vol_pct": 37.44,
-      "ewma_annualized_vol_pct": 43.43,
-      "vol_percentile": 90.36,
-      "med_vol_percentile": 79.85,
-      "autocorr_raw_lag1": -0.0684,
-      "autocorr_abs_lag1": 0.2102,
-      "autocorr_abs_lag5": 0.0902,
-      "autocorr_abs_lag10": 0.0896,
-      "autocorr_sq_lag1": 0.0617,
-      "autocorr_sq_lag5": 0.0149,
-      "abs_minus_raw_lag1": 0.2786,
+      "annualized_vol_pct": 54.12,
+      "med_annualized_vol_pct": 45.42,
+      "ewma_annualized_vol_pct": 46.27,
+      "vol_percentile": 94.56,
+      "med_vol_percentile": 89.28,
+      "autocorr_raw_lag1": -0.0699,
+      "autocorr_abs_lag1": 0.2053,
+      "autocorr_abs_lag5": 0.0885,
+      "autocorr_abs_lag10": 0.0868,
+      "autocorr_sq_lag1": 0.061,
+      "autocorr_sq_lag5": 0.0146,
+      "abs_minus_raw_lag1": 0.2752,
       "brief_bullets": [
-        "Volatility clustering (TVK:CA, as of 2026-11-27): regime `high_vol_cluster` (20d ann. vol 47.20%, 90.4th pct; 63d ann. vol 37.44%, 79.8th pct; EWMA vol 43.43%).",
-        "Autocorrelation check (TVK:CA): raw lag-1 -0.0684 vs. |r| lag-1 0.2102, lag-5 0.0902, lag-10 0.0896 (r^2 lag-1 0.0617, clustering spread 0.2786; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (TVK:CA, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 54.12%, 94.6th pct; 63d ann. vol 45.42%, 89.3th pct; EWMA vol 46.27%).",
+        "Autocorrelation check (TVK:CA): raw lag-1 -0.0699 vs. |r| lag-1 0.2053, lag-5 0.0885, lag-10 0.0868 (r^2 lag-1 0.0610, clustering spread 0.2752; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "Volatility clustering (TVK:CA, as of 2026-11-27): regime `high_vol_cluster` (20d ann. vol 47.20%, 90.4th pct; 63d ann. vol 37.44%, 79.8th pct; EWMA vol 43.43%). Autocorrelation check (TVK:CA): raw lag-1 -0.0684 vs. |r| lag-1 0.2102, lag-5 0.0902, lag-10 0.0896 (r^2 lag-1 0.0617, clustering spread 0.2786; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (TVK:CA, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 54.12%, 94.6th pct; 63d ann. vol 45.42%, 89.3th pct; EWMA vol 46.27%). Autocorrelation check (TVK:CA): raw lag-1 -0.0699 vs. |r| lag-1 0.2053, lag-5 0.0885, lag-10 0.0868 (r^2 lag-1 0.0610, clustering spread 0.2752; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,15 +80,13 @@
       "symbol": "TVK:CA",
       "subsector": "energy",
       "pair_symbol": "WHK",
-      "as_of": "2026-11-27",
-      "normalized_distance": 0.042,
-      "overlap_obs": 117,
-      "adf_t_stat": -4.437,
-      "cointegrated": true,
-      "half_life_days": 2.0,
-      "spread_z_score": -0.54,
-      "status": "ok",
-      "brief_summary": "TVK:CA / WHK (energy): cointegrated (t=-4.44), half-life 2.0d, z=-0.54."
+      "normalized_distance": 0.0652,
+      "overlap_obs": 137,
+      "adf_t_stat": -2.673,
+      "cointegrated": false,
+      "half_life_days": null,
+      "status": "not_cointegrated",
+      "brief_summary": "TVK:CA / WHK (energy): failed Engle-Granger cointegration (t=-2.67); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -106,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "TVK:CA",
       "status": "ok",
-      "as_of": "2026-11-27",
-      "bars_count": 3215,
+      "as_of": "2026-12-30",
+      "bars_count": 3236,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -4.76,
-      "momentum_20d_pct": 1.81,
-      "momentum_126d_pct": -28.77,
-      "recent_5d_pct": 7.5,
-      "ann_vol_pct": 47.2,
-      "vol_percentile": 90.4,
-      "regime": "high_vol_rebound_crash_risk",
+      "momentum_pct": 18.45,
+      "momentum_20d_pct": 17.43,
+      "momentum_126d_pct": 15.49,
+      "recent_5d_pct": -2.41,
+      "ann_vol_pct": 54.12,
+      "vol_percentile": 94.6,
+      "regime": "volatile_trend",
       "brief_bullets": [
-        "Regime momentum (TVK:CA, as of 2026-11-27): `high_vol_rebound_crash_risk` (63d -4.76%, 20d +1.81%, 126d -28.77%; 20d vol 47.20%, 90th pct).",
-        "Rebound vs. trend context (TVK:CA): last 5 sessions +7.50% (elevated vol rebound/whipsaw watch, history 3215d/141d target)."
+        "Regime momentum (TVK:CA, as of 2026-12-30): `volatile_trend` (63d +18.45%, 20d +17.43%, 126d +15.49%; 20d vol 54.12%, 95th pct).",
+        "Rebound vs. trend context (TVK:CA): last 5 sessions -2.41% (elevated vol rebound/whipsaw watch, history 3236d/141d target)."
       ],
-      "brief_summary": "Regime momentum (TVK:CA, as of 2026-11-27): `high_vol_rebound_crash_risk` (63d -4.76%, 20d +1.81%, 126d -28.77%; 20d vol 47.20%, 90th pct). Rebound vs. trend context (TVK:CA): last 5 sessions +7.50% (elevated vol rebound/whipsaw watch, history 3215d/141d target)."
+      "brief_summary": "Regime momentum (TVK:CA, as of 2026-12-30): `volatile_trend` (63d +18.45%, 20d +17.43%, 126d +15.49%; 20d vol 54.12%, 95th pct). Rebound vs. trend context (TVK:CA): last 5 sessions -2.41% (elevated vol rebound/whipsaw watch, history 3236d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -131,103 +129,103 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-11-27",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": 4.92,
-      "cum_intraday_pct": -32.11,
-      "cum_close_to_close_pct": -28.77,
-      "overnight_ann_vol_pct": 25.73,
-      "intraday_ann_vol_pct": 51.26,
-      "dominant_session": "intraday_open_to_close",
-      "brief_summary": "TVK:CA [Energy / Tabula] (126d to 2026-11-27): overnight +4.92% vs. intraday -32.11% (total -28.77%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "cum_overnight_pct": 11.54,
+      "cum_intraday_pct": 3.54,
+      "cum_close_to_close_pct": 15.49,
+      "overnight_ann_vol_pct": 20.6,
+      "intraday_ann_vol_pct": 38.56,
+      "dominant_session": "overnight_close_to_open",
+      "brief_summary": "TVK:CA [Energy / Tabula] (126d to 2026-12-30): overnight +11.54% vs. intraday +3.54% (total +15.49%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "TVK:CA — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +4.92% / ID -32.11%",
-        "metric_secondary": "Tot -28.77%",
-        "summary": "TVK:CA [Energy / Tabula] (126d to 2026-11-27): overnight +4.92% vs. intraday -32.11% (total -28.77%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +11.54% / ID +3.54%",
+        "metric_secondary": "Tot +15.49%",
+        "summary": "TVK:CA [Energy / Tabula] (126d to 2026-12-30): overnight +11.54% vs. intraday +3.54% (total +15.49%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "TVK:CA",
-      "as_of": "2026-11-27",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 1811,
-          "mean_fwd_return_pct": 0.046,
-          "win_rate_pct": 43.6
+          "signals": 1832,
+          "mean_fwd_return_pct": 0.055,
+          "win_rate_pct": 43.7
         },
         {
           "horizon_days": 5,
-          "signals": 1811,
-          "mean_fwd_return_pct": 0.399,
-          "win_rate_pct": 48.7
+          "signals": 1828,
+          "mean_fwd_return_pct": 0.437,
+          "win_rate_pct": 48.9
         },
         {
           "horizon_days": 20,
-          "signals": 1808,
-          "mean_fwd_return_pct": 1.721,
-          "win_rate_pct": 54.7
+          "signals": 1813,
+          "mean_fwd_return_pct": 1.758,
+          "win_rate_pct": 54.8
         },
         {
           "horizon_days": 60,
-          "signals": 1805,
-          "mean_fwd_return_pct": 6.218,
+          "signals": 1807,
+          "mean_fwd_return_pct": 6.214,
           "win_rate_pct": 64.0
         }
       ],
       "peak_horizon_days": 60,
-      "brief_summary": "TVK:CA: peak forward edge at 60d (+6.22%, win rate 64.0%)."
+      "brief_summary": "TVK:CA: peak forward edge at 60d (+6.21%, win rate 64.0%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "TVK:CA",
       "status": "ok",
-      "as_of": "2026-11-27",
-      "real_ohlc_bars": 2835,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 2856,
       "excluded_close_only_bars": 380,
-      "observations": 2814,
-      "position_switches": 372,
-      "gross_return_pct": 57.51,
+      "observations": 2835,
+      "position_switches": 373,
+      "gross_return_pct": 88.14,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": 57.51,
+          "net_return_pct": 88.14,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": 8.56,
-          "drag_pct_pts": -48.96
+          "net_return_pct": 29.54,
+          "drag_pct_pts": -58.61
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": -37.93,
-          "drag_pct_pts": -95.45
+          "net_return_pct": -26.05,
+          "drag_pct_pts": -114.19
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -75.6,
-          "drag_pct_pts": -133.12
+          "net_return_pct": -71.0,
+          "drag_pct_pts": -159.14
         },
         {
           "cost_bps": 100.0,
-          "net_return_pct": -96.26,
-          "drag_pct_pts": -153.77
+          "net_return_pct": -95.57,
+          "drag_pct_pts": -183.71
         }
       ],
-      "brief_summary": "TVK:CA (real OHLC n=2835, excl=380): gross +57.51%, 372 switches."
+      "brief_summary": "TVK:CA (real OHLC n=2856, excl=380): gross +88.14%, 373 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
       "paper": "Cross-Sectional Return Prediction & Time-Varying IC Literature",
       "universe_type": "energy_only",
-      "universe_size": 53,
+      "universe_size": 60,
       "energy_tickers": [
         "ALVOF",
         "AMPY",
@@ -240,13 +238,18 @@
         "CNX",
         "CPK",
         "CRC",
+        "DHT",
+        "DINO",
+        "EC",
         "EOG",
+        "EQT",
         "EROK",
         "ESOA",
         "FRO",
         "GEI:CA",
         "HMH",
         "HOS",
+        "HP",
         "INVX",
         "JRNGF",
         "KLXE",
@@ -258,6 +261,7 @@
         "NESR",
         "NUCL",
         "PARR",
+        "PBF",
         "PBT",
         "PCCYF",
         "PNRG",
@@ -267,6 +271,7 @@
         "RRC",
         "SGY:CA",
         "SOIL:CA",
+        "STNG",
         "TBN",
         "TGS",
         "TK",
@@ -283,175 +288,181 @@
         "XOM",
         "XPRO"
       ],
-      "months_evaluated": 23,
+      "months_evaluated": 24,
       "monthly_ics": [
         {
           "month": "2024-12",
           "date": "2024-12-31",
-          "n": 47,
-          "ic": 0.0496
+          "n": 54,
+          "ic": 0.0815
         },
         {
           "month": "2025-01",
           "date": "2025-01-31",
-          "n": 47,
-          "ic": 0.0875
+          "n": 54,
+          "ic": 0.0961
         },
         {
           "month": "2025-02",
           "date": "2025-02-28",
-          "n": 47,
-          "ic": -0.0281
+          "n": 54,
+          "ic": 0.0753
         },
         {
           "month": "2025-03",
           "date": "2025-03-31",
-          "n": 47,
-          "ic": 0.284
+          "n": 54,
+          "ic": 0.2321
         },
         {
           "month": "2025-04",
           "date": "2025-04-30",
-          "n": 47,
-          "ic": 0.0191
+          "n": 54,
+          "ic": 0.0796
         },
         {
           "month": "2025-05",
           "date": "2025-05-30",
-          "n": 47,
-          "ic": -0.0189
+          "n": 54,
+          "ic": 0.0297
         },
         {
           "month": "2025-06",
           "date": "2025-06-30",
-          "n": 47,
-          "ic": 0.0463
+          "n": 54,
+          "ic": 0.0291
         },
         {
           "month": "2025-07",
           "date": "2025-07-31",
-          "n": 47,
-          "ic": 0.0161
+          "n": 54,
+          "ic": 0.0288
         },
         {
           "month": "2025-08",
           "date": "2025-08-29",
-          "n": 47,
-          "ic": 0.059
+          "n": 54,
+          "ic": 0.1011
         },
         {
           "month": "2025-09",
           "date": "2025-09-30",
-          "n": 47,
-          "ic": -0.1397
+          "n": 54,
+          "ic": -0.0821
         },
         {
           "month": "2025-10",
           "date": "2025-10-31",
-          "n": 48,
-          "ic": -0.0644
+          "n": 55,
+          "ic": -0.0786
         },
         {
           "month": "2025-11",
           "date": "2025-11-28",
-          "n": 49,
-          "ic": -0.1596
+          "n": 56,
+          "ic": -0.0893
         },
         {
           "month": "2025-12",
           "date": "2025-12-31",
-          "n": 49,
-          "ic": 0.2404
+          "n": 56,
+          "ic": 0.2156
         },
         {
           "month": "2026-01",
           "date": "2026-01-30",
-          "n": 49,
-          "ic": 0.0374
+          "n": 56,
+          "ic": 0.048
         },
         {
           "month": "2026-02",
           "date": "2026-02-27",
-          "n": 49,
-          "ic": -0.1316
+          "n": 56,
+          "ic": -0.2273
         },
         {
           "month": "2026-03",
           "date": "2026-03-31",
-          "n": 50,
-          "ic": -0.2866
+          "n": 57,
+          "ic": -0.2995
         },
         {
           "month": "2026-04",
           "date": "2026-04-30",
-          "n": 50,
-          "ic": 0.0704
+          "n": 57,
+          "ic": 0.0482
         },
         {
           "month": "2026-05",
           "date": "2026-05-29",
-          "n": 51,
-          "ic": 0.0602
+          "n": 58,
+          "ic": 0.0676
         },
         {
           "month": "2026-06",
           "date": "2026-06-30",
-          "n": 52,
-          "ic": -0.1553
+          "n": 59,
+          "ic": -0.0474
         },
         {
           "month": "2026-07",
           "date": "2026-07-31",
-          "n": 53,
-          "ic": 0.1632
+          "n": 60,
+          "ic": 0.1378
         },
         {
           "month": "2026-08",
           "date": "2026-08-31",
-          "n": 53,
-          "ic": -0.0286
+          "n": 60,
+          "ic": -0.0598
         },
         {
           "month": "2026-09",
           "date": "2026-09-30",
-          "n": 53,
-          "ic": 0.1692
+          "n": 60,
+          "ic": 0.1507
         },
         {
           "month": "2026-10",
           "date": "2026-10-30",
-          "n": 36,
-          "ic": -0.0803
+          "n": 60,
+          "ic": 0.1191
+        },
+        {
+          "month": "2026-11",
+          "date": "2026-11-30",
+          "n": 6,
+          "ic": 0.4286
         }
       ],
-      "mean_ic": 0.0091,
-      "std_ic": 0.1347,
-      "icir": 0.068,
+      "mean_ic": 0.0452,
+      "std_ic": 0.1487,
+      "icir": 0.304,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=53, 23m): mean +0.0091, std 0.1347, ICIR +0.07."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "TVK:CA",
       "status": "ok",
-      "as_of": "2026-11-27",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
       "lower_vol_mult": 1.5,
-      "avg_upper_barrier_pct": 2.9,
-      "avg_lower_barrier_pct": 2.9,
+      "avg_upper_barrier_pct": 2.91,
+      "avg_lower_barrier_pct": 2.91,
       "max_holding_days": 10,
-      "events_labeled": 3194,
+      "events_labeled": 3215,
       "counts": {
-        "upper_hit": 1351,
+        "upper_hit": 1364,
         "lower_hit": 1179,
-        "vertical_expiry": 664
+        "vertical_expiry": 672
       },
-      "upper_hit_pct": 42.3,
-      "lower_hit_pct": 36.9,
-      "brief_summary": "TVK:CA (vol-scaled avg +2.9%/-2.9%, 10d): upper 42.3%, lower 36.9%, expiry 664."
+      "upper_hit_pct": 42.4,
+      "lower_hit_pct": 36.7,
+      "brief_summary": "TVK:CA (vol-scaled avg +2.91%/-2.91%, 10d): upper 42.4%, lower 36.7%, expiry 672."
     }
   }
 }

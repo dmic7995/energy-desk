@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "VLERF — Volatility Clustering",
-        "summary": "Volatility clustering (VLERF, as of 2026-12-04): regime `normal_vol` (20d ann. vol 55.78%, 42.6th pct; 63d ann. vol 45.59%, 12.8th pct; EWMA vol 54.38%). Autocorrelation check (VLERF): raw lag-1 -0.1091 vs. |r| lag-1 0.2272, lag-5 0.0809, lag-10 0.0560 (r^2 lag-1 0.2482, clustering spread 0.3363; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (VLERF, as of 2026-12-30): regime `low_vol_compression` (20d ann. vol 38.85%, 19.8th pct; 63d ann. vol 45.68%, 12.9th pct; EWMA vol 40.22%). Autocorrelation check (VLERF): raw lag-1 -0.1089 vs. |r| lag-1 0.2272, lag-5 0.0811, lag-10 0.0559 (r^2 lag-1 0.2483, clustering spread 0.3361; vol term structure: normal_or_flat)."
       },
       {
         "title": "VLERF — Regime Momentum",
-        "summary": "Regime momentum (VLERF, as of 2026-12-04): `negative_or_choppy` (63d -7.46%, 20d -10.14%, 126d +15.97%; 20d vol 55.78%, 43th pct). Rebound vs. trend context (VLERF): last 5 sessions +2.65% (sub-75th pct vol window, history 3605d/141d target)."
+        "summary": "Regime momentum (VLERF, as of 2026-12-30): `negative_or_choppy` (63d -10.91%, 20d -2.94%, 126d +27.13%; 20d vol 38.85%, 20th pct). Rebound vs. trend context (VLERF): last 5 sessions -0.04% (sub-75th pct vol window, history 3622d/141d target)."
       },
       {
         "title": "VLERF — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON -26.42% / ID +57.61%",
-        "metric_secondary": "Tot +15.97%",
-        "summary": "VLERF [Energy / Tabula] (126d to 2026-12-04): overnight -26.42% vs. intraday +57.61% (total +15.97%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON -12.43% / ID +45.18%",
+        "metric_secondary": "Tot +27.13%",
+        "summary": "VLERF [Energy / Tabula] (126d to 2026-12-30): overnight -12.43% vs. intraday +45.18% (total +27.13%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (VLERF, as of 2026-12-04): regime `normal_vol` (20d ann. vol 55.78%, 42.6th pct; 63d ann. vol 45.59%, 12.8th pct; EWMA vol 54.38%). Autocorrelation check (VLERF): raw lag-1 -0.1091 vs. |r| lag-1 0.2272, lag-5 0.0809, lag-10 0.0560 (r^2 lag-1 0.2482, clustering spread 0.3363; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (VLERF, as of 2026-12-04): `negative_or_choppy` (63d -7.46%, 20d -10.14%, 126d +15.97%; 20d vol 55.78%, 43th pct). Rebound vs. trend context (VLERF): last 5 sessions +2.65% (sub-75th pct vol window, history 3605d/141d target).",
-      "VLERF [Energy / Tabula] (126d to 2026-12-04): overnight -26.42% vs. intraday +57.61% (total +15.97%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (VLERF, as of 2026-12-30): regime `low_vol_compression` (20d ann. vol 38.85%, 19.8th pct; 63d ann. vol 45.68%, 12.9th pct; EWMA vol 40.22%). Autocorrelation check (VLERF): raw lag-1 -0.1089 vs. |r| lag-1 0.2272, lag-5 0.0811, lag-10 0.0559 (r^2 lag-1 0.2483, clustering spread 0.3361; vol term structure: normal_or_flat).",
+      "Regime momentum (VLERF, as of 2026-12-30): `negative_or_choppy` (63d -10.91%, 20d -2.94%, 126d +27.13%; 20d vol 38.85%, 20th pct). Rebound vs. trend context (VLERF): last 5 sessions -0.04% (sub-75th pct vol window, history 3622d/141d target).",
+      "VLERF [Energy / Tabula] (126d to 2026-12-30): overnight -12.43% vs. intraday +45.18% (total +27.13%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "VLERF",
       "status": "ok",
-      "as_of": "2026-12-04",
-      "bars_count": 3605,
+      "as_of": "2026-12-30",
+      "bars_count": 3622,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
-      "regime": "normal_vol",
-      "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 55.78,
-      "med_annualized_vol_pct": 45.59,
-      "ewma_annualized_vol_pct": 54.38,
-      "vol_percentile": 42.62,
-      "med_vol_percentile": 12.76,
-      "autocorr_raw_lag1": -0.1091,
+      "regime": "low_vol_compression",
+      "term_structure": "normal_or_flat",
+      "annualized_vol_pct": 38.85,
+      "med_annualized_vol_pct": 45.68,
+      "ewma_annualized_vol_pct": 40.22,
+      "vol_percentile": 19.82,
+      "med_vol_percentile": 12.87,
+      "autocorr_raw_lag1": -0.1089,
       "autocorr_abs_lag1": 0.2272,
-      "autocorr_abs_lag5": 0.0809,
-      "autocorr_abs_lag10": 0.056,
-      "autocorr_sq_lag1": 0.2482,
-      "autocorr_sq_lag5": 0.0529,
-      "abs_minus_raw_lag1": 0.3363,
+      "autocorr_abs_lag5": 0.0811,
+      "autocorr_abs_lag10": 0.0559,
+      "autocorr_sq_lag1": 0.2483,
+      "autocorr_sq_lag5": 0.053,
+      "abs_minus_raw_lag1": 0.3361,
       "brief_bullets": [
-        "Volatility clustering (VLERF, as of 2026-12-04): regime `normal_vol` (20d ann. vol 55.78%, 42.6th pct; 63d ann. vol 45.59%, 12.8th pct; EWMA vol 54.38%).",
-        "Autocorrelation check (VLERF): raw lag-1 -0.1091 vs. |r| lag-1 0.2272, lag-5 0.0809, lag-10 0.0560 (r^2 lag-1 0.2482, clustering spread 0.3363; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (VLERF, as of 2026-12-30): regime `low_vol_compression` (20d ann. vol 38.85%, 19.8th pct; 63d ann. vol 45.68%, 12.9th pct; EWMA vol 40.22%).",
+        "Autocorrelation check (VLERF): raw lag-1 -0.1089 vs. |r| lag-1 0.2272, lag-5 0.0811, lag-10 0.0559 (r^2 lag-1 0.2483, clustering spread 0.3361; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (VLERF, as of 2026-12-04): regime `normal_vol` (20d ann. vol 55.78%, 42.6th pct; 63d ann. vol 45.59%, 12.8th pct; EWMA vol 54.38%). Autocorrelation check (VLERF): raw lag-1 -0.1091 vs. |r| lag-1 0.2272, lag-5 0.0809, lag-10 0.0560 (r^2 lag-1 0.2482, clustering spread 0.3363; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (VLERF, as of 2026-12-30): regime `low_vol_compression` (20d ann. vol 38.85%, 19.8th pct; 63d ann. vol 45.68%, 12.9th pct; EWMA vol 40.22%). Autocorrelation check (VLERF): raw lag-1 -0.1089 vs. |r| lag-1 0.2272, lag-5 0.0811, lag-10 0.0559 (r^2 lag-1 0.2483, clustering spread 0.3361; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -79,14 +79,14 @@
       "paper": "Gatev, Goetzmann & Rouwenhorst (2006), Pairs Trading",
       "symbol": "VLERF",
       "subsector": "energy",
-      "pair_symbol": "EROK",
-      "normalized_distance": 0.1851,
-      "overlap_obs": 142,
-      "adf_t_stat": -1.254,
+      "pair_symbol": "SGY:CA",
+      "normalized_distance": 0.1574,
+      "overlap_obs": 252,
+      "adf_t_stat": -1.881,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "VLERF / EROK (energy): failed Engle-Granger cointegration (t=-1.25); half-life omitted."
+      "brief_summary": "VLERF / SGY:CA (energy): failed Engle-Granger cointegration (t=-1.88); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "VLERF",
       "status": "ok",
-      "as_of": "2026-12-04",
-      "bars_count": 3605,
+      "as_of": "2026-12-30",
+      "bars_count": 3622,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -7.46,
-      "momentum_20d_pct": -10.14,
-      "momentum_126d_pct": 15.97,
-      "recent_5d_pct": 2.65,
-      "ann_vol_pct": 55.78,
-      "vol_percentile": 42.6,
+      "momentum_pct": -10.91,
+      "momentum_20d_pct": -2.94,
+      "momentum_126d_pct": 27.13,
+      "recent_5d_pct": -0.04,
+      "ann_vol_pct": 38.85,
+      "vol_percentile": 19.8,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (VLERF, as of 2026-12-04): `negative_or_choppy` (63d -7.46%, 20d -10.14%, 126d +15.97%; 20d vol 55.78%, 43th pct).",
-        "Rebound vs. trend context (VLERF): last 5 sessions +2.65% (sub-75th pct vol window, history 3605d/141d target)."
+        "Regime momentum (VLERF, as of 2026-12-30): `negative_or_choppy` (63d -10.91%, 20d -2.94%, 126d +27.13%; 20d vol 38.85%, 20th pct).",
+        "Rebound vs. trend context (VLERF): last 5 sessions -0.04% (sub-75th pct vol window, history 3622d/141d target)."
       ],
-      "brief_summary": "Regime momentum (VLERF, as of 2026-12-04): `negative_or_choppy` (63d -7.46%, 20d -10.14%, 126d +15.97%; 20d vol 55.78%, 43th pct). Rebound vs. trend context (VLERF): last 5 sessions +2.65% (sub-75th pct vol window, history 3605d/141d target)."
+      "brief_summary": "Regime momentum (VLERF, as of 2026-12-30): `negative_or_choppy` (63d -10.91%, 20d -2.94%, 126d +27.13%; 20d vol 38.85%, 20th pct). Rebound vs. trend context (VLERF): last 5 sessions -0.04% (sub-75th pct vol window, history 3622d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,39 +129,39 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": -26.42,
-      "cum_intraday_pct": 57.61,
-      "cum_close_to_close_pct": 15.97,
-      "overnight_ann_vol_pct": 45.97,
-      "intraday_ann_vol_pct": 54.41,
+      "cum_overnight_pct": -12.43,
+      "cum_intraday_pct": 45.18,
+      "cum_close_to_close_pct": 27.13,
+      "overnight_ann_vol_pct": 47.09,
+      "intraday_ann_vol_pct": 56.17,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "VLERF [Energy / Tabula] (126d to 2026-12-04): overnight -26.42% vs. intraday +57.61% (total +15.97%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "VLERF [Energy / Tabula] (126d to 2026-12-30): overnight -12.43% vs. intraday +45.18% (total +27.13%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "VLERF — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON -26.42% / ID +57.61%",
-        "metric_secondary": "Tot +15.97%",
-        "summary": "VLERF [Energy / Tabula] (126d to 2026-12-04): overnight -26.42% vs. intraday +57.61% (total +15.97%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON -12.43% / ID +45.18%",
+        "metric_secondary": "Tot +27.13%",
+        "summary": "VLERF [Energy / Tabula] (126d to 2026-12-30): overnight -12.43% vs. intraday +45.18% (total +27.13%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "VLERF",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 1679,
-          "mean_fwd_return_pct": 0.083,
-          "win_rate_pct": 32.9
+          "signals": 1684,
+          "mean_fwd_return_pct": 0.084,
+          "win_rate_pct": 33.0
         },
         {
           "horizon_days": 5,
-          "signals": 1679,
+          "signals": 1681,
           "mean_fwd_return_pct": 0.943,
           "win_rate_pct": 42.5
         },
@@ -173,59 +173,59 @@
         },
         {
           "horizon_days": 60,
-          "signals": 1642,
-          "mean_fwd_return_pct": 21.221,
-          "win_rate_pct": 48.0
+          "signals": 1658,
+          "mean_fwd_return_pct": 20.862,
+          "win_rate_pct": 47.5
         }
       ],
       "peak_horizon_days": 60,
-      "brief_summary": "VLERF: peak forward edge at 60d (+21.22%, win rate 48.0%)."
+      "brief_summary": "VLERF: peak forward edge at 60d (+20.86%, win rate 47.5%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "VLERF",
       "status": "ok",
-      "as_of": "2026-12-04",
-      "real_ohlc_bars": 1862,
-      "excluded_close_only_bars": 1743,
-      "observations": 1841,
-      "position_switches": 166,
-      "gross_return_pct": 57.16,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 1877,
+      "excluded_close_only_bars": 1745,
+      "observations": 1856,
+      "position_switches": 168,
+      "gross_return_pct": 58.56,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": 57.16,
+          "net_return_pct": 58.56,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": 33.08,
-          "drag_pct_pts": -24.08
+          "net_return_pct": 34.0,
+          "drag_pct_pts": -24.56
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": 3.67,
-          "drag_pct_pts": -53.49
+          "net_return_pct": 4.07,
+          "drag_pct_pts": -54.48
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -31.69,
-          "drag_pct_pts": -88.85
+          "net_return_pct": -31.76,
+          "drag_pct_pts": -90.32
         },
         {
           "cost_bps": 100.0,
-          "net_return_pct": -70.43,
-          "drag_pct_pts": -127.59
+          "net_return_pct": -70.76,
+          "drag_pct_pts": -129.31
         }
       ],
-      "brief_summary": "VLERF (real OHLC n=1862, excl=1743): gross +57.16%, 166 switches."
+      "brief_summary": "VLERF (real OHLC n=1877, excl=1745): gross +58.56%, 168 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
       "paper": "Cross-Sectional Return Prediction & Time-Varying IC Literature",
       "universe_type": "energy_only",
-      "universe_size": 53,
+      "universe_size": 60,
       "energy_tickers": [
         "ALVOF",
         "AMPY",
@@ -238,13 +238,18 @@
         "CNX",
         "CPK",
         "CRC",
+        "DHT",
+        "DINO",
+        "EC",
         "EOG",
+        "EQT",
         "EROK",
         "ESOA",
         "FRO",
         "GEI:CA",
         "HMH",
         "HOS",
+        "HP",
         "INVX",
         "JRNGF",
         "KLXE",
@@ -256,6 +261,7 @@
         "NESR",
         "NUCL",
         "PARR",
+        "PBF",
         "PBT",
         "PCCYF",
         "PNRG",
@@ -265,6 +271,7 @@
         "RRC",
         "SGY:CA",
         "SOIL:CA",
+        "STNG",
         "TBN",
         "TGS",
         "TK",
@@ -281,175 +288,181 @@
         "XOM",
         "XPRO"
       ],
-      "months_evaluated": 23,
+      "months_evaluated": 24,
       "monthly_ics": [
         {
           "month": "2024-12",
           "date": "2024-12-31",
-          "n": 47,
-          "ic": 0.0496
+          "n": 54,
+          "ic": 0.0815
         },
         {
           "month": "2025-01",
           "date": "2025-01-31",
-          "n": 47,
-          "ic": 0.0875
+          "n": 54,
+          "ic": 0.0961
         },
         {
           "month": "2025-02",
           "date": "2025-02-28",
-          "n": 47,
-          "ic": -0.0281
+          "n": 54,
+          "ic": 0.0753
         },
         {
           "month": "2025-03",
           "date": "2025-03-31",
-          "n": 47,
-          "ic": 0.284
+          "n": 54,
+          "ic": 0.2321
         },
         {
           "month": "2025-04",
           "date": "2025-04-30",
-          "n": 47,
-          "ic": 0.0191
+          "n": 54,
+          "ic": 0.0796
         },
         {
           "month": "2025-05",
           "date": "2025-05-30",
-          "n": 47,
-          "ic": -0.0189
+          "n": 54,
+          "ic": 0.0297
         },
         {
           "month": "2025-06",
           "date": "2025-06-30",
-          "n": 47,
-          "ic": 0.0463
+          "n": 54,
+          "ic": 0.0291
         },
         {
           "month": "2025-07",
           "date": "2025-07-31",
-          "n": 47,
-          "ic": 0.0161
+          "n": 54,
+          "ic": 0.0288
         },
         {
           "month": "2025-08",
           "date": "2025-08-29",
-          "n": 47,
-          "ic": 0.059
+          "n": 54,
+          "ic": 0.1011
         },
         {
           "month": "2025-09",
           "date": "2025-09-30",
-          "n": 47,
-          "ic": -0.1397
+          "n": 54,
+          "ic": -0.0821
         },
         {
           "month": "2025-10",
           "date": "2025-10-31",
-          "n": 48,
-          "ic": -0.0644
+          "n": 55,
+          "ic": -0.0786
         },
         {
           "month": "2025-11",
           "date": "2025-11-28",
-          "n": 49,
-          "ic": -0.1596
+          "n": 56,
+          "ic": -0.0893
         },
         {
           "month": "2025-12",
           "date": "2025-12-31",
-          "n": 49,
-          "ic": 0.2404
+          "n": 56,
+          "ic": 0.2156
         },
         {
           "month": "2026-01",
           "date": "2026-01-30",
-          "n": 49,
-          "ic": 0.0374
+          "n": 56,
+          "ic": 0.048
         },
         {
           "month": "2026-02",
           "date": "2026-02-27",
-          "n": 49,
-          "ic": -0.1316
+          "n": 56,
+          "ic": -0.2273
         },
         {
           "month": "2026-03",
           "date": "2026-03-31",
-          "n": 50,
-          "ic": -0.2866
+          "n": 57,
+          "ic": -0.2995
         },
         {
           "month": "2026-04",
           "date": "2026-04-30",
-          "n": 50,
-          "ic": 0.0704
+          "n": 57,
+          "ic": 0.0482
         },
         {
           "month": "2026-05",
           "date": "2026-05-29",
-          "n": 51,
-          "ic": 0.0602
+          "n": 58,
+          "ic": 0.0676
         },
         {
           "month": "2026-06",
           "date": "2026-06-30",
-          "n": 52,
-          "ic": -0.1553
+          "n": 59,
+          "ic": -0.0474
         },
         {
           "month": "2026-07",
           "date": "2026-07-31",
-          "n": 53,
-          "ic": 0.1632
+          "n": 60,
+          "ic": 0.1378
         },
         {
           "month": "2026-08",
           "date": "2026-08-31",
-          "n": 53,
-          "ic": -0.0286
+          "n": 60,
+          "ic": -0.0598
         },
         {
           "month": "2026-09",
           "date": "2026-09-30",
-          "n": 53,
-          "ic": 0.1692
+          "n": 60,
+          "ic": 0.1507
         },
         {
           "month": "2026-10",
           "date": "2026-10-30",
-          "n": 36,
-          "ic": -0.0803
+          "n": 60,
+          "ic": 0.1191
+        },
+        {
+          "month": "2026-11",
+          "date": "2026-11-30",
+          "n": 6,
+          "ic": 0.4286
         }
       ],
-      "mean_ic": 0.0091,
-      "std_ic": 0.1347,
-      "icir": 0.068,
+      "mean_ic": 0.0452,
+      "std_ic": 0.1487,
+      "icir": 0.304,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=53, 23m): mean +0.0091, std 0.1347, ICIR +0.07."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "VLERF",
       "status": "ok",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
       "lower_vol_mult": 1.5,
-      "avg_upper_barrier_pct": 7.5,
-      "avg_lower_barrier_pct": 7.5,
+      "avg_upper_barrier_pct": 7.49,
+      "avg_lower_barrier_pct": 7.49,
       "max_holding_days": 10,
-      "events_labeled": 3492,
+      "events_labeled": 3509,
       "counts": {
-        "upper_hit": 1319,
-        "lower_hit": 1314,
-        "vertical_expiry": 859
+        "upper_hit": 1324,
+        "lower_hit": 1322,
+        "vertical_expiry": 863
       },
-      "upper_hit_pct": 37.8,
-      "lower_hit_pct": 37.6,
-      "brief_summary": "VLERF (vol-scaled avg +7.5%/-7.5%, 10d): upper 37.8%, lower 37.6%, expiry 859."
+      "upper_hit_pct": 37.7,
+      "lower_hit_pct": 37.7,
+      "brief_summary": "VLERF (vol-scaled avg +7.49%/-7.49%, 10d): upper 37.7%, lower 37.7%, expiry 863."
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "symbol": "AETUF",
-  "has_bars": false,
+  "has_bars": true,
   "daily_bar_brief_section": {
     "heading": "Daily-Bar Quant Diagnostics (Volatility, Regime Momentum & Overnight Split)",
     "sources": [
@@ -11,7 +11,7 @@
     "cards": [
       {
         "title": "AETUF — Volatility Clustering",
-        "summary": "AETUF: insufficient daily history (0 bars) for volatility clustering."
+        "summary": "AETUF: insufficient daily history (1 bars) for volatility clustering."
       },
       {
         "title": "AETUF — Regime Momentum",
@@ -19,13 +19,13 @@
       },
       {
         "title": "AETUF — Overnight vs. Intraday Split",
-        "summary": "AETUF: insufficient valid OHLC bars (0) for overnight/intraday split."
+        "summary": "AETUF: insufficient valid OHLC bars (1) for overnight/intraday split."
       }
     ],
     "bullets": [
-      "AETUF: insufficient daily history (0 bars) for volatility clustering.",
+      "AETUF: insufficient daily history (1 bars) for volatility clustering.",
       "AETUF: insufficient daily history for regime-dependent momentum.",
-      "AETUF: insufficient valid OHLC bars (0) for overnight/intraday split."
+      "AETUF: insufficient valid OHLC bars (1) for overnight/intraday split."
     ]
   },
   "modules": {
@@ -35,12 +35,12 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "AETUF",
       "status": "insufficient_history",
-      "bars_count": 0,
+      "bars_count": 1,
       "min_required_bars": 78,
       "brief_bullets": [
-        "AETUF: volatility clustering skipped (0/78 daily bars available)."
+        "AETUF: volatility clustering skipped (1/78 daily bars available)."
       ],
-      "brief_summary": "AETUF: insufficient daily history (0 bars) for volatility clustering."
+      "brief_summary": "AETUF: insufficient daily history (1 bars) for volatility clustering."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -79,9 +79,9 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "AETUF",
       "status": "insufficient_history",
-      "bars_count": 0,
+      "bars_count": 1,
       "brief_bullets": [
-        "AETUF: regime momentum skipped (0 daily bars available)."
+        "AETUF: regime momentum skipped (1 daily bars available)."
       ],
       "brief_summary": "AETUF: insufficient daily history for regime-dependent momentum."
     },
@@ -92,30 +92,30 @@
       "group": "Energy / Tabula",
       "comparable_to_stock_close_to_open": true,
       "status": "insufficient_ohlc",
-      "bars_count": 0,
-      "brief_summary": "AETUF: insufficient valid OHLC bars (0) for overnight/intraday split."
+      "bars_count": 1,
+      "brief_summary": "AETUF: insufficient valid OHLC bars (1) for overnight/intraday split."
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "AETUF",
       "status": "insufficient_history",
-      "bars_count": 0
+      "bars_count": 1
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "AETUF",
       "status": "insufficient_real_ohlc",
-      "real_ohlc_bars": 0,
+      "real_ohlc_bars": 1,
       "excluded_close_only_bars": 0,
-      "brief_summary": "AETUF: insufficient real-OHLC bars (0; excluded 0 close-only rows)."
+      "brief_summary": "AETUF: insufficient real-OHLC bars (1; excluded 0 close-only rows)."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
       "paper": "Cross-Sectional Return Prediction & Time-Varying IC Literature",
       "universe_type": "energy_only",
-      "universe_size": 53,
+      "universe_size": 60,
       "energy_tickers": [
         "ALVOF",
         "AMPY",
@@ -128,13 +128,18 @@
         "CNX",
         "CPK",
         "CRC",
+        "DHT",
+        "DINO",
+        "EC",
         "EOG",
+        "EQT",
         "EROK",
         "ESOA",
         "FRO",
         "GEI:CA",
         "HMH",
         "HOS",
+        "HP",
         "INVX",
         "JRNGF",
         "KLXE",
@@ -146,6 +151,7 @@
         "NESR",
         "NUCL",
         "PARR",
+        "PBF",
         "PBT",
         "PCCYF",
         "PNRG",
@@ -155,6 +161,7 @@
         "RRC",
         "SGY:CA",
         "SOIL:CA",
+        "STNG",
         "TBN",
         "TGS",
         "TK",
@@ -171,160 +178,166 @@
         "XOM",
         "XPRO"
       ],
-      "months_evaluated": 23,
+      "months_evaluated": 24,
       "monthly_ics": [
         {
           "month": "2024-12",
           "date": "2024-12-31",
-          "n": 47,
-          "ic": 0.0496
+          "n": 54,
+          "ic": 0.0815
         },
         {
           "month": "2025-01",
           "date": "2025-01-31",
-          "n": 47,
-          "ic": 0.0875
+          "n": 54,
+          "ic": 0.0961
         },
         {
           "month": "2025-02",
           "date": "2025-02-28",
-          "n": 47,
-          "ic": -0.0281
+          "n": 54,
+          "ic": 0.0753
         },
         {
           "month": "2025-03",
           "date": "2025-03-31",
-          "n": 47,
-          "ic": 0.284
+          "n": 54,
+          "ic": 0.2321
         },
         {
           "month": "2025-04",
           "date": "2025-04-30",
-          "n": 47,
-          "ic": 0.0191
+          "n": 54,
+          "ic": 0.0796
         },
         {
           "month": "2025-05",
           "date": "2025-05-30",
-          "n": 47,
-          "ic": -0.0189
+          "n": 54,
+          "ic": 0.0297
         },
         {
           "month": "2025-06",
           "date": "2025-06-30",
-          "n": 47,
-          "ic": 0.0463
+          "n": 54,
+          "ic": 0.0291
         },
         {
           "month": "2025-07",
           "date": "2025-07-31",
-          "n": 47,
-          "ic": 0.0161
+          "n": 54,
+          "ic": 0.0288
         },
         {
           "month": "2025-08",
           "date": "2025-08-29",
-          "n": 47,
-          "ic": 0.059
+          "n": 54,
+          "ic": 0.1011
         },
         {
           "month": "2025-09",
           "date": "2025-09-30",
-          "n": 47,
-          "ic": -0.1397
+          "n": 54,
+          "ic": -0.0821
         },
         {
           "month": "2025-10",
           "date": "2025-10-31",
-          "n": 48,
-          "ic": -0.0644
+          "n": 55,
+          "ic": -0.0786
         },
         {
           "month": "2025-11",
           "date": "2025-11-28",
-          "n": 49,
-          "ic": -0.1596
+          "n": 56,
+          "ic": -0.0893
         },
         {
           "month": "2025-12",
           "date": "2025-12-31",
-          "n": 49,
-          "ic": 0.2404
+          "n": 56,
+          "ic": 0.2156
         },
         {
           "month": "2026-01",
           "date": "2026-01-30",
-          "n": 49,
-          "ic": 0.0374
+          "n": 56,
+          "ic": 0.048
         },
         {
           "month": "2026-02",
           "date": "2026-02-27",
-          "n": 49,
-          "ic": -0.1316
+          "n": 56,
+          "ic": -0.2273
         },
         {
           "month": "2026-03",
           "date": "2026-03-31",
-          "n": 50,
-          "ic": -0.2866
+          "n": 57,
+          "ic": -0.2995
         },
         {
           "month": "2026-04",
           "date": "2026-04-30",
-          "n": 50,
-          "ic": 0.0704
+          "n": 57,
+          "ic": 0.0482
         },
         {
           "month": "2026-05",
           "date": "2026-05-29",
-          "n": 51,
-          "ic": 0.0602
+          "n": 58,
+          "ic": 0.0676
         },
         {
           "month": "2026-06",
           "date": "2026-06-30",
-          "n": 52,
-          "ic": -0.1553
+          "n": 59,
+          "ic": -0.0474
         },
         {
           "month": "2026-07",
           "date": "2026-07-31",
-          "n": 53,
-          "ic": 0.1632
+          "n": 60,
+          "ic": 0.1378
         },
         {
           "month": "2026-08",
           "date": "2026-08-31",
-          "n": 53,
-          "ic": -0.0286
+          "n": 60,
+          "ic": -0.0598
         },
         {
           "month": "2026-09",
           "date": "2026-09-30",
-          "n": 53,
-          "ic": 0.1692
+          "n": 60,
+          "ic": 0.1507
         },
         {
           "month": "2026-10",
           "date": "2026-10-30",
-          "n": 36,
-          "ic": -0.0803
+          "n": 60,
+          "ic": 0.1191
+        },
+        {
+          "month": "2026-11",
+          "date": "2026-11-30",
+          "n": 6,
+          "ic": 0.4286
         }
       ],
-      "mean_ic": 0.0091,
-      "std_ic": 0.1347,
-      "icir": 0.068,
+      "mean_ic": 0.0452,
+      "std_ic": 0.1487,
+      "icir": 0.304,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=53, 23m): mean +0.0091, std 0.1347, ICIR +0.07."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "AETUF",
       "status": "insufficient_history",
-      "bars_count": 0,
-      "brief_summary": "AETUF: insufficient daily bars (0) for volatility-scaled triple barriers."
+      "bars_count": 1,
+      "brief_summary": "AETUF: insufficient daily bars (1) for volatility-scaled triple barriers."
     }
   }
 }

@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="mensura">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ARC Resources Ltd. (AETUF) — Mensura Stock Dossier (December 2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IM+FELL+English+SC&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../brief_charts.css?v=20261206b">
+<style>
+:root{
+  --paper:#F7F0DE; --surface:#FDFAF2; --ink:#22190F; --soft:#5A4E3E; --grey:#9C9077;
+  --hair:#D9CBAE; --red:#A11A1E; --red-hover:#7F1418; --tint:#F1E3CF; --azure:#1E4E8C;
+  --gold:#A97C36; --up:#1B6E41; --down:#A11A1E;
+  --bm-root-px:21px; --bm-line-height:1.54; --bm-max-width:100%;
+  --bm-body-pad-y:8px; --bm-body-pad-x:10px;
+  --bm-main-pad-y:24px; --bm-main-pad-x:28px;
+  --bm-chart-pad:8px;
+}
+:root[data-centered="1"]{ --bm-max-width:min(94vw, 1080px); }
+:root[data-theme="nocturne"]{
+  --paper:#0B1528; --surface:#12213D; --ink:#EEF4FC; --soft:#A8C0DC; --grey:#7F9BBF;
+  --hair:#274470; --red:#DFB668; --red-hover:#C89C4B; --tint:#12213D; --azure:#56A8DC;
+  --gold:#DFB668; --up:#5FD394; --down:#F08277; color-scheme:dark;
+}
+@page{size:Letter;margin:.45in}
+*{box-sizing:border-box}
+html{font-size:var(--bm-root-px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);overflow-x:clip;min-height:100dvh}
+:root[data-theme="nocturne"] body{background:radial-gradient(ellipse 82% 42% at 50% 0%,#182D52 0%,#0B1528 68%) fixed;background-color:#0B1528}
+body{font:1rem/var(--bm-line-height) "EB Garamond",Garamond,Georgia,serif;font-variant-numeric:oldstyle-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:max(var(--bm-body-pad-y), env(safe-area-inset-top, 0px)) max(var(--bm-body-pad-x), env(safe-area-inset-right, 0px)) max(var(--bm-body-pad-y), env(safe-area-inset-bottom, 0px)) max(var(--bm-body-pad-x), env(safe-area-inset-left, 0px))}
+.folio{position:relative;width:100%;max-width:var(--bm-max-width);min-height:calc(100dvh - 2 * var(--bm-body-pad-y));margin:0 auto;background:var(--paper);border:2.2px solid var(--red);box-shadow:0 2px 24px rgba(34,25,15,.08)}
+.folio::before{content:"";position:absolute;inset:5px;border:.85px solid var(--red);pointer-events:none;z-index:0}
+.folio>i{position:absolute;width:8px;height:8px;background:var(--red);transform:rotate(45deg);pointer-events:none;z-index:2}
+.folio>i:nth-child(1){top:-5px;left:-5px}.folio>i:nth-child(2){top:-5px;right:-5px}.folio>i:nth-child(3){bottom:-5px;left:-5px}.folio>i:nth-child(4){bottom:-5px;right:-5px}
+:root[data-theme="nocturne"] .folio{background:rgba(11,21,40,.92);box-shadow:0 6px 32px rgba(0,0,0,.42)}
+:root[data-theme="nocturne"] .folio::before{border-color:var(--azure)}
+main{position:relative;z-index:1;width:100%;max-width:100%;margin:0 auto;padding:var(--bm-main-pad-y) var(--bm-main-pad-x) calc(var(--bm-main-pad-y) + 10px)}
+.rh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;font:.82rem/1.25 "IM FELL English SC",serif;letter-spacing:.06em;text-transform:lowercase;color:var(--soft);margin-bottom:1.1rem}
+.toolbar{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:.75rem}
+.zoom-grp{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;margin-right:auto}
+.zoom-lbl{font:400 .76rem/1.2 "IM FELL English SC",serif;color:var(--soft);padding:3px 7px;border:1px dashed var(--hair);border-radius:2px;cursor:pointer;white-space:nowrap}
+.zoom-lbl:hover{border-color:var(--red);color:var(--red)}
+a.cite{font-size:.76em;vertical-align:super;line-height:0;color:var(--red);font-weight:600;text-decoration:none;padding:0 1.5px}
+a.cite:hover{text-decoration:underline}
+tr:target td{background:var(--tint);transition:background .4s}
+.btn{font:400 .8rem/1.2 "IM FELL English SC",serif;letter-spacing:.05em;padding:5px 11px;border:1px solid var(--red);background:transparent;color:var(--red);cursor:pointer;border-radius:2px;text-decoration:none}
+.btn:hover{background:var(--red);color:var(--paper)}
+.mast{text-align:center;margin-bottom:1.25rem}
+.mast h1{font:400 clamp(1.85rem, 3.2vw, 2.85rem)/1.08 "UnifrakturMaguntia",serif;color:var(--ink);margin:.35rem 0 .25rem}
+.mast h1 .ini{color:var(--red)}
+.mast .sub{font:400 .98rem/1.32 "IM FELL English SC",serif;color:var(--soft);letter-spacing:.05em}
+.mast .date{color:var(--red);font-size:.88rem;margin-top:.25rem}
+.epi{font-style:italic;text-align:center;font-size:.94rem;line-height:1.4;margin:.55rem auto 0;max-width:44ch}
+.epi span{display:block;font:normal .8rem/1.3 "IM FELL English SC",serif;color:var(--red);margin-top:3px}
+.tape{text-align:center;font-size:.86rem;color:var(--soft);border-top:.7px solid var(--hair);border-bottom:.7px solid var(--hair);padding:6px 0;margin:.75rem 0}
+h2{font:500 1.38rem/1.24 "EB Garamond",serif;color:var(--red);margin:1.7rem 0 .4rem;border-bottom:.8px solid var(--hair);padding-bottom:4px;break-after:avoid}
+h2 em{display:block;font:italic .94rem/1.32 "EB Garamond",serif;color:var(--soft);margin-top:2px}
+h3{font:400 1.02rem/1.28 "IM FELL English SC",serif;color:var(--red);letter-spacing:.04em;margin:1.1rem 0 .35rem;break-after:avoid}
+.lead{text-align:justify;hyphens:auto}
+.lead::first-letter{float:left;font:400 3.1rem/.82 "UnifrakturMaguntia",serif;color:var(--red);padding:.22rem .38rem 0 0}
+p{margin:.48rem 0;text-align:justify;hyphens:auto}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:2px}
+a:hover{text-decoration-color:var(--red)}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:.85rem 0}
+.kpi{background:var(--surface);border:1px solid var(--hair);padding:9px 11px}
+.kpi .kl{display:block;font:400 .76rem/1.22 "IM FELL English SC",serif;color:var(--soft);letter-spacing:.04em}
+.kpi .kv{display:block;font:600 1.14rem/1.25 "EB Garamond",serif;color:var(--ink);font-variant-numeric:tabular-nums lining-nums;margin-top:2px}
+.kpi .ks{display:block;font-size:.8rem;color:var(--grey);margin-top:2px}
+.optio{border:3.2px double var(--red);padding:.8rem 1rem;margin:.9rem 0;break-inside:avoid;background:var(--surface)}
+:root[data-theme="nocturne"] .optio{border-color:var(--gold)}
+.optio h3{margin:0 0 .35rem;font-size:.98rem}
+.exemplum{background:var(--tint);padding:.72rem .95rem;margin:.8rem 0;border-left:3px solid var(--red);font-size:.96rem;line-height:1.52}
+.sa-essay{background:var(--surface);border-top:2.2px solid var(--red);border-bottom:2.2px solid var(--red);padding:1rem 1.15rem .9rem;margin:1rem 0}
+.sa-essay.sa-part{background:none;border:0;border-left:2px solid var(--red);padding:.15rem 0 .15rem 1rem;margin:.6rem 0 1.1rem}
+.readout{margin:.8rem 0}
+.readout-k{display:block;font:400 .74rem/1.2 "IM FELL English SC",serif;letter-spacing:.08em;color:var(--muted,var(--ink));text-transform:lowercase;margin-bottom:.15rem}
+.sa-kicker{font:400 .78rem/1.24 "IM FELL English SC",serif;letter-spacing:.08em;color:var(--red);text-transform:lowercase;margin-bottom:.4rem}
+.sa-headline{font:600 1.52rem/1.2 "EB Garamond",serif;color:var(--ink);margin:.15rem 0 .4rem}
+.sa-deck{font:italic 1.04rem/1.38 "EB Garamond",serif;color:var(--soft);margin:0 0 .75rem;text-align:left}
+.profile-sources{font-size:.82rem;line-height:1.4;color:var(--soft);margin:-.35rem 0 .75rem;text-align:left}
+.sa-essay h3{font:500 1.06rem/1.26 "IM FELL English SC",serif;color:var(--red);margin:1rem 0 .35rem;border-bottom:.5px solid var(--hair);padding-bottom:3px}
+.sa-essay h4{font:600 .98rem/1.28 "EB Garamond",serif;color:var(--ink);margin:.65rem 0 .25rem}
+.sa-figure{margin:.85rem 0}
+.raw-drawer{margin:.7rem 0 .9rem;padding:.45rem .8rem;background:var(--surface);border:1px solid var(--hair)}
+.raw-drawer summary{cursor:pointer;font:400 .84rem/1.3 "IM FELL English SC",serif;letter-spacing:.04em;color:var(--red)}
+.raw-drawer[open] summary{margin-bottom:.55rem}
+.pattern-card{margin:.7rem 0 .9rem;padding:.65rem .85rem;background:var(--surface);border:1px solid var(--hair);border-left:3px solid var(--azure)}
+.pattern-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:500 .88rem/1.25 "IM FELL English SC",serif;color:var(--red);margin-bottom:.38rem}
+.bm-table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.55rem 0 .45rem}
+table{width:100%;border-collapse:collapse;margin:0;font-size:.86rem;line-height:1.42;font-variant-numeric:tabular-nums lining-nums;table-layout:auto}
+thead th{font:500 .76rem/1.26 "IM FELL English SC",serif;text-align:left;vertical-align:bottom;border-top:1.4px solid var(--ink);border-bottom:.8px solid var(--ink);padding:8px 10px;letter-spacing:.035em;background:var(--surface);white-space:normal}
+td{padding:7.5px 10px;vertical-align:top;border-bottom:.5px solid var(--hair);text-align:left;hyphens:none;overflow-wrap:break-word}
+tbody tr:nth-child(even) td{background:rgba(156,144,119,.06)}
+td:first-child{color:var(--red);font-weight:500}
+th.num,td.num{text-align:right;white-space:nowrap}
+tbody tr:last-child td{border-bottom:1.4px solid var(--ink)}
+tr.subject-row td{background:var(--tint) !important;font-weight:600}
+tr.median-row td{border-top:1px solid var(--ink);color:var(--soft);background:rgba(156,144,119,.10) !important}
+
+/* Balanced Semantic Table Column Proportions — eliminates scrunched & stretched columns */
+table.tbl-audit{table-layout:fixed}
+table.tbl-audit th:nth-child(1),table.tbl-audit td:nth-child(1){width:22%}
+table.tbl-audit th:nth-child(2),table.tbl-audit td:nth-child(2){width:15%;white-space:nowrap}
+table.tbl-audit th:nth-child(3),table.tbl-audit td:nth-child(3){width:63%}
+
+table.tbl-kv{table-layout:fixed}
+table.tbl-kv th:nth-child(1),table.tbl-kv td:nth-child(1){width:20%}
+table.tbl-kv th:nth-child(2),table.tbl-kv td:nth-child(2){width:30%}
+table.tbl-kv th:nth-child(3),table.tbl-kv td:nth-child(3){width:24%}
+table.tbl-kv th:nth-child(4),table.tbl-kv td:nth-child(4){width:26%}
+
+table.tbl-patterns{table-layout:fixed;min-width:680px}
+table.tbl-patterns th:nth-child(1),table.tbl-patterns td:nth-child(1){width:19%}
+table.tbl-patterns th:nth-child(2),table.tbl-patterns td:nth-child(2){width:33%}
+table.tbl-patterns th:nth-child(3),table.tbl-patterns td:nth-child(3){width:15%;white-space:normal}
+table.tbl-patterns th:nth-child(4),table.tbl-patterns td:nth-child(4){width:20%;white-space:normal}
+table.tbl-patterns th:nth-child(5),table.tbl-patterns td:nth-child(5){width:13%;white-space:normal}
+
+table.tbl-marks{table-layout:fixed;min-width:620px}
+table.tbl-marks th:nth-child(1),table.tbl-marks td:nth-child(1){width:23%}
+table.tbl-marks th:nth-child(2),table.tbl-marks td:nth-child(2){width:22%;white-space:normal}
+table.tbl-marks th:nth-child(3),table.tbl-marks td:nth-child(3){width:13%}
+table.tbl-marks th:nth-child(4),table.tbl-marks td:nth-child(4){width:42%}
+
+table.tbl-piotroski{table-layout:fixed}
+table.tbl-piotroski th:nth-child(1),table.tbl-piotroski td:nth-child(1){width:39%}
+table.tbl-piotroski th:nth-child(2),table.tbl-piotroski td:nth-child(2){width:11%}
+table.tbl-piotroski th:nth-child(3),table.tbl-piotroski td:nth-child(3){width:39%}
+table.tbl-piotroski th:nth-child(4),table.tbl-piotroski td:nth-child(4){width:11%}
+
+table.tbl-qs{table-layout:fixed;min-width:660px}
+table.tbl-qs th:nth-child(1),table.tbl-qs td:nth-child(1){width:22%}
+table.tbl-qs th:nth-child(2),table.tbl-qs td:nth-child(2){width:14%;white-space:normal}
+table.tbl-qs th:nth-child(3),table.tbl-qs td:nth-child(3){width:19%}
+table.tbl-qs th:nth-child(4),table.tbl-qs td:nth-child(4){width:13%}
+table.tbl-qs th:nth-child(5),table.tbl-qs td:nth-child(5){width:19%}
+table.tbl-qs th:nth-child(6),table.tbl-qs td:nth-child(6){width:13%}
+
+table.tbl-refs{table-layout:fixed;min-width:560px}
+table.tbl-refs th:nth-child(1),table.tbl-refs td:nth-child(1){width:7%}
+table.tbl-refs th:nth-child(2),table.tbl-refs td:nth-child(2){width:13%;white-space:nowrap}
+table.tbl-refs th:nth-child(3),table.tbl-refs td:nth-child(3){width:62%}
+table.tbl-refs th:nth-child(4),table.tbl-refs td:nth-child(4){width:18%}
+
+table.tbl-chron{table-layout:fixed;min-width:600px}
+table.tbl-chron th:nth-child(1),table.tbl-chron td:nth-child(1){width:13%;white-space:nowrap}
+table.tbl-chron th:nth-child(2),table.tbl-chron td:nth-child(2){width:16%}
+table.tbl-chron th:nth-child(3),table.tbl-chron td:nth-child(3){width:53%}
+table.tbl-chron th:nth-child(4),table.tbl-chron td:nth-child(4){width:18%}
+
+table.tbl-ratios{table-layout:fixed}
+table.tbl-ratios th:nth-child(1),table.tbl-ratios td:nth-child(1){width:28%}
+table.tbl-ratios th:nth-child(2),table.tbl-ratios td:nth-child(2){width:72%}
+
+table.tbl-matrix{min-width:560px}
+table.tbl-matrix td:first-child,table.tbl-fin td:first-child{min-width:170px}
+table.tbl-fin{min-width:640px}
+table.tbl-ret{table-layout:fixed;min-width:620px}
+table.tbl-ret th,table.tbl-ret td{text-align:right;white-space:nowrap;padding:7px 8px}
+table.tbl-ret th:last-child,table.tbl-ret td:last-child{width:19%}
+table.tbl-wide{min-width:920px;font-size:.82rem}
+table.tbl-wide th,table.tbl-wide td{padding:6.5px 8px}
+.pos{color:var(--up);font-weight:600}.neg{color:var(--down);font-weight:600}
+.muted{color:var(--soft);font-size:.82rem}
+.tk{display:inline-block;font:400 .76rem/1.2 "IM FELL English SC",serif;color:var(--red);letter-spacing:.04em;margin-left:3px}
+.badge-ok,.badge-warn,.badge-info{display:inline-block;font:600 .72rem/1.15 "IM FELL English SC",serif;padding:2px 6px;border-radius:2px;letter-spacing:.04em}
+.badge-ok{background:rgba(27,110,65,.14);color:var(--up);border:.6px solid var(--up)}
+.badge-warn{background:rgba(161,26,30,.14);color:var(--down);border:.6px solid var(--down)}
+.badge-info{background:rgba(30,78,140,.13);color:var(--azure);border:.6px solid var(--azure)}
+.cap{font-size:.86rem;line-height:1.4;margin:.3rem 0 .7rem;color:var(--soft);text-align:left}.cap b{font:400 .86rem "IM FELL English SC",serif;color:var(--red)}
+.chart-box{position:relative;margin:.85rem 0;padding:var(--bm-chart-pad) var(--bm-chart-pad) 4px;background:var(--surface);border:1px solid var(--hair);break-inside:avoid;cursor:zoom-in;transition:border-color .15s}
+.chart-box:hover{border-color:var(--red)}
+.chart-box::after{content:"Click to zoom ⊕";position:absolute;right:8px;bottom:6px;font:400 .72rem/1 "IM FELL English SC",serif;color:var(--soft);background:var(--paper);border:.6px solid var(--hair);padding:3px 7px;border-radius:2px;opacity:.0;pointer-events:none;transition:opacity .15s}
+.chart-box:hover::after{opacity:.92}
+.chart-box svg{display:block;width:100%;height:auto}
+.cz-modal{position:fixed;inset:0;z-index:999;background:rgba(12,18,30,.88);display:none;flex-direction:column;padding:16px}
+.cz-modal.open{display:flex}
+.cz-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;color:#EEF4FC;font:400 .88rem/1.2 "IM FELL English SC",serif}
+.cz-bar .cz-btns{display:flex;gap:6px;align-items:center}
+.cz-bar button{font:400 .82rem/1.2 "IM FELL English SC",serif;padding:5px 11px;border:1px solid #DFB668;background:rgba(18,33,61,.9);color:#EEF4FC;cursor:pointer;border-radius:2px}
+.cz-bar button:hover{background:#DFB668;color:#0B1528}
+.cz-stage{flex:1;overflow:hidden;position:relative;background:var(--surface);border:1.5px solid var(--red);cursor:grab;display:flex;align-items:center;justify-content:center}
+.cz-stage.drag{cursor:grabbing}
+.cz-inner{transform-origin:center center;transition:transform .06s linear;width:min(94vw,1440px);padding:14px}
+.cz-inner svg{display:block;width:100%;height:auto}
+ul.clean{margin:.4rem 0;padding-left:1.35rem} ul.clean li{margin:.35rem 0;text-align:justify}
+ol.items{list-style:none;padding:0;margin:.35rem 0;counter-reset:n}
+ol.items li{counter-increment:n;position:relative;padding-left:1.9rem;margin:.45rem 0;break-inside:avoid;text-align:justify}
+ol.items li::before{content:counter(n,lower-roman)".";position:absolute;left:0;top:.06em;width:1.45rem;text-align:right;color:var(--grey);font-size:.86rem}
+code{font-size:.84rem}
+.fin{text-align:center;margin-top:1.8rem;font-size:1.45rem;color:var(--red)}
+@media (max-width:720px){.folio{border-width:1.6px}.folio::before{inset:3px}.folio>i{width:6px;height:6px}.folio>i:nth-child(1){top:-4px;left:-4px}.folio>i:nth-child(2){top:-4px;right:-4px}.folio>i:nth-child(3){bottom:-4px;left:-4px}.folio>i:nth-child(4){bottom:-4px;right:-4px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{html{font-size:11pt !important}body{padding:0}.toolbar,.cz-modal,.chart-box::after{display:none !important}.folio{max-width:none !important;box-shadow:none;border-width:1.8px}main{padding:.34in .38in .42in}}
+</style>
+</head>
+<body>
+<div class="folio"><i></i><i></i><i></i><i></i>
+<main data-ticker="AETUF" data-date="2026-12-31" data-subsector="gas_ep">
+  <div class="toolbar">
+    <div class="zoom-grp">
+      <button type="button" class="btn" id="zm-out" title="Decrease text zoom">A−</button>
+      <span class="zoom-lbl" id="zm-lbl" title="Click to reset to Auto resolution calibration">Auto</span>
+      <button type="button" class="btn" id="zm-in" title="Increase text zoom">A+</button>
+      <button type="button" class="btn" id="wide-btn" title="Toggle between full Safari window fit and centered reading column">Centered</button>
+    </div>
+    <a class="btn" href="../../workbooks/xlsx/AETUF_PPI_Reconciliation.xlsx" download>PPI Workbook (.xlsx)</a>
+    <button type="button" class="btn" id="theme-btn">Nocturne</button>
+    <button type="button" class="btn" onclick="window.print()">Print / PDF</button>
+    <a class="btn" href="../../">Energy Desk</a>
+  </div>
+  <div class="rh">
+    <span>dmic7995 · energy desk — mensura equity dossier</span>
+    <span>AETUF · Natural Gas E&amp;P · 31 December 2026</span>
+  </div>
+  <header class="mast">
+    <svg width="88" height="14" viewBox="0 0 88 14"><line x1="0" y1="7" x2="36" y2="7" stroke="var(--red)" stroke-width=".8"/><circle cx="44" cy="7" r="2.8" fill="var(--red)"/><line x1="52" y1="7" x2="88" y2="7" stroke="var(--red)" stroke-width=".8"/></svg>
+    <h1><span class="ini">A</span>RC Resources Ltd.</h1>
+    <div class="sub">AETUF · PNK · Natural Gas E&amp;P (Oil &amp; Gas E&amp;P)</div>
+    <div class="date">Compiled 31 December 2026 · Spot as of 2026-09-07 · Fincept Terminal · SEC EDGAR XBRL · FRED/BLS (2026-12-31) · Tabula Mercatuum</div>
+    <p class="epi" id="epi-q">Sed omnia in mensura, et numero, et pondere disposuisti.<span id="epi-r">Sap. xi. 21</span></p>
+  </header>
+
+  <div class="tape">WTI $77.74/bbl · Brent $85.87/bbl · Gold $3,522/oz · Silver $40.34/oz</div>
+
+  <section class="kpi-grid">
+    <div class="kpi"><span class="kl">Share Price</span><span class="kv">$24.54</span><span class="ks">+0.0% 1D · 2026-09-07</span></div>
+    <div class="kpi"><span class="kl">Market Cap · Risk</span><span class="kv">$13.89B</span><span class="ks">β 0.11 · Div 0.0% · FCF Yld 7.5%</span></div>
+    <div class="kpi"><span class="kl">Multiples</span><span class="kv">13.8x P/E · 6.5x EV</span><span class="ks">Fwd 12.1x · P/B 2.43x · EV/Rev 3.28x</span></div>
+    <div class="kpi"><span class="kl">Hard-Asset Anchor</span><span class="kv">0.0070 oz Au</span><span class="ks">0.61 oz Ag · 0.32 bbl WTI</span></div>
+  </section>
+
+  <h2>0. Verification &amp; Data-Integrity Audit<em>Primary SEC XBRL cross-checks, CAPM beta sanity check, and methodology guards before reading any headline number.</em></h2>
+  <div class="bm-table-wrap"><table class="tbl-audit"><thead><tr><th>Audit Check</th><th>Status</th><th>Finding &amp; Analytical Handling</th></tr></thead><tbody><tr><td>CAPM Beta Distortion</td><td><span class="badge-warn">FLAG</span></td><td>Reported beta is <strong>0.11</strong>, producing a low default cost of equity of <strong>4.83%</strong> (DCF $76.46). At a normalized energy beta of 0.75 (8.05% discount rate), implied value drops to <strong>$32.99</strong>. Treat low-beta DCF upside with caution.</td></tr><tr><td>SEC XBRL Primary Facts</td><td><span class="badge-info">SINGLE SOURCE</span></td><td>Quarterly figures sourced from Fincept Yahoo statements [F] (foreign private issuer or XBRL tag mismatch); cross-check latest 10-Q/6-K before publication.</td></tr><tr><td>Reporting Currency</td><td><span class="badge-warn">FX CHECK</span></td><td>Shares trade in <strong>USD</strong> while statements report in <strong>CAD</strong>. Verify FX conversion on multiples and per-share DCF.</td></tr><tr><td>Next Earnings Date</td><td><span class="badge-info">VERIFY IR</span></td><td>Vendor calendar lists <strong>2026-11-05</strong> — confirm against company IR press release before citing as firm.</td></tr><tr><td>Thin Analyst Coverage</td><td><span class="badge-warn">THIN</span></td><td>Only <strong>1</strong> sell-side analyst(s) in consensus; surprise % and target range can swing sharply on one estimate.</td></tr><tr><td>Multiple Premium</td><td><span class="badge-info">PREMIUM</span></td><td>Trades at 13.8x P/E (+14.2% vs. peer median 12.1x) and 6.5x EV/EBITDA vs. 5.6x median.</td></tr><tr><td>Deflator Vintage &amp; 2020 Rule</td><td><span class="badge-ok">RECORDED</span></td><td>Revenue deflated by <strong>PCU211211</strong> (PPI: Natural Gas Wellhead Commodity (BLS WPU0531)); EPS/Net Income deflated by <strong>CPIAUCSL</strong> (purchasing power — never industry PPI). Vintage: <strong>2026-12-31</strong>. Any 2020 pandemic troughs are flagged, not smoothed.</td></tr></tbody></table></div>
+  <p class="cap"><b>Provenance Tags:</b> <code>[V]</code> SEC EDGAR primary filing / XBRL · <code>[IR]</code> official corporate website / IR · <code>[F]</code> Fincept Terminal scripts · <code>[T]</code> Tabula Mercatuum / TA engine · <code>[N]</code> Nuntii energy wire · <code>[M]</code> Memoria letter · <code>[S]</code> secondary wire.</p>
+
+  <h2>I. Executive Summary &amp; Analytical Thesis<em>Synthesized posture across operations, real (deflated) cash flows, unified technicals, valuation, recent news developments, and invalidation triggers.</em></h2>
+  <div class="optio"><h3>Executive Scorecard — AETUF (Natural Gas E&amp;P)</h3><ol class="items"><li><strong>Tape &amp; Hard-Asset Anchor:</strong> AETUF closed at <strong>$24.54</strong> (+0.0% 1D, +0.0% YTD, — 1Y nominal) on a <strong>$13.89B</strong> market cap, equal to <strong>0.0070 oz gold</strong> and <strong>0.61 oz silver</strong>. <em>[T/F]</em></li><li><strong>What AETUF Did With Capital (FY2025):</strong> Generated $3.09B OCF, spent $1.89B CapEx → <strong>$1.20B FCF</strong>; returned <strong>$958.0M</strong> directly to equity ($514.0M buybacks + $444.0M dividends, 6.90% shareholder yield) while separately retiring $6.20B of debt (creditor return, excluded from equity yield). <em>[F]</em></li><li><strong>Real vs. Nominal Fundamentals (PCU211211):</strong> Deflating revenue by PPI: Natural Gas Wellhead Commodity (BLS WPU0531) compresses quarterly revenue volatility by <strong>0.45×</strong> (CV 0.197 nominal → 0.436 real). Latest reconciled quarter (2026Q2) ranks <strong>#1 of 4 nominal</strong> vs. <strong>#1 real</strong>. <em>[V/F]</em></li><li><strong>Valuation &amp; Forensic Quality:</strong> P/E 13.8x vs. 12.1x peers · EV/EBITDA 6.5x vs. 5.6x peers · Norm-β DCF $32.99 · Altman Z 2.17 (Grey) · Piotroski F 6/9 (Average) · Beneish M -3.19. <em>[F]</em></li></ol></div>
+  <div class="exemplum"><p><strong>Recent News, Developments &amp; Thesis Fit:</strong> At the sector level, Per <em>Rigzone</em> (2026-12-31), As the year draws to a close, Rigzone takes a look back at the most viewed 2026 articles <a class="cite" href="#src-1" title="Rigzone (2026-12-31): Rigzone Lists Top 10 2026 Articles">[1]</a>.</p></div>
+  
+
+  <h2>II. Corporate Overview — Profile, Revenue Footprint &amp; 2024–2026 Operational Projects<em>The company, its record since 2024, operating assets and reporting structure, SEC project execution, and corporate website disclosures, in one place.</em></h2>
+  
+  <p class="lead">ARC Resources Ltd. (OTC Markets: AETUF) acquires and develops crude oil, natural gas, condensate, and natural gas liquids in Canada. It primarily holds interests in the Montney assets located in Alberta and northeast British Columbia. As of September 2, 2026, ARC Resources Ltd. operates as a subsidiary of Shell Canada Limited. The company is headquartered in Calgary, Canada, and founded in 1996. Within Energy Desk&#x27;s Natural Gas E&amp;P coverage universe, ARC Resources carries a market capitalization of roughly $13.89 billion, an enterprise value of $16.24 billion, and annualized/TTM revenue near C$7.83 billion, with quarterly financials tracked through 2026Q2.</p>
+  <p class="profile-sources"><strong>Profile Sources Synthesized:</strong> Fincept.</p>
+  <div class="bm-table-wrap"><table class="tbl-kv">
+    <thead><tr><th>Attribute</th><th>Detail</th><th>Market Structure</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Headquarters</td><td>Calgary, Canada</td><td>Shares Outstanding / Float</td><td>565.9M / 565.9M</td></tr>
+      <tr><td>Subsector / Industry</td><td>Natural Gas E&amp;P · Oil &amp; Gas E&amp;P</td><td>Institutional / Insider Held</td><td>34.4% / 0.3%</td></tr>
+      <tr><td>Chief Executive / Founded</td><td>— / 1996</td><td>Short % Float / Days to Cover</td><td>— / —</td></tr>
+      <tr><td>Employees / SEC CIK</td><td>— / —</td><td>Next Earnings (Unconfirmed)</td><td><strong>2026-11-05</strong></td></tr>
+      <tr><td>Website</td><td colspan="3"><a href="https://www.arcresources.com" target="_blank" rel="noopener">https://www.arcresources.com</a></td></tr>
+    </tbody>
+  </table></div>
+  
+  
+
+  <h2>III. Financials — Revenue, Cash Flow &amp; the Q1 2018+ Deflated Record<em>Where revenue and cash come from and where they go, then the same record in constant dollars with an industry-matched deflator.</em></h2>
+  
+  <h3>A. Revenue &amp; Cash-Flow Analytics (2026Q2)</h3>
+  <div class="chart-box">
+<svg viewBox="0 0 860 292" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AETUF · Revenue Sources &amp; Income Waterfall (2026Q2)">
+  <text x="14" y="19" font-family="IM FELL English SC, serif" font-size="12.2" fill="var(--red)">AETUF · Revenue Sources &amp; Income Waterfall (2026Q2)</text>
+  <text x="846" y="19" text-anchor="end" font-size="9.4" fill="var(--soft)">Total Revenue $2.41B · Where revenue came from &amp; where every dollar went</text>
+  <text x="220" y="38" text-anchor="end" font-family="IM FELL English SC, serif" font-size="9.5" fill="var(--soft)">SOURCES / INFLOWS</text>
+  <text x="431.0" y="38" text-anchor="middle" font-family="IM FELL English SC, serif" font-size="9.8" fill="var(--ink)">Total Revenue: $2.41B</text>
+  <text x="640" y="38" text-anchor="start" font-family="IM FELL English SC, serif" font-size="9.5" fill="var(--soft)">USES / ALLOCATION</text>
+  <path d="M 242.0 69.0 C 332.5 69.0, 332.5 81.5, 423.0 81.5 L 423.0 240.5 C 332.5 240.5, 332.5 253.0, 242.0 253.0 Z" fill="var(--azure)" fill-opacity="0.28" stroke="var(--azure)" stroke-opacity="0.48" stroke-width="0.6"/><path d="M 439.0 81.5 C 528.5 81.5, 528.5 58.8, 618.0 58.8 L 618.0 134.1 C 528.5 134.1, 528.5 169.0, 439.0 169.0 Z" fill="var(--down)" fill-opacity="0.28" stroke="var(--down)" stroke-opacity="0.48" stroke-width="0.6"/><path d="M 439.0 169.0 C 528.5 169.0, 528.5 145.1, 618.0 145.1 L 618.0 155.1 C 528.5 155.1, 528.5 177.0, 439.0 177.0 Z" fill="var(--gold)" fill-opacity="0.28" stroke="var(--gold)" stroke-opacity="0.48" stroke-width="0.6"/><path d="M 439.0 177.0 C 528.5 177.0, 528.5 166.1, 618.0 166.1 L 618.0 190.2 C 528.5 190.2, 528.5 205.1, 439.0 205.1 Z" fill="var(--soft)" fill-opacity="0.28" stroke="var(--soft)" stroke-opacity="0.48" stroke-width="0.6"/><path d="M 439.0 205.1 C 528.5 205.1, 528.5 201.2, 618.0 201.2 L 618.0 211.2 C 528.5 211.2, 528.5 208.2, 439.0 208.2 Z" fill="var(--red)" fill-opacity="0.28" stroke="var(--red)" stroke-opacity="0.48" stroke-width="0.6"/><path d="M 439.0 208.2 C 528.5 208.2, 528.5 222.2, 618.0 222.2 L 618.0 232.2 C 528.5 232.2, 528.5 217.2, 439.0 217.2 Z" fill="var(--azure)" fill-opacity="0.28" stroke="var(--azure)" stroke-opacity="0.48" stroke-width="0.6"/><path d="M 439.0 217.2 C 528.5 217.2, 528.5 243.2, 618.0 243.2 L 618.0 263.2 C 528.5 263.2, 528.5 240.5, 439.0 240.5 Z" fill="var(--up)" fill-opacity="0.28" stroke="var(--up)" stroke-opacity="0.48" stroke-width="0.6"/>
+  <rect x="423" y="81.5" width="16" height="159.0" fill="var(--ink)" rx="1.8"/>
+  <rect x="228" y="69.0" width="14" height="184.0" fill="var(--azure)" rx="1.5"/><text x="220" y="159.5" text-anchor="end" font-size="10.0" font-weight="600" fill="var(--ink)">Natural Gas Production &amp; Sales</text><text x="220" y="171.0" text-anchor="end" font-size="9.0" fill="var(--soft)">$2.41B (100.0%)</text><rect x="618" y="58.8" width="14" height="75.3" fill="var(--down)" rx="1.5"/><text x="640" y="94.9" text-anchor="start" font-size="10.0" font-weight="600" fill="var(--ink)">Cost of Revenue / Feedstock</text><text x="640" y="106.4" text-anchor="start" font-size="9.0" fill="var(--soft)">$1.33B (55.1%)</text><rect x="618" y="145.1" width="14" height="10.0" fill="var(--gold)" rx="1.5"/><text x="640" y="148.6" text-anchor="start" font-size="10.0" font-weight="600" fill="var(--ink)">SG&amp;A Expense</text><text x="640" y="160.1" text-anchor="start" font-size="9.0" fill="var(--soft)">$121.1M (5.0%)</text><rect x="618" y="166.1" width="14" height="24.1" fill="var(--soft)" rx="1.5"/><text x="640" y="176.6" text-anchor="start" font-size="10.0" font-weight="600" fill="var(--ink)">Other Operating Costs</text><text x="640" y="188.1" text-anchor="start" font-size="9.0" fill="var(--soft)">$424.6M (17.6%)</text><rect x="618" y="201.2" width="14" height="10.0" fill="var(--red)" rx="1.5"/><text x="640" y="204.7" text-anchor="start" font-size="10.0" font-weight="600" fill="var(--ink)">Interest Expense</text><text x="640" y="216.2" text-anchor="start" font-size="9.0" fill="var(--soft)">$46.9M (1.9%)</text><rect x="618" y="222.2" width="14" height="10.0" fill="var(--azure)" rx="1.5"/><text x="640" y="225.7" text-anchor="start" font-size="10.0" font-weight="600" fill="var(--ink)">Income Tax Provision</text><text x="640" y="237.2" text-anchor="start" font-size="9.0" fill="var(--soft)">$136.4M (5.7%)</text><rect x="618" y="243.2" width="14" height="20.0" fill="var(--up)" rx="1.5"/><text x="640" y="251.7" text-anchor="start" font-size="10.0" font-weight="600" fill="var(--ink)">Net Income (to Equity)</text><text x="640" y="263.2" text-anchor="start" font-size="9.0" fill="var(--soft)">$352.7M (14.7%)</text>
+</svg>
+</div>
+  <div class="chart-box">
+<svg viewBox="0 0 860 273" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AETUF · Comprehensive Cash Flow Sources &amp; Uses (2026Q2)">
+  <text x="14" y="19" font-family="IM FELL English SC, serif" font-size="12.2" fill="var(--red)">AETUF · Comprehensive Cash Flow Sources &amp; Uses (2026Q2)</text>
+  <text x="846" y="19" text-anchor="end" font-size="9.4" fill="var(--soft)">OCF $872.0M · CapEx $458.0M · FCF $414.0M · Total Cash Pool $1.78B</text>
+  <text x="220" y="38" text-anchor="end" font-family="IM FELL English SC, serif" font-size="9.5" fill="var(--soft)">SOURCES / INFLOWS</text>
+  <text x="431.0" y="38" text-anchor="middle" font-family="IM FELL English SC, serif" font-size="9.8" fill="var(--ink)">Cash Pool: $1.78B</text>
+  <text x="640" y="38" text-anchor="start" font-family="IM FELL English SC, serif" font-size="9.5" fill="var(--soft)">USES / ALLOCATION</text>
+  <path d="M 242.0 65.3 C 332.5 65.3, 332.5 70.5, 423.0 70.5 L 423.0 102.6 C 332.5 102.6, 332.5 92.9, 242.0 92.9 Z" fill="var(--up)" fill-opacity="0.28" stroke="var(--up)" stroke-opacity="0.48" stroke-width="0.6"/><path d="M 242.0 103.9 C 332.5 103.9, 332.5 102.6, 423.0 102.6 L 423.0 137.8 C 332.5 137.8, 332.5 134.2, 242.0 134.2 Z" fill="var(--azure)" fill-opacity="0.28" stroke="var(--azure)" stroke-opacity="0.48" stroke-width="0.6"/><path d="M 242.0 145.2 C 332.5 145.2, 332.5 137.8, 423.0 137.8 L 423.0 149.8 C 332.5 149.8, 332.5 155.5, 242.0 155.5 Z" fill="var(--gold)" fill-opacity="0.28" stroke="var(--gold)" stroke-opacity="0.48" stroke-width="0.6"/><path d="M 242.0 166.5 C 332.5 166.5, 332.5 149.8, 423.0 149.8 L 423.0 232.5 C 332.5 232.5, 332.5 237.7, 242.0 237.7 Z" fill="var(--gold)" fill-opacity="0.28" stroke="var(--gold)" stroke-opacity="0.48" stroke-width="0.6"/><path d="M 439.0 70.5 C 528.5 70.5, 528.5 60.3, 618.0 60.3 L 618.0 96.1 C 528.5 96.1, 528.5 112.1, 439.0 112.1 Z" fill="var(--red)" fill-opacity="0.28" stroke="var(--red)" stroke-opacity="0.48" stroke-width="0.6"/><path d="M 439.0 112.1 C 528.5 112.1, 528.5 107.1, 618.0 107.1 L 618.0 117.1 C 528.5 117.1, 528.5 122.9, 439.0 122.9 Z" fill="var(--up)" fill-opacity="0.28" stroke="var(--up)" stroke-opacity="0.48" stroke-width="0.6"/><path d="M 439.0 122.9 C 528.5 122.9, 528.5 128.1, 618.0 128.1 L 618.0 221.7 C 528.5 221.7, 528.5 231.8, 439.0 231.8 Z" fill="var(--grey)" fill-opacity="0.28" stroke="var(--grey)" stroke-opacity="0.48" stroke-width="0.6"/><path d="M 439.0 231.8 C 528.5 231.8, 528.5 232.7, 618.0 232.7 L 618.0 242.7 C 528.5 242.7, 528.5 234.3, 439.0 234.3 Z" fill="var(--azure)" fill-opacity="0.28" stroke="var(--azure)" stroke-opacity="0.48" stroke-width="0.6"/>
+  <rect x="423" y="70.5" width="16" height="162.0" fill="var(--ink)" rx="1.8"/>
+  <rect x="228" y="65.3" width="14" height="27.6" fill="var(--up)" rx="1.5"/><text x="220" y="77.6" text-anchor="end" font-size="10.0" font-weight="600" fill="var(--ink)">GAAP Net Income</text><text x="220" y="89.1" text-anchor="end" font-size="9.0" fill="var(--soft)">$352.7M (19.8%)</text><rect x="228" y="103.9" width="14" height="30.3" fill="var(--azure)" rx="1.5"/><text x="220" y="117.6" text-anchor="end" font-size="10.0" font-weight="600" fill="var(--ink)">D&amp;A / Depletion Add-Back</text><text x="220" y="129.1" text-anchor="end" font-size="9.0" fill="var(--soft)">$387.4M (21.7%)</text><rect x="228" y="145.2" width="14" height="10.3" fill="var(--gold)" rx="1.5"/><text x="220" y="148.9" text-anchor="end" font-size="10.0" font-weight="600" fill="var(--ink)">Working Cap &amp; Non-Cash</text><text x="220" y="160.4" text-anchor="end" font-size="9.0" fill="var(--soft)">$131.9M (7.4%)</text><rect x="228" y="166.5" width="14" height="71.1" fill="var(--gold)" rx="1.5"/><text x="220" y="200.6" text-anchor="end" font-size="10.0" font-weight="600" fill="var(--ink)">Debt Issued [Financing]</text><text x="220" y="212.1" text-anchor="end" font-size="9.0" fill="var(--soft)">$909.9M (51.1%)</text><rect x="618" y="60.3" width="14" height="35.8" fill="var(--red)" rx="1.5"/><text x="640" y="76.7" text-anchor="start" font-size="10.0" font-weight="600" fill="var(--ink)">CapEx / Field &amp; Plant</text><text x="640" y="88.2" text-anchor="start" font-size="9.0" fill="var(--soft)">$458.0M (25.7%)</text><rect x="618" y="107.1" width="14" height="10.0" fill="var(--up)" rx="1.5"/><text x="640" y="110.6" text-anchor="start" font-size="10.0" font-weight="600" fill="var(--ink)">Dividends [Equity]</text><text x="640" y="122.1" text-anchor="start" font-size="9.0" fill="var(--soft)">$118.9M (6.7%)</text><rect x="618" y="128.1" width="14" height="93.7" fill="var(--grey)" rx="1.5"/><text x="640" y="173.4" text-anchor="start" font-size="10.0" font-weight="600" fill="var(--ink)">Debt Repaid [Creditors]</text><text x="640" y="184.9" text-anchor="start" font-size="9.0" fill="var(--soft)">$1.20B (67.2%)</text><rect x="618" y="232.7" width="14" height="10.0" fill="var(--azure)" rx="1.5"/><text x="640" y="236.2" text-anchor="start" font-size="10.0" font-weight="600" fill="var(--ink)">Net Cash Added / Other</text><text x="640" y="247.7" text-anchor="start" font-size="9.0" fill="var(--soft)">$7.2M (0.4%)</text>
+</svg>
+</div>
+  <div class="exemplum"><p><strong>Where Revenue Comes From (2026Q2):</strong> ARC Resources Ltd. generated <strong>$2.41B</strong> in 2026Q2 revenue (+13.9% QoQ vs. 2026Q1), primarily derived from <strong>natural gas production &amp; sales</strong> within the Natural Gas E&amp;P segment. Across the income statement, <strong>Cost of Revenue / Feedstock</strong> represented the single largest absorption at <strong>$1.33B</strong> (<strong>54.9%</strong> of revenue; structural exposure centered on gathering, processing &amp; transportation (GP&amp;T) plus DD&amp;A). After $46.9M in interest and $136.4M in income taxes, GAAP net income closed at <strong>$352.7M</strong> (14.6% net margin).</p><p><strong>Earnings-to-Cash Conversion Quality (2026Q2):</strong> Operating cash flow totaled <strong>$872.0M</strong> (<strong>36.2%</strong> OCF margin). Bridging from accounting profit to cash generation, GAAP net income of $352.7M was augmented by <strong>$387.4M</strong> in non-cash depreciation, depletion, and amortization (D&amp;A), yielding a cash-conversion ratio of <strong>2.47×</strong> net income. Cash generation exceeded GAAP earnings, confirming high earnings quality backed by substantial non-cash DD&amp;A shields.</p><p><strong>Cash Sources, Reinvestment &amp; Capital Allocation Discipline (2026Q2):</strong> Total period cash sources reached <strong>$1.78B</strong> (operating inflows plus $909.9M in debt issuance). Capital expenditures absorbed <strong>$458.0M</strong> (52.5% of OCF), leaving <strong>$414.0M</strong> in standalone Free Cash Flow. Strictly separating shareholder distributions from creditor obligations, direct <strong>equity returns totaled $118.9M</strong> (dividends $118.9M + share repurchases $0), while <strong>creditor debt repayments totaled $1.20B</strong>. Balance-sheet liquidity stood at $67.5M in cash against $3.46B in total debt (net debt $2.42B).</p></div>
+  
+  <div class="chart-box">
+<svg viewBox="0 0 680 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AETUF Quarterly Cash Flow, CapEx, Equity Returns vs. Creditor Debt Paydown">
+  <text x="62" y="15" font-family="IM FELL English SC, serif" font-size="10.4" fill="var(--red)">AETUF Quarterly Cash Flow, CapEx, Equity Returns vs. Creditor Debt Paydown</text>
+  <text x="664" y="15" text-anchor="end" font-size="7.9" fill="var(--soft)">Blue: OCF · Gold: CapEx · Crimson: FCF · Green: Equity Ret · Grey: Debt Repaid</text>
+  <line x1="62" y1="188.0" x2="664" y2="188.0" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/><text x="56" y="191.0" text-anchor="end" font-size="8.1" fill="var(--soft)">$0</text><line x1="62" y1="148.5" x2="664" y2="148.5" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/><text x="56" y="151.5" text-anchor="end" font-size="8.1" fill="var(--soft)">$815.1M</text><line x1="62" y1="109.0" x2="664" y2="109.0" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/><text x="56" y="112.0" text-anchor="end" font-size="8.1" fill="var(--soft)">$1.63B</text><line x1="62" y1="69.5" x2="664" y2="69.5" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/><text x="56" y="72.5" text-anchor="end" font-size="8.1" fill="var(--soft)">$2.45B</text><line x1="62" y1="30.0" x2="664" y2="30.0" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/><text x="56" y="33.0" text-anchor="end" font-size="8.1" fill="var(--soft)">$3.26B</text>
+  <rect x="102.8" y="154.1" width="13.0" height="33.9" fill="var(--azure)" opacity="0.86" rx="1"/><rect x="116.8" y="164.3" width="13.0" height="23.7" fill="var(--gold)" opacity="0.86" rx="1"/><rect x="130.8" y="177.8" width="13.0" height="10.2" fill="var(--red)" opacity="0.86" rx="1"/><rect x="144.8" y="178.9" width="13.0" height="9.1" fill="var(--up)" opacity="0.86" rx="1"/><rect x="158.8" y="143.6" width="13.0" height="44.4" fill="var(--grey)" opacity="0.86" rx="1"/><text x="137.2" y="208" text-anchor="middle" font-size="8.2" font-weight="600" fill="var(--ink)">2025Q2</text><rect x="253.2" y="155.6" width="13.0" height="32.4" fill="var(--azure)" opacity="0.86" rx="1"/><rect x="267.2" y="166.1" width="13.0" height="21.9" fill="var(--gold)" opacity="0.86" rx="1"/><rect x="281.2" y="177.5" width="13.0" height="10.5" fill="var(--red)" opacity="0.86" rx="1"/><rect x="295.2" y="176.1" width="13.0" height="11.9" fill="var(--up)" opacity="0.86" rx="1"/><rect x="309.2" y="158.7" width="13.0" height="29.3" fill="var(--grey)" opacity="0.86" rx="1"/><text x="287.8" y="208" text-anchor="middle" font-size="8.2" font-weight="600" fill="var(--ink)">2025Q4</text><rect x="403.8" y="137.1" width="13.0" height="50.9" fill="var(--azure)" opacity="0.86" rx="1"/><rect x="417.8" y="163.8" width="13.0" height="24.2" fill="var(--gold)" opacity="0.86" rx="1"/><rect x="431.8" y="161.2" width="13.0" height="26.8" fill="var(--red)" opacity="0.86" rx="1"/><rect x="445.8" y="175.5" width="13.0" height="12.5" fill="var(--up)" opacity="0.86" rx="1"/><rect x="459.8" y="50.6" width="13.0" height="137.4" fill="var(--grey)" opacity="0.86" rx="1"/><text x="438.2" y="208" text-anchor="middle" font-size="8.2" font-weight="600" fill="var(--ink)">2026Q1</text><rect x="554.2" y="145.7" width="13.0" height="42.3" fill="var(--azure)" opacity="0.86" rx="1"/><rect x="568.2" y="165.8" width="13.0" height="22.2" fill="var(--gold)" opacity="0.86" rx="1"/><rect x="582.2" y="167.9" width="13.0" height="20.1" fill="var(--red)" opacity="0.86" rx="1"/><rect x="596.2" y="182.2" width="13.0" height="5.8" fill="var(--up)" opacity="0.86" rx="1"/><rect x="610.2" y="130.0" width="13.0" height="58.0" fill="var(--grey)" opacity="0.86" rx="1"/><text x="588.8" y="208" text-anchor="middle" font-size="8.2" font-weight="600" fill="var(--ink)">2026Q2</text>
+  <line x1="62" y1="188.0" x2="664" y2="188.0" stroke="var(--ink)" stroke-width="0.9"/>
+</svg>
+</div>
+  <details class="raw-drawer"><summary>Inspect Raw Quarterly Income Statement &amp; Cash-Flow Schedules (full Q1 2018+ workbook in AETUF_PPI_Reconciliation.xlsx)</summary><div class="bm-table-wrap"><table class="tbl-fin"><thead><tr><th>Quarterly Income Statement ($ Reported)</th><th class="num">2026Q2</th><th class="num">2026Q1</th><th class="num">2025Q4</th><th class="num">2025Q2</th><th class="num">QoQ</th></tr></thead><tbody><tr><td>Total Revenue</td><td class="num">$2.41B</td><td class="num">$2.12B</td><td class="num">$1.76B</td><td class="num">$1.54B</td><td class="num"><span class="pos">+13.9%</span></td></tr><tr><td>Cost of Revenue</td><td class="num">$1.33B</td><td class="num">$1.00B</td><td class="num">$875.9M</td><td class="num">$777.2M</td><td class="num"><span class="pos">+32.1%</span></td></tr><tr><td>Gross Profit</td><td class="num">$1.09B</td><td class="num">$1.11B</td><td class="num">$885.2M</td><td class="num">$759.2M</td><td class="num"><span class="neg">-2.4%</span></td></tr><tr><td>EBITDA</td><td class="num">$940.4M</td><td class="num">$1.08B</td><td class="num">$912.8M</td><td class="num">$721.8M</td><td class="num"><span class="neg">-13.1%</span></td></tr><tr><td>Operating Income (EBIT)</td><td class="num">$536.0M</td><td class="num">$810.6M</td><td class="num">$392.4M</td><td class="num">$513.1M</td><td class="num"><span class="neg">-33.9%</span></td></tr><tr><td>D&amp;A (Cash Flow / Reconciled)</td><td class="num">$387.4M</td><td class="num">$416.1M</td><td class="num">$447.1M</td><td class="num">$349.0M</td><td class="num"><span class="neg">-6.9%</span></td></tr><tr><td>Interest Expense</td><td class="num">$46.9M</td><td class="num">$48.0M</td><td class="num">$48.3M</td><td class="num">$27.8M</td><td class="num"><span class="neg">-2.3%</span></td></tr><tr><td>Income Tax Provision</td><td class="num">$136.4M</td><td class="num">$178.3M</td><td class="num">$84.2M</td><td class="num">$89.2M</td><td class="num"><span class="neg">-23.5%</span></td></tr><tr><td>Net Income</td><td class="num">$352.7M</td><td class="num">$584.3M</td><td class="num">$259.9M</td><td class="num">$396.1M</td><td class="num"><span class="neg">-39.6%</span></td></tr><tr><td>Diluted EPS ($)</td><td class="num">$0.62</td><td class="num">$1.03</td><td class="num">$0.45</td><td class="num">$0.68</td><td class="num"><span class="neg">-39.8%</span></td></tr></tbody></table></div><div class="bm-table-wrap"><table class="tbl-fin"><thead><tr><th>Quarterly Capital Allocation &amp; Balance Sheet</th><th class="num">2026Q2</th><th class="num">2026Q1</th><th class="num">2025Q4</th><th class="num">2025Q2</th></tr></thead><tbody><tr><td>Operating Cash Flow</td><td class="num">$872.0M</td><td class="num">$1.05B</td><td class="num">$668.1M</td><td class="num">$699.1M</td></tr><tr><td>Capital Expenditure</td><td class="num">$458.0M</td><td class="num">$498.4M</td><td class="num">$452.2M</td><td class="num">$489.0M</td></tr><tr><td>Free Cash Flow (OCF − CapEx)</td><td class="num"><strong>$414.0M</strong></td><td class="num"><strong>$552.4M</strong></td><td class="num"><strong>$215.9M</strong></td><td class="num"><strong>$210.1M</strong></td></tr><tr><td>Dividends Paid [Equity Return]</td><td class="num">$118.9M</td><td class="num">$120.0M</td><td class="num">$109.6M</td><td class="num">$111.3M</td></tr><tr><td>Share Buybacks [Equity Return]</td><td class="num">$0</td><td class="num">$137.5M</td><td class="num">$136.9M</td><td class="num">$76.6M</td></tr><tr><td>Total Equity Returns (Div + Buybacks)</td><td class="num"><strong>$118.9M</strong></td><td class="num"><strong>$257.5M</strong></td><td class="num"><strong>$246.5M</strong></td><td class="num"><strong>$187.9M</strong></td></tr><tr><td>Debt Repaid [Creditor — Excluded]</td><td class="num">$1.20B</td><td class="num">$2.84B</td><td class="num">$604.7M</td><td class="num">$917.1M</td></tr><tr><td>Debt Issued</td><td class="num">$909.9M</td><td class="num">$2.68B</td><td class="num">$668.5M</td><td class="num">$1.81B</td></tr><tr><td>Cash &amp; Equivalents</td><td class="num">$67.5M</td><td class="num">$4.1M</td><td class="num">$7.0M</td><td class="num">$949.8M</td></tr><tr><td>Total Debt</td><td class="num">$3.46B</td><td class="num">$3.76B</td><td class="num">$3.91B</td><td class="num">$2.94B</td></tr><tr><td>Net Debt</td><td class="num">$2.42B</td><td class="num">$2.74B</td><td class="num">$2.87B</td><td class="num">$1.04B</td></tr><tr><td>Stockholders' Equity</td><td class="num">$8.85B</td><td class="num">$8.61B</td><td class="num">$8.26B</td><td class="num">$8.30B</td></tr><tr><td>Shares Outstanding (Period End)</td><td class="num">565.9M</td><td class="num">565.5M</td><td class="num">570.6M</td><td class="num">582.5M</td></tr></tbody></table></div><p class="cap"><b>Discipline Note:</b> Equity returns (buybacks + dividends) are tallied strictly separately from creditor debt repayments. Over 2025Q2–2026Q2, share count retired (net shrink) by <strong>-2.9%</strong> (582.5M → 565.9M). [F]</p></details>
+
+  <h3>B. Q1 2018+ Dual-Deflator Audit — PCU211211</h3>
+  <div class="optio"><h3>Business-Model Deflator Selection &amp; Dual-Anchor Audit — AETUF</h3><p><strong>Deflator Applied:</strong> <code>PCU211211</code> — PPI: Natural Gas Wellhead Commodity (BLS WPU0531) <span class="tk">[Native BLS Commodity PPI]</span></p><p><strong>Two Constant-Dollar Adjustment Dates (Three Distinct Results):</strong> Every Revenue, EPS, OCF, and FCF observation is reported in <strong>(1) Nominal As-Reported Dollars</strong>, <strong>(2) Constant 2018Q1 (1Q18) Dollars</strong>, and <strong>(3) Constant 2026Q2 (Latest Release) Dollars</strong>.</p><p><strong>Why This Deflator Fits ARC Resources Ltd.:</strong> Natural Gas Wellhead PPI (BLS WPU0531) isolates pure dry natural gas price swings without crude-oil contamination, fitting dry-gas-focused E&amp;Ps and development-stage gas operators.</p><p><strong>Quarterly Cash-Flow Basis Check (Before Applying to OCF &amp; FCF):</strong> PRE-APPLICATION CHECK: Dry-gas E&amp;P cash flows are heavily influenced by hedging books, Appalachian/Barnett basis differentials, and GP&amp;T fixed fees. Because WPU0531 tracks unhedged spot/wellhead gas, deflating quarterly OCF by WPU0531 reveals real unhedged volume/hedge-alpha trends; always cross-check against CPIAUCSL real FCF and watch derivative mark-to-market noise.</p><p class="cap"><strong>Quarterly Data Window:</strong> Non-SEC foreign/Canadian issuer (USD); public quarterly feed spans None–None (0 quarters; pre-2022 history requires SEDAR+/HKEX PDF filings). · Revenue quarters: <strong>4</strong> · Operating Cash Flow (OCF) quarters: <strong>4</strong> · Free Cash Flow (FCF) quarters: <strong>5</strong> · BLS vintage 2026-12-31.</p></div><h3>Three-Basis Inflation Reconciliation — Nominal vs. 2018Q1 (1Q18) vs. 2026Q2 (Latest Release)</h3><div class="bm-table-wrap"><table class="tbl-matrix"><thead><tr><th>Metric &amp; Period</th><th>Deflator Basis</th><th class="num">(1) Nominal As-Reported</th><th class="num">(2) 1Q18-Adjusted (2018Q1 $)</th><th class="num">(3) Latest-Q-Adjusted (2026Q2 $)</th></tr></thead><tbody><tr class="subject-row"><td><strong>Latest Quarter Revenue (2026Q2)</strong></td><td><code>PCU211211</code></td><td class="num">$2.41B</td><td class="num"><strong>$3.62B</strong></td><td class="num"><strong>$2.41B</strong></td></tr><tr class="subject-row"><td><strong>Latest Quarter Diluted EPS (2026Q2)</strong></td><td><code>CPIAUCSL</code></td><td class="num">$0.62</td><td class="num"><strong>$0.46</strong></td><td class="num"><strong>$0.62</strong></td></tr><tr><td>Prior Quarter Revenue (2026Q1)</td><td><code>PCU211211</code></td><td class="num">$2.12B</td><td class="num">$1.46B</td><td class="num">$975.4M</td></tr><tr><td>Prior Quarter Diluted EPS (2026Q1)</td><td><code>CPIAUCSL</code></td><td class="num">$1.03</td><td class="num">$0.78</td><td class="num">$1.05</td></tr><tr class="median-row"><td><strong>Window Mean Quarterly Revenue (2025Q2–2026Q2)</strong></td><td><code>PCU211211</code></td><td class="num">$1.96B</td><td class="num"><strong>$2.21B</strong></td><td class="num"><strong>$1.47B</strong></td></tr><tr class="median-row"><td><strong>Window Mean Quarterly Diluted EPS (2025Q2–2026Q2)</strong></td><td><code>CPIAUCSL</code></td><td class="num">$0.70</td><td class="num"><strong>$0.53</strong></td><td class="num"><strong>$0.71</strong></td></tr><tr><td>Latest Operating Cash Flow — PPI (2026Q2)</td><td><code>PCU211211</code></td><td class="num">$872.0M</td><td class="num">$1.31B</td><td class="num">$872.0M</td></tr><tr><td>Latest Operating Cash Flow — CPI (2026Q2)</td><td><code>CPIAUCSL</code></td><td class="num">$872.0M</td><td class="num">$652.9M</td><td class="num">$872.0M</td></tr><tr><td>Latest Free Cash Flow — PPI (2026Q2)</td><td><code>PCU211211</code></td><td class="num">$414.0M</td><td class="num">$620.8M</td><td class="num">$414.0M</td></tr><tr><td>Latest Free Cash Flow — CPI (2026Q2)</td><td><code>CPIAUCSL</code></td><td class="num">$414.0M</td><td class="num">$310.0M</td><td class="num">$414.0M</td></tr></tbody></table></div><p class="cap"><b>Base-Invariance Note:</b> In the anchor quarter itself (2026Q2), the latest-quarter constant-dollar factor is exactly 1.0000 (so Nominal equals 2026Q2 $), whereas across every earlier quarter and multi-year mean all three bases produce distinct constant-dollar figures. Scaling between 2018Q1 (1Q18) and 2026Q2 applies a fixed ratio (PCU211211 110.73 vs. 73.85; CPIAUCSL 249.32 vs. 332.98), leaving ordinal rankings, YoY growth rates, and CV compression ratios mathematically identical.</p><div class="chart-box">
+<svg viewBox="0 0 860 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AETUF Quarterly Revenue (Bars) &amp; Diluted EPS (Lines): Nominal vs. 2018Q1 vs. 2026Q2 Real (2025Q2–2026Q2)">
+  <text x="70" y="17" font-family="IM FELL English SC, serif" font-size="11.8" fill="var(--red)">AETUF Quarterly Revenue (Bars) &amp; Diluted EPS (Lines): Nominal vs. 2018Q1 vs. 2026Q2 Real (2025Q2–2026Q2)</text>
+  <rect x="70" y="25" width="9" height="9" fill="var(--azure)" fill-opacity="0.55" stroke="var(--azure)" stroke-width="0.6"/>  <text x="83" y="33" font-size="9.0" fill="var(--ink)">Nom Rev: $2.41B</text>  <rect x="288" y="25" width="9" height="9" fill="var(--gold)" fill-opacity="0.82"/>  <text x="301" y="33" font-size="9.0" fill="var(--ink)">Real Rev (2018Q1 $): $3.62B</text>  <rect x="548" y="25" width="9" height="9" fill="var(--red)" fill-opacity="0.84"/>  <text x="561" y="33" font-size="9.0" fill="var(--ink)">Real Rev (2026Q2 $): $2.41B</text>  <line x1="70" y1="47.5" x2="86" y2="47.5" stroke="var(--ink)" stroke-width="2.0"/>  <circle cx="78" cy="47.5" r="2.3" fill="var(--ink)"/>  <text x="90" y="51" font-size="9.0" fill="var(--ink)">Nom EPS: $0.62</text>  <line x1="288" y1="47.5" x2="304" y2="47.5" stroke="var(--gold)" stroke-width="2.0" stroke-dasharray="2 2"/>  <circle cx="296" cy="47.5" r="2.3" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.2"/>  <text x="308" y="51" font-size="9.0" fill="var(--gold)">Real EPS (2018Q1 CPI): $0.46</text>  <line x1="548" y1="47.5" x2="564" y2="47.5" stroke="var(--up)" stroke-width="2.1" stroke-dasharray="4 2"/>  <circle cx="556" cy="47.5" r="2.4" fill="var(--surface)" stroke="var(--up)" stroke-width="1.3"/>  <text x="568" y="51" font-size="9.0" fill="var(--up)">Real EPS (2026Q2 CPI): $0.62</text>
+  
+  <line x1="70" y1="314.0" x2="792" y2="314.0" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/><text x="64" y="317.0" text-anchor="end" font-size="8.6" fill="var(--soft)">$0</text><text x="798" y="317.0" text-anchor="start" font-size="8.6" fill="var(--up)">$0.23</text><line x1="70" y1="252.0" x2="792" y2="252.0" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/><text x="64" y="255.0" text-anchor="end" font-size="8.6" fill="var(--soft)">$1.07B</text><text x="798" y="255.0" text-anchor="start" font-size="8.6" fill="var(--up)">$0.46</text><line x1="70" y1="190.0" x2="792" y2="190.0" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/><text x="64" y="193.0" text-anchor="end" font-size="8.6" fill="var(--soft)">$2.13B</text><text x="798" y="193.0" text-anchor="start" font-size="8.6" fill="var(--up)">$0.69</text><line x1="70" y1="128.0" x2="792" y2="128.0" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/><text x="64" y="131.0" text-anchor="end" font-size="8.6" fill="var(--soft)">$3.20B</text><text x="798" y="131.0" text-anchor="start" font-size="8.6" fill="var(--up)">$0.93</text><line x1="70" y1="66.0" x2="792" y2="66.0" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/><text x="64" y="69.0" text-anchor="end" font-size="8.6" fill="var(--soft)">$4.27B</text><text x="798" y="69.0" text-anchor="start" font-size="8.6" fill="var(--up)">$1.16</text>
+  
+  <rect x="143.9" y="224.7" width="10.5" height="89.3" fill="var(--azure)" fill-opacity="0.52" stroke="var(--azure)" stroke-width="0.5" rx="0.7"/><rect x="155.0" y="208.0" width="10.5" height="106.0" fill="var(--gold)" fill-opacity="0.78" stroke="var(--gold)" stroke-width="0.5" rx="0.7"/><rect x="166.1" y="243.3" width="10.5" height="70.7" fill="var(--red)" fill-opacity="0.82" stroke="var(--red)" stroke-width="0.5" rx="0.7"/><rect x="324.4" y="211.6" width="10.5" height="102.4" fill="var(--azure)" fill-opacity="0.52" stroke="var(--azure)" stroke-width="0.5" rx="0.7"/><rect x="335.5" y="202.4" width="10.5" height="111.6" fill="var(--gold)" fill-opacity="0.78" stroke="var(--gold)" stroke-width="0.5" rx="0.7"/><rect x="346.6" y="239.6" width="10.5" height="74.4" fill="var(--red)" fill-opacity="0.82" stroke="var(--red)" stroke-width="0.5" rx="0.7"/><rect x="504.9" y="191.0" width="10.5" height="123.0" fill="var(--azure)" fill-opacity="0.52" stroke="var(--azure)" stroke-width="0.5" rx="0.7"/><rect x="516.0" y="229.0" width="10.5" height="85.0" fill="var(--gold)" fill-opacity="0.78" stroke="var(--gold)" stroke-width="0.5" rx="0.7"/><rect x="527.1" y="257.3" width="10.5" height="56.7" fill="var(--red)" fill-opacity="0.82" stroke="var(--red)" stroke-width="0.5" rx="0.7"/><rect x="685.4" y="173.8" width="10.5" height="140.2" fill="var(--azure)" fill-opacity="0.52" stroke="var(--azure)" stroke-width="0.5" rx="0.7"/><rect x="696.5" y="103.8" width="10.5" height="210.2" fill="var(--gold)" fill-opacity="0.78" stroke="var(--gold)" stroke-width="0.5" rx="0.7"/><rect x="707.6" y="173.8" width="10.5" height="140.2" fill="var(--red)" fill-opacity="0.82" stroke="var(--red)" stroke-width="0.5" rx="0.7"/>
+  <polyline fill="none" stroke="var(--ink)" stroke-width="1.9" points="160.2,194.0 340.8,255.7 521.2,100.2 701.8,210.1"/><circle cx="160.2" cy="194.0" r="2.2" fill="var(--ink)"/><circle cx="340.8" cy="255.7" r="2.2" fill="var(--ink)"/><circle cx="521.2" cy="100.2" r="2.2" fill="var(--ink)"/><circle cx="701.8" cy="210.1" r="2.2" fill="var(--ink)"/><polyline fill="none" stroke="var(--gold)" stroke-width="1.95" stroke-dasharray="2 2" points="160.2,234.6 340.8,283.9 521.2,166.5 701.8,251.9"/><circle cx="160.2" cy="234.6" r="2.2" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.2"/><circle cx="340.8" cy="283.9" r="2.2" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.2"/><circle cx="521.2" cy="166.5" r="2.2" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.2"/><circle cx="701.8" cy="251.9" r="2.2" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.2"/><polyline fill="none" stroke="var(--up)" stroke-width="2.1" stroke-dasharray="5 2" points="160.2,187.1 340.8,252.9 521.2,96.1 701.8,210.1"/><circle cx="160.2" cy="187.1" r="2.4" fill="var(--surface)" stroke="var(--up)" stroke-width="1.3"/><circle cx="340.8" cy="252.9" r="2.4" fill="var(--surface)" stroke="var(--up)" stroke-width="1.3"/><circle cx="521.2" cy="96.1" r="2.4" fill="var(--surface)" stroke="var(--up)" stroke-width="1.3"/><circle cx="701.8" cy="210.1" r="2.4" fill="var(--surface)" stroke="var(--up)" stroke-width="1.3"/>
+  <line x1="70" y1="314.0" x2="792" y2="314.0" stroke="var(--ink)" stroke-width="0.9"/>
+  <line x1="70" y1="66" x2="70" y2="314" stroke="var(--hair)" stroke-width="0.8"/>
+  <line x1="792" y1="66" x2="792" y2="314" stroke="var(--up)" stroke-width="0.8" opacity="0.6"/>
+  <text x="160.2" y="340" text-anchor="middle" font-size="9.2" fill="var(--soft)">2025Q2</text><text x="340.8" y="340" text-anchor="middle" font-size="9.2" fill="var(--soft)">2025Q4</text><text x="521.2" y="340" text-anchor="middle" font-size="9.2" fill="var(--soft)">2026Q1</text><text x="701.8" y="340" text-anchor="middle" font-size="9.2" fill="var(--soft)">2026Q2</text>
+</svg>
+</div><div class="chart-box">
+<svg viewBox="0 0 860 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AETUF Quarterly OCF (Bars) &amp; FCF (Lines): Nominal vs. 2018Q1 vs. 2026Q2 PCU211211-Deflated (2025Q2–2026Q2)">
+  <text x="70" y="17" font-family="IM FELL English SC, serif" font-size="11.8" fill="var(--red)">AETUF Quarterly OCF (Bars) &amp; FCF (Lines): Nominal vs. 2018Q1 vs. 2026Q2 PCU211211-Deflated (2025Q2–2026Q2)</text>
+  <rect x="70" y="25" width="9" height="9" fill="var(--azure)" fill-opacity="0.55" stroke="var(--azure)" stroke-width="0.6"/>  <text x="83" y="33" font-size="9.0" fill="var(--ink)">Nom OCF: $872.0M</text>  <rect x="288" y="25" width="9" height="9" fill="var(--gold)" fill-opacity="0.82"/>  <text x="301" y="33" font-size="9.0" fill="var(--ink)">Real OCF (2018Q1 $): $1.31B</text>  <rect x="548" y="25" width="9" height="9" fill="var(--red)" fill-opacity="0.84"/>  <text x="561" y="33" font-size="9.0" fill="var(--ink)">Real OCF (2026Q2 $): $872.0M</text>  <line x1="70" y1="47.5" x2="86" y2="47.5" stroke="var(--ink)" stroke-width="2.0"/>  <circle cx="78" cy="47.5" r="2.3" fill="var(--ink)"/>  <text x="90" y="51" font-size="9.0" fill="var(--ink)">Nom FCF: $414.0M</text>  <line x1="288" y1="47.5" x2="304" y2="47.5" stroke="var(--gold)" stroke-width="2.0" stroke-dasharray="2 2"/>  <circle cx="296" cy="47.5" r="2.3" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.2"/>  <text x="308" y="51" font-size="9.0" fill="var(--gold)">Real FCF (2018Q1 $): $620.8M</text>  <line x1="548" y1="47.5" x2="564" y2="47.5" stroke="var(--up)" stroke-width="2.1" stroke-dasharray="4 2"/>  <circle cx="556" cy="47.5" r="2.4" fill="var(--surface)" stroke="var(--up)" stroke-width="1.3"/>  <text x="568" y="51" font-size="9.0" fill="var(--up)">Real FCF (2026Q2 $): $414.0M</text>
+  
+  <line x1="70" y1="314.0" x2="792" y2="314.0" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/><text x="64" y="317.0" text-anchor="end" font-size="8.6" fill="var(--soft)">$0</text><text x="798" y="317.0" text-anchor="start" font-size="8.6" fill="var(--up)">$82.7M</text><line x1="70" y1="252.0" x2="792" y2="252.0" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/><text x="64" y="255.0" text-anchor="end" font-size="8.6" fill="var(--soft)">$385.7M</text><text x="798" y="255.0" text-anchor="start" font-size="8.6" fill="var(--up)">$235.8M</text><line x1="70" y1="190.0" x2="792" y2="190.0" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/><text x="64" y="193.0" text-anchor="end" font-size="8.6" fill="var(--soft)">$771.4M</text><text x="798" y="193.0" text-anchor="start" font-size="8.6" fill="var(--up)">$388.9M</text><line x1="70" y1="128.0" x2="792" y2="128.0" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/><text x="64" y="131.0" text-anchor="end" font-size="8.6" fill="var(--soft)">$1.16B</text><text x="798" y="131.0" text-anchor="start" font-size="8.6" fill="var(--up)">$541.9M</text><line x1="70" y1="66.0" x2="792" y2="66.0" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/><text x="64" y="69.0" text-anchor="end" font-size="8.6" fill="var(--soft)">$1.54B</text><text x="798" y="69.0" text-anchor="start" font-size="8.6" fill="var(--up)">$695.0M</text>
+  
+  <rect x="125.8" y="201.6" width="10.5" height="112.4" fill="var(--azure)" fill-opacity="0.52" stroke="var(--azure)" stroke-width="0.5" rx="0.7"/><rect x="136.9" y="180.6" width="10.5" height="133.4" fill="var(--gold)" fill-opacity="0.78" stroke="var(--gold)" stroke-width="0.5" rx="0.7"/><rect x="148.0" y="225.0" width="10.5" height="89.0" fill="var(--red)" fill-opacity="0.82" stroke="var(--red)" stroke-width="0.5" rx="0.7"/><rect x="414.6" y="206.6" width="10.5" height="107.4" fill="var(--azure)" fill-opacity="0.52" stroke="var(--azure)" stroke-width="0.5" rx="0.7"/><rect x="425.8" y="196.9" width="10.5" height="117.1" fill="var(--gold)" fill-opacity="0.78" stroke="var(--gold)" stroke-width="0.5" rx="0.7"/><rect x="436.9" y="235.9" width="10.5" height="78.1" fill="var(--red)" fill-opacity="0.82" stroke="var(--red)" stroke-width="0.5" rx="0.7"/><rect x="559.1" y="145.1" width="10.5" height="168.9" fill="var(--azure)" fill-opacity="0.52" stroke="var(--azure)" stroke-width="0.5" rx="0.7"/><rect x="570.2" y="197.3" width="10.5" height="116.7" fill="var(--gold)" fill-opacity="0.78" stroke="var(--gold)" stroke-width="0.5" rx="0.7"/><rect x="581.3" y="236.2" width="10.5" height="77.8" fill="var(--red)" fill-opacity="0.82" stroke="var(--red)" stroke-width="0.5" rx="0.7"/><rect x="703.5" y="173.8" width="10.5" height="140.2" fill="var(--azure)" fill-opacity="0.52" stroke="var(--azure)" stroke-width="0.5" rx="0.7"/><rect x="714.6" y="103.8" width="10.5" height="210.2" fill="var(--gold)" fill-opacity="0.78" stroke="var(--gold)" stroke-width="0.5" rx="0.7"/><rect x="725.7" y="173.8" width="10.5" height="140.2" fill="var(--red)" fill-opacity="0.82" stroke="var(--red)" stroke-width="0.5" rx="0.7"/>
+  <polyline fill="none" stroke="var(--ink)" stroke-width="1.9" points="142.2,262.4 286.6,259.8 431.0,260.1 575.4,123.7 719.8,179.8"/><circle cx="142.2" cy="262.4" r="2.2" fill="var(--ink)"/><circle cx="286.6" cy="259.8" r="2.2" fill="var(--ink)"/><circle cx="431.0" cy="260.1" r="2.2" fill="var(--ink)"/><circle cx="575.4" cy="123.7" r="2.2" fill="var(--ink)"/><circle cx="719.8" cy="179.8" r="2.2" fill="var(--ink)"/><polyline fill="none" stroke="var(--gold)" stroke-width="1.95" stroke-dasharray="2 2" points="142.2,246.5 286.6,232.2 431.0,252.2 575.4,192.9 719.8,96.1"/><circle cx="142.2" cy="246.5" r="2.2" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.2"/><circle cx="286.6" cy="232.2" r="2.2" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.2"/><circle cx="431.0" cy="252.2" r="2.2" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.2"/><circle cx="575.4" cy="192.9" r="2.2" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.2"/><circle cx="719.8" cy="96.1" r="2.2" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.2"/><polyline fill="none" stroke="var(--up)" stroke-width="2.1" stroke-dasharray="5 2" points="142.2,280.1 286.6,270.6 431.0,283.9 575.4,244.4 719.8,179.8"/><circle cx="142.2" cy="280.1" r="2.4" fill="var(--surface)" stroke="var(--up)" stroke-width="1.3"/><circle cx="286.6" cy="270.6" r="2.4" fill="var(--surface)" stroke="var(--up)" stroke-width="1.3"/><circle cx="431.0" cy="283.9" r="2.4" fill="var(--surface)" stroke="var(--up)" stroke-width="1.3"/><circle cx="575.4" cy="244.4" r="2.4" fill="var(--surface)" stroke="var(--up)" stroke-width="1.3"/><circle cx="719.8" cy="179.8" r="2.4" fill="var(--surface)" stroke="var(--up)" stroke-width="1.3"/>
+  <line x1="70" y1="314.0" x2="792" y2="314.0" stroke="var(--ink)" stroke-width="0.9"/>
+  <line x1="70" y1="66" x2="70" y2="314" stroke="var(--hair)" stroke-width="0.8"/>
+  <line x1="792" y1="66" x2="792" y2="314" stroke="var(--up)" stroke-width="0.8" opacity="0.6"/>
+  <text x="142.2" y="340" text-anchor="middle" font-size="9.2" fill="var(--soft)">2025Q2</text><text x="286.6" y="340" text-anchor="middle" font-size="9.2" fill="var(--soft)">2025Q3</text><text x="431.0" y="340" text-anchor="middle" font-size="9.2" fill="var(--soft)">2025Q4</text><text x="575.4" y="340" text-anchor="middle" font-size="9.2" fill="var(--soft)">2026Q1</text><text x="719.8" y="340" text-anchor="middle" font-size="9.2" fill="var(--soft)">2026Q2</text>
+</svg>
+</div><div class="exemplum"><strong>Revenue Volatility Compression (4 Qtrs, 2025Q2–2026Q2):</strong> Nominal Rev CV = <strong>0.197</strong> (max/min 1.57×) vs. <code>PCU211211</code>-deflated Real Rev CV = <strong>0.436</strong> (max/min 2.47×) (<strong>0.45×</strong> compression — identical in both 2018Q1 and 2026Q2 constant dollars).<br><strong>Operating Cash Flow Compression (4 Qtrs):</strong> Nominal OCF CV = <strong>0.215</strong> vs. Real OCF (<code>PCU211211</code>) CV = <strong>0.309</strong> (<strong>0.70×</strong> compression; avg real OCF = <strong>$598.9M</strong>/qtr in 2026Q2 $).</div><p>Over the 5-quarter reconciliation window (2025Q2–2026Q2), applying <code>PCU211211</code> to revenue and <code>CPIAUCSL</code> to diluted EPS across both adjustment dates produces three distinct figures per quarter. In the latest reconciled release (2026Q2), revenue stands at <strong>$2.41B</strong> nominal, <strong>$3.62B</strong> in constant 2018Q1 (1Q18) dollars, and <strong>$2.41B</strong> in constant 2026Q2 dollars — ranking <strong>#1 nominal</strong> versus <strong>#1 real</strong> out of 4 quarters (invariant across both bases), meaning performance holds the exact same ordinal rank in both nominal and real terms. Diluted EPS for 2026Q2 registers three distinct figures: <strong>$0.62</strong> nominal, <strong>$0.46</strong> in constant 2018Q1 CPI purchasing power, and <strong>$0.62</strong> in constant 2026Q2 CPI dollars. On a cash-flow basis, 2026Q2 Operating Cash Flow equals <strong>$872.0M</strong> nominal, <strong>$1.31B</strong> in constant 2018Q1 PCU211211 dollars, and <strong>$872.0M</strong> in constant 2026Q2 PCU211211 dollars (CPI purchasing-power equivalents: $652.9M in 2018Q1 $ / $872.0M in 2026Q2 $), with Free Cash Flow at $414.0M nominal, $620.8M (2018Q1 $), and $414.0M (2026Q2 $).</p><p class="cap"><b>Accompanying PPI Reconciliation Spreadsheet (2025Q2–2026Q2):</b> All 5 quarters and annual rollups include three full sets of live-formula figures (<strong>Nominal</strong>, <strong>2018Q1-Adjusted</strong>, and <strong>2026Q2-Adjusted</strong>) for every data point in <a href="../../workbooks/xlsx/AETUF_PPI_Reconciliation.xlsx" download><strong>AETUF_PPI_Reconciliation.xlsx ↗</strong></a>.</p><details class="raw-drawer"><summary>Inspect All 5 Quarters (2025Q2–2026Q2) Three-Basis (Nominal · 2018Q1 · 2026Q2) Revenue, EPS &amp; Cash-Flow Schedules</summary><div class="bm-table-wrap"><table class="tbl-wide"><thead><tr><th>Qtr</th><th class="num">Nom. Rev</th><th class="num">Rev (2018Q1 $)</th><th class="num">Rev (2026Q2 $)</th><th class="num">Rank</th><th class="num">Nom. EPS</th><th class="num">EPS (2018Q1 $)</th><th class="num">EPS (2026Q2 $)</th><th class="num">Nom. OCF</th><th class="num">OCF (2018Q1 $)</th><th class="num">OCF (2026Q2 $)</th><th class="num">Nom. FCF</th><th class="num">FCF (2018Q1 $)</th><th class="num">FCF (2026Q2 $)</th><th>Source</th></tr></thead><tbody><tr><td>2026Q2</td><td class="num">$2.41B</td><td class="num">$3.62B</td><td class="num"><strong>$2.41B</strong></td><td class="num">#1 → #1</td><td class="num">$0.62</td><td class="num">$0.46</td><td class="num"><strong>$0.62</strong></td><td class="num">$872.0M</td><td class="num">$1.31B</td><td class="num"><strong>$872.0M</strong></td><td class="num">$414.0M</td><td class="num">$620.8M</td><td class="num"><strong>$414.0M</strong></td><td><span class="muted">Fincept [F]</span></td></tr><tr><td>2026Q1</td><td class="num">$2.12B</td><td class="num">$1.46B</td><td class="num"><strong>$975.4M</strong></td><td class="num">#2 → #4</td><td class="num">$1.03</td><td class="num">$0.78</td><td class="num"><strong>$1.05</strong></td><td class="num">$1.05B</td><td class="num">$726.1M</td><td class="num"><strong>$484.2M</strong></td><td class="num">$552.4M</td><td class="num">$381.7M</td><td class="num"><strong>$254.6M</strong></td><td><span class="muted">Fincept [F]</span></td></tr><tr><td>2025Q4</td><td class="num">$1.76B</td><td class="num">$1.92B</td><td class="num"><strong>$1.28B</strong></td><td class="num">#3 → #2</td><td class="num">$0.45</td><td class="num">$0.34</td><td class="num"><strong>$0.46</strong></td><td class="num">$668.1M</td><td class="num">$728.2M</td><td class="num"><strong>$485.7M</strong></td><td class="num">$215.9M</td><td class="num">$235.3M</td><td class="num"><strong>$156.9M</strong></td><td><span class="muted">Fincept [F]</span></td></tr><tr><td>2025Q3</td><td class="num">—</td><td class="num">—</td><td class="num"><strong>—</strong></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num"><strong>—</strong></td><td class="num">—</td><td class="num">—</td><td class="num"><strong>—</strong></td><td class="num">$216.6M</td><td class="num">$284.6M</td><td class="num"><strong>$189.8M</strong></td><td><span class="muted">—</span></td></tr><tr><td>2025Q2</td><td class="num">$1.54B</td><td class="num">$1.82B</td><td class="num"><strong>$1.22B</strong></td><td class="num">#4 → #3</td><td class="num">$0.68</td><td class="num">$0.53</td><td class="num"><strong>$0.71</strong></td><td class="num">$699.1M</td><td class="num">$830.0M</td><td class="num"><strong>$553.5M</strong></td><td class="num">$210.1M</td><td class="num">$249.4M</td><td class="num"><strong>$166.3M</strong></td><td><span class="muted">Fincept [F]</span></td></tr></tbody></table></div><h3>Annual Three-Basis Rollup (Nominal · 2018Q1 Constant $ · 2026Q2 Constant $)</h3><div class="bm-table-wrap"><table class="tbl-fin"><thead><tr><th>Fiscal Year</th><th class="num">Nom. Rev</th><th class="num">Real Rev (2018Q1 $)</th><th class="num">Real Rev (2026Q2 $)</th><th class="num">Nom. EPS</th><th class="num">Real EPS (2018Q1 $)</th><th class="num">Real EPS (2026Q2 $)</th></tr></thead><tbody><tr><td>FY2025</td><td class="num">$6.61B</td><td class="num">$7.34B</td><td class="num"><strong>$4.89B</strong></td><td class="num">$2.19</td><td class="num">$1.70</td><td class="num"><strong>$2.26</strong></td></tr><tr><td>FY2024</td><td class="num">$5.62B</td><td class="num">$8.55B</td><td class="num"><strong>$5.70B</strong></td><td class="num">$1.88</td><td class="num">$1.49</td><td class="num"><strong>$2.00</strong></td></tr><tr><td>FY2023</td><td class="num">$6.36B</td><td class="num">$7.56B</td><td class="num"><strong>$5.04B</strong></td><td class="num">$2.61</td><td class="num">$2.14</td><td class="num"><strong>$2.85</strong></td></tr><tr><td>FY2022</td><td class="num">$9.85B</td><td class="num">$4.45B</td><td class="num"><strong>$2.97B</strong></td><td class="num">$3.47</td><td class="num">$2.96</td><td class="num"><strong>$3.95</strong></td></tr></tbody></table></div></details><p class="cap"><b>Deflator Methodology &amp; Caveat:</b> US Natural Gas PPI (WPU0531) reflects Henry Hub/US wellhead gas; European/Italian (ANNA) and Australian Beetaloo (TBN) developers face TTF/East-Coast Australia gas benchmarks and pre-production cash-flow profiles. Series vintage: 2026-12-31.</p>
+  
+  <div class="exemplum"><p><strong>Macro Tape &amp; Inflation-Regime Fit (Natural Gas E&amp;P):</strong> Per <em>Rigzone</em> (2026-12-31), As the year draws to a close, Rigzone takes a look back at the most viewed 2026 articles <a class="cite" href="#src-1" title="Rigzone (2026-12-31): Rigzone Lists Top 10 2026 Articles">[1]</a>. Per <em>Rigzone</em> (2026-12-31), OPEC held a host of energy dialogues this month <a class="cite" href="#src-2" title="Rigzone (2026-12-31): OPEC Holds Host of Energy Dialogues in December">[2]</a>. Because deflating revenue by <strong>PCU211211</strong> compresses quarterly dispersion by <strong>0.45×</strong>, these macro supply-and-demand catalysts explain whether nominal revenue swings reflect genuine volume/utilization expansion or pure NG and gathering, processing &amp; transportation (GP&amp;T) plus DD&amp;A repricing.</p></div>
+
+  <h2>IV. Technical Analysis — Nominal Candlesticks, Patterns &amp; Hard-Asset / Sector / Peer Ratios<em>The reading of the tape, then the candlestick frame, Ichimoku/RSI/MACD, classical &amp; Tri-Peak patterns and log-scaled ratio candlesticks behind it.</em></h2>
+  
+  <div class="bm-table-wrap"><table class="tbl-ret">
+    <thead><tr><th>1D</th><th class="num">1W</th><th class="num">1M</th><th class="num">3M</th><th class="num">YTD</th><th class="num">1Y Nom.</th><th class="num">1Y Real (CPI)</th><th class="num">5Y Nom.</th><th class="num">52W Range</th></tr></thead>
+    <tbody><tr>
+      <td>+0.0%</td>
+      <td class="num">—</td>
+      <td class="num">—</td>
+      <td class="num">—</td>
+      <td class="num">+0.0%</td>
+      <td class="num">—</td>
+      <td class="num">—</td>
+      <td class="num">—</td>
+      <td class="num">$24.54 – $24.64</td>
+    </tr></tbody>
+  </table></div>
+  
+  <div class="exemplum"><p><strong>Market-Tape &amp; Catalyst Backdrop Behind the Price Action:</strong> Per <em>Rigzone</em> (2026-12-31), As the year draws to a close, Rigzone takes a look back at the most viewed 2026 articles <a class="cite" href="#src-1" title="Rigzone (2026-12-31): Rigzone Lists Top 10 2026 Articles">[1]</a>. Evaluating the candlestick structure across recent trading sessions alongside this wire backdrop clarifies whether technical breakouts or pullbacks are idiosyncratic to AETUF or driven by broader NG beta.</p></div>
+  <h3>A. Nominal Daily Candlestick Frame, Ichimoku Cloud &amp; Structural Levels</h3>
+  
+  
+  <div class="bm-table-wrap"><table class="tbl-marks"><thead><tr><th>Marked Structure / Indicator</th><th class="num">Level / Reading</th><th class="num">vs. Spot</th><th>Analytical Role [T]</th></tr></thead><tbody><tr><td>52-Week High</td><td class="num">$24.64 (2026-09-07)</td><td class="num"><span class="neg">-0.4%</span></td><td>Overhead structural cap / breakout threshold</td></tr><tr><td>52-Week Low</td><td class="num">$24.54 (2026-09-07)</td><td class="num">+0.0%</td><td>Structural cycle floor</td></tr></tbody></table></div>
+  
+  
+  <h3>C. Hard-Asset, Sector ETF &amp; Primary Peer Ratio Candlesticks &amp; Scenario Matrices</h3>
+  <div class="chart-box">
+<svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1-Year Indexed Divergence: AETUF vs. Gold &amp;amp; XOP">
+  <text x="56" y="14" font-family="IM FELL English SC, serif" font-size="10.5" fill="var(--red)">1-Year Indexed Divergence: AETUF vs. Gold &amp;amp; XOP (Base = 100 on 2025-12-04)</text>
+  <text x="840" y="14" text-anchor="end" font-size="8.2" fill="var(--soft)">Gold 89.2 (-10.8%) · XOP 125.7 (+25.7%)</text>
+  <line x1="56" y1="222.0" x2="840" y2="222.0" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/><text x="50" y="225.0" text-anchor="end" font-size="8.3" fill="var(--soft)">77</text><line x1="56" y1="174.5" x2="840" y2="174.5" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/><text x="50" y="177.5" text-anchor="end" font-size="8.3" fill="var(--soft)">97</text><line x1="56" y1="127.0" x2="840" y2="127.0" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/><text x="50" y="130.0" text-anchor="end" font-size="8.3" fill="var(--soft)">116</text><line x1="56" y1="79.5" x2="840" y2="79.5" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/><text x="50" y="82.5" text-anchor="end" font-size="8.3" fill="var(--soft)">136</text><line x1="56" y1="32.0" x2="840" y2="32.0" stroke="var(--hair)" stroke-width="0.6" stroke-dasharray="2 3"/><text x="50" y="35.0" text-anchor="end" font-size="8.3" fill="var(--soft)">156</text>
+  <line x1="56" y1="166.5" x2="840" y2="166.5" stroke="var(--ink)" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.6"/>
+  <polyline fill="none" stroke="var(--gold)" stroke-width="1.95" points="56.0,166.5 59.1,166.5 62.2,167.9 65.4,166.8 68.5,167.5 71.6,162.5 74.7,161.6 77.9,161.2 81.0,161.4 84.1,159.1 87.2,159.6 90.4,158.3 93.5,153.7 96.6,151.6 99.7,151.8 102.9,149.0 106.0,160.8 109.1,158.4 112.2,160.9 115.3,161.6 118.5,154.7 121.6,152.2 124.7,154.1 127.8,154.2 131.0,151.9 134.1,145.5 137.2,146.4 140.3,144.3 143.5,145.0 146.6,146.6 149.7,136.9 152.8,132.9 156.0,128.6 159.1,124.9 162.2,119.1 165.3,119.1 168.4,106.6 171.6,105.8 174.7,138.1 177.8,143.3 180.9,127.4 184.1,126.5 187.2,130.0 190.3,124.9 193.4,119.3 196.6,122.0 199.7,118.2 202.8,126.6 205.9,121.1 209.1,129.0 212.2,123.2 215.3,123.9 218.4,119.2 221.5,111.0 224.7,113.8 227.8,111.0 230.9,112.8 234.0,109.7 237.2,106.2 240.3,116.8 243.4,116.1 246.5,119.3 249.7,114.8 252.8,117.9 255.9,110.1 259.0,113.6 262.2,116.6 265.3,120.3 268.4,123.6 271.5,123.3 274.6,129.6 277.8,146.0 280.9,147.7 284.0,157.2 287.1,157.5 290.3,149.0 293.4,158.9 296.5,152.4 299.6,150.5 302.8,143.6 305.9,134.3 309.0,141.8 312.1,141.5 315.3,141.5 318.4,136.3 321.5,134.0 324.6,135.7 327.7,136.9 330.9,132.2 334.0,133.7 337.1,134.6 340.2,130.5 343.4,133.4 346.5,139.6 349.6,137.7 352.7,139.3 355.9,138.4 359.0,141.0 362.1,145.8 365.2,148.5 368.4,144.6 371.5,143.8 374.6,150.1 377.7,148.1 380.8,141.0 384.0,140.0 387.1,138.9 390.2,139.0 393.3,141.4 396.5,140.3 399.6,141.5 402.7,148.5 405.8,148.7 409.0,151.3 412.1,150.0 415.2,149.6 418.3,150.6 421.5,151.8 424.6,154.9 427.7,152.0 430.8,146.7 433.9,151.6 437.1,150.8 440.2,153.8 443.3,151.7 446.4,159.5 449.6,159.7 452.7,164.0 455.8,172.6 458.9,173.7 462.1,166.7 465.2,160.3 468.3,160.2 471.4,158.6 474.5,166.3 477.7,168.7 480.8,171.7 483.9,179.7 487.0,177.5 490.2,174.7 493.3,178.0 496.4,178.0 499.5,175.5 502.7,173.1 505.8,170.7 508.9,171.3 512.0,175.5 515.2,172.2 518.3,173.7 521.4,179.8 524.5,176.2 527.6,177.2 530.8,180.6 533.9,179.1 537.0,179.3 540.1,175.9 543.3,171.6 546.4,177.3 549.5,176.2 552.6,175.8 555.8,178.0 558.9,178.1 562.0,174.5 565.1,174.1 568.3,175.1 571.4,171.6 574.5,162.9 577.6,163.3 580.7,157.6 583.9,156.5 587.0,155.3 590.1,153.8 593.2,156.4 596.4,155.5 599.5,153.4 602.6,156.4 605.7,149.4 608.9,147.9 612.0,141.8 615.1,140.8 618.2,141.0 621.4,143.3 624.5,142.7 627.6,150.3 630.7,153.0 633.8,157.8 637.0,156.8 640.1,149.7 643.2,153.3 646.3,155.4 649.5,154.2 652.6,157.2 655.7,157.1 658.8,160.3 662.0,161.4 665.1,158.3 668.2,157.6 671.3,156.2 674.5,158.5 677.6,158.9 680.7,162.2 683.8,163.3 686.9,162.0 690.1,170.7 693.2,170.0 696.3,169.6 699.4,168.7 702.6,171.0 705.7,171.3 708.8,169.6 711.9,172.2 715.1,171.3 718.2,168.0 721.3,169.4 724.4,170.2 727.6,174.1 730.7,170.6 733.8,169.9 736.9,171.1 740.0,172.1 743.2,171.7 746.3,176.8 749.4,179.7 752.5,178.0 755.7,176.0 758.8,177.3 761.9,178.4 765.0,185.9 768.2,181.9 771.3,183.5 774.4,176.0 777.5,173.8 780.7,175.9 783.8,173.7 786.9,178.5 790.0,180.1 793.1,186.6 796.3,186.6 799.4,188.5 802.5,187.8 805.6,194.7 808.8,197.9 811.9,207.5 815.0,199.8 818.1,204.9 821.3,206.4 824.4,200.5 827.5,199.0 830.6,201.2 833.8,198.2 836.9,193.1 840.0,192.4"/><circle cx="840.0" cy="192.4" r="2.8" fill="var(--gold)"/><polyline fill="none" stroke="var(--azure)" stroke-width="1.35" points="56.0,166.5 59.1,166.1 62.2,170.6 65.4,169.8 68.5,168.7 71.6,172.5 74.7,174.8 77.9,178.0 81.0,186.7 84.1,181.5 87.2,186.4 90.4,185.6 93.5,186.2 96.6,184.0 99.7,185.0 102.9,186.7 106.0,184.0 109.1,182.3 112.2,184.4 115.3,179.6 118.5,182.2 121.6,185.6 124.7,188.4 127.8,180.5 131.0,182.4 134.1,182.1 137.2,178.3 140.3,174.4 143.5,177.3 146.6,177.3 149.7,178.2 152.8,169.7 156.0,169.9 159.1,168.7 162.2,169.4 165.3,168.3 168.4,165.4 171.6,162.1 174.7,159.9 177.8,167.7 180.9,160.7 184.1,153.6 187.2,157.7 190.3,149.0 193.4,148.9 196.6,150.4 199.7,144.4 202.8,152.2 205.9,146.4 209.1,150.8 212.2,146.2 215.3,140.3 218.4,139.5 221.5,143.6 224.7,143.5 227.8,145.6 230.9,143.1 234.0,136.2 237.2,126.0 240.3,127.0 243.4,123.8 246.5,118.5 249.7,117.9 252.8,122.0 255.9,126.9 259.0,117.0 262.2,113.4 265.3,111.3 268.4,112.3 271.5,107.5 274.6,101.8 277.8,98.8 280.9,95.2 284.0,99.1 287.1,89.7 290.3,87.3 293.4,80.8 296.5,75.8 299.6,80.5 302.8,86.9 305.9,99.1 309.0,94.1 312.1,91.8 315.3,89.5 318.4,104.7 321.5,111.6 324.6,110.3 327.7,109.9 330.9,119.2 334.0,117.7 337.1,111.5 340.2,125.7 343.4,123.2 346.5,116.4 349.6,110.7 352.7,108.4 355.9,111.1 359.0,108.6 362.1,104.8 365.2,94.1 368.4,93.2 371.5,95.9 374.6,88.3 377.7,89.1 380.8,108.8 384.0,114.6 387.1,116.1 390.2,110.0 393.3,108.1 396.5,110.6 399.6,109.0 402.7,100.4 405.8,96.8 409.0,92.6 412.1,99.3 415.2,106.5 418.3,104.2 421.5,114.5 424.6,119.3 427.7,116.5 430.8,118.2 433.9,111.4 437.1,109.7 440.2,105.7 443.3,105.9 446.4,114.7 449.6,110.5 452.7,118.1 455.8,111.2 458.9,119.2 462.1,115.8 465.2,128.1 468.3,130.2 471.4,132.6 474.5,136.8 477.7,134.1 480.8,133.9 483.9,137.4 487.0,134.4 490.2,134.5 493.3,133.3 496.4,135.3 499.5,136.2 502.7,134.6 505.8,135.8 508.9,129.8 512.0,121.7 515.2,126.1 518.3,127.7 521.4,116.1 524.5,114.9 527.6,116.7 530.8,113.9 533.9,107.3 537.0,107.6 540.1,100.9 543.3,96.1 546.4,97.7 549.5,100.5 552.6,109.3 555.8,114.0 558.9,104.1 562.0,99.1 565.1,94.7 568.3,100.1 571.4,104.2 574.5,116.1 577.6,112.8 580.7,114.0 583.9,97.2 587.0,93.0 590.1,92.6 593.2,91.6 596.4,89.2 599.5,84.2 602.6,80.7 605.7,79.0 608.9,77.0 612.0,73.4 615.1,79.2 618.2,85.3 621.4,82.3 624.5,80.5 627.6,79.7 630.7,74.4 633.8,67.8 637.0,67.0 640.1,68.5 643.2,71.3 646.3,65.7 649.5,63.8 652.6,63.0 655.7,62.5 658.8,66.5 662.0,55.5 665.1,69.4 668.2,68.0 671.3,71.5 674.5,81.8 677.6,87.3 680.7,85.5 683.8,83.0 686.9,87.5 690.1,89.9 693.2,92.5 696.3,91.3 699.4,82.6 702.6,81.5 705.7,77.1 708.8,75.3 711.9,75.6 715.1,66.4 718.2,69.9 721.3,65.0 724.4,55.3 727.6,58.8 730.7,64.0 733.8,54.4 736.9,55.9 740.0,54.9 743.2,56.7 746.3,60.5 749.4,52.1 752.5,46.5 755.7,55.0 758.8,54.4 761.9,55.9 765.0,48.4 768.2,66.3 771.3,69.9 774.4,91.3 777.5,100.5 780.7,101.0 783.8,100.4 786.9,98.0 790.0,89.9 793.1,84.6 796.3,81.7 799.4,90.1 802.5,94.3 805.6,104.9 808.8,107.8 811.9,111.0 815.0,115.9 818.1,114.2 821.3,111.3 824.4,107.9 827.5,104.2 830.6,98.5 833.8,97.5 836.9,104.0 840.0,105.0"/><circle cx="840.0" cy="105.0" r="2.8" fill="var(--azure)"/>
+  <line x1="56" y1="222" x2="840" y2="222" stroke="var(--ink)" stroke-width="0.8"/>
+  <text x="56.0" y="244" text-anchor="middle" font-size="8.2" fill="var(--soft)">2025-12</text><text x="318.4" y="244" text-anchor="middle" font-size="8.2" fill="var(--soft)">2026-04</text><text x="580.7" y="244" text-anchor="middle" font-size="8.2" fill="var(--soft)">2026-08</text><text x="840.0" y="244" text-anchor="middle" font-size="8.2" fill="var(--soft)">2026-12</text>
+</svg>
+</div>
+  
+  
+  
+  
+  
+
+  <h2>V. Valuation, Forensic Quality, Street Consensus &amp; Peer Comparison<em>Fincept FCFE DCF (with normalized-beta check), Altman Z/Z″, Piotroski F, Beneish M, 3Y QuantStats risk, Street consensus, earnings surprises, and 6-peer matrix.</em></h2>
+  <div class="exemplum"><p><strong>Valuation &amp; Forensic Cross-Check:</strong> At $24.54 ($13.89B market cap), AETUF trades at 13.8x trailing P/E (peer median 12.1x), 6.5x EV/EBITDA (peer median 5.6x), 2.43x P/B (peer median 1.87x). Our Fincept FCFE DCF anchor (using normalized β=0.75 to correct low-beta CAPM distortion on TTM FCF) indicates <strong>$32.99</strong>/share. Forensic accounting screens show Piotroski F-Score is <strong>6/9</strong> (Average), Altman Z-Score is <strong>2.17</strong> (Grey), Beneish M-Score is <strong>-3.19</strong> (Unlikely Manipulator). Sell-side coverage (1 analysts) carries a consensus mean target of <strong>$24.92</strong> (+1.6% vs. spot; range $24.92–$24.92).</p></div>
+  
+  <p><strong>Inputs (TTM FCF):</strong> Base FCF $1.40B, Rf = 4.30% (10Y Treasury), ERP = 5.0%, reported β = 0.11, shares = 565.9M, 10-year linear growth fade to terminal growth. [F]</p><div class="bm-table-wrap"><table class="tbl-matrix"><thead><tr><th>DCF Valuation Model</th><th class="num">Discount (Ke)</th><th class="num">FCF Growth Path</th><th class="num">Implied Value</th><th class="num">vs. Spot</th><th class="num">TV Share</th></tr></thead><tbody><tr><td>Bear Case (Default β +150 bps, lower growth)</td><td class="num">6.33%</td><td class="num">-9.0% → 1.5%</td><td class="num"><strong>$32.47</strong></td><td class="num"><span class="pos">+32.3%</span></td><td class="num">59%</td></tr><tr><td>Base Case (Fincept Default CAPM)</td><td class="num">4.83%</td><td class="num">-5.0% → 2.5%</td><td class="num"><strong>$76.46</strong></td><td class="num"><span class="pos">+211.6%</span></td><td class="num">78%</td></tr><tr><td>Bull Case (Default β −100 bps, higher growth)</td><td class="num">4.00%</td><td class="num">-1.0% → 3.0%</td><td class="num"><strong>$210.21</strong></td><td class="num"><span class="pos">+756.6%</span></td><td class="num">90%</td></tr><tr class="subject-row"><td>Normalized Energy-Beta Cross-Check (β = 0.75)</td><td class="num">8.05%</td><td class="num">-5.0% → 2.5%</td><td class="num"><strong>$32.99</strong></td><td class="num"><span class="pos">+34.4%</span></td><td class="num">56%</td></tr></tbody></table></div><p>At spot $24.54, the market prices in <strong>-27.2%/yr</strong> initial FCF growth under default CAPM (4.83%); or <strong>-11.6%/yr</strong> under normalized β=0.75 (8.05%); Dividend Discount Model (DDM) cross-check: <strong>$12.25</strong> (<span class="neg">-50.1%</span>); Graham Number: <strong>$20.11</strong> (<span class="neg">-18.0%</span> vs. spot).</p><h3>Discount-Rate × Terminal-Growth Sensitivity (Normalized Beta)</h3><div class="bm-table-wrap"><table class="tbl-matrix"><thead><tr><th>Cost of Equity \ Terminal g</th><th class="num">g = 1.5%</th><th class="num">g = 2.5%</th><th class="num">g = 3.5%</th></tr></thead><tbody><tr><td>Discount Rate 7.05%</td><td class="num">$34.05 <span class="muted">(+39%)</span></td><td class="num">$39.92 <span class="muted">(+63%)</span></td><td class="num">$49.08 <span class="muted">(+100%)</span></td></tr><tr><td>Discount Rate 8.05%</td><td class="num">$29.04 <span class="muted">(+18%)</span></td><td class="num">$32.99 <span class="muted">(+34%)</span></td><td class="num">$38.66 <span class="muted">(+58%)</span></td></tr><tr><td>Discount Rate 9.05%</td><td class="num">$25.35 <span class="muted">(+3%)</span></td><td class="num">$28.17 <span class="muted">(+15%)</span></td><td class="num">$31.98 <span class="muted">(+30%)</span></td></tr></tbody></table></div>
+  <h3>Credit &amp; Forensic Quality Scores (Fincept Engine)</h3><div class="bm-table-wrap"><table class="tbl-audit"><thead><tr><th>Forensic Model</th><th>Score &amp; Zone</th><th>Diagnostic Reading</th></tr></thead><tbody><tr><td>Altman Z / Non-Mfg Z″</td><td><strong>Z = 2.17 (Grey) · Z″ = 2.30 (Grey)</strong></td><td>Safe: Z ≥ 2.99 (Z″ ≥ 2.60); Grey: 1.81–2.99; Distress &lt; 1.81.</td></tr><tr><td>Piotroski F-Score</td><td><strong>6 / 9 (Average)</strong></td><td>Computed across 9 available YoY tests. ROA declined consecutively (2023 12.9% → 2025 8.3%).</td></tr><tr><td>Beneish M-Score</td><td><strong>-3.19 (Unlikely Manipulator)</strong></td><td>Threshold −1.78 (above = elevated manipulation risk; below −2.22 = unlikely).</td></tr><tr><td>Fincept Quality CLI</td><td><strong>18 Metrics Computed</strong></td><td>CFO to Net Income Ratio: 2.43 · FCF to Net Income Ratio: 0.94 · Accrual Ratio (CF Approach): -0.13 · Days Sales Outstanding: 39.75 · Interest Accrual Ratio: 0.14</td></tr></tbody></table></div><div class="bm-table-wrap"><table class="tbl-piotroski"><thead><tr><th>Piotroski Test (FY2025 vs. FY2024)</th><th class="num">Result</th><th>Piotroski Test</th><th class="num">Result</th></tr></thead><tbody><tr><td>Net income positive</td><td class="num"><span class="pos">PASS</span></td><td>Operating cash flow positive</td><td class="num"><span class="pos">PASS</span></td></tr><tr><td>Return on assets improved</td><td class="num"><span class="neg">FAIL</span></td><td>Cash flow exceeds net income</td><td class="num"><span class="pos">PASS</span></td></tr><tr><td>Leverage (LT debt / assets) fell</td><td class="num"><span class="neg">FAIL</span></td><td>Current ratio improved</td><td class="num"><span class="neg">FAIL</span></td></tr><tr><td>No new shares issued</td><td class="num"><span class="pos">PASS</span></td><td>Gross margin improved</td><td class="num"><span class="pos">PASS</span></td></tr><tr><td>Asset turnover improved</td><td class="num"><span class="pos">PASS</span></td><td></td><td></td></tr></tbody></table></div><p class="cap"><b>Beneish M-Score Components:</b> <code>DSRI</code> 0.92 · <code>GMI</code> 0.95 · <code>AQI</code> 0.67 · <code>SGI</code> 1.18 · <code>DEPI</code> 1.04 · <code>SGAI</code> 0.60 · <code>TATA</code> -0.12 · <code>LVGI</code> 1.48 (0 neutral stand-in(s)). [F]</p>
+  
+  <div class="optio"><h3>Sell-Side Street Expectations (Consensus Data Only — Not a Recommendation)</h3><p>Consensus rating: <strong>NONE</strong> (mean score — across <strong>1</strong> analysts). Street target range: Low <strong>$24.92</strong> · Mean <strong>$24.92</strong> (<span class="pos">+1.6%</span> vs. spot) · High <strong>$24.92</strong>. <em>[F]</em></p></div>
+  <div class="bm-table-wrap"><table class="tbl-wide"><thead><tr><th>Peer</th><th class="num">Price</th><th class="num">Mkt Cap</th><th class="num">P/E</th><th class="num">Fwd P/E</th><th class="num">EV/EBITDA</th><th class="num">P/B</th><th class="num">Op Mgn</th><th class="num">ROE</th><th class="num">Div Yld</th></tr></thead><tbody><tr class="subject-row"><td><strong>AETUF</strong><br><span class="muted">ARC Resources Ltd.</span></td><td class="num">$24.54</td><td class="num">$13.89B</td><td class="num">13.8x</td><td class="num">12.1x</td><td class="num">4.8x</td><td class="num">2.23x</td><td class="num">23.6%</td><td class="num">16.5%</td><td class="num">0.0%</td></tr><tr><td><strong>RRC</strong><br><span class="muted">Range Resources Corporation</span></td><td class="num">$46.23</td><td class="num">$10.80B</td><td class="num">12.3x</td><td class="num">11.7x</td><td class="num">7.1x</td><td class="num">2.22x</td><td class="num">37.0%</td><td class="num">19.6%</td><td class="num">0.9%</td></tr><tr><td><strong>COP</strong><br><span class="muted">ConocoPhillips</span></td><td class="num">$139.19</td><td class="num">$164.57B</td><td class="num">14.4x</td><td class="num">12.6x</td><td class="num">5.9x</td><td class="num">2.49x</td><td class="num">25.9%</td><td class="num">17.7%</td><td class="num">2.7%</td></tr><tr><td><strong>EOG</strong><br><span class="muted">EOG Resources, Inc.</span></td><td class="num">$149.51</td><td class="num">$77.52B</td><td class="num">9.5x</td><td class="num">9.0x</td><td class="num">5.0x</td><td class="num">2.35x</td><td class="num">35.5%</td><td class="num">25.8%</td><td class="num">2.9%</td></tr><tr><td><strong>OXY</strong><br><span class="muted">Occidental Petroleum Corpora</span></td><td class="num">$53.28</td><td class="num">$53.27B</td><td class="num">11.9x</td><td class="num">10.3x</td><td class="num">4.8x</td><td class="num">1.53x</td><td class="num">29.3%</td><td class="num">13.2%</td><td class="num">2.1%</td></tr><tr><td><strong>FANG</strong><br><span class="muted">Diamondback Energy, Inc.</span></td><td class="num">$175.10</td><td class="num">$51.61B</td><td class="num">23.6x</td><td class="num">8.4x</td><td class="num">5.3x</td><td class="num">1.26x</td><td class="num">13.9%</td><td class="num">4.9%</td><td class="num">2.7%</td></tr><tr><td><strong>DVN</strong><br><span class="muted">Devon Energy Corporation</span></td><td class="num">$44.15</td><td class="num">$50.31B</td><td class="num">10.1x</td><td class="num">8.9x</td><td class="num">6.0x</td><td class="num">1.20x</td><td class="num">24.0%</td><td class="num">12.6%</td><td class="num">2.9%</td></tr><tr class="median-row"><td><em>Peer Median (ex-AETUF)</em></td><td class="num">—</td><td class="num">—</td><td class="num">12.1x</td><td class="num">9.7x</td><td class="num">5.6x</td><td class="num">1.87x</td><td class="num">27.6%</td><td class="num">15.4%</td><td class="num">2.7%</td></tr></tbody></table></div>
+  <div class="chart-box">
+<svg viewBox="0 0 680 196" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EV/EBITDA Multiple: AETUF vs. Subsector Peers">
+  <text x="12" y="16" font-family="IM FELL English SC, serif" font-size="10.5" fill="var(--red)">EV/EBITDA Multiple: AETUF vs. Subsector Peers</text>
+  <line x1="493.6" y1="26" x2="493.6" y2="186" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="3 2"/><text x="493.6" y="23" text-anchor="middle" font-size="8.2" fill="var(--gold)">Peer Median 5.6x</text>
+  <text x="88" y="41" text-anchor="end" font-size="9.4" font-weight="700" fill="var(--ink)">AETUF</text><rect x="96" y="31" width="340.1" height="13" fill="var(--red)" opacity="0.92" rx="1.5"/><text x="442.1" y="41" font-size="9.2" font-weight="700" fill="var(--ink)">4.8x</text><text x="88" y="63" text-anchor="end" font-size="9.4" font-weight="400" fill="var(--ink)">RRC</text><rect x="96" y="53" width="500.0" height="13" fill="var(--azure)" opacity="0.56" rx="1.5"/><text x="602.0" y="63" font-size="9.2" font-weight="400" fill="var(--ink)">7.1x</text><text x="88" y="85" text-anchor="end" font-size="9.4" font-weight="400" fill="var(--ink)">COP</text><rect x="96" y="75" width="420.3" height="13" fill="var(--azure)" opacity="0.56" rx="1.5"/><text x="522.3" y="85" font-size="9.2" font-weight="400" fill="var(--ink)">5.9x</text><text x="88" y="107" text-anchor="end" font-size="9.4" font-weight="400" fill="var(--ink)">EOG</text><rect x="96" y="97" width="353.0" height="13" fill="var(--azure)" opacity="0.56" rx="1.5"/><text x="455.0" y="107" font-size="9.2" font-weight="400" fill="var(--ink)">5.0x</text><text x="88" y="129" text-anchor="end" font-size="9.4" font-weight="400" fill="var(--ink)">OXY</text><rect x="96" y="119" width="339.7" height="13" fill="var(--azure)" opacity="0.56" rx="1.5"/><text x="441.7" y="129" font-size="9.2" font-weight="400" fill="var(--ink)">4.8x</text><text x="88" y="151" text-anchor="end" font-size="9.4" font-weight="400" fill="var(--ink)">FANG</text><rect x="96" y="141" width="374.9" height="13" fill="var(--azure)" opacity="0.56" rx="1.5"/><text x="476.9" y="151" font-size="9.2" font-weight="400" fill="var(--ink)">5.3x</text><text x="88" y="173" text-anchor="end" font-size="9.4" font-weight="400" fill="var(--ink)">DVN</text><rect x="96" y="163" width="423.8" height="13" fill="var(--azure)" opacity="0.56" rx="1.5"/><text x="525.8" y="173" font-size="9.2" font-weight="400" fill="var(--ink)">6.0x</text>
+</svg>
+</div>
+  <h3>Quarterly Earnings Estimate vs. Actual Surprise Record</h3><div class="bm-table-wrap"><table class="tbl-matrix"><thead><tr><th>Report Date</th><th class="num">EPS Est.</th><th class="num">EPS Actual</th><th class="num">Surprise</th><th>Date Basis</th></tr></thead><tbody><tr><td>—</td><td class="num">$0.54</td><td class="num">$0.59</td><td class="num"><span class="pos">+8.5%</span></td><td>none</td></tr><tr><td>—</td><td class="num">$0.67</td><td class="num">$1.23</td><td class="num"><span class="pos">+85.2%</span></td><td>none</td></tr><tr><td>—</td><td class="num">$0.41</td><td class="num">$0.55</td><td class="num"><span class="pos">+34.7%</span></td><td>none</td></tr><tr><td>—</td><td class="num">$0.57</td><td class="num">$0.41</td><td class="num"><span class="neg">-28.7%</span></td><td>none</td></tr><tr><td>—</td><td class="num">—</td><td class="num">$0.68</td><td class="num">—</td><td>none</td></tr></tbody></table></div>
+
+  <h2>VI. Sources, Citations &amp; Primary Filings Register<em>Numbered public news, Energy Desk development posts, Nuntii wire &amp; corporate website sources linked to in-text citations, plus full SEC EDGAR chronology.</em></h2>
+  <div class="exemplum"><p><strong>Narrative Arc of Recent Filings, News &amp; Developments:</strong> All material public news excerpts, Energy Desk development posts, Nuntii wire analyses, and official corporate website disclosures have been integrated inline across <strong>§I–§V</strong> and <strong>§VII</strong> with clickable numbered citations. Use the numbered <strong>Sources &amp; References Register</strong> below to jump directly to any primary filing, press release, or public news source cited in the text.</p></div><h3>Numbered Sources &amp; Public References Register (Linked to In-Text Citations)</h3><div class="bm-table-wrap"><table class="tbl-refs"><thead><tr><th class="num">Ref</th><th>Date</th><th>Public Source, Development Post &amp; Key Takeaway</th><th>Origin</th></tr></thead><tbody><tr id="src-1"><td class="num"><strong>[1]</strong></td><td>2026-12-31</td><td><a href="https://www.rigzone.com/news/rigzone_lists_top_10_2026_articles-31-dec-2026-185449-article/?rss=true" target="_blank" rel="noopener">Rigzone Lists Top 10 2026 Articles</a><br><span class="muted">As the year draws to a close, Rigzone takes a look back at the most viewed 2026 articles.</span></td><td>Rigzone <span class="tk">[N]</span></td></tr><tr id="src-2"><td class="num"><strong>[2]</strong></td><td>2026-12-31</td><td><a href="https://www.rigzone.com/news/opec_holds_host_of_energy_dialogues_in_december-31-dec-2026-185444-article/?rss=true" target="_blank" rel="noopener">OPEC Holds Host of Energy Dialogues in December</a><br><span class="muted">OPEC held a host of energy dialogues this month.</span></td><td>Rigzone <span class="tk">[N]</span></td></tr><tr id="src-3"><td class="num"><strong>[3]</strong></td><td>2026-12-31</td><td><a href="https://gcaptain.com/chinas-lng-imports-set-for-eight-year-low-as-war-curbs-demand/" target="_blank" rel="noopener">China’s LNG Imports Set For Eight-Year Low as War Curbs Demand</a><br><span class="muted">Chinese liquefied natural gas imports are poised to fall to the lowest in eight years, after elevated prices triggered by the US-Iran war curbed demand from one of t…</span></td><td>gCaptain <span class="tk">[N]</span></td></tr><tr id="src-4"><td class="num"><strong>[4]</strong></td><td>2026-12-31</td><td><a href="https://www.rigzone.com/news/analysts_explain_oil_price_rebound-31-dec-2026-185443-article/?rss=true" target="_blank" rel="noopener">Analysts Explain Oil Price Rebound</a><br><span class="muted">Analysts looked at the intraday oil price rebound on Thursday.</span></td><td>Rigzone <span class="tk">[N]</span></td></tr></tbody></table></div>
+  <details class="raw-drawer"><summary>Inspect Full Reverse-Chronological SEC EDGAR Filings, Form 4 Insiders &amp; Wire Log (0 events)</summary><p>No recent company filings or news captured; run <code>fincept_brief_prep.py --tickers AETUF</code>.</p></details>
+
+  <h2>VII. Conclusions &amp; Outlook — Falsification Triggers &amp; Source Provenance<em>The integrated outlook, checkable invalidation triggers, highest-ROI follow-up ratios, and full data provenance.</em></h2>
+  
+  <p>Deflation removes 0.45× of nominal revenue noise and 0.70× of OCF volatility, anchoring fundamental judgment on real per-unit cash generation rather than headline commodity swings. Against Wall Street's $24.92 mean target (+1.6% vs. spot), investors should enforce the explicit technical and hard-asset falsification triggers below rather than relying on nominal consensus multiples alone.</p>
+  <p><strong>Synthesizing the Public Record Into the Investment Thesis:</strong> Integrating 0 company-specific public disclosures/articles and 2 subsector macro wire reports (<a class="cite" href="#src-1" title="Rigzone (2026-12-31): Rigzone Lists Top 10 2026 Articles">[1]</a>, <a class="cite" href="#src-2" title="Rigzone (2026-12-31): OPEC Holds Host of Energy Dialogues in December">[2]</a>) confirms that AETUF&rsquo;s forward trajectory hinges on two verifiable transmission channels: (i) operational execution and cash conversion within Natural Gas E&amp;P, and (ii) whether realized NG pricing outpaces gathering, processing &amp; transportation (GP&amp;T) plus DD&amp;A inflation on a PCU211211-deflated basis. Any divergence between subsequent public filings/press releases and the real cash-flow or technical levels documented above should trigger an immediate reassessment under the falsification rules below.</p>
+  <div class="optio">
+    <h3>Checkable Falsification Criteria — AETUF</h3>
+    <ul class="clean"><li><strong>Discount-Rate Repricing:</strong> If market beta mean-reverts toward energy-sector norms (0.75+), cost of equity rises from 4.83% to 8.05% (DCF anchor $32.99), compressing multiple upside.</li><li><strong>Valuation Compression:</strong> Multiple reversion from 13.8x P/E back to peer median (12.1x) implies -12.5% price drag absent offsetting EPS beats.</li><li><strong>Subsector Macro Shock (Natural Gas E&amp;P):</strong> Adverse move in NG realizations or gathering, processing &amp; transportation (GP&amp;T) plus DD&amp;A inflation that outpaces realized revenue in PPI-deflated terms.</li></ul>
+  </div>
+  <h3>Ratios Worth Running Next (Ordered by Analytical ROI)</h3>
+  <div class="bm-table-wrap"><table class="tbl-ratios">
+    <thead><tr><th>Ratio</th><th>What It Isolates</th></tr></thead>
+    <tbody><tr><td><strong>Stock ÷ Gold (oz)</strong></td><td>Hard-asset valuation anchor across gas cycles.</td></tr><tr><td><strong>Stock ÷ Henry Hub / Natural Gas</strong></td><td>Measures equity multiple vs. spot gas realization.</td></tr><tr><td><strong>Stock ÷ Primary Gas Peer (e.g., RRC/EQT)</strong></td><td>Isolates Appalachian/Barnett inventory depth &amp; hedge discipline.</td></tr><tr><td><strong>Stock ÷ XOP</strong></td><td>Gas-weighted vs. oil-weighted E&amp;P rotation signal.</td></tr><tr><td><strong>Stock ÷ Silver (oz)</strong></td><td>Tests for cyclical Tri-Peak Fractal accumulation structure.</td></tr></tbody>
+  </table></div>
+  <p class="cap"><b>Charting &amp; Provenance Standard:</b> Nominal and multi-year ratio series are rendered as OHLC candlesticks (log-scaled on ratios); indexed comparisons rebase to 100 on a single y-axis; quarterly deflators use simple monthly averages of BLS/FRED prints (<code>CPIAUCSL</code>, <code>PCU211211</code>, vintage 2026-12-31). Fincept Terminal modules: <code>yfinance_data.py</code>, <code>equity_research_data.py</code>, <code>sec_data.py</code>, <code>sec_xbrl_data.py</code>, <code>financial_analysis_cli.py</code>, <code>quantstats_analysis.py</code>, plus C++ parity valuation/forensics. Analytical dossier only — not investment advice.</p>
+
+  <div class="fin">✠</div>
+</main>
+</div>
+<div class="cz-modal" id="cz-modal" role="dialog" aria-modal="true" aria-label="Chart zoom viewer">
+  <div class="cz-bar">
+    <span id="cz-title">Chart Zoom · Scroll wheel to zoom · Drag to pan</span>
+    <div class="cz-btns">
+      <button type="button" id="cz-out">−</button>
+      <button type="button" id="cz-100">100%</button>
+      <button type="button" id="cz-in">+</button>
+      <button type="button" id="cz-200">200%</button>
+      <button type="button" id="cz-close">Close (Esc)</button>
+    </div>
+  </div>
+  <div class="cz-stage" id="cz-stage"><div class="cz-inner" id="cz-inner"></div></div>
+</div>
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-btn');
+  var saved = null;
+  try { saved = localStorage.getItem('mensura-theme'); } catch(e) {}
+  function apply(t){
+    root.setAttribute('data-theme', t);
+    if(btn) btn.textContent = (t === 'nocturne') ? 'Mensura' : 'Nocturne';
+    try { localStorage.setItem('mensura-theme', t); } catch(e) {}
+  }
+  apply(saved || 'mensura');
+  if(btn) btn.addEventListener('click', function(){
+    apply(root.getAttribute('data-theme') === 'nocturne' ? 'mensura' : 'nocturne');
+  });
+
+  // Automatic Resolution, Safari Window Area, Device & Browser Calibration + User Zoom Override
+  // Explicitly tuned for: 2020 MacBook Pro 13" Retina (2560x1600), 2021 iPad Pro (11"/12.9"), iPhone 12 Pro Max (428x926@3x)
+  var zmPct = 100, centered = false;
+  try {
+    var sz = parseInt(localStorage.getItem('mensura-zoom-v3'), 10);
+    if(sz >= 80 && sz <= 160) zmPct = sz;
+    centered = localStorage.getItem('mensura-centered') === '1';
+  } catch(e) {}
+  var zmLbl = document.getElementById('zm-lbl');
+  var wideBtn = document.getElementById('wide-btn');
+
+  function detectEnvironment(){
+    var ua = navigator.userAgent || '';
+    var vv = window.visualViewport;
+    var vw = Math.round((vv && vv.width) || window.innerWidth || document.documentElement.clientWidth || 1440);
+    var vh = Math.round((vv && vv.height) || window.innerHeight || document.documentElement.clientHeight || 900);
+    var sw = (window.screen && window.screen.width) || vw;
+    var sh = (window.screen && window.screen.height) || vh;
+    var dpr = Math.max(1, Math.min(4, window.devicePixelRatio || 1));
+    var sMax = Math.max(sw, sh), sMin = Math.min(sw, sh);
+    var physMax = Math.round(sMax * dpr), physMin = Math.round(sMin * dpr);
+    var isLandscape = vw > vh;
+    var isTouch = (navigator.maxTouchPoints || 0) > 0 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+
+    // Detect Browser Engine (Safari/WebKit renders EB Garamond thinner/smaller than Blink/Gecko)
+    var browser = 'Chrome', browserFactor = 1.00;
+    if(/Edg\//i.test(ua)){ browser = 'Edge'; browserFactor = 1.01; }
+    else if(/Firefox|FxiOS/i.test(ua)){ browser = 'Firefox'; browserFactor = 1.03; }
+    else if(/Safari/i.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR/i.test(ua)){
+      browser = /iPhone|iPad|iPod/i.test(ua) || (isTouch && /Mac/i.test(ua)) ? 'iOS Safari' : 'Safari';
+      browserFactor = (browser === 'iOS Safari') ? 1.05 : 1.07;
+    }
+
+    // Detect exact Apple hardware & generic device profiles, matching areal extent to the live Safari window!
+    var isIPhone = /iPhone|iPod/i.test(ua);
+    var isIPad = /iPad/i.test(ua) || (/Macintosh/i.test(ua) && isTouch);
+    var isMac = /Macintosh|Mac OS X/i.test(ua) && !isIPhone && !isIPad;
+    var isPhone = isIPhone || (/Android.*Mobile|Mobile/i.test(ua) && !isIPad) || (vw < 600 && isTouch);
+
+    var device = 'Desktop', basePx = 21.5;
+    var autoWidth = '100%';
+    var bodyPadY = 8, bodyPadX = 10, mainPadY = 24, mainPadX = 28, chartPad = 8;
+
+    // 1. iPhone 12 Pro Max (428x926 @ 3x, physical 2778x1284) & other iPhones/Phones
+    if(isPhone){
+      var is12ProMax = isIPhone && ((sMin >= 420 && sMin <= 440 && sMax >= 920) || (physMax >= 2700 && physMax <= 2850));
+      device = is12ProMax ? 'iPhone 12 Pro Max' : (isIPhone ? 'iPhone' : 'Mobile');
+      basePx = is12ProMax ? (isLandscape ? 18.8 : 18.2) : (vw < 390 ? 16.8 : 17.8);
+      autoWidth = '100%';
+      bodyPadY = 4; bodyPadX = 4;
+      mainPadY = 14; mainPadX = isLandscape ? 18 : 12;
+      chartPad = 4;
+    }
+    // 2. 2021 iPad Pro (11": 834x1194@2x -> 2388x1668; 12.9": 1024x1366@2x -> 2732x2048; portrait, landscape & Split View)
+    else if(isIPad || (isTouch && vw < 1200) || (vw >= 600 && vw < 1024 && isTouch)){
+      var isIPadPro129 = isIPad && (sMax >= 1360 || physMax >= 2700);
+      var isIPadPro11 = isIPad && (sMax >= 1180 && sMax < 1360);
+      device = isIPadPro129 ? 'iPad Pro 12.9"' : (isIPadPro11 ? 'iPad Pro 11"' : 'iPad / Tablet');
+      var splitView = vw < sMin * 0.85;
+      basePx = splitView ? 19.0 : (isLandscape ? 21.6 : 20.6);
+      autoWidth = '100%';
+      bodyPadY = 6; bodyPadX = 8;
+      mainPadY = 20; mainPadX = splitView ? 16 : (isLandscape ? 26 : 20);
+      chartPad = 7;
+    }
+    // 3. 2020 13" MacBook Pro Retina (2560x1600 native -> 1280x800 / 1440x900 / 1680x1050 @ 2x)
+    else if(isMac && dpr >= 1.8 && Math.abs((sMax / Math.max(1, sMin)) - 1.6) < 0.06 && sMax <= 1800){
+      device = 'MacBook Pro Retina (2560×1600)';
+      basePx = vw >= 1400 ? 22.4 : (vw >= 1200 ? 21.4 : 20.0);
+      autoWidth = '100%';
+      bodyPadY = 8; bodyPadX = 10;
+      mainPadY = 24; mainPadX = vw >= 1200 ? 30 : 20;
+      chartPad = 8;
+    }
+    // 4. 4K / Ultrawide Monitors
+    else if(vw >= 2200 || physMax >= 3600){
+      device = '4K/Ultrawide';
+      basePx = 24.5;
+      autoWidth = 'min(96vw, 1840px)';
+      bodyPadY = 12; bodyPadX = 14;
+      mainPadY = 30; mainPadX = 38;
+      chartPad = 10;
+    }
+    // 5. Standard Desktop / External QHD / Laptop
+    else {
+      device = vw >= 1600 ? 'Desktop QHD' : (vw >= 1360 ? 'Desktop' : 'Laptop');
+      basePx = vw >= 1600 ? 22.8 : (vw >= 1360 ? 21.5 : 20.2);
+      autoWidth = '100%';
+      bodyPadY = 8; bodyPadX = 10;
+      mainPadY = 24; mainPadX = vw >= 1200 ? 28 : 18;
+      chartPad = 8;
+    }
+
+    var dprFactor = (!isPhone && dpr >= 2.0) ? 1.03 : 1.00;
+    var narrowDesktopFactor = (!isPhone && !isIPad && vw < 1050) ? 0.94 : 1.00;
+    var autoPx = Math.max(16.5, Math.min(28.0, basePx * browserFactor * dprFactor * narrowDesktopFactor));
+
+    return {
+      vw: vw, vh: vh, sw: sw, sh: sh, dpr: dpr, physMax: physMax, physMin: physMin,
+      isLandscape: isLandscape, device: device, browser: browser,
+      autoPx: autoPx, autoWidth: autoWidth,
+      bodyPadY: bodyPadY, bodyPadX: bodyPadX,
+      mainPadY: mainPadY, mainPadX: mainPadX, chartPad: chartPad
+    };
+  }
+
+  function applyZoom(){
+    var env = detectEnvironment();
+    var finalPx = Math.max(14.0, Math.min(38.0, env.autoPx * (zmPct / 100)));
+    root.style.setProperty('--bm-root-px', finalPx.toFixed(2) + 'px');
+    root.style.setProperty('--bm-max-width', centered ? 'min(94vw, 1080px)' : env.autoWidth);
+    root.style.setProperty('--bm-body-pad-y', env.bodyPadY + 'px');
+    root.style.setProperty('--bm-body-pad-x', env.bodyPadX + 'px');
+    root.style.setProperty('--bm-main-pad-y', env.mainPadY + 'px');
+    root.style.setProperty('--bm-main-pad-x', env.mainPadX + 'px');
+    root.style.setProperty('--bm-chart-pad', env.chartPad + 'px');
+    root.setAttribute('data-device', env.device.toLowerCase());
+    root.setAttribute('data-browser', env.browser.toLowerCase());
+    root.setAttribute('data-centered', centered ? '1' : '0');
+    if(zmLbl){
+      var tag = (zmPct === 100) ? ('Auto ' + Math.round(finalPx) + 'px') : (zmPct + '% · ' + Math.round(finalPx) + 'px');
+      zmLbl.textContent = tag + ' · ' + env.device + ' (' + env.vw + '×' + env.vh + ') · ' + env.browser;
+      zmLbl.title = 'Safari/Browser Window ' + env.vw + '×' + env.vh + ' · Screen ' + env.sw + '×' + env.sh + ' @' + env.dpr.toFixed(1) + 'x (' + env.physMax + '×' + env.physMin + 'px) — click to reset to Auto 100%';
+    }
+    if(wideBtn) wideBtn.textContent = centered ? 'Fit Window' : 'Centered';
+    try {
+      localStorage.setItem('mensura-zoom-v3', String(zmPct));
+      localStorage.setItem('mensura-centered', centered ? '1' : '0');
+    } catch(e) {}
+  }
+  applyZoom();
+  var resizeTimer = null;
+  function schedZoom(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(applyZoom, 100);
+  }
+  window.addEventListener('resize', schedZoom);
+  window.addEventListener('orientationchange', function(){ setTimeout(applyZoom, 160); });
+  if(window.visualViewport) window.visualViewport.addEventListener('resize', schedZoom);
+  if(zmLbl) zmLbl.addEventListener('click', function(){ zmPct = 100; applyZoom(); });
+  var zOut = document.getElementById('zm-out'), zIn = document.getElementById('zm-in');
+  if(zOut) zOut.addEventListener('click', function(){ zmPct = Math.max(80, zmPct - 10); applyZoom(); });
+  if(zIn) zIn.addEventListener('click', function(){ zmPct = Math.min(160, zmPct + 10); applyZoom(); });
+  if(wideBtn) wideBtn.addEventListener('click', function(){ centered = !centered; applyZoom(); });
+
+  // Interactive Chart Lightbox (click any chart to zoom 60%–400% + wheel zoom + drag pan)
+  var modal = document.getElementById('cz-modal');
+  var stage = document.getElementById('cz-stage');
+  var inner = document.getElementById('cz-inner');
+  var cTitle = document.getElementById('cz-title');
+  var scale = 1, tx = 0, ty = 0, dragging = false, sx = 0, sy = 0;
+  function updTf(){ inner.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale.toFixed(3) + ')'; }
+  function openChart(box){
+    var svg = box.querySelector('svg');
+    if(!svg) return;
+    inner.innerHTML = svg.outerHTML;
+    var lbl = svg.getAttribute('aria-label') || 'Chart Zoom';
+    cTitle.textContent = lbl + ' · Scroll to zoom · Drag to pan';
+    scale = 1.15; tx = 0; ty = 0; updTf();
+    modal.classList.add('open');
+  }
+  function closeChart(){ modal.classList.remove('open'); inner.innerHTML = ''; }
+  document.querySelectorAll('.chart-box').forEach(function(b){
+    if(b.closest('.bm-ic-static')) return;
+    b.addEventListener('click', function(){ openChart(b); });
+  });
+  document.getElementById('cz-in').addEventListener('click', function(){ scale = Math.min(4, scale * 1.25); updTf(); });
+  document.getElementById('cz-out').addEventListener('click', function(){ scale = Math.max(0.6, scale / 1.25); updTf(); });
+  document.getElementById('cz-100').addEventListener('click', function(){ scale = 1.0; tx = 0; ty = 0; updTf(); });
+  document.getElementById('cz-200').addEventListener('click', function(){ scale = 2.0; tx = 0; ty = 0; updTf(); });
+  document.getElementById('cz-close').addEventListener('click', closeChart);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeChart(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && modal.classList.contains('open')) closeChart(); });
+  stage.addEventListener('wheel', function(e){
+    e.preventDefault();
+    var f = e.deltaY < 0 ? 1.14 : 0.88;
+    scale = Math.max(0.6, Math.min(4.0, scale * f));
+    updTf();
+  }, { passive: false });
+  stage.addEventListener('pointerdown', function(e){
+    dragging = true; sx = e.clientX - tx; sy = e.clientY - ty;
+    stage.classList.add('drag');
+    try { stage.setPointerCapture(e.pointerId); } catch(err) {}
+  });
+  stage.addEventListener('pointermove', function(e){
+    if(!dragging) return;
+    tx = e.clientX - sx; ty = e.clientY - sy; updTf();
+  });
+  stage.addEventListener('pointerup', function(){ dragging = false; stage.classList.remove('drag'); });
+})();
+</script>
+<script type="application/json" id="bm-interactive-charts-data">{"ticker":"AETUF","charts":{}}</script>
+<script defer src="../../../brief_charts.js?v=20261206b"></script>
+</body>
+</html>

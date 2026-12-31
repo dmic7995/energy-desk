@@ -1,6 +1,6 @@
 {
   "symbol": "HP",
-  "has_bars": false,
+  "has_bars": true,
   "daily_bar_brief_section": {
     "heading": "Daily-Bar Quant Diagnostics (Volatility, Regime Momentum & Overnight Split)",
     "sources": [
@@ -11,21 +11,24 @@
     "cards": [
       {
         "title": "HP — Volatility Clustering",
-        "summary": "HP: insufficient daily history (0 bars) for volatility clustering."
+        "summary": "Volatility clustering (HP, as of 2026-12-29): regime `high_vol_cluster` (20d ann. vol 50.87%, 80.6th pct; 63d ann. vol 50.55%, 80.2th pct; EWMA vol 49.33%). Autocorrelation check (HP): raw lag-1 -0.0053 vs. |r| lag-1 0.2114, lag-5 0.2188, lag-10 0.1848 (r^2 lag-1 0.1890, clustering spread 0.2167; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "HP — Regime Momentum",
-        "summary": "HP: insufficient daily history for regime-dependent momentum."
+        "summary": "Regime momentum (HP, as of 2026-12-29): `negative_or_choppy` (63d -1.37%, 20d -1.20%, 126d +10.29%; 20d vol 50.87%, 81th pct). Rebound vs. trend context (HP): last 5 sessions +2.21% (elevated vol rebound/whipsaw watch, history 11644d/141d target)."
       },
       {
         "title": "HP — Overnight vs. Intraday Split",
-        "summary": "HP: insufficient valid OHLC bars (0) for overnight/intraday split."
+        "status": "ok",
+        "metric_primary": "ON +20.17% / ID -8.22%",
+        "metric_secondary": "Tot +10.29%",
+        "summary": "HP [Energy / Tabula] (126d to 2026-12-29): overnight +20.17% vs. intraday -8.22% (total +10.29%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "HP: insufficient daily history (0 bars) for volatility clustering.",
-      "HP: insufficient daily history for regime-dependent momentum.",
-      "HP: insufficient valid OHLC bars (0) for overnight/intraday split."
+      "Volatility clustering (HP, as of 2026-12-29): regime `high_vol_cluster` (20d ann. vol 50.87%, 80.6th pct; 63d ann. vol 50.55%, 80.2th pct; EWMA vol 49.33%). Autocorrelation check (HP): raw lag-1 -0.0053 vs. |r| lag-1 0.2114, lag-5 0.2188, lag-10 0.1848 (r^2 lag-1 0.1890, clustering spread 0.2167; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (HP, as of 2026-12-29): `negative_or_choppy` (63d -1.37%, 20d -1.20%, 126d +10.29%; 20d vol 50.87%, 81th pct). Rebound vs. trend context (HP): last 5 sessions +2.21% (elevated vol rebound/whipsaw watch, history 11644d/141d target).",
+      "HP [Energy / Tabula] (126d to 2026-12-29): overnight +20.17% vs. intraday -8.22% (total +10.29%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -34,13 +37,31 @@
       "section": "01_daily_bar_quants",
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "HP",
-      "status": "insufficient_history",
-      "bars_count": 0,
-      "min_required_bars": 78,
+      "status": "ok",
+      "as_of": "2026-12-29",
+      "bars_count": 11644,
+      "window": 20,
+      "med_window": 63,
+      "ewma_lambda": 0.94,
+      "regime": "high_vol_cluster",
+      "term_structure": "inverted_short_gt_med",
+      "annualized_vol_pct": 50.87,
+      "med_annualized_vol_pct": 50.55,
+      "ewma_annualized_vol_pct": 49.33,
+      "vol_percentile": 80.58,
+      "med_vol_percentile": 80.18,
+      "autocorr_raw_lag1": -0.0053,
+      "autocorr_abs_lag1": 0.2114,
+      "autocorr_abs_lag5": 0.2188,
+      "autocorr_abs_lag10": 0.1848,
+      "autocorr_sq_lag1": 0.189,
+      "autocorr_sq_lag5": 0.1867,
+      "abs_minus_raw_lag1": 0.2167,
       "brief_bullets": [
-        "HP: volatility clustering skipped (0/78 daily bars available)."
+        "Volatility clustering (HP, as of 2026-12-29): regime `high_vol_cluster` (20d ann. vol 50.87%, 80.6th pct; 63d ann. vol 50.55%, 80.2th pct; EWMA vol 49.33%).",
+        "Autocorrelation check (HP): raw lag-1 -0.0053 vs. |r| lag-1 0.2114, lag-5 0.2188, lag-10 0.1848 (r^2 lag-1 0.1890, clustering spread 0.2167; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "HP: insufficient daily history (0 bars) for volatility clustering."
+      "brief_summary": "Volatility clustering (HP, as of 2026-12-29): regime `high_vol_cluster` (20d ann. vol 50.87%, 80.6th pct; 63d ann. vol 50.55%, 80.2th pct; EWMA vol 49.33%). Autocorrelation check (HP): raw lag-1 -0.0053 vs. |r| lag-1 0.2114, lag-5 0.2188, lag-10 0.1848 (r^2 lag-1 0.1890, clustering spread 0.2167; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -58,10 +79,14 @@
       "paper": "Gatev, Goetzmann & Rouwenhorst (2006), Pairs Trading",
       "symbol": "HP",
       "subsector": "energy",
-      "status": "no_same_subsector_peer",
+      "pair_symbol": "TTE",
+      "normalized_distance": 0.093,
+      "overlap_obs": 252,
+      "adf_t_stat": -3.001,
       "cointegrated": false,
       "half_life_days": null,
-      "brief_summary": "HP (energy): no same-subsector peer with sufficient overlapping bars."
+      "status": "not_cointegrated",
+      "brief_summary": "HP / TTE (energy): failed Engle-Granger cointegration (t=-3.00); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -78,12 +103,23 @@
       "section": "01_daily_bar_quants",
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "HP",
-      "status": "insufficient_history",
-      "bars_count": 0,
+      "status": "ok",
+      "as_of": "2026-12-29",
+      "bars_count": 11644,
+      "mom_lookback_days": 63,
+      "vol_lookback_days": 20,
+      "momentum_pct": -1.37,
+      "momentum_20d_pct": -1.2,
+      "momentum_126d_pct": 10.29,
+      "recent_5d_pct": 2.21,
+      "ann_vol_pct": 50.87,
+      "vol_percentile": 80.6,
+      "regime": "negative_or_choppy",
       "brief_bullets": [
-        "HP: regime momentum skipped (0 daily bars available)."
+        "Regime momentum (HP, as of 2026-12-29): `negative_or_choppy` (63d -1.37%, 20d -1.20%, 126d +10.29%; 20d vol 50.87%, 81th pct).",
+        "Rebound vs. trend context (HP): last 5 sessions +2.21% (elevated vol rebound/whipsaw watch, history 11644d/141d target)."
       ],
-      "brief_summary": "HP: insufficient daily history for regime-dependent momentum."
+      "brief_summary": "Regime momentum (HP, as of 2026-12-29): `negative_or_choppy` (63d -1.37%, 20d -1.20%, 126d +10.29%; 20d vol 50.87%, 81th pct). Rebound vs. trend context (HP): last 5 sessions +2.21% (elevated vol rebound/whipsaw watch, history 11644d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -91,31 +127,105 @@
       "symbol": "HP",
       "group": "Energy / Tabula",
       "comparable_to_stock_close_to_open": true,
-      "status": "insufficient_ohlc",
-      "bars_count": 0,
-      "brief_summary": "HP: insufficient valid OHLC bars (0) for overnight/intraday split."
+      "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "status": "ok",
+      "as_of": "2026-12-29",
+      "sessions": 126,
+      "cum_overnight_pct": 20.17,
+      "cum_intraday_pct": -8.22,
+      "cum_close_to_close_pct": 10.29,
+      "overnight_ann_vol_pct": 24.4,
+      "intraday_ann_vol_pct": 40.25,
+      "dominant_session": "overnight_close_to_open",
+      "brief_summary": "HP [Energy / Tabula] (126d to 2026-12-29): overnight +20.17% vs. intraday -8.22% (total +10.29%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_card": {
+        "title": "HP — Overnight vs. Intraday Split",
+        "status": "ok",
+        "metric_primary": "ON +20.17% / ID -8.22%",
+        "metric_secondary": "Tot +10.29%",
+        "summary": "HP [Energy / Tabula] (126d to 2026-12-29): overnight +20.17% vs. intraday -8.22% (total +10.29%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "HP",
-      "status": "insufficient_history",
-      "bars_count": 0
+      "as_of": "2026-12-29",
+      "signal_lookback_days": 20,
+      "decay_curve": [
+        {
+          "horizon_days": 1,
+          "signals": 6077,
+          "mean_fwd_return_pct": 0.076,
+          "win_rate_pct": 47.7
+        },
+        {
+          "horizon_days": 5,
+          "signals": 6074,
+          "mean_fwd_return_pct": 0.309,
+          "win_rate_pct": 50.9
+        },
+        {
+          "horizon_days": 20,
+          "signals": 6067,
+          "mean_fwd_return_pct": 1.157,
+          "win_rate_pct": 54.0
+        },
+        {
+          "horizon_days": 60,
+          "signals": 6060,
+          "mean_fwd_return_pct": 3.059,
+          "win_rate_pct": 53.6
+        }
+      ],
+      "peak_horizon_days": 60,
+      "brief_summary": "HP: peak forward edge at 60d (+3.06%, win rate 53.6%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "HP",
-      "status": "insufficient_real_ohlc",
-      "real_ohlc_bars": 0,
-      "excluded_close_only_bars": 0,
-      "brief_summary": "HP: insufficient real-OHLC bars (0; excluded 0 close-only rows)."
+      "status": "ok",
+      "as_of": "2026-12-29",
+      "real_ohlc_bars": 11622,
+      "excluded_close_only_bars": 22,
+      "observations": 11601,
+      "position_switches": 1090,
+      "gross_return_pct": 1300.46,
+      "scenarios": [
+        {
+          "cost_bps": 0.0,
+          "net_return_pct": 1300.46,
+          "drag_pct_pts": 0.0
+        },
+        {
+          "cost_bps": 10.0,
+          "net_return_pct": 370.53,
+          "drag_pct_pts": -929.93
+        },
+        {
+          "cost_bps": 25.0,
+          "net_return_pct": -8.55,
+          "drag_pct_pts": -1309.01
+        },
+        {
+          "cost_bps": 50.0,
+          "net_return_pct": -94.07,
+          "drag_pct_pts": -1394.53
+        },
+        {
+          "cost_bps": 100.0,
+          "net_return_pct": -99.98,
+          "drag_pct_pts": -1400.44
+        }
+      ],
+      "brief_summary": "HP (real OHLC n=11622, excl=22): gross +1300.46%, 1090 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
       "paper": "Cross-Sectional Return Prediction & Time-Varying IC Literature",
       "universe_type": "energy_only",
-      "universe_size": 53,
+      "universe_size": 60,
       "energy_tickers": [
         "ALVOF",
         "AMPY",
@@ -128,13 +238,18 @@
         "CNX",
         "CPK",
         "CRC",
+        "DHT",
+        "DINO",
+        "EC",
         "EOG",
+        "EQT",
         "EROK",
         "ESOA",
         "FRO",
         "GEI:CA",
         "HMH",
         "HOS",
+        "HP",
         "INVX",
         "JRNGF",
         "KLXE",
@@ -146,6 +261,7 @@
         "NESR",
         "NUCL",
         "PARR",
+        "PBF",
         "PBT",
         "PCCYF",
         "PNRG",
@@ -155,6 +271,7 @@
         "RRC",
         "SGY:CA",
         "SOIL:CA",
+        "STNG",
         "TBN",
         "TGS",
         "TK",
@@ -171,160 +288,181 @@
         "XOM",
         "XPRO"
       ],
-      "months_evaluated": 23,
+      "months_evaluated": 24,
       "monthly_ics": [
         {
           "month": "2024-12",
           "date": "2024-12-31",
-          "n": 47,
-          "ic": 0.0496
+          "n": 54,
+          "ic": 0.0815
         },
         {
           "month": "2025-01",
           "date": "2025-01-31",
-          "n": 47,
-          "ic": 0.0875
+          "n": 54,
+          "ic": 0.0961
         },
         {
           "month": "2025-02",
           "date": "2025-02-28",
-          "n": 47,
-          "ic": -0.0281
+          "n": 54,
+          "ic": 0.0753
         },
         {
           "month": "2025-03",
           "date": "2025-03-31",
-          "n": 47,
-          "ic": 0.284
+          "n": 54,
+          "ic": 0.2321
         },
         {
           "month": "2025-04",
           "date": "2025-04-30",
-          "n": 47,
-          "ic": 0.0191
+          "n": 54,
+          "ic": 0.0796
         },
         {
           "month": "2025-05",
           "date": "2025-05-30",
-          "n": 47,
-          "ic": -0.0189
+          "n": 54,
+          "ic": 0.0297
         },
         {
           "month": "2025-06",
           "date": "2025-06-30",
-          "n": 47,
-          "ic": 0.0463
+          "n": 54,
+          "ic": 0.0291
         },
         {
           "month": "2025-07",
           "date": "2025-07-31",
-          "n": 47,
-          "ic": 0.0161
+          "n": 54,
+          "ic": 0.0288
         },
         {
           "month": "2025-08",
           "date": "2025-08-29",
-          "n": 47,
-          "ic": 0.059
+          "n": 54,
+          "ic": 0.1011
         },
         {
           "month": "2025-09",
           "date": "2025-09-30",
-          "n": 47,
-          "ic": -0.1397
+          "n": 54,
+          "ic": -0.0821
         },
         {
           "month": "2025-10",
           "date": "2025-10-31",
-          "n": 48,
-          "ic": -0.0644
+          "n": 55,
+          "ic": -0.0786
         },
         {
           "month": "2025-11",
           "date": "2025-11-28",
-          "n": 49,
-          "ic": -0.1596
+          "n": 56,
+          "ic": -0.0893
         },
         {
           "month": "2025-12",
           "date": "2025-12-31",
-          "n": 49,
-          "ic": 0.2404
+          "n": 56,
+          "ic": 0.2156
         },
         {
           "month": "2026-01",
           "date": "2026-01-30",
-          "n": 49,
-          "ic": 0.0374
+          "n": 56,
+          "ic": 0.048
         },
         {
           "month": "2026-02",
           "date": "2026-02-27",
-          "n": 49,
-          "ic": -0.1316
+          "n": 56,
+          "ic": -0.2273
         },
         {
           "month": "2026-03",
           "date": "2026-03-31",
-          "n": 50,
-          "ic": -0.2866
+          "n": 57,
+          "ic": -0.2995
         },
         {
           "month": "2026-04",
           "date": "2026-04-30",
-          "n": 50,
-          "ic": 0.0704
+          "n": 57,
+          "ic": 0.0482
         },
         {
           "month": "2026-05",
           "date": "2026-05-29",
-          "n": 51,
-          "ic": 0.0602
+          "n": 58,
+          "ic": 0.0676
         },
         {
           "month": "2026-06",
           "date": "2026-06-30",
-          "n": 52,
-          "ic": -0.1553
+          "n": 59,
+          "ic": -0.0474
         },
         {
           "month": "2026-07",
           "date": "2026-07-31",
-          "n": 53,
-          "ic": 0.1632
+          "n": 60,
+          "ic": 0.1378
         },
         {
           "month": "2026-08",
           "date": "2026-08-31",
-          "n": 53,
-          "ic": -0.0286
+          "n": 60,
+          "ic": -0.0598
         },
         {
           "month": "2026-09",
           "date": "2026-09-30",
-          "n": 53,
-          "ic": 0.1692
+          "n": 60,
+          "ic": 0.1507
         },
         {
           "month": "2026-10",
           "date": "2026-10-30",
-          "n": 36,
-          "ic": -0.0803
+          "n": 60,
+          "ic": 0.1191
+        },
+        {
+          "month": "2026-11",
+          "date": "2026-11-30",
+          "n": 6,
+          "ic": 0.4286
         }
       ],
-      "mean_ic": 0.0091,
-      "std_ic": 0.1347,
-      "icir": 0.068,
+      "mean_ic": 0.0452,
+      "std_ic": 0.1487,
+      "icir": 0.304,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=53, 23m): mean +0.0091, std 0.1347, ICIR +0.07."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "HP",
-      "status": "insufficient_history",
-      "bars_count": 0,
-      "brief_summary": "HP: insufficient daily bars (0) for volatility-scaled triple barriers."
+      "status": "ok",
+      "as_of": "2026-12-29",
+      "barrier_mode": "rolling_volatility",
+      "vol_window": 20,
+      "upper_vol_mult": 1.5,
+      "lower_vol_mult": 1.5,
+      "avg_upper_barrier_pct": 3.68,
+      "avg_lower_barrier_pct": 3.68,
+      "max_holding_days": 10,
+      "events_labeled": 11623,
+      "counts": {
+        "upper_hit": 5409,
+        "lower_hit": 5061,
+        "vertical_expiry": 1153
+      },
+      "upper_hit_pct": 46.5,
+      "lower_hit_pct": 43.5,
+      "brief_summary": "HP (vol-scaled avg +3.68%/-3.68%, 10d): upper 46.5%, lower 43.5%, expiry 1153."
     }
   }
 }

@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "ALVOF — Volatility Clustering",
-        "summary": "Volatility clustering (ALVOF, as of 2026-11-27): regime `low_vol_compression` (20d ann. vol 33.16%, 24.1th pct; 63d ann. vol 33.07%, 17.2th pct; EWMA vol 34.65%). Autocorrelation check (ALVOF): raw lag-1 -0.4656 vs. |r| lag-1 0.5461, lag-5 0.0564, lag-10 0.0621 (r^2 lag-1 0.6246, clustering spread 1.0117; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (ALVOF, as of 2026-12-30): regime `low_vol_compression` (20d ann. vol 27.74%, 14.4th pct; 63d ann. vol 30.54%, 11.2th pct; EWMA vol 29.73%). Autocorrelation check (ALVOF): raw lag-1 -0.4654 vs. |r| lag-1 0.5462, lag-5 0.0567, lag-10 0.0623 (r^2 lag-1 0.6246, clustering spread 1.0116; vol term structure: normal_or_flat)."
       },
       {
         "title": "ALVOF — Regime Momentum",
-        "summary": "Regime momentum (ALVOF, as of 2026-11-27): `negative_or_choppy` (63d -21.63%, 20d -14.92%, 126d -4.16%; 20d vol 33.16%, 24th pct). Rebound vs. trend context (ALVOF): last 5 sessions +4.73% (sub-75th pct vol window, history 3243d/141d target)."
+        "summary": "Regime momentum (ALVOF, as of 2026-12-30): `negative_or_choppy` (63d -14.24%, 20d -0.34%, 126d -2.48%; 20d vol 27.74%, 14th pct). Rebound vs. trend context (ALVOF): last 5 sessions +1.55% (sub-75th pct vol window, history 3265d/141d target)."
       },
       {
         "title": "ALVOF — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +140.04% / ID -60.07%",
-        "metric_secondary": "Tot -4.16%",
-        "summary": "ALVOF [Energy / Tabula] (126d to 2026-11-27): overnight +140.04% vs. intraday -60.07% (total -4.16%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +98.20% / ID -50.80%",
+        "metric_secondary": "Tot -2.48%",
+        "summary": "ALVOF [Energy / Tabula] (126d to 2026-12-30): overnight +98.20% vs. intraday -50.80% (total -2.48%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (ALVOF, as of 2026-11-27): regime `low_vol_compression` (20d ann. vol 33.16%, 24.1th pct; 63d ann. vol 33.07%, 17.2th pct; EWMA vol 34.65%). Autocorrelation check (ALVOF): raw lag-1 -0.4656 vs. |r| lag-1 0.5461, lag-5 0.0564, lag-10 0.0621 (r^2 lag-1 0.6246, clustering spread 1.0117; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (ALVOF, as of 2026-11-27): `negative_or_choppy` (63d -21.63%, 20d -14.92%, 126d -4.16%; 20d vol 33.16%, 24th pct). Rebound vs. trend context (ALVOF): last 5 sessions +4.73% (sub-75th pct vol window, history 3243d/141d target).",
-      "ALVOF [Energy / Tabula] (126d to 2026-11-27): overnight +140.04% vs. intraday -60.07% (total -4.16%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (ALVOF, as of 2026-12-30): regime `low_vol_compression` (20d ann. vol 27.74%, 14.4th pct; 63d ann. vol 30.54%, 11.2th pct; EWMA vol 29.73%). Autocorrelation check (ALVOF): raw lag-1 -0.4654 vs. |r| lag-1 0.5462, lag-5 0.0567, lag-10 0.0623 (r^2 lag-1 0.6246, clustering spread 1.0116; vol term structure: normal_or_flat).",
+      "Regime momentum (ALVOF, as of 2026-12-30): `negative_or_choppy` (63d -14.24%, 20d -0.34%, 126d -2.48%; 20d vol 27.74%, 14th pct). Rebound vs. trend context (ALVOF): last 5 sessions +1.55% (sub-75th pct vol window, history 3265d/141d target).",
+      "ALVOF [Energy / Tabula] (126d to 2026-12-30): overnight +98.20% vs. intraday -50.80% (total -2.48%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "ALVOF",
       "status": "ok",
-      "as_of": "2026-11-27",
-      "bars_count": 3243,
+      "as_of": "2026-12-30",
+      "bars_count": 3265,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "low_vol_compression",
-      "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 33.16,
-      "med_annualized_vol_pct": 33.07,
-      "ewma_annualized_vol_pct": 34.65,
-      "vol_percentile": 24.05,
-      "med_vol_percentile": 17.17,
-      "autocorr_raw_lag1": -0.4656,
-      "autocorr_abs_lag1": 0.5461,
-      "autocorr_abs_lag5": 0.0564,
-      "autocorr_abs_lag10": 0.0621,
+      "term_structure": "normal_or_flat",
+      "annualized_vol_pct": 27.74,
+      "med_annualized_vol_pct": 30.54,
+      "ewma_annualized_vol_pct": 29.73,
+      "vol_percentile": 14.45,
+      "med_vol_percentile": 11.18,
+      "autocorr_raw_lag1": -0.4654,
+      "autocorr_abs_lag1": 0.5462,
+      "autocorr_abs_lag5": 0.0567,
+      "autocorr_abs_lag10": 0.0623,
       "autocorr_sq_lag1": 0.6246,
       "autocorr_sq_lag5": 0.0001,
-      "abs_minus_raw_lag1": 1.0117,
+      "abs_minus_raw_lag1": 1.0116,
       "brief_bullets": [
-        "Volatility clustering (ALVOF, as of 2026-11-27): regime `low_vol_compression` (20d ann. vol 33.16%, 24.1th pct; 63d ann. vol 33.07%, 17.2th pct; EWMA vol 34.65%).",
-        "Autocorrelation check (ALVOF): raw lag-1 -0.4656 vs. |r| lag-1 0.5461, lag-5 0.0564, lag-10 0.0621 (r^2 lag-1 0.6246, clustering spread 1.0117; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (ALVOF, as of 2026-12-30): regime `low_vol_compression` (20d ann. vol 27.74%, 14.4th pct; 63d ann. vol 30.54%, 11.2th pct; EWMA vol 29.73%).",
+        "Autocorrelation check (ALVOF): raw lag-1 -0.4654 vs. |r| lag-1 0.5462, lag-5 0.0567, lag-10 0.0623 (r^2 lag-1 0.6246, clustering spread 1.0116; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (ALVOF, as of 2026-11-27): regime `low_vol_compression` (20d ann. vol 33.16%, 24.1th pct; 63d ann. vol 33.07%, 17.2th pct; EWMA vol 34.65%). Autocorrelation check (ALVOF): raw lag-1 -0.4656 vs. |r| lag-1 0.5461, lag-5 0.0564, lag-10 0.0621 (r^2 lag-1 0.6246, clustering spread 1.0117; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (ALVOF, as of 2026-12-30): regime `low_vol_compression` (20d ann. vol 27.74%, 14.4th pct; 63d ann. vol 30.54%, 11.2th pct; EWMA vol 29.73%). Autocorrelation check (ALVOF): raw lag-1 -0.4654 vs. |r| lag-1 0.5462, lag-5 0.0567, lag-10 0.0623 (r^2 lag-1 0.6246, clustering spread 1.0116; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -79,14 +79,14 @@
       "paper": "Gatev, Goetzmann & Rouwenhorst (2006), Pairs Trading",
       "symbol": "ALVOF",
       "subsector": "energy",
-      "pair_symbol": "WHK",
-      "normalized_distance": 0.1091,
-      "overlap_obs": 120,
-      "adf_t_stat": -1.747,
+      "pair_symbol": "TTE",
+      "normalized_distance": 0.0964,
+      "overlap_obs": 252,
+      "adf_t_stat": -2.304,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "ALVOF / WHK (energy): failed Engle-Granger cointegration (t=-1.75); half-life omitted."
+      "brief_summary": "ALVOF / TTE (energy): failed Engle-Granger cointegration (t=-2.30); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "ALVOF",
       "status": "ok",
-      "as_of": "2026-11-27",
-      "bars_count": 3243,
+      "as_of": "2026-12-30",
+      "bars_count": 3265,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -21.63,
-      "momentum_20d_pct": -14.92,
-      "momentum_126d_pct": -4.16,
-      "recent_5d_pct": 4.73,
-      "ann_vol_pct": 33.16,
-      "vol_percentile": 24.0,
+      "momentum_pct": -14.24,
+      "momentum_20d_pct": -0.34,
+      "momentum_126d_pct": -2.48,
+      "recent_5d_pct": 1.55,
+      "ann_vol_pct": 27.74,
+      "vol_percentile": 14.5,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (ALVOF, as of 2026-11-27): `negative_or_choppy` (63d -21.63%, 20d -14.92%, 126d -4.16%; 20d vol 33.16%, 24th pct).",
-        "Rebound vs. trend context (ALVOF): last 5 sessions +4.73% (sub-75th pct vol window, history 3243d/141d target)."
+        "Regime momentum (ALVOF, as of 2026-12-30): `negative_or_choppy` (63d -14.24%, 20d -0.34%, 126d -2.48%; 20d vol 27.74%, 14th pct).",
+        "Rebound vs. trend context (ALVOF): last 5 sessions +1.55% (sub-75th pct vol window, history 3265d/141d target)."
       ],
-      "brief_summary": "Regime momentum (ALVOF, as of 2026-11-27): `negative_or_choppy` (63d -21.63%, 20d -14.92%, 126d -4.16%; 20d vol 33.16%, 24th pct). Rebound vs. trend context (ALVOF): last 5 sessions +4.73% (sub-75th pct vol window, history 3243d/141d target)."
+      "brief_summary": "Regime momentum (ALVOF, as of 2026-12-30): `negative_or_choppy` (63d -14.24%, 20d -0.34%, 126d -2.48%; 20d vol 27.74%, 14th pct). Rebound vs. trend context (ALVOF): last 5 sessions +1.55% (sub-75th pct vol window, history 3265d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,103 +129,103 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-11-27",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": 140.04,
-      "cum_intraday_pct": -60.07,
-      "cum_close_to_close_pct": -4.16,
-      "overnight_ann_vol_pct": 33.59,
-      "intraday_ann_vol_pct": 39.54,
+      "cum_overnight_pct": 98.2,
+      "cum_intraday_pct": -50.8,
+      "cum_close_to_close_pct": -2.48,
+      "overnight_ann_vol_pct": 31.37,
+      "intraday_ann_vol_pct": 39.28,
       "dominant_session": "overnight_close_to_open",
-      "brief_summary": "ALVOF [Energy / Tabula] (126d to 2026-11-27): overnight +140.04% vs. intraday -60.07% (total -4.16%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "ALVOF [Energy / Tabula] (126d to 2026-12-30): overnight +98.20% vs. intraday -50.80% (total -2.48%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "ALVOF — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +140.04% / ID -60.07%",
-        "metric_secondary": "Tot -4.16%",
-        "summary": "ALVOF [Energy / Tabula] (126d to 2026-11-27): overnight +140.04% vs. intraday -60.07% (total -4.16%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +98.20% / ID -50.80%",
+        "metric_secondary": "Tot -2.48%",
+        "summary": "ALVOF [Energy / Tabula] (126d to 2026-12-30): overnight +98.20% vs. intraday -50.80% (total -2.48%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "ALVOF",
-      "as_of": "2026-11-27",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 1558,
-          "mean_fwd_return_pct": -0.165,
-          "win_rate_pct": 42.1
+          "signals": 1565,
+          "mean_fwd_return_pct": -0.163,
+          "win_rate_pct": 42.2
         },
         {
           "horizon_days": 5,
-          "signals": 1558,
-          "mean_fwd_return_pct": 0.184,
-          "win_rate_pct": 47.4
+          "signals": 1561,
+          "mean_fwd_return_pct": 0.189,
+          "win_rate_pct": 47.5
         },
         {
           "horizon_days": 20,
-          "signals": 1556,
-          "mean_fwd_return_pct": 1.589,
+          "signals": 1558,
+          "mean_fwd_return_pct": 1.578,
           "win_rate_pct": 47.9
         },
         {
           "horizon_days": 60,
-          "signals": 1545,
-          "mean_fwd_return_pct": 3.698,
-          "win_rate_pct": 47.6
+          "signals": 1556,
+          "mean_fwd_return_pct": 3.502,
+          "win_rate_pct": 47.3
         }
       ],
       "peak_horizon_days": 60,
-      "brief_summary": "ALVOF: peak forward edge at 60d (+3.70%, win rate 47.6%)."
+      "brief_summary": "ALVOF: peak forward edge at 60d (+3.50%, win rate 47.3%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "ALVOF",
       "status": "ok",
-      "as_of": "2026-11-27",
-      "real_ohlc_bars": 2444,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 2466,
       "excluded_close_only_bars": 799,
-      "observations": 2423,
-      "position_switches": 208,
-      "gross_return_pct": -6.18,
+      "observations": 2445,
+      "position_switches": 209,
+      "gross_return_pct": -4.23,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": -6.18,
+          "net_return_pct": -4.23,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": -23.81,
-          "drag_pct_pts": -17.63
+          "net_return_pct": -22.3,
+          "drag_pct_pts": -18.07
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": -44.26,
-          "drag_pct_pts": -38.08
+          "net_return_pct": -43.24,
+          "drag_pct_pts": -39.01
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -66.93,
-          "drag_pct_pts": -60.75
+          "net_return_pct": -66.41,
+          "drag_pct_pts": -62.17
         },
         {
           "cost_bps": 100.0,
-          "net_return_pct": -88.4,
-          "drag_pct_pts": -82.22
+          "net_return_pct": -88.28,
+          "drag_pct_pts": -84.04
         }
       ],
-      "brief_summary": "ALVOF (real OHLC n=2444, excl=799): gross -6.18%, 208 switches."
+      "brief_summary": "ALVOF (real OHLC n=2466, excl=799): gross -4.23%, 209 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
       "paper": "Cross-Sectional Return Prediction & Time-Varying IC Literature",
       "universe_type": "energy_only",
-      "universe_size": 53,
+      "universe_size": 60,
       "energy_tickers": [
         "ALVOF",
         "AMPY",
@@ -238,13 +238,18 @@
         "CNX",
         "CPK",
         "CRC",
+        "DHT",
+        "DINO",
+        "EC",
         "EOG",
+        "EQT",
         "EROK",
         "ESOA",
         "FRO",
         "GEI:CA",
         "HMH",
         "HOS",
+        "HP",
         "INVX",
         "JRNGF",
         "KLXE",
@@ -256,6 +261,7 @@
         "NESR",
         "NUCL",
         "PARR",
+        "PBF",
         "PBT",
         "PCCYF",
         "PNRG",
@@ -265,6 +271,7 @@
         "RRC",
         "SGY:CA",
         "SOIL:CA",
+        "STNG",
         "TBN",
         "TGS",
         "TK",
@@ -281,175 +288,181 @@
         "XOM",
         "XPRO"
       ],
-      "months_evaluated": 23,
+      "months_evaluated": 24,
       "monthly_ics": [
         {
           "month": "2024-12",
           "date": "2024-12-31",
-          "n": 47,
-          "ic": 0.0496
+          "n": 54,
+          "ic": 0.0815
         },
         {
           "month": "2025-01",
           "date": "2025-01-31",
-          "n": 47,
-          "ic": 0.0875
+          "n": 54,
+          "ic": 0.0961
         },
         {
           "month": "2025-02",
           "date": "2025-02-28",
-          "n": 47,
-          "ic": -0.0281
+          "n": 54,
+          "ic": 0.0753
         },
         {
           "month": "2025-03",
           "date": "2025-03-31",
-          "n": 47,
-          "ic": 0.284
+          "n": 54,
+          "ic": 0.2321
         },
         {
           "month": "2025-04",
           "date": "2025-04-30",
-          "n": 47,
-          "ic": 0.0191
+          "n": 54,
+          "ic": 0.0796
         },
         {
           "month": "2025-05",
           "date": "2025-05-30",
-          "n": 47,
-          "ic": -0.0189
+          "n": 54,
+          "ic": 0.0297
         },
         {
           "month": "2025-06",
           "date": "2025-06-30",
-          "n": 47,
-          "ic": 0.0463
+          "n": 54,
+          "ic": 0.0291
         },
         {
           "month": "2025-07",
           "date": "2025-07-31",
-          "n": 47,
-          "ic": 0.0161
+          "n": 54,
+          "ic": 0.0288
         },
         {
           "month": "2025-08",
           "date": "2025-08-29",
-          "n": 47,
-          "ic": 0.059
+          "n": 54,
+          "ic": 0.1011
         },
         {
           "month": "2025-09",
           "date": "2025-09-30",
-          "n": 47,
-          "ic": -0.1397
+          "n": 54,
+          "ic": -0.0821
         },
         {
           "month": "2025-10",
           "date": "2025-10-31",
-          "n": 48,
-          "ic": -0.0644
+          "n": 55,
+          "ic": -0.0786
         },
         {
           "month": "2025-11",
           "date": "2025-11-28",
-          "n": 49,
-          "ic": -0.1596
+          "n": 56,
+          "ic": -0.0893
         },
         {
           "month": "2025-12",
           "date": "2025-12-31",
-          "n": 49,
-          "ic": 0.2404
+          "n": 56,
+          "ic": 0.2156
         },
         {
           "month": "2026-01",
           "date": "2026-01-30",
-          "n": 49,
-          "ic": 0.0374
+          "n": 56,
+          "ic": 0.048
         },
         {
           "month": "2026-02",
           "date": "2026-02-27",
-          "n": 49,
-          "ic": -0.1316
+          "n": 56,
+          "ic": -0.2273
         },
         {
           "month": "2026-03",
           "date": "2026-03-31",
-          "n": 50,
-          "ic": -0.2866
+          "n": 57,
+          "ic": -0.2995
         },
         {
           "month": "2026-04",
           "date": "2026-04-30",
-          "n": 50,
-          "ic": 0.0704
+          "n": 57,
+          "ic": 0.0482
         },
         {
           "month": "2026-05",
           "date": "2026-05-29",
-          "n": 51,
-          "ic": 0.0602
+          "n": 58,
+          "ic": 0.0676
         },
         {
           "month": "2026-06",
           "date": "2026-06-30",
-          "n": 52,
-          "ic": -0.1553
+          "n": 59,
+          "ic": -0.0474
         },
         {
           "month": "2026-07",
           "date": "2026-07-31",
-          "n": 53,
-          "ic": 0.1632
+          "n": 60,
+          "ic": 0.1378
         },
         {
           "month": "2026-08",
           "date": "2026-08-31",
-          "n": 53,
-          "ic": -0.0286
+          "n": 60,
+          "ic": -0.0598
         },
         {
           "month": "2026-09",
           "date": "2026-09-30",
-          "n": 53,
-          "ic": 0.1692
+          "n": 60,
+          "ic": 0.1507
         },
         {
           "month": "2026-10",
           "date": "2026-10-30",
-          "n": 36,
-          "ic": -0.0803
+          "n": 60,
+          "ic": 0.1191
+        },
+        {
+          "month": "2026-11",
+          "date": "2026-11-30",
+          "n": 6,
+          "ic": 0.4286
         }
       ],
-      "mean_ic": 0.0091,
-      "std_ic": 0.1347,
-      "icir": 0.068,
+      "mean_ic": 0.0452,
+      "std_ic": 0.1487,
+      "icir": 0.304,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=53, 23m): mean +0.0091, std 0.1347, ICIR +0.07."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "ALVOF",
       "status": "ok",
-      "as_of": "2026-11-27",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
       "lower_vol_mult": 1.5,
-      "avg_upper_barrier_pct": 7.05,
-      "avg_lower_barrier_pct": 7.05,
+      "avg_upper_barrier_pct": 7.02,
+      "avg_lower_barrier_pct": 7.02,
       "max_holding_days": 10,
-      "events_labeled": 3222,
+      "events_labeled": 3244,
       "counts": {
-        "upper_hit": 1211,
-        "lower_hit": 1291,
-        "vertical_expiry": 720
+        "upper_hit": 1222,
+        "lower_hit": 1299,
+        "vertical_expiry": 723
       },
-      "upper_hit_pct": 37.6,
-      "lower_hit_pct": 40.1,
-      "brief_summary": "ALVOF (vol-scaled avg +7.05%/-7.05%, 10d): upper 37.6%, lower 40.1%, expiry 720."
+      "upper_hit_pct": 37.7,
+      "lower_hit_pct": 40.0,
+      "brief_summary": "ALVOF (vol-scaled avg +7.02%/-7.02%, 10d): upper 37.7%, lower 40.0%, expiry 723."
     }
   }
 }

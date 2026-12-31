@@ -11,19 +11,28 @@
     "SEC EDGAR XBRL (0001331284)",
     "StockAnalysis (stocks/dht)"
   ],
-  "collected_at": "2026-12-10T19:02:41Z",
+  "collected_at": "2026-12-31T19:30:42Z",
   "start_q": "2018Q1",
   "end_q": "2026Q3",
   "n_quarters": 35,
   "n_rev_quarters": 14,
   "n_ocf_quarters": 25,
   "n_fcf_quarters": 25,
-  "coverage_note": "Post-2018 IPO / SEC reporting start (2018Q3–2026Q3, 27 quarters available from earliest SEC filing).",
+  "coverage_note": "GAP: history before 2018Q3 not yet collected (2018Q3–2026Q3, 27 quarters). Only a verified earliest_public_q + earliest_public_basis exempts quarters before 2018Q1-equivalent; see pipeline/check_history_2018.py.",
   "quarterly": [
     {
       "qkey": "2018Q1",
       "end": null,
       "source": "SEC 6-K",
+      "revenue": 79911000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719000583/ex99-1.htm",
+        "filed": "2019-05-13",
+        "currency": "USD",
+        "fy_check": "ok (12M figure rescaled x1,000)"
+      },
       "eps_diluted": -0.06,
       "eps_diluted_6k": {
         "tag": "SEC 6-K [V]",
@@ -49,21 +58,21 @@
         "currency": "USD",
         "fy_check": "ok"
       },
-      "fcf": 15660.0,
-      "revenue": 79911000.0,
-      "revenue_6k": {
-        "tag": "SEC 6-K [V]",
-        "how": "reported 3M",
-        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719000583/ex99-1.htm",
-        "filed": "2019-05-13",
-        "currency": "USD",
-        "fy_check": "ok (12M figure rescaled x1,000)"
-      }
+      "fcf": 15660.0
     },
     {
       "qkey": "2018Q2",
       "end": null,
       "source": "SEC 6-K",
+      "revenue": 67233000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719000865/ex99-1.htm",
+        "filed": "2019-08-08",
+        "currency": "USD",
+        "fy_check": "ok (12M figure rescaled x1,000)"
+      },
       "eps_diluted": -0.2,
       "eps_diluted_6k": {
         "tag": "SEC 6-K [V]",
@@ -89,16 +98,7 @@
         "currency": "USD",
         "fy_check": "ok"
       },
-      "fcf": 12651.0,
-      "revenue": 67233000.0,
-      "revenue_6k": {
-        "tag": "SEC 6-K [V]",
-        "how": "reported 3M",
-        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015719000865/ex99-1.htm",
-        "filed": "2019-08-08",
-        "currency": "USD",
-        "fy_check": "ok (12M figure rescaled x1,000)"
-      }
+      "fcf": 12651.0
     },
     {
       "qkey": "2018Q3",
@@ -126,15 +126,6 @@
       "eps_diluted": 0.07999999999999996,
       "capex": 172000.0,
       "dividends_paid": 20102000.0,
-      "operating_cash_flow": 28319.0,
-      "operating_cash_flow_6k": {
-        "tag": "SEC 6-K [V]",
-        "how": "reported 3M",
-        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000168/ex99-1.htm",
-        "filed": "2020-02-07",
-        "currency": "USD"
-      },
-      "fcf": -143681.0,
       "revenue": 138620000.0,
       "revenue_6k": {
         "tag": "SEC 6-K [V]",
@@ -143,12 +134,30 @@
         "filed": "2020-02-07",
         "currency": "USD",
         "fy_check": "ok (12M figure rescaled x1,000)"
-      }
+      },
+      "operating_cash_flow": 28319.0,
+      "operating_cash_flow_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000168/ex99-1.htm",
+        "filed": "2020-02-07",
+        "currency": "USD"
+      },
+      "fcf": -143681.0
     },
     {
       "qkey": "2019Q1",
       "end": null,
       "source": "SEC 6-K",
+      "revenue": 132305000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000586/ex99-1.htm",
+        "filed": "2020-05-06",
+        "currency": "USD",
+        "fy_check": "ok (12M figure rescaled x1,000)"
+      },
       "eps_diluted": 0.12,
       "eps_diluted_6k": {
         "tag": "SEC 6-K [V]",
@@ -175,21 +184,21 @@
         "currency": "USD",
         "fy_check": "ok"
       },
-      "fcf": 35185.0,
-      "revenue": 132305000.0,
-      "revenue_6k": {
-        "tag": "SEC 6-K [V]",
-        "how": "reported 3M",
-        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000586/ex99-1.htm",
-        "filed": "2020-05-06",
-        "currency": "USD",
-        "fy_check": "ok (12M figure rescaled x1,000)"
-      }
+      "fcf": 35185.0
     },
     {
       "qkey": "2019Q2",
       "end": null,
       "source": "SEC 6-K",
+      "revenue": 106188000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000995/ex99-1.htm",
+        "filed": "2020-08-11",
+        "currency": "USD",
+        "fy_check": "ok (12M figure rescaled x1,000)"
+      },
       "eps_diluted": -0.07,
       "eps_diluted_6k": {
         "tag": "SEC 6-K [V]",
@@ -215,13 +224,6 @@
         "filed": "2020-08-11",
         "currency": "USD",
         "fy_check": "ok"
-      },
-      "revenue": 106188000.0,
-      "revenue_6k": {
-        "tag": "SEC 6-K [V]",
-        "how": "reported 3M",
-        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015720000995/ex99-1.htm",
-        "label": "Shipping revenues (USD in thousands table)"
       },
       "fcf": 29814.0
     },
@@ -259,6 +261,15 @@
       "qkey": "2020Q1",
       "end": null,
       "source": "SEC 6-K",
+      "revenue": 211908000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015721000491/ex99-1.htm",
+        "filed": "2021-05-05",
+        "currency": "USD",
+        "fy_check": "ok (12M figure rescaled x1,000)"
+      },
       "eps_diluted": 0.44,
       "eps_diluted_6k": {
         "tag": "SEC 6-K [V]",
@@ -285,20 +296,21 @@
         "currency": "USD",
         "fy_check": "ok"
       },
-      "revenue": 211908000.0,
-      "revenue_6k": {
-        "tag": "SEC 6-K [V]",
-        "how": "reported 3M",
-        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015721000491/ex99-1.htm",
-        "label": "Shipping revenues (USD in thousands table)",
-        "note": "releases differ; the figure most of them print is used"
-      },
       "fcf": 127893.0
     },
     {
       "qkey": "2020Q2",
       "end": null,
       "source": "SEC 6-K",
+      "revenue": 245942000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015721000827/ex99-1.htm",
+        "filed": "2021-08-09",
+        "currency": "USD",
+        "fy_check": "ok (12M figure rescaled x1,000)"
+      },
       "eps_diluted": 0.81,
       "eps_diluted_6k": {
         "tag": "SEC 6-K [V]",
@@ -324,13 +336,6 @@
         "filed": "2021-08-09",
         "currency": "USD",
         "fy_check": "ok"
-      },
-      "revenue": 245942000.0,
-      "revenue_6k": {
-        "tag": "SEC 6-K [V]",
-        "how": "reported 3M",
-        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015721000827/ex99-1.htm",
-        "label": "Shipping revenues (USD in thousands table)"
       },
       "fcf": 176930.0
     },
@@ -392,26 +397,19 @@
         "filed": "2022-05-10",
         "currency": "USD"
       },
+      "fcf": -130263.0,
       "revenue": 86983000.0,
       "revenue_6k": {
         "tag": "SEC 6-K [V]",
         "how": "reported 3M",
         "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015722000559/ex99-1.htm",
         "label": "Shipping revenues (USD in thousands table)"
-      },
-      "fcf": -130263.0
+      }
     },
     {
       "qkey": "2021Q2",
       "end": null,
       "source": "SEC 6-K",
-      "revenue": 65940000.0,
-      "revenue_6k": {
-        "tag": "SEC 6-K [V]",
-        "how": "reported 3M",
-        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015722000922/ex99-1.htm",
-        "label": "Shipping revenues (USD in thousands table)"
-      },
       "eps_diluted": 0.0,
       "eps_diluted_6k": {
         "tag": "SEC 6-K [V]",
@@ -436,7 +434,14 @@
         "filed": "2022-08-10",
         "currency": "USD"
       },
-      "fcf": 16598.0
+      "fcf": 16598.0,
+      "revenue": 65940000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015722000922/ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
+      }
     },
     {
       "qkey": "2021Q3",
@@ -476,13 +481,6 @@
       "ocf_source": "StockAnalysis [F]",
       "capex": 2343000.0,
       "fcf": 3376000.0,
-      "revenue": 76400000.0,
-      "revenue_6k": {
-        "tag": "SEC 6-K [V]",
-        "how": "reported 3M",
-        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015723000438/ex99-1.htm",
-        "label": "Shipping revenues (USD in thousands table)"
-      },
       "eps_diluted": -0.1,
       "eps_diluted_6k": {
         "tag": "SEC 6-K [V]",
@@ -490,6 +488,13 @@
         "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015723000438/ex99-1.htm",
         "filed": "2023-05-04",
         "currency": "USD"
+      },
+      "revenue": 76400000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015723000438/ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
       }
     },
     {
@@ -500,13 +505,6 @@
       "ocf_source": "StockAnalysis [F]",
       "capex": 4546000.0,
       "fcf": 21903000.0,
-      "revenue": 99233000.0,
-      "revenue_6k": {
-        "tag": "SEC 6-K [V]",
-        "how": "reported 3M",
-        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015723000867/ex99-1.htm",
-        "label": "Shipping revenues (USD in thousands table)"
-      },
       "eps_diluted": 0.06,
       "eps_diluted_6k": {
         "tag": "SEC 6-K [V]",
@@ -514,6 +512,13 @@
         "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015723000867/ex99-1.htm",
         "filed": "2023-08-09",
         "currency": "USD"
+      },
+      "revenue": 99233000.0,
+      "revenue_6k": {
+        "tag": "SEC 6-K [V]",
+        "how": "reported 3M",
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015723000867/ex99-1.htm",
+        "label": "Shipping revenues (USD in thousands table)"
       }
     },
     {
@@ -571,7 +576,9 @@
         "tag": "SEC 6-K [V]",
         "how": "reported 3M",
         "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015724000760/ex99-1.htm",
-        "label": "Shipping revenues (USD in thousands table)"
+        "filed": "2024-05-15",
+        "currency": "USD",
+        "fy_check": "ok (12M figure rescaled x1,000)"
       },
       "eps_diluted": 0.23,
       "eps_diluted_6k": {
@@ -595,7 +602,9 @@
         "tag": "SEC 6-K [V]",
         "how": "reported 3M",
         "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015724001094/ex99-1.htm",
-        "label": "Shipping revenues (USD in thousands table)"
+        "filed": "2024-08-13",
+        "currency": "USD",
+        "fy_check": "ok (12M figure rescaled x1,000)"
       },
       "eps_diluted": 0.35,
       "eps_diluted_6k": {
@@ -661,7 +670,9 @@
         "tag": "SEC 6-K [V]",
         "how": "reported 3M",
         "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015725000373/ex99-1.htm",
-        "label": "Shipping revenues (USD in thousands table)"
+        "filed": "2025-05-07",
+        "currency": "USD",
+        "fy_check": "ok (12M figure rescaled x1,000)"
       },
       "eps_diluted": 0.29,
       "eps_diluted_6k": {
@@ -685,7 +696,9 @@
         "tag": "SEC 6-K [V]",
         "how": "reported 3M",
         "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015725000623/ex99-1.htm",
-        "label": "Shipping revenues (USD in thousands table)"
+        "filed": "2025-08-07",
+        "currency": "USD",
+        "fy_check": "ok (12M figure rescaled x1,000)"
       },
       "eps_diluted": 0.27,
       "eps_diluted_6k": {
@@ -751,7 +764,9 @@
         "tag": "SEC 6-K [V]",
         "how": "reported 3M",
         "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000576/ex99-1.htm",
-        "label": "Shipping revenues (USD in thousands table)"
+        "filed": "2026-05-05",
+        "currency": "USD",
+        "fy_check": "ok (12M figure rescaled x1,000)"
       },
       "eps_diluted": 0.27,
       "eps_diluted_6k": {
@@ -775,7 +790,9 @@
         "tag": "SEC 6-K [V]",
         "how": "reported 3M",
         "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000847/ex99-1.htm",
-        "label": "Shipping revenues (USD in thousands table)"
+        "filed": "2026-08-05",
+        "currency": "USD",
+        "fy_check": "ok (12M figure rescaled x1,000)"
       },
       "eps_diluted": 0.35,
       "eps_diluted_6k": {
@@ -840,8 +857,9 @@
       "revenue_6k": {
         "tag": "SEC 6-K [V]",
         "how": "reported 3M",
-        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000114036126042813/ef20080524_ex99-1.htm",
-        "label": "Shipping revenues (USD in thousands table)"
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000847/ex99-1.htm",
+        "filed": "2026-08-05",
+        "currency": "USD"
       },
       "eps_diluted": 1.02,
       "eps_diluted_6k": {
@@ -862,10 +880,11 @@
       "fcf": 210370000.0,
       "revenue": 284819000.0,
       "revenue_6k": {
-        "tag": "SEC 6-K [V]",
+        "tag": "SEC 6-K [S]",
         "how": "reported 3M",
-        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000114036126042813/ef20080524_ex99-1.htm",
-        "label": "Shipping revenues (USD in thousands table)"
+        "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000847/ex99-1.htm",
+        "filed": "2026-08-05",
+        "currency": "USD"
       },
       "eps_diluted": 1.23,
       "eps_diluted_6k": {
@@ -895,62 +914,6 @@
   ],
   "corrections": [
     {
-      "qkey": "2019Q2",
-      "field": "revenue",
-      "old": 9718000.0,
-      "new": 106188000.0,
-      "on": "2026-12-10",
-      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
-    },
-    {
-      "qkey": "2020Q1",
-      "field": "revenue",
-      "old": 21162000.0,
-      "new": 211908000.0,
-      "on": "2026-12-10",
-      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
-    },
-    {
-      "qkey": "2020Q2",
-      "field": "revenue",
-      "old": 46640000.0,
-      "new": 245942000.0,
-      "on": "2026-12-10",
-      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
-    },
-    {
-      "qkey": "2021Q1",
-      "field": "revenue",
-      "old": 56812000.0,
-      "new": 86983000.0,
-      "on": "2026-12-10",
-      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
-    },
-    {
-      "qkey": "2021Q2",
-      "field": "revenue",
-      "old": 65940.0,
-      "new": 65940000.0,
-      "on": "2026-12-10",
-      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
-    },
-    {
-      "qkey": "2022Q1",
-      "field": "revenue",
-      "old": 76400.0,
-      "new": 76400000.0,
-      "on": "2026-12-10",
-      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
-    },
-    {
-      "qkey": "2022Q2",
-      "field": "revenue",
-      "old": 99913.0,
-      "new": 99233000.0,
-      "on": "2026-12-10",
-      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
-    },
-    {
       "qkey": "2022Q3",
       "field": "revenue",
       "old": 109938000.0,
@@ -963,22 +926,6 @@
       "field": "revenue",
       "old": 167895000.0,
       "new": 166522000.0,
-      "on": "2026-12-10",
-      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
-    },
-    {
-      "qkey": "2023Q1",
-      "field": "revenue",
-      "old": 132568.0,
-      "new": 131468000.0,
-      "on": "2026-12-10",
-      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
-    },
-    {
-      "qkey": "2023Q2",
-      "field": "revenue",
-      "old": 153047.0,
-      "new": 151993000.0,
       "on": "2026-12-10",
       "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
     },
@@ -999,22 +946,6 @@
       "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
     },
     {
-      "qkey": "2024Q1",
-      "field": "revenue",
-      "old": 147038.0,
-      "new": 145876000.0,
-      "on": "2026-12-10",
-      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
-    },
-    {
-      "qkey": "2024Q2",
-      "field": "revenue",
-      "old": 151236.0,
-      "new": 150066000.0,
-      "on": "2026-12-10",
-      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
-    },
-    {
       "qkey": "2024Q3",
       "field": "revenue",
       "old": 142107000.0,
@@ -1031,22 +962,6 @@
       "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
     },
     {
-      "qkey": "2025Q1",
-      "field": "revenue",
-      "old": 118574.0,
-      "new": 118165000.0,
-      "on": "2026-12-10",
-      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
-    },
-    {
-      "qkey": "2025Q2",
-      "field": "revenue",
-      "old": 128316.0,
-      "new": 127950000.0,
-      "on": "2026-12-10",
-      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
-    },
-    {
       "qkey": "2025Q3",
       "field": "revenue",
       "old": 107348000.0,
@@ -1059,22 +974,6 @@
       "field": "revenue",
       "old": 144163000.0,
       "new": 143931000.0,
-      "on": "2026-12-10",
-      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
-    },
-    {
-      "qkey": "2026Q1",
-      "field": "revenue",
-      "old": 186476.0,
-      "new": 186285000.0,
-      "on": "2026-12-10",
-      "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
-    },
-    {
-      "qkey": "2026Q2",
-      "field": "revenue",
-      "old": 285012.0,
-      "new": 284819000.0,
       "on": "2026-12-10",
       "reason": "re-read from the 'USD in thousands' reconciliation table of the 6-K release (Shipping revenues)"
     }

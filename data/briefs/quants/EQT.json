@@ -1,6 +1,6 @@
 {
   "symbol": "EQT",
-  "has_bars": false,
+  "has_bars": true,
   "daily_bar_brief_section": {
     "heading": "Daily-Bar Quant Diagnostics (Volatility, Regime Momentum & Overnight Split)",
     "sources": [
@@ -11,21 +11,24 @@
     "cards": [
       {
         "title": "EQT — Volatility Clustering",
-        "summary": "EQT: insufficient daily history (0 bars) for volatility clustering."
+        "summary": "Volatility clustering (EQT, as of 2026-12-29): regime `normal_vol` (20d ann. vol 35.66%, 78.3th pct; 63d ann. vol 33.34%, 75.0th pct; EWMA vol 35.79%). Autocorrelation check (EQT): raw lag-1 0.0153 vs. |r| lag-1 0.2738, lag-5 0.2571, lag-10 0.2223 (r^2 lag-1 0.2031, clustering spread 0.2585; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "EQT — Regime Momentum",
-        "summary": "EQT: insufficient daily history for regime-dependent momentum."
+        "summary": "Regime momentum (EQT, as of 2026-12-29): `negative_or_choppy` (63d -2.45%, 20d -8.29%, 126d -10.33%; 20d vol 35.66%, 78th pct). Rebound vs. trend context (EQT): last 5 sessions +2.87% (elevated vol rebound/whipsaw watch, history 11792d/141d target)."
       },
       {
         "title": "EQT — Overnight vs. Intraday Split",
-        "summary": "EQT: insufficient valid OHLC bars (0) for overnight/intraday split."
+        "status": "ok",
+        "metric_primary": "ON +1.94% / ID -12.03%",
+        "metric_secondary": "Tot -10.33%",
+        "summary": "EQT [Energy / Tabula] (126d to 2026-12-29): overnight +1.94% vs. intraday -12.03% (total -10.33%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "EQT: insufficient daily history (0 bars) for volatility clustering.",
-      "EQT: insufficient daily history for regime-dependent momentum.",
-      "EQT: insufficient valid OHLC bars (0) for overnight/intraday split."
+      "Volatility clustering (EQT, as of 2026-12-29): regime `normal_vol` (20d ann. vol 35.66%, 78.3th pct; 63d ann. vol 33.34%, 75.0th pct; EWMA vol 35.79%). Autocorrelation check (EQT): raw lag-1 0.0153 vs. |r| lag-1 0.2738, lag-5 0.2571, lag-10 0.2223 (r^2 lag-1 0.2031, clustering spread 0.2585; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (EQT, as of 2026-12-29): `negative_or_choppy` (63d -2.45%, 20d -8.29%, 126d -10.33%; 20d vol 35.66%, 78th pct). Rebound vs. trend context (EQT): last 5 sessions +2.87% (elevated vol rebound/whipsaw watch, history 11792d/141d target).",
+      "EQT [Energy / Tabula] (126d to 2026-12-29): overnight +1.94% vs. intraday -12.03% (total -10.33%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -34,13 +37,31 @@
       "section": "01_daily_bar_quants",
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "EQT",
-      "status": "insufficient_history",
-      "bars_count": 0,
-      "min_required_bars": 78,
+      "status": "ok",
+      "as_of": "2026-12-29",
+      "bars_count": 11792,
+      "window": 20,
+      "med_window": 63,
+      "ewma_lambda": 0.94,
+      "regime": "normal_vol",
+      "term_structure": "inverted_short_gt_med",
+      "annualized_vol_pct": 35.66,
+      "med_annualized_vol_pct": 33.34,
+      "ewma_annualized_vol_pct": 35.79,
+      "vol_percentile": 78.32,
+      "med_vol_percentile": 75.04,
+      "autocorr_raw_lag1": 0.0153,
+      "autocorr_abs_lag1": 0.2738,
+      "autocorr_abs_lag5": 0.2571,
+      "autocorr_abs_lag10": 0.2223,
+      "autocorr_sq_lag1": 0.2031,
+      "autocorr_sq_lag5": 0.2114,
+      "abs_minus_raw_lag1": 0.2585,
       "brief_bullets": [
-        "EQT: volatility clustering skipped (0/78 daily bars available)."
+        "Volatility clustering (EQT, as of 2026-12-29): regime `normal_vol` (20d ann. vol 35.66%, 78.3th pct; 63d ann. vol 33.34%, 75.0th pct; EWMA vol 35.79%).",
+        "Autocorrelation check (EQT): raw lag-1 0.0153 vs. |r| lag-1 0.2738, lag-5 0.2571, lag-10 0.2223 (r^2 lag-1 0.2031, clustering spread 0.2585; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "EQT: insufficient daily history (0 bars) for volatility clustering."
+      "brief_summary": "Volatility clustering (EQT, as of 2026-12-29): regime `normal_vol` (20d ann. vol 35.66%, 78.3th pct; 63d ann. vol 33.34%, 75.0th pct; EWMA vol 35.79%). Autocorrelation check (EQT): raw lag-1 0.0153 vs. |r| lag-1 0.2738, lag-5 0.2571, lag-10 0.2223 (r^2 lag-1 0.2031, clustering spread 0.2585; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -58,10 +79,14 @@
       "paper": "Gatev, Goetzmann & Rouwenhorst (2006), Pairs Trading",
       "symbol": "EQT",
       "subsector": "energy",
-      "status": "no_same_subsector_peer",
+      "pair_symbol": "CNX",
+      "normalized_distance": 0.0452,
+      "overlap_obs": 252,
+      "adf_t_stat": -2.28,
       "cointegrated": false,
       "half_life_days": null,
-      "brief_summary": "EQT (energy): no same-subsector peer with sufficient overlapping bars."
+      "status": "not_cointegrated",
+      "brief_summary": "EQT / CNX (energy): failed Engle-Granger cointegration (t=-2.28); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -78,12 +103,23 @@
       "section": "01_daily_bar_quants",
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "EQT",
-      "status": "insufficient_history",
-      "bars_count": 0,
+      "status": "ok",
+      "as_of": "2026-12-29",
+      "bars_count": 11792,
+      "mom_lookback_days": 63,
+      "vol_lookback_days": 20,
+      "momentum_pct": -2.45,
+      "momentum_20d_pct": -8.29,
+      "momentum_126d_pct": -10.33,
+      "recent_5d_pct": 2.87,
+      "ann_vol_pct": 35.66,
+      "vol_percentile": 78.3,
+      "regime": "negative_or_choppy",
       "brief_bullets": [
-        "EQT: regime momentum skipped (0 daily bars available)."
+        "Regime momentum (EQT, as of 2026-12-29): `negative_or_choppy` (63d -2.45%, 20d -8.29%, 126d -10.33%; 20d vol 35.66%, 78th pct).",
+        "Rebound vs. trend context (EQT): last 5 sessions +2.87% (elevated vol rebound/whipsaw watch, history 11792d/141d target)."
       ],
-      "brief_summary": "EQT: insufficient daily history for regime-dependent momentum."
+      "brief_summary": "Regime momentum (EQT, as of 2026-12-29): `negative_or_choppy` (63d -2.45%, 20d -8.29%, 126d -10.33%; 20d vol 35.66%, 78th pct). Rebound vs. trend context (EQT): last 5 sessions +2.87% (elevated vol rebound/whipsaw watch, history 11792d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -91,31 +127,105 @@
       "symbol": "EQT",
       "group": "Energy / Tabula",
       "comparable_to_stock_close_to_open": true,
-      "status": "insufficient_ohlc",
-      "bars_count": 0,
-      "brief_summary": "EQT: insufficient valid OHLC bars (0) for overnight/intraday split."
+      "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "status": "ok",
+      "as_of": "2026-12-29",
+      "sessions": 126,
+      "cum_overnight_pct": 1.94,
+      "cum_intraday_pct": -12.03,
+      "cum_close_to_close_pct": -10.33,
+      "overnight_ann_vol_pct": 14.67,
+      "intraday_ann_vol_pct": 28.96,
+      "dominant_session": "intraday_open_to_close",
+      "brief_summary": "EQT [Energy / Tabula] (126d to 2026-12-29): overnight +1.94% vs. intraday -12.03% (total -10.33%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_card": {
+        "title": "EQT — Overnight vs. Intraday Split",
+        "status": "ok",
+        "metric_primary": "ON +1.94% / ID -12.03%",
+        "metric_secondary": "Tot -10.33%",
+        "summary": "EQT [Energy / Tabula] (126d to 2026-12-29): overnight +1.94% vs. intraday -12.03% (total -10.33%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "EQT",
-      "status": "insufficient_history",
-      "bars_count": 0
+      "as_of": "2026-12-29",
+      "signal_lookback_days": 20,
+      "decay_curve": [
+        {
+          "horizon_days": 1,
+          "signals": 6371,
+          "mean_fwd_return_pct": 0.049,
+          "win_rate_pct": 47.2
+        },
+        {
+          "horizon_days": 5,
+          "signals": 6371,
+          "mean_fwd_return_pct": 0.12,
+          "win_rate_pct": 49.6
+        },
+        {
+          "horizon_days": 20,
+          "signals": 6369,
+          "mean_fwd_return_pct": 0.812,
+          "win_rate_pct": 52.0
+        },
+        {
+          "horizon_days": 60,
+          "signals": 6351,
+          "mean_fwd_return_pct": 3.409,
+          "win_rate_pct": 57.3
+        }
+      ],
+      "peak_horizon_days": 60,
+      "brief_summary": "EQT: peak forward edge at 60d (+3.41%, win rate 57.3%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "EQT",
-      "status": "insufficient_real_ohlc",
-      "real_ohlc_bars": 0,
-      "excluded_close_only_bars": 0,
-      "brief_summary": "EQT: insufficient real-OHLC bars (0; excluded 0 close-only rows)."
+      "status": "ok",
+      "as_of": "2026-12-29",
+      "real_ohlc_bars": 11746,
+      "excluded_close_only_bars": 46,
+      "observations": 11725,
+      "position_switches": 1160,
+      "gross_return_pct": 438.86,
+      "scenarios": [
+        {
+          "cost_bps": 0.0,
+          "net_return_pct": 438.86,
+          "drag_pct_pts": 0.0
+        },
+        {
+          "cost_bps": 10.0,
+          "net_return_pct": 68.93,
+          "drag_pct_pts": -369.92
+        },
+        {
+          "cost_bps": 25.0,
+          "net_return_pct": -70.41,
+          "drag_pct_pts": -509.27
+        },
+        {
+          "cost_bps": 50.0,
+          "net_return_pct": -98.39,
+          "drag_pct_pts": -537.24
+        },
+        {
+          "cost_bps": 100.0,
+          "net_return_pct": -100.0,
+          "drag_pct_pts": -538.85
+        }
+      ],
+      "brief_summary": "EQT (real OHLC n=11746, excl=46): gross +438.86%, 1160 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
       "paper": "Cross-Sectional Return Prediction & Time-Varying IC Literature",
       "universe_type": "energy_only",
-      "universe_size": 53,
+      "universe_size": 60,
       "energy_tickers": [
         "ALVOF",
         "AMPY",
@@ -128,13 +238,18 @@
         "CNX",
         "CPK",
         "CRC",
+        "DHT",
+        "DINO",
+        "EC",
         "EOG",
+        "EQT",
         "EROK",
         "ESOA",
         "FRO",
         "GEI:CA",
         "HMH",
         "HOS",
+        "HP",
         "INVX",
         "JRNGF",
         "KLXE",
@@ -146,6 +261,7 @@
         "NESR",
         "NUCL",
         "PARR",
+        "PBF",
         "PBT",
         "PCCYF",
         "PNRG",
@@ -155,6 +271,7 @@
         "RRC",
         "SGY:CA",
         "SOIL:CA",
+        "STNG",
         "TBN",
         "TGS",
         "TK",
@@ -171,160 +288,181 @@
         "XOM",
         "XPRO"
       ],
-      "months_evaluated": 23,
+      "months_evaluated": 24,
       "monthly_ics": [
         {
           "month": "2024-12",
           "date": "2024-12-31",
-          "n": 47,
-          "ic": 0.0496
+          "n": 54,
+          "ic": 0.0815
         },
         {
           "month": "2025-01",
           "date": "2025-01-31",
-          "n": 47,
-          "ic": 0.0875
+          "n": 54,
+          "ic": 0.0961
         },
         {
           "month": "2025-02",
           "date": "2025-02-28",
-          "n": 47,
-          "ic": -0.0281
+          "n": 54,
+          "ic": 0.0753
         },
         {
           "month": "2025-03",
           "date": "2025-03-31",
-          "n": 47,
-          "ic": 0.284
+          "n": 54,
+          "ic": 0.2321
         },
         {
           "month": "2025-04",
           "date": "2025-04-30",
-          "n": 47,
-          "ic": 0.0191
+          "n": 54,
+          "ic": 0.0796
         },
         {
           "month": "2025-05",
           "date": "2025-05-30",
-          "n": 47,
-          "ic": -0.0189
+          "n": 54,
+          "ic": 0.0297
         },
         {
           "month": "2025-06",
           "date": "2025-06-30",
-          "n": 47,
-          "ic": 0.0463
+          "n": 54,
+          "ic": 0.0291
         },
         {
           "month": "2025-07",
           "date": "2025-07-31",
-          "n": 47,
-          "ic": 0.0161
+          "n": 54,
+          "ic": 0.0288
         },
         {
           "month": "2025-08",
           "date": "2025-08-29",
-          "n": 47,
-          "ic": 0.059
+          "n": 54,
+          "ic": 0.1011
         },
         {
           "month": "2025-09",
           "date": "2025-09-30",
-          "n": 47,
-          "ic": -0.1397
+          "n": 54,
+          "ic": -0.0821
         },
         {
           "month": "2025-10",
           "date": "2025-10-31",
-          "n": 48,
-          "ic": -0.0644
+          "n": 55,
+          "ic": -0.0786
         },
         {
           "month": "2025-11",
           "date": "2025-11-28",
-          "n": 49,
-          "ic": -0.1596
+          "n": 56,
+          "ic": -0.0893
         },
         {
           "month": "2025-12",
           "date": "2025-12-31",
-          "n": 49,
-          "ic": 0.2404
+          "n": 56,
+          "ic": 0.2156
         },
         {
           "month": "2026-01",
           "date": "2026-01-30",
-          "n": 49,
-          "ic": 0.0374
+          "n": 56,
+          "ic": 0.048
         },
         {
           "month": "2026-02",
           "date": "2026-02-27",
-          "n": 49,
-          "ic": -0.1316
+          "n": 56,
+          "ic": -0.2273
         },
         {
           "month": "2026-03",
           "date": "2026-03-31",
-          "n": 50,
-          "ic": -0.2866
+          "n": 57,
+          "ic": -0.2995
         },
         {
           "month": "2026-04",
           "date": "2026-04-30",
-          "n": 50,
-          "ic": 0.0704
+          "n": 57,
+          "ic": 0.0482
         },
         {
           "month": "2026-05",
           "date": "2026-05-29",
-          "n": 51,
-          "ic": 0.0602
+          "n": 58,
+          "ic": 0.0676
         },
         {
           "month": "2026-06",
           "date": "2026-06-30",
-          "n": 52,
-          "ic": -0.1553
+          "n": 59,
+          "ic": -0.0474
         },
         {
           "month": "2026-07",
           "date": "2026-07-31",
-          "n": 53,
-          "ic": 0.1632
+          "n": 60,
+          "ic": 0.1378
         },
         {
           "month": "2026-08",
           "date": "2026-08-31",
-          "n": 53,
-          "ic": -0.0286
+          "n": 60,
+          "ic": -0.0598
         },
         {
           "month": "2026-09",
           "date": "2026-09-30",
-          "n": 53,
-          "ic": 0.1692
+          "n": 60,
+          "ic": 0.1507
         },
         {
           "month": "2026-10",
           "date": "2026-10-30",
-          "n": 36,
-          "ic": -0.0803
+          "n": 60,
+          "ic": 0.1191
+        },
+        {
+          "month": "2026-11",
+          "date": "2026-11-30",
+          "n": 6,
+          "ic": 0.4286
         }
       ],
-      "mean_ic": 0.0091,
-      "std_ic": 0.1347,
-      "icir": 0.068,
+      "mean_ic": 0.0452,
+      "std_ic": 0.1487,
+      "icir": 0.304,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=53, 23m): mean +0.0091, std 0.1347, ICIR +0.07."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "EQT",
-      "status": "insufficient_history",
-      "bars_count": 0,
-      "brief_summary": "EQT: insufficient daily bars (0) for volatility-scaled triple barriers."
+      "status": "ok",
+      "as_of": "2026-12-29",
+      "barrier_mode": "rolling_volatility",
+      "vol_window": 20,
+      "upper_vol_mult": 1.5,
+      "lower_vol_mult": 1.5,
+      "avg_upper_barrier_pct": 2.74,
+      "avg_lower_barrier_pct": 2.74,
+      "max_holding_days": 10,
+      "events_labeled": 11771,
+      "counts": {
+        "upper_hit": 5428,
+        "lower_hit": 5019,
+        "vertical_expiry": 1324
+      },
+      "upper_hit_pct": 46.1,
+      "lower_hit_pct": 42.6,
+      "brief_summary": "EQT (vol-scaled avg +2.74%/-2.74%, 10d): upper 46.1%, lower 42.6%, expiry 1324."
     }
   }
 }

@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "RGSI:CA — Volatility Clustering",
-        "summary": "Volatility clustering (RGSI:CA, as of 2026-12-04): regime `normal_vol` (20d ann. vol 26.72%, 41.7th pct; 63d ann. vol 27.18%, 36.0th pct; EWMA vol 26.57%). Autocorrelation check (RGSI:CA): raw lag-1 -0.0462 vs. |r| lag-1 0.0658, lag-5 -0.0835, lag-10 0.0402 (r^2 lag-1 0.0144, clustering spread 0.1120; vol term structure: normal_or_flat)."
+        "summary": "Volatility clustering (RGSI:CA, as of 2026-12-30): regime `low_vol_compression` (20d ann. vol 20.14%, 6.3th pct; 63d ann. vol 24.97%, 17.6th pct; EWMA vol 22.06%). Autocorrelation check (RGSI:CA): raw lag-1 -0.0546 vs. |r| lag-1 0.0708, lag-5 -0.0774, lag-10 0.0439 (r^2 lag-1 0.0186, clustering spread 0.1254; vol term structure: normal_or_flat)."
       },
       {
         "title": "RGSI:CA — Regime Momentum",
-        "summary": "Regime momentum (RGSI:CA, as of 2026-12-04): `negative_or_choppy` (63d -2.06%, 20d +5.62%, 126d -13.35%; 20d vol 26.72%, 42th pct). Rebound vs. trend context (RGSI:CA): last 5 sessions +1.65% (sub-75th pct vol window, history 291d/141d target)."
+        "summary": "Regime momentum (RGSI:CA, as of 2026-12-30): `constructive_trend` (63d +7.67%, 20d -3.99%, 126d -16.93%; 20d vol 20.14%, 6th pct). Rebound vs. trend context (RGSI:CA): last 5 sessions -1.10% (sub-75th pct vol window, history 307d/141d target)."
       },
       {
         "title": "RGSI:CA — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +16.96% / ID -25.92%",
-        "metric_secondary": "Tot -13.35%",
-        "summary": "RGSI:CA [Energy / Tabula] (126d to 2026-12-04): overnight +16.96% vs. intraday -25.92% (total -13.35%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +18.05% / ID -29.63%",
+        "metric_secondary": "Tot -16.93%",
+        "summary": "RGSI:CA [Energy / Tabula] (126d to 2026-12-30): overnight +18.05% vs. intraday -29.63% (total -16.93%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (RGSI:CA, as of 2026-12-04): regime `normal_vol` (20d ann. vol 26.72%, 41.7th pct; 63d ann. vol 27.18%, 36.0th pct; EWMA vol 26.57%). Autocorrelation check (RGSI:CA): raw lag-1 -0.0462 vs. |r| lag-1 0.0658, lag-5 -0.0835, lag-10 0.0402 (r^2 lag-1 0.0144, clustering spread 0.1120; vol term structure: normal_or_flat).",
-      "Regime momentum (RGSI:CA, as of 2026-12-04): `negative_or_choppy` (63d -2.06%, 20d +5.62%, 126d -13.35%; 20d vol 26.72%, 42th pct). Rebound vs. trend context (RGSI:CA): last 5 sessions +1.65% (sub-75th pct vol window, history 291d/141d target).",
-      "RGSI:CA [Energy / Tabula] (126d to 2026-12-04): overnight +16.96% vs. intraday -25.92% (total -13.35%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (RGSI:CA, as of 2026-12-30): regime `low_vol_compression` (20d ann. vol 20.14%, 6.3th pct; 63d ann. vol 24.97%, 17.6th pct; EWMA vol 22.06%). Autocorrelation check (RGSI:CA): raw lag-1 -0.0546 vs. |r| lag-1 0.0708, lag-5 -0.0774, lag-10 0.0439 (r^2 lag-1 0.0186, clustering spread 0.1254; vol term structure: normal_or_flat).",
+      "Regime momentum (RGSI:CA, as of 2026-12-30): `constructive_trend` (63d +7.67%, 20d -3.99%, 126d -16.93%; 20d vol 20.14%, 6th pct). Rebound vs. trend context (RGSI:CA): last 5 sessions -1.10% (sub-75th pct vol window, history 307d/141d target).",
+      "RGSI:CA [Energy / Tabula] (126d to 2026-12-30): overnight +18.05% vs. intraday -29.63% (total -16.93%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "RGSI:CA",
       "status": "ok",
-      "as_of": "2026-12-04",
-      "bars_count": 291,
+      "as_of": "2026-12-30",
+      "bars_count": 307,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
-      "regime": "normal_vol",
+      "regime": "low_vol_compression",
       "term_structure": "normal_or_flat",
-      "annualized_vol_pct": 26.72,
-      "med_annualized_vol_pct": 27.18,
-      "ewma_annualized_vol_pct": 26.57,
-      "vol_percentile": 41.7,
-      "med_vol_percentile": 35.96,
-      "autocorr_raw_lag1": -0.0462,
-      "autocorr_abs_lag1": 0.0658,
-      "autocorr_abs_lag5": -0.0835,
-      "autocorr_abs_lag10": 0.0402,
-      "autocorr_sq_lag1": 0.0144,
-      "autocorr_sq_lag5": -0.0689,
-      "abs_minus_raw_lag1": 0.112,
+      "annualized_vol_pct": 20.14,
+      "med_annualized_vol_pct": 24.97,
+      "ewma_annualized_vol_pct": 22.06,
+      "vol_percentile": 6.27,
+      "med_vol_percentile": 17.62,
+      "autocorr_raw_lag1": -0.0546,
+      "autocorr_abs_lag1": 0.0708,
+      "autocorr_abs_lag5": -0.0774,
+      "autocorr_abs_lag10": 0.0439,
+      "autocorr_sq_lag1": 0.0186,
+      "autocorr_sq_lag5": -0.0644,
+      "abs_minus_raw_lag1": 0.1254,
       "brief_bullets": [
-        "Volatility clustering (RGSI:CA, as of 2026-12-04): regime `normal_vol` (20d ann. vol 26.72%, 41.7th pct; 63d ann. vol 27.18%, 36.0th pct; EWMA vol 26.57%).",
-        "Autocorrelation check (RGSI:CA): raw lag-1 -0.0462 vs. |r| lag-1 0.0658, lag-5 -0.0835, lag-10 0.0402 (r^2 lag-1 0.0144, clustering spread 0.1120; vol term structure: normal_or_flat)."
+        "Volatility clustering (RGSI:CA, as of 2026-12-30): regime `low_vol_compression` (20d ann. vol 20.14%, 6.3th pct; 63d ann. vol 24.97%, 17.6th pct; EWMA vol 22.06%).",
+        "Autocorrelation check (RGSI:CA): raw lag-1 -0.0546 vs. |r| lag-1 0.0708, lag-5 -0.0774, lag-10 0.0439 (r^2 lag-1 0.0186, clustering spread 0.1254; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (RGSI:CA, as of 2026-12-04): regime `normal_vol` (20d ann. vol 26.72%, 41.7th pct; 63d ann. vol 27.18%, 36.0th pct; EWMA vol 26.57%). Autocorrelation check (RGSI:CA): raw lag-1 -0.0462 vs. |r| lag-1 0.0658, lag-5 -0.0835, lag-10 0.0402 (r^2 lag-1 0.0144, clustering spread 0.1120; vol term structure: normal_or_flat)."
+      "brief_summary": "Volatility clustering (RGSI:CA, as of 2026-12-30): regime `low_vol_compression` (20d ann. vol 20.14%, 6.3th pct; 63d ann. vol 24.97%, 17.6th pct; EWMA vol 22.06%). Autocorrelation check (RGSI:CA): raw lag-1 -0.0546 vs. |r| lag-1 0.0708, lag-5 -0.0774, lag-10 0.0439 (r^2 lag-1 0.0186, clustering spread 0.1254; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -79,14 +79,14 @@
       "paper": "Gatev, Goetzmann & Rouwenhorst (2006), Pairs Trading",
       "symbol": "RGSI:CA",
       "subsector": "energy",
-      "pair_symbol": "TGS",
-      "normalized_distance": 0.0863,
+      "pair_symbol": "CNX",
+      "normalized_distance": 0.0884,
       "overlap_obs": 252,
-      "adf_t_stat": -2.436,
+      "adf_t_stat": -1.689,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "RGSI:CA / TGS (energy): failed Engle-Granger cointegration (t=-2.44); half-life omitted."
+      "brief_summary": "RGSI:CA / CNX (energy): failed Engle-Granger cointegration (t=-1.69); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "RGSI:CA",
       "status": "ok",
-      "as_of": "2026-12-04",
-      "bars_count": 291,
+      "as_of": "2026-12-30",
+      "bars_count": 307,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -2.06,
-      "momentum_20d_pct": 5.62,
-      "momentum_126d_pct": -13.35,
-      "recent_5d_pct": 1.65,
-      "ann_vol_pct": 26.72,
-      "vol_percentile": 41.7,
-      "regime": "negative_or_choppy",
+      "momentum_pct": 7.67,
+      "momentum_20d_pct": -3.99,
+      "momentum_126d_pct": -16.93,
+      "recent_5d_pct": -1.1,
+      "ann_vol_pct": 20.14,
+      "vol_percentile": 6.3,
+      "regime": "constructive_trend",
       "brief_bullets": [
-        "Regime momentum (RGSI:CA, as of 2026-12-04): `negative_or_choppy` (63d -2.06%, 20d +5.62%, 126d -13.35%; 20d vol 26.72%, 42th pct).",
-        "Rebound vs. trend context (RGSI:CA): last 5 sessions +1.65% (sub-75th pct vol window, history 291d/141d target)."
+        "Regime momentum (RGSI:CA, as of 2026-12-30): `constructive_trend` (63d +7.67%, 20d -3.99%, 126d -16.93%; 20d vol 20.14%, 6th pct).",
+        "Rebound vs. trend context (RGSI:CA): last 5 sessions -1.10% (sub-75th pct vol window, history 307d/141d target)."
       ],
-      "brief_summary": "Regime momentum (RGSI:CA, as of 2026-12-04): `negative_or_choppy` (63d -2.06%, 20d +5.62%, 126d -13.35%; 20d vol 26.72%, 42th pct). Rebound vs. trend context (RGSI:CA): last 5 sessions +1.65% (sub-75th pct vol window, history 291d/141d target)."
+      "brief_summary": "Regime momentum (RGSI:CA, as of 2026-12-30): `constructive_trend` (63d +7.67%, 20d -3.99%, 126d -16.93%; 20d vol 20.14%, 6th pct). Rebound vs. trend context (RGSI:CA): last 5 sessions -1.10% (sub-75th pct vol window, history 307d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,47 +129,47 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": 16.96,
-      "cum_intraday_pct": -25.92,
-      "cum_close_to_close_pct": -13.35,
-      "overnight_ann_vol_pct": 12.43,
-      "intraday_ann_vol_pct": 25.46,
+      "cum_overnight_pct": 18.05,
+      "cum_intraday_pct": -29.63,
+      "cum_close_to_close_pct": -16.93,
+      "overnight_ann_vol_pct": 11.07,
+      "intraday_ann_vol_pct": 23.99,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "RGSI:CA [Energy / Tabula] (126d to 2026-12-04): overnight +16.96% vs. intraday -25.92% (total -13.35%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "RGSI:CA [Energy / Tabula] (126d to 2026-12-30): overnight +18.05% vs. intraday -29.63% (total -16.93%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "RGSI:CA — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +16.96% / ID -25.92%",
-        "metric_secondary": "Tot -13.35%",
-        "summary": "RGSI:CA [Energy / Tabula] (126d to 2026-12-04): overnight +16.96% vs. intraday -25.92% (total -13.35%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +18.05% / ID -29.63%",
+        "metric_secondary": "Tot -16.93%",
+        "summary": "RGSI:CA [Energy / Tabula] (126d to 2026-12-30): overnight +18.05% vs. intraday -29.63% (total -16.93%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "RGSI:CA",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 142,
-          "mean_fwd_return_pct": -0.189,
-          "win_rate_pct": 50.0
+          "signals": 149,
+          "mean_fwd_return_pct": -0.203,
+          "win_rate_pct": 48.3
         },
         {
           "horizon_days": 5,
-          "signals": 138,
-          "mean_fwd_return_pct": -0.552,
-          "win_rate_pct": 45.7
+          "signals": 149,
+          "mean_fwd_return_pct": -0.65,
+          "win_rate_pct": 43.6
         },
         {
           "horizon_days": 20,
-          "signals": 125,
-          "mean_fwd_return_pct": -0.754,
-          "win_rate_pct": 52.8
+          "signals": 139,
+          "mean_fwd_return_pct": -0.74,
+          "win_rate_pct": 50.4
         },
         {
           "horizon_days": 60,
@@ -179,53 +179,53 @@
         }
       ],
       "peak_horizon_days": 1,
-      "brief_summary": "RGSI:CA: peak forward edge at 1d (-0.19%, win rate 50.0%)."
+      "brief_summary": "RGSI:CA: peak forward edge at 1d (-0.20%, win rate 48.3%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "RGSI:CA",
       "status": "ok",
-      "as_of": "2026-12-04",
-      "real_ohlc_bars": 291,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 307,
       "excluded_close_only_bars": 0,
-      "observations": 270,
-      "position_switches": 41,
-      "gross_return_pct": -25.12,
+      "observations": 286,
+      "position_switches": 44,
+      "gross_return_pct": -27.63,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": -25.12,
+          "net_return_pct": -27.63,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": -28.13,
-          "drag_pct_pts": -3.01
+          "net_return_pct": -30.75,
+          "drag_pct_pts": -3.12
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": -32.42,
-          "drag_pct_pts": -7.3
+          "net_return_pct": -35.18,
+          "drag_pct_pts": -7.55
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -39.03,
-          "drag_pct_pts": -13.91
+          "net_return_pct": -41.96,
+          "drag_pct_pts": -14.32
         },
         {
           "cost_bps": 100.0,
-          "net_return_pct": -50.41,
-          "drag_pct_pts": -25.29
+          "net_return_pct": -53.5,
+          "drag_pct_pts": -25.86
         }
       ],
-      "brief_summary": "RGSI:CA (real OHLC n=291, excl=0): gross -25.12%, 41 switches."
+      "brief_summary": "RGSI:CA (real OHLC n=307, excl=0): gross -27.63%, 44 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
       "paper": "Cross-Sectional Return Prediction & Time-Varying IC Literature",
       "universe_type": "energy_only",
-      "universe_size": 53,
+      "universe_size": 60,
       "energy_tickers": [
         "ALVOF",
         "AMPY",
@@ -238,13 +238,18 @@
         "CNX",
         "CPK",
         "CRC",
+        "DHT",
+        "DINO",
+        "EC",
         "EOG",
+        "EQT",
         "EROK",
         "ESOA",
         "FRO",
         "GEI:CA",
         "HMH",
         "HOS",
+        "HP",
         "INVX",
         "JRNGF",
         "KLXE",
@@ -256,6 +261,7 @@
         "NESR",
         "NUCL",
         "PARR",
+        "PBF",
         "PBT",
         "PCCYF",
         "PNRG",
@@ -265,6 +271,7 @@
         "RRC",
         "SGY:CA",
         "SOIL:CA",
+        "STNG",
         "TBN",
         "TGS",
         "TK",
@@ -281,175 +288,181 @@
         "XOM",
         "XPRO"
       ],
-      "months_evaluated": 23,
+      "months_evaluated": 24,
       "monthly_ics": [
         {
           "month": "2024-12",
           "date": "2024-12-31",
-          "n": 47,
-          "ic": 0.0496
+          "n": 54,
+          "ic": 0.0815
         },
         {
           "month": "2025-01",
           "date": "2025-01-31",
-          "n": 47,
-          "ic": 0.0875
+          "n": 54,
+          "ic": 0.0961
         },
         {
           "month": "2025-02",
           "date": "2025-02-28",
-          "n": 47,
-          "ic": -0.0281
+          "n": 54,
+          "ic": 0.0753
         },
         {
           "month": "2025-03",
           "date": "2025-03-31",
-          "n": 47,
-          "ic": 0.284
+          "n": 54,
+          "ic": 0.2321
         },
         {
           "month": "2025-04",
           "date": "2025-04-30",
-          "n": 47,
-          "ic": 0.0191
+          "n": 54,
+          "ic": 0.0796
         },
         {
           "month": "2025-05",
           "date": "2025-05-30",
-          "n": 47,
-          "ic": -0.0189
+          "n": 54,
+          "ic": 0.0297
         },
         {
           "month": "2025-06",
           "date": "2025-06-30",
-          "n": 47,
-          "ic": 0.0463
+          "n": 54,
+          "ic": 0.0291
         },
         {
           "month": "2025-07",
           "date": "2025-07-31",
-          "n": 47,
-          "ic": 0.0161
+          "n": 54,
+          "ic": 0.0288
         },
         {
           "month": "2025-08",
           "date": "2025-08-29",
-          "n": 47,
-          "ic": 0.059
+          "n": 54,
+          "ic": 0.1011
         },
         {
           "month": "2025-09",
           "date": "2025-09-30",
-          "n": 47,
-          "ic": -0.1397
+          "n": 54,
+          "ic": -0.0821
         },
         {
           "month": "2025-10",
           "date": "2025-10-31",
-          "n": 48,
-          "ic": -0.0644
+          "n": 55,
+          "ic": -0.0786
         },
         {
           "month": "2025-11",
           "date": "2025-11-28",
-          "n": 49,
-          "ic": -0.1596
+          "n": 56,
+          "ic": -0.0893
         },
         {
           "month": "2025-12",
           "date": "2025-12-31",
-          "n": 49,
-          "ic": 0.2404
+          "n": 56,
+          "ic": 0.2156
         },
         {
           "month": "2026-01",
           "date": "2026-01-30",
-          "n": 49,
-          "ic": 0.0374
+          "n": 56,
+          "ic": 0.048
         },
         {
           "month": "2026-02",
           "date": "2026-02-27",
-          "n": 49,
-          "ic": -0.1316
+          "n": 56,
+          "ic": -0.2273
         },
         {
           "month": "2026-03",
           "date": "2026-03-31",
-          "n": 50,
-          "ic": -0.2866
+          "n": 57,
+          "ic": -0.2995
         },
         {
           "month": "2026-04",
           "date": "2026-04-30",
-          "n": 50,
-          "ic": 0.0704
+          "n": 57,
+          "ic": 0.0482
         },
         {
           "month": "2026-05",
           "date": "2026-05-29",
-          "n": 51,
-          "ic": 0.0602
+          "n": 58,
+          "ic": 0.0676
         },
         {
           "month": "2026-06",
           "date": "2026-06-30",
-          "n": 52,
-          "ic": -0.1553
+          "n": 59,
+          "ic": -0.0474
         },
         {
           "month": "2026-07",
           "date": "2026-07-31",
-          "n": 53,
-          "ic": 0.1632
+          "n": 60,
+          "ic": 0.1378
         },
         {
           "month": "2026-08",
           "date": "2026-08-31",
-          "n": 53,
-          "ic": -0.0286
+          "n": 60,
+          "ic": -0.0598
         },
         {
           "month": "2026-09",
           "date": "2026-09-30",
-          "n": 53,
-          "ic": 0.1692
+          "n": 60,
+          "ic": 0.1507
         },
         {
           "month": "2026-10",
           "date": "2026-10-30",
-          "n": 36,
-          "ic": -0.0803
+          "n": 60,
+          "ic": 0.1191
+        },
+        {
+          "month": "2026-11",
+          "date": "2026-11-30",
+          "n": 6,
+          "ic": 0.4286
         }
       ],
-      "mean_ic": 0.0091,
-      "std_ic": 0.1347,
-      "icir": 0.068,
+      "mean_ic": 0.0452,
+      "std_ic": 0.1487,
+      "icir": 0.304,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=53, 23m): mean +0.0091, std 0.1347, ICIR +0.07."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "RGSI:CA",
       "status": "ok",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
       "lower_vol_mult": 1.5,
-      "avg_upper_barrier_pct": 2.64,
-      "avg_lower_barrier_pct": 2.64,
+      "avg_upper_barrier_pct": 2.62,
+      "avg_lower_barrier_pct": 2.62,
       "max_holding_days": 10,
-      "events_labeled": 270,
+      "events_labeled": 286,
       "counts": {
-        "upper_hit": 108,
-        "lower_hit": 135,
-        "vertical_expiry": 27
+        "upper_hit": 111,
+        "lower_hit": 144,
+        "vertical_expiry": 31
       },
-      "upper_hit_pct": 40.0,
-      "lower_hit_pct": 50.0,
-      "brief_summary": "RGSI:CA (vol-scaled avg +2.64%/-2.64%, 10d): upper 40.0%, lower 50.0%, expiry 27."
+      "upper_hit_pct": 38.8,
+      "lower_hit_pct": 50.3,
+      "brief_summary": "RGSI:CA (vol-scaled avg +2.62%/-2.62%, 10d): upper 38.8%, lower 50.3%, expiry 31."
     }
   }
 }

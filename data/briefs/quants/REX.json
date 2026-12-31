@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "REX — Volatility Clustering",
-        "summary": "Volatility clustering (REX, as of 2026-12-04): regime `normal_vol` (20d ann. vol 34.63%, 36.8th pct; 63d ann. vol 30.08%, 14.9th pct; EWMA vol 33.15%). Autocorrelation check (REX): raw lag-1 -0.0311 vs. |r| lag-1 0.2149, lag-5 0.1270, lag-10 0.1008 (r^2 lag-1 0.0984, clustering spread 0.2459; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (REX, as of 2026-12-29): regime `low_vol_compression` (20d ann. vol 24.64%, 11.9th pct; 63d ann. vol 29.53%, 13.6th pct; EWMA vol 23.83%). Autocorrelation check (REX): raw lag-1 -0.0310 vs. |r| lag-1 0.2151, lag-5 0.1273, lag-10 0.1009 (r^2 lag-1 0.0985, clustering spread 0.2462; vol term structure: normal_or_flat)."
       },
       {
         "title": "REX — Regime Momentum",
-        "summary": "Regime momentum (REX, as of 2026-12-04): `negative_or_choppy` (63d -17.08%, 20d -12.25%, 126d -23.46%; 20d vol 34.63%, 37th pct). Rebound vs. trend context (REX): last 5 sessions +0.12% (sub-75th pct vol window, history 10680d/141d target)."
+        "summary": "Regime momentum (REX, as of 2026-12-29): `negative_or_choppy` (63d -20.54%, 20d -1.48%, 126d -25.05%; 20d vol 24.64%, 12th pct). Rebound vs. trend context (REX): last 5 sessions +0.50% (sub-75th pct vol window, history 10696d/141d target)."
       },
       {
         "title": "REX — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +19.24% / ID -35.81%",
-        "metric_secondary": "Tot -23.46%",
-        "summary": "REX [Energy / Tabula] (126d to 2026-12-04): overnight +19.24% vs. intraday -35.81% (total -23.46%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +27.42% / ID -41.18%",
+        "metric_secondary": "Tot -25.05%",
+        "summary": "REX [Energy / Tabula] (126d to 2026-12-29): overnight +27.42% vs. intraday -41.18% (total -25.05%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (REX, as of 2026-12-04): regime `normal_vol` (20d ann. vol 34.63%, 36.8th pct; 63d ann. vol 30.08%, 14.9th pct; EWMA vol 33.15%). Autocorrelation check (REX): raw lag-1 -0.0311 vs. |r| lag-1 0.2149, lag-5 0.1270, lag-10 0.1008 (r^2 lag-1 0.0984, clustering spread 0.2459; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (REX, as of 2026-12-04): `negative_or_choppy` (63d -17.08%, 20d -12.25%, 126d -23.46%; 20d vol 34.63%, 37th pct). Rebound vs. trend context (REX): last 5 sessions +0.12% (sub-75th pct vol window, history 10680d/141d target).",
-      "REX [Energy / Tabula] (126d to 2026-12-04): overnight +19.24% vs. intraday -35.81% (total -23.46%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (REX, as of 2026-12-29): regime `low_vol_compression` (20d ann. vol 24.64%, 11.9th pct; 63d ann. vol 29.53%, 13.6th pct; EWMA vol 23.83%). Autocorrelation check (REX): raw lag-1 -0.0310 vs. |r| lag-1 0.2151, lag-5 0.1273, lag-10 0.1009 (r^2 lag-1 0.0985, clustering spread 0.2462; vol term structure: normal_or_flat).",
+      "Regime momentum (REX, as of 2026-12-29): `negative_or_choppy` (63d -20.54%, 20d -1.48%, 126d -25.05%; 20d vol 24.64%, 12th pct). Rebound vs. trend context (REX): last 5 sessions +0.50% (sub-75th pct vol window, history 10696d/141d target).",
+      "REX [Energy / Tabula] (126d to 2026-12-29): overnight +27.42% vs. intraday -41.18% (total -25.05%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "REX",
       "status": "ok",
-      "as_of": "2026-12-04",
-      "bars_count": 10680,
+      "as_of": "2026-12-29",
+      "bars_count": 10696,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
-      "regime": "normal_vol",
-      "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 34.63,
-      "med_annualized_vol_pct": 30.08,
-      "ewma_annualized_vol_pct": 33.15,
-      "vol_percentile": 36.82,
-      "med_vol_percentile": 14.86,
-      "autocorr_raw_lag1": -0.0311,
-      "autocorr_abs_lag1": 0.2149,
-      "autocorr_abs_lag5": 0.127,
-      "autocorr_abs_lag10": 0.1008,
-      "autocorr_sq_lag1": 0.0984,
-      "autocorr_sq_lag5": 0.0491,
-      "abs_minus_raw_lag1": 0.2459,
+      "regime": "low_vol_compression",
+      "term_structure": "normal_or_flat",
+      "annualized_vol_pct": 24.64,
+      "med_annualized_vol_pct": 29.53,
+      "ewma_annualized_vol_pct": 23.83,
+      "vol_percentile": 11.93,
+      "med_vol_percentile": 13.64,
+      "autocorr_raw_lag1": -0.031,
+      "autocorr_abs_lag1": 0.2151,
+      "autocorr_abs_lag5": 0.1273,
+      "autocorr_abs_lag10": 0.1009,
+      "autocorr_sq_lag1": 0.0985,
+      "autocorr_sq_lag5": 0.0492,
+      "abs_minus_raw_lag1": 0.2462,
       "brief_bullets": [
-        "Volatility clustering (REX, as of 2026-12-04): regime `normal_vol` (20d ann. vol 34.63%, 36.8th pct; 63d ann. vol 30.08%, 14.9th pct; EWMA vol 33.15%).",
-        "Autocorrelation check (REX): raw lag-1 -0.0311 vs. |r| lag-1 0.2149, lag-5 0.1270, lag-10 0.1008 (r^2 lag-1 0.0984, clustering spread 0.2459; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (REX, as of 2026-12-29): regime `low_vol_compression` (20d ann. vol 24.64%, 11.9th pct; 63d ann. vol 29.53%, 13.6th pct; EWMA vol 23.83%).",
+        "Autocorrelation check (REX): raw lag-1 -0.0310 vs. |r| lag-1 0.2151, lag-5 0.1273, lag-10 0.1009 (r^2 lag-1 0.0985, clustering spread 0.2462; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (REX, as of 2026-12-04): regime `normal_vol` (20d ann. vol 34.63%, 36.8th pct; 63d ann. vol 30.08%, 14.9th pct; EWMA vol 33.15%). Autocorrelation check (REX): raw lag-1 -0.0311 vs. |r| lag-1 0.2149, lag-5 0.1270, lag-10 0.1008 (r^2 lag-1 0.0984, clustering spread 0.2459; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (REX, as of 2026-12-29): regime `low_vol_compression` (20d ann. vol 24.64%, 11.9th pct; 63d ann. vol 29.53%, 13.6th pct; EWMA vol 23.83%). Autocorrelation check (REX): raw lag-1 -0.0310 vs. |r| lag-1 0.2151, lag-5 0.1273, lag-10 0.1009 (r^2 lag-1 0.0985, clustering spread 0.2462; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -79,14 +79,14 @@
       "paper": "Gatev, Goetzmann & Rouwenhorst (2006), Pairs Trading",
       "symbol": "REX",
       "subsector": "energy",
-      "pair_symbol": "WHK",
-      "normalized_distance": 0.0892,
-      "overlap_obs": 125,
-      "adf_t_stat": -1.268,
+      "pair_symbol": "HMH",
+      "normalized_distance": 0.0988,
+      "overlap_obs": 188,
+      "adf_t_stat": -2.575,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "REX / WHK (energy): failed Engle-Granger cointegration (t=-1.27); half-life omitted."
+      "brief_summary": "REX / HMH (energy): failed Engle-Granger cointegration (t=-2.57); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "REX",
       "status": "ok",
-      "as_of": "2026-12-04",
-      "bars_count": 10680,
+      "as_of": "2026-12-29",
+      "bars_count": 10696,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -17.08,
-      "momentum_20d_pct": -12.25,
-      "momentum_126d_pct": -23.46,
-      "recent_5d_pct": 0.12,
-      "ann_vol_pct": 34.63,
-      "vol_percentile": 36.8,
+      "momentum_pct": -20.54,
+      "momentum_20d_pct": -1.48,
+      "momentum_126d_pct": -25.05,
+      "recent_5d_pct": 0.5,
+      "ann_vol_pct": 24.64,
+      "vol_percentile": 11.9,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (REX, as of 2026-12-04): `negative_or_choppy` (63d -17.08%, 20d -12.25%, 126d -23.46%; 20d vol 34.63%, 37th pct).",
-        "Rebound vs. trend context (REX): last 5 sessions +0.12% (sub-75th pct vol window, history 10680d/141d target)."
+        "Regime momentum (REX, as of 2026-12-29): `negative_or_choppy` (63d -20.54%, 20d -1.48%, 126d -25.05%; 20d vol 24.64%, 12th pct).",
+        "Rebound vs. trend context (REX): last 5 sessions +0.50% (sub-75th pct vol window, history 10696d/141d target)."
       ],
-      "brief_summary": "Regime momentum (REX, as of 2026-12-04): `negative_or_choppy` (63d -17.08%, 20d -12.25%, 126d -23.46%; 20d vol 34.63%, 37th pct). Rebound vs. trend context (REX): last 5 sessions +0.12% (sub-75th pct vol window, history 10680d/141d target)."
+      "brief_summary": "Regime momentum (REX, as of 2026-12-29): `negative_or_choppy` (63d -20.54%, 20d -1.48%, 126d -25.05%; 20d vol 24.64%, 12th pct). Rebound vs. trend context (REX): last 5 sessions +0.50% (sub-75th pct vol window, history 10696d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,34 +129,34 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-29",
       "sessions": 126,
-      "cum_overnight_pct": 19.24,
-      "cum_intraday_pct": -35.81,
-      "cum_close_to_close_pct": -23.46,
-      "overnight_ann_vol_pct": 14.21,
-      "intraday_ann_vol_pct": 31.35,
+      "cum_overnight_pct": 27.42,
+      "cum_intraday_pct": -41.18,
+      "cum_close_to_close_pct": -25.05,
+      "overnight_ann_vol_pct": 13.4,
+      "intraday_ann_vol_pct": 30.57,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "REX [Energy / Tabula] (126d to 2026-12-04): overnight +19.24% vs. intraday -35.81% (total -23.46%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "REX [Energy / Tabula] (126d to 2026-12-29): overnight +27.42% vs. intraday -41.18% (total -25.05%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "REX — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +19.24% / ID -35.81%",
-        "metric_secondary": "Tot -23.46%",
-        "summary": "REX [Energy / Tabula] (126d to 2026-12-04): overnight +19.24% vs. intraday -35.81% (total -23.46%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +27.42% / ID -41.18%",
+        "metric_secondary": "Tot -25.05%",
+        "summary": "REX [Energy / Tabula] (126d to 2026-12-29): overnight +27.42% vs. intraday -41.18% (total -25.05%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "REX",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-29",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 5574,
-          "mean_fwd_return_pct": 0.088,
+          "signals": 5575,
+          "mean_fwd_return_pct": 0.087,
           "win_rate_pct": 45.8
         },
         {
@@ -173,59 +173,59 @@
         },
         {
           "horizon_days": 60,
-          "signals": 5559,
-          "mean_fwd_return_pct": 4.327,
+          "signals": 5568,
+          "mean_fwd_return_pct": 4.284,
           "win_rate_pct": 52.4
         }
       ],
       "peak_horizon_days": 60,
-      "brief_summary": "REX: peak forward edge at 60d (+4.33%, win rate 52.4%)."
+      "brief_summary": "REX: peak forward edge at 60d (+4.28%, win rate 52.4%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "REX",
       "status": "ok",
-      "as_of": "2026-12-04",
-      "real_ohlc_bars": 10332,
+      "as_of": "2026-12-29",
+      "real_ohlc_bars": 10348,
       "excluded_close_only_bars": 348,
-      "observations": 10311,
-      "position_switches": 1102,
-      "gross_return_pct": 1808.29,
+      "observations": 10327,
+      "position_switches": 1104,
+      "gross_return_pct": 1804.34,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": 1808.29,
+          "net_return_pct": 1804.34,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": 533.44,
-          "drag_pct_pts": -1274.85
+          "net_return_pct": 530.86,
+          "drag_pct_pts": -1273.48
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": 20.89,
-          "drag_pct_pts": -1787.4
+          "net_return_pct": 20.04,
+          "drag_pct_pts": -1784.3
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -92.39,
-          "drag_pct_pts": -1900.68
+          "net_return_pct": -92.49,
+          "drag_pct_pts": -1896.83
         },
         {
           "cost_bps": 100.0,
           "net_return_pct": -99.97,
-          "drag_pct_pts": -1908.26
+          "drag_pct_pts": -1904.31
         }
       ],
-      "brief_summary": "REX (real OHLC n=10332, excl=348): gross +1808.29%, 1102 switches."
+      "brief_summary": "REX (real OHLC n=10348, excl=348): gross +1804.34%, 1104 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
       "paper": "Cross-Sectional Return Prediction & Time-Varying IC Literature",
       "universe_type": "energy_only",
-      "universe_size": 53,
+      "universe_size": 60,
       "energy_tickers": [
         "ALVOF",
         "AMPY",
@@ -238,13 +238,18 @@
         "CNX",
         "CPK",
         "CRC",
+        "DHT",
+        "DINO",
+        "EC",
         "EOG",
+        "EQT",
         "EROK",
         "ESOA",
         "FRO",
         "GEI:CA",
         "HMH",
         "HOS",
+        "HP",
         "INVX",
         "JRNGF",
         "KLXE",
@@ -256,6 +261,7 @@
         "NESR",
         "NUCL",
         "PARR",
+        "PBF",
         "PBT",
         "PCCYF",
         "PNRG",
@@ -265,6 +271,7 @@
         "RRC",
         "SGY:CA",
         "SOIL:CA",
+        "STNG",
         "TBN",
         "TGS",
         "TK",
@@ -281,159 +288,165 @@
         "XOM",
         "XPRO"
       ],
-      "months_evaluated": 23,
+      "months_evaluated": 24,
       "monthly_ics": [
         {
           "month": "2024-12",
           "date": "2024-12-31",
-          "n": 47,
-          "ic": 0.0496
+          "n": 54,
+          "ic": 0.0815
         },
         {
           "month": "2025-01",
           "date": "2025-01-31",
-          "n": 47,
-          "ic": 0.0875
+          "n": 54,
+          "ic": 0.0961
         },
         {
           "month": "2025-02",
           "date": "2025-02-28",
-          "n": 47,
-          "ic": -0.0281
+          "n": 54,
+          "ic": 0.0753
         },
         {
           "month": "2025-03",
           "date": "2025-03-31",
-          "n": 47,
-          "ic": 0.284
+          "n": 54,
+          "ic": 0.2321
         },
         {
           "month": "2025-04",
           "date": "2025-04-30",
-          "n": 47,
-          "ic": 0.0191
+          "n": 54,
+          "ic": 0.0796
         },
         {
           "month": "2025-05",
           "date": "2025-05-30",
-          "n": 47,
-          "ic": -0.0189
+          "n": 54,
+          "ic": 0.0297
         },
         {
           "month": "2025-06",
           "date": "2025-06-30",
-          "n": 47,
-          "ic": 0.0463
+          "n": 54,
+          "ic": 0.0291
         },
         {
           "month": "2025-07",
           "date": "2025-07-31",
-          "n": 47,
-          "ic": 0.0161
+          "n": 54,
+          "ic": 0.0288
         },
         {
           "month": "2025-08",
           "date": "2025-08-29",
-          "n": 47,
-          "ic": 0.059
+          "n": 54,
+          "ic": 0.1011
         },
         {
           "month": "2025-09",
           "date": "2025-09-30",
-          "n": 47,
-          "ic": -0.1397
+          "n": 54,
+          "ic": -0.0821
         },
         {
           "month": "2025-10",
           "date": "2025-10-31",
-          "n": 48,
-          "ic": -0.0644
+          "n": 55,
+          "ic": -0.0786
         },
         {
           "month": "2025-11",
           "date": "2025-11-28",
-          "n": 49,
-          "ic": -0.1596
+          "n": 56,
+          "ic": -0.0893
         },
         {
           "month": "2025-12",
           "date": "2025-12-31",
-          "n": 49,
-          "ic": 0.2404
+          "n": 56,
+          "ic": 0.2156
         },
         {
           "month": "2026-01",
           "date": "2026-01-30",
-          "n": 49,
-          "ic": 0.0374
+          "n": 56,
+          "ic": 0.048
         },
         {
           "month": "2026-02",
           "date": "2026-02-27",
-          "n": 49,
-          "ic": -0.1316
+          "n": 56,
+          "ic": -0.2273
         },
         {
           "month": "2026-03",
           "date": "2026-03-31",
-          "n": 50,
-          "ic": -0.2866
+          "n": 57,
+          "ic": -0.2995
         },
         {
           "month": "2026-04",
           "date": "2026-04-30",
-          "n": 50,
-          "ic": 0.0704
+          "n": 57,
+          "ic": 0.0482
         },
         {
           "month": "2026-05",
           "date": "2026-05-29",
-          "n": 51,
-          "ic": 0.0602
+          "n": 58,
+          "ic": 0.0676
         },
         {
           "month": "2026-06",
           "date": "2026-06-30",
-          "n": 52,
-          "ic": -0.1553
+          "n": 59,
+          "ic": -0.0474
         },
         {
           "month": "2026-07",
           "date": "2026-07-31",
-          "n": 53,
-          "ic": 0.1632
+          "n": 60,
+          "ic": 0.1378
         },
         {
           "month": "2026-08",
           "date": "2026-08-31",
-          "n": 53,
-          "ic": -0.0286
+          "n": 60,
+          "ic": -0.0598
         },
         {
           "month": "2026-09",
           "date": "2026-09-30",
-          "n": 53,
-          "ic": 0.1692
+          "n": 60,
+          "ic": 0.1507
         },
         {
           "month": "2026-10",
           "date": "2026-10-30",
-          "n": 36,
-          "ic": -0.0803
+          "n": 60,
+          "ic": 0.1191
+        },
+        {
+          "month": "2026-11",
+          "date": "2026-11-30",
+          "n": 6,
+          "ic": 0.4286
         }
       ],
-      "mean_ic": 0.0091,
-      "std_ic": 0.1347,
-      "icir": 0.068,
+      "mean_ic": 0.0452,
+      "std_ic": 0.1487,
+      "icir": 0.304,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=53, 23m): mean +0.0091, std 0.1347, ICIR +0.07."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "REX",
       "status": "ok",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-29",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -441,15 +454,15 @@
       "avg_upper_barrier_pct": 4.21,
       "avg_lower_barrier_pct": 4.21,
       "max_holding_days": 10,
-      "events_labeled": 10659,
+      "events_labeled": 10675,
       "counts": {
         "upper_hit": 4787,
-        "lower_hit": 4269,
-        "vertical_expiry": 1603
+        "lower_hit": 4271,
+        "vertical_expiry": 1617
       },
-      "upper_hit_pct": 44.9,
-      "lower_hit_pct": 40.1,
-      "brief_summary": "REX (vol-scaled avg +4.21%/-4.21%, 10d): upper 44.9%, lower 40.1%, expiry 1603."
+      "upper_hit_pct": 44.8,
+      "lower_hit_pct": 40.0,
+      "brief_summary": "REX (vol-scaled avg +4.21%/-4.21%, 10d): upper 44.8%, lower 40.0%, expiry 1617."
     }
   }
 }

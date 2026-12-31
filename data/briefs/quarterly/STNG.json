@@ -11,14 +11,14 @@
   "SEC EDGAR XBRL (0001483934)",
   "StockAnalysis (stocks/stng)"
  ],
- "collected_at": "2026-12-10T19:02:46Z",
+ "collected_at": "2026-12-31T19:30:43Z",
  "start_q": "2018Q1",
  "end_q": "2026Q3",
  "n_quarters": 35,
  "n_rev_quarters": 0,
  "n_ocf_quarters": 20,
  "n_fcf_quarters": 20,
- "coverage_note": "Post-2018 IPO / SEC reporting start (2021Q4\u20132026Q3, 20 quarters available from earliest SEC filing).",
+ "coverage_note": "GAP: history before 2021Q4 not yet collected (2021Q4\u20132026Q3, 20 quarters). Only a verified earliest_public_q + earliest_public_basis exempts quarters before 2018Q1-equivalent; see pipeline/check_history_2018.py.",
  "quarterly": [
   {
    "qkey": "2018Q1",
@@ -41,6 +41,15 @@
     "filed": "2019-05-02",
     "currency": "USD"
    },
+   "operating_cash_flow": 34849000.0,
+   "operating_cash_flow_6k": {
+    "tag": "SEC 6-K [V]",
+    "how": "reported 3M",
+    "url": "https://www.sec.gov/Archives/edgar/data/1483934/000148393419000024/q12019earnings-exhibit991.htm",
+    "filed": "2019-05-02",
+    "currency": "USD",
+    "fy_check": "ok"
+   },
    "capex": 25851000.0,
    "capex_6k": {
     "tag": "SEC 6-K [V]",
@@ -52,15 +61,6 @@
    },
    "net_income": -31794000.0,
    "net_income_6k": {
-    "tag": "SEC 6-K [V]",
-    "how": "reported 3M",
-    "url": "https://www.sec.gov/Archives/edgar/data/1483934/000148393419000024/q12019earnings-exhibit991.htm",
-    "filed": "2019-05-02",
-    "currency": "USD",
-    "fy_check": "ok"
-   },
-   "operating_cash_flow": 34849000.0,
-   "operating_cash_flow_6k": {
     "tag": "SEC 6-K [V]",
     "how": "reported 3M",
     "url": "https://www.sec.gov/Archives/edgar/data/1483934/000148393419000024/q12019earnings-exhibit991.htm",
@@ -100,8 +100,8 @@
     "filed": "2019-07-31",
     "currency": "USD"
    },
-   "capex": 206000.0,
-   "capex_6k": {
+   "operating_cash_flow": 17879000.0,
+   "operating_cash_flow_6k": {
     "tag": "SEC 6-K [V]",
     "how": "6M minus 3M",
     "url": "https://www.sec.gov/Archives/edgar/data/1483934/000148393419000031/q22019earnings-exhibit991.htm",
@@ -109,8 +109,8 @@
     "currency": "USD",
     "fy_check": "ok"
    },
-   "operating_cash_flow": 17879000.0,
-   "operating_cash_flow_6k": {
+   "capex": 206000.0,
+   "capex_6k": {
     "tag": "SEC 6-K [V]",
     "how": "6M minus 3M",
     "url": "https://www.sec.gov/Archives/edgar/data/1483934/000148393419000031/q22019earnings-exhibit991.htm",
@@ -150,8 +150,8 @@
     "filed": "2019-11-07",
     "currency": "USD"
    },
-   "capex": 0.0,
-   "capex_6k": {
+   "operating_cash_flow": -17722000.0,
+   "operating_cash_flow_6k": {
     "tag": "SEC 6-K [V]",
     "how": "9M minus 6M",
     "url": "https://www.sec.gov/Archives/edgar/data/1483934/000148393419000054/q32019earnings-exhibit991.htm",
@@ -159,8 +159,8 @@
     "currency": "USD",
     "fy_check": "ok"
    },
-   "operating_cash_flow": -17722000.0,
-   "operating_cash_flow_6k": {
+   "capex": 0.0,
+   "capex_6k": {
     "tag": "SEC 6-K [V]",
     "how": "9M minus 6M",
     "url": "https://www.sec.gov/Archives/edgar/data/1483934/000148393419000054/q32019earnings-exhibit991.htm",
@@ -200,8 +200,8 @@
     "currency": "USD",
     "fy_check": "ok"
    },
-   "capex": 0.0,
-   "capex_6k": {
+   "operating_cash_flow": 22784000.0,
+   "operating_cash_flow_6k": {
     "tag": "SEC 6-K [V]",
     "how": "12M minus 9M",
     "url": "https://www.sec.gov/Archives/edgar/data/1483934/000148393420000004/q42019earnings-exhibit991.htm",
@@ -209,8 +209,8 @@
     "currency": "USD",
     "fy_check": "ok"
    },
-   "operating_cash_flow": 22784000.0,
-   "operating_cash_flow_6k": {
+   "capex": 0.0,
+   "capex_6k": {
     "tag": "SEC 6-K [V]",
     "how": "12M minus 9M",
     "url": "https://www.sec.gov/Archives/edgar/data/1483934/000148393420000004/q42019earnings-exhibit991.htm",

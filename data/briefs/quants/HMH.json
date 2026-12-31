@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "HMH — Volatility Clustering",
-        "summary": "Volatility clustering (HMH, as of 2026-12-04): regime `high_vol_cluster` (20d ann. vol 73.56%, 86.8th pct; 63d ann. vol 79.26%, 100.0th pct; EWMA vol 83.13%). Autocorrelation check (HMH): raw lag-1 0.1990 vs. |r| lag-1 0.2336, lag-5 0.0278, lag-10 -0.0781 (r^2 lag-1 0.1648, clustering spread 0.0346; vol term structure: normal_or_flat)."
+        "summary": "Volatility clustering (HMH, as of 2026-12-29): regime `normal_vol` (20d ann. vol 61.42%, 78.0th pct; 63d ann. vol 81.60%, 94.4th pct; EWMA vol 67.39%). Autocorrelation check (HMH): raw lag-1 0.2047 vs. |r| lag-1 0.2314, lag-5 0.0323, lag-10 -0.0795 (r^2 lag-1 0.1625, clustering spread 0.0268; vol term structure: normal_or_flat)."
       },
       {
         "title": "HMH — Regime Momentum",
-        "summary": "Regime momentum (HMH, as of 2026-12-04): `high_vol_rebound_crash_risk` (63d -34.67%, 20d +6.61%, 126d -39.96%; 20d vol 73.56%, 87th pct). Rebound vs. trend context (HMH): last 5 sessions +7.97% (elevated vol rebound/whipsaw watch, history 172d/141d target)."
+        "summary": "Regime momentum (HMH, as of 2026-12-29): `high_vol_rebound_crash_risk` (63d -22.51%, 20d +15.33%, 126d -26.52%; 20d vol 61.42%, 78th pct). Rebound vs. trend context (HMH): last 5 sessions +5.68% (elevated vol rebound/whipsaw watch, history 188d/141d target)."
       },
       {
         "title": "HMH — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON -2.43% / ID -38.46%",
-        "metric_secondary": "Tot -39.96%",
-        "summary": "HMH [Energy / Tabula] (126d to 2026-12-04): overnight -2.43% vs. intraday -38.46% (total -39.96%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +1.54% / ID -27.63%",
+        "metric_secondary": "Tot -26.52%",
+        "summary": "HMH [Energy / Tabula] (126d to 2026-12-29): overnight +1.54% vs. intraday -27.63% (total -26.52%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (HMH, as of 2026-12-04): regime `high_vol_cluster` (20d ann. vol 73.56%, 86.8th pct; 63d ann. vol 79.26%, 100.0th pct; EWMA vol 83.13%). Autocorrelation check (HMH): raw lag-1 0.1990 vs. |r| lag-1 0.2336, lag-5 0.0278, lag-10 -0.0781 (r^2 lag-1 0.1648, clustering spread 0.0346; vol term structure: normal_or_flat).",
-      "Regime momentum (HMH, as of 2026-12-04): `high_vol_rebound_crash_risk` (63d -34.67%, 20d +6.61%, 126d -39.96%; 20d vol 73.56%, 87th pct). Rebound vs. trend context (HMH): last 5 sessions +7.97% (elevated vol rebound/whipsaw watch, history 172d/141d target).",
-      "HMH [Energy / Tabula] (126d to 2026-12-04): overnight -2.43% vs. intraday -38.46% (total -39.96%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (HMH, as of 2026-12-29): regime `normal_vol` (20d ann. vol 61.42%, 78.0th pct; 63d ann. vol 81.60%, 94.4th pct; EWMA vol 67.39%). Autocorrelation check (HMH): raw lag-1 0.2047 vs. |r| lag-1 0.2314, lag-5 0.0323, lag-10 -0.0795 (r^2 lag-1 0.1625, clustering spread 0.0268; vol term structure: normal_or_flat).",
+      "Regime momentum (HMH, as of 2026-12-29): `high_vol_rebound_crash_risk` (63d -22.51%, 20d +15.33%, 126d -26.52%; 20d vol 61.42%, 78th pct). Rebound vs. trend context (HMH): last 5 sessions +5.68% (elevated vol rebound/whipsaw watch, history 188d/141d target).",
+      "HMH [Energy / Tabula] (126d to 2026-12-29): overnight +1.54% vs. intraday -27.63% (total -26.52%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "HMH",
       "status": "ok",
-      "as_of": "2026-12-04",
-      "bars_count": 172,
+      "as_of": "2026-12-29",
+      "bars_count": 188,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
-      "regime": "high_vol_cluster",
+      "regime": "normal_vol",
       "term_structure": "normal_or_flat",
-      "annualized_vol_pct": 73.56,
-      "med_annualized_vol_pct": 79.26,
-      "ewma_annualized_vol_pct": 83.13,
-      "vol_percentile": 86.84,
-      "med_vol_percentile": 100.0,
-      "autocorr_raw_lag1": 0.199,
-      "autocorr_abs_lag1": 0.2336,
-      "autocorr_abs_lag5": 0.0278,
-      "autocorr_abs_lag10": -0.0781,
-      "autocorr_sq_lag1": 0.1648,
-      "autocorr_sq_lag5": 0.0246,
-      "abs_minus_raw_lag1": 0.0346,
+      "annualized_vol_pct": 61.42,
+      "med_annualized_vol_pct": 81.6,
+      "ewma_annualized_vol_pct": 67.39,
+      "vol_percentile": 77.98,
+      "med_vol_percentile": 94.4,
+      "autocorr_raw_lag1": 0.2047,
+      "autocorr_abs_lag1": 0.2314,
+      "autocorr_abs_lag5": 0.0323,
+      "autocorr_abs_lag10": -0.0795,
+      "autocorr_sq_lag1": 0.1625,
+      "autocorr_sq_lag5": 0.023,
+      "abs_minus_raw_lag1": 0.0268,
       "brief_bullets": [
-        "Volatility clustering (HMH, as of 2026-12-04): regime `high_vol_cluster` (20d ann. vol 73.56%, 86.8th pct; 63d ann. vol 79.26%, 100.0th pct; EWMA vol 83.13%).",
-        "Autocorrelation check (HMH): raw lag-1 0.1990 vs. |r| lag-1 0.2336, lag-5 0.0278, lag-10 -0.0781 (r^2 lag-1 0.1648, clustering spread 0.0346; vol term structure: normal_or_flat)."
+        "Volatility clustering (HMH, as of 2026-12-29): regime `normal_vol` (20d ann. vol 61.42%, 78.0th pct; 63d ann. vol 81.60%, 94.4th pct; EWMA vol 67.39%).",
+        "Autocorrelation check (HMH): raw lag-1 0.2047 vs. |r| lag-1 0.2314, lag-5 0.0323, lag-10 -0.0795 (r^2 lag-1 0.1625, clustering spread 0.0268; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (HMH, as of 2026-12-04): regime `high_vol_cluster` (20d ann. vol 73.56%, 86.8th pct; 63d ann. vol 79.26%, 100.0th pct; EWMA vol 83.13%). Autocorrelation check (HMH): raw lag-1 0.1990 vs. |r| lag-1 0.2336, lag-5 0.0278, lag-10 -0.0781 (r^2 lag-1 0.1648, clustering spread 0.0346; vol term structure: normal_or_flat)."
+      "brief_summary": "Volatility clustering (HMH, as of 2026-12-29): regime `normal_vol` (20d ann. vol 61.42%, 78.0th pct; 63d ann. vol 81.60%, 94.4th pct; EWMA vol 67.39%). Autocorrelation check (HMH): raw lag-1 0.2047 vs. |r| lag-1 0.2314, lag-5 0.0323, lag-10 -0.0795 (r^2 lag-1 0.1625, clustering spread 0.0268; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "HMH",
       "subsector": "energy",
       "pair_symbol": "HOS",
-      "normalized_distance": 0.0943,
-      "overlap_obs": 167,
-      "adf_t_stat": -2.535,
+      "normalized_distance": 0.0916,
+      "overlap_obs": 188,
+      "adf_t_stat": -2.835,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "HMH / HOS (energy): failed Engle-Granger cointegration (t=-2.53); half-life omitted."
+      "brief_summary": "HMH / HOS (energy): failed Engle-Granger cointegration (t=-2.83); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "HMH",
       "status": "ok",
-      "as_of": "2026-12-04",
-      "bars_count": 172,
+      "as_of": "2026-12-29",
+      "bars_count": 188,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -34.67,
-      "momentum_20d_pct": 6.61,
-      "momentum_126d_pct": -39.96,
-      "recent_5d_pct": 7.97,
-      "ann_vol_pct": 73.56,
-      "vol_percentile": 86.8,
+      "momentum_pct": -22.51,
+      "momentum_20d_pct": 15.33,
+      "momentum_126d_pct": -26.52,
+      "recent_5d_pct": 5.68,
+      "ann_vol_pct": 61.42,
+      "vol_percentile": 78.0,
       "regime": "high_vol_rebound_crash_risk",
       "brief_bullets": [
-        "Regime momentum (HMH, as of 2026-12-04): `high_vol_rebound_crash_risk` (63d -34.67%, 20d +6.61%, 126d -39.96%; 20d vol 73.56%, 87th pct).",
-        "Rebound vs. trend context (HMH): last 5 sessions +7.97% (elevated vol rebound/whipsaw watch, history 172d/141d target)."
+        "Regime momentum (HMH, as of 2026-12-29): `high_vol_rebound_crash_risk` (63d -22.51%, 20d +15.33%, 126d -26.52%; 20d vol 61.42%, 78th pct).",
+        "Rebound vs. trend context (HMH): last 5 sessions +5.68% (elevated vol rebound/whipsaw watch, history 188d/141d target)."
       ],
-      "brief_summary": "Regime momentum (HMH, as of 2026-12-04): `high_vol_rebound_crash_risk` (63d -34.67%, 20d +6.61%, 126d -39.96%; 20d vol 73.56%, 87th pct). Rebound vs. trend context (HMH): last 5 sessions +7.97% (elevated vol rebound/whipsaw watch, history 172d/141d target)."
+      "brief_summary": "Regime momentum (HMH, as of 2026-12-29): `high_vol_rebound_crash_risk` (63d -22.51%, 20d +15.33%, 126d -26.52%; 20d vol 61.42%, 78th pct). Rebound vs. trend context (HMH): last 5 sessions +5.68% (elevated vol rebound/whipsaw watch, history 188d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,41 +129,41 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-29",
       "sessions": 126,
-      "cum_overnight_pct": -2.43,
-      "cum_intraday_pct": -38.46,
-      "cum_close_to_close_pct": -39.96,
-      "overnight_ann_vol_pct": 24.64,
-      "intraday_ann_vol_pct": 55.5,
+      "cum_overnight_pct": 1.54,
+      "cum_intraday_pct": -27.63,
+      "cum_close_to_close_pct": -26.52,
+      "overnight_ann_vol_pct": 24.87,
+      "intraday_ann_vol_pct": 54.6,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "HMH [Energy / Tabula] (126d to 2026-12-04): overnight -2.43% vs. intraday -38.46% (total -39.96%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "HMH [Energy / Tabula] (126d to 2026-12-29): overnight +1.54% vs. intraday -27.63% (total -26.52%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "HMH — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON -2.43% / ID -38.46%",
-        "metric_secondary": "Tot -39.96%",
-        "summary": "HMH [Energy / Tabula] (126d to 2026-12-04): overnight -2.43% vs. intraday -38.46% (total -39.96%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +1.54% / ID -27.63%",
+        "metric_secondary": "Tot -26.52%",
+        "summary": "HMH [Energy / Tabula] (126d to 2026-12-29): overnight +1.54% vs. intraday -27.63% (total -26.52%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "HMH",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-29",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 54,
-          "mean_fwd_return_pct": -0.597,
-          "win_rate_pct": 42.6
+          "signals": 67,
+          "mean_fwd_return_pct": -0.409,
+          "win_rate_pct": 47.8
         },
         {
           "horizon_days": 5,
-          "signals": 54,
-          "mean_fwd_return_pct": -2.898,
-          "win_rate_pct": 38.9
+          "signals": 63,
+          "mean_fwd_return_pct": -2.559,
+          "win_rate_pct": 39.7
         },
         {
           "horizon_days": 20,
@@ -173,59 +173,59 @@
         },
         {
           "horizon_days": 60,
-          "signals": 48,
-          "mean_fwd_return_pct": -15.989,
+          "signals": 50,
+          "mean_fwd_return_pct": -16.757,
           "win_rate_pct": 0.0
         }
       ],
       "peak_horizon_days": 1,
-      "brief_summary": "HMH: peak forward edge at 1d (-0.60%, win rate 42.6%)."
+      "brief_summary": "HMH: peak forward edge at 1d (-0.41%, win rate 47.8%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "HMH",
       "status": "ok",
-      "as_of": "2026-12-04",
-      "real_ohlc_bars": 172,
+      "as_of": "2026-12-29",
+      "real_ohlc_bars": 188,
       "excluded_close_only_bars": 0,
-      "observations": 151,
-      "position_switches": 26,
-      "gross_return_pct": -29.82,
+      "observations": 167,
+      "position_switches": 29,
+      "gross_return_pct": -27.13,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": -29.82,
+          "net_return_pct": -27.13,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": -31.64,
-          "drag_pct_pts": -1.82
+          "net_return_pct": -29.23,
+          "drag_pct_pts": -2.1
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": -34.28,
-          "drag_pct_pts": -4.46
+          "net_return_pct": -32.27,
+          "drag_pct_pts": -5.14
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -38.47,
-          "drag_pct_pts": -8.65
+          "net_return_pct": -37.07,
+          "drag_pct_pts": -9.93
         },
         {
           "cost_bps": 100.0,
-          "net_return_pct": -46.1,
-          "drag_pct_pts": -16.28
+          "net_return_pct": -45.69,
+          "drag_pct_pts": -18.55
         }
       ],
-      "brief_summary": "HMH (real OHLC n=172, excl=0): gross -29.82%, 26 switches."
+      "brief_summary": "HMH (real OHLC n=188, excl=0): gross -27.13%, 29 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
       "paper": "Cross-Sectional Return Prediction & Time-Varying IC Literature",
       "universe_type": "energy_only",
-      "universe_size": 53,
+      "universe_size": 60,
       "energy_tickers": [
         "ALVOF",
         "AMPY",
@@ -238,13 +238,18 @@
         "CNX",
         "CPK",
         "CRC",
+        "DHT",
+        "DINO",
+        "EC",
         "EOG",
+        "EQT",
         "EROK",
         "ESOA",
         "FRO",
         "GEI:CA",
         "HMH",
         "HOS",
+        "HP",
         "INVX",
         "JRNGF",
         "KLXE",
@@ -256,6 +261,7 @@
         "NESR",
         "NUCL",
         "PARR",
+        "PBF",
         "PBT",
         "PCCYF",
         "PNRG",
@@ -265,6 +271,7 @@
         "RRC",
         "SGY:CA",
         "SOIL:CA",
+        "STNG",
         "TBN",
         "TGS",
         "TK",
@@ -281,175 +288,181 @@
         "XOM",
         "XPRO"
       ],
-      "months_evaluated": 23,
+      "months_evaluated": 24,
       "monthly_ics": [
         {
           "month": "2024-12",
           "date": "2024-12-31",
-          "n": 47,
-          "ic": 0.0496
+          "n": 54,
+          "ic": 0.0815
         },
         {
           "month": "2025-01",
           "date": "2025-01-31",
-          "n": 47,
-          "ic": 0.0875
+          "n": 54,
+          "ic": 0.0961
         },
         {
           "month": "2025-02",
           "date": "2025-02-28",
-          "n": 47,
-          "ic": -0.0281
+          "n": 54,
+          "ic": 0.0753
         },
         {
           "month": "2025-03",
           "date": "2025-03-31",
-          "n": 47,
-          "ic": 0.284
+          "n": 54,
+          "ic": 0.2321
         },
         {
           "month": "2025-04",
           "date": "2025-04-30",
-          "n": 47,
-          "ic": 0.0191
+          "n": 54,
+          "ic": 0.0796
         },
         {
           "month": "2025-05",
           "date": "2025-05-30",
-          "n": 47,
-          "ic": -0.0189
+          "n": 54,
+          "ic": 0.0297
         },
         {
           "month": "2025-06",
           "date": "2025-06-30",
-          "n": 47,
-          "ic": 0.0463
+          "n": 54,
+          "ic": 0.0291
         },
         {
           "month": "2025-07",
           "date": "2025-07-31",
-          "n": 47,
-          "ic": 0.0161
+          "n": 54,
+          "ic": 0.0288
         },
         {
           "month": "2025-08",
           "date": "2025-08-29",
-          "n": 47,
-          "ic": 0.059
+          "n": 54,
+          "ic": 0.1011
         },
         {
           "month": "2025-09",
           "date": "2025-09-30",
-          "n": 47,
-          "ic": -0.1397
+          "n": 54,
+          "ic": -0.0821
         },
         {
           "month": "2025-10",
           "date": "2025-10-31",
-          "n": 48,
-          "ic": -0.0644
+          "n": 55,
+          "ic": -0.0786
         },
         {
           "month": "2025-11",
           "date": "2025-11-28",
-          "n": 49,
-          "ic": -0.1596
+          "n": 56,
+          "ic": -0.0893
         },
         {
           "month": "2025-12",
           "date": "2025-12-31",
-          "n": 49,
-          "ic": 0.2404
+          "n": 56,
+          "ic": 0.2156
         },
         {
           "month": "2026-01",
           "date": "2026-01-30",
-          "n": 49,
-          "ic": 0.0374
+          "n": 56,
+          "ic": 0.048
         },
         {
           "month": "2026-02",
           "date": "2026-02-27",
-          "n": 49,
-          "ic": -0.1316
+          "n": 56,
+          "ic": -0.2273
         },
         {
           "month": "2026-03",
           "date": "2026-03-31",
-          "n": 50,
-          "ic": -0.2866
+          "n": 57,
+          "ic": -0.2995
         },
         {
           "month": "2026-04",
           "date": "2026-04-30",
-          "n": 50,
-          "ic": 0.0704
+          "n": 57,
+          "ic": 0.0482
         },
         {
           "month": "2026-05",
           "date": "2026-05-29",
-          "n": 51,
-          "ic": 0.0602
+          "n": 58,
+          "ic": 0.0676
         },
         {
           "month": "2026-06",
           "date": "2026-06-30",
-          "n": 52,
-          "ic": -0.1553
+          "n": 59,
+          "ic": -0.0474
         },
         {
           "month": "2026-07",
           "date": "2026-07-31",
-          "n": 53,
-          "ic": 0.1632
+          "n": 60,
+          "ic": 0.1378
         },
         {
           "month": "2026-08",
           "date": "2026-08-31",
-          "n": 53,
-          "ic": -0.0286
+          "n": 60,
+          "ic": -0.0598
         },
         {
           "month": "2026-09",
           "date": "2026-09-30",
-          "n": 53,
-          "ic": 0.1692
+          "n": 60,
+          "ic": 0.1507
         },
         {
           "month": "2026-10",
           "date": "2026-10-30",
-          "n": 36,
-          "ic": -0.0803
+          "n": 60,
+          "ic": 0.1191
+        },
+        {
+          "month": "2026-11",
+          "date": "2026-11-30",
+          "n": 6,
+          "ic": 0.4286
         }
       ],
-      "mean_ic": 0.0091,
-      "std_ic": 0.1347,
-      "icir": 0.068,
+      "mean_ic": 0.0452,
+      "std_ic": 0.1487,
+      "icir": 0.304,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=53, 23m): mean +0.0091, std 0.1347, ICIR +0.07."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "HMH",
       "status": "ok",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-29",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
       "lower_vol_mult": 1.5,
-      "avg_upper_barrier_pct": 5.66,
-      "avg_lower_barrier_pct": 5.66,
+      "avg_upper_barrier_pct": 5.71,
+      "avg_lower_barrier_pct": 5.71,
       "max_holding_days": 10,
-      "events_labeled": 151,
+      "events_labeled": 167,
       "counts": {
-        "upper_hit": 72,
-        "lower_hit": 60,
-        "vertical_expiry": 19
+        "upper_hit": 79,
+        "lower_hit": 66,
+        "vertical_expiry": 22
       },
-      "upper_hit_pct": 47.7,
-      "lower_hit_pct": 39.7,
-      "brief_summary": "HMH (vol-scaled avg +5.66%/-5.66%, 10d): upper 47.7%, lower 39.7%, expiry 19."
+      "upper_hit_pct": 47.3,
+      "lower_hit_pct": 39.5,
+      "brief_summary": "HMH (vol-scaled avg +5.71%/-5.71%, 10d): upper 47.3%, lower 39.5%, expiry 22."
     }
   }
 }

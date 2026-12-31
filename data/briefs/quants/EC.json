@@ -1,6 +1,6 @@
 {
   "symbol": "EC",
-  "has_bars": false,
+  "has_bars": true,
   "daily_bar_brief_section": {
     "heading": "Daily-Bar Quant Diagnostics (Volatility, Regime Momentum & Overnight Split)",
     "sources": [
@@ -11,21 +11,24 @@
     "cards": [
       {
         "title": "EC — Volatility Clustering",
-        "summary": "EC: insufficient daily history (0 bars) for volatility clustering."
+        "summary": "Volatility clustering (EC, as of 2026-12-29): regime `normal_vol` (20d ann. vol 34.95%, 54.9th pct; 63d ann. vol 36.62%, 60.1th pct; EWMA vol 34.90%). Autocorrelation check (EC): raw lag-1 -0.0433 vs. |r| lag-1 0.2624, lag-5 0.2067, lag-10 0.1423 (r^2 lag-1 0.1974, clustering spread 0.3057; vol term structure: normal_or_flat)."
       },
       {
         "title": "EC — Regime Momentum",
-        "summary": "EC: insufficient daily history for regime-dependent momentum."
+        "summary": "Regime momentum (EC, as of 2026-12-29): `negative_or_choppy` (63d -25.79%, 20d -9.65%, 126d -13.90%; 20d vol 34.95%, 55th pct). Rebound vs. trend context (EC): last 5 sessions +1.91% (sub-75th pct vol window, history 4598d/141d target)."
       },
       {
         "title": "EC — Overnight vs. Intraday Split",
-        "summary": "EC: insufficient valid OHLC bars (0) for overnight/intraday split."
+        "status": "ok",
+        "metric_primary": "ON +10.78% / ID -22.29%",
+        "metric_secondary": "Tot -13.90%",
+        "summary": "EC [Energy / Tabula] (126d to 2026-12-29): overnight +10.78% vs. intraday -22.29% (total -13.90%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "EC: insufficient daily history (0 bars) for volatility clustering.",
-      "EC: insufficient daily history for regime-dependent momentum.",
-      "EC: insufficient valid OHLC bars (0) for overnight/intraday split."
+      "Volatility clustering (EC, as of 2026-12-29): regime `normal_vol` (20d ann. vol 34.95%, 54.9th pct; 63d ann. vol 36.62%, 60.1th pct; EWMA vol 34.90%). Autocorrelation check (EC): raw lag-1 -0.0433 vs. |r| lag-1 0.2624, lag-5 0.2067, lag-10 0.1423 (r^2 lag-1 0.1974, clustering spread 0.3057; vol term structure: normal_or_flat).",
+      "Regime momentum (EC, as of 2026-12-29): `negative_or_choppy` (63d -25.79%, 20d -9.65%, 126d -13.90%; 20d vol 34.95%, 55th pct). Rebound vs. trend context (EC): last 5 sessions +1.91% (sub-75th pct vol window, history 4598d/141d target).",
+      "EC [Energy / Tabula] (126d to 2026-12-29): overnight +10.78% vs. intraday -22.29% (total -13.90%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -34,13 +37,31 @@
       "section": "01_daily_bar_quants",
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "EC",
-      "status": "insufficient_history",
-      "bars_count": 0,
-      "min_required_bars": 78,
+      "status": "ok",
+      "as_of": "2026-12-29",
+      "bars_count": 4598,
+      "window": 20,
+      "med_window": 63,
+      "ewma_lambda": 0.94,
+      "regime": "normal_vol",
+      "term_structure": "normal_or_flat",
+      "annualized_vol_pct": 34.95,
+      "med_annualized_vol_pct": 36.62,
+      "ewma_annualized_vol_pct": 34.9,
+      "vol_percentile": 54.94,
+      "med_vol_percentile": 60.09,
+      "autocorr_raw_lag1": -0.0433,
+      "autocorr_abs_lag1": 0.2624,
+      "autocorr_abs_lag5": 0.2067,
+      "autocorr_abs_lag10": 0.1423,
+      "autocorr_sq_lag1": 0.1974,
+      "autocorr_sq_lag5": 0.3196,
+      "abs_minus_raw_lag1": 0.3057,
       "brief_bullets": [
-        "EC: volatility clustering skipped (0/78 daily bars available)."
+        "Volatility clustering (EC, as of 2026-12-29): regime `normal_vol` (20d ann. vol 34.95%, 54.9th pct; 63d ann. vol 36.62%, 60.1th pct; EWMA vol 34.90%).",
+        "Autocorrelation check (EC): raw lag-1 -0.0433 vs. |r| lag-1 0.2624, lag-5 0.2067, lag-10 0.1423 (r^2 lag-1 0.1974, clustering spread 0.3057; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "EC: insufficient daily history (0 bars) for volatility clustering."
+      "brief_summary": "Volatility clustering (EC, as of 2026-12-29): regime `normal_vol` (20d ann. vol 34.95%, 54.9th pct; 63d ann. vol 36.62%, 60.1th pct; EWMA vol 34.90%). Autocorrelation check (EC): raw lag-1 -0.0433 vs. |r| lag-1 0.2624, lag-5 0.2067, lag-10 0.1423 (r^2 lag-1 0.1974, clustering spread 0.3057; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -58,10 +79,14 @@
       "paper": "Gatev, Goetzmann & Rouwenhorst (2006), Pairs Trading",
       "symbol": "EC",
       "subsector": "energy",
-      "status": "no_same_subsector_peer",
+      "pair_symbol": "WHK",
+      "normalized_distance": 0.1021,
+      "overlap_obs": 141,
+      "adf_t_stat": -0.574,
       "cointegrated": false,
       "half_life_days": null,
-      "brief_summary": "EC (energy): no same-subsector peer with sufficient overlapping bars."
+      "status": "not_cointegrated",
+      "brief_summary": "EC / WHK (energy): failed Engle-Granger cointegration (t=-0.57); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -78,12 +103,23 @@
       "section": "01_daily_bar_quants",
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "EC",
-      "status": "insufficient_history",
-      "bars_count": 0,
+      "status": "ok",
+      "as_of": "2026-12-29",
+      "bars_count": 4598,
+      "mom_lookback_days": 63,
+      "vol_lookback_days": 20,
+      "momentum_pct": -25.79,
+      "momentum_20d_pct": -9.65,
+      "momentum_126d_pct": -13.9,
+      "recent_5d_pct": 1.91,
+      "ann_vol_pct": 34.95,
+      "vol_percentile": 54.9,
+      "regime": "negative_or_choppy",
       "brief_bullets": [
-        "EC: regime momentum skipped (0 daily bars available)."
+        "Regime momentum (EC, as of 2026-12-29): `negative_or_choppy` (63d -25.79%, 20d -9.65%, 126d -13.90%; 20d vol 34.95%, 55th pct).",
+        "Rebound vs. trend context (EC): last 5 sessions +1.91% (sub-75th pct vol window, history 4598d/141d target)."
       ],
-      "brief_summary": "EC: insufficient daily history for regime-dependent momentum."
+      "brief_summary": "Regime momentum (EC, as of 2026-12-29): `negative_or_choppy` (63d -25.79%, 20d -9.65%, 126d -13.90%; 20d vol 34.95%, 55th pct). Rebound vs. trend context (EC): last 5 sessions +1.91% (sub-75th pct vol window, history 4598d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -91,31 +127,105 @@
       "symbol": "EC",
       "group": "Energy / Tabula",
       "comparable_to_stock_close_to_open": true,
-      "status": "insufficient_ohlc",
-      "bars_count": 0,
-      "brief_summary": "EC: insufficient valid OHLC bars (0) for overnight/intraday split."
+      "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "status": "ok",
+      "as_of": "2026-12-29",
+      "sessions": 126,
+      "cum_overnight_pct": 10.78,
+      "cum_intraday_pct": -22.29,
+      "cum_close_to_close_pct": -13.9,
+      "overnight_ann_vol_pct": 18.96,
+      "intraday_ann_vol_pct": 31.26,
+      "dominant_session": "intraday_open_to_close",
+      "brief_summary": "EC [Energy / Tabula] (126d to 2026-12-29): overnight +10.78% vs. intraday -22.29% (total -13.90%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_card": {
+        "title": "EC — Overnight vs. Intraday Split",
+        "status": "ok",
+        "metric_primary": "ON +10.78% / ID -22.29%",
+        "metric_secondary": "Tot -13.90%",
+        "summary": "EC [Energy / Tabula] (126d to 2026-12-29): overnight +10.78% vs. intraday -22.29% (total -13.90%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "EC",
-      "status": "insufficient_history",
-      "bars_count": 0
+      "as_of": "2026-12-29",
+      "signal_lookback_days": 20,
+      "decay_curve": [
+        {
+          "horizon_days": 1,
+          "signals": 2366,
+          "mean_fwd_return_pct": 0.059,
+          "win_rate_pct": 51.0
+        },
+        {
+          "horizon_days": 5,
+          "signals": 2366,
+          "mean_fwd_return_pct": 0.278,
+          "win_rate_pct": 52.6
+        },
+        {
+          "horizon_days": 20,
+          "signals": 2366,
+          "mean_fwd_return_pct": 0.824,
+          "win_rate_pct": 51.9
+        },
+        {
+          "horizon_days": 60,
+          "signals": 2353,
+          "mean_fwd_return_pct": 2.189,
+          "win_rate_pct": 49.9
+        }
+      ],
+      "peak_horizon_days": 60,
+      "brief_summary": "EC: peak forward edge at 60d (+2.19%, win rate 49.9%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "EC",
-      "status": "insufficient_real_ohlc",
-      "real_ohlc_bars": 0,
+      "status": "ok",
+      "as_of": "2026-12-29",
+      "real_ohlc_bars": 4598,
       "excluded_close_only_bars": 0,
-      "brief_summary": "EC: insufficient real-OHLC bars (0; excluded 0 close-only rows)."
+      "observations": 4577,
+      "position_switches": 424,
+      "gross_return_pct": 110.0,
+      "scenarios": [
+        {
+          "cost_bps": 0.0,
+          "net_return_pct": 110.0,
+          "drag_pct_pts": 0.0
+        },
+        {
+          "cost_bps": 10.0,
+          "net_return_pct": 37.42,
+          "drag_pct_pts": -72.58
+        },
+        {
+          "cost_bps": 25.0,
+          "net_return_pct": -27.32,
+          "drag_pct_pts": -137.32
+        },
+        {
+          "cost_bps": 50.0,
+          "net_return_pct": -74.91,
+          "drag_pct_pts": -184.91
+        },
+        {
+          "cost_bps": 100.0,
+          "net_return_pct": -97.03,
+          "drag_pct_pts": -207.03
+        }
+      ],
+      "brief_summary": "EC (real OHLC n=4598, excl=0): gross +110.00%, 424 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
       "paper": "Cross-Sectional Return Prediction & Time-Varying IC Literature",
       "universe_type": "energy_only",
-      "universe_size": 53,
+      "universe_size": 60,
       "energy_tickers": [
         "ALVOF",
         "AMPY",
@@ -128,13 +238,18 @@
         "CNX",
         "CPK",
         "CRC",
+        "DHT",
+        "DINO",
+        "EC",
         "EOG",
+        "EQT",
         "EROK",
         "ESOA",
         "FRO",
         "GEI:CA",
         "HMH",
         "HOS",
+        "HP",
         "INVX",
         "JRNGF",
         "KLXE",
@@ -146,6 +261,7 @@
         "NESR",
         "NUCL",
         "PARR",
+        "PBF",
         "PBT",
         "PCCYF",
         "PNRG",
@@ -155,6 +271,7 @@
         "RRC",
         "SGY:CA",
         "SOIL:CA",
+        "STNG",
         "TBN",
         "TGS",
         "TK",
@@ -171,160 +288,181 @@
         "XOM",
         "XPRO"
       ],
-      "months_evaluated": 23,
+      "months_evaluated": 24,
       "monthly_ics": [
         {
           "month": "2024-12",
           "date": "2024-12-31",
-          "n": 47,
-          "ic": 0.0496
+          "n": 54,
+          "ic": 0.0815
         },
         {
           "month": "2025-01",
           "date": "2025-01-31",
-          "n": 47,
-          "ic": 0.0875
+          "n": 54,
+          "ic": 0.0961
         },
         {
           "month": "2025-02",
           "date": "2025-02-28",
-          "n": 47,
-          "ic": -0.0281
+          "n": 54,
+          "ic": 0.0753
         },
         {
           "month": "2025-03",
           "date": "2025-03-31",
-          "n": 47,
-          "ic": 0.284
+          "n": 54,
+          "ic": 0.2321
         },
         {
           "month": "2025-04",
           "date": "2025-04-30",
-          "n": 47,
-          "ic": 0.0191
+          "n": 54,
+          "ic": 0.0796
         },
         {
           "month": "2025-05",
           "date": "2025-05-30",
-          "n": 47,
-          "ic": -0.0189
+          "n": 54,
+          "ic": 0.0297
         },
         {
           "month": "2025-06",
           "date": "2025-06-30",
-          "n": 47,
-          "ic": 0.0463
+          "n": 54,
+          "ic": 0.0291
         },
         {
           "month": "2025-07",
           "date": "2025-07-31",
-          "n": 47,
-          "ic": 0.0161
+          "n": 54,
+          "ic": 0.0288
         },
         {
           "month": "2025-08",
           "date": "2025-08-29",
-          "n": 47,
-          "ic": 0.059
+          "n": 54,
+          "ic": 0.1011
         },
         {
           "month": "2025-09",
           "date": "2025-09-30",
-          "n": 47,
-          "ic": -0.1397
+          "n": 54,
+          "ic": -0.0821
         },
         {
           "month": "2025-10",
           "date": "2025-10-31",
-          "n": 48,
-          "ic": -0.0644
+          "n": 55,
+          "ic": -0.0786
         },
         {
           "month": "2025-11",
           "date": "2025-11-28",
-          "n": 49,
-          "ic": -0.1596
+          "n": 56,
+          "ic": -0.0893
         },
         {
           "month": "2025-12",
           "date": "2025-12-31",
-          "n": 49,
-          "ic": 0.2404
+          "n": 56,
+          "ic": 0.2156
         },
         {
           "month": "2026-01",
           "date": "2026-01-30",
-          "n": 49,
-          "ic": 0.0374
+          "n": 56,
+          "ic": 0.048
         },
         {
           "month": "2026-02",
           "date": "2026-02-27",
-          "n": 49,
-          "ic": -0.1316
+          "n": 56,
+          "ic": -0.2273
         },
         {
           "month": "2026-03",
           "date": "2026-03-31",
-          "n": 50,
-          "ic": -0.2866
+          "n": 57,
+          "ic": -0.2995
         },
         {
           "month": "2026-04",
           "date": "2026-04-30",
-          "n": 50,
-          "ic": 0.0704
+          "n": 57,
+          "ic": 0.0482
         },
         {
           "month": "2026-05",
           "date": "2026-05-29",
-          "n": 51,
-          "ic": 0.0602
+          "n": 58,
+          "ic": 0.0676
         },
         {
           "month": "2026-06",
           "date": "2026-06-30",
-          "n": 52,
-          "ic": -0.1553
+          "n": 59,
+          "ic": -0.0474
         },
         {
           "month": "2026-07",
           "date": "2026-07-31",
-          "n": 53,
-          "ic": 0.1632
+          "n": 60,
+          "ic": 0.1378
         },
         {
           "month": "2026-08",
           "date": "2026-08-31",
-          "n": 53,
-          "ic": -0.0286
+          "n": 60,
+          "ic": -0.0598
         },
         {
           "month": "2026-09",
           "date": "2026-09-30",
-          "n": 53,
-          "ic": 0.1692
+          "n": 60,
+          "ic": 0.1507
         },
         {
           "month": "2026-10",
           "date": "2026-10-30",
-          "n": 36,
-          "ic": -0.0803
+          "n": 60,
+          "ic": 0.1191
+        },
+        {
+          "month": "2026-11",
+          "date": "2026-11-30",
+          "n": 6,
+          "ic": 0.4286
         }
       ],
-      "mean_ic": 0.0091,
-      "std_ic": 0.1347,
-      "icir": 0.068,
+      "mean_ic": 0.0452,
+      "std_ic": 0.1487,
+      "icir": 0.304,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=53, 23m): mean +0.0091, std 0.1347, ICIR +0.07."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "EC",
-      "status": "insufficient_history",
-      "bars_count": 0,
-      "brief_summary": "EC: insufficient daily bars (0) for volatility-scaled triple barriers."
+      "status": "ok",
+      "as_of": "2026-12-29",
+      "barrier_mode": "rolling_volatility",
+      "vol_window": 20,
+      "upper_vol_mult": 1.5,
+      "lower_vol_mult": 1.5,
+      "avg_upper_barrier_pct": 3.45,
+      "avg_lower_barrier_pct": 3.45,
+      "max_holding_days": 10,
+      "events_labeled": 4577,
+      "counts": {
+        "upper_hit": 2112,
+        "lower_hit": 1933,
+        "vertical_expiry": 532
+      },
+      "upper_hit_pct": 46.1,
+      "lower_hit_pct": 42.2,
+      "brief_summary": "EC (vol-scaled avg +3.45%/-3.45%, 10d): upper 46.1%, lower 42.2%, expiry 532."
     }
   }
 }

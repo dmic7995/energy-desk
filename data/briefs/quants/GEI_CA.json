@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "GEI:CA — Volatility Clustering",
-        "summary": "Volatility clustering (GEI:CA, as of 2026-12-04): regime `normal_vol` (20d ann. vol 19.20%, 37.2th pct; 63d ann. vol 22.91%, 56.0th pct; EWMA vol 22.53%). Autocorrelation check (GEI:CA): raw lag-1 -0.0015 vs. |r| lag-1 0.3141, lag-5 0.2355, lag-10 0.1623 (r^2 lag-1 0.2525, clustering spread 0.3157; vol term structure: normal_or_flat)."
+        "summary": "Volatility clustering (GEI:CA, as of 2026-12-30): regime `normal_vol` (20d ann. vol 22.46%, 52.6th pct; 63d ann. vol 22.92%, 55.9th pct; EWMA vol 22.80%). Autocorrelation check (GEI:CA): raw lag-1 -0.0019 vs. |r| lag-1 0.3138, lag-5 0.2351, lag-10 0.1624 (r^2 lag-1 0.2525, clustering spread 0.3156; vol term structure: normal_or_flat)."
       },
       {
         "title": "GEI:CA — Regime Momentum",
-        "summary": "Regime momentum (GEI:CA, as of 2026-12-04): `constructive_trend` (63d +7.62%, 20d +6.93%, 126d +13.93%; 20d vol 19.20%, 37th pct). Rebound vs. trend context (GEI:CA): last 5 sessions +5.29% (sub-75th pct vol window, history 3732d/141d target)."
+        "summary": "Regime momentum (GEI:CA, as of 2026-12-30): `constructive_trend` (63d +16.63%, 20d +7.97%, 126d +20.82%; 20d vol 22.46%, 53th pct). Rebound vs. trend context (GEI:CA): last 5 sessions +1.61% (sub-75th pct vol window, history 3748d/141d target)."
       },
       {
         "title": "GEI:CA — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +11.38% / ID +2.29%",
-        "metric_secondary": "Tot +13.93%",
-        "summary": "GEI:CA [Energy / Tabula] (126d to 2026-12-04): overnight +11.38% vs. intraday +2.29% (total +13.93%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +16.20% / ID +3.98%",
+        "metric_secondary": "Tot +20.82%",
+        "summary": "GEI:CA [Energy / Tabula] (126d to 2026-12-30): overnight +16.20% vs. intraday +3.98% (total +20.82%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (GEI:CA, as of 2026-12-04): regime `normal_vol` (20d ann. vol 19.20%, 37.2th pct; 63d ann. vol 22.91%, 56.0th pct; EWMA vol 22.53%). Autocorrelation check (GEI:CA): raw lag-1 -0.0015 vs. |r| lag-1 0.3141, lag-5 0.2355, lag-10 0.1623 (r^2 lag-1 0.2525, clustering spread 0.3157; vol term structure: normal_or_flat).",
-      "Regime momentum (GEI:CA, as of 2026-12-04): `constructive_trend` (63d +7.62%, 20d +6.93%, 126d +13.93%; 20d vol 19.20%, 37th pct). Rebound vs. trend context (GEI:CA): last 5 sessions +5.29% (sub-75th pct vol window, history 3732d/141d target).",
-      "GEI:CA [Energy / Tabula] (126d to 2026-12-04): overnight +11.38% vs. intraday +2.29% (total +13.93%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (GEI:CA, as of 2026-12-30): regime `normal_vol` (20d ann. vol 22.46%, 52.6th pct; 63d ann. vol 22.92%, 55.9th pct; EWMA vol 22.80%). Autocorrelation check (GEI:CA): raw lag-1 -0.0019 vs. |r| lag-1 0.3138, lag-5 0.2351, lag-10 0.1624 (r^2 lag-1 0.2525, clustering spread 0.3156; vol term structure: normal_or_flat).",
+      "Regime momentum (GEI:CA, as of 2026-12-30): `constructive_trend` (63d +16.63%, 20d +7.97%, 126d +20.82%; 20d vol 22.46%, 53th pct). Rebound vs. trend context (GEI:CA): last 5 sessions +1.61% (sub-75th pct vol window, history 3748d/141d target).",
+      "GEI:CA [Energy / Tabula] (126d to 2026-12-30): overnight +16.20% vs. intraday +3.98% (total +20.82%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "GEI:CA",
       "status": "ok",
-      "as_of": "2026-12-04",
-      "bars_count": 3732,
+      "as_of": "2026-12-30",
+      "bars_count": 3748,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "normal_or_flat",
-      "annualized_vol_pct": 19.2,
-      "med_annualized_vol_pct": 22.91,
-      "ewma_annualized_vol_pct": 22.53,
-      "vol_percentile": 37.18,
-      "med_vol_percentile": 55.96,
-      "autocorr_raw_lag1": -0.0015,
-      "autocorr_abs_lag1": 0.3141,
-      "autocorr_abs_lag5": 0.2355,
-      "autocorr_abs_lag10": 0.1623,
+      "annualized_vol_pct": 22.46,
+      "med_annualized_vol_pct": 22.92,
+      "ewma_annualized_vol_pct": 22.8,
+      "vol_percentile": 52.63,
+      "med_vol_percentile": 55.88,
+      "autocorr_raw_lag1": -0.0019,
+      "autocorr_abs_lag1": 0.3138,
+      "autocorr_abs_lag5": 0.2351,
+      "autocorr_abs_lag10": 0.1624,
       "autocorr_sq_lag1": 0.2525,
       "autocorr_sq_lag5": 0.1559,
-      "abs_minus_raw_lag1": 0.3157,
+      "abs_minus_raw_lag1": 0.3156,
       "brief_bullets": [
-        "Volatility clustering (GEI:CA, as of 2026-12-04): regime `normal_vol` (20d ann. vol 19.20%, 37.2th pct; 63d ann. vol 22.91%, 56.0th pct; EWMA vol 22.53%).",
-        "Autocorrelation check (GEI:CA): raw lag-1 -0.0015 vs. |r| lag-1 0.3141, lag-5 0.2355, lag-10 0.1623 (r^2 lag-1 0.2525, clustering spread 0.3157; vol term structure: normal_or_flat)."
+        "Volatility clustering (GEI:CA, as of 2026-12-30): regime `normal_vol` (20d ann. vol 22.46%, 52.6th pct; 63d ann. vol 22.92%, 55.9th pct; EWMA vol 22.80%).",
+        "Autocorrelation check (GEI:CA): raw lag-1 -0.0019 vs. |r| lag-1 0.3138, lag-5 0.2351, lag-10 0.1624 (r^2 lag-1 0.2525, clustering spread 0.3156; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (GEI:CA, as of 2026-12-04): regime `normal_vol` (20d ann. vol 19.20%, 37.2th pct; 63d ann. vol 22.91%, 56.0th pct; EWMA vol 22.53%). Autocorrelation check (GEI:CA): raw lag-1 -0.0015 vs. |r| lag-1 0.3141, lag-5 0.2355, lag-10 0.1623 (r^2 lag-1 0.2525, clustering spread 0.3157; vol term structure: normal_or_flat)."
+      "brief_summary": "Volatility clustering (GEI:CA, as of 2026-12-30): regime `normal_vol` (20d ann. vol 22.46%, 52.6th pct; 63d ann. vol 22.92%, 55.9th pct; EWMA vol 22.80%). Autocorrelation check (GEI:CA): raw lag-1 -0.0019 vs. |r| lag-1 0.3138, lag-5 0.2351, lag-10 0.1624 (r^2 lag-1 0.2525, clustering spread 0.3156; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "GEI:CA",
       "subsector": "energy",
       "pair_symbol": "WMB",
-      "normalized_distance": 0.0797,
+      "normalized_distance": 0.0904,
       "overlap_obs": 252,
-      "adf_t_stat": -1.472,
+      "adf_t_stat": -0.927,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "GEI:CA / WMB (energy): failed Engle-Granger cointegration (t=-1.47); half-life omitted."
+      "brief_summary": "GEI:CA / WMB (energy): failed Engle-Granger cointegration (t=-0.93); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "GEI:CA",
       "status": "ok",
-      "as_of": "2026-12-04",
-      "bars_count": 3732,
+      "as_of": "2026-12-30",
+      "bars_count": 3748,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": 7.62,
-      "momentum_20d_pct": 6.93,
-      "momentum_126d_pct": 13.93,
-      "recent_5d_pct": 5.29,
-      "ann_vol_pct": 19.2,
-      "vol_percentile": 37.2,
+      "momentum_pct": 16.63,
+      "momentum_20d_pct": 7.97,
+      "momentum_126d_pct": 20.82,
+      "recent_5d_pct": 1.61,
+      "ann_vol_pct": 22.46,
+      "vol_percentile": 52.6,
       "regime": "constructive_trend",
       "brief_bullets": [
-        "Regime momentum (GEI:CA, as of 2026-12-04): `constructive_trend` (63d +7.62%, 20d +6.93%, 126d +13.93%; 20d vol 19.20%, 37th pct).",
-        "Rebound vs. trend context (GEI:CA): last 5 sessions +5.29% (sub-75th pct vol window, history 3732d/141d target)."
+        "Regime momentum (GEI:CA, as of 2026-12-30): `constructive_trend` (63d +16.63%, 20d +7.97%, 126d +20.82%; 20d vol 22.46%, 53th pct).",
+        "Rebound vs. trend context (GEI:CA): last 5 sessions +1.61% (sub-75th pct vol window, history 3748d/141d target)."
       ],
-      "brief_summary": "Regime momentum (GEI:CA, as of 2026-12-04): `constructive_trend` (63d +7.62%, 20d +6.93%, 126d +13.93%; 20d vol 19.20%, 37th pct). Rebound vs. trend context (GEI:CA): last 5 sessions +5.29% (sub-75th pct vol window, history 3732d/141d target)."
+      "brief_summary": "Regime momentum (GEI:CA, as of 2026-12-30): `constructive_trend` (63d +16.63%, 20d +7.97%, 126d +20.82%; 20d vol 22.46%, 53th pct). Rebound vs. trend context (GEI:CA): last 5 sessions +1.61% (sub-75th pct vol window, history 3748d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,41 +129,41 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": 11.38,
-      "cum_intraday_pct": 2.29,
-      "cum_close_to_close_pct": 13.93,
-      "overnight_ann_vol_pct": 11.71,
-      "intraday_ann_vol_pct": 19.74,
+      "cum_overnight_pct": 16.2,
+      "cum_intraday_pct": 3.98,
+      "cum_close_to_close_pct": 20.82,
+      "overnight_ann_vol_pct": 11.54,
+      "intraday_ann_vol_pct": 19.55,
       "dominant_session": "overnight_close_to_open",
-      "brief_summary": "GEI:CA [Energy / Tabula] (126d to 2026-12-04): overnight +11.38% vs. intraday +2.29% (total +13.93%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "GEI:CA [Energy / Tabula] (126d to 2026-12-30): overnight +16.20% vs. intraday +3.98% (total +20.82%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "GEI:CA — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +11.38% / ID +2.29%",
-        "metric_secondary": "Tot +13.93%",
-        "summary": "GEI:CA [Energy / Tabula] (126d to 2026-12-04): overnight +11.38% vs. intraday +2.29% (total +13.93%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +16.20% / ID +3.98%",
+        "metric_secondary": "Tot +20.82%",
+        "summary": "GEI:CA [Energy / Tabula] (126d to 2026-12-30): overnight +16.20% vs. intraday +3.98% (total +20.82%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "GEI:CA",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 2030,
-          "mean_fwd_return_pct": 0.019,
-          "win_rate_pct": 50.0
+          "signals": 2046,
+          "mean_fwd_return_pct": 0.022,
+          "win_rate_pct": 50.2
         },
         {
           "horizon_days": 5,
-          "signals": 2028,
-          "mean_fwd_return_pct": 0.083,
-          "win_rate_pct": 53.6
+          "signals": 2042,
+          "mean_fwd_return_pct": 0.093,
+          "win_rate_pct": 53.7
         },
         {
           "horizon_days": 20,
@@ -173,59 +173,59 @@
         },
         {
           "horizon_days": 60,
-          "signals": 2001,
-          "mean_fwd_return_pct": 0.188,
-          "win_rate_pct": 55.1
+          "signals": 2006,
+          "mean_fwd_return_pct": 0.204,
+          "win_rate_pct": 55.2
         }
       ],
       "peak_horizon_days": 60,
-      "brief_summary": "GEI:CA: peak forward edge at 60d (+0.19%, win rate 55.1%)."
+      "brief_summary": "GEI:CA: peak forward edge at 60d (+0.20%, win rate 55.2%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "GEI:CA",
       "status": "ok",
-      "as_of": "2026-12-04",
-      "real_ohlc_bars": 3732,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 3748,
       "excluded_close_only_bars": 0,
-      "observations": 3711,
+      "observations": 3727,
       "position_switches": 353,
-      "gross_return_pct": 17.6,
+      "gross_return_pct": 23.62,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": 17.6,
+          "net_return_pct": 23.62,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": -17.39,
-          "drag_pct_pts": -34.99
+          "net_return_pct": -13.16,
+          "drag_pct_pts": -36.78
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": -51.39,
-          "drag_pct_pts": -69.0
+          "net_return_pct": -48.91,
+          "drag_pct_pts": -72.53
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -79.95,
-          "drag_pct_pts": -97.56
+          "net_return_pct": -78.93,
+          "drag_pct_pts": -102.55
         },
         {
           "cost_bps": 100.0,
-          "net_return_pct": -96.61,
-          "drag_pct_pts": -114.22
+          "net_return_pct": -96.44,
+          "drag_pct_pts": -120.06
         }
       ],
-      "brief_summary": "GEI:CA (real OHLC n=3732, excl=0): gross +17.60%, 353 switches."
+      "brief_summary": "GEI:CA (real OHLC n=3748, excl=0): gross +23.62%, 353 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
       "paper": "Cross-Sectional Return Prediction & Time-Varying IC Literature",
       "universe_type": "energy_only",
-      "universe_size": 53,
+      "universe_size": 60,
       "energy_tickers": [
         "ALVOF",
         "AMPY",
@@ -238,13 +238,18 @@
         "CNX",
         "CPK",
         "CRC",
+        "DHT",
+        "DINO",
+        "EC",
         "EOG",
+        "EQT",
         "EROK",
         "ESOA",
         "FRO",
         "GEI:CA",
         "HMH",
         "HOS",
+        "HP",
         "INVX",
         "JRNGF",
         "KLXE",
@@ -256,6 +261,7 @@
         "NESR",
         "NUCL",
         "PARR",
+        "PBF",
         "PBT",
         "PCCYF",
         "PNRG",
@@ -265,6 +271,7 @@
         "RRC",
         "SGY:CA",
         "SOIL:CA",
+        "STNG",
         "TBN",
         "TGS",
         "TK",
@@ -281,159 +288,165 @@
         "XOM",
         "XPRO"
       ],
-      "months_evaluated": 23,
+      "months_evaluated": 24,
       "monthly_ics": [
         {
           "month": "2024-12",
           "date": "2024-12-31",
-          "n": 47,
-          "ic": 0.0496
+          "n": 54,
+          "ic": 0.0815
         },
         {
           "month": "2025-01",
           "date": "2025-01-31",
-          "n": 47,
-          "ic": 0.0875
+          "n": 54,
+          "ic": 0.0961
         },
         {
           "month": "2025-02",
           "date": "2025-02-28",
-          "n": 47,
-          "ic": -0.0281
+          "n": 54,
+          "ic": 0.0753
         },
         {
           "month": "2025-03",
           "date": "2025-03-31",
-          "n": 47,
-          "ic": 0.284
+          "n": 54,
+          "ic": 0.2321
         },
         {
           "month": "2025-04",
           "date": "2025-04-30",
-          "n": 47,
-          "ic": 0.0191
+          "n": 54,
+          "ic": 0.0796
         },
         {
           "month": "2025-05",
           "date": "2025-05-30",
-          "n": 47,
-          "ic": -0.0189
+          "n": 54,
+          "ic": 0.0297
         },
         {
           "month": "2025-06",
           "date": "2025-06-30",
-          "n": 47,
-          "ic": 0.0463
+          "n": 54,
+          "ic": 0.0291
         },
         {
           "month": "2025-07",
           "date": "2025-07-31",
-          "n": 47,
-          "ic": 0.0161
+          "n": 54,
+          "ic": 0.0288
         },
         {
           "month": "2025-08",
           "date": "2025-08-29",
-          "n": 47,
-          "ic": 0.059
+          "n": 54,
+          "ic": 0.1011
         },
         {
           "month": "2025-09",
           "date": "2025-09-30",
-          "n": 47,
-          "ic": -0.1397
+          "n": 54,
+          "ic": -0.0821
         },
         {
           "month": "2025-10",
           "date": "2025-10-31",
-          "n": 48,
-          "ic": -0.0644
+          "n": 55,
+          "ic": -0.0786
         },
         {
           "month": "2025-11",
           "date": "2025-11-28",
-          "n": 49,
-          "ic": -0.1596
+          "n": 56,
+          "ic": -0.0893
         },
         {
           "month": "2025-12",
           "date": "2025-12-31",
-          "n": 49,
-          "ic": 0.2404
+          "n": 56,
+          "ic": 0.2156
         },
         {
           "month": "2026-01",
           "date": "2026-01-30",
-          "n": 49,
-          "ic": 0.0374
+          "n": 56,
+          "ic": 0.048
         },
         {
           "month": "2026-02",
           "date": "2026-02-27",
-          "n": 49,
-          "ic": -0.1316
+          "n": 56,
+          "ic": -0.2273
         },
         {
           "month": "2026-03",
           "date": "2026-03-31",
-          "n": 50,
-          "ic": -0.2866
+          "n": 57,
+          "ic": -0.2995
         },
         {
           "month": "2026-04",
           "date": "2026-04-30",
-          "n": 50,
-          "ic": 0.0704
+          "n": 57,
+          "ic": 0.0482
         },
         {
           "month": "2026-05",
           "date": "2026-05-29",
-          "n": 51,
-          "ic": 0.0602
+          "n": 58,
+          "ic": 0.0676
         },
         {
           "month": "2026-06",
           "date": "2026-06-30",
-          "n": 52,
-          "ic": -0.1553
+          "n": 59,
+          "ic": -0.0474
         },
         {
           "month": "2026-07",
           "date": "2026-07-31",
-          "n": 53,
-          "ic": 0.1632
+          "n": 60,
+          "ic": 0.1378
         },
         {
           "month": "2026-08",
           "date": "2026-08-31",
-          "n": 53,
-          "ic": -0.0286
+          "n": 60,
+          "ic": -0.0598
         },
         {
           "month": "2026-09",
           "date": "2026-09-30",
-          "n": 53,
-          "ic": 0.1692
+          "n": 60,
+          "ic": 0.1507
         },
         {
           "month": "2026-10",
           "date": "2026-10-30",
-          "n": 36,
-          "ic": -0.0803
+          "n": 60,
+          "ic": 0.1191
+        },
+        {
+          "month": "2026-11",
+          "date": "2026-11-30",
+          "n": 6,
+          "ic": 0.4286
         }
       ],
-      "mean_ic": 0.0091,
-      "std_ic": 0.1347,
-      "icir": 0.068,
+      "mean_ic": 0.0452,
+      "std_ic": 0.1487,
+      "icir": 0.304,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=53, 23m): mean +0.0091, std 0.1347, ICIR +0.07."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "GEI:CA",
       "status": "ok",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -441,15 +454,15 @@
       "avg_upper_barrier_pct": 2.35,
       "avg_lower_barrier_pct": 2.35,
       "max_holding_days": 10,
-      "events_labeled": 3711,
+      "events_labeled": 3727,
       "counts": {
-        "upper_hit": 1770,
-        "lower_hit": 1501,
-        "vertical_expiry": 440
+        "upper_hit": 1783,
+        "lower_hit": 1505,
+        "vertical_expiry": 439
       },
-      "upper_hit_pct": 47.7,
+      "upper_hit_pct": 47.8,
       "lower_hit_pct": 40.4,
-      "brief_summary": "GEI:CA (vol-scaled avg +2.35%/-2.35%, 10d): upper 47.7%, lower 40.4%, expiry 440."
+      "brief_summary": "GEI:CA (vol-scaled avg +2.35%/-2.35%, 10d): upper 47.8%, lower 40.4%, expiry 439."
     }
   }
 }

@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "LNG — Volatility Clustering",
-        "summary": "Volatility clustering (LNG, as of 2026-11-27): regime `normal_vol` (20d ann. vol 44.16%, 51.3th pct; 63d ann. vol 36.06%, 38.9th pct; EWMA vol 36.56%). Autocorrelation check (LNG): raw lag-1 -0.0559 vs. |r| lag-1 0.2347, lag-5 0.1904, lag-10 0.1496 (r^2 lag-1 0.0346, clustering spread 0.2906; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (LNG, as of 2026-12-29): regime `normal_vol` (20d ann. vol 28.46%, 26.8th pct; 63d ann. vol 35.60%, 37.9th pct; EWMA vol 29.83%). Autocorrelation check (LNG): raw lag-1 -0.0559 vs. |r| lag-1 0.2348, lag-5 0.1905, lag-10 0.1498 (r^2 lag-1 0.0346, clustering spread 0.2907; vol term structure: normal_or_flat)."
       },
       {
         "title": "LNG — Regime Momentum",
-        "summary": "Regime momentum (LNG, as of 2026-11-27): `constructive_trend` (63d +8.04%, 20d -4.36%, 126d +35.66%; 20d vol 44.16%, 51th pct). Rebound vs. trend context (LNG): last 5 sessions +3.27% (sub-75th pct vol window, history 8219d/141d target)."
+        "summary": "Regime momentum (LNG, as of 2026-12-29): `constructive_trend` (63d +19.02%, 20d +2.24%, 126d +33.10%; 20d vol 28.46%, 27th pct). Rebound vs. trend context (LNG): last 5 sessions +0.90% (sub-75th pct vol window, history 8240d/141d target)."
       },
       {
         "title": "LNG — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON -1.25% / ID +37.37%",
-        "metric_secondary": "Tot +35.66%",
-        "summary": "LNG [Energy / Tabula] (126d to 2026-11-27): overnight -1.25% vs. intraday +37.37% (total +35.66%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +8.72% / ID +22.43%",
+        "metric_secondary": "Tot +33.10%",
+        "summary": "LNG [Energy / Tabula] (126d to 2026-12-29): overnight +8.72% vs. intraday +22.43% (total +33.10%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (LNG, as of 2026-11-27): regime `normal_vol` (20d ann. vol 44.16%, 51.3th pct; 63d ann. vol 36.06%, 38.9th pct; EWMA vol 36.56%). Autocorrelation check (LNG): raw lag-1 -0.0559 vs. |r| lag-1 0.2347, lag-5 0.1904, lag-10 0.1496 (r^2 lag-1 0.0346, clustering spread 0.2906; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (LNG, as of 2026-11-27): `constructive_trend` (63d +8.04%, 20d -4.36%, 126d +35.66%; 20d vol 44.16%, 51th pct). Rebound vs. trend context (LNG): last 5 sessions +3.27% (sub-75th pct vol window, history 8219d/141d target).",
-      "LNG [Energy / Tabula] (126d to 2026-11-27): overnight -1.25% vs. intraday +37.37% (total +35.66%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (LNG, as of 2026-12-29): regime `normal_vol` (20d ann. vol 28.46%, 26.8th pct; 63d ann. vol 35.60%, 37.9th pct; EWMA vol 29.83%). Autocorrelation check (LNG): raw lag-1 -0.0559 vs. |r| lag-1 0.2348, lag-5 0.1905, lag-10 0.1498 (r^2 lag-1 0.0346, clustering spread 0.2907; vol term structure: normal_or_flat).",
+      "Regime momentum (LNG, as of 2026-12-29): `constructive_trend` (63d +19.02%, 20d +2.24%, 126d +33.10%; 20d vol 28.46%, 27th pct). Rebound vs. trend context (LNG): last 5 sessions +0.90% (sub-75th pct vol window, history 8240d/141d target).",
+      "LNG [Energy / Tabula] (126d to 2026-12-29): overnight +8.72% vs. intraday +22.43% (total +33.10%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "LNG",
       "status": "ok",
-      "as_of": "2026-11-27",
-      "bars_count": 8219,
+      "as_of": "2026-12-29",
+      "bars_count": 8240,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
-      "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 44.16,
-      "med_annualized_vol_pct": 36.06,
-      "ewma_annualized_vol_pct": 36.56,
-      "vol_percentile": 51.26,
-      "med_vol_percentile": 38.94,
+      "term_structure": "normal_or_flat",
+      "annualized_vol_pct": 28.46,
+      "med_annualized_vol_pct": 35.6,
+      "ewma_annualized_vol_pct": 29.83,
+      "vol_percentile": 26.76,
+      "med_vol_percentile": 37.92,
       "autocorr_raw_lag1": -0.0559,
-      "autocorr_abs_lag1": 0.2347,
-      "autocorr_abs_lag5": 0.1904,
-      "autocorr_abs_lag10": 0.1496,
+      "autocorr_abs_lag1": 0.2348,
+      "autocorr_abs_lag5": 0.1905,
+      "autocorr_abs_lag10": 0.1498,
       "autocorr_sq_lag1": 0.0346,
-      "autocorr_sq_lag5": 0.0561,
-      "abs_minus_raw_lag1": 0.2906,
+      "autocorr_sq_lag5": 0.0562,
+      "abs_minus_raw_lag1": 0.2907,
       "brief_bullets": [
-        "Volatility clustering (LNG, as of 2026-11-27): regime `normal_vol` (20d ann. vol 44.16%, 51.3th pct; 63d ann. vol 36.06%, 38.9th pct; EWMA vol 36.56%).",
-        "Autocorrelation check (LNG): raw lag-1 -0.0559 vs. |r| lag-1 0.2347, lag-5 0.1904, lag-10 0.1496 (r^2 lag-1 0.0346, clustering spread 0.2906; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (LNG, as of 2026-12-29): regime `normal_vol` (20d ann. vol 28.46%, 26.8th pct; 63d ann. vol 35.60%, 37.9th pct; EWMA vol 29.83%).",
+        "Autocorrelation check (LNG): raw lag-1 -0.0559 vs. |r| lag-1 0.2348, lag-5 0.1905, lag-10 0.1498 (r^2 lag-1 0.0346, clustering spread 0.2907; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (LNG, as of 2026-11-27): regime `normal_vol` (20d ann. vol 44.16%, 51.3th pct; 63d ann. vol 36.06%, 38.9th pct; EWMA vol 36.56%). Autocorrelation check (LNG): raw lag-1 -0.0559 vs. |r| lag-1 0.2347, lag-5 0.1904, lag-10 0.1496 (r^2 lag-1 0.0346, clustering spread 0.2906; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (LNG, as of 2026-12-29): regime `normal_vol` (20d ann. vol 28.46%, 26.8th pct; 63d ann. vol 35.60%, 37.9th pct; EWMA vol 29.83%). Autocorrelation check (LNG): raw lag-1 -0.0559 vs. |r| lag-1 0.2348, lag-5 0.1905, lag-10 0.1498 (r^2 lag-1 0.0346, clustering spread 0.2907; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "LNG",
       "subsector": "energy",
       "pair_symbol": "EOG",
-      "normalized_distance": 0.068,
+      "normalized_distance": 0.0955,
       "overlap_obs": 252,
-      "adf_t_stat": -3.206,
+      "adf_t_stat": -2.316,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "LNG / EOG (energy): failed Engle-Granger cointegration (t=-3.21); half-life omitted."
+      "brief_summary": "LNG / EOG (energy): failed Engle-Granger cointegration (t=-2.32); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "LNG",
       "status": "ok",
-      "as_of": "2026-11-27",
-      "bars_count": 8219,
+      "as_of": "2026-12-29",
+      "bars_count": 8240,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": 8.04,
-      "momentum_20d_pct": -4.36,
-      "momentum_126d_pct": 35.66,
-      "recent_5d_pct": 3.27,
-      "ann_vol_pct": 44.16,
-      "vol_percentile": 51.3,
+      "momentum_pct": 19.02,
+      "momentum_20d_pct": 2.24,
+      "momentum_126d_pct": 33.1,
+      "recent_5d_pct": 0.9,
+      "ann_vol_pct": 28.46,
+      "vol_percentile": 26.8,
       "regime": "constructive_trend",
       "brief_bullets": [
-        "Regime momentum (LNG, as of 2026-11-27): `constructive_trend` (63d +8.04%, 20d -4.36%, 126d +35.66%; 20d vol 44.16%, 51th pct).",
-        "Rebound vs. trend context (LNG): last 5 sessions +3.27% (sub-75th pct vol window, history 8219d/141d target)."
+        "Regime momentum (LNG, as of 2026-12-29): `constructive_trend` (63d +19.02%, 20d +2.24%, 126d +33.10%; 20d vol 28.46%, 27th pct).",
+        "Rebound vs. trend context (LNG): last 5 sessions +0.90% (sub-75th pct vol window, history 8240d/141d target)."
       ],
-      "brief_summary": "Regime momentum (LNG, as of 2026-11-27): `constructive_trend` (63d +8.04%, 20d -4.36%, 126d +35.66%; 20d vol 44.16%, 51th pct). Rebound vs. trend context (LNG): last 5 sessions +3.27% (sub-75th pct vol window, history 8219d/141d target)."
+      "brief_summary": "Regime momentum (LNG, as of 2026-12-29): `constructive_trend` (63d +19.02%, 20d +2.24%, 126d +33.10%; 20d vol 28.46%, 27th pct). Rebound vs. trend context (LNG): last 5 sessions +0.90% (sub-75th pct vol window, history 8240d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,103 +129,103 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-11-27",
+      "as_of": "2026-12-29",
       "sessions": 126,
-      "cum_overnight_pct": -1.25,
-      "cum_intraday_pct": 37.37,
-      "cum_close_to_close_pct": 35.66,
-      "overnight_ann_vol_pct": 21.17,
-      "intraday_ann_vol_pct": 27.06,
+      "cum_overnight_pct": 8.72,
+      "cum_intraday_pct": 22.43,
+      "cum_close_to_close_pct": 33.1,
+      "overnight_ann_vol_pct": 20.52,
+      "intraday_ann_vol_pct": 25.89,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "LNG [Energy / Tabula] (126d to 2026-11-27): overnight -1.25% vs. intraday +37.37% (total +35.66%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "LNG [Energy / Tabula] (126d to 2026-12-29): overnight +8.72% vs. intraday +22.43% (total +33.10%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "LNG — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON -1.25% / ID +37.37%",
-        "metric_secondary": "Tot +35.66%",
-        "summary": "LNG [Energy / Tabula] (126d to 2026-11-27): overnight -1.25% vs. intraday +37.37% (total +35.66%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +8.72% / ID +22.43%",
+        "metric_secondary": "Tot +33.10%",
+        "summary": "LNG [Energy / Tabula] (126d to 2026-12-29): overnight +8.72% vs. intraday +22.43% (total +33.10%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "LNG",
-      "as_of": "2026-11-27",
+      "as_of": "2026-12-29",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 4351,
-          "mean_fwd_return_pct": 0.134,
+          "signals": 4367,
+          "mean_fwd_return_pct": 0.133,
           "win_rate_pct": 45.5
         },
         {
           "horizon_days": 5,
-          "signals": 4350,
-          "mean_fwd_return_pct": 0.65,
+          "signals": 4363,
+          "mean_fwd_return_pct": 0.646,
           "win_rate_pct": 48.3
         },
         {
           "horizon_days": 20,
-          "signals": 4336,
-          "mean_fwd_return_pct": 3.688,
-          "win_rate_pct": 55.5
+          "signals": 4351,
+          "mean_fwd_return_pct": 3.691,
+          "win_rate_pct": 55.6
         },
         {
           "horizon_days": 60,
-          "signals": 4313,
-          "mean_fwd_return_pct": 10.82,
-          "win_rate_pct": 59.6
+          "signals": 4321,
+          "mean_fwd_return_pct": 10.828,
+          "win_rate_pct": 59.7
         }
       ],
       "peak_horizon_days": 60,
-      "brief_summary": "LNG: peak forward edge at 60d (+10.82%, win rate 59.6%)."
+      "brief_summary": "LNG: peak forward edge at 60d (+10.83%, win rate 59.7%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "LNG",
       "status": "ok",
-      "as_of": "2026-11-27",
-      "real_ohlc_bars": 7354,
+      "as_of": "2026-12-29",
+      "real_ohlc_bars": 7375,
       "excluded_close_only_bars": 865,
-      "observations": 7333,
-      "position_switches": 771,
-      "gross_return_pct": 2130.13,
+      "observations": 7354,
+      "position_switches": 777,
+      "gross_return_pct": 2070.93,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": 2130.13,
+          "net_return_pct": 2070.93,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": 932.25,
-          "drag_pct_pts": -1197.89
+          "net_return_pct": 898.82,
+          "drag_pct_pts": -1172.11
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": 224.59,
-          "drag_pct_pts": -1905.55
+          "net_return_pct": 211.25,
+          "drag_pct_pts": -1859.68
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -52.98,
-          "drag_pct_pts": -2183.12
+          "net_return_pct": -55.59,
+          "drag_pct_pts": -2126.53
         },
         {
           "cost_bps": 100.0,
-          "net_return_pct": -99.03,
-          "drag_pct_pts": -2229.16
+          "net_return_pct": -99.11,
+          "drag_pct_pts": -2170.04
         }
       ],
-      "brief_summary": "LNG (real OHLC n=7354, excl=865): gross +2130.13%, 771 switches."
+      "brief_summary": "LNG (real OHLC n=7375, excl=865): gross +2070.93%, 777 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
       "paper": "Cross-Sectional Return Prediction & Time-Varying IC Literature",
       "universe_type": "energy_only",
-      "universe_size": 53,
+      "universe_size": 60,
       "energy_tickers": [
         "ALVOF",
         "AMPY",
@@ -238,13 +238,18 @@
         "CNX",
         "CPK",
         "CRC",
+        "DHT",
+        "DINO",
+        "EC",
         "EOG",
+        "EQT",
         "EROK",
         "ESOA",
         "FRO",
         "GEI:CA",
         "HMH",
         "HOS",
+        "HP",
         "INVX",
         "JRNGF",
         "KLXE",
@@ -256,6 +261,7 @@
         "NESR",
         "NUCL",
         "PARR",
+        "PBF",
         "PBT",
         "PCCYF",
         "PNRG",
@@ -265,6 +271,7 @@
         "RRC",
         "SGY:CA",
         "SOIL:CA",
+        "STNG",
         "TBN",
         "TGS",
         "TK",
@@ -281,175 +288,181 @@
         "XOM",
         "XPRO"
       ],
-      "months_evaluated": 23,
+      "months_evaluated": 24,
       "monthly_ics": [
         {
           "month": "2024-12",
           "date": "2024-12-31",
-          "n": 47,
-          "ic": 0.0496
+          "n": 54,
+          "ic": 0.0815
         },
         {
           "month": "2025-01",
           "date": "2025-01-31",
-          "n": 47,
-          "ic": 0.0875
+          "n": 54,
+          "ic": 0.0961
         },
         {
           "month": "2025-02",
           "date": "2025-02-28",
-          "n": 47,
-          "ic": -0.0281
+          "n": 54,
+          "ic": 0.0753
         },
         {
           "month": "2025-03",
           "date": "2025-03-31",
-          "n": 47,
-          "ic": 0.284
+          "n": 54,
+          "ic": 0.2321
         },
         {
           "month": "2025-04",
           "date": "2025-04-30",
-          "n": 47,
-          "ic": 0.0191
+          "n": 54,
+          "ic": 0.0796
         },
         {
           "month": "2025-05",
           "date": "2025-05-30",
-          "n": 47,
-          "ic": -0.0189
+          "n": 54,
+          "ic": 0.0297
         },
         {
           "month": "2025-06",
           "date": "2025-06-30",
-          "n": 47,
-          "ic": 0.0463
+          "n": 54,
+          "ic": 0.0291
         },
         {
           "month": "2025-07",
           "date": "2025-07-31",
-          "n": 47,
-          "ic": 0.0161
+          "n": 54,
+          "ic": 0.0288
         },
         {
           "month": "2025-08",
           "date": "2025-08-29",
-          "n": 47,
-          "ic": 0.059
+          "n": 54,
+          "ic": 0.1011
         },
         {
           "month": "2025-09",
           "date": "2025-09-30",
-          "n": 47,
-          "ic": -0.1397
+          "n": 54,
+          "ic": -0.0821
         },
         {
           "month": "2025-10",
           "date": "2025-10-31",
-          "n": 48,
-          "ic": -0.0644
+          "n": 55,
+          "ic": -0.0786
         },
         {
           "month": "2025-11",
           "date": "2025-11-28",
-          "n": 49,
-          "ic": -0.1596
+          "n": 56,
+          "ic": -0.0893
         },
         {
           "month": "2025-12",
           "date": "2025-12-31",
-          "n": 49,
-          "ic": 0.2404
+          "n": 56,
+          "ic": 0.2156
         },
         {
           "month": "2026-01",
           "date": "2026-01-30",
-          "n": 49,
-          "ic": 0.0374
+          "n": 56,
+          "ic": 0.048
         },
         {
           "month": "2026-02",
           "date": "2026-02-27",
-          "n": 49,
-          "ic": -0.1316
+          "n": 56,
+          "ic": -0.2273
         },
         {
           "month": "2026-03",
           "date": "2026-03-31",
-          "n": 50,
-          "ic": -0.2866
+          "n": 57,
+          "ic": -0.2995
         },
         {
           "month": "2026-04",
           "date": "2026-04-30",
-          "n": 50,
-          "ic": 0.0704
+          "n": 57,
+          "ic": 0.0482
         },
         {
           "month": "2026-05",
           "date": "2026-05-29",
-          "n": 51,
-          "ic": 0.0602
+          "n": 58,
+          "ic": 0.0676
         },
         {
           "month": "2026-06",
           "date": "2026-06-30",
-          "n": 52,
-          "ic": -0.1553
+          "n": 59,
+          "ic": -0.0474
         },
         {
           "month": "2026-07",
           "date": "2026-07-31",
-          "n": 53,
-          "ic": 0.1632
+          "n": 60,
+          "ic": 0.1378
         },
         {
           "month": "2026-08",
           "date": "2026-08-31",
-          "n": 53,
-          "ic": -0.0286
+          "n": 60,
+          "ic": -0.0598
         },
         {
           "month": "2026-09",
           "date": "2026-09-30",
-          "n": 53,
-          "ic": 0.1692
+          "n": 60,
+          "ic": 0.1507
         },
         {
           "month": "2026-10",
           "date": "2026-10-30",
-          "n": 36,
-          "ic": -0.0803
+          "n": 60,
+          "ic": 0.1191
+        },
+        {
+          "month": "2026-11",
+          "date": "2026-11-30",
+          "n": 6,
+          "ic": 0.4286
         }
       ],
-      "mean_ic": 0.0091,
-      "std_ic": 0.1347,
-      "icir": 0.068,
+      "mean_ic": 0.0452,
+      "std_ic": 0.1487,
+      "icir": 0.304,
       "status": "ok",
-      "brief_summary": "Monthly Cross-Sectional IC (energy n=53, 23m): mean +0.0091, std 0.1347, ICIR +0.07."
+      "brief_summary": "Monthly Cross-Sectional IC (energy n=60, 24m): mean +0.0452, std 0.1487, ICIR +0.30."
     },
     "10_triple_barrier_labels": {
       "quant": "triple_barrier_labels",
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "LNG",
       "status": "ok",
-      "as_of": "2026-11-27",
+      "as_of": "2026-12-29",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
       "lower_vol_mult": 1.5,
-      "avg_upper_barrier_pct": 6.07,
-      "avg_lower_barrier_pct": 6.07,
+      "avg_upper_barrier_pct": 6.06,
+      "avg_lower_barrier_pct": 6.06,
       "max_holding_days": 10,
-      "events_labeled": 8058,
+      "events_labeled": 8079,
       "counts": {
-        "upper_hit": 3515,
-        "lower_hit": 3251,
-        "vertical_expiry": 1292
+        "upper_hit": 3530,
+        "lower_hit": 3261,
+        "vertical_expiry": 1288
       },
-      "upper_hit_pct": 43.6,
-      "lower_hit_pct": 40.3,
-      "brief_summary": "LNG (vol-scaled avg +6.07%/-6.07%, 10d): upper 43.6%, lower 40.3%, expiry 1292."
+      "upper_hit_pct": 43.7,
+      "lower_hit_pct": 40.4,
+      "brief_summary": "LNG (vol-scaled avg +6.06%/-6.06%, 10d): upper 43.7%, lower 40.4%, expiry 1288."
     }
   }
 }
