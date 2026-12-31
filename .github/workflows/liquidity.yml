@@ -1,0 +1,142 @@
+name: W19 Liquidity Desk
+# Treasury and Fed cash-flow calendar, money-market regime, buyback windows, the pre-registered swing-range
+# study, the contract briefs and the weekday morning brief. Code: pipeline/liquidity/. Output: data/liquidity/.
+# Method: research/liquidity/METHOD.md.
+#
+#   morning  weekdays, due 7:20 AM CT. A scheduled task in Claude dispatches it at 7:20 CT; the two crons
+#            below are the backup (one fires in CST, one in CDT; tz_gate keeps the right one). The email goes
+#            once per day (data/liquidity/brief/sent.json), so a backup run after a dispatched one sends nothing.
+#   build    weekday evenings: everything, including SEC buyback windows, the study and every brief.
+#   study    rebuild from stored data and rerun the study and briefs (no fetch).
+#   probe    one small request per source.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "morning | build | study | probe"
+        type: choice
+        options: [build, morning, study, probe]
+        default: build
+      send_mail:
+        description: "Email the morning brief (morning mode)"
+        type: boolean
+        default: true
+  schedule:
+    - cron: '22 13 * * 1-5'   # 7:22 CST: backup for the morning brief (winter)
+    - cron: '22 12 * * 1-5'   # 7:22 CDT: backup for the morning brief (summer)
+    - cron: '40 23 * * 1-5'   # 5:40 PM CST / 6:40 PM CDT: full evening build
+permissions:
+  contents: write
+concurrency:
+  group: liquidity
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Mode
+        id: mode
+        run: |
+          M="${{ inputs.mode }}"
+          if [ -z "$M" ]; then
+            case "${{ github.event.schedule }}" in
+              "22 13 * * 1-5"|"22 12 * * 1-5") M=morning ;;
+              *) M=build ;;
+            esac
+          fi
+          echo "mode=$M" >> "$GITHUB_OUTPUT"
+          echo "mode: $M"
+      - name: Morning window (scheduled backups only)
+        id: gate
+        if: ${{ github.event_name == 'schedule' && steps.mode.outputs.mode == 'morning' }}
+        run: python pipeline/tz_gate.py --between 07:10-10:30 --tz America/Chicago --soft
+      - name: Install deps
+        if: ${{ steps.gate.outputs.ok != 'false' }}
+        run: pip install --only-binary ":all:" --require-hashes -r requirements.lock
+      - name: SEC cache
+        if: ${{ steps.mode.outputs.mode == 'build' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: work/sec_cache
+          key: sec-liquidity-${{ github.run_id }}
+          restore-keys: sec-liquidity-
+      - name: Probe sources
+        if: ${{ steps.mode.outputs.mode == 'probe' }}
+        env:
+          FRED_USER_AGENT: ${{ secrets.FRED_USER_AGENT }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m pipeline.liquidity.sources --probe
+      - name: Fetch and build calendar, regime, history
+        if: ${{ steps.gate.outputs.ok != 'false' && (steps.mode.outputs.mode == 'morning' || steps.mode.outputs.mode == 'build') }}
+        env:
+          FRED_USER_AGENT: ${{ secrets.FRED_USER_AGENT }}
+        run: python -m pipeline.liquidity.build
+      - name: Buyback windows (SEC)
+        id: buybacks
+        if: ${{ steps.mode.outputs.mode == 'build' }}
+        continue-on-error: true
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m pipeline.liquidity.buybacks && python -m pipeline.liquidity.build --no-fetch
+      - name: Save SEC cache
+        if: ${{ always() && steps.mode.outputs.mode == 'build' }}
+        uses: actions/cache/save@v4
+        with:
+          path: work/sec_cache
+          key: sec-liquidity-${{ github.run_id }}
+      - name: Swing-range study (pre-registered)
+        id: study
+        if: ${{ steps.mode.outputs.mode == 'build' || steps.mode.outputs.mode == 'study' }}
+        continue-on-error: true
+        run: |
+          if [ "${{ steps.mode.outputs.mode }}" = "study" ]; then python -m pipeline.liquidity.build --no-fetch; fi
+          python -m pipeline.liquidity.swing_study
+      - name: Briefs
+        id: briefs
+        if: ${{ steps.gate.outputs.ok != 'false' && steps.mode.outputs.mode != 'probe' }}
+        continue-on-error: true
+        run: |
+          if [ "${{ steps.mode.outputs.mode }}" = "morning" ]; then
+            python -m pipeline.liquidity.briefs morning
+            python -m pipeline.liquidity.briefs contracts
+          else
+            python -m pipeline.liquidity.briefs all
+          fi
+      - name: Gates
+        id: gates
+        if: ${{ steps.gate.outputs.ok != 'false' && steps.mode.outputs.mode != 'probe' }}
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/gates
+          python pipeline/brief_gates.py contract --tickers morning ES NQ CL GC ZN 6J --run-dir /tmp/gates
+      - name: Email the morning brief
+        # only a brief that passed its gate goes to readers; a failed gate leaves it on the desk with the failure
+        if: ${{ steps.mode.outputs.mode == 'morning' && steps.gate.outputs.ok != 'false' && steps.briefs.outcome == 'success' && steps.gates.outcome == 'success' && (github.event_name == 'schedule' || inputs.send_mail) }}
+        env:
+          LIQUIDITY_BRIEF_TO: ${{ secrets.LIQUIDITY_BRIEF_TO }}
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_APP_PASSWORD: ${{ secrets.MAIL_APP_PASSWORD }}
+          MAIL_SMTP_HOST: ${{ secrets.MAIL_SMTP_HOST }}
+          MAIL_SMTP_PORT: ${{ secrets.MAIL_SMTP_PORT }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+        run: python -m pipeline.liquidity.mail
+      - name: Commit
+        if: ${{ always() && steps.gate.outputs.ok != 'false' && steps.mode.outputs.mode != 'probe' }}
+        run: |
+          git config user.name "energy-desk-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/liquidity/ data/briefs/liquidity/ data/lists/priority.json data/stocks.json 2>/dev/null || true
+          git diff --cached --quiet && { echo "Nothing new."; exit 0; }
+          git commit -m "data(liquidity): ${{ steps.mode.outputs.mode }} $(TZ=America/Chicago date +%F)"
+          git -c push.negotiate=true push || (git pull --rebase --autostash && git -c push.negotiate=true push)
+      - name: Fail on a failed step or gate
+        if: ${{ steps.gates.outcome == 'failure' || steps.briefs.outcome == 'failure' || steps.study.outcome == 'failure' || steps.buybacks.outcome == 'failure' }}
+        run: |
+          echo "buybacks=${{ steps.buybacks.outcome }} study=${{ steps.study.outcome }} briefs=${{ steps.briefs.outcome }} gates=${{ steps.gates.outcome }}"
+          echo "What ran was committed; see the failed step's log."
+          exit 1

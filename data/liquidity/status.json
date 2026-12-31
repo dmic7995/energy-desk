@@ -1,0 +1,555 @@
+{
+ "generated_at": "2026-12-31T10:55-06:00",
+ "today": "2026-12-31",
+ "sources": {
+  "auctions": {
+   "ok": true,
+   "rows": 4328,
+   "provenance": {
+    "source": "U.S. Treasury Fiscal Data API",
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query",
+    "rows": 4328,
+    "retrieved_at": "2026-12-31T16:52:54+00:00",
+    "filters": [
+     "maturity_date:gte:2017-10-01"
+    ]
+   },
+   "latest": "2026-10-30"
+  },
+  "upcoming": {
+   "ok": true,
+   "rows": 0,
+   "provenance": {
+    "source": "U.S. Treasury Fiscal Data API",
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/upcoming_auctions",
+    "rows": 0,
+    "retrieved_at": "2026-12-31T16:52:55+00:00",
+    "filters": [
+     "issue_date:gte:2026-12-21"
+    ]
+   }
+  },
+  "td_auctions": {
+   "ok": true,
+   "rows": 502,
+   "provenance": {
+    "source": "TreasuryDirect Auction Data web service (TA_WS)",
+    "url": "https://www.treasurydirect.gov/TA_WS/securities/search",
+    "rows": 502,
+    "retrieved_at": "2026-12-31T16:52:55+00:00",
+    "date_field": "issueDate",
+    "record_keys": [
+     "accruedInterest",
+     "accruedInterestPerAmount",
+     "adjustedAccruedInterest",
+     "adjustedCurrentlyOutstanding",
+     "adjustedPrice",
+     "allottedAtHighDiscountMarginPercentage",
+     "allottedAtHighPercentageDecimals",
+     "allottedAtHighRatePercentage",
+     "allottedAtHighYieldPercentage",
+     "announcedAsCorpusCusip",
+     "announcedAsCusip",
+     "announcedAsOriginalDatedDate",
+     "announcedAsOriginalIssueDate",
+     "announcedAsReopening",
+     "announcedAsSecurityDescription",
+     "announcedAsSecurityType",
+     "announcementDate",
+     "approximateAmountRemainingForCompetitiveBids",
+     "averageDiscountMargin",
+     "averageInvestmentRate",
+     "averagePrice",
+     "averageRate",
+     "averageYield",
+     "bidToCoverRatio",
+     "callable",
+     "calledDate",
+     "cashManagementBill",
+     "competitiveAuctionCloseDate",
+     "competitiveAuctionCloseDateYear",
+     "competitiveAuctionCloseTime",
+     "competitiveBidDecimals",
+     "competitiveBidExpression",
+     "competitiveDiscountMarginBidIncrements",
+     "competitiveRateBidIncrements",
+     "competitiveYieldBidIncrements",
+     "corpusCusip",
+     "cpiBaseReferencePeriod",
+     "currentlyOutstanding",
+     "cusip",
+     "datedDate",
+     "datedDateDifferentFromIssueDate",
+     "daysIssueToMaturity",
+     "directBiddersCompetitiveParAwarded",
+     "directBiddersCompetitiveParRecognized",
+     "directBiddersNoncompetitiveParAwarded",
+     "directBiddersNoncompetitiveParRecognized",
+     "directParticipantBidsAccepted",
+     "directParticipantsInsideOfOfferingAmount",
+     "eligibleToCallDate",
+     "fimaCompetitiveBidsAccepted",
+     "fimaCompetitiveInsideOfOfferingAmount",
+     "fimaNoncompetitiveBidsAccepted",
+     "fimaNoncompetitiveInsideOfOfferingAmount",
+     "fimaNoncompetitiveParAwarded",
+     "fimaNoncompetitiveParRecognized",
+     "firstInterestPaymentLength",
+     "floatingRate",
+     "frequencyOfInterestPayments",
+     "grandTotalParAwarded",
+     "grandTotalParRecognized",
+     "highDiscountMargin",
+     "highPrice",
+     "highRate",
+     "highYield",
+     "indexDeterminationDate",
+     "indexDeterminationRate",
+     "indexRatioOnAnnouncementDate",
+     "indexRatioOnIssueDate",
+     "indirectBiddersCompetitiveParAwarded",
+     "indirectBiddersCompetitiveParRecognized",
+     "indirectBiddersNoncompetitiveParAwarded",
+     "indirectBiddersNoncompetitiveParRecognized",
+     "indirectParticipantBidsAccepted",
+     "indirectParticipantsInsideOfOfferingAmount",
+     "inflationProtected",
+     "interestRate",
+     "investmentRate",
+     "issueDate",
+     "longOrShortFirstInterestPayment",
+     "longOrShortFirstInterestPaymentPerAmount",
+     "lowDiscountMargin",
+     "lowDiscountMarginThreshold",
+     "lowInvestmentRate",
+     "lowPrice",
+     "lowRate",
+     "lowRateThreshold",
+     "lowYield",
+     "lowYieldThreshold",
+     "maturingDate",
+     "maturingSecuritiesType",
+     "maturityDate",
+     "maximumCompetitiveAward",
+     "maximumNoncompetitiveAward",
+     "maximumRecognizedBidAtASingleDiscountMargin",
+     "maximumRecognizedBidAtASingleRate",
+     "maximumRecognizedBidAtASingleYield",
+     "medianDiscountMargin",
+     "medianDiscountMarginThreshold",
+     "medianRate",
+     "medianRateThreshold",
+     "medianYield",
+     "medianYieldThreshold",
+     "minimumAmountRequiredForStrips",
+     "minimumToBidAmount",
+     "minimumToIssueAmount",
+     "multipleToBidAmount",
+     "multipleToIssueAmount",
+     "nlpExclusionAmount",
+     "nlpReportingThreshold",
+     "noncompetitiveAuctionCloseDate",
+     "noncompetitiveAuctionCloseDateYear",
+     "noncompetitiveAuctionCloseTime",
+     "noncompetitiveBidsAccepted",
+     "offeringAmount",
+     "originalDatedDate",
+     "originalIssueDate",
+     "originalSecurityTerm",
+     "pricePerAmount",
+     "pricingMethod",
+     "primaryDealerBidsAccepted",
+     "primaryDealersCompetitiveParAwarded",
+     "primaryDealersCompetitiveParRecognized",
+     "primaryDealersInsideOfOfferingAmount",
+     "primaryDealersNoncompetitiveParAwarded",
+     "primaryDealersNoncompetitiveParRecognized",
+     "privateHoldings",
+     "referenceCpiOnAnnouncementDate",
+     "referenceCpiOnIssueDate",
+     "referenceCpiOnOriginalDatedDate",
+     "reopening",
+     "retailNoncompetitiveParAwarded",
+     "retailNoncompetitiveParRecognized",
+     "securityDescription",
+     "securityTerm",
+     "securityTermDay",
+     "securityTermMonth",
+     "securityTermWeek",
+     "securityTermYear",
+     "securityType",
+     "series",
+     "somaBidsAccepted",
+     "somaHoldings",
+     "somaInsideOfOfferingAmount",
+     "somaNoncompetitiveParAwarded",
+     "somaNoncompetitiveParRecognized",
+     "spread",
+     "standardInterestPayment",
+     "standardInterestPaymentPerAmount",
+     "strippable",
+     "subtotalCompetitiveParAwardedInsideOfOfferingAmount",
+     "subtotalCompetitiveParAwardedOutsideOfOfferingAmount",
+     "subtotalCompetitiveParRecognizedInsideOfOfferingAmount",
+     "subtotalCompetitiveParRecognizedOutsideOfOfferingAmount",
+     "subtotalNoncompetitiveParAwardedInsideOfOfferingAmount",
+     "subtotalNoncompetitiveParAwardedOutsideOfOfferingAmount",
+     "subtotalNoncompetitiveParRecognizedInsideOfOfferingAmount",
+     "subtotalNoncompetitiveParRecognizedOutsideOfOfferingAmount",
+     "technique",
+     "tentativeDirectBiddersNoncompetitiveParRecognized",
+     "tentativeFimaNoncompetitiveParRecognized",
+     "tentativeIndirectBiddersNoncompetitiveParRecognized",
+     "tentativePrimaryDealersNoncompetitiveParRecognized",
+     "tentativeRetailNoncompetitiveParRecognized",
+     "tentativeSomaNoncompetitiveParRecognized",
+     "tentativeSubtotalNoncompetitiveParRecognizedInsideOfOfferingAmount",
+     "tentativeSubtotalNoncompetitiveParRecognizedOutsideOfOfferingAmount",
+     "tiinConversionFactor",
+     "tiinConversionFactorPerAmount",
+     "totalMarketableAmountOutstanding",
+     "totalParAwardedInsideOfOfferingAmount",
+     "totalParAwardedOutsideOfOfferingAmount",
+     "totalParRecognizedInsideOfOfferingAmount",
+     "totalParRecognizedOutsideOfOfferingAmount",
+     "treasuryAuctionResultsPressReleaseFileName",
+     "treasuryAuctionResultsXmlFileName",
+     "treasuryNoncompetitiveAuctionResultsPressReleaseFileName",
+     "treasuryNoncompetitiveAuctionResultsXmlFileName",
+     "treasuryOfferingAnnouncementPressReleaseFileName",
+     "treasuryOfferingAnnouncementXmlFileName",
+     "treasuryRetailBidsAccepted",
+     "treasuryRetailInsideOfOfferingAmount",
+     "treasurySpecialAnnouncementFileName",
+     "type",
+     "unadjustedAccruedInterest",
+     "unadjustedCurrentlyOutstanding",
+     "unadjustedPrice",
+     "updatedTimestamp"
+    ]
+   },
+   "latest": "2027-01-07"
+  },
+  "tga": {
+   "ok": true,
+   "rows": 2183,
+   "provenance": {
+    "source": "U.S. Treasury Fiscal Data API",
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance",
+    "rows": 2183,
+    "retrieved_at": "2026-12-31T16:52:58+00:00",
+    "filters": [
+     "record_date:gte:2017-10-01"
+    ]
+   },
+   "latest": "2026-12-29"
+  },
+  "flows": {
+   "ok": true,
+   "rows": 2319,
+   "provenance": {
+    "source": "U.S. Treasury Fiscal Data API",
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash",
+    "rows": 2319,
+    "retrieved_at": "2026-12-31T16:54:08+00:00",
+    "filters": [
+     "record_date:gte:2017-10-01"
+    ]
+   },
+   "latest": "2026-12-29"
+  },
+  "sofr": {
+   "ok": true,
+   "rows": 2184,
+   "provenance": {
+    "source": "Federal Reserve Bank of New York, Markets Data API",
+    "url": "https://markets.newyorkfed.org/api/rates/secured/sofr/search.json",
+    "rows": 2184,
+    "retrieved_at": "2026-12-31T16:54:11+00:00"
+   },
+   "latest": "2026-12-30"
+  },
+  "effr": {
+   "ok": true,
+   "rows": 2320,
+   "provenance": {
+    "source": "Federal Reserve Bank of New York, Markets Data API",
+    "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json",
+    "rows": 2320,
+    "retrieved_at": "2026-12-31T16:54:14+00:00"
+   },
+   "latest": "2026-12-30"
+  },
+  "rrp": {
+   "ok": true,
+   "rows": 2307,
+   "provenance": {
+    "source": "Federal Reserve Bank of New York, Markets Data API",
+    "url": "https://markets.newyorkfed.org/api/rp/reverserepo/propositions/search.json",
+    "rows": 2307,
+    "retrieved_at": "2026-12-31T16:54:20+00:00"
+   },
+   "latest": "2026-12-30"
+  },
+  "fomc": {
+   "ok": true,
+   "rows": 88,
+   "provenance": {
+    "source": "Board of Governors of the Federal Reserve System, FOMC calendars",
+    "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "rows": 88,
+    "retrieved_at": "2026-12-31T16:54:20+00:00",
+    "pages": [
+     "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+     "https://www.federalreserve.gov/monetarypolicy/fomchistorical2018.htm",
+     "https://www.federalreserve.gov/monetarypolicy/fomchistorical2019.htm",
+     "https://www.federalreserve.gov/monetarypolicy/fomchistorical2020.htm"
+    ]
+   },
+   "latest": "2027-11-17"
+  },
+  "fred_WRESBAL": {
+   "ok": true,
+   "rows": 482,
+   "provenance": {
+    "source": "FRED, Federal Reserve Bank of St. Louis",
+    "url": "https://api.stlouisfed.org/fred/series/observations",
+    "rows": 482,
+    "retrieved_at": "2026-12-31T16:54:20+00:00",
+    "series": "WRESBAL",
+    "title": "Reserve balances with Federal Reserve Banks, week average ($ millions, H.4.1)"
+   },
+   "latest": "2026-12-23"
+  },
+  "fred_WRBWFRBL": {
+   "ok": true,
+   "rows": 482,
+   "provenance": {
+    "source": "FRED, Federal Reserve Bank of St. Louis",
+    "url": "https://api.stlouisfed.org/fred/series/observations",
+    "rows": 482,
+    "retrieved_at": "2026-12-31T16:54:21+00:00",
+    "series": "WRBWFRBL",
+    "title": "Reserve balances with Federal Reserve Banks, Wednesday level ($ millions, H.4.1)"
+   },
+   "latest": "2026-12-23"
+  },
+  "fred_WTREGEN": {
+   "ok": true,
+   "rows": 482,
+   "provenance": {
+    "source": "FRED, Federal Reserve Bank of St. Louis",
+    "url": "https://api.stlouisfed.org/fred/series/observations",
+    "rows": 482,
+    "retrieved_at": "2026-12-31T16:54:21+00:00",
+    "series": "WTREGEN",
+    "title": "Treasury General Account, week average ($ millions, H.4.1)"
+   },
+   "latest": "2026-12-23"
+  },
+  "fred_WDTGAL": {
+   "ok": true,
+   "rows": 482,
+   "provenance": {
+    "source": "FRED, Federal Reserve Bank of St. Louis",
+    "url": "https://api.stlouisfed.org/fred/series/observations",
+    "rows": 482,
+    "retrieved_at": "2026-12-31T16:54:21+00:00",
+    "series": "WDTGAL",
+    "title": "Treasury General Account, Wednesday level ($ millions, H.4.1)"
+   },
+   "latest": "2026-12-23"
+  },
+  "fred_IORB": {
+   "ok": true,
+   "rows": 1982,
+   "provenance": {
+    "source": "FRED, Federal Reserve Bank of St. Louis",
+    "url": "https://api.stlouisfed.org/fred/series/observations",
+    "rows": 1982,
+    "retrieved_at": "2026-12-31T16:54:21+00:00",
+    "series": "IORB",
+    "title": "Interest rate on reserve balances (%)"
+   },
+   "latest": "2026-12-31"
+  },
+  "fred_DFEDTARU": {
+   "ok": true,
+   "rows": 3379,
+   "provenance": {
+    "source": "FRED, Federal Reserve Bank of St. Louis",
+    "url": "https://api.stlouisfed.org/fred/series/observations",
+    "rows": 3379,
+    "retrieved_at": "2026-12-31T16:54:22+00:00",
+    "series": "DFEDTARU",
+    "title": "Federal funds target range, upper limit (%)"
+   },
+   "latest": "2026-12-31"
+  },
+  "fred_DFEDTARL": {
+   "ok": true,
+   "rows": 3379,
+   "provenance": {
+    "source": "FRED, Federal Reserve Bank of St. Louis",
+    "url": "https://api.stlouisfed.org/fred/series/observations",
+    "rows": 3379,
+    "retrieved_at": "2026-12-31T16:54:22+00:00",
+    "series": "DFEDTARL",
+    "title": "Federal funds target range, lower limit (%)"
+   },
+   "latest": "2026-12-31"
+  },
+  "fred_RPONTSYD": {
+   "ok": true,
+   "rows": 1819,
+   "provenance": {
+    "source": "FRED, Federal Reserve Bank of St. Louis",
+    "url": "https://api.stlouisfed.org/fred/series/observations",
+    "rows": 1819,
+    "retrieved_at": "2026-12-31T16:54:22+00:00",
+    "series": "RPONTSYD",
+    "title": "Overnight repurchase agreements, Treasury securities purchased by the Fed ($ billions, daily)"
+   },
+   "latest": "2026-12-30"
+  },
+  "fred_RRPONTSYD": {
+   "ok": true,
+   "rows": 2304,
+   "provenance": {
+    "source": "FRED, Federal Reserve Bank of St. Louis",
+    "url": "https://api.stlouisfed.org/fred/series/observations",
+    "rows": 2304,
+    "retrieved_at": "2026-12-31T16:54:23+00:00",
+    "series": "RRPONTSYD",
+    "title": "Overnight reverse repurchase agreements, Treasury securities sold by the Fed ($ billions, daily)"
+   },
+   "latest": "2026-12-30"
+  },
+  "soma": {
+   "ok": true,
+   "rows": 434,
+   "provenance": {
+    "source": "Federal Reserve Bank of New York, SOMA holdings",
+    "url": "https://markets.newyorkfed.org/api/soma/tsy/get/asof/2026-12-23.json",
+    "rows": 434,
+    "retrieved_at": "2026-12-31T16:54:23+00:00",
+    "as_of": "2026-12-23"
+   },
+   "latest": "2026-12-23"
+  },
+  "soma_hist": {
+   "ok": true,
+   "rows": 10,
+   "provenance": {
+    "source": "Federal Reserve Bank of New York, SOMA holdings",
+    "url": "https://markets.newyorkfed.org/api/soma/tsy/get/asof/",
+    "rows": 10,
+    "retrieved_at": "2026-12-31T16:54:24+00:00",
+    "as_of_dates": [
+     "2026-10-21",
+     "2026-10-28",
+     "2026-11-04",
+     "2026-11-10",
+     "2026-11-18",
+     "2026-11-25",
+     "2026-12-02",
+     "2026-12-09",
+     "2026-12-16",
+     "2026-12-23"
+    ]
+   },
+   "latest": "2026-12-23"
+  },
+  "repo_2w": {
+   "ok": true,
+   "rows": 3,
+   "provenance": {
+    "source": "Federal Reserve Bank of New York, Markets Data API",
+    "url": "https://markets.newyorkfed.org/api/rp/repo/all/results/lastTwoWeeks.json",
+    "rows": 10,
+    "retrieved_at": "2026-12-31T16:54:24+00:00",
+    "bill_purchase_days": 2
+   },
+   "latest": "2026-12-31"
+  },
+  "bars_ES": {
+   "ok": true,
+   "rows": 2515,
+   "latest": "2026-12-30",
+   "provenance": {
+    "source": "Yahoo Finance chart API (ES=F, front-month continuous)",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/ES=F",
+    "rows": 2515,
+    "retrieved_at": "2026-12-31T16:54:24+00:00"
+   }
+  },
+  "bars_NQ": {
+   "ok": true,
+   "rows": 2515,
+   "latest": "2026-12-30",
+   "provenance": {
+    "source": "Yahoo Finance chart API (NQ=F, front-month continuous)",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/NQ=F",
+    "rows": 2515,
+    "retrieved_at": "2026-12-31T16:54:25+00:00"
+   }
+  },
+  "bars_CL": {
+   "ok": true,
+   "rows": 2513,
+   "latest": "2026-12-30",
+   "provenance": {
+    "source": "Yahoo Finance chart API (CL=F, front-month continuous)",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/CL=F",
+    "rows": 2513,
+    "retrieved_at": "2026-12-31T16:54:25+00:00"
+   }
+  },
+  "bars_GC": {
+   "ok": true,
+   "rows": 2438,
+   "latest": "2026-12-30",
+   "provenance": {
+    "source": "Yahoo Finance chart API (GC=F, front-month continuous)",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/GC=F",
+    "rows": 2438,
+    "retrieved_at": "2026-12-31T16:54:25+00:00"
+   }
+  },
+  "bars_ZN": {
+   "ok": true,
+   "rows": 2515,
+   "latest": "2026-12-30",
+   "provenance": {
+    "source": "Yahoo Finance chart API (ZN=F, front-month continuous)",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/ZN=F",
+    "rows": 2515,
+    "retrieved_at": "2026-12-31T16:54:25+00:00"
+   }
+  },
+  "bars_6J": {
+   "ok": true,
+   "rows": 2509,
+   "latest": "2026-12-30",
+   "provenance": {
+    "source": "Yahoo Finance chart API (6J=F, front-month continuous)",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/6J=F",
+    "rows": 2509,
+    "retrieved_at": "2026-12-31T16:54:25+00:00"
+   }
+  }
+ },
+ "checks": {
+  "settle_vs_dts": {
+   "n": 1146,
+   "corr": 0.977,
+   "median_abs_diff_bn": 1.4
+  },
+  "tga_h41_vs_dts": {
+   "n": 446,
+   "median_abs_diff_bn": 0.0
+  }
+ },
+ "stale": {},
+ "errors": {}
+}

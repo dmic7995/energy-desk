@@ -60,6 +60,7 @@ FEATURES = {
     "risk/volatility": ["#risk-volatility .kpi", "#risk-volatility canvas"],
     "risk/factors": ["#risk-factors select", "#risk-factors table"],
     "ops": [],
+    "liquidity": ["#liq-regime .liq-chip", "#liq-calendar table", "#liq-calendar svg"],
 }
 
 # Steps measured after a tab opens: sub-tabs to click and cards to scroll into view.
@@ -116,6 +117,7 @@ EXPECTED_404 = {
 
 # Old and shared links must open the right tab, on a fresh load and on an address change.
 HASH_ROUTES = {
+    "#liquidity": "panel-liquidity",
     "#eia": "panel-inventories",
     "#inventories": "panel-inventories",
     "#workbench": "panel-workbench",

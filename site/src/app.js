@@ -130,6 +130,9 @@
       ]);
     } else if (tabId === 'inventories') {
       loadScript('./tracker/eia_inventories_tab.js');
+    } else if (tabId === 'liquidity') {
+      await loadScript('./tracker/liquidity_tab.js');
+      if (window.LiquidityDesk) await window.LiquidityDesk.render();
     } else if (tabId === 'universe') {
       loadScript('./tracker/universe_tab.js');
     } else if (tabId === 'ops') {
@@ -2201,6 +2204,7 @@
 
     await new Promise((r) => setTimeout(r, 16));
     await renderOverview();
+    loadScript('./tracker/liquidity_tab.js').then(() => window.LiquidityDesk && window.LiquidityDesk.overview());
 
     routeFromHash();
     window.addEventListener('hashchange', routeFromHash);
@@ -2210,7 +2214,7 @@
     const hash = (location.hash || '').slice(1);
     if (!hash) return;
     const [t, s] = hash.split('?')[0].split('/'); // '?…' carries a shared workbench chart
-    if (['overview', 'markets', 'coverage', 'briefs', 'ops', 'workbench', 'inventories', 'eia', 'universe', 'risk'].includes(t)) showTab(t, s);
+    if (['overview', 'markets', 'coverage', 'briefs', 'ops', 'workbench', 'inventories', 'eia', 'universe', 'risk', 'liquidity'].includes(t)) showTab(t, s);
   }
 
   boot();

@@ -46,6 +46,12 @@ PUBLIC_DATA_ALLOWLIST = [
     "data/undercovered/history.json",
     "data/mining_expansion_plan.json",
     "data/runs/task-runs.jsonl",
+    "data/liquidity/regime.json",  # X. Liquidity tab (pipeline/liquidity/, W19): money-market regime
+    "data/liquidity/calendar.json",  # dated cash events with net amounts and labels
+    "data/liquidity/buybacks.json",  # estimated buyback windows, top 50 + coverage (from SEC filings)
+    "data/liquidity/swing_study.json",  # pre-registered swing-range study results
+    "data/liquidity/status.json",  # which sources answered
+    "data/lists/priority.json",  # brief priority: contracts, then the most affected coverage names
 ]
 
 PUBLIC_DIR_ALLOWLIST = [
@@ -59,6 +65,8 @@ PUBLIC_DIR_ALLOWLIST = [
     "data/briefs/data",
     "data/briefs/corp_intel",
     "data/briefs/quarterly",
+    "data/liquidity/brief",  # the weekday morning brief (HTML/JSON/MD) and its archive; sent.json holds only counts
+    "data/liquidity/contracts",  # ES NQ CL GC ZN 6J briefs
 ]
 
 
@@ -189,6 +197,31 @@ def _brief_quote_for_ticker(tk: str) -> dict:
     return out
 
 
+def inject_liquidity_overview(dist_index: str) -> None:
+    """Write the Overview's "Liquidity Today" lines into the page at build time, so the card does not grow after
+    load (it sits above the fold and moved everything below it: CLS). The tab script leaves built content alone."""
+    import html as _h
+    try:
+        reg = json.load(open("data/liquidity/regime.json", encoding="utf-8"))
+        cal = json.load(open("data/liquidity/calendar.json", encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    lab = {"known": "known", "announced": "announced", "estimated": "est."}
+    lis = "".join(f"<li>{_h.escape(x)}</li>" for x in (reg.get("summary") or [])[:4])
+    nxt = [d for d in cal.get("days", []) if not d.get("past") and d.get("events")][:4]
+    def money(v):
+        return "" if v is None else f" {'+' if v >= 0 else '−'}${abs(v):,.1f} bn"
+    parts = " · ".join(f"{d['date'][5:]} {' + '.join(e['title'] for e in d['events'])}{money(d.get('net_bn'))}"
+                       + (f" ({lab.get(d.get('net_label'), '')})" if d.get("net_label") else "") for d in nxt)
+    body = (f'<div id="ov-liquidity-body" data-built="{_h.escape(str(reg.get("as_of")))}"><ul class="liq-summary">{lis}</ul>'
+            f'<p class="muted">Next: {_h.escape(parts)}</p></div>')
+    with open(dist_index, "r", encoding="utf-8") as f:
+        page = f.read()
+    page = re.sub(r'<div id="ov-liquidity-body">.*?</div>', lambda m: body, page, count=1, flags=re.S)
+    with open(dist_index, "w", encoding="utf-8") as f:
+        f.write(page)
+
+
 def publish_api_section(dist):
     cfg_path = "data/api/config.json"
     if not os.path.exists(cfg_path):
@@ -293,6 +326,28 @@ def build_briefs_index(dist: str, include_workbooks: bool) -> None:
                 "href": f"./data/workbooks/xlsx/{name}",
             })
 
+    # Liquidity briefs first (the morning brief, then ES NQ CL GC ZN 6J), then every other brief in the
+    # priority order of data/lists/priority.json (the coverage names most affected by buyback windows first).
+    liq = []
+    if os.path.exists("data/liquidity/brief/latest.json"):
+        mb = json.load(open("data/liquidity/brief/latest.json", encoding="utf-8"))
+        liq.append({"ticker": "LIQUIDITY", "company": "Morning liquidity brief", "name": "latest.html", "kind": "Liquidity brief",
+                    "date": mb.get("date"), "bytes": os.path.getsize("data/liquidity/brief/latest.html") if os.path.exists("data/liquidity/brief/latest.html") else None,
+                    "href": "./data/liquidity/brief/latest.html", "priority": 0})
+    for i, code in enumerate(["ES", "NQ", "CL", "GC", "ZN", "6J"], 1):
+        hp = f"data/liquidity/contracts/{code}.html"
+        if os.path.exists(hp):
+            cj = json.load(open(f"data/liquidity/contracts/{code}.json", encoding="utf-8"))
+            liq.append({"ticker": code, "company": cj.get("markdown", "").split("\n", 1)[0].lstrip("# ").split(":")[0], "name": f"{code}.html",
+                        "kind": "Contract brief", "date": (cj.get("generated_at") or "")[:10], "bytes": os.path.getsize(hp),
+                        "href": f"./{hp}", "priority": i})
+    order = []
+    if os.path.exists("data/lists/priority.json"):
+        order = json.load(open("data/lists/priority.json", encoding="utf-8")).get("order") or []
+    rank = {t: i for i, t in enumerate(order)}
+    files.sort(key=lambda f: rank.get(str(f.get("ticker") or "").upper(), len(rank)))   # stable: keeps date order within a ticker
+    files = liq + files
+
     out = os.path.join(dist, "data/briefs/index.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
@@ -336,6 +391,7 @@ def main():
             shutil.copytree(src, os.path.join(dist, os.path.basename(src)))
 
     inject_tabula_adapter(os.path.join(dist, "tabula", "index.html"))
+    inject_liquidity_overview(os.path.join(dist, "index.html"))
 
     for rel in PUBLIC_DATA_ALLOWLIST:
         if os.path.exists(rel):

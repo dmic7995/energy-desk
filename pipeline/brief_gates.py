@@ -362,7 +362,8 @@ def source_numbers(tk: str) -> List[float]:
     vals: List[float] = []
     for p in (BRIEFS / "summaries" / f"{safe(tk)}.json", BRIEFS / "data" / f"{safe(tk)}.json",
               BRIEFS / "quants" / f"{safe(tk)}.json", BRIEFS / "deflators" / f"{safe(tk)}.json",
-              BRIEFS / "quarterly" / f"{safe(tk)}.json", BRIEFS / "figures" / f"{safe(tk)}.json"):
+              BRIEFS / "quarterly" / f"{safe(tk)}.json", BRIEFS / "figures" / f"{safe(tk)}.json",
+              BRIEFS / "liquidity" / f"{safe(tk)}.json"):
         flatten_numbers(load(p), vals)
     q = load(BRIEFS / "quants.json") or {}
     flatten_numbers(q.get("cross_sectional_ic"), vals)
@@ -478,15 +479,192 @@ def gate_draft(a) -> int:
     return finish("draft", rdir, per)
 
 
+# --------------------------------------------------------------------------------------------------
+# liquidity: the per-ticker context (equity briefs), the contract briefs and the morning brief
+LIQ = ROOT / "data" / "liquidity"
+LABELS = {"known", "announced", "estimated"}
+NOT_FIGURES = re.compile(
+    r"\b\d{4}-\d{2}-\d{2}\b|\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{2}-\d{2}\b|\b\d{2}-\d{2}:|\b[A-Z]{1,5}(?:-[A-Z])? \d{2}-\d{2}\b|"
+    r"\b\d{1,2}:\d{2}\s*(?:AM|PM)\b|\bv\d+\b|\b(?:2018-23|2024-26|2018-2023|2024 onward)\b|"
+    r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{1,2}, \d{4}\b|"
+    r"\b(?:10|60|252)\s+(?:sessions?|business days?)\b|\b(?:14|75)\s+(?:calendar )?days\b|\bq = 0\.10\b|\bQ[1-4] \d{4}\b|"
+    r"\b(?:E[1-8]|C1)\b|\b(?:50|30)% (?:up|down)\b|\b\d+-(?:Week|Year|Month)\b|\bITEM 2\.02\b|\bItem 2\.02\b|\b10b5-1\b|\b8-K\b|\b10-[QK]\b|"
+    r"\bH\.4\.1\b|\b6J\b|\bUS10Y\b|\bJP10Y\b|\btop 50\b|\bNasdaq-100\b|\bS&P 500\b|\b10-year\b|\b[0-9]+(?:st|nd|rd|th)\b", re.I)
+
+
+def _signed_match(x: float, dec: int, scales: List[float], vals: List[Any], unit: Optional[str] = None) -> bool:
+    """vals: numbers, or (number, unit) pairs; with pairs, a printed bn/mn must match a figure in the same unit."""
+    half = 0.5 * 10 ** (-dec) + 1e-9
+    u = (unit or "").lower()
+    want = "bn" if u.startswith("b") else "mn" if u.startswith("m") else None
+    for item in vals:
+        v, vu = (item if isinstance(item, tuple) else (item, None))
+        if want and vu is not None and want not in str(vu).lower().replace("billion", "bn").replace("million", "mn"):
+            continue
+        if any(abs(v - x * sc) <= half * sc for sc in scales):
+            return True
+    return False
+
+
+def trace_text(md: str, vals: List[float]) -> List[str]:
+    """Every number printed in a liquidity brief must equal one of the brief's own figures, sign included
+    (a drain printed as an add fails). Dates, clock times, version tags and labels are not figures; a
+    comma-free four-digit number from 1990 to 2100 is read as a year."""
+    text = NOT_FIGURES.sub(" ", md)
+    text = re.sub(r"https?://\S+|research/\S+|data/\S+|pipeline/\S+", " ", text)
+    bad = []
+    for m in NUM.finditer(text):
+        tok, unit = m.group(1), m.group(2)
+        try:
+            x, dec, scales = parse_written(tok, unit)
+        except ValueError:
+            continue
+        if dec == 0 and not unit and "," not in tok and 1990 <= x <= 2100:
+            continue
+        if dec == 0 and not unit and 0 <= x <= 10 and not tok.startswith(("+", "-", "−", "$")):
+            continue                                       # ordinals and small counts in prose
+        if SKIP_CONTEXT.search(text[max(0, m.start(1) - 12):m.start(1)]):
+            continue
+        if not _signed_match(x, dec, scales + [1.0], vals, unit):
+            bad.append(f"{tok}{unit or ''}")
+    return bad
+
+
+def _source_numbers(src: str, cache: Dict[str, List[float]]) -> Optional[List[float]]:
+    m = re.match(r"(data/\S+?\.(?:json|csv))", src or "")
+    if not m:
+        return None
+    path = m.group(1)
+    if path not in cache:
+        p = ROOT / path
+        vals: List[float] = []
+        if p.suffix == ".json" and p.exists():
+            flatten_numbers(load(p), vals)
+        elif p.suffix == ".csv" and p.exists():
+            for line in p.read_text(encoding="utf-8").splitlines()[-400:]:
+                for cell in line.split(","):
+                    try:
+                        vals.append(float(cell))
+                    except ValueError:
+                        pass
+        cache[path] = vals
+    return cache[path]
+
+
+def figure_check(doc: Dict[str, Any]) -> List[str]:
+    """Labels and sources present, and every figure that is not marked derived found again in its source file."""
+    fails = []
+    figs = doc.get("figures") or []
+    cache: Dict[str, List[float]] = {}
+    unfound = []
+    for f in figs:
+        v = f.get("value")
+        if f.get("derived") or isinstance(v, bool) or not isinstance(v, (int, float)):
+            continue
+        nums = _source_numbers(f.get("source", ""), cache)
+        if nums is None:
+            continue
+        dec = len(repr(float(v)).split(".")[1].rstrip("0")) if "." in repr(float(v)) else 0
+        tol = 0.5 * 10 ** (-min(dec, 6)) + 1e-9
+        if not any(abs(n - v) <= max(tol, 1e-9 * abs(v)) for n in nums):
+            unfound.append(f"{f['label']}={v}")
+    if unfound:
+        fails.append(f"{len(unfound)} figure(s) not found in their source file: {unfound[:5]}")
+    nolab = [f["label"] for f in figs if f.get("confidence") not in LABELS]
+    nosrc = [f["label"] for f in figs if not f.get("source")]
+    if nolab:
+        fails.append(f"{len(nolab)} figure(s) without a known/announced/estimated label: {nolab[:4]}")
+    if nosrc:
+        fails.append(f"{len(nosrc)} figure(s) without a source: {nosrc[:4]}")
+    for f in doc.get("sources") or []:
+        if not (ROOT / f).exists():
+            fails.append(f"source file missing: {f}")
+    return fails
+
+
+def wording_check(text: str) -> List[str]:
+    out = []
+    for m in RECO.finditer(text):
+        ctx = text[max(0, m.start() - 15):m.end() + 6]
+        if not RECO_OK.search(ctx):
+            out.append(ctx.strip())
+    return out
+
+
+def freshness(max_days: int = 4) -> List[str]:
+    fails = []
+    reg = load(LIQ / "regime.json") or {}
+    cal = load(LIQ / "calendar.json") or {}
+    today = datetime.now(timezone.utc).date()
+    for name, d in (("regime (SOFR)", reg.get("as_of")), ("calendar", cal.get("as_of"))):
+        if not d:
+            fails.append(f"{name}: missing")
+        elif (today - datetime.fromisoformat(d).date()).days > max_days:
+            fails.append(f"{name} is from {d}, more than {max_days} days old")
+    study = load(LIQ / "swing_study.json")
+    lock = load(ROOT / "research" / "liquidity" / "PREREG_LOCK.json") or {}
+    if study and study.get("prereg_sha256") != lock.get("sha256"):
+        fails.append("the swing study was run on a pre-registration that does not match the lock")
+    return fails
+
+
+def gate_liquidity(a) -> int:
+    """Per-ticker liquidity context for equity briefs (data/briefs/liquidity/<TK>.json)."""
+    rdir = run_dir(a.run_dir)
+    common = freshness()
+    per: Dict[str, Dict[str, Any]] = {}
+    for tk in a.tickers:
+        doc = load(BRIEFS / "liquidity" / f"{safe(tk)}.json")
+        if not doc:
+            per[tk] = {"fail": ["no liquidity context (run: python -m pipeline.liquidity.briefs tickers " + tk + ")"], "warn": []}
+            continue
+        fail = list(common) + figure_check(doc)
+        words = wording_check(" ".join(doc.get("text") or []))
+        if words:
+            fail.append(f"buy/sell wording: {words[:2]}")
+        warn = [] if doc.get("company") else ["no SEC quarterly filer under this ticker: context has the calendar and regime only"]
+        per[tk] = {"fail": fail, "warn": warn, "figures": len(doc.get("figures") or [])}
+    return finish("liquidity", rdir, per)
+
+
+def gate_contract(a) -> int:
+    """Contract briefs (data/liquidity/contracts/<C>.json) and the morning brief (name: morning)."""
+    rdir = run_dir(a.run_dir)
+    common = freshness()
+    per: Dict[str, Dict[str, Any]] = {}
+    for name in a.tickers:
+        p = LIQ / "brief" / "latest.json" if name.lower() == "morning" else LIQ / "contracts" / f"{name.upper()}.json"
+        doc = load(p)
+        if not doc:
+            per[name] = {"fail": [f"missing {p.relative_to(ROOT)} (run: python -m pipeline.liquidity.briefs {'morning' if name.lower() == 'morning' else 'contracts ' + name})"], "warn": []}
+            continue
+        vals: List[Any] = []
+        for f in doc.get("figures") or []:                                         # the brief's own figures only, with units
+            nums: List[float] = []
+            flatten_numbers(f.get("value"), nums)
+            vals += [(n, f.get("unit") or "") for n in nums]
+        flatten_numbers((load(LIQ / "buybacks.json") or {}).get("rule"), vals)      # the stated blackout rule (14 days)
+        md = doc.get("markdown") or ""
+        fail = list(common) + figure_check(doc)
+        bad = trace_text(md, vals)
+        if bad:
+            fail.append(f"{len(bad)} number(s) not traced to a figure or data file: {bad[:6]}")
+        words = wording_check(md)
+        if words:
+            fail.append(f"buy/sell wording: {words[:2]}")
+        per[name] = {"fail": fail, "warn": [], "figures": len(doc.get("figures") or []), "untraced": bad}
+    return finish("contract", rdir, per)
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("gate", choices=["history", "quant", "recon", "summary", "draft"])
+    ap.add_argument("gate", choices=["history", "quant", "recon", "summary", "draft", "liquidity", "contract"])
     ap.add_argument("--tickers", nargs="+", required=True)
     ap.add_argument("--run-dir")
     a = ap.parse_args(argv)
     a.tickers = [t for tk in a.tickers for t in tk.split(",") if t]
     return {"history": gate_history, "quant": gate_quant, "recon": gate_recon,
-            "summary": gate_summary, "draft": gate_draft}[a.gate](a)
+            "summary": gate_summary, "draft": gate_draft, "liquidity": gate_liquidity, "contract": gate_contract}[a.gate](a)
 
 
 if __name__ == "__main__":

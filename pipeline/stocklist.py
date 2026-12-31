@@ -102,7 +102,18 @@ def main() -> None:
                 "group": "Coverage",
             })
 
-    stocks.sort(key=lambda x: (0 if x["group"] == "Coverage" else 1, x["ticker"]))
+    # Coverage first, in the brief priority order (data/lists/priority.json: the names the liquidity and
+    # buyback calendar bears on most come first), then alphabetical; the futures contracts lead that list
+    # but are not stocks, so they stay out of this file (data/liquidity/contracts/ holds their briefs).
+    try:
+        prio = json.load(open("data/lists/priority.json", encoding="utf-8")).get("order") or []
+    except (OSError, ValueError):
+        prio = []
+    rank = {t: i for i, t in enumerate(prio)}
+    stocks.sort(key=lambda x: (0 if x["group"] == "Coverage" else 1, rank.get(x["ticker"], len(rank)), x["ticker"]))
+    for x in stocks:
+        if x["ticker"] in rank:
+            x["priority"] = rank[x["ticker"]] + 1
 
     today = datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
     out = {

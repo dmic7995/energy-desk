@@ -11,7 +11,11 @@ Stages, in order (each is a chain in .agents/hierarchy.yml):
   quant   brief-quant           quant suite (ml4t skills); gate: what each result may be cited as
   recon   brief-reconciliation  deflator and workbook; gate: industry match, circularity, holdout
   dossier brief-dossier         Mensura dossier and summary; gate: summary uses the checked deflator
+  liquidity brief-liquidity     buyback window, trailing buybacks, cash calendar and regime; gate: labels, freshness
   draft   brief-draft           article parts (packets go into each model's prompt); gate: numbers traced
+
+With --kind contract (tickers ES NQ CL GC ZN 6J) the stages are liqdata (liquidity-data), buybacks
+(liquidity-buybacks), study (liquidity-study) and contract (contract-brief); see research/liquidity/METHOD.md.
 
 For each stage it compiles the chain's skill packet with ai-skills-library (pipeline/skills_lib.py),
 saves it in the run folder, runs the chain's commands, then its gates. A failed gate stops the run.
@@ -38,7 +42,10 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 import skills_lib  # noqa: E402
 
 STAGES = [("prep", "brief-prep"), ("quant", "brief-quant"), ("recon", "brief-reconciliation"),
-          ("dossier", "brief-dossier"), ("draft", "brief-draft")]
+          ("dossier", "brief-dossier"), ("liquidity", "brief-liquidity"), ("draft", "brief-draft")]
+# --kind contract: the six futures briefs (ES NQ CL GC ZN 6J) from the liquidity desk's own chains
+CONTRACT_STAGES = [("liqdata", "liquidity-data"), ("buybacks", "liquidity-buybacks"), ("study", "liquidity-study"),
+                   ("contract", "contract-brief")]
 READY = {"recon": "recon", "draft": "briefs-draft"}   # CONTRACTS.md §A stages written on a pass
 RUNS = ROOT / "data" / "briefs" / "runs"
 
@@ -73,7 +80,8 @@ def run_cmd(argv: List[str], env: Dict[str, str], log: Path) -> int:
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--tickers", nargs="+", required=True)
-    ap.add_argument("--from", dest="start", choices=[s for s, _ in STAGES])
+    ap.add_argument("--kind", choices=["equity", "contract"], default="equity")
+    ap.add_argument("--from", dest="start", choices=[s for s, _ in STAGES + CONTRACT_STAGES])
     ap.add_argument("--only", help="comma-separated stages")
     ap.add_argument("--plan", action="store_true", help="resolve and print the stages; run nothing")
     ap.add_argument("--gates-only", action="store_true", help="skip the stage commands; run the gates on existing output")
@@ -82,8 +90,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--run-id")
     a = ap.parse_args(argv)
     tickers = [t.upper() for tk in a.tickers for t in tk.split(",") if t]
+    stages = CONTRACT_STAGES if a.kind == "contract" else STAGES
 
-    names = [s for s, _ in STAGES]
+    names = [s for s, _ in stages]
     todo = names[names.index(a.start):] if a.start else names
     if a.only:
         only = [s.strip() for s in a.only.split(",")]
@@ -106,7 +115,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     status = "pass"
     t0 = time.time()
     for stage in todo:
-        chain = dict(STAGES)[stage]
+        chain = dict(stages)[stage]
         spec = defs.get(chain)
         if not spec:
             print(f"FAIL: chain {chain} is not in .agents/hierarchy.yml")

@@ -1,0 +1,65 @@
+# Pre-registration: liquidity events and multi-day ranges in ES, NQ, CL, GC, ZN, 6J.
+# Fixed before any result was computed (see PREREG_LOCK.json for the hash and commit). pipeline/liquidity/swing_study.py
+# refuses to run if this file's hash differs from the lock. Changing it needs Daniel's approval and a new lock,
+# and every result then says which version it used. METHOD.md explains each choice.
+version: 1
+question: "Are multi-day high-low ranges wider (or narrower) around scheduled liquidity events than on matched ordinary days?"
+not_tested: "direction of price moves; any trading rule"
+
+contracts: [ES, NQ, CL, GC, ZN, 6J]
+data:
+  bars: "data/liquidity/bars/<code>.csv (Yahoo Finance front-month continuous, finished sessions only)"
+  panel: "data/liquidity/history.csv (point-in-time event inputs)"
+  buybacks: "data/liquidity/buybacks.json (estimated blackout share, top 50)"
+  start: "2018-01-02"
+
+periods:
+  discovery: ["2018-01-02", "2023-12-31"]
+  holdout: ["2024-01-01", "latest"]
+
+outcome:
+  primary: "log ratio of the mean daily log(high/low) in the window to the median daily log(high/low) over sessions t0-62..t0-3"
+  secondary: "log ratio of the 3-session swing log(max high / min low) over t0..t0+2 to the median 3-session swing over t0-62..t0-3; windows with a suspected roll gap excluded"
+  roll_gap: "an overnight gap |log(open/previous close)| above 5 times its median over the previous 60 sessions"
+  windows:   # sessions relative to t0, the first session on or after the event date
+    pre: [-2, -1]
+    event: [0, 2]
+    post: [3, 5]
+  baseline: [-62, -3]
+
+events:
+  E1_settle_drain: "Treasury settlement day with net cash to Treasury (public offering minus publicly held maturing, Treasury's figures) above 0 and in the top decile of settlement-day nets over the previous 252 business days"
+  E2_settle_add: "Treasury settlement day with net cash from Treasury below 0 and in the bottom decile of settlement-day nets over the previous 252 business days"
+  E3_tax_date: "IRS due dates Jan 15, Apr 15, Jun 15, Sep 15, Dec 15, moved to the next business day"
+  E4_quarter_end: "last business day of March, June, September, December"
+  E5_month_end: "last business day of the other eight months"
+  E6_fomc: "scheduled FOMC decision day (last day of the meeting)"
+  E7_blackout_heavy: "first session of each quarter on which the estimated cap-weighted share of the top 50 in buyback blackout rises above 50%"
+  E8_window_reopen: "first session after an E7 on which that share falls below 30%"
+  C1_scheduled_drains: "union of E1, E3 and E4 (pooled for power)"
+  dedupe_sessions: 5          # a same-class event within 5 sessions of the previous one is dropped
+
+controls:
+  pool: "sessions within 30 sessions either side of t0"
+  exclude_within: 3           # sessions within 3 of any event of any class are not controls
+  statistic: "median of the control sessions' outcome, computed with the same windows and baseline"
+  min_controls: 10
+
+inference:
+  effect: "mean over events of (event outcome - median control outcome)"
+  ci: "95% bootstrap over events, 10,000 resamples"
+  p_value: "two-sided sign-flip randomization of the per-event differences, 10,000 draws"
+  seed: 20180102
+  min_obs: 30                 # desk rule: fewer than 30 events in discovery is 'too few to judge'
+  holdout_min_obs: 10
+  multiple_testing: "Benjamini-Hochberg across every primary test (contracts x event classes x windows), q = 0.10"
+  verdicts:
+    replicated: "BH-significant in discovery with n >= 30, and the holdout effect has the same sign with one-sided p < 0.10 and n >= 10"
+    not_replicated: "BH-significant in discovery, holdout fails the test above"
+    holdout_too_small: "BH-significant in discovery, holdout n < 10"
+    not_significant: "n >= 30 in discovery, not BH-significant"
+    too_few_to_judge: "n < 30 in discovery"
+
+descriptive_only:   # reported without claims
+  - "E1 and E2 effects split by ON RRP on the session before t0: above vs at or below $200 bn"
+  - "share of each class's events that coincide with another class within 2 sessions"

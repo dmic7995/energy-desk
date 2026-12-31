@@ -49,6 +49,7 @@
             <button type="button" class="ptab" role="tab" data-tab="universe" aria-selected="false">VII. Universe</button>
             <button type="button" class="ptab" role="tab" data-tab="risk" aria-selected="false">VIII. Rates &amp; Risk</button>
             <button type="button" class="ptab" role="tab" data-tab="ops" aria-selected="false">IX. Operations</button>
+            <button type="button" class="ptab" role="tab" data-tab="liquidity" aria-selected="false">X. Liquidity</button>
           </div>
         </div>
         <button type="button" class="more-btn" id="more-btn" popovertarget="ptab-more"><svg class="pt-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span>More</span><span class="sr-only" id="more-now"></span></button>
@@ -66,6 +67,14 @@
       <!-- ==================== TAB I: OVERVIEW ==================== -->
       <section class="panel" id="panel-overview" role="tabpanel">
         <div class="kpi-grid" id="overview-kpis"></div>
+
+        <article class="card" id="ov-liquidity">
+          <div class="card-head">
+            <h2>✠ Liquidity Today</h2>
+            <button type="button" class="btn-link" data-jump="liquidity">Open Liquidity →</button>
+          </div>
+          <div id="ov-liquidity-body"><p class="muted">Loading the money-market regime…</p></div>
+        </article>
 
         <div class="two-col">
           <article class="card">
@@ -423,6 +432,37 @@
             <div id="ppi-reconciliation"><p class="muted">Loading…</p></div>
           </article>
         </div>
+      </section>
+
+      <!-- ==================== TAB X: LIQUIDITY ==================== -->
+      <section class="panel" id="panel-liquidity" role="tabpanel" hidden>
+        <article class="card" id="liq-regime">
+          <div class="card-head"><h2>✠ Money-Market Regime</h2><a class="btn-link" href="./data/liquidity/brief/latest.html" target="_blank" rel="noopener">Today's brief →</a></div>
+          <p class="muted">Where the calendar's amounts land: SOFR against IORB and the standing repo rate, the ON RRP buffer, reserves, and the TGA against Treasury's quarter-end plan. Bands are fixed in <code>research/liquidity/METHOD.md</code> §3.</p>
+          <div class="kpi-grid liq-chips"></div>
+          <ul class="liq-summary"></ul>
+          <p class="muted liq-meta"></p>
+        </article>
+        <article class="card" id="liq-calendar">
+          <div class="card-head"><h2>✠ Cash Calendar — Last 5 and Next 10 Business Days</h2></div>
+          <p class="muted">Net cash into the Treasury General Account. Above the line drains reserves (or ON RRP first); below adds. Labels: known (published), announced (published ahead), est. (a stated rule). Sources: TreasuryDirect, Daily Treasury Statement, NY Fed, Federal Reserve Board.</p>
+          <div class="liq-cal-body"></div>
+        </article>
+        <article class="card" id="liq-buybacks">
+          <div class="card-head"><h2>✠ Buyback Windows (Estimated)</h2></div>
+          <p class="muted">Top 50 US companies by market cap, plus the energy coverage list. Quarter-ends and earnings releases from each company's SEC filings; blackout by one stated rule (METHOD.md §4).</p>
+          <div class="liq-bb-body"></div>
+        </article>
+        <article class="card" id="liq-study">
+          <div class="card-head"><h2>✠ Swing-Range Study, Q1 2018 Onward (Pre-Registered)</h2></div>
+          <p class="muted">Are multi-day ranges in ES, NQ, CL, GC, ZN and 6J wider around these dates than on matched ordinary days? The test was fixed before any result (<code>research/liquidity/prereg.yml</code>).</p>
+          <div class="liq-study-body"></div>
+        </article>
+        <article class="card" id="liq-contracts">
+          <div class="card-head"><h2>✠ Briefs</h2></div>
+          <p class="muted">The weekday morning brief (sent by 7:20 AM CT) and a brief per contract. Research, not a recommendation.</p>
+          <div class="liq-links"></div>
+        </article>
       </section>
 
       <!-- ==================== TAB VI: INVENTORIES ==================== -->

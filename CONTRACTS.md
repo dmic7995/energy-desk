@@ -76,3 +76,30 @@ Written by `pipeline/brief_figures.py` from the summary: `quarters{<qkey>: {<lin
 - Briefs: `pipeline/brief_figures.py` adds a `risk` block (risk-free inputs, factors, VaR, FX, sector median betas) to `data/briefs/figures/<TK>.json`. A draft citing a beta gives its window and n; a VaR figure gives breaks against expected.
 - Tabula Mercatuum (`pipeline/mercatus.py`): US1M, US6M, US1Y, US3Y, US7Y and US20Y from `ust_par.csv`; USSW2, USSW5, USSW10 and USSW30 from `swaps_history.csv`; VIX and OVX listed from `data/bars/` (no fetch in mercatus).
 - `site/build.py` publishes `curve.json`, `swaps.json`, `var.json`, `volatility.json` and `universe_risk.json` (VIII. Rates & Risk); the CSV stores stay in the repository only.
+
+## L. Liquidity Desk (`data/liquidity/`, `data/briefs/liquidity/`, `data/lists/priority.json`)
+Built by `pipeline/liquidity/` in W19 (`.github/workflows/liquidity.yml`); method `research/liquidity/METHOD.md`.
+
+| File | Contents |
+|---|---|
+| `raw/<source>.json` | `{provenance, rows}` per source. A refetch with fewer than 95% of the stored rows is not saved. |
+| `bars/<ES\|NQ\|CL\|GC\|ZN\|6J>.csv` | Finished sessions only. Columns: `date,open,high,low,close,volume`. |
+| `history.csv` | One row per Fedwire business day since 2017-10. Point in time: reserves count from the Friday after the H.4.1 Wednesday. |
+| `calendar.json` | `days[]`: `date`, `events[]`, `net_bn`, `net_label`, `direction`, `pct_of_reserves`, `rrp_cover`, `flags`, `buyback`. Each event has `kind`, `title`, `net_bn`, `label` (known / announced / estimated), `detail` and `source`. |
+| `regime.json` | `items[]`: `key`, `value`, `unit`, `as_of`, `source`, `confidence`. Also `state` (funding, buffer, at_ceiling) and `summary[]`. |
+| `buybacks.json` | `companies[]`: rank, cap, shares source, `windows[]`, `next`, buybacks. `daily[]`: blackout share for `top50`, `top50_nasdaq` and `coverage`. Also `rule` and `caveats`. |
+| `swing_study.json` | Pre-registration version and hash, `tests[]` (contract × event × window: discovery and holdout n, pct, CI, p, q_bh, verdict), and `contracts{}`. |
+| `brief/latest.{json,md,html}`, `brief/archive/<date>.*`, `brief/sent.json` | The morning brief. `figures[]` lists every printed number with its source and label. `sent.json` holds dates and counts, never addresses. |
+| `contracts/<C>.{json,md,html}` | Contract briefs, in the same `figures` format. |
+| `data/briefs/liquidity/<TK>.json` | Per-ticker context read by the equity draft (`brief-liquidity` stage). |
+| `data/lists/priority.json` | `order` (contracts, then coverage by top-50 membership and buyback yield), `most_affected`, `reasons`. |
+
+Gates:
+- `python -m pipeline.liquidity.check data|buybacks|study`
+- `python pipeline/brief_gates.py contract --tickers morning ES NQ CL GC ZN 6J`
+- `python pipeline/brief_gates.py liquidity --tickers <TK>`
+
+The pre-registration (`research/liquidity/prereg.yml`) is locked by sha256 in `PREREG_LOCK.json`. Changing it needs Daniel's approval and a new lock.
+
+Email secrets, set only in GitHub Actions: `LIQUIDITY_BRIEF_TO`, `MAIL_USERNAME`, `MAIL_APP_PASSWORD`, and optionally `MAIL_SMTP_HOST`, `MAIL_SMTP_PORT`, `MAIL_FROM`.
+
