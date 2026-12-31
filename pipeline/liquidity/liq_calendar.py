@@ -119,11 +119,12 @@ def tax_days(year: int) -> List[Tuple[dt.date, str]]:
 
 # ---------------------------------------------------------------- Treasury settlements
 def dedupe_auctions(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Fiscal Data carries an announcement record and later a results record for the same auction. Keep one
-    row per (CUSIP, auction date), the results record when there is one, filling gaps from the other."""
+    """Fiscal Data and TreasuryDirect each carry an announcement record and later a results record for the
+    same auction. Keep one row per (CUSIP, issue date) - a reopening has its own issue date - preferring the
+    results record and filling gaps from the others."""
     best: Dict[Tuple[str, str], Dict[str, Any]] = {}
     for r in rows:
-        k = (r.get("cusip") or "", r.get("auction_date") or "")
+        k = (r.get("cusip") or "", r.get("issue_date") or "")
         if k not in best:
             best[k] = dict(r)
             continue

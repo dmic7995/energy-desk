@@ -78,7 +78,7 @@ def fetch_all(today: dt.date, status: Dict[str, Any]) -> None:
     for name, fn in jobs.items():
         try:
             rows, prov = fn()
-            key = "issue_date" if name in ("auctions", "upcoming") else "date"
+            key = "issue_date" if name in ("auctions", "upcoming", "td_auctions") else "date"
             save_raw(name, rows, prov, status, key)
         except Exception as e:  # noqa: BLE001
             old, _ = load_raw(name)
@@ -158,7 +158,7 @@ def all_auctions() -> List[Dict[str, Any]]:
     td, _ = load_raw("td_auctions")
     best: Dict[Tuple[str, str], Dict[str, Any]] = {}
     for r in fd + up + td:
-        k = (r.get("cusip") or "", r.get("auction_date") or "")
+        k = (r.get("cusip") or "", r.get("issue_date") or "")
         cur = best.get(k)
         if cur is None or (r.get("accepted") is not None and cur.get("accepted") is None) or (r.get("src") == "TreasuryDirect" and
                                                                                              (cur.get("accepted") is None) == (r.get("accepted") is None)):

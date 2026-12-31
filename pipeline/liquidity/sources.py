@@ -121,7 +121,10 @@ TD = "https://www.treasurydirect.gov/TA_WS/securities"
 
 
 def norm_td(r: Dict[str, Any]) -> Dict[str, Any]:
-    """TreasuryDirect auction record (TA_WS) in the same shape as norm_auction."""
+    """TreasuryDirect auction record (TA_WS) in the same shape as norm_auction. Key names are matched without
+    regard to case, since the service's capitalisation has varied (auctionDate / AuctionDate)."""
+    low = {k.lower(): v for k, v in r.items()}
+    r = type("R", (), {"get": staticmethod(lambda k, default=None: low.get(k.lower(), default))})()
     d = lambda k: (str(r.get(k) or "")[:10] or None)  # noqa: E731
     yes = lambda k: str(r.get(k) or "").lower() in ("yes", "y", "true")  # noqa: E731
     return {"cusip": r.get("cusip"), "type": r.get("securityType"), "term": r.get("securityTerm"), "reopening": yes("reopening"),
@@ -138,12 +141,15 @@ def treasurydirect(start: str, end: str, field: str = "issueDate") -> Tuple[List
     """TreasuryDirect's auction web service: announced and auctioned securities (the source of record;
     Fiscal Data's auctions dataset is a copy that can lag)."""
     out: List[Dict[str, Any]] = []
+    keys: List[str] = []
     for a, b in _chunks(start, end, 180):
         js = http_get(f"{TD}/search", {"startDate": a, "endDate": b, "dateFieldName": field, "format": "json"}).json()
+        if isinstance(js, list) and js and not keys:
+            keys = sorted(js[0].keys())
         out.extend(norm_td(r) for r in (js if isinstance(js, list) else []))
     ann = http_get(f"{TD}/announced", {"format": "json", "pagesize": 250}).json()
     out.extend(norm_td(r) for r in (ann if isinstance(ann, list) else []))
-    return out, prov("TreasuryDirect Auction Data web service (TA_WS)", f"{TD}/search", len(out), date_field=field)
+    return out, prov("TreasuryDirect Auction Data web service (TA_WS)", f"{TD}/search", len(out), date_field=field, record_keys=keys)
 
 
 def upcoming_auctions(since: Optional[str] = None) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
