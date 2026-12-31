@@ -1,4 +1,4 @@
-# Liquidity brief — Thu Dec 31, 2026, 1:36 PM CT
+# Liquidity brief — Thu Dec 31, 2026, 1:40 PM CT
 
 Data as of 2026-12-30 (SOFR), calendar from 2026-12-31. Research, not a recommendation. Labels: known / announced / est.
 
@@ -49,7 +49,7 @@ Large-settlement classes use the last 252 business days: drains above +53.8 bn, 
   - No replicated range effect falls in the next 10 sessions.
 
 ## Data notes
-- EIA inventories (W18): the latest fetch failed for crude_commercial, crude_spr, gasoline_total, natural_gas_working; the last good week is kept.
 - Settlement amounts agree with the Daily Treasury Statement at a correlation of 0.98 over 1146 days.
+- All sources answered.
 
 Sources: TreasuryDirect and Treasury Fiscal Data (auctions, Daily Treasury Statement), NY Fed Markets API, FRED (H.4.1, IORB), Federal Reserve Board (FOMC calendar), Treasury borrowing estimates, SEC EDGAR, Yahoo Finance (futures bars). Method: research/liquidity/METHOD.md. Desk: https://dmic7995.github.io/energy-desk/#liquidity

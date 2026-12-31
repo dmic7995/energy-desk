@@ -58,6 +58,6 @@ Pre-registered test (research/liquidity/prereg.yml v1); discovery 2018-2023, hol
 - Thu 2027-01-14: Treasury settlement, net +$14.0 bn (est.).
 
 ## Contract-specific context
-- EIA commercial crude stocks (ex-SPR) 423,309 thousand barrels for the week to 2026-12-18, +828 on the week, -0.02% against the 5-year average (last good week kept: the latest fetch failed). The weekly report is Wednesday 10:30 AM ET (Thursday after a Monday holiday).
+- EIA commercial crude stocks (ex-SPR) 428,269 thousand barrels for the week to 2026-12-25, +4,960 on the week, +1.31% against the 5-year average. The weekly report is Wednesday 10:30 AM ET (Thursday after a Monday holiday).
 
 Sources: data/liquidity/ (calendar, regime, buybacks, swing_study, bars); method research/liquidity/METHOD.md.

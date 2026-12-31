@@ -58,6 +58,6 @@ Pre-registered test (research/liquidity/prereg.yml v1); discovery 2018-2023, hol
 - Thu 2027-01-14: Treasury settlement, net +$14.0 bn (est.).
 
 ## Contract-specific context
-- Dollar index 106.81 on 2026-12-29.
+- Dollar index 107.00 on 2026-12-30.
 
 Sources: data/liquidity/ (calendar, regime, buybacks, swing_study, bars); method research/liquidity/METHOD.md.
