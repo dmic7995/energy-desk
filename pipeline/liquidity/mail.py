@@ -66,7 +66,13 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     brief = json.loads((BRIEF / "latest.json").read_text())
     html_body = (BRIEF / "latest.html").read_text()
-    today = dt.datetime.now(CT).date().isoformat()
+    now = dt.datetime.now(CT).date()
+    today = now.isoformat()
+    sys.path.insert(0, str(ROOT))
+    from pipeline.liquidity.liq_calendar import is_bday
+    if not is_bday(now) and not a.force:
+        print(f"SKIP: {today} is not a Fedwire business day (weekend or Federal Reserve holiday); no email")
+        return 0
     if brief["date"] != today:
         print(f"FAIL: latest brief is for {brief['date']}, not today {today}; build it first")
         return 1
