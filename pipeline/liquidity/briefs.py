@@ -278,8 +278,17 @@ def morning(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
             md.append("  - No replicated range effect falls in the next 10 sessions.")
     errs = {k: v for k, v in (status.get("errors") or {}).items() if v}
     md += ["", "## Data notes"]
+    def reason(v: str) -> str:
+        v = str(v).lower()
+        if "connect" in v or "timed out" in v or "max retries" in v:
+            return "the source did not answer; the stored rows were kept"
+        if "refetch returned" in v:
+            return "the refetch came back shorter than the stored rows, which were kept"
+        if "http" in v:
+            return "the source returned an error; the stored rows were kept"
+        return "fetch failed; see data/liquidity/status.json"
     if errs:
-        md += [f"- {k}: {v}" for k, v in list(errs.items())[:6]]
+        md += [f"- {k}: {reason(v)}." for k, v in list(errs.items())[:6]]
     if status.get("stale"):
         md.append(f"- Stale sources: {', '.join(status['stale'])}.")
     chk = status.get("checks", {}).get("settle_vs_dts")
