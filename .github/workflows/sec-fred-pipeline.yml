@@ -11,8 +11,12 @@ on:
         description: 'Space- or comma-separated tickers (blank = every coverage ticker that lacks something)'
         required: false
       steps:
-        description: 'Comma list of steps (blank = all): deflators,history,foreign,fills,actions,prep,workbooks,dossier,quants,figures'
+        description: 'Comma list of steps (blank = all): deflators,history,foreign,fills,actions,fit,prep,dossier,workbooks,gates,quants,figures'
         required: false
+      refit:
+        description: 'Refit the deflator for the tickers given, not only those without one'
+        type: boolean
+        default: false
       force:
         description: 'Rebuild prep, workbook (recorded deflator kept) and dossier for the tickers given'
         type: boolean
@@ -57,12 +61,14 @@ jobs:
           TICKERS: ${{ inputs.tickers }}
           STEPS: ${{ inputs.steps }}
           FORCE: ${{ inputs.force }}
+          REFIT: ${{ inputs.refit }}
         run: |
           T=$(echo "$TICKERS" | tr ',' ' ')
           ARGS=()
           [ -n "$T" ] && ARGS+=(--tickers $T)
           [ -n "$STEPS" ] && ARGS+=(--steps "$STEPS")
           [ "$FORCE" = "true" ] && ARGS+=(--force)
+          [ "$REFIT" = "true" ] && ARGS+=(--refit)
           python pipeline/data_backfill.py "${ARGS[@]}"
       - name: Save SEC cache
         if: always()

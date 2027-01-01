@@ -111,16 +111,7 @@ def build(tk: str, cm, keep_deflator: bool = False) -> dict:
         saved.write_text(json.dumps(choice, indent=1))
     macro = copy.deepcopy(json.loads(dfit.MACRO.read_text()))
     sid = choice["series_id"]
-    if sid.startswith("CUSTOM_FIT_"):
-        macro["series"][sid] = {"title": f"Custom-fitted output-price composite for {tk}", "bls_id": sid, "monthly": choice["monthly"],
-                                "components": [{"series": c["series"], "weight": c["weight"], "label": c.get("label") or c["series"]} for c in choice["components"]]}
-    title = macro["series"].get(sid, {}).get("title", sid)
-    override = {
-        "ppi_series": sid, "ppi_name": title, "deflator_type": choice["method"],
-        "deflator_rationale": choice["why"] + (" " + " ".join(choice["flags"]) if choice["flags"] else "")
-                              + " Candidates scored (R² of revenue changes on price changes): "
-                              + "; ".join(f"{c['series']} {c['r2']}" for c in choice["candidates"][:6]) + ".",
-    }
+    override = dfit.override_for(tk, choice, macro["series"])
     path, wb, kept = guarded_build(tk, lambda d: build_ppi_workbook(tk, fincept_doc=doc, macro_doc=macro, out_dir=d, deflator_override=override))
     return {"ticker": tk, "deflator": sid, "method": choice["method"] + kept, "r2": choice.get("r2"), "workbook": path.name if path else None,
             "workbook_gaps": {k: len(v) for k, v in (wb.get("missing") or {}).items()}}

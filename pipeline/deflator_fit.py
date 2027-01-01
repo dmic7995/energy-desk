@@ -212,6 +212,22 @@ def composite_monthly(macro: Dict[str, Any], comps: List[Dict[str, Any]]) -> Dic
     return {k: round(sum(c["weight"] * ms[c["series"]][k] / base[c["series"]] * 100 for c in comps), 4) for k in keys if all(base.values())}
 
 
+def override_for(tk: str, choice: Dict[str, Any], macro_series: Dict[str, Any]) -> Dict[str, Any]:
+    """The recorded deflator choice as the builders' subsector override (workbook and dossier use the same one).
+    A custom composite is added to macro_series (a copy the caller owns) so it can be looked up by its id."""
+    sid = choice["series_id"]
+    if sid.startswith("CUSTOM_FIT_") and choice.get("monthly"):
+        macro_series[sid] = {"title": f"Custom-fitted output-price composite for {tk}", "bls_id": sid, "monthly": choice["monthly"],
+                             "components": [{"series": c["series"], "weight": c["weight"], "label": c.get("label") or c["series"]}
+                                            for c in choice.get("components") or []]}
+    return {
+        "ppi_series": sid, "ppi_name": (macro_series.get(sid) or {}).get("title", sid), "deflator_type": choice["method"],
+        "deflator_rationale": choice["why"] + (" " + " ".join(choice["flags"]) if choice.get("flags") else "")
+                              + " Candidates scored (R² of revenue changes on price changes): "
+                              + "; ".join(f"{c['series']} {c['r2']}" for c in (choice.get("candidates") or [])[:6]) + ".",
+    }
+
+
 def main() -> int:
     import sec_common as sec
     ap = argparse.ArgumentParser()
