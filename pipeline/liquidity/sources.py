@@ -249,14 +249,15 @@ def _chunks(start: str, end: str, days: int = 360) -> Iterable[Tuple[str, str]]:
 
 
 def nyfed_rate(kind: str, start: str, end: str) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
-    """kind: sofr (secured) or effr (unsecured). percentRate plus the 1st/99th percentiles and volume."""
+    """kind: sofr (secured) or effr (unsecured). percentRate plus the 1st/25th/75th/99th percentiles and volume."""
     group = "secured" if kind == "sofr" else "unsecured"
     out: Dict[str, Dict[str, Any]] = {}
     for a, b in _chunks(start, end):
         js = nyfed(f"rates/{group}/{kind}/search.json", {"startDate": a, "endDate": b})
         for r in js.get("refRates") or []:
             out[r["effectiveDate"]] = {"date": r["effectiveDate"], "rate": num(r.get("percentRate")),
-                                       "p1": num(r.get("percentPercentile1")), "p99": num(r.get("percentPercentile99")),
+                                       "p1": num(r.get("percentPercentile1")), "p25": num(r.get("percentPercentile25")),
+                                       "p75": num(r.get("percentPercentile75")), "p99": num(r.get("percentPercentile99")),
                                        "volume_bn": num(r.get("volumeInBillions")),
                                        "target_low": num(r.get("targetRateFrom")), "target_high": num(r.get("targetRateTo"))}
     res = [out[d] for d in sorted(out)]
@@ -352,6 +353,8 @@ FRED_SERIES = {
     "DFEDTARL": "Federal funds target range, lower limit (%)",
     "RPONTSYD": "Overnight repurchase agreements, Treasury securities purchased by the Fed ($ billions, daily)",
     "WALCL": "Total assets of the Federal Reserve, Wednesday level ($ millions)",
+    "DCPF3M": "3-month AA financial commercial paper rate (%, Federal Reserve Board CP release)",
+    "DTB3": "3-month Treasury bill, secondary market rate (%, H.15)",
 }
 
 

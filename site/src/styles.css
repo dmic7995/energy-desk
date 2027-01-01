@@ -959,3 +959,74 @@ tr.liq-past .badge { color: var(--muted); }
 .liq-study-table td.liq-norep { color: var(--warn); }
 .liq-study-table td.liq-few { color: var(--muted); font-style: italic; }
 .liq-links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Chart downloads (tracker/chart_export.js): a PNG per chart card, a PDF per section */
+.chart-set-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; min-height: 30px; margin: 0 0 8px; }
+.chart-set-bar .chart-set-n { font-size: 0.78rem; }
+.chart-dl, .chart-set-btn { min-height: 36px; }
+.chart-set-btn[disabled], .chart-dl[disabled] { opacity: 0.55; cursor: default; }
+.chart-dl[aria-busy="true"], .chart-set-btn[aria-busy="true"] { cursor: progress; }
+.chart-dl-host { position: relative; }
+.chart-dl-float { position: absolute; bottom: 8px; right: 10px; z-index: 2; }
+@media (max-width: 640px) { .chart-set-bar { justify-content: space-between; } .chart-dl, .chart-set-btn { min-height: 44px; } }
+
+/* Liquidity analytics (liquidity_tab.js, data/liquidity/analytics.json) */
+.liq-stress-wrap { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 14px; align-items: start; }
+@media (max-width: 760px) { .liq-stress-wrap { grid-template-columns: 1fr; } }
+.liq-gauge, .liq-stress, .liq-rh, .liq-forest { width: 100%; height: auto; display: block; }
+.liq-gauge { max-width: 340px; }
+.lg-track { fill: none; stroke: var(--line); stroke-width: 14; }
+.lg-range { fill: none; stroke: var(--gilt); stroke-width: 14; stroke-opacity: 0.55; }
+.lg-tail { fill: none; stroke: var(--muted); stroke-width: 2; }
+.lg-iqr { fill: none; stroke: var(--accent); stroke-width: 8; stroke-opacity: 0.7; }
+.lg-edge { stroke: var(--muted); stroke-width: 1.5; }
+.lg-iorb { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 3 2; }
+.lg-needle { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.lg-hub { fill: var(--accent); }
+.lg-val { font: 600 26px var(--mono); fill: var(--ink); font-variant-numeric: tabular-nums; }
+.lg-lab { font: 11px var(--sans); fill: var(--muted); }
+.ls-base { fill: var(--surface-alt); stroke: var(--line); }
+.ls-heat { fill: var(--data-down); }
+.ls-lab { font: 500 12px var(--sans); fill: var(--ink); }
+.ls-val { font: 600 20px var(--mono); fill: var(--ink); font-variant-numeric: tabular-nums; }
+.ls-sub { font: 11px var(--sans); fill: var(--ink); }
+.ls-spark { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-opacity: 0.7; }
+.liq-ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.liq-ev-tile { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; background: var(--surface); display: grid; gap: 6px; align-content: start; }
+.liq-ev-tile.has-rep { border-left: 3px solid var(--accent); }
+.liq-ev-tile.today { background: var(--surface-alt); border: 2px solid var(--rule); }
+.liq-ev-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.liq-ev-tile h3 { margin: 0; font: 500 1rem/1.2 var(--sc); color: var(--ink); }
+.liq-ev-next { font: 600 1rem var(--mono); font-variant-numeric: tabular-nums; }
+.liq-ev-rep { margin: 0; padding-left: 1rem; font-size: 0.8rem; }
+.liq-ev-rep li { margin: 2px 0; }
+.rh-run.st-soft { fill: var(--data-up); fill-opacity: 0.55; }
+.rh-run.st-firm { fill: var(--data-neutral); fill-opacity: 0.45; }
+.rh-run.st-press { fill: var(--warn); fill-opacity: 0.7; }
+.rh-run.st-ceil { fill: var(--data-down); fill-opacity: 0.85; }
+.rh-run.st-unk { fill: var(--line); }
+.rh-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.8rem; color: var(--muted); }
+.rh-key { display: inline-flex; align-items: center; gap: 6px; }
+.rh-sw { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+.rh-sw.st-soft { background: var(--data-up); opacity: 0.55; }
+.rh-sw.st-firm { background: var(--data-neutral); opacity: 0.45; }
+.rh-sw.st-press { background: var(--warn); opacity: 0.7; }
+.rh-sw.st-ceil { background: var(--data-down); opacity: 0.85; }
+.liq-pill[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.liq-pill { min-height: 36px; cursor: pointer; }
+.fp-lab { font: 11.5px var(--sans); fill: var(--ink); }
+.fp-ci { stroke-width: 2; stroke: currentColor; }
+.fp-pt { fill: currentColor; }
+.fp-hold { fill: var(--surface); stroke: currentColor; stroke-width: 2; }
+.fp-rep { color: var(--accent); }
+.fp-norep { color: var(--warn); }
+.fp-ns { color: var(--muted); }
+.liq-heat-wrap { overflow-x: auto; }
+.liq-heat { min-width: 620px; width: 100%; height: auto; display: block; }
+.hm-drain { fill: var(--data-down); }
+.hm-add { fill: var(--data-up); }
+@media (max-width: 640px) { .liq-pill { min-height: 44px; } }
+.liq-ev-grid { align-items: start; }
+.liq-heat { max-width: 900px; }
+.liq-rh { max-width: 1000px; }
+.liq-forest { max-width: 920px; }

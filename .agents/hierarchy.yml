@@ -19,6 +19,7 @@ provides:
   citation_format: pipeline/sa_essay_style.md   # Daniel's article structure and sourcing rules
   liquidity_calendar: data/liquidity/calendar.json   # dated Treasury/Fed cash events with net amounts and labels (pipeline/liquidity/build.py)
   backtest: research/liquidity/prereg.yml            # the pre-registered tests whose results (swing_study.json) ml4t-backtest-overfitting counts and corrects
+  chart: site/src/tracker/liquidity_tab.js           # the desk draws its own SVG charts in DESIGN.md tokens; dashboard-design lays them out
 
 # This repo's local skills (also in .agents/skills/manifest.yml), with what they take and give.
 skills:
@@ -93,6 +94,14 @@ chains:
     steps: [skill-router, liquidity-desk, treasury-liquidity, fred-prices, ml4t-calendar-ops]
     run:
       - "python3 -m pipeline.liquidity.build"
+    gate:
+      - "python3 -m pipeline.liquidity.check data"
+
+  liquidity-analytics:
+    result: "Stress map ranked against each series' own history, rate gauge, regime history since 2018, event tiles by the pre-registered definitions with events since the lock, weekly flows"
+    steps: [skill-router, liquidity-desk, ml4t-regime-features, ml4t-drift-detection, dashboard-design]
+    run:
+      - "python3 -m pipeline.liquidity.analytics"
     gate:
       - "python3 -m pipeline.liquidity.check data"
 

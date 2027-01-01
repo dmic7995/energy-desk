@@ -73,7 +73,7 @@ def fetch_all(today: dt.date, status: Dict[str, Any]) -> None:
         "rrp": lambda: src.nyfed_repo_ops("reverserepo", start, end),
         "fomc": lambda: src.fomc_calendar(2018),
     }
-    for sid in ("WRESBAL", "WRBWFRBL", "WTREGEN", "WDTGAL", "IORB", "DFEDTARU", "DFEDTARL", "RPONTSYD", "RRPONTSYD"):
+    for sid in ("WRESBAL", "WRBWFRBL", "WTREGEN", "WDTGAL", "IORB", "DFEDTARU", "DFEDTARL", "RPONTSYD", "RRPONTSYD", "DCPF3M", "DTB3"):
         jobs[f"fred_{sid}"] = (lambda s=sid: src.fred(s, start))
     for name, fn in jobs.items():
         try:
@@ -313,6 +313,11 @@ def main(argv: Optional[List[str]] = None) -> int:
                              tga=load_raw("tga")[0], reserves_source=res_src, bill_purchases=(r2w or {}).get("bills") if isinstance(r2w, dict) else None)
     regime["generated_at"] = now_ct.isoformat(timespec="minutes")
     (OUT / "regime.json").write_text(json.dumps(regime, indent=1))
+    try:  # descriptive analytics on top of the calendar, regime and study (pipeline/liquidity/analytics.py)
+        from pipeline.liquidity import analytics as an
+        an.build(today)
+    except Exception as e:  # noqa: BLE001 - the calendar and regime still publish
+        status["analytics"] = {"ok": False, "error": str(e)[:300]}
     stale = {k: v.get("latest") for k, v in status.items() if v.get("latest") and k in ("sofr", "tga", "rrp", "flows")
              and (today - dt.date.fromisoformat(v["latest"][:10])).days > 5}
     (OUT / "status.json").write_text(json.dumps({"generated_at": now_ct.isoformat(timespec="minutes"), "today": today.isoformat(),

@@ -44,6 +44,17 @@ def check_data():
     for name in ("calendar.json", "regime.json"):
         if not load(name):
             fails.append(f"{name} missing")
+    an = load("analytics.json")
+    if not an:
+        warns.append("analytics.json missing (pipeline/liquidity/analytics.py)")
+    else:
+        for c in an.get("stress") or []:
+            if not c.get("source"):
+                fails.append(f"analytics: {c.get('key')} has no source")
+            if c.get("stress") is not None and not (0 <= c["stress"] <= 100):
+                fails.append(f"analytics: {c.get('key')} stress {c['stress']} outside 0-100")
+            if c.get("value") is None:
+                warns.append(f"analytics: {c.get('label')} has no value yet ({c.get('note') or 'no data'})")
     return fails, warns
 
 
