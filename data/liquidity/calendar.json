@@ -1,51 +1,7 @@
 {
- "as_of": "2026-12-31",
+ "as_of": "2027-01-01",
  "sessions_ahead": 10,
  "days": [
-  {
-   "date": "2026-12-23",
-   "weekday": "Wed",
-   "past": true,
-   "events": [],
-   "net_bn": null,
-   "net_label": null,
-   "direction": null,
-   "pct_of_reserves": null,
-   "rrp_cover": null,
-   "flags": {
-    "month_end": false,
-    "quarter_end": false,
-    "year_end": false
-   },
-   "buyback": {
-    "date": "2026-12-23",
-    "top50": {
-     "n": 50,
-     "in_blackout": 39,
-     "share_eq": 0.78,
-     "share_cap": 0.774,
-     "ttm_buybacks_open_bn": 93.9,
-     "label": "estimated"
-    },
-    "top50_nasdaq": {
-     "n": 22,
-     "in_blackout": 13,
-     "share_eq": 0.591,
-     "share_cap": 0.7,
-     "ttm_buybacks_open_bn": 93.9,
-     "label": "estimated"
-    },
-    "coverage": {
-     "n": 36,
-     "in_blackout": 35,
-     "share_eq": 0.972,
-     "share_cap": 0.999,
-     "ttm_buybacks_open_bn": 0.0,
-     "label": "estimated"
-    }
-   },
-   "dts_net_debt_bn": -4.8
-  },
   {
    "date": "2026-12-24",
    "weekday": "Thu",
@@ -381,7 +337,7 @@
   {
    "date": "2026-12-31",
    "weekday": "Thu",
-   "past": false,
+   "past": true,
    "events": [
     {
      "kind": "settlement",
@@ -1100,6 +1056,87 @@
      "label": "estimated"
     }
    }
+  },
+  {
+   "date": "2027-01-15",
+   "weekday": "Fri",
+   "past": false,
+   "events": [
+    {
+     "kind": "settlement",
+     "title": "Treasury settlement",
+     "gross_bn": 80.0,
+     "maturing_bn": 86.6,
+     "net_bn": -6.6,
+     "label": "estimated",
+     "detail": "29-Year 10-Month bond (estimated), 3-Year note (estimated)",
+     "maturing_basis": "coupons: par issued less the Fed's holdings as of 2026-12-30",
+     "estimated_rule": "repeats the 29-Year 10-Month bond cycle (92-day) at its latest size (2026-10-08); repeats the 3-Year note cycle (30-day) at its latest size (2026-12-07)",
+     "issues": [
+      {
+       "type": "Bond",
+       "term": "29-Year 10-Month",
+       "offering_mn": 22000.0,
+       "label": "estimated",
+       "rule": "repeats the 29-Year 10-Month bond cycle (92-day) at its latest size (2026-10-08)"
+      },
+      {
+       "type": "Note",
+       "term": "3-Year",
+       "offering_mn": 58000.0,
+       "label": "estimated",
+       "rule": "repeats the 3-Year note cycle (30-day) at its latest size (2026-12-07)"
+      }
+     ],
+     "source": "Treasury Fiscal Data: auctions_query and upcoming_auctions; NY Fed SOMA holdings"
+    },
+    {
+     "kind": "tax",
+     "title": "Tax due date",
+     "who": "individual estimated (Q4)",
+     "net_bn": 67.6,
+     "label": "estimated",
+     "detail": "corporate and non-withheld individual receipts; same due date a year earlier (2026-01-15), Daily Treasury Statement",
+     "source": "IRS due dates; Treasury Daily Treasury Statement (deposits)"
+    }
+   ],
+   "net_bn": 61.0,
+   "net_label": "estimated",
+   "direction": "drain",
+   "pct_of_reserves": 2.06,
+   "rrp_cover": 0.37,
+   "flags": {
+    "month_end": false,
+    "quarter_end": false,
+    "year_end": false
+   },
+   "buyback": {
+    "date": "2027-01-15",
+    "top50": {
+     "n": 50,
+     "in_blackout": 40,
+     "share_eq": 0.8,
+     "share_cap": 0.773,
+     "ttm_buybacks_open_bn": 109.1,
+     "label": "estimated"
+    },
+    "top50_nasdaq": {
+     "n": 22,
+     "in_blackout": 15,
+     "share_eq": 0.682,
+     "share_cap": 0.726,
+     "ttm_buybacks_open_bn": 84.6,
+     "label": "estimated"
+    },
+    "coverage": {
+     "n": 36,
+     "in_blackout": 35,
+     "share_eq": 0.972,
+     "share_cap": 0.999,
+     "ttm_buybacks_open_bn": 0.0,
+     "label": "estimated"
+    }
+   }
   }
  ],
  "notes": [
@@ -1107,5 +1144,5 @@
   "rrp_cover = share of a drain the ON RRP balance could absorb before reserves fall (1 = fully).",
   "Labels: known (published), announced (published ahead), estimated (rule stated in the event)."
  ],
- "generated_at": "2026-12-31T22:37-06:00"
+ "generated_at": "2027-01-01T07:15-06:00"
 }

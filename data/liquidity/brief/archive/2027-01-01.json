@@ -1,0 +1,408 @@
+{
+ "kind": "morning",
+ "generated_at": "2027-01-01T07:17-06:00",
+ "date": "2027-01-01",
+ "markdown": "# Liquidity brief \u2014 Fri Jan 1, 2027, 7:17 AM CT\n\nData as of 2026-12-30 (SOFR), calendar from 2027-01-01. Research, not a recommendation. Labels: known / announced / est.\n\n## Regime\n- Funding pressure, at the ceiling: SOFR 4.20% is +5 bp to IORB 4.15%; standing repo rate 4.25%.\n- ON RRP buffer drained at $22.3 bn: drains now fall on reserves.\n- Reserves $2,954 bn on 2026-12-30 (+43 bn over 4 weeks).\n- TGA $925 bn vs Treasury's $1,000 bn assumption for 2027-03-31: $75 bn still to raise (drain).\n\n## Today\n- Not a Fedwire business day; next is 2027-01-04.\n\n## Next 10 sessions\n\n| Date | Events | Net to TGA | Label | % of reserves | RRP can absorb | Study class |\n|---|---|---|---|---|---|---|\n| Mon 01-04 | \u2014 | n/a |  |  |  |  |\n| Tue 01-05 | Treasury settlement (4-Week bill, 8-Week bill, 17-Week bill) | -$22.0 bn | est. | -0.74% |  | large net paydown (add) |\n| Wed 01-06 | \u2014 | n/a |  |  |  |  |\n| Thu 01-07 | Treasury settlement (6-Week bill, 13-Week bill, 26-Week bill) | +$14.0 bn | est. | +0.47% | 100% |  |\n| Fri 01-08 | \u2014 | n/a |  |  |  |  |\n| Mon 01-11 | \u2014 | n/a |  |  |  |  |\n| Tue 01-12 | Treasury settlement (4-Week bill (estimated), 8-Week bill (estimated), 17-Week bi) | -$18.1 bn | est. | -0.61% |  |  |\n| Wed 01-13 | \u2014 | n/a |  |  |  |  |\n| Thu 01-14 | Treasury settlement (26-Week bill (estimated), 13-Week bill (estimated), 6-Week b) | +$14.0 bn | est. | +0.47% | 100% |  |\n| Fri 01-15 | Treasury settlement (29-Year 10-Month bond (estimated), 3-Year note (estimated)); Tax due date | +$61.0 bn | est. | +2.06% | 37% | tax due date |\n\nLarge-settlement classes use the last 252 business days: drains above +54.3 bn, paydowns below -19.4 bn.\n\n## Buyback windows (top 50, estimated)\n- 39 of 50 companies, 77% of their market cap, are in an estimated blackout today.\n- Estimated releases in the next 10 sessions: JPM 01-13, BAC 01-14, WFC 01-14, BLK 01-15, MS 01-15, GS 01-15.\n- Rule: blackout from 14 days before the quarter-end through the first business day after the earnings 8-K; open from the second business day after it. 10b5-1 plans keep buying through blackouts.\n\n## Contracts\n- **ES** (E-mini S&P 500) 7,315.50 on 2026-12-31; typical daily range 119.12 (1.58%).\n  - No replicated range effect falls in the next 10 sessions.\n- **NQ** (E-mini Nasdaq-100) 27,493.25 on 2026-12-31; typical daily range 694.12 (2.52%).\n  - No replicated range effect falls in the next 10 sessions.\n- **CL** (WTI crude oil) 80.87 on 2026-12-31; typical daily range 3.39 (3.77%).\n  - No replicated range effect falls in the next 10 sessions.\n- **GC** (Gold) 3,596.7 on 2026-12-31; typical daily range 85.8 (2.16%).\n  - No replicated range effect falls in the next 10 sessions.\n- **ZN** (10-year Treasury note) 104.8594 on 2026-12-31; typical daily range 0.4688 (0.45%).\n  - No replicated range effect falls in the next 10 sessions.\n- **6J** (Japanese yen) 0.0061450 on 2026-12-31; typical daily range 0.0000270 (0.43%).\n  - No replicated range effect falls in the next 10 sessions.\n\n## Data notes\n- Settlement amounts agree with the Daily Treasury Statement at a correlation of 0.98 over 1146 days.\n- All sources answered.\n\nSources: TreasuryDirect and Treasury Fiscal Data (auctions, Daily Treasury Statement), NY Fed Markets API, FRED (H.4.1, IORB), Federal Reserve Board (FOMC calendar), Treasury borrowing estimates, SEC EDGAR, Yahoo Finance (futures bars). Method: research/liquidity/METHOD.md. Desk: https://dmic7995.github.io/energy-desk/#liquidity",
+ "figures": [
+  {
+   "label": "SOFR",
+   "value": 4.2,
+   "unit": "%",
+   "source": "data/liquidity/regime.json (NY Fed, 2026-12-30)",
+   "confidence": "known"
+  },
+  {
+   "label": "EFFR",
+   "value": 4.14,
+   "unit": "%",
+   "source": "data/liquidity/regime.json (NY Fed, 2026-12-30)",
+   "confidence": "known"
+  },
+  {
+   "label": "IORB",
+   "value": 4.15,
+   "unit": "%",
+   "source": "data/liquidity/regime.json (FRED (Federal Reserve Board), 2026-12-30)",
+   "confidence": "known"
+  },
+  {
+   "label": "Fed funds target range",
+   "value": "4.00-4.25",
+   "unit": "%",
+   "source": "data/liquidity/regime.json (FRED (Federal Reserve Board), 2026-12-30)",
+   "confidence": "known"
+  },
+  {
+   "label": "Standing repo minimum bid rate",
+   "value": 4.25,
+   "unit": "%",
+   "source": "data/liquidity/regime.json (NY Fed repo operation results, 2026-12-31)",
+   "confidence": "known"
+  },
+  {
+   "label": "SOFR minus IORB",
+   "value": 5.0,
+   "unit": "bp",
+   "source": "data/liquidity/regime.json (computed from NY Fed and FRED, 2026-12-30)",
+   "confidence": "known"
+  },
+  {
+   "label": "Standing repo take-up",
+   "value": 20.5,
+   "unit": "$ bn",
+   "source": "data/liquidity/regime.json (NY Fed repo operation results, 2026-12-31)",
+   "confidence": "known"
+  },
+  {
+   "label": "ON RRP",
+   "value": 22.3,
+   "unit": "$ bn",
+   "source": "data/liquidity/regime.json (NY Fed reverse repo results, 2026-12-31)",
+   "confidence": "known"
+  },
+  {
+   "label": "Reserve balances",
+   "value": 2954.4,
+   "unit": "$ bn",
+   "source": "data/liquidity/regime.json (FRED WRBWFRBL (H.4.1, Wednesday level), 2026-12-30)",
+   "confidence": "known"
+  },
+  {
+   "label": "Reserve balances 4-week change",
+   "value": 43.1,
+   "unit": "$ bn",
+   "source": "data/liquidity/regime.json",
+   "confidence": "known"
+  },
+  {
+   "label": "Treasury General Account",
+   "value": 925.2,
+   "unit": "$ bn",
+   "source": "data/liquidity/regime.json (Daily Treasury Statement, 2026-12-30)",
+   "confidence": "known"
+  },
+  {
+   "label": "TGA vs Treasury's 2027-03-31 assumption",
+   "value": 74.8,
+   "unit": "$ bn",
+   "source": "data/liquidity/regime.json (U.S. Treasury press release sb0675, Treasury Announces Marketable Borrowing Estimates, 2026-12-30)",
+   "confidence": "announced"
+  },
+  {
+   "label": "TGA vs Treasury's 2027-03-31 assumption target",
+   "value": 1000,
+   "unit": "$ bn",
+   "source": "data/liquidity/regime.json",
+   "confidence": "announced"
+  },
+  {
+   "label": "TGA gap size",
+   "value": 74.8,
+   "unit": "$ bn",
+   "source": "data/liquidity/regime.json",
+   "confidence": "announced",
+   "derived": "abs(gap)"
+  },
+  {
+   "label": "Fed bill purchases, last 4 weeks",
+   "value": 4.2,
+   "unit": "$ bn",
+   "source": "data/liquidity/regime.json (NY Fed Treasury operations (reserve management purchases), 2026-12-21)",
+   "confidence": "known"
+  },
+  {
+   "label": "net 2027-01-05",
+   "value": -22.0,
+   "unit": "$ bn",
+   "source": "data/liquidity/calendar.json",
+   "confidence": "estimated"
+  },
+  {
+   "label": "pct reserves 2027-01-05",
+   "value": -0.74,
+   "unit": "%",
+   "source": "data/liquidity/calendar.json",
+   "confidence": "estimated"
+  },
+  {
+   "label": "net 2027-01-07",
+   "value": 14.0,
+   "unit": "$ bn",
+   "source": "data/liquidity/calendar.json",
+   "confidence": "estimated"
+  },
+  {
+   "label": "pct reserves 2027-01-07",
+   "value": 0.47,
+   "unit": "%",
+   "source": "data/liquidity/calendar.json",
+   "confidence": "estimated"
+  },
+  {
+   "label": "rrp cover 2027-01-07",
+   "value": 1.0,
+   "unit": "share",
+   "source": "data/liquidity/calendar.json",
+   "confidence": "estimated"
+  },
+  {
+   "label": "net 2027-01-12",
+   "value": -18.1,
+   "unit": "$ bn",
+   "source": "data/liquidity/calendar.json",
+   "confidence": "estimated"
+  },
+  {
+   "label": "pct reserves 2027-01-12",
+   "value": -0.61,
+   "unit": "%",
+   "source": "data/liquidity/calendar.json",
+   "confidence": "estimated"
+  },
+  {
+   "label": "net 2027-01-14",
+   "value": 14.0,
+   "unit": "$ bn",
+   "source": "data/liquidity/calendar.json",
+   "confidence": "estimated"
+  },
+  {
+   "label": "pct reserves 2027-01-14",
+   "value": 0.47,
+   "unit": "%",
+   "source": "data/liquidity/calendar.json",
+   "confidence": "estimated"
+  },
+  {
+   "label": "rrp cover 2027-01-14",
+   "value": 1.0,
+   "unit": "share",
+   "source": "data/liquidity/calendar.json",
+   "confidence": "estimated"
+  },
+  {
+   "label": "net 2027-01-15",
+   "value": 61.0,
+   "unit": "$ bn",
+   "source": "data/liquidity/calendar.json",
+   "confidence": "estimated"
+  },
+  {
+   "label": "pct reserves 2027-01-15",
+   "value": 2.06,
+   "unit": "%",
+   "source": "data/liquidity/calendar.json",
+   "confidence": "estimated"
+  },
+  {
+   "label": "rrp cover 2027-01-15",
+   "value": 0.37,
+   "unit": "share",
+   "source": "data/liquidity/calendar.json",
+   "confidence": "estimated"
+  },
+  {
+   "label": "E1 threshold",
+   "value": 54.3,
+   "unit": "$ bn",
+   "source": "data/liquidity/history.csv (top decile, previous 252 business days)",
+   "confidence": "known",
+   "derived": "90th percentile of settlement-day nets"
+  },
+  {
+   "label": "E2 threshold",
+   "value": -19.4,
+   "unit": "$ bn",
+   "source": "data/liquidity/history.csv (bottom decile, previous 252 business days)",
+   "confidence": "known",
+   "derived": "10th percentile of settlement-day nets"
+  },
+  {
+   "label": "blackout share cap",
+   "value": 0.774,
+   "unit": "share",
+   "source": "data/liquidity/buybacks.json",
+   "confidence": "estimated"
+  },
+  {
+   "label": "blackout count",
+   "value": 39,
+   "unit": "companies",
+   "source": "data/liquidity/buybacks.json",
+   "confidence": "estimated"
+  },
+  {
+   "label": "blackout universe",
+   "value": 50,
+   "unit": "companies",
+   "source": "data/liquidity/buybacks.json",
+   "confidence": "known"
+  },
+  {
+   "label": "ES close",
+   "value": 7315.5,
+   "unit": "index points",
+   "source": "data/liquidity/bars/ES.csv (2026-12-31)",
+   "confidence": "known"
+  },
+  {
+   "label": "ES median range",
+   "value": 119.125,
+   "unit": "index points",
+   "source": "data/liquidity/bars/ES.csv (60 sessions)",
+   "confidence": "known",
+   "derived": "median of high - low, last 60 sessions"
+  },
+  {
+   "label": "ES median range pct",
+   "value": 1.58,
+   "unit": "%",
+   "source": "data/liquidity/bars/ES.csv (60 sessions)",
+   "confidence": "known",
+   "derived": "median of log(high/low) x 100"
+  },
+  {
+   "label": "NQ close",
+   "value": 27493.25,
+   "unit": "index points",
+   "source": "data/liquidity/bars/NQ.csv (2026-12-31)",
+   "confidence": "known"
+  },
+  {
+   "label": "NQ median range",
+   "value": 694.125,
+   "unit": "index points",
+   "source": "data/liquidity/bars/NQ.csv (60 sessions)",
+   "confidence": "known",
+   "derived": "median of high - low, last 60 sessions"
+  },
+  {
+   "label": "NQ median range pct",
+   "value": 2.52,
+   "unit": "%",
+   "source": "data/liquidity/bars/NQ.csv (60 sessions)",
+   "confidence": "known",
+   "derived": "median of log(high/low) x 100"
+  },
+  {
+   "label": "CL close",
+   "value": 80.87000274658203,
+   "unit": "USD/bbl",
+   "source": "data/liquidity/bars/CL.csv (2026-12-31)",
+   "confidence": "known"
+  },
+  {
+   "label": "CL median range",
+   "value": 3.39,
+   "unit": "USD/bbl",
+   "source": "data/liquidity/bars/CL.csv (60 sessions)",
+   "confidence": "known",
+   "derived": "median of high - low, last 60 sessions"
+  },
+  {
+   "label": "CL median range pct",
+   "value": 3.77,
+   "unit": "%",
+   "source": "data/liquidity/bars/CL.csv (60 sessions)",
+   "confidence": "known",
+   "derived": "median of log(high/low) x 100"
+  },
+  {
+   "label": "GC close",
+   "value": 3596.699951171875,
+   "unit": "USD/oz",
+   "source": "data/liquidity/bars/GC.csv (2026-12-31)",
+   "confidence": "known"
+  },
+  {
+   "label": "GC median range",
+   "value": 85.85,
+   "unit": "USD/oz",
+   "source": "data/liquidity/bars/GC.csv (60 sessions)",
+   "confidence": "known",
+   "derived": "median of high - low, last 60 sessions"
+  },
+  {
+   "label": "GC median range pct",
+   "value": 2.16,
+   "unit": "%",
+   "source": "data/liquidity/bars/GC.csv (60 sessions)",
+   "confidence": "known",
+   "derived": "median of log(high/low) x 100"
+  },
+  {
+   "label": "ZN close",
+   "value": 104.859375,
+   "unit": "points",
+   "source": "data/liquidity/bars/ZN.csv (2026-12-31)",
+   "confidence": "known"
+  },
+  {
+   "label": "ZN median range",
+   "value": 0.46875,
+   "unit": "points",
+   "source": "data/liquidity/bars/ZN.csv (60 sessions)",
+   "confidence": "known",
+   "derived": "median of high - low, last 60 sessions"
+  },
+  {
+   "label": "ZN median range pct",
+   "value": 0.45,
+   "unit": "%",
+   "source": "data/liquidity/bars/ZN.csv (60 sessions)",
+   "confidence": "known",
+   "derived": "median of log(high/low) x 100"
+  },
+  {
+   "label": "6J close",
+   "value": 0.006144999992102385,
+   "unit": "USD per JPY",
+   "source": "data/liquidity/bars/6J.csv (2026-12-31)",
+   "confidence": "known"
+  },
+  {
+   "label": "6J median range",
+   "value": 2.7e-05,
+   "unit": "USD per JPY",
+   "source": "data/liquidity/bars/6J.csv (60 sessions)",
+   "confidence": "known",
+   "derived": "median of high - low, last 60 sessions"
+  },
+  {
+   "label": "6J median range pct",
+   "value": 0.43,
+   "unit": "%",
+   "source": "data/liquidity/bars/6J.csv (60 sessions)",
+   "confidence": "known",
+   "derived": "median of log(high/low) x 100"
+  },
+  {
+   "label": "settle vs DTS corr",
+   "value": 0.977,
+   "unit": "corr",
+   "source": "data/liquidity/status.json",
+   "confidence": "known"
+  },
+  {
+   "label": "settle vs DTS days",
+   "value": 1146,
+   "unit": "days",
+   "source": "data/liquidity/status.json",
+   "confidence": "known"
+  }
+ ],
+ "sources": [
+  "data/liquidity/calendar.json",
+  "data/liquidity/regime.json",
+  "data/liquidity/buybacks.json",
+  "data/liquidity/swing_study.json",
+  "data/liquidity/status.json",
+  "data/liquidity/history.csv",
+  "data/liquidity/bars/ES.csv",
+  "data/liquidity/bars/NQ.csv",
+  "data/liquidity/bars/CL.csv",
+  "data/liquidity/bars/GC.csv",
+  "data/liquidity/bars/ZN.csv",
+  "data/liquidity/bars/6J.csv"
+ ]
+}

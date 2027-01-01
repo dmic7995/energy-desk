@@ -1,16 +1,16 @@
 # NQ — E-mini Nasdaq-100: liquidity brief
 
-Dec 31, 2026. Research, not a recommendation. Front-month continuous futures (Yahoo NQ=F).
+Jan 1, 2027. Research, not a recommendation. Front-month continuous futures (Yahoo NQ=F).
 
 ## Where it trades
-- Close 27,819.25 index points on 2026-12-30.
-- Typical daily range (median, 60 sessions) 694.12 (2.52%); last session 565.00; last three sessions' swing 652.00.
+- Close 27,493.25 index points on 2026-12-31.
+- Typical daily range (median, 60 sessions) 694.12 (2.52%); last session 617.00; last three sessions' swing 995.25.
 
 ## Money-market regime
 - Funding pressure, at the ceiling: SOFR 4.20% is +5 bp to IORB 4.15%; standing repo rate 4.25%.
 - ON RRP buffer drained at $22.3 bn: drains now fall on reserves.
 - Reserves $2,954 bn on 2026-12-30 (+43 bn over 4 weeks).
-- TGA $925 bn vs Treasury's $850 bn assumption for 2026-12-31: $75 bn to run down (adds).
+- TGA $925 bn vs Treasury's $1,000 bn assumption for 2027-03-31: $75 bn still to raise (drain).
 
 ## What the study found for this contract
 Pre-registered test (research/liquidity/prereg.yml v1); discovery 2018-2023, holdout 2024 onward; BH q = 0.10 over all primary tests; fewer than 30 events = too few to judge.
@@ -46,7 +46,6 @@ Pre-registered test (research/liquidity/prereg.yml v1); discovery 2018-2023, hol
 | scheduled drains (pooled) | post | +9.0% | 63 | -2.2% | 39 | not significant |
 
 ## Next 10 sessions for this contract
-- Thu 2026-12-31: Treasury settlement; Year-end, net +$54.5 bn (est.).
 - Mon 2027-01-04: no scheduled event.
 - Tue 2027-01-05: Treasury settlement, net -$22.0 bn (est.).
 - Wed 2027-01-06: no scheduled event.
@@ -56,6 +55,7 @@ Pre-registered test (research/liquidity/prereg.yml v1); discovery 2018-2023, hol
 - Tue 2027-01-12: Treasury settlement, net -$18.1 bn (est.).
 - Wed 2027-01-13: no scheduled event.
 - Thu 2027-01-14: Treasury settlement, net +$14.0 bn (est.).
+- Fri 2027-01-15: Treasury settlement; Tax due date, net +$61.0 bn (est.).
 
 ## Contract-specific context
 - Buybacks: 13 of 22 of the Nasdaq-listed members of the top 50 (a proxy for Nasdaq-100 weight) are in an estimated blackout (70% of their cap); companies with open windows bought back $93.9 bn over their last four quarters.

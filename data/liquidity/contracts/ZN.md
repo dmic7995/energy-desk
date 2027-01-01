@@ -1,16 +1,16 @@
 # ZN — 10-year Treasury note: liquidity brief
 
-Dec 31, 2026. Research, not a recommendation. Front-month continuous futures (Yahoo ZN=F).
+Jan 1, 2027. Research, not a recommendation. Front-month continuous futures (Yahoo ZN=F).
 
 ## Where it trades
-- Close 105.8125 points on 2026-12-30.
-- Typical daily range (median, 60 sessions) 0.4688 (0.45%); last session 0.3281; last three sessions' swing 0.6406.
+- Close 104.8594 points on 2026-12-31.
+- Typical daily range (median, 60 sessions) 0.4688 (0.45%); last session 0.9375; last three sessions' swing 1.1719.
 
 ## Money-market regime
 - Funding pressure, at the ceiling: SOFR 4.20% is +5 bp to IORB 4.15%; standing repo rate 4.25%.
 - ON RRP buffer drained at $22.3 bn: drains now fall on reserves.
 - Reserves $2,954 bn on 2026-12-30 (+43 bn over 4 weeks).
-- TGA $925 bn vs Treasury's $850 bn assumption for 2026-12-31: $75 bn to run down (adds).
+- TGA $925 bn vs Treasury's $1,000 bn assumption for 2027-03-31: $75 bn still to raise (drain).
 
 ## What the study found for this contract
 Pre-registered test (research/liquidity/prereg.yml v1); discovery 2018-2023, holdout 2024 onward; BH q = 0.10 over all primary tests; fewer than 30 events = too few to judge.
@@ -46,7 +46,6 @@ Pre-registered test (research/liquidity/prereg.yml v1); discovery 2018-2023, hol
 | scheduled drains (pooled) | post | +7.0% | 63 | +1.3% | 39 | not significant |
 
 ## Next 10 sessions for this contract
-- Thu 2026-12-31: Treasury settlement; Year-end, net +$54.5 bn (est.).
 - Mon 2027-01-04: no scheduled event.
 - Tue 2027-01-05: Treasury settlement, net -$22.0 bn (est.).
 - Wed 2027-01-06: no scheduled event.
@@ -56,10 +55,10 @@ Pre-registered test (research/liquidity/prereg.yml v1); discovery 2018-2023, hol
 - Tue 2027-01-12: Treasury settlement, net -$18.1 bn (est.).
 - Wed 2027-01-13: no scheduled event.
 - Thu 2027-01-14: Treasury settlement, net +$14.0 bn (est.).
+- Fri 2027-01-15: Treasury settlement; Tax due date, net +$61.0 bn (est.).
 
 ## Contract-specific context
-- Nominal coupon supply settling in the next 10 sessions: 7-Year note 12-31 (44 bn, known), 2-Year note 12-31 (69 bn, known), 5-Year note 12-31 (70 bn, known).
-- TIPS settling: 4-Year 10-Month TIPS 12-31 (24 bn, known).
+- Nominal coupon supply settling in the next 10 sessions: 29-Year 10-Month bond 01-15 (22 bn, est.), 3-Year note 01-15 (58 bn, est.).
 - 10-year Treasury yield 5.20% on 2026-12-31.
 
 Sources: data/liquidity/ (calendar, regime, buybacks, swing_study, bars); method research/liquidity/METHOD.md.

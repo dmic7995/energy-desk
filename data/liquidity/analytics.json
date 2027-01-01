@@ -1,6 +1,6 @@
 {
- "generated_at": "2027-01-01T04:37+00:00",
- "today": "2026-12-31",
+ "generated_at": "2027-01-01T13:17+00:00",
+ "today": "2027-01-01",
  "stress": [
   {
    "key": "sofr_iorb",
@@ -2898,14 +2898,14 @@
   {
    "event": "E1_settle_drain",
    "definition": "Treasury settlement day with net cash to Treasury (public offering minus publicly held maturing, Treasury's figures) above 0 and in the top decile of settlement-day nets over the previous 252 business days",
-   "next": "2026-12-31",
-   "sessions_away": 0,
-   "today": true,
-   "horizon_note": null,
+   "next": null,
+   "sessions_away": null,
+   "today": false,
+   "horizon_note": "settlement amounts are known or announced through 2027-01-15",
    "replicated": [],
    "tests_judged": 18,
    "tests_total": 18,
-   "past_events": 119
+   "past_events": 120
   },
   {
    "event": "E2_settle_add",
@@ -2934,14 +2934,14 @@
   {
    "event": "E4_quarter_end",
    "definition": "last business day of March, June, September, December",
-   "next": "2026-12-31",
-   "sessions_away": 0,
-   "today": true,
+   "next": "2027-03-31",
+   "sessions_away": 60,
+   "today": false,
    "horizon_note": null,
    "replicated": [],
    "tests_judged": 0,
    "tests_total": 18,
-   "past_events": 36
+   "past_events": 37
   },
   {
    "event": "E5_month_end",
@@ -3104,14 +3104,14 @@
   {
    "event": "C1_scheduled_drains",
    "definition": "union of E1, E3 and E4 (pooled for power)",
-   "next": "2026-12-31",
-   "sessions_away": 0,
-   "today": true,
+   "next": "2027-01-15",
+   "sessions_away": 9,
+   "today": false,
    "horizon_note": null,
    "replicated": [],
    "tests_judged": 18,
    "tests_total": 18,
-   "past_events": 162
+   "past_events": 163
   }
  ],
  "flows_weekly": [
