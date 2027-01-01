@@ -61,7 +61,8 @@ def run_main(tmp_path, monkeypatch, api_rows, release_rows, previous=None):
 
     def fake_api(key, route, sid, start, end):
         rows = api_rows(sid)
-        return rows, ("BCF" if "natural-gas" in route else "MBBL"), {"source": "eia_api", "url": "u", "series_id": sid,
+        unit = "BCF" if "natural-gas" in route else "%" if sid == "WPULEUS3" else "MBBL/D" if sid.endswith("US2") else "MBBL"
+        return rows, unit, {"source": "eia_api", "url": "u", "series_id": sid,
                                                                       "server_total": len(rows), "retrieved": len(rows)}
     monkeypatch.setattr(src, "eia_api", fake_api)
     monkeypatch.setattr(src, "eia_release_gas", lambda: (release_rows, "bcf", {"url": src.WNGSR, "release_date": "r"}))

@@ -13,7 +13,8 @@ The scripts in `pipeline/` that fetch, check and store the desk's market and mac
 | Quotes and closes | `feeds.py`, `mercatus.py` | `data/summary.json`, `data/bars/<SYM>.csv` (daily OHLC) |
 | Stock list | `stocklist.py` | `data/stocks.json` |
 | Macro deflators (PPI, CPI) | `fincept_macro.py`, `fetch_fred.py` | `data/fincept/macro_deflators.json` |
-| EIA weekly inventories (W18, direct from EIA; checks in `eia_sources.py`) | `eia_inventories_5y.py` | `data/eia/inventories_5y.json` |
+| EIA weekly inventories (W18, direct from EIA; checks in `eia_sources.py`): stocks incl. Cushing, refining, crude supply, product demand, gas storage by region, each with a `group` | `eia_inventories_5y.py` | `data/eia/inventories_5y.json` |
+| EIA derived (no fetch): seasonal surprise (same definition as universe reactions), days of supply, net crude imports, crude + gasoline + distillate; gate `--check` | `eia_analytics.py` | `data/eia/analytics.json` |
 | Crypto order flow | `crypto_flow.py` | `data/flow/<COIN>_1m.csv` (7-day window) |
 | Anomaly scan and fix | `anomaly_scan.py`, `anomaly_fix.py` | `data/briefs/anomalies/` |
 | Energy universe: listed energy companies by SEC SIC code, rolling metrics in Polars (CONTRACTS.md §J) | `energy_universe.py`, `universe_metrics.py` | `data/universe/energy.json`, `data/universe/metrics.json`, `exports/breve/energy_universe.json` |

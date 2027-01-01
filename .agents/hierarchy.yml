@@ -105,6 +105,15 @@ chains:
     gate:
       - "python3 -m pipeline.liquidity.check data"
 
+  inventories-analytics:
+    result: "EIA weekly stocks, refining, supply, demand and regional gas storage with 5-year bands; seasonal surprise against the same-week norm; days of supply, net imports and combined stocks"
+    steps: [skill-router, energy-data-pipeline, eia-data, dashboard-design]
+    run:
+      - "python3 pipeline/eia_inventories_5y.py"
+      - "python3 pipeline/eia_analytics.py"
+    gate:
+      - "python3 pipeline/eia_analytics.py --check"
+
   liquidity-buybacks:
     result: "Top 50 US companies by market cap plus the coverage list: fiscal quarters, releases, estimated blackouts, buyback dollars"
     steps: [skill-router, liquidity-desk, buyback-windows, sec-edgar-filings]

@@ -13,6 +13,21 @@
   const FRED_URL = ['./data/fincept/fred_series.json', '../data/fincept/fred_series.json'];
   const STOCKS_URL = ['./data/stocks.json', '../data/stocks.json'];
   const PPI_URL = ['./data/briefs/ppi_reconciliation.json', '../data/briefs/ppi_reconciliation.json'];
+  const SUMMARY_URL = ['./data/summary.json', '../data/summary.json'];
+  const BARS_INDEX_URL = ['./data/bars/index.json', '../data/bars/index.json'];
+  const EIA_AN_URL = ['./data/eia/analytics.json', '../data/eia/analytics.json'];
+  const LIQ_AN_URL = ['./data/liquidity/analytics.json', '../data/liquidity/analytics.json'];
+  const LIQ_HIST_URL = ['./data/liquidity/history.csv', '../data/liquidity/history.csv'];
+  // history.csv columns offered in the workbench: [column, label, unit, scale]
+  const LIQ_COLS = [
+    ['sofr', 'SOFR', '%', 1], ['effr', 'Effective fed funds rate (EFFR)', '%', 1], ['iorb', 'Interest on reserve balances (IORB)', '%', 1],
+    ['sofr_iorb_bp', 'SOFR minus IORB', 'bp', 1], ['sofr_p99', 'SOFR 99th percentile', '%', 1], ['rrp_bn', 'ON RRP balance', '$ bn', 1],
+    ['srf_bn', 'Standing repo take-up', '$ bn', 1], ['reserves_mn', 'Reserve balances (H.4.1, as first usable)', '$ bn', 1e-3],
+    ['tga_mn', 'Treasury General Account', '$ bn', 1e-3], ['tga_change_mn', 'TGA daily change', '$ bn', 1e-3],
+    ['settle_net_mn', 'Net Treasury settlement cash', '$ bn', 1e-3], ['dts_debt_net_mn', 'Net debt cash (Daily Treasury Statement)', '$ bn', 1e-3],
+  ];
+  const LIQ_FUT = [['ES', 'E-mini S&P 500 futures'], ['NQ', 'E-mini Nasdaq-100 futures'], ['CL', 'WTI crude futures'],
+    ['GC', 'Gold futures'], ['ZN', '10-year Treasury note futures'], ['6J', 'Japanese yen futures']];
   const MARKET = [
     ['WTI', 'WTI crude ($/bbl)'], ['BRENT', 'Brent crude ($/bbl)'], ['GOLD', 'Gold ($/oz)'], ['SILVER', 'Silver ($/oz)'],
     ['DXY', 'US dollar index'], ['SPX', 'S&P 500'], ['RUT', 'Russell 2000'], ['US10Y', 'US 10Y yield (%)'],
@@ -64,9 +79,30 @@
     cache.set(id, p);
     return p;
   }
-  function barsLoader(file) {
+  let liqHist = null;   // history.csv parsed once, shared by every liquidity series
+  function liqColumns() {
+    if (!liqHist) {
+      liqHist = getText(LIQ_HIST_URL).then((txt) => {
+        if (!txt) return null;
+        const lines = txt.trim().split(/\r?\n/);
+        const head = lines[0].split(',');
+        return { head, rows: lines.slice(1).map((ln) => ln.split(',')) };
+      });
+    }
+    return liqHist;
+  }
+  function liqLoader(col, scale) {
     return async () => {
-      const txt = await getText([`./data/bars/${file}.csv`, `../data/bars/${file}.csv`]);
+      const t = await liqColumns();
+      if (!t) return [];
+      const di = t.head.indexOf('date'), ci = t.head.indexOf(col);
+      if (ci < 0) return [];
+      return t.rows.filter((c) => c[ci] !== '' && c[ci] != null).map((c) => [c[di], parseFloat(c[ci]) * scale]);
+    };
+  }
+  function barsLoader(file, dir = 'data/bars') {
+    return async () => {
+      const txt = await getText([`./${dir}/${file}.csv`, `../${dir}/${file}.csv`]);
       if (!txt) return [];
       const lines = txt.trim().split(/\r?\n/);
       const head = lines[0].split(',');
@@ -75,17 +111,47 @@
     };
   }
   async function buildCatalog() {
-    const [eia, fred, stocks, ppi] = await Promise.all([getJSON(EIA_URL), getJSON(FRED_URL), getJSON(STOCKS_URL), getJSON(PPI_URL)]);
+    const [eia, fred, stocks, ppi, summary, barsIdx, eiaAn, liqAn] = await Promise.all([getJSON(EIA_URL), getJSON(FRED_URL), getJSON(STOCKS_URL),
+      getJSON(PPI_URL), getJSON(SUMMARY_URL), getJSON(BARS_INDEX_URL), getJSON(EIA_AN_URL), getJSON(LIQ_AN_URL)]);
     await new Promise((r) => setTimeout(r, 0));
-    if (eia && eia.series) {
-      for (const [k, s] of Object.entries(eia.series)) {
-        if (!s.series || !s.series.length) continue;
-        addSeries({ id: 'eia:' + k, label: s.label, group: 'EIA weekly inventories', unit: s.unit, source: 'EIA Open Data API v2', eia: s,
-          load: async () => (s.history && s.history.length ? s.history : s.series).map((o) => [o.period, o.value]) });
+    const addEia = (k, s, src) => {
+      if (!s || !s.series || !s.series.length) return;
+      addSeries({ id: 'eia:' + k, label: s.label, group: `EIA weekly — ${s.group || 'Stocks'}`, unit: s.unit, source: src, eia: s,
+        load: async () => (s.history && s.history.length ? s.history : s.series).map((o) => [o.period, o.value]) });
+    };
+    if (eia && eia.series) for (const [k, s] of Object.entries(eia.series)) addEia(k, s, 'EIA Open Data API v2');
+    if (eiaAn && eiaAn.derived) for (const [k, s] of Object.entries(eiaAn.derived)) addEia(k, s, `Derived from EIA weekly data: ${s.formula || ''}`);
+    if (eiaAn && eiaAn.surprise) {
+      for (const [k, r] of Object.entries(eiaAn.surprise)) {
+        const s = eia && eia.series && eia.series[k];
+        if (!s || !s.history) continue;
+        addSeries({ id: 'eiachg:' + k, label: `${r.label} — weekly change`, group: 'EIA weekly — changes (build/draw)', unit: r.unit, source: 'EIA Open Data API v2 (week-over-week)',
+          load: async () => s.history.slice(1).map((o, i) => [o.period, o.value - s.history[i].value]) });
       }
     }
-    for (const [f, label] of MARKET) {
-      addSeries({ id: 'bar:' + f, label, group: 'Markets (daily closes)', unit: '', source: 'Tabula daily bars', load: barsLoader(f) });
+    // Markets: every Tabula symbol with a bar file (names and units from data/summary.json); the fixed list if that is missing
+    const files = barsIdx && barsIdx.files ? new Set(barsIdx.files) : null;
+    const sum = (summary && summary.series) || {};
+    const mk = Object.keys(sum).filter((k) => !k.startsWith('S_') && (!files || files.has(k)));
+    if (mk.length) {
+      for (const k of mk.sort()) addSeries({ id: 'bar:' + k, label: `${sum[k].name || k}${sum[k].unit ? ` (${sum[k].unit})` : ''}`, group: 'Markets (daily closes)', unit: sum[k].unit || '', source: 'Tabula daily bars', load: barsLoader(k) });
+    } else {
+      for (const [f, label] of MARKET) addSeries({ id: 'bar:' + f, label, group: 'Markets (daily closes)', unit: '', source: 'Tabula daily bars', load: barsLoader(f) });
+    }
+    // Liquidity: Treasury and Fed cash, rates and the six contracts (data/liquidity/, W19)
+    for (const [col, label, unit, scale] of LIQ_COLS) {
+      addSeries({ id: 'liq:' + col, label: `${label} (${unit})`, group: 'Liquidity — Treasury & Fed (daily)', unit, source: 'NY Fed, Federal Reserve Board (FRED), TreasuryDirect, Daily Treasury Statement via data/liquidity/history.csv', load: liqLoader(col, scale) });
+    }
+    addSeries({ id: 'liq:sofr_tail', label: 'SOFR 99th percentile minus SOFR (bp)', group: 'Liquidity — Treasury & Fed (daily)', unit: 'bp', source: 'NY Fed Markets Data API',
+      load: async () => { const a = await liqLoader('sofr_p99', 1)(); const b = new Map(await liqLoader('sofr', 1)()); return a.filter(([d]) => b.has(d)).map(([d, v]) => [d, +((v - b.get(d)) * 100).toFixed(1)]); } });
+    for (const [c, label] of LIQ_FUT) {
+      addSeries({ id: 'liqfut:' + c, label: `${c} — ${label}`, group: 'Liquidity — futures (daily closes)', unit: '', source: 'Exchange futures daily bars (data/liquidity/bars)', load: barsLoader(c, 'data/liquidity/bars') });
+    }
+    if (liqAn && liqAn.flows_weekly) {
+      addSeries({ id: 'liqw:net', label: 'Net Treasury settlement cash per week ($ bn)', group: 'Liquidity — analytics (weekly)', unit: '$ bn', source: 'data/liquidity/analytics.json (TreasuryDirect, H.4.1)',
+        load: async () => liqAn.flows_weekly.map((w) => [w.week, w.net_bn]) });
+      addSeries({ id: 'liqw:pct', label: 'Net settlement cash per week (% of reserves)', group: 'Liquidity — analytics (weekly)', unit: '%', source: 'data/liquidity/analytics.json (TreasuryDirect, H.4.1)',
+        load: async () => liqAn.flows_weekly.filter((w) => w.pct_reserves != null).map((w) => [w.week, w.pct_reserves]) });
     }
     if (fred && fred.series) {
       for (const [k, s] of Object.entries(fred.series)) {
@@ -94,6 +160,10 @@
       }
     }
     const tks = ((stocks && stocks.stocks) || []).map((s) => s.ticker).filter(Boolean).sort();
+    const known = new Set(tks.map((t) => 'S_' + t.replace(':', '_')));
+    for (const k of Object.keys(sum).filter((x) => x.startsWith('S_') && !known.has(x) && (!files || files.has(x))).sort()) {
+      addSeries({ id: 'wl:' + k, label: `${k.slice(2)} — ${sum[k].name || k.slice(2)}`, group: 'Tabula watchlist (daily closes)', unit: sum[k].unit || '', source: 'Tabula daily bars', load: barsLoader(k) });
+    }
     for (const tk of tks) {
       addSeries({ id: 'eq:' + tk, label: `${tk} share price`, group: 'Desk equities (daily closes)', unit: '$', source: 'Tabula daily bars',
         load: barsLoader('S_' + tk.replace(':', '_')) });

@@ -500,8 +500,13 @@
         <div class="chart-set-bar"><span class="chart-set-n muted">Charts load with the section</span><button type="button" class="btn-sm chart-set-btn" disabled>Download chart set (PDF)</button></div>
         <article class="card">
           <div class="card-head"><h2>EIA Inventories — 5-Year Seasonal Range</h2></div>
-          <p class="muted">U.S. commercial crude (ex-SPR), SPR, gasoline, distillate and Lower-48 working gas against their 5-year range and average for the same week, with the weekly build or draw. Source: EIA Open Data API v2 (<code>data/eia/inventories_5y.json</code>).</p>
+          <p class="muted">Stocks (crude ex-SPR, Cushing, SPR, gasoline, distillate), refining, crude supply and product demand, and working gas (Lower 48 and by region), each against its 5-year range and average for the same week; plus days of supply, net crude imports and combined stocks derived from them. Source: EIA Open Data API v2 (<code>data/eia/inventories_5y.json</code>, <code>data/eia/analytics.json</code>).</p>
           <div id="eia-inventories-panel"></div>
+        </article>
+        <article class="card" id="eia-surprise">
+          <div class="card-head"><h2>This Week vs the Seasonal Norm</h2></div>
+          <p class="muted">Each stock series' latest weekly change against the average change for the same week over the previous five years, and where it ranks among every same-week change on record. No consensus forecast is used. Source: EIA weekly data, derived in <code>data/eia/analytics.json</code>.</p>
+          <div id="eia-surprise-body"></div>
         </article>
         <p class="muted">To chart these series against prices or each other, open <button type="button" class="btn-link" data-jump="workbench">V. Chart Workbench →</button></p>
       </section>
