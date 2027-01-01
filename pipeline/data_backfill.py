@@ -16,10 +16,13 @@ The order follows runbooks/claude/history_backfill.md and runbooks/claude/brief_
                 apa_instance_fill
   5 actions     corporate_actions.py                  mergers, renames, delistings from filings
   6 prep        fincept_brief_prep.py                 per-ticker fundamentals for tickers with no data file
-  7 dossier     render_mensura_brief.py               summaries for tickers with a data file but no summary
+  6b fit        deflator_fit.py                       deflator choice for tickers without one (--refit: all given)
+ 7 dossier     render_mensura_brief.py               summaries for tickers with a data file but no summary, or
+                                                  whose summary deflates with another series than the recorded one
   8 workbooks   build_workbooks_sec.py --only-missing deflator choice and reconciliation workbooks;
                               --keep-deflator     workbooks that lag the history are rebuilt, kept only if
                                                   at least as complete as the stored one
+  8b gates      brief_gates.py recon / summary        per-ticker results kept in the report
   9 quants      quants/run_quants.py                  diagnostics a brief may cite
  10 figures     brief_figures.py                      derived figures for every coverage ticker
  11 check       check_history_2018.py                 the history floor (CONTRACTS.md §E.1)
@@ -119,7 +122,7 @@ def run(name: str, cmd: List[str], log: List[Dict[str, Any]], timeout: int = 180
     log.append({"step": name, "ok": ok, "seconds": round(time.time() - t0), "tail": tail[-400:]})
 
 
-STEPS = ("deflators", "history", "foreign", "fills", "actions", "prep", "workbooks", "dossier", "quants", "figures")
+STEPS = ("deflators", "history", "foreign", "fills", "actions", "fit", "prep", "dossier", "workbooks", "gates", "quants", "figures")
 
 
 def instance_rule_tickers() -> set:
@@ -130,6 +133,40 @@ def instance_rule_tickers() -> set:
         if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "RULES" for t in node.targets) and isinstance(node.value, ast.Dict):
             return {k.value for k in node.value.keys if isinstance(k, ast.Constant)}
     return set()
+
+
+def summary_deflator_stale(tk: str) -> bool:
+    """The summary deflates with a different series than the recorded deflator choice."""
+    safe = tk.replace(":", "_")
+    try:
+        d = json.loads((ROOT / "data" / "briefs" / "deflators" / f"{safe}.json").read_text())
+        sm = json.loads((ROOT / "data" / "briefs" / "summaries" / f"{safe}.json").read_text())
+    except (OSError, ValueError):
+        return False
+    return bool(d.get("series_id")) and sm.get("ppi_series") != d["series_id"]
+
+
+def gate_results(tickers: List[str]) -> Dict[str, Any]:
+    """Run the recon and summary gates and keep each ticker's failures in the report (the run folder is not committed)."""
+    import tempfile
+    t0 = time.time()
+    out: Dict[str, Any] = {}
+    with tempfile.TemporaryDirectory() as d:
+        for g in ("recon", "summary"):
+            subprocess.run([sys.executable, str(ROOT / "pipeline" / "brief_gates.py"), g, "--tickers", *tickers, "--run-dir", d],
+                           cwd=ROOT, capture_output=True, text=True, timeout=1800)
+            try:
+                rep = json.loads((Path(d) / f"{g}_gate.json").read_text())
+            except (OSError, ValueError):
+                out[g] = {"status": "not run"}
+                continue
+            out[g] = {"status": rep["status"], "passed": len(rep["tickers"]) - len(rep["failed"]),
+                      "failed": {t: rep["tickers"][t]["fail"] for t in rep["failed"]},
+                      "deflator": {t: r.get("deflator") for t, r in rep["tickers"].items() if "deflator" in r}}
+    tail = "; ".join(f"{g} {v['status']} ({v.get('passed', 0)}/{len(tickers)})" for g, v in out.items())
+    print(f"== gates: {tail}", flush=True)
+    return {"step": "gates", "ok": all(v.get("status") == "pass" for v in out.values()), "seconds": round(time.time() - t0),
+            "tail": tail, "gates": out}
 
 
 def guard_history(before: Dict[str, Any], log: List[Dict[str, Any]]) -> None:
@@ -149,6 +186,7 @@ def main(argv=None) -> int:
     ap.add_argument("--tickers", nargs="*")
     ap.add_argument("--plan", action="store_true")
     ap.add_argument("--steps", default=",".join(STEPS), help=f"comma list from {','.join(STEPS)}")
+    ap.add_argument("--refit", action="store_true", help="refit the deflator for every ticker given, not only those without one")
     ap.add_argument("--force", action="store_true",
                     help="rebuild prep, workbook (recorded deflator kept) and dossier for every ticker given, not only missing ones")
     a = ap.parse_args(argv)
@@ -186,11 +224,17 @@ def main(argv=None) -> int:
         guard_history(before["history_gaps"], log)
     elif sec_steps:
         log.append({"step": "sec", "ok": False, "tail": "SEC_USER_AGENT not set: SEC steps skipped"})
+    have_fit = have("deflators")
+    fit_tks = [t for t in tickers if t not in TSX_ONLY and (a.refit or t.replace(":", "_") not in have_fit)
+               and (ROOT / "data" / "briefs" / "quarterly" / f"{t.replace(':', '_')}.json").exists()]
+    if "fit" in want and sec_ok and fit_tks:  # brief-reconciliation step 1: the company's own output-price index
+        run("fit", s("deflator_fit.py", *fit_tks), log, 1800)
     prep_tks = [t for t in tickers if t not in TSX_ONLY] if a.force else before["data"]
     if "prep" in want and prep_tks and os.environ.get("FINCEPT_SCRIPTS_DIR"):
         run("prep", s("fincept_brief_prep.py", "--tickers", *prep_tks), log, 3600)
     with_data = [t for t in tickers if t.replace(":", "_") in have("data")]
-    need_summary = with_data if a.force else [t for t in with_data if t.replace(":", "_") not in have("summaries")]
+    need_summary = with_data if a.force else [t for t in with_data if t.replace(":", "_") not in have("summaries")
+                                              or summary_deflator_stale(t)]
     if "dossier" in want and need_summary:
         run("dossier", s("render_mensura_brief.py", "--tickers", *need_summary), log, 2400)
     if "workbooks" in want and sec_ok:  # after the dossier, so the fitted deflator and the completeness guard have the last word
@@ -198,6 +242,13 @@ def main(argv=None) -> int:
         stale = sorted(set(stale_workbooks(history_json())) & set(tickers) | (set(tickers) if a.force else set()))
         if stale:
             run("workbooks-stale", s("build_workbooks_sec.py", "--keep-deflator", *stale), log, 2400)
+        refit = sorted(set(fit_tks) - set(stale))
+        if "fit" in want and refit:  # a new deflator choice needs its workbook rebuilt (brief-reconciliation step 2)
+            run("workbooks-fit", s("build_workbooks_sec.py", "--keep-deflator", *refit), log, 2400)
+    if "gates" in want:  # brief-reconciliation step 3 and the summary gate; a fail is reported here and stops any brief
+        gated = [t for t in tickers if t.replace(":", "_") in have("deflators")]
+        if gated:
+            log.append(gate_results(gated))
     if "quants" in want:
         run("quants", s("quants/run_quants.py"), log, 2400)
     if "figures" in want:

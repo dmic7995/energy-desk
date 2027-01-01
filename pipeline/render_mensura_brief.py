@@ -1192,6 +1192,14 @@ def render_brief_html(tk: str, macro_doc: Optional[Dict[str, Any]] = None) -> Tu
     description = str(profile.get("description") or info.get("description") or "")
 
     sub = classify_subsector(tk_u, industry, description)
+    # the recorded deflator choice (pipeline/deflator_fit.py, checked by the recon gate) wins over the subsector default,
+    # so the dossier deflates with the same series as the workbook (the summary gate checks this)
+    fitted = load_json_safe(REPO_ROOT / "data" / "briefs" / "deflators" / f"{safe_tk}.json", {})
+    if isinstance(fitted, dict) and fitted.get("series_id"):
+        sys.path.insert(0, str(REPO_ROOT / "pipeline"))
+        from deflator_fit import override_for
+        macro_series = dict(macro_series)
+        sub = {**sub, **override_for(tk_u, fitted, macro_series)}
     ppi_sid = sub.get("ppi_series") or "WPU0561"
     ppi_meta = macro_series.get(ppi_sid) or {}
     ppi_monthly = ppi_meta.get("monthly") or {}

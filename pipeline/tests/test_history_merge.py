@@ -45,3 +45,21 @@ def test_stale_workbook_detected_only_for_quarters_history_has():
 def test_instance_fill_only_gets_tickers_with_rules():
     rules = bf.instance_rule_tickers()
     assert rules and "ANNA" not in rules
+
+
+def test_override_adds_custom_composite_and_rationale():
+    import deflator_fit as df
+    ms = {"PCU221210221210": {"title": "Gas distribution", "monthly": {"2018-01": 100.0}}}
+    choice = {"series_id": "CUSTOM_FIT_X", "method": "custom-fitted composite", "why": "Fitted.", "flags": ["Weak pass-through."],
+              "monthly": {"2018-01": 100.0}, "components": [{"series": "PCU221210221210", "weight": 1.0}],
+              "candidates": [{"series": "PCU221210221210", "r2": 0.4}]}
+    o = df.override_for("X", choice, ms)
+    assert o["ppi_series"] == "CUSTOM_FIT_X" and "CUSTOM_FIT_X" in ms
+    assert o["deflator_rationale"].startswith("Fitted. Weak pass-through.") and "PCU221210221210 0.4" in o["deflator_rationale"]
+    g = df.override_for("Y", {"series_id": "PCU221210221210", "method": "generic industry index", "why": "Generic.", "flags": []}, ms)
+    assert g["ppi_name"] == "Gas distribution"
+
+
+def test_backfill_steps_in_chain_order():
+    s = bf.STEPS
+    assert s.index("fit") < s.index("dossier") < s.index("workbooks") < s.index("gates")
