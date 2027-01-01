@@ -44,6 +44,35 @@ EIA_SERIES = [
 ]
 
 
+def _spec(id_, label, series, routes, unit, group, kind):
+    return {"id": id_, "label": label, "route": routes[0], "routes": routes, "group": group, "kind": kind,
+            "params": {"frequency": "weekly", "data[0]": "value", "facets[series][]": series}, "unit_fallback": unit}
+
+
+# Weekly Petroleum Status Report flows and regional gas storage (added 2026-12-31 for the inventories synthesis).
+# Each tries EIA's Weekly Supply Estimates route first, then the table-specific route; a series that no route
+# returns is recorded as an error (the rest still publish). Verify with: python pipeline/eia_sources.py --probe
+SNDW = "petroleum/sum/sndw/data/"
+KBD, PCT, MB, BCF = "thousand barrels per day", "percent", "thousand barrels", "Bcf"
+EIA_SERIES += [
+    _spec("crude_cushing", "Cushing, OK Crude Oil Stocks", "W_EPC0_SAX_YCUOK_MBBL", ["petroleum/stoc/wstk/data/"], MB, "Stocks", "stock"),
+    _spec("refinery_utilization", "US Refinery Utilization (% of operable capacity)", "WPULEUS3", [SNDW, "petroleum/pnp/wiup/data/"], PCT, "Refining", "rate"),
+    _spec("refinery_crude_inputs", "US Refiner Net Input of Crude Oil", "WCRRIUS2", [SNDW, "petroleum/pnp/wiup/data/"], KBD, "Refining", "flow"),
+    _spec("crude_production", "US Field Production of Crude Oil", "WCRFPUS2", [SNDW, "petroleum/crd/crpdn/data/"], KBD, "Supply", "flow"),
+    _spec("crude_imports", "US Imports of Crude Oil", "WCRIMUS2", [SNDW, "petroleum/move/wkly/data/"], KBD, "Supply", "flow"),
+    _spec("crude_exports", "US Exports of Crude Oil", "WCREXUS2", [SNDW, "petroleum/move/wkly/data/"], KBD, "Supply", "flow"),
+    _spec("products_supplied", "US Product Supplied, Total Petroleum Products", "WRPUPUS2", [SNDW, "petroleum/cons/wpsup/data/"], KBD, "Demand", "flow"),
+    _spec("gasoline_supplied", "US Product Supplied, Finished Motor Gasoline", "WGFUPUS2", [SNDW, "petroleum/cons/wpsup/data/"], KBD, "Demand", "flow"),
+    _spec("distillate_supplied", "US Product Supplied, Distillate Fuel Oil", "WDIUPUS2", [SNDW, "petroleum/cons/wpsup/data/"], KBD, "Demand", "flow"),
+] + [_spec(f"gas_storage_{k}", f"Working Gas in Storage, {name}", f"NW2_EPG0_SWO_{r}_BCF", ["natural-gas/stor/wkly/data/"], BCF,
+           "Gas storage by region", "stock")
+     for k, name, r in (("east", "East Region", "R31"), ("midwest", "Midwest Region", "R32"), ("south_central", "South Central Region", "R33"),
+                        ("mountain", "Mountain Region", "R34"), ("pacific", "Pacific Region", "R35"))]
+for _s in EIA_SERIES:
+    _s.setdefault("group", "Gas storage" if _s["id"] == "natural_gas_working" else "Stocks")
+    _s.setdefault("kind", "stock")
+
+
 def _week_key(period_str: str) -> str:
     """Return MM-DD or ISO week-of-year key for seasonal (Kemp-style) banding."""
     s = str(period_str).strip()
@@ -98,7 +127,14 @@ def build_seasonal_bands(deduped: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 def _fetch_series(api_key: str, spec: Dict[str, Any], start_date: str, end_date: str) -> Dict[str, Any]:
     """Fetch one series direct from EIA, check it, and build the 5-year analytics."""
     series_id = spec["params"]["facets[series][]"]
-    rows, unit_detected, meta = src.eia_api(api_key, spec["route"], series_id, start_date, end_date)
+    rows, unit_detected, meta = [], None, {}
+    for route in spec.get("routes") or [spec["route"]]:   # the first route that returns rows for this series
+        rows, unit_detected, meta = src.eia_api(api_key, route, series_id, start_date, end_date)
+        if rows:
+            spec = {**spec, "route": route}
+            break
+    if not rows:
+        raise ValueError(f"{spec['id']}: no rows for {series_id} on {', '.join(spec.get('routes') or [spec['route']])}")
     cross_check = None
     if spec["id"] == "natural_gas_working":
         try:  # EIA's own release file that morning: adds a week the API lacks, and checks the API
@@ -120,6 +156,12 @@ def _fetch_series(api_key: str, spec: Dict[str, Any], start_date: str, end_date:
             raise ValueError(f"{spec['id']}: more than one value for {obs['period']}; the series filter is not specific enough")
         by_period[obs["period"]] = obs["value"]
     history = [{"period": p, "value": by_period[p]} for p in sorted(by_period.keys())]
+    return series_stats(spec, history, unit_detected or spec["unit_fallback"], meta, quality, cross_check)
+
+
+def series_stats(spec: Dict[str, Any], history: List[Dict[str, Any]], unit_detected: Optional[str], meta: Dict[str, Any],
+                 quality: Optional[Dict[str, Any]] = None, cross_check: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """The 5-year seasonal analytics for one weekly series (fetched or derived): band, latest, changes, percentile."""
     # Statistics and the seasonal band use the latest 5 years; the full 10-year history is kept
     # separately ("history") for longer research charts.
     if history:
@@ -180,8 +222,10 @@ def _fetch_series(api_key: str, spec: Dict[str, Any], start_date: str, end_date:
     return {
         "id": spec["id"],
         "label": spec["label"],
-        "route": spec["route"],
-        "unit": unit_detected or spec["unit_fallback"],
+        "route": spec.get("route"),
+        "group": spec.get("group", "Stocks"),
+        "kind": spec.get("kind", "stock"),
+        "unit": unit_detected or spec.get("unit_fallback"),
         "observations_count": len(deduped),
         "history_count": len(history),
         "history_start": history[0]["period"] if history else None,

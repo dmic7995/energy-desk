@@ -32,7 +32,8 @@ from urllib.request import Request, urlopen
 UA = {"User-Agent": "dmic7995-energy-desk/1.0 (+https://github.com/dmic7995/energy-desk)", "Accept": "application/json"}
 Rows = List[Tuple[str, float]]   # (YYYY-MM-DD week ending, value), oldest first
 
-EXPECTED_UNITS = {"thousand barrels": {"MBBL", "THOUSAND BARRELS"}, "Bcf": {"BCF", "BILLION CUBIC FEET"}}
+EXPECTED_UNITS = {"thousand barrels": {"MBBL", "THOUSAND BARRELS"}, "Bcf": {"BCF", "BILLION CUBIC FEET"},
+                  "thousand barrels per day": {"MBBL/D", "THOUSAND BARRELS PER DAY", "MBBLD"}, "percent": {"%", "PERCENT", "PCT"}}
 WEEK_GAP_DAYS = 8          # weekly data: a step longer than this is a missing week
 STALE_RUN = 5              # this many identical values in a row: a dead feed, not a flat market
 OUTLIER_Z = 8.0            # week-over-week change this many robust SDs from the median change

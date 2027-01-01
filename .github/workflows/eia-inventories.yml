@@ -39,6 +39,9 @@ jobs:
         env:
           EIA_API_KEY: ${{ secrets.EIA_USER_AGENT || secrets.EIA_API_KEY }}
         run: python pipeline/eia_inventories_5y.py
+      - name: Derived analytics (seasonal surprise, days of supply, net imports)
+        if: ${{ !inputs.probe }}
+        run: python pipeline/eia_analytics.py
       - name: Commit
         if: ${{ !inputs.probe }}
         run: |

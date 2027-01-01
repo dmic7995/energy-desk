@@ -22,6 +22,8 @@ PUBLIC_DATA_ALLOWLIST = [
     "data/briefs/quants.json",  # unified quant brief payload (pipeline/quants/run_quants.py)
     "data/briefs/ppi_reconciliation.json",  # collated nominal & PPI/CPI-adjusted EPS/Rev/OCF/FCF
     "data/eia/inventories_5y.json",  # 5-year EIA inventories tab (pipeline/eia_inventories_5y.py)
+    "data/eia/analytics.json",  # seasonal surprise, days of supply, net imports (pipeline/eia_analytics.py)
+    "data/liquidity/history.csv",  # Chart Workbench: SOFR, IORB, RRP, reserves, TGA, settlements since 2017-10
     "data/universe/metrics.json",  # Energy Universe tab (pipeline/universe_metrics.py): metrics only, no raw prices
     "data/universe/energy.json",  # the universe itself: SEC tickers and SIC codes (pipeline/energy_universe.py)
     "data/universe/analytics.json",  # breadth, correlation, report reactions, crack (pipeline/universe_analytics.py)
@@ -68,6 +70,7 @@ PUBLIC_DIR_ALLOWLIST = [
     "data/briefs/quarterly",
     "data/liquidity/brief",  # the weekday morning brief (HTML/JSON/MD) and its archive; sent.json holds only counts
     "data/liquidity/contracts",  # ES NQ CL GC ZN 6J briefs
+    "data/liquidity/bars",  # ES NQ CL GC ZN 6J daily futures bars, for the Chart Workbench
 ]
 
 
@@ -384,6 +387,7 @@ def main():
             idx_html = f.read()
         idx_html = idx_html.replace('href="./styles.css"', f'href="./styles.css?v={ver}"')
         idx_html = idx_html.replace('src="./app.js"', f'src="./app.js?v={ver}"')
+        idx_html = idx_html.replace('src="./tracker/chart_export.js"', f'src="./tracker/chart_export.js?v={ver}"')
         with open(dist_idx, "w", encoding="utf-8") as f:
             f.write(idx_html)
 
@@ -403,6 +407,13 @@ def main():
     for rel_dir in PUBLIC_DIR_ALLOWLIST:
         if os.path.isdir(rel_dir):
             shutil.copytree(rel_dir, os.path.join(dist, rel_dir), dirs_exist_ok=True)
+
+    # the Chart Workbench lists only symbols that have a bar file (data/bars/index.json, built here)
+    bars_dir = os.path.join(dist, "data", "bars")
+    if os.path.isdir(bars_dir):
+        names = sorted(f[:-4] for f in os.listdir(bars_dir) if f.endswith(".csv"))
+        with open(os.path.join(bars_dir, "index.json"), "w", encoding="utf-8") as f:
+            json.dump({"files": names}, f)
 
     # API (American Petroleum Institute) WSB data is licensed (LSEG/ICE): off the public site by default.
     # Licensed loads (data/api/private/) need config "publish_to_site" AND API_WSB_PUBLISH=1.

@@ -8,6 +8,16 @@
     "data/eia/inventories_5y.json",
   ];
 
+  async function fetchAnalytics() {
+    for (const url of ["./data/eia/analytics.json", "../data/eia/analytics.json"]) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (res.ok) return await res.json();
+      } catch (_) { /* next */ }
+    }
+    return null;
+  }
+
   async function fetchInventories() {
     for (const url of CANDIDATE_PATHS) {
       try {
@@ -211,12 +221,21 @@
 
     const select = document.createElement("select");
     select.id = "eia-series-select";
+    const groups = new Map();
     for (const [key, item] of seriesEntries) {
+      if (!item.latest_period) continue;   // a series EIA did not return this run
+      const g = item.group || "Stocks";
+      if (!groups.has(g)) {
+        const og = document.createElement("optgroup");
+        og.label = g;
+        groups.set(g, og);
+        select.appendChild(og);
+      }
       const opt = document.createElement("option");
       opt.value = key;
       opt.textContent = `${item.label || key} (${item.unit || ""})`;
       if (key === selectedKey) opt.selected = true;
-      select.appendChild(opt);
+      groups.get(g).appendChild(opt);
     }
     select.addEventListener("change", () => renderPanel(container, payload, select.value));
 
@@ -234,7 +253,7 @@
       "Series",
       "Unit",
       "Latest",
-      "WoW Build/Draw",
+      "Week-over-week (build/draw)",
       "vs. 5Y Seasonal Avg",
       "5Y Band %",
       "YoY Change",
@@ -249,7 +268,21 @@
     table.appendChild(thead);
 
     const tbody = document.createElement("tbody");
+    let lastGroup = null;
     for (const [, item] of seriesEntries) {
+      if (!item.latest_period) continue;
+      const g = item.group || "Stocks";
+      if (g !== lastGroup) {
+        const gr = document.createElement("tr");
+        gr.className = "eia-group-row";
+        const gc = document.createElement("th");
+        gc.colSpan = 8;
+        gc.scope = "colgroup";
+        gc.textContent = g;
+        gr.appendChild(gc);
+        tbody.appendChild(gr);
+        lastGroup = g;
+      }
       const tr = document.createElement("tr");
       tr.appendChild(makeCell(item.label || item.id));
       tr.appendChild(makeCell(item.unit || "—"));
@@ -314,12 +347,72 @@
     }
   }
 
+  // This week's change against the same week's average change in the previous five years, one row per series,
+  // each on its own scale: the bar spans every same-week change in the history, the tick is the 5-year norm.
+  function surpriseCard(an) {
+    const host = document.getElementById("eia-surprise-body");
+    if (!host) return;
+    host.replaceChildren();
+    const rows = Object.entries((an && an.surprise) || {});
+    if (!rows.length) {
+      const p = document.createElement("p");
+      p.className = "muted";
+      p.textContent = "Built with the weekly EIA data (W18).";
+      host.appendChild(p);
+      return;
+    }
+    const NS = "http://www.w3.org/2000/svg";
+    const sv = (tag, attrs, text) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); if (text != null) n.textContent = text; return n; };
+    const W = 760, L = 230, R = 150, rh = 34, top = 10, H = top + rows.length * rh + 24;
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", class: "eia-surprise",
+      "aria-label": "This week's change against the seasonal norm: " + rows.map(([, r]) => `${r.label} ${r.change} vs norm ${r.norm_5y} ${r.unit}`).join("; ") });
+    // thousand barrels shown as million barrels; other units as published
+    const isKb = (u) => /^(MBBL|thousand barrels)$/i.test(String(u || "").trim());
+    const num = (v, u) => (isKb(u) ? (v / 1000).toLocaleString("en-US", { maximumFractionDigits: 2 }) : v.toLocaleString("en-US", { maximumFractionDigits: 1 }));
+    const unitTxt = (u) => (isKb(u) ? "million bbl" : u);
+    let curUnit = "";
+    const sign = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + num(Math.abs(v), curUnit);
+    const short = (t) => { const x = t.replace(/^US /, "").replace(" in Underground Storage", " storage").replace(" (Lower 48)", ", Lower 48"); return x.length > 34 ? x.slice(0, 33) + "…" : x; };
+    rows.forEach(([, r], i) => {
+      curUnit = r.unit;
+      const y = top + i * rh + rh / 2;
+      const lo = Math.min(r.same_week_min, r.change, r.norm_5y, 0), hi = Math.max(r.same_week_max, r.change, r.norm_5y, 0);
+      const x = (v) => L + (v - lo) / ((hi - lo) || 1) * (W - L - R);
+      const g = sv("g", {});
+      g.appendChild(sv("title", {}, `${r.label}, week ending ${r.period}: ${sign(r.change)} ${unitTxt(r.unit)} against a 5-year norm of ${sign(r.norm_5y)} for ${r.week}; ${r.rank_pct_same_week}th percentile of ${r.same_week_n} same-week changes on record.`));
+      g.appendChild(sv("text", { x: 0, y: y + 4, class: "eia-s-lab" }, short(r.label)));
+      g.appendChild(sv("line", { x1: x(r.same_week_min), x2: x(r.same_week_max), y1: y, y2: y, class: "eia-s-range" }));
+      g.appendChild(sv("line", { x1: x(0), x2: x(0), y1: y - 9, y2: y + 9, class: "eia-s-zero" }));
+      g.appendChild(sv("line", { x1: x(r.norm_5y), x2: x(r.norm_5y), y1: y - 8, y2: y + 8, class: "eia-s-norm" }));
+      g.appendChild(sv("circle", { cx: x(r.change), cy: y, r: 6, class: r.vs_norm >= 0 ? "eia-s-pt up" : "eia-s-pt down" }));
+      g.appendChild(sv("text", { x: W - R + 10, y: y + 4, class: "eia-s-val" }, `${sign(r.change)} vs ${sign(r.norm_5y)} ${isKb(r.unit) ? "mb" : r.unit}`));
+      svg.appendChild(g);
+    });
+    svg.appendChild(sv("text", { x: L, y: H - 6, class: "eia-s-lab" }, "dot: this week · tick: 5-year norm for the week · bar: every same-week change on record · line: zero"));
+    host.appendChild(svg);
+    const ul = document.createElement("ul");
+    ul.className = "eia-s-list";
+    for (const [, r] of rows) {
+      curUnit = r.unit;
+      const li = document.createElement("li");
+      const above = r.vs_norm >= 0;
+      li.textContent = `${r.label}: ${sign(r.change)} ${unitTxt(r.unit)} in the week ending ${r.period}, ${sign(r.vs_norm)} ${above ? "more" : "less"} than the ${r.norm_years}-year norm for ${r.week} (${sign(r.norm_5y)} ${unitTxt(r.unit)}); ${Math.round(r.rank_pct_same_week)}th percentile of ${r.same_week_n} same-week changes.`;
+      ul.appendChild(li);
+    }
+    host.appendChild(ul);
+  }
+
   async function init() {
     const host = document.getElementById("eia-inventories-panel");
     if (!host) return;
-    const data = await fetchInventories();
+    const [data, an] = await Promise.all([fetchInventories(), fetchAnalytics()]);
+    if (data && data.series && an && an.derived) {
+      for (const [k, s] of Object.entries(an.derived)) data.series[k] = s;   // days of supply, net imports, combined stocks
+    }
     const firstKey = data && data.series ? Object.keys(data.series)[0] : "crude_commercial";
     renderPanel(host, data, firstKey);
+    await new Promise((r) => setTimeout(r, 0));
+    surpriseCard(an);
   }
 
   if (document.readyState === "loading") {
