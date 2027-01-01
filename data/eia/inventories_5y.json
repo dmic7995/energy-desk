@@ -1,12 +1,12 @@
 {
-  "generated_at": "2027-01-01T04:42:20Z",
+  "generated_at": "2027-01-01T04:47:15Z",
   "window_start": "2021-12-19",
   "history_start": "2016-12-20",
   "window_end": "2027-01-01",
   "methodology": "Saxo/Kemp-style 5-year seasonal range/mean banding, weekly build/draw, and surplus/deficit analytics over the latest 5 years; 10 years of weekly history in each series' \"history\"",
   "source": "U.S. Energy Information Administration (EIA) Open Data API v2; natural gas also checked against EIA's Weekly Natural Gas Storage Report (ir.eia.gov/ngs/wngsr.json)",
   "provenance": {
-    "accessed_at": "2027-01-01T04:42:20Z",
+    "accessed_at": "2027-01-01T04:47:15Z",
     "user_agent": "dmic7995-energy-desk/1.0 (+https://github.com/dmic7995/energy-desk)",
     "api": "https://api.eia.gov/v2/",
     "release": "https://ir.eia.gov/ngs/wngsr.json",
@@ -88863,29 +88863,4920 @@
       "id": "gas_storage_pacific",
       "label": "Working Gas in Storage, Pacific Region",
       "route": "natural-gas/stor/wkly/data/",
-      "unit": "Bcf",
-      "observations_count": 0,
-      "latest_period": null,
-      "latest_value": null,
-      "wow_delta": null,
-      "min_5y": null,
-      "max_5y": null,
-      "avg_5y": null,
-      "percentile_5y": null,
-      "seasonal_vs_avg": null,
-      "seasonal_vs_avg_pct": null,
-      "seasonal_band_pct": null,
-      "yoy_delta": null,
-      "yoy_pct": null,
-      "seasonal_bands": [],
-      "series": [],
-      "status": "error"
+      "group": "Gas storage by region",
+      "kind": "stock",
+      "unit": "BCF",
+      "observations_count": 262,
+      "history_count": 523,
+      "history_start": "2016-12-23",
+      "latest_period": "2026-12-25",
+      "latest_value": 271.0,
+      "wow_delta": -10.0,
+      "min_5y": 72.0,
+      "max_5y": 322.0,
+      "avg_5y": 246.87,
+      "percentile_5y": 55.0,
+      "seasonal_vs_avg": 14.83,
+      "seasonal_vs_avg_pct": 5.79,
+      "seasonal_band_pct": 74.6,
+      "yoy_delta": -33.0,
+      "yoy_pct": -10.86,
+      "seasonal_bands": [
+        {
+          "week": "W01",
+          "obs_years": 5,
+          "min": 160.0,
+          "max": 304.0,
+          "median": 275.0,
+          "mean": 247.2
+        },
+        {
+          "week": "W02",
+          "obs_years": 5,
+          "min": 157.0,
+          "max": 302.0,
+          "median": 257.0,
+          "mean": 240.0
+        },
+        {
+          "week": "W03",
+          "obs_years": 5,
+          "min": 150.0,
+          "max": 300.0,
+          "median": 228.0,
+          "mean": 229.6
+        },
+        {
+          "week": "W04",
+          "obs_years": 5,
+          "min": 140.0,
+          "max": 291.0,
+          "median": 223.0,
+          "mean": 219.2
+        },
+        {
+          "week": "W05",
+          "obs_years": 5,
+          "min": 124.0,
+          "max": 272.0,
+          "median": 228.0,
+          "mean": 207.0
+        },
+        {
+          "week": "W06",
+          "obs_years": 5,
+          "min": 122.0,
+          "max": 273.0,
+          "median": 222.0,
+          "mean": 203.6
+        },
+        {
+          "week": "W07",
+          "obs_years": 5,
+          "min": 108.0,
+          "max": 271.0,
+          "median": 208.0,
+          "mean": 196.0
+        },
+        {
+          "week": "W08",
+          "obs_years": 5,
+          "min": 99.0,
+          "max": 259.0,
+          "median": 198.0,
+          "mean": 187.4
+        },
+        {
+          "week": "W09",
+          "obs_years": 5,
+          "min": 81.0,
+          "max": 257.0,
+          "median": 199.0,
+          "mean": 183.6
+        },
+        {
+          "week": "W10",
+          "obs_years": 5,
+          "min": 72.0,
+          "max": 259.0,
+          "median": 196.0,
+          "mean": 179.0
+        },
+        {
+          "week": "W11",
+          "obs_years": 5,
+          "min": 72.0,
+          "max": 258.0,
+          "median": 193.0,
+          "mean": 179.2
+        },
+        {
+          "week": "W12",
+          "obs_years": 5,
+          "min": 73.0,
+          "max": 257.0,
+          "median": 192.0,
+          "mean": 181.2
+        },
+        {
+          "week": "W13",
+          "obs_years": 5,
+          "min": 73.0,
+          "max": 258.0,
+          "median": 202.0,
+          "mean": 185.0
+        },
+        {
+          "week": "W14",
+          "obs_years": 5,
+          "min": 74.0,
+          "max": 261.0,
+          "median": 206.0,
+          "mean": 187.8
+        },
+        {
+          "week": "W15",
+          "obs_years": 5,
+          "min": 83.0,
+          "max": 267.0,
+          "median": 213.0,
+          "mean": 192.4
+        },
+        {
+          "week": "W16",
+          "obs_years": 5,
+          "min": 90.0,
+          "max": 269.0,
+          "median": 221.0,
+          "mean": 197.2
+        },
+        {
+          "week": "W17",
+          "obs_years": 5,
+          "min": 100.0,
+          "max": 272.0,
+          "median": 226.0,
+          "mean": 202.8
+        },
+        {
+          "week": "W18",
+          "obs_years": 5,
+          "min": 114.0,
+          "max": 275.0,
+          "median": 232.0,
+          "mean": 210.0
+        },
+        {
+          "week": "W19",
+          "obs_years": 5,
+          "min": 127.0,
+          "max": 279.0,
+          "median": 237.0,
+          "mean": 216.4
+        },
+        {
+          "week": "W20",
+          "obs_years": 5,
+          "min": 139.0,
+          "max": 286.0,
+          "median": 244.0,
+          "mean": 224.2
+        },
+        {
+          "week": "W21",
+          "obs_years": 5,
+          "min": 151.0,
+          "max": 292.0,
+          "median": 254.0,
+          "mean": 232.8
+        },
+        {
+          "week": "W22",
+          "obs_years": 5,
+          "min": 164.0,
+          "max": 298.0,
+          "median": 261.0,
+          "mean": 241.4
+        },
+        {
+          "week": "W23",
+          "obs_years": 5,
+          "min": 176.0,
+          "max": 304.0,
+          "median": 266.0,
+          "mean": 248.6
+        },
+        {
+          "week": "W24",
+          "obs_years": 5,
+          "min": 191.0,
+          "max": 309.0,
+          "median": 274.0,
+          "mean": 256.8
+        },
+        {
+          "week": "W25",
+          "obs_years": 5,
+          "min": 204.0,
+          "max": 312.0,
+          "median": 281.0,
+          "mean": 263.0
+        },
+        {
+          "week": "W26",
+          "obs_years": 5,
+          "min": 216.0,
+          "max": 313.0,
+          "median": 282.0,
+          "mean": 267.6
+        },
+        {
+          "week": "W27",
+          "obs_years": 5,
+          "min": 225.0,
+          "max": 319.0,
+          "median": 289.0,
+          "mean": 274.6
+        },
+        {
+          "week": "W28",
+          "obs_years": 5,
+          "min": 232.0,
+          "max": 319.0,
+          "median": 289.0,
+          "mean": 277.6
+        },
+        {
+          "week": "W29",
+          "obs_years": 5,
+          "min": 232.0,
+          "max": 314.0,
+          "median": 289.0,
+          "mean": 277.0
+        },
+        {
+          "week": "W30",
+          "obs_years": 5,
+          "min": 230.0,
+          "max": 307.0,
+          "median": 286.0,
+          "mean": 275.6
+        },
+        {
+          "week": "W31",
+          "obs_years": 5,
+          "min": 233.0,
+          "max": 305.0,
+          "median": 289.0,
+          "mean": 276.6
+        },
+        {
+          "week": "W32",
+          "obs_years": 5,
+          "min": 240.0,
+          "max": 305.0,
+          "median": 287.0,
+          "mean": 276.0
+        },
+        {
+          "week": "W33",
+          "obs_years": 5,
+          "min": 242.0,
+          "max": 301.0,
+          "median": 288.0,
+          "mean": 274.0
+        },
+        {
+          "week": "W34",
+          "obs_years": 5,
+          "min": 241.0,
+          "max": 298.0,
+          "median": 287.0,
+          "mean": 273.4
+        },
+        {
+          "week": "W35",
+          "obs_years": 5,
+          "min": 238.0,
+          "max": 294.0,
+          "median": 285.0,
+          "mean": 271.6
+        },
+        {
+          "week": "W36",
+          "obs_years": 5,
+          "min": 235.0,
+          "max": 293.0,
+          "median": 285.0,
+          "mean": 272.6
+        },
+        {
+          "week": "W37",
+          "obs_years": 5,
+          "min": 237.0,
+          "max": 297.0,
+          "median": 283.0,
+          "mean": 273.8
+        },
+        {
+          "week": "W38",
+          "obs_years": 5,
+          "min": 243.0,
+          "max": 300.0,
+          "median": 289.0,
+          "mean": 279.0
+        },
+        {
+          "week": "W39",
+          "obs_years": 5,
+          "min": 247.0,
+          "max": 302.0,
+          "median": 294.0,
+          "mean": 283.2
+        },
+        {
+          "week": "W40",
+          "obs_years": 5,
+          "min": 249.0,
+          "max": 304.0,
+          "median": 293.0,
+          "mean": 284.6
+        },
+        {
+          "week": "W41",
+          "obs_years": 5,
+          "min": 249.0,
+          "max": 307.0,
+          "median": 294.0,
+          "mean": 284.8
+        },
+        {
+          "week": "W42",
+          "obs_years": 5,
+          "min": 248.0,
+          "max": 311.0,
+          "median": 297.0,
+          "mean": 288.2
+        },
+        {
+          "week": "W43",
+          "obs_years": 5,
+          "min": 247.0,
+          "max": 316.0,
+          "median": 297.0,
+          "mean": 290.2
+        },
+        {
+          "week": "W44",
+          "obs_years": 5,
+          "min": 247.0,
+          "max": 318.0,
+          "median": 296.0,
+          "mean": 291.0
+        },
+        {
+          "week": "W45",
+          "obs_years": 5,
+          "min": 241.0,
+          "max": 321.0,
+          "median": 298.0,
+          "mean": 292.8
+        },
+        {
+          "week": "W46",
+          "obs_years": 5,
+          "min": 232.0,
+          "max": 322.0,
+          "median": 303.0,
+          "mean": 293.2
+        },
+        {
+          "week": "W47",
+          "obs_years": 5,
+          "min": 226.0,
+          "max": 319.0,
+          "median": 302.0,
+          "mean": 291.0
+        },
+        {
+          "week": "W48",
+          "obs_years": 5,
+          "min": 217.0,
+          "max": 315.0,
+          "median": 299.0,
+          "mean": 286.0
+        },
+        {
+          "week": "W49",
+          "obs_years": 5,
+          "min": 203.0,
+          "max": 306.0,
+          "median": 297.0,
+          "mean": 279.4
+        },
+        {
+          "week": "W50",
+          "obs_years": 5,
+          "min": 186.0,
+          "max": 304.0,
+          "median": 290.0,
+          "mean": 271.8
+        },
+        {
+          "week": "W51",
+          "obs_years": 6,
+          "min": 165.0,
+          "max": 303.0,
+          "median": 280.5,
+          "mean": 259.5
+        },
+        {
+          "week": "W52",
+          "obs_years": 6,
+          "min": 165.0,
+          "max": 307.0,
+          "median": 275.5,
+          "mean": 256.17
+        }
+      ],
+      "series": [
+        {
+          "period": "2021-12-24",
+          "week": "W51",
+          "value": 235.0,
+          "seasonal_mean_5y": 259.5,
+          "seasonal_min_5y": 165.0,
+          "seasonal_max_5y": 303.0,
+          "seasonal_diff_5y": -24.5
+        },
+        {
+          "period": "2021-12-31",
+          "week": "W52",
+          "value": 219.0,
+          "seasonal_mean_5y": 256.17,
+          "seasonal_min_5y": 165.0,
+          "seasonal_max_5y": 307.0,
+          "seasonal_diff_5y": -37.17
+        },
+        {
+          "period": "2022-01-07",
+          "week": "W01",
+          "value": 204.0,
+          "seasonal_mean_5y": 247.2,
+          "seasonal_min_5y": 160.0,
+          "seasonal_max_5y": 304.0,
+          "seasonal_diff_5y": -43.2
+        },
+        {
+          "period": "2022-01-14",
+          "week": "W02",
+          "value": 201.0,
+          "seasonal_mean_5y": 240.0,
+          "seasonal_min_5y": 157.0,
+          "seasonal_max_5y": 302.0,
+          "seasonal_diff_5y": -39.0
+        },
+        {
+          "period": "2022-01-21",
+          "week": "W03",
+          "value": 201.0,
+          "seasonal_mean_5y": 229.6,
+          "seasonal_min_5y": 150.0,
+          "seasonal_max_5y": 300.0,
+          "seasonal_diff_5y": -28.6
+        },
+        {
+          "period": "2022-01-28",
+          "week": "W04",
+          "value": 196.0,
+          "seasonal_mean_5y": 219.2,
+          "seasonal_min_5y": 140.0,
+          "seasonal_max_5y": 291.0,
+          "seasonal_diff_5y": -23.2
+        },
+        {
+          "period": "2022-02-04",
+          "week": "W05",
+          "value": 181.0,
+          "seasonal_mean_5y": 207.0,
+          "seasonal_min_5y": 124.0,
+          "seasonal_max_5y": 272.0,
+          "seasonal_diff_5y": -26.0
+        },
+        {
+          "period": "2022-02-11",
+          "week": "W06",
+          "value": 177.0,
+          "seasonal_mean_5y": 203.6,
+          "seasonal_min_5y": 122.0,
+          "seasonal_max_5y": 273.0,
+          "seasonal_diff_5y": -26.6
+        },
+        {
+          "period": "2022-02-18",
+          "week": "W07",
+          "value": 176.0,
+          "seasonal_mean_5y": 196.0,
+          "seasonal_min_5y": 108.0,
+          "seasonal_max_5y": 271.0,
+          "seasonal_diff_5y": -20.0
+        },
+        {
+          "period": "2022-02-25",
+          "week": "W08",
+          "value": 164.0,
+          "seasonal_mean_5y": 187.4,
+          "seasonal_min_5y": 99.0,
+          "seasonal_max_5y": 259.0,
+          "seasonal_diff_5y": -23.4
+        },
+        {
+          "period": "2022-03-04",
+          "week": "W09",
+          "value": 162.0,
+          "seasonal_mean_5y": 183.6,
+          "seasonal_min_5y": 81.0,
+          "seasonal_max_5y": 257.0,
+          "seasonal_diff_5y": -21.6
+        },
+        {
+          "period": "2022-03-11",
+          "week": "W10",
+          "value": 155.0,
+          "seasonal_mean_5y": 179.0,
+          "seasonal_min_5y": 72.0,
+          "seasonal_max_5y": 259.0,
+          "seasonal_diff_5y": -24.0
+        },
+        {
+          "period": "2022-03-18",
+          "week": "W11",
+          "value": 157.0,
+          "seasonal_mean_5y": 179.2,
+          "seasonal_min_5y": 72.0,
+          "seasonal_max_5y": 258.0,
+          "seasonal_diff_5y": -22.2
+        },
+        {
+          "period": "2022-03-25",
+          "week": "W12",
+          "value": 161.0,
+          "seasonal_mean_5y": 181.2,
+          "seasonal_min_5y": 73.0,
+          "seasonal_max_5y": 257.0,
+          "seasonal_diff_5y": -20.2
+        },
+        {
+          "period": "2022-04-01",
+          "week": "W13",
+          "value": 165.0,
+          "seasonal_mean_5y": 185.0,
+          "seasonal_min_5y": 73.0,
+          "seasonal_max_5y": 258.0,
+          "seasonal_diff_5y": -20.0
+        },
+        {
+          "period": "2022-04-08",
+          "week": "W14",
+          "value": 169.0,
+          "seasonal_mean_5y": 187.8,
+          "seasonal_min_5y": 74.0,
+          "seasonal_max_5y": 261.0,
+          "seasonal_diff_5y": -18.8
+        },
+        {
+          "period": "2022-04-15",
+          "week": "W15",
+          "value": 169.0,
+          "seasonal_mean_5y": 192.4,
+          "seasonal_min_5y": 83.0,
+          "seasonal_max_5y": 267.0,
+          "seasonal_diff_5y": -23.4
+        },
+        {
+          "period": "2022-04-22",
+          "week": "W16",
+          "value": 171.0,
+          "seasonal_mean_5y": 197.2,
+          "seasonal_min_5y": 90.0,
+          "seasonal_max_5y": 269.0,
+          "seasonal_diff_5y": -26.2
+        },
+        {
+          "period": "2022-04-29",
+          "week": "W17",
+          "value": 176.0,
+          "seasonal_mean_5y": 202.8,
+          "seasonal_min_5y": 100.0,
+          "seasonal_max_5y": 272.0,
+          "seasonal_diff_5y": -26.8
+        },
+        {
+          "period": "2022-05-06",
+          "week": "W18",
+          "value": 183.0,
+          "seasonal_mean_5y": 210.0,
+          "seasonal_min_5y": 114.0,
+          "seasonal_max_5y": 275.0,
+          "seasonal_diff_5y": -27.0
+        },
+        {
+          "period": "2022-05-13",
+          "week": "W19",
+          "value": 187.0,
+          "seasonal_mean_5y": 216.4,
+          "seasonal_min_5y": 127.0,
+          "seasonal_max_5y": 279.0,
+          "seasonal_diff_5y": -29.4
+        },
+        {
+          "period": "2022-05-20",
+          "week": "W20",
+          "value": 193.0,
+          "seasonal_mean_5y": 224.2,
+          "seasonal_min_5y": 139.0,
+          "seasonal_max_5y": 286.0,
+          "seasonal_diff_5y": -31.2
+        },
+        {
+          "period": "2022-05-27",
+          "week": "W21",
+          "value": 200.0,
+          "seasonal_mean_5y": 232.8,
+          "seasonal_min_5y": 151.0,
+          "seasonal_max_5y": 292.0,
+          "seasonal_diff_5y": -32.8
+        },
+        {
+          "period": "2022-06-03",
+          "week": "W22",
+          "value": 211.0,
+          "seasonal_mean_5y": 241.4,
+          "seasonal_min_5y": 164.0,
+          "seasonal_max_5y": 298.0,
+          "seasonal_diff_5y": -30.4
+        },
+        {
+          "period": "2022-06-10",
+          "week": "W23",
+          "value": 221.0,
+          "seasonal_mean_5y": 248.6,
+          "seasonal_min_5y": 176.0,
+          "seasonal_max_5y": 304.0,
+          "seasonal_diff_5y": -27.6
+        },
+        {
+          "period": "2022-06-17",
+          "week": "W24",
+          "value": 231.0,
+          "seasonal_mean_5y": 256.8,
+          "seasonal_min_5y": 191.0,
+          "seasonal_max_5y": 309.0,
+          "seasonal_diff_5y": -25.8
+        },
+        {
+          "period": "2022-06-24",
+          "week": "W25",
+          "value": 235.0,
+          "seasonal_mean_5y": 263.0,
+          "seasonal_min_5y": 204.0,
+          "seasonal_max_5y": 312.0,
+          "seasonal_diff_5y": -28.0
+        },
+        {
+          "period": "2022-07-01",
+          "week": "W26",
+          "value": 240.0,
+          "seasonal_mean_5y": 267.6,
+          "seasonal_min_5y": 216.0,
+          "seasonal_max_5y": 313.0,
+          "seasonal_diff_5y": -27.6
+        },
+        {
+          "period": "2022-07-08",
+          "week": "W27",
+          "value": 249.0,
+          "seasonal_mean_5y": 274.6,
+          "seasonal_min_5y": 225.0,
+          "seasonal_max_5y": 319.0,
+          "seasonal_diff_5y": -25.6
+        },
+        {
+          "period": "2022-07-15",
+          "week": "W28",
+          "value": 253.0,
+          "seasonal_mean_5y": 277.6,
+          "seasonal_min_5y": 232.0,
+          "seasonal_max_5y": 319.0,
+          "seasonal_diff_5y": -24.6
+        },
+        {
+          "period": "2022-07-22",
+          "week": "W29",
+          "value": 253.0,
+          "seasonal_mean_5y": 277.0,
+          "seasonal_min_5y": 232.0,
+          "seasonal_max_5y": 314.0,
+          "seasonal_diff_5y": -24.0
+        },
+        {
+          "period": "2022-07-29",
+          "week": "W30",
+          "value": 253.0,
+          "seasonal_mean_5y": 275.6,
+          "seasonal_min_5y": 230.0,
+          "seasonal_max_5y": 307.0,
+          "seasonal_diff_5y": -22.6
+        },
+        {
+          "period": "2022-08-05",
+          "week": "W31",
+          "value": 252.0,
+          "seasonal_mean_5y": 276.6,
+          "seasonal_min_5y": 233.0,
+          "seasonal_max_5y": 305.0,
+          "seasonal_diff_5y": -24.6
+        },
+        {
+          "period": "2022-08-12",
+          "week": "W32",
+          "value": 248.0,
+          "seasonal_mean_5y": 276.0,
+          "seasonal_min_5y": 240.0,
+          "seasonal_max_5y": 305.0,
+          "seasonal_diff_5y": -28.0
+        },
+        {
+          "period": "2022-08-19",
+          "week": "W33",
+          "value": 243.0,
+          "seasonal_mean_5y": 274.0,
+          "seasonal_min_5y": 242.0,
+          "seasonal_max_5y": 301.0,
+          "seasonal_diff_5y": -31.0
+        },
+        {
+          "period": "2022-08-26",
+          "week": "W34",
+          "value": 241.0,
+          "seasonal_mean_5y": 273.4,
+          "seasonal_min_5y": 241.0,
+          "seasonal_max_5y": 298.0,
+          "seasonal_diff_5y": -32.4
+        },
+        {
+          "period": "2022-09-02",
+          "week": "W35",
+          "value": 238.0,
+          "seasonal_mean_5y": 271.6,
+          "seasonal_min_5y": 238.0,
+          "seasonal_max_5y": 294.0,
+          "seasonal_diff_5y": -33.6
+        },
+        {
+          "period": "2022-09-09",
+          "week": "W36",
+          "value": 235.0,
+          "seasonal_mean_5y": 272.6,
+          "seasonal_min_5y": 235.0,
+          "seasonal_max_5y": 293.0,
+          "seasonal_diff_5y": -37.6
+        },
+        {
+          "period": "2022-09-16",
+          "week": "W37",
+          "value": 237.0,
+          "seasonal_mean_5y": 273.8,
+          "seasonal_min_5y": 237.0,
+          "seasonal_max_5y": 297.0,
+          "seasonal_diff_5y": -36.8
+        },
+        {
+          "period": "2022-09-23",
+          "week": "W38",
+          "value": 243.0,
+          "seasonal_mean_5y": 279.0,
+          "seasonal_min_5y": 243.0,
+          "seasonal_max_5y": 300.0,
+          "seasonal_diff_5y": -36.0
+        },
+        {
+          "period": "2022-09-30",
+          "week": "W39",
+          "value": 247.0,
+          "seasonal_mean_5y": 283.2,
+          "seasonal_min_5y": 247.0,
+          "seasonal_max_5y": 302.0,
+          "seasonal_diff_5y": -36.2
+        },
+        {
+          "period": "2022-10-07",
+          "week": "W40",
+          "value": 249.0,
+          "seasonal_mean_5y": 284.6,
+          "seasonal_min_5y": 249.0,
+          "seasonal_max_5y": 304.0,
+          "seasonal_diff_5y": -35.6
+        },
+        {
+          "period": "2022-10-14",
+          "week": "W41",
+          "value": 249.0,
+          "seasonal_mean_5y": 284.8,
+          "seasonal_min_5y": 249.0,
+          "seasonal_max_5y": 307.0,
+          "seasonal_diff_5y": -35.8
+        },
+        {
+          "period": "2022-10-21",
+          "week": "W42",
+          "value": 248.0,
+          "seasonal_mean_5y": 288.2,
+          "seasonal_min_5y": 248.0,
+          "seasonal_max_5y": 311.0,
+          "seasonal_diff_5y": -40.2
+        },
+        {
+          "period": "2022-10-28",
+          "week": "W43",
+          "value": 247.0,
+          "seasonal_mean_5y": 290.2,
+          "seasonal_min_5y": 247.0,
+          "seasonal_max_5y": 316.0,
+          "seasonal_diff_5y": -43.2
+        },
+        {
+          "period": "2022-11-04",
+          "week": "W44",
+          "value": 247.0,
+          "seasonal_mean_5y": 291.0,
+          "seasonal_min_5y": 247.0,
+          "seasonal_max_5y": 318.0,
+          "seasonal_diff_5y": -44.0
+        },
+        {
+          "period": "2022-11-11",
+          "week": "W45",
+          "value": 241.0,
+          "seasonal_mean_5y": 292.8,
+          "seasonal_min_5y": 241.0,
+          "seasonal_max_5y": 321.0,
+          "seasonal_diff_5y": -51.8
+        },
+        {
+          "period": "2022-11-18",
+          "week": "W46",
+          "value": 232.0,
+          "seasonal_mean_5y": 293.2,
+          "seasonal_min_5y": 232.0,
+          "seasonal_max_5y": 322.0,
+          "seasonal_diff_5y": -61.2
+        },
+        {
+          "period": "2022-11-25",
+          "week": "W47",
+          "value": 226.0,
+          "seasonal_mean_5y": 291.0,
+          "seasonal_min_5y": 226.0,
+          "seasonal_max_5y": 319.0,
+          "seasonal_diff_5y": -65.0
+        },
+        {
+          "period": "2022-12-02",
+          "week": "W48",
+          "value": 217.0,
+          "seasonal_mean_5y": 286.0,
+          "seasonal_min_5y": 217.0,
+          "seasonal_max_5y": 315.0,
+          "seasonal_diff_5y": -69.0
+        },
+        {
+          "period": "2022-12-09",
+          "week": "W49",
+          "value": 203.0,
+          "seasonal_mean_5y": 279.4,
+          "seasonal_min_5y": 203.0,
+          "seasonal_max_5y": 306.0,
+          "seasonal_diff_5y": -76.4
+        },
+        {
+          "period": "2022-12-16",
+          "week": "W50",
+          "value": 186.0,
+          "seasonal_mean_5y": 271.8,
+          "seasonal_min_5y": 186.0,
+          "seasonal_max_5y": 304.0,
+          "seasonal_diff_5y": -85.8
+        },
+        {
+          "period": "2022-12-23",
+          "week": "W51",
+          "value": 165.0,
+          "seasonal_mean_5y": 259.5,
+          "seasonal_min_5y": 165.0,
+          "seasonal_max_5y": 303.0,
+          "seasonal_diff_5y": -94.5
+        },
+        {
+          "period": "2022-12-30",
+          "week": "W52",
+          "value": 165.0,
+          "seasonal_mean_5y": 256.17,
+          "seasonal_min_5y": 165.0,
+          "seasonal_max_5y": 307.0,
+          "seasonal_diff_5y": -91.17
+        },
+        {
+          "period": "2023-01-06",
+          "week": "W01",
+          "value": 160.0,
+          "seasonal_mean_5y": 247.2,
+          "seasonal_min_5y": 160.0,
+          "seasonal_max_5y": 304.0,
+          "seasonal_diff_5y": -87.2
+        },
+        {
+          "period": "2023-01-13",
+          "week": "W02",
+          "value": 157.0,
+          "seasonal_mean_5y": 240.0,
+          "seasonal_min_5y": 157.0,
+          "seasonal_max_5y": 302.0,
+          "seasonal_diff_5y": -83.0
+        },
+        {
+          "period": "2023-01-20",
+          "week": "W03",
+          "value": 150.0,
+          "seasonal_mean_5y": 229.6,
+          "seasonal_min_5y": 150.0,
+          "seasonal_max_5y": 300.0,
+          "seasonal_diff_5y": -79.6
+        },
+        {
+          "period": "2023-01-27",
+          "week": "W04",
+          "value": 140.0,
+          "seasonal_mean_5y": 219.2,
+          "seasonal_min_5y": 140.0,
+          "seasonal_max_5y": 291.0,
+          "seasonal_diff_5y": -79.2
+        },
+        {
+          "period": "2023-02-03",
+          "week": "W05",
+          "value": 124.0,
+          "seasonal_mean_5y": 207.0,
+          "seasonal_min_5y": 124.0,
+          "seasonal_max_5y": 272.0,
+          "seasonal_diff_5y": -83.0
+        },
+        {
+          "period": "2023-02-10",
+          "week": "W06",
+          "value": 122.0,
+          "seasonal_mean_5y": 203.6,
+          "seasonal_min_5y": 122.0,
+          "seasonal_max_5y": 273.0,
+          "seasonal_diff_5y": -81.6
+        },
+        {
+          "period": "2023-02-17",
+          "week": "W07",
+          "value": 108.0,
+          "seasonal_mean_5y": 196.0,
+          "seasonal_min_5y": 108.0,
+          "seasonal_max_5y": 271.0,
+          "seasonal_diff_5y": -88.0
+        },
+        {
+          "period": "2023-02-24",
+          "week": "W08",
+          "value": 99.0,
+          "seasonal_mean_5y": 187.4,
+          "seasonal_min_5y": 99.0,
+          "seasonal_max_5y": 259.0,
+          "seasonal_diff_5y": -88.4
+        },
+        {
+          "period": "2023-03-03",
+          "week": "W09",
+          "value": 81.0,
+          "seasonal_mean_5y": 183.6,
+          "seasonal_min_5y": 81.0,
+          "seasonal_max_5y": 257.0,
+          "seasonal_diff_5y": -102.6
+        },
+        {
+          "period": "2023-03-10",
+          "week": "W10",
+          "value": 72.0,
+          "seasonal_mean_5y": 179.0,
+          "seasonal_min_5y": 72.0,
+          "seasonal_max_5y": 259.0,
+          "seasonal_diff_5y": -107.0
+        },
+        {
+          "period": "2023-03-17",
+          "week": "W11",
+          "value": 72.0,
+          "seasonal_mean_5y": 179.2,
+          "seasonal_min_5y": 72.0,
+          "seasonal_max_5y": 258.0,
+          "seasonal_diff_5y": -107.2
+        },
+        {
+          "period": "2023-03-24",
+          "week": "W12",
+          "value": 73.0,
+          "seasonal_mean_5y": 181.2,
+          "seasonal_min_5y": 73.0,
+          "seasonal_max_5y": 257.0,
+          "seasonal_diff_5y": -108.2
+        },
+        {
+          "period": "2023-03-31",
+          "week": "W13",
+          "value": 73.0,
+          "seasonal_mean_5y": 185.0,
+          "seasonal_min_5y": 73.0,
+          "seasonal_max_5y": 258.0,
+          "seasonal_diff_5y": -112.0
+        },
+        {
+          "period": "2023-04-07",
+          "week": "W14",
+          "value": 74.0,
+          "seasonal_mean_5y": 187.8,
+          "seasonal_min_5y": 74.0,
+          "seasonal_max_5y": 261.0,
+          "seasonal_diff_5y": -113.8
+        },
+        {
+          "period": "2023-04-14",
+          "week": "W15",
+          "value": 83.0,
+          "seasonal_mean_5y": 192.4,
+          "seasonal_min_5y": 83.0,
+          "seasonal_max_5y": 267.0,
+          "seasonal_diff_5y": -109.4
+        },
+        {
+          "period": "2023-04-21",
+          "week": "W16",
+          "value": 90.0,
+          "seasonal_mean_5y": 197.2,
+          "seasonal_min_5y": 90.0,
+          "seasonal_max_5y": 269.0,
+          "seasonal_diff_5y": -107.2
+        },
+        {
+          "period": "2023-04-28",
+          "week": "W17",
+          "value": 100.0,
+          "seasonal_mean_5y": 202.8,
+          "seasonal_min_5y": 100.0,
+          "seasonal_max_5y": 272.0,
+          "seasonal_diff_5y": -102.8
+        },
+        {
+          "period": "2023-05-05",
+          "week": "W18",
+          "value": 114.0,
+          "seasonal_mean_5y": 210.0,
+          "seasonal_min_5y": 114.0,
+          "seasonal_max_5y": 275.0,
+          "seasonal_diff_5y": -96.0
+        },
+        {
+          "period": "2023-05-12",
+          "week": "W19",
+          "value": 127.0,
+          "seasonal_mean_5y": 216.4,
+          "seasonal_min_5y": 127.0,
+          "seasonal_max_5y": 279.0,
+          "seasonal_diff_5y": -89.4
+        },
+        {
+          "period": "2023-05-19",
+          "week": "W20",
+          "value": 139.0,
+          "seasonal_mean_5y": 224.2,
+          "seasonal_min_5y": 139.0,
+          "seasonal_max_5y": 286.0,
+          "seasonal_diff_5y": -85.2
+        },
+        {
+          "period": "2023-05-26",
+          "week": "W21",
+          "value": 151.0,
+          "seasonal_mean_5y": 232.8,
+          "seasonal_min_5y": 151.0,
+          "seasonal_max_5y": 292.0,
+          "seasonal_diff_5y": -81.8
+        },
+        {
+          "period": "2023-06-02",
+          "week": "W22",
+          "value": 164.0,
+          "seasonal_mean_5y": 241.4,
+          "seasonal_min_5y": 164.0,
+          "seasonal_max_5y": 298.0,
+          "seasonal_diff_5y": -77.4
+        },
+        {
+          "period": "2023-06-09",
+          "week": "W23",
+          "value": 176.0,
+          "seasonal_mean_5y": 248.6,
+          "seasonal_min_5y": 176.0,
+          "seasonal_max_5y": 304.0,
+          "seasonal_diff_5y": -72.6
+        },
+        {
+          "period": "2023-06-16",
+          "week": "W24",
+          "value": 191.0,
+          "seasonal_mean_5y": 256.8,
+          "seasonal_min_5y": 191.0,
+          "seasonal_max_5y": 309.0,
+          "seasonal_diff_5y": -65.8
+        },
+        {
+          "period": "2023-06-23",
+          "week": "W25",
+          "value": 204.0,
+          "seasonal_mean_5y": 263.0,
+          "seasonal_min_5y": 204.0,
+          "seasonal_max_5y": 312.0,
+          "seasonal_diff_5y": -59.0
+        },
+        {
+          "period": "2023-06-30",
+          "week": "W26",
+          "value": 216.0,
+          "seasonal_mean_5y": 267.6,
+          "seasonal_min_5y": 216.0,
+          "seasonal_max_5y": 313.0,
+          "seasonal_diff_5y": -51.6
+        },
+        {
+          "period": "2023-07-07",
+          "week": "W27",
+          "value": 225.0,
+          "seasonal_mean_5y": 274.6,
+          "seasonal_min_5y": 225.0,
+          "seasonal_max_5y": 319.0,
+          "seasonal_diff_5y": -49.6
+        },
+        {
+          "period": "2023-07-14",
+          "week": "W28",
+          "value": 232.0,
+          "seasonal_mean_5y": 277.6,
+          "seasonal_min_5y": 232.0,
+          "seasonal_max_5y": 319.0,
+          "seasonal_diff_5y": -45.6
+        },
+        {
+          "period": "2023-07-21",
+          "week": "W29",
+          "value": 232.0,
+          "seasonal_mean_5y": 277.0,
+          "seasonal_min_5y": 232.0,
+          "seasonal_max_5y": 314.0,
+          "seasonal_diff_5y": -45.0
+        },
+        {
+          "period": "2023-07-28",
+          "week": "W30",
+          "value": 230.0,
+          "seasonal_mean_5y": 275.6,
+          "seasonal_min_5y": 230.0,
+          "seasonal_max_5y": 307.0,
+          "seasonal_diff_5y": -45.6
+        },
+        {
+          "period": "2023-08-04",
+          "week": "W31",
+          "value": 233.0,
+          "seasonal_mean_5y": 276.6,
+          "seasonal_min_5y": 233.0,
+          "seasonal_max_5y": 305.0,
+          "seasonal_diff_5y": -43.6
+        },
+        {
+          "period": "2023-08-11",
+          "week": "W32",
+          "value": 240.0,
+          "seasonal_mean_5y": 276.0,
+          "seasonal_min_5y": 240.0,
+          "seasonal_max_5y": 305.0,
+          "seasonal_diff_5y": -36.0
+        },
+        {
+          "period": "2023-08-18",
+          "week": "W33",
+          "value": 242.0,
+          "seasonal_mean_5y": 274.0,
+          "seasonal_min_5y": 242.0,
+          "seasonal_max_5y": 301.0,
+          "seasonal_diff_5y": -32.0
+        },
+        {
+          "period": "2023-08-25",
+          "week": "W34",
+          "value": 248.0,
+          "seasonal_mean_5y": 273.4,
+          "seasonal_min_5y": 241.0,
+          "seasonal_max_5y": 298.0,
+          "seasonal_diff_5y": -25.4
+        },
+        {
+          "period": "2023-09-01",
+          "week": "W35",
+          "value": 252.0,
+          "seasonal_mean_5y": 271.6,
+          "seasonal_min_5y": 238.0,
+          "seasonal_max_5y": 294.0,
+          "seasonal_diff_5y": -19.6
+        },
+        {
+          "period": "2023-09-08",
+          "week": "W36",
+          "value": 260.0,
+          "seasonal_mean_5y": 272.6,
+          "seasonal_min_5y": 235.0,
+          "seasonal_max_5y": 293.0,
+          "seasonal_diff_5y": -12.6
+        },
+        {
+          "period": "2023-09-15",
+          "week": "W37",
+          "value": 263.0,
+          "seasonal_mean_5y": 273.8,
+          "seasonal_min_5y": 237.0,
+          "seasonal_max_5y": 297.0,
+          "seasonal_diff_5y": -10.8
+        },
+        {
+          "period": "2023-09-22",
+          "week": "W38",
+          "value": 271.0,
+          "seasonal_mean_5y": 279.0,
+          "seasonal_min_5y": 243.0,
+          "seasonal_max_5y": 300.0,
+          "seasonal_diff_5y": -8.0
+        },
+        {
+          "period": "2023-09-29",
+          "week": "W39",
+          "value": 278.0,
+          "seasonal_mean_5y": 283.2,
+          "seasonal_min_5y": 247.0,
+          "seasonal_max_5y": 302.0,
+          "seasonal_diff_5y": -5.2
+        },
+        {
+          "period": "2023-10-06",
+          "week": "W40",
+          "value": 278.0,
+          "seasonal_mean_5y": 284.6,
+          "seasonal_min_5y": 249.0,
+          "seasonal_max_5y": 304.0,
+          "seasonal_diff_5y": -6.6
+        },
+        {
+          "period": "2023-10-13",
+          "week": "W41",
+          "value": 280.0,
+          "seasonal_mean_5y": 284.8,
+          "seasonal_min_5y": 249.0,
+          "seasonal_max_5y": 307.0,
+          "seasonal_diff_5y": -4.8
+        },
+        {
+          "period": "2023-10-20",
+          "week": "W42",
+          "value": 283.0,
+          "seasonal_mean_5y": 288.2,
+          "seasonal_min_5y": 248.0,
+          "seasonal_max_5y": 311.0,
+          "seasonal_diff_5y": -5.2
+        },
+        {
+          "period": "2023-10-27",
+          "week": "W43",
+          "value": 285.0,
+          "seasonal_mean_5y": 290.2,
+          "seasonal_min_5y": 247.0,
+          "seasonal_max_5y": 316.0,
+          "seasonal_diff_5y": -5.2
+        },
+        {
+          "period": "2023-11-03",
+          "week": "W44",
+          "value": 284.0,
+          "seasonal_mean_5y": 291.0,
+          "seasonal_min_5y": 247.0,
+          "seasonal_max_5y": 318.0,
+          "seasonal_diff_5y": -7.0
+        },
+        {
+          "period": "2023-11-10",
+          "week": "W45",
+          "value": 292.0,
+          "seasonal_mean_5y": 292.8,
+          "seasonal_min_5y": 241.0,
+          "seasonal_max_5y": 321.0,
+          "seasonal_diff_5y": -0.8
+        },
+        {
+          "period": "2023-11-17",
+          "week": "W46",
+          "value": 296.0,
+          "seasonal_mean_5y": 293.2,
+          "seasonal_min_5y": 232.0,
+          "seasonal_max_5y": 322.0,
+          "seasonal_diff_5y": 2.8
+        },
+        {
+          "period": "2023-11-24",
+          "week": "W47",
+          "value": 298.0,
+          "seasonal_mean_5y": 291.0,
+          "seasonal_min_5y": 226.0,
+          "seasonal_max_5y": 319.0,
+          "seasonal_diff_5y": 7.0
+        },
+        {
+          "period": "2023-12-01",
+          "week": "W48",
+          "value": 289.0,
+          "seasonal_mean_5y": 286.0,
+          "seasonal_min_5y": 217.0,
+          "seasonal_max_5y": 315.0,
+          "seasonal_diff_5y": 3.0
+        },
+        {
+          "period": "2023-12-08",
+          "week": "W49",
+          "value": 289.0,
+          "seasonal_mean_5y": 279.4,
+          "seasonal_min_5y": 203.0,
+          "seasonal_max_5y": 306.0,
+          "seasonal_diff_5y": 9.6
+        },
+        {
+          "period": "2023-12-15",
+          "week": "W50",
+          "value": 283.0,
+          "seasonal_mean_5y": 271.8,
+          "seasonal_min_5y": 186.0,
+          "seasonal_max_5y": 304.0,
+          "seasonal_diff_5y": 11.2
+        },
+        {
+          "period": "2023-12-22",
+          "week": "W51",
+          "value": 280.0,
+          "seasonal_mean_5y": 259.5,
+          "seasonal_min_5y": 165.0,
+          "seasonal_max_5y": 303.0,
+          "seasonal_diff_5y": 20.5
+        },
+        {
+          "period": "2023-12-29",
+          "week": "W52",
+          "value": 280.0,
+          "seasonal_mean_5y": 256.17,
+          "seasonal_min_5y": 165.0,
+          "seasonal_max_5y": 307.0,
+          "seasonal_diff_5y": 23.83
+        },
+        {
+          "period": "2024-01-05",
+          "week": "W01",
+          "value": 275.0,
+          "seasonal_mean_5y": 247.2,
+          "seasonal_min_5y": 160.0,
+          "seasonal_max_5y": 304.0,
+          "seasonal_diff_5y": 27.8
+        },
+        {
+          "period": "2024-01-12",
+          "week": "W02",
+          "value": 257.0,
+          "seasonal_mean_5y": 240.0,
+          "seasonal_min_5y": 157.0,
+          "seasonal_max_5y": 302.0,
+          "seasonal_diff_5y": 17.0
+        },
+        {
+          "period": "2024-01-19",
+          "week": "W03",
+          "value": 228.0,
+          "seasonal_mean_5y": 229.6,
+          "seasonal_min_5y": 150.0,
+          "seasonal_max_5y": 300.0,
+          "seasonal_diff_5y": -1.6
+        },
+        {
+          "period": "2024-01-26",
+          "week": "W04",
+          "value": 223.0,
+          "seasonal_mean_5y": 219.2,
+          "seasonal_min_5y": 140.0,
+          "seasonal_max_5y": 291.0,
+          "seasonal_diff_5y": 3.8
+        },
+        {
+          "period": "2024-02-02",
+          "week": "W05",
+          "value": 228.0,
+          "seasonal_mean_5y": 207.0,
+          "seasonal_min_5y": 124.0,
+          "seasonal_max_5y": 272.0,
+          "seasonal_diff_5y": 21.0
+        },
+        {
+          "period": "2024-02-09",
+          "week": "W06",
+          "value": 222.0,
+          "seasonal_mean_5y": 203.6,
+          "seasonal_min_5y": 122.0,
+          "seasonal_max_5y": 273.0,
+          "seasonal_diff_5y": 18.4
+        },
+        {
+          "period": "2024-02-16",
+          "week": "W07",
+          "value": 217.0,
+          "seasonal_mean_5y": 196.0,
+          "seasonal_min_5y": 108.0,
+          "seasonal_max_5y": 271.0,
+          "seasonal_diff_5y": 21.0
+        },
+        {
+          "period": "2024-02-23",
+          "week": "W08",
+          "value": 217.0,
+          "seasonal_mean_5y": 187.4,
+          "seasonal_min_5y": 99.0,
+          "seasonal_max_5y": 259.0,
+          "seasonal_diff_5y": 29.6
+        },
+        {
+          "period": "2024-03-01",
+          "week": "W09",
+          "value": 219.0,
+          "seasonal_mean_5y": 183.6,
+          "seasonal_min_5y": 81.0,
+          "seasonal_max_5y": 257.0,
+          "seasonal_diff_5y": 35.4
+        },
+        {
+          "period": "2024-03-08",
+          "week": "W10",
+          "value": 213.0,
+          "seasonal_mean_5y": 179.0,
+          "seasonal_min_5y": 72.0,
+          "seasonal_max_5y": 259.0,
+          "seasonal_diff_5y": 34.0
+        },
+        {
+          "period": "2024-03-15",
+          "week": "W11",
+          "value": 216.0,
+          "seasonal_mean_5y": 179.2,
+          "seasonal_min_5y": 72.0,
+          "seasonal_max_5y": 258.0,
+          "seasonal_diff_5y": 36.8
+        },
+        {
+          "period": "2024-03-22",
+          "week": "W12",
+          "value": 223.0,
+          "seasonal_mean_5y": 181.2,
+          "seasonal_min_5y": 73.0,
+          "seasonal_max_5y": 257.0,
+          "seasonal_diff_5y": 41.8
+        },
+        {
+          "period": "2024-03-29",
+          "week": "W13",
+          "value": 227.0,
+          "seasonal_mean_5y": 185.0,
+          "seasonal_min_5y": 73.0,
+          "seasonal_max_5y": 258.0,
+          "seasonal_diff_5y": 42.0
+        },
+        {
+          "period": "2024-04-05",
+          "week": "W14",
+          "value": 229.0,
+          "seasonal_mean_5y": 187.8,
+          "seasonal_min_5y": 74.0,
+          "seasonal_max_5y": 261.0,
+          "seasonal_diff_5y": 41.2
+        },
+        {
+          "period": "2024-04-12",
+          "week": "W15",
+          "value": 230.0,
+          "seasonal_mean_5y": 192.4,
+          "seasonal_min_5y": 83.0,
+          "seasonal_max_5y": 267.0,
+          "seasonal_diff_5y": 37.6
+        },
+        {
+          "period": "2024-04-19",
+          "week": "W16",
+          "value": 235.0,
+          "seasonal_mean_5y": 197.2,
+          "seasonal_min_5y": 90.0,
+          "seasonal_max_5y": 269.0,
+          "seasonal_diff_5y": 37.8
+        },
+        {
+          "period": "2024-04-26",
+          "week": "W17",
+          "value": 240.0,
+          "seasonal_mean_5y": 202.8,
+          "seasonal_min_5y": 100.0,
+          "seasonal_max_5y": 272.0,
+          "seasonal_diff_5y": 37.2
+        },
+        {
+          "period": "2024-05-03",
+          "week": "W18",
+          "value": 246.0,
+          "seasonal_mean_5y": 210.0,
+          "seasonal_min_5y": 114.0,
+          "seasonal_max_5y": 275.0,
+          "seasonal_diff_5y": 36.0
+        },
+        {
+          "period": "2024-05-10",
+          "week": "W19",
+          "value": 252.0,
+          "seasonal_mean_5y": 216.4,
+          "seasonal_min_5y": 127.0,
+          "seasonal_max_5y": 279.0,
+          "seasonal_diff_5y": 35.6
+        },
+        {
+          "period": "2024-05-17",
+          "week": "W20",
+          "value": 259.0,
+          "seasonal_mean_5y": 224.2,
+          "seasonal_min_5y": 139.0,
+          "seasonal_max_5y": 286.0,
+          "seasonal_diff_5y": 34.8
+        },
+        {
+          "period": "2024-05-24",
+          "week": "W21",
+          "value": 267.0,
+          "seasonal_mean_5y": 232.8,
+          "seasonal_min_5y": 151.0,
+          "seasonal_max_5y": 292.0,
+          "seasonal_diff_5y": 34.2
+        },
+        {
+          "period": "2024-05-31",
+          "week": "W22",
+          "value": 273.0,
+          "seasonal_mean_5y": 241.4,
+          "seasonal_min_5y": 164.0,
+          "seasonal_max_5y": 298.0,
+          "seasonal_diff_5y": 31.6
+        },
+        {
+          "period": "2024-06-07",
+          "week": "W23",
+          "value": 276.0,
+          "seasonal_mean_5y": 248.6,
+          "seasonal_min_5y": 176.0,
+          "seasonal_max_5y": 304.0,
+          "seasonal_diff_5y": 27.4
+        },
+        {
+          "period": "2024-06-14",
+          "week": "W24",
+          "value": 279.0,
+          "seasonal_mean_5y": 256.8,
+          "seasonal_min_5y": 191.0,
+          "seasonal_max_5y": 309.0,
+          "seasonal_diff_5y": 22.2
+        },
+        {
+          "period": "2024-06-21",
+          "week": "W25",
+          "value": 283.0,
+          "seasonal_mean_5y": 263.0,
+          "seasonal_min_5y": 204.0,
+          "seasonal_max_5y": 312.0,
+          "seasonal_diff_5y": 20.0
+        },
+        {
+          "period": "2024-06-28",
+          "week": "W26",
+          "value": 282.0,
+          "seasonal_mean_5y": 267.6,
+          "seasonal_min_5y": 216.0,
+          "seasonal_max_5y": 313.0,
+          "seasonal_diff_5y": 14.4
+        },
+        {
+          "period": "2024-07-05",
+          "week": "W27",
+          "value": 289.0,
+          "seasonal_mean_5y": 274.6,
+          "seasonal_min_5y": 225.0,
+          "seasonal_max_5y": 319.0,
+          "seasonal_diff_5y": 14.4
+        },
+        {
+          "period": "2024-07-12",
+          "week": "W28",
+          "value": 289.0,
+          "seasonal_mean_5y": 277.6,
+          "seasonal_min_5y": 232.0,
+          "seasonal_max_5y": 319.0,
+          "seasonal_diff_5y": 11.4
+        },
+        {
+          "period": "2024-07-19",
+          "week": "W29",
+          "value": 289.0,
+          "seasonal_mean_5y": 277.0,
+          "seasonal_min_5y": 232.0,
+          "seasonal_max_5y": 314.0,
+          "seasonal_diff_5y": 12.0
+        },
+        {
+          "period": "2024-07-26",
+          "week": "W30",
+          "value": 286.0,
+          "seasonal_mean_5y": 275.6,
+          "seasonal_min_5y": 230.0,
+          "seasonal_max_5y": 307.0,
+          "seasonal_diff_5y": 10.4
+        },
+        {
+          "period": "2024-08-02",
+          "week": "W31",
+          "value": 289.0,
+          "seasonal_mean_5y": 276.6,
+          "seasonal_min_5y": 233.0,
+          "seasonal_max_5y": 305.0,
+          "seasonal_diff_5y": 12.4
+        },
+        {
+          "period": "2024-08-09",
+          "week": "W32",
+          "value": 287.0,
+          "seasonal_mean_5y": 276.0,
+          "seasonal_min_5y": 240.0,
+          "seasonal_max_5y": 305.0,
+          "seasonal_diff_5y": 11.0
+        },
+        {
+          "period": "2024-08-16",
+          "week": "W33",
+          "value": 288.0,
+          "seasonal_mean_5y": 274.0,
+          "seasonal_min_5y": 242.0,
+          "seasonal_max_5y": 301.0,
+          "seasonal_diff_5y": 14.0
+        },
+        {
+          "period": "2024-08-23",
+          "week": "W34",
+          "value": 287.0,
+          "seasonal_mean_5y": 273.4,
+          "seasonal_min_5y": 241.0,
+          "seasonal_max_5y": 298.0,
+          "seasonal_diff_5y": 13.6
+        },
+        {
+          "period": "2024-08-30",
+          "week": "W35",
+          "value": 289.0,
+          "seasonal_mean_5y": 271.6,
+          "seasonal_min_5y": 238.0,
+          "seasonal_max_5y": 294.0,
+          "seasonal_diff_5y": 17.4
+        },
+        {
+          "period": "2024-09-06",
+          "week": "W36",
+          "value": 285.0,
+          "seasonal_mean_5y": 272.6,
+          "seasonal_min_5y": 235.0,
+          "seasonal_max_5y": 293.0,
+          "seasonal_diff_5y": 12.4
+        },
+        {
+          "period": "2024-09-13",
+          "week": "W37",
+          "value": 283.0,
+          "seasonal_mean_5y": 273.8,
+          "seasonal_min_5y": 237.0,
+          "seasonal_max_5y": 297.0,
+          "seasonal_diff_5y": 9.2
+        },
+        {
+          "period": "2024-09-20",
+          "week": "W38",
+          "value": 289.0,
+          "seasonal_mean_5y": 279.0,
+          "seasonal_min_5y": 243.0,
+          "seasonal_max_5y": 300.0,
+          "seasonal_diff_5y": 10.0
+        },
+        {
+          "period": "2024-09-27",
+          "week": "W39",
+          "value": 294.0,
+          "seasonal_mean_5y": 283.2,
+          "seasonal_min_5y": 247.0,
+          "seasonal_max_5y": 302.0,
+          "seasonal_diff_5y": 10.8
+        },
+        {
+          "period": "2024-10-04",
+          "week": "W40",
+          "value": 293.0,
+          "seasonal_mean_5y": 284.6,
+          "seasonal_min_5y": 249.0,
+          "seasonal_max_5y": 304.0,
+          "seasonal_diff_5y": 8.4
+        },
+        {
+          "period": "2024-10-11",
+          "week": "W41",
+          "value": 294.0,
+          "seasonal_mean_5y": 284.8,
+          "seasonal_min_5y": 249.0,
+          "seasonal_max_5y": 307.0,
+          "seasonal_diff_5y": 9.2
+        },
+        {
+          "period": "2024-10-18",
+          "week": "W42",
+          "value": 302.0,
+          "seasonal_mean_5y": 288.2,
+          "seasonal_min_5y": 248.0,
+          "seasonal_max_5y": 311.0,
+          "seasonal_diff_5y": 13.8
+        },
+        {
+          "period": "2024-10-25",
+          "week": "W43",
+          "value": 306.0,
+          "seasonal_mean_5y": 290.2,
+          "seasonal_min_5y": 247.0,
+          "seasonal_max_5y": 316.0,
+          "seasonal_diff_5y": 15.8
+        },
+        {
+          "period": "2024-11-01",
+          "week": "W44",
+          "value": 310.0,
+          "seasonal_mean_5y": 291.0,
+          "seasonal_min_5y": 247.0,
+          "seasonal_max_5y": 318.0,
+          "seasonal_diff_5y": 19.0
+        },
+        {
+          "period": "2024-11-08",
+          "week": "W45",
+          "value": 312.0,
+          "seasonal_mean_5y": 292.8,
+          "seasonal_min_5y": 241.0,
+          "seasonal_max_5y": 321.0,
+          "seasonal_diff_5y": 19.2
+        },
+        {
+          "period": "2024-11-15",
+          "week": "W46",
+          "value": 313.0,
+          "seasonal_mean_5y": 293.2,
+          "seasonal_min_5y": 232.0,
+          "seasonal_max_5y": 322.0,
+          "seasonal_diff_5y": 19.8
+        },
+        {
+          "period": "2024-11-22",
+          "week": "W47",
+          "value": 310.0,
+          "seasonal_mean_5y": 291.0,
+          "seasonal_min_5y": 226.0,
+          "seasonal_max_5y": 319.0,
+          "seasonal_diff_5y": 19.0
+        },
+        {
+          "period": "2024-11-29",
+          "week": "W48",
+          "value": 310.0,
+          "seasonal_mean_5y": 286.0,
+          "seasonal_min_5y": 217.0,
+          "seasonal_max_5y": 315.0,
+          "seasonal_diff_5y": 24.0
+        },
+        {
+          "period": "2024-12-06",
+          "week": "W49",
+          "value": 302.0,
+          "seasonal_mean_5y": 279.4,
+          "seasonal_min_5y": 203.0,
+          "seasonal_max_5y": 306.0,
+          "seasonal_diff_5y": 22.6
+        },
+        {
+          "period": "2024-12-13",
+          "week": "W50",
+          "value": 296.0,
+          "seasonal_mean_5y": 271.8,
+          "seasonal_min_5y": 186.0,
+          "seasonal_max_5y": 304.0,
+          "seasonal_diff_5y": 24.2
+        },
+        {
+          "period": "2024-12-20",
+          "week": "W51",
+          "value": 293.0,
+          "seasonal_mean_5y": 259.5,
+          "seasonal_min_5y": 165.0,
+          "seasonal_max_5y": 303.0,
+          "seasonal_diff_5y": 33.5
+        },
+        {
+          "period": "2024-12-27",
+          "week": "W52",
+          "value": 295.0,
+          "seasonal_mean_5y": 256.17,
+          "seasonal_min_5y": 165.0,
+          "seasonal_max_5y": 307.0,
+          "seasonal_diff_5y": 38.83
+        },
+        {
+          "period": "2025-01-03",
+          "week": "W01",
+          "value": 293.0,
+          "seasonal_mean_5y": 247.2,
+          "seasonal_min_5y": 160.0,
+          "seasonal_max_5y": 304.0,
+          "seasonal_diff_5y": 45.8
+        },
+        {
+          "period": "2025-01-10",
+          "week": "W02",
+          "value": 283.0,
+          "seasonal_mean_5y": 240.0,
+          "seasonal_min_5y": 157.0,
+          "seasonal_max_5y": 302.0,
+          "seasonal_diff_5y": 43.0
+        },
+        {
+          "period": "2025-01-17",
+          "week": "W03",
+          "value": 269.0,
+          "seasonal_mean_5y": 229.6,
+          "seasonal_min_5y": 150.0,
+          "seasonal_max_5y": 300.0,
+          "seasonal_diff_5y": 39.4
+        },
+        {
+          "period": "2025-01-24",
+          "week": "W04",
+          "value": 246.0,
+          "seasonal_mean_5y": 219.2,
+          "seasonal_min_5y": 140.0,
+          "seasonal_max_5y": 291.0,
+          "seasonal_diff_5y": 26.8
+        },
+        {
+          "period": "2025-01-31",
+          "week": "W05",
+          "value": 230.0,
+          "seasonal_mean_5y": 207.0,
+          "seasonal_min_5y": 124.0,
+          "seasonal_max_5y": 272.0,
+          "seasonal_diff_5y": 23.0
+        },
+        {
+          "period": "2025-02-07",
+          "week": "W06",
+          "value": 224.0,
+          "seasonal_mean_5y": 203.6,
+          "seasonal_min_5y": 122.0,
+          "seasonal_max_5y": 273.0,
+          "seasonal_diff_5y": 20.4
+        },
+        {
+          "period": "2025-02-14",
+          "week": "W07",
+          "value": 208.0,
+          "seasonal_mean_5y": 196.0,
+          "seasonal_min_5y": 108.0,
+          "seasonal_max_5y": 271.0,
+          "seasonal_diff_5y": 12.0
+        },
+        {
+          "period": "2025-02-21",
+          "week": "W08",
+          "value": 198.0,
+          "seasonal_mean_5y": 187.4,
+          "seasonal_min_5y": 99.0,
+          "seasonal_max_5y": 259.0,
+          "seasonal_diff_5y": 10.6
+        },
+        {
+          "period": "2025-02-28",
+          "week": "W09",
+          "value": 199.0,
+          "seasonal_mean_5y": 183.6,
+          "seasonal_min_5y": 81.0,
+          "seasonal_max_5y": 257.0,
+          "seasonal_diff_5y": 15.4
+        },
+        {
+          "period": "2025-03-07",
+          "week": "W10",
+          "value": 196.0,
+          "seasonal_mean_5y": 179.0,
+          "seasonal_min_5y": 72.0,
+          "seasonal_max_5y": 259.0,
+          "seasonal_diff_5y": 17.0
+        },
+        {
+          "period": "2025-03-14",
+          "week": "W11",
+          "value": 193.0,
+          "seasonal_mean_5y": 179.2,
+          "seasonal_min_5y": 72.0,
+          "seasonal_max_5y": 258.0,
+          "seasonal_diff_5y": 13.8
+        },
+        {
+          "period": "2025-03-21",
+          "week": "W12",
+          "value": 192.0,
+          "seasonal_mean_5y": 181.2,
+          "seasonal_min_5y": 73.0,
+          "seasonal_max_5y": 257.0,
+          "seasonal_diff_5y": 10.8
+        },
+        {
+          "period": "2025-03-28",
+          "week": "W13",
+          "value": 202.0,
+          "seasonal_mean_5y": 185.0,
+          "seasonal_min_5y": 73.0,
+          "seasonal_max_5y": 258.0,
+          "seasonal_diff_5y": 17.0
+        },
+        {
+          "period": "2025-04-04",
+          "week": "W14",
+          "value": 206.0,
+          "seasonal_mean_5y": 187.8,
+          "seasonal_min_5y": 74.0,
+          "seasonal_max_5y": 261.0,
+          "seasonal_diff_5y": 18.2
+        },
+        {
+          "period": "2025-04-11",
+          "week": "W15",
+          "value": 213.0,
+          "seasonal_mean_5y": 192.4,
+          "seasonal_min_5y": 83.0,
+          "seasonal_max_5y": 267.0,
+          "seasonal_diff_5y": 20.6
+        },
+        {
+          "period": "2025-04-18",
+          "week": "W16",
+          "value": 221.0,
+          "seasonal_mean_5y": 197.2,
+          "seasonal_min_5y": 90.0,
+          "seasonal_max_5y": 269.0,
+          "seasonal_diff_5y": 23.8
+        },
+        {
+          "period": "2025-04-25",
+          "week": "W17",
+          "value": 226.0,
+          "seasonal_mean_5y": 202.8,
+          "seasonal_min_5y": 100.0,
+          "seasonal_max_5y": 272.0,
+          "seasonal_diff_5y": 23.2
+        },
+        {
+          "period": "2025-05-02",
+          "week": "W18",
+          "value": 232.0,
+          "seasonal_mean_5y": 210.0,
+          "seasonal_min_5y": 114.0,
+          "seasonal_max_5y": 275.0,
+          "seasonal_diff_5y": 22.0
+        },
+        {
+          "period": "2025-05-09",
+          "week": "W19",
+          "value": 237.0,
+          "seasonal_mean_5y": 216.4,
+          "seasonal_min_5y": 127.0,
+          "seasonal_max_5y": 279.0,
+          "seasonal_diff_5y": 20.6
+        },
+        {
+          "period": "2025-05-16",
+          "week": "W20",
+          "value": 244.0,
+          "seasonal_mean_5y": 224.2,
+          "seasonal_min_5y": 139.0,
+          "seasonal_max_5y": 286.0,
+          "seasonal_diff_5y": 19.8
+        },
+        {
+          "period": "2025-05-23",
+          "week": "W21",
+          "value": 254.0,
+          "seasonal_mean_5y": 232.8,
+          "seasonal_min_5y": 151.0,
+          "seasonal_max_5y": 292.0,
+          "seasonal_diff_5y": 21.2
+        },
+        {
+          "period": "2025-05-30",
+          "week": "W22",
+          "value": 261.0,
+          "seasonal_mean_5y": 241.4,
+          "seasonal_min_5y": 164.0,
+          "seasonal_max_5y": 298.0,
+          "seasonal_diff_5y": 19.6
+        },
+        {
+          "period": "2025-06-06",
+          "week": "W23",
+          "value": 266.0,
+          "seasonal_mean_5y": 248.6,
+          "seasonal_min_5y": 176.0,
+          "seasonal_max_5y": 304.0,
+          "seasonal_diff_5y": 17.4
+        },
+        {
+          "period": "2025-06-13",
+          "week": "W24",
+          "value": 274.0,
+          "seasonal_mean_5y": 256.8,
+          "seasonal_min_5y": 191.0,
+          "seasonal_max_5y": 309.0,
+          "seasonal_diff_5y": 17.2
+        },
+        {
+          "period": "2025-06-20",
+          "week": "W25",
+          "value": 281.0,
+          "seasonal_mean_5y": 263.0,
+          "seasonal_min_5y": 204.0,
+          "seasonal_max_5y": 312.0,
+          "seasonal_diff_5y": 18.0
+        },
+        {
+          "period": "2025-06-27",
+          "week": "W26",
+          "value": 287.0,
+          "seasonal_mean_5y": 267.6,
+          "seasonal_min_5y": 216.0,
+          "seasonal_max_5y": 313.0,
+          "seasonal_diff_5y": 19.4
+        },
+        {
+          "period": "2025-07-04",
+          "week": "W27",
+          "value": 291.0,
+          "seasonal_mean_5y": 274.6,
+          "seasonal_min_5y": 225.0,
+          "seasonal_max_5y": 319.0,
+          "seasonal_diff_5y": 16.4
+        },
+        {
+          "period": "2025-07-11",
+          "week": "W28",
+          "value": 295.0,
+          "seasonal_mean_5y": 277.6,
+          "seasonal_min_5y": 232.0,
+          "seasonal_max_5y": 319.0,
+          "seasonal_diff_5y": 17.4
+        },
+        {
+          "period": "2025-07-18",
+          "week": "W29",
+          "value": 297.0,
+          "seasonal_mean_5y": 277.0,
+          "seasonal_min_5y": 232.0,
+          "seasonal_max_5y": 314.0,
+          "seasonal_diff_5y": 20.0
+        },
+        {
+          "period": "2025-07-25",
+          "week": "W30",
+          "value": 302.0,
+          "seasonal_mean_5y": 275.6,
+          "seasonal_min_5y": 230.0,
+          "seasonal_max_5y": 307.0,
+          "seasonal_diff_5y": 26.4
+        },
+        {
+          "period": "2025-08-01",
+          "week": "W31",
+          "value": 305.0,
+          "seasonal_mean_5y": 276.6,
+          "seasonal_min_5y": 233.0,
+          "seasonal_max_5y": 305.0,
+          "seasonal_diff_5y": 28.4
+        },
+        {
+          "period": "2025-08-08",
+          "week": "W32",
+          "value": 305.0,
+          "seasonal_mean_5y": 276.0,
+          "seasonal_min_5y": 240.0,
+          "seasonal_max_5y": 305.0,
+          "seasonal_diff_5y": 29.0
+        },
+        {
+          "period": "2025-08-15",
+          "week": "W33",
+          "value": 301.0,
+          "seasonal_mean_5y": 274.0,
+          "seasonal_min_5y": 242.0,
+          "seasonal_max_5y": 301.0,
+          "seasonal_diff_5y": 27.0
+        },
+        {
+          "period": "2025-08-22",
+          "week": "W34",
+          "value": 298.0,
+          "seasonal_mean_5y": 273.4,
+          "seasonal_min_5y": 241.0,
+          "seasonal_max_5y": 298.0,
+          "seasonal_diff_5y": 24.6
+        },
+        {
+          "period": "2025-08-29",
+          "week": "W35",
+          "value": 294.0,
+          "seasonal_mean_5y": 271.6,
+          "seasonal_min_5y": 238.0,
+          "seasonal_max_5y": 294.0,
+          "seasonal_diff_5y": 22.4
+        },
+        {
+          "period": "2025-09-05",
+          "week": "W36",
+          "value": 293.0,
+          "seasonal_mean_5y": 272.6,
+          "seasonal_min_5y": 235.0,
+          "seasonal_max_5y": 293.0,
+          "seasonal_diff_5y": 20.4
+        },
+        {
+          "period": "2025-09-12",
+          "week": "W37",
+          "value": 297.0,
+          "seasonal_mean_5y": 273.8,
+          "seasonal_min_5y": 237.0,
+          "seasonal_max_5y": 297.0,
+          "seasonal_diff_5y": 23.2
+        },
+        {
+          "period": "2025-09-19",
+          "week": "W38",
+          "value": 300.0,
+          "seasonal_mean_5y": 279.0,
+          "seasonal_min_5y": 243.0,
+          "seasonal_max_5y": 300.0,
+          "seasonal_diff_5y": 21.0
+        },
+        {
+          "period": "2025-09-26",
+          "week": "W39",
+          "value": 302.0,
+          "seasonal_mean_5y": 283.2,
+          "seasonal_min_5y": 247.0,
+          "seasonal_max_5y": 302.0,
+          "seasonal_diff_5y": 18.8
+        },
+        {
+          "period": "2025-10-03",
+          "week": "W40",
+          "value": 304.0,
+          "seasonal_mean_5y": 284.6,
+          "seasonal_min_5y": 249.0,
+          "seasonal_max_5y": 304.0,
+          "seasonal_diff_5y": 19.4
+        },
+        {
+          "period": "2025-10-10",
+          "week": "W41",
+          "value": 307.0,
+          "seasonal_mean_5y": 284.8,
+          "seasonal_min_5y": 249.0,
+          "seasonal_max_5y": 307.0,
+          "seasonal_diff_5y": 22.2
+        },
+        {
+          "period": "2025-10-17",
+          "week": "W42",
+          "value": 311.0,
+          "seasonal_mean_5y": 288.2,
+          "seasonal_min_5y": 248.0,
+          "seasonal_max_5y": 311.0,
+          "seasonal_diff_5y": 22.8
+        },
+        {
+          "period": "2025-10-24",
+          "week": "W43",
+          "value": 316.0,
+          "seasonal_mean_5y": 290.2,
+          "seasonal_min_5y": 247.0,
+          "seasonal_max_5y": 316.0,
+          "seasonal_diff_5y": 25.8
+        },
+        {
+          "period": "2025-10-31",
+          "week": "W44",
+          "value": 318.0,
+          "seasonal_mean_5y": 291.0,
+          "seasonal_min_5y": 247.0,
+          "seasonal_max_5y": 318.0,
+          "seasonal_diff_5y": 27.0
+        },
+        {
+          "period": "2025-11-07",
+          "week": "W45",
+          "value": 321.0,
+          "seasonal_mean_5y": 292.8,
+          "seasonal_min_5y": 241.0,
+          "seasonal_max_5y": 321.0,
+          "seasonal_diff_5y": 28.2
+        },
+        {
+          "period": "2025-11-14",
+          "week": "W46",
+          "value": 322.0,
+          "seasonal_mean_5y": 293.2,
+          "seasonal_min_5y": 232.0,
+          "seasonal_max_5y": 322.0,
+          "seasonal_diff_5y": 28.8
+        },
+        {
+          "period": "2025-11-21",
+          "week": "W47",
+          "value": 319.0,
+          "seasonal_mean_5y": 291.0,
+          "seasonal_min_5y": 226.0,
+          "seasonal_max_5y": 319.0,
+          "seasonal_diff_5y": 28.0
+        },
+        {
+          "period": "2025-11-28",
+          "week": "W48",
+          "value": 315.0,
+          "seasonal_mean_5y": 286.0,
+          "seasonal_min_5y": 217.0,
+          "seasonal_max_5y": 315.0,
+          "seasonal_diff_5y": 29.0
+        },
+        {
+          "period": "2025-12-05",
+          "week": "W49",
+          "value": 306.0,
+          "seasonal_mean_5y": 279.4,
+          "seasonal_min_5y": 203.0,
+          "seasonal_max_5y": 306.0,
+          "seasonal_diff_5y": 26.6
+        },
+        {
+          "period": "2025-12-12",
+          "week": "W50",
+          "value": 304.0,
+          "seasonal_mean_5y": 271.8,
+          "seasonal_min_5y": 186.0,
+          "seasonal_max_5y": 304.0,
+          "seasonal_diff_5y": 32.2
+        },
+        {
+          "period": "2025-12-19",
+          "week": "W51",
+          "value": 303.0,
+          "seasonal_mean_5y": 259.5,
+          "seasonal_min_5y": 165.0,
+          "seasonal_max_5y": 303.0,
+          "seasonal_diff_5y": 43.5
+        },
+        {
+          "period": "2025-12-26",
+          "week": "W52",
+          "value": 307.0,
+          "seasonal_mean_5y": 256.17,
+          "seasonal_min_5y": 165.0,
+          "seasonal_max_5y": 307.0,
+          "seasonal_diff_5y": 50.83
+        },
+        {
+          "period": "2026-01-02",
+          "week": "W01",
+          "value": 304.0,
+          "seasonal_mean_5y": 247.2,
+          "seasonal_min_5y": 160.0,
+          "seasonal_max_5y": 304.0,
+          "seasonal_diff_5y": 56.8
+        },
+        {
+          "period": "2026-01-09",
+          "week": "W02",
+          "value": 302.0,
+          "seasonal_mean_5y": 240.0,
+          "seasonal_min_5y": 157.0,
+          "seasonal_max_5y": 302.0,
+          "seasonal_diff_5y": 62.0
+        },
+        {
+          "period": "2026-01-16",
+          "week": "W03",
+          "value": 300.0,
+          "seasonal_mean_5y": 229.6,
+          "seasonal_min_5y": 150.0,
+          "seasonal_max_5y": 300.0,
+          "seasonal_diff_5y": 70.4
+        },
+        {
+          "period": "2026-01-23",
+          "week": "W04",
+          "value": 291.0,
+          "seasonal_mean_5y": 219.2,
+          "seasonal_min_5y": 140.0,
+          "seasonal_max_5y": 291.0,
+          "seasonal_diff_5y": 71.8
+        },
+        {
+          "period": "2026-01-30",
+          "week": "W05",
+          "value": 272.0,
+          "seasonal_mean_5y": 207.0,
+          "seasonal_min_5y": 124.0,
+          "seasonal_max_5y": 272.0,
+          "seasonal_diff_5y": 65.0
+        },
+        {
+          "period": "2026-02-06",
+          "week": "W06",
+          "value": 273.0,
+          "seasonal_mean_5y": 203.6,
+          "seasonal_min_5y": 122.0,
+          "seasonal_max_5y": 273.0,
+          "seasonal_diff_5y": 69.4
+        },
+        {
+          "period": "2026-02-13",
+          "week": "W07",
+          "value": 271.0,
+          "seasonal_mean_5y": 196.0,
+          "seasonal_min_5y": 108.0,
+          "seasonal_max_5y": 271.0,
+          "seasonal_diff_5y": 75.0
+        },
+        {
+          "period": "2026-02-20",
+          "week": "W08",
+          "value": 259.0,
+          "seasonal_mean_5y": 187.4,
+          "seasonal_min_5y": 99.0,
+          "seasonal_max_5y": 259.0,
+          "seasonal_diff_5y": 71.6
+        },
+        {
+          "period": "2026-02-27",
+          "week": "W09",
+          "value": 257.0,
+          "seasonal_mean_5y": 183.6,
+          "seasonal_min_5y": 81.0,
+          "seasonal_max_5y": 257.0,
+          "seasonal_diff_5y": 73.4
+        },
+        {
+          "period": "2026-03-06",
+          "week": "W10",
+          "value": 259.0,
+          "seasonal_mean_5y": 179.0,
+          "seasonal_min_5y": 72.0,
+          "seasonal_max_5y": 259.0,
+          "seasonal_diff_5y": 80.0
+        },
+        {
+          "period": "2026-03-13",
+          "week": "W11",
+          "value": 258.0,
+          "seasonal_mean_5y": 179.2,
+          "seasonal_min_5y": 72.0,
+          "seasonal_max_5y": 258.0,
+          "seasonal_diff_5y": 78.8
+        },
+        {
+          "period": "2026-03-20",
+          "week": "W12",
+          "value": 257.0,
+          "seasonal_mean_5y": 181.2,
+          "seasonal_min_5y": 73.0,
+          "seasonal_max_5y": 257.0,
+          "seasonal_diff_5y": 75.8
+        },
+        {
+          "period": "2026-03-27",
+          "week": "W13",
+          "value": 258.0,
+          "seasonal_mean_5y": 185.0,
+          "seasonal_min_5y": 73.0,
+          "seasonal_max_5y": 258.0,
+          "seasonal_diff_5y": 73.0
+        },
+        {
+          "period": "2026-04-03",
+          "week": "W14",
+          "value": 261.0,
+          "seasonal_mean_5y": 187.8,
+          "seasonal_min_5y": 74.0,
+          "seasonal_max_5y": 261.0,
+          "seasonal_diff_5y": 73.2
+        },
+        {
+          "period": "2026-04-10",
+          "week": "W15",
+          "value": 267.0,
+          "seasonal_mean_5y": 192.4,
+          "seasonal_min_5y": 83.0,
+          "seasonal_max_5y": 267.0,
+          "seasonal_diff_5y": 74.6
+        },
+        {
+          "period": "2026-04-17",
+          "week": "W16",
+          "value": 269.0,
+          "seasonal_mean_5y": 197.2,
+          "seasonal_min_5y": 90.0,
+          "seasonal_max_5y": 269.0,
+          "seasonal_diff_5y": 71.8
+        },
+        {
+          "period": "2026-04-24",
+          "week": "W17",
+          "value": 272.0,
+          "seasonal_mean_5y": 202.8,
+          "seasonal_min_5y": 100.0,
+          "seasonal_max_5y": 272.0,
+          "seasonal_diff_5y": 69.2
+        },
+        {
+          "period": "2026-05-01",
+          "week": "W18",
+          "value": 275.0,
+          "seasonal_mean_5y": 210.0,
+          "seasonal_min_5y": 114.0,
+          "seasonal_max_5y": 275.0,
+          "seasonal_diff_5y": 65.0
+        },
+        {
+          "period": "2026-05-08",
+          "week": "W19",
+          "value": 279.0,
+          "seasonal_mean_5y": 216.4,
+          "seasonal_min_5y": 127.0,
+          "seasonal_max_5y": 279.0,
+          "seasonal_diff_5y": 62.6
+        },
+        {
+          "period": "2026-05-15",
+          "week": "W20",
+          "value": 286.0,
+          "seasonal_mean_5y": 224.2,
+          "seasonal_min_5y": 139.0,
+          "seasonal_max_5y": 286.0,
+          "seasonal_diff_5y": 61.8
+        },
+        {
+          "period": "2026-05-22",
+          "week": "W21",
+          "value": 292.0,
+          "seasonal_mean_5y": 232.8,
+          "seasonal_min_5y": 151.0,
+          "seasonal_max_5y": 292.0,
+          "seasonal_diff_5y": 59.2
+        },
+        {
+          "period": "2026-05-29",
+          "week": "W22",
+          "value": 298.0,
+          "seasonal_mean_5y": 241.4,
+          "seasonal_min_5y": 164.0,
+          "seasonal_max_5y": 298.0,
+          "seasonal_diff_5y": 56.6
+        },
+        {
+          "period": "2026-06-05",
+          "week": "W23",
+          "value": 304.0,
+          "seasonal_mean_5y": 248.6,
+          "seasonal_min_5y": 176.0,
+          "seasonal_max_5y": 304.0,
+          "seasonal_diff_5y": 55.4
+        },
+        {
+          "period": "2026-06-12",
+          "week": "W24",
+          "value": 309.0,
+          "seasonal_mean_5y": 256.8,
+          "seasonal_min_5y": 191.0,
+          "seasonal_max_5y": 309.0,
+          "seasonal_diff_5y": 52.2
+        },
+        {
+          "period": "2026-06-19",
+          "week": "W25",
+          "value": 312.0,
+          "seasonal_mean_5y": 263.0,
+          "seasonal_min_5y": 204.0,
+          "seasonal_max_5y": 312.0,
+          "seasonal_diff_5y": 49.0
+        },
+        {
+          "period": "2026-06-26",
+          "week": "W26",
+          "value": 313.0,
+          "seasonal_mean_5y": 267.6,
+          "seasonal_min_5y": 216.0,
+          "seasonal_max_5y": 313.0,
+          "seasonal_diff_5y": 45.4
+        },
+        {
+          "period": "2026-07-03",
+          "week": "W27",
+          "value": 319.0,
+          "seasonal_mean_5y": 274.6,
+          "seasonal_min_5y": 225.0,
+          "seasonal_max_5y": 319.0,
+          "seasonal_diff_5y": 44.4
+        },
+        {
+          "period": "2026-07-10",
+          "week": "W28",
+          "value": 319.0,
+          "seasonal_mean_5y": 277.6,
+          "seasonal_min_5y": 232.0,
+          "seasonal_max_5y": 319.0,
+          "seasonal_diff_5y": 41.4
+        },
+        {
+          "period": "2026-07-17",
+          "week": "W29",
+          "value": 314.0,
+          "seasonal_mean_5y": 277.0,
+          "seasonal_min_5y": 232.0,
+          "seasonal_max_5y": 314.0,
+          "seasonal_diff_5y": 37.0
+        },
+        {
+          "period": "2026-07-24",
+          "week": "W30",
+          "value": 307.0,
+          "seasonal_mean_5y": 275.6,
+          "seasonal_min_5y": 230.0,
+          "seasonal_max_5y": 307.0,
+          "seasonal_diff_5y": 31.4
+        },
+        {
+          "period": "2026-07-31",
+          "week": "W31",
+          "value": 304.0,
+          "seasonal_mean_5y": 276.6,
+          "seasonal_min_5y": 233.0,
+          "seasonal_max_5y": 305.0,
+          "seasonal_diff_5y": 27.4
+        },
+        {
+          "period": "2026-08-07",
+          "week": "W32",
+          "value": 300.0,
+          "seasonal_mean_5y": 276.0,
+          "seasonal_min_5y": 240.0,
+          "seasonal_max_5y": 305.0,
+          "seasonal_diff_5y": 24.0
+        },
+        {
+          "period": "2026-08-14",
+          "week": "W33",
+          "value": 296.0,
+          "seasonal_mean_5y": 274.0,
+          "seasonal_min_5y": 242.0,
+          "seasonal_max_5y": 301.0,
+          "seasonal_diff_5y": 22.0
+        },
+        {
+          "period": "2026-08-21",
+          "week": "W34",
+          "value": 293.0,
+          "seasonal_mean_5y": 273.4,
+          "seasonal_min_5y": 241.0,
+          "seasonal_max_5y": 298.0,
+          "seasonal_diff_5y": 19.6
+        },
+        {
+          "period": "2026-08-28",
+          "week": "W35",
+          "value": 285.0,
+          "seasonal_mean_5y": 271.6,
+          "seasonal_min_5y": 238.0,
+          "seasonal_max_5y": 294.0,
+          "seasonal_diff_5y": 13.4
+        },
+        {
+          "period": "2026-09-04",
+          "week": "W36",
+          "value": 290.0,
+          "seasonal_mean_5y": 272.6,
+          "seasonal_min_5y": 235.0,
+          "seasonal_max_5y": 293.0,
+          "seasonal_diff_5y": 17.4
+        },
+        {
+          "period": "2026-09-11",
+          "week": "W37",
+          "value": 289.0,
+          "seasonal_mean_5y": 273.8,
+          "seasonal_min_5y": 237.0,
+          "seasonal_max_5y": 297.0,
+          "seasonal_diff_5y": 15.2
+        },
+        {
+          "period": "2026-09-18",
+          "week": "W38",
+          "value": 292.0,
+          "seasonal_mean_5y": 279.0,
+          "seasonal_min_5y": 243.0,
+          "seasonal_max_5y": 300.0,
+          "seasonal_diff_5y": 13.0
+        },
+        {
+          "period": "2026-09-25",
+          "week": "W39",
+          "value": 295.0,
+          "seasonal_mean_5y": 283.2,
+          "seasonal_min_5y": 247.0,
+          "seasonal_max_5y": 302.0,
+          "seasonal_diff_5y": 11.8
+        },
+        {
+          "period": "2026-10-02",
+          "week": "W40",
+          "value": 299.0,
+          "seasonal_mean_5y": 284.6,
+          "seasonal_min_5y": 249.0,
+          "seasonal_max_5y": 304.0,
+          "seasonal_diff_5y": 14.4
+        },
+        {
+          "period": "2026-10-09",
+          "week": "W41",
+          "value": 294.0,
+          "seasonal_mean_5y": 284.8,
+          "seasonal_min_5y": 249.0,
+          "seasonal_max_5y": 307.0,
+          "seasonal_diff_5y": 9.2
+        },
+        {
+          "period": "2026-10-16",
+          "week": "W42",
+          "value": 297.0,
+          "seasonal_mean_5y": 288.2,
+          "seasonal_min_5y": 248.0,
+          "seasonal_max_5y": 311.0,
+          "seasonal_diff_5y": 8.8
+        },
+        {
+          "period": "2026-10-23",
+          "week": "W43",
+          "value": 297.0,
+          "seasonal_mean_5y": 290.2,
+          "seasonal_min_5y": 247.0,
+          "seasonal_max_5y": 316.0,
+          "seasonal_diff_5y": 6.8
+        },
+        {
+          "period": "2026-10-30",
+          "week": "W44",
+          "value": 296.0,
+          "seasonal_mean_5y": 291.0,
+          "seasonal_min_5y": 247.0,
+          "seasonal_max_5y": 318.0,
+          "seasonal_diff_5y": 5.0
+        },
+        {
+          "period": "2026-11-06",
+          "week": "W45",
+          "value": 298.0,
+          "seasonal_mean_5y": 292.8,
+          "seasonal_min_5y": 241.0,
+          "seasonal_max_5y": 321.0,
+          "seasonal_diff_5y": 5.2
+        },
+        {
+          "period": "2026-11-13",
+          "week": "W46",
+          "value": 303.0,
+          "seasonal_mean_5y": 293.2,
+          "seasonal_min_5y": 232.0,
+          "seasonal_max_5y": 322.0,
+          "seasonal_diff_5y": 9.8
+        },
+        {
+          "period": "2026-11-20",
+          "week": "W47",
+          "value": 302.0,
+          "seasonal_mean_5y": 291.0,
+          "seasonal_min_5y": 226.0,
+          "seasonal_max_5y": 319.0,
+          "seasonal_diff_5y": 11.0
+        },
+        {
+          "period": "2026-11-27",
+          "week": "W48",
+          "value": 299.0,
+          "seasonal_mean_5y": 286.0,
+          "seasonal_min_5y": 217.0,
+          "seasonal_max_5y": 315.0,
+          "seasonal_diff_5y": 13.0
+        },
+        {
+          "period": "2026-12-04",
+          "week": "W49",
+          "value": 297.0,
+          "seasonal_mean_5y": 279.4,
+          "seasonal_min_5y": 203.0,
+          "seasonal_max_5y": 306.0,
+          "seasonal_diff_5y": 17.6
+        },
+        {
+          "period": "2026-12-11",
+          "week": "W50",
+          "value": 290.0,
+          "seasonal_mean_5y": 271.8,
+          "seasonal_min_5y": 186.0,
+          "seasonal_max_5y": 304.0,
+          "seasonal_diff_5y": 18.2
+        },
+        {
+          "period": "2026-12-18",
+          "week": "W51",
+          "value": 281.0,
+          "seasonal_mean_5y": 259.5,
+          "seasonal_min_5y": 165.0,
+          "seasonal_max_5y": 303.0,
+          "seasonal_diff_5y": 21.5
+        },
+        {
+          "period": "2026-12-25",
+          "week": "W52",
+          "value": 271.0,
+          "seasonal_mean_5y": 256.17,
+          "seasonal_min_5y": 165.0,
+          "seasonal_max_5y": 307.0,
+          "seasonal_diff_5y": 14.83
+        }
+      ],
+      "history": [
+        {
+          "period": "2016-12-23",
+          "value": 283.0
+        },
+        {
+          "period": "2016-12-30",
+          "value": 275.0
+        },
+        {
+          "period": "2017-01-06",
+          "value": 263.0
+        },
+        {
+          "period": "2017-01-13",
+          "value": 248.0
+        },
+        {
+          "period": "2017-01-20",
+          "value": 235.0
+        },
+        {
+          "period": "2017-01-27",
+          "value": 221.0
+        },
+        {
+          "period": "2017-02-03",
+          "value": 208.0
+        },
+        {
+          "period": "2017-02-10",
+          "value": 205.0
+        },
+        {
+          "period": "2017-02-17",
+          "value": 206.0
+        },
+        {
+          "period": "2017-02-24",
+          "value": 205.0
+        },
+        {
+          "period": "2017-03-03",
+          "value": 201.0
+        },
+        {
+          "period": "2017-03-10",
+          "value": 203.0
+        },
+        {
+          "period": "2017-03-17",
+          "value": 208.0
+        },
+        {
+          "period": "2017-03-24",
+          "value": 212.0
+        },
+        {
+          "period": "2017-03-31",
+          "value": 216.0
+        },
+        {
+          "period": "2017-04-07",
+          "value": 221.0
+        },
+        {
+          "period": "2017-04-14",
+          "value": 223.0
+        },
+        {
+          "period": "2017-04-21",
+          "value": 228.0
+        },
+        {
+          "period": "2017-04-28",
+          "value": 233.0
+        },
+        {
+          "period": "2017-05-05",
+          "value": 238.0
+        },
+        {
+          "period": "2017-05-12",
+          "value": 244.0
+        },
+        {
+          "period": "2017-05-19",
+          "value": 250.0
+        },
+        {
+          "period": "2017-05-26",
+          "value": 258.0
+        },
+        {
+          "period": "2017-06-02",
+          "value": 269.0
+        },
+        {
+          "period": "2017-06-09",
+          "value": 274.0
+        },
+        {
+          "period": "2017-06-16",
+          "value": 281.0
+        },
+        {
+          "period": "2017-06-23",
+          "value": 280.0
+        },
+        {
+          "period": "2017-06-30",
+          "value": 287.0
+        },
+        {
+          "period": "2017-07-07",
+          "value": 292.0
+        },
+        {
+          "period": "2017-07-14",
+          "value": 292.0
+        },
+        {
+          "period": "2017-07-21",
+          "value": 294.0
+        },
+        {
+          "period": "2017-07-28",
+          "value": 293.0
+        },
+        {
+          "period": "2017-08-04",
+          "value": 289.0
+        },
+        {
+          "period": "2017-08-11",
+          "value": 292.0
+        },
+        {
+          "period": "2017-08-18",
+          "value": 296.0
+        },
+        {
+          "period": "2017-08-25",
+          "value": 301.0
+        },
+        {
+          "period": "2017-09-01",
+          "value": 296.0
+        },
+        {
+          "period": "2017-09-08",
+          "value": 296.0
+        },
+        {
+          "period": "2017-09-15",
+          "value": 300.0
+        },
+        {
+          "period": "2017-09-22",
+          "value": 307.0
+        },
+        {
+          "period": "2017-09-29",
+          "value": 311.0
+        },
+        {
+          "period": "2017-10-06",
+          "value": 315.0
+        },
+        {
+          "period": "2017-10-13",
+          "value": 316.0
+        },
+        {
+          "period": "2017-10-20",
+          "value": 315.0
+        },
+        {
+          "period": "2017-10-27",
+          "value": 317.0
+        },
+        {
+          "period": "2017-11-03",
+          "value": 317.0
+        },
+        {
+          "period": "2017-11-10",
+          "value": 315.0
+        },
+        {
+          "period": "2017-11-17",
+          "value": 314.0
+        },
+        {
+          "period": "2017-11-24",
+          "value": 314.0
+        },
+        {
+          "period": "2017-12-01",
+          "value": 313.0
+        },
+        {
+          "period": "2017-12-08",
+          "value": 305.0
+        },
+        {
+          "period": "2017-12-15",
+          "value": 294.0
+        },
+        {
+          "period": "2017-12-22",
+          "value": 281.0
+        },
+        {
+          "period": "2017-12-29",
+          "value": 268.0
+        },
+        {
+          "period": "2018-01-05",
+          "value": 251.0
+        },
+        {
+          "period": "2018-01-12",
+          "value": 244.0
+        },
+        {
+          "period": "2018-01-19",
+          "value": 233.0
+        },
+        {
+          "period": "2018-01-26",
+          "value": 220.0
+        },
+        {
+          "period": "2018-02-02",
+          "value": 213.0
+        },
+        {
+          "period": "2018-02-09",
+          "value": 213.0
+        },
+        {
+          "period": "2018-02-16",
+          "value": 204.0
+        },
+        {
+          "period": "2018-02-23",
+          "value": 189.0
+        },
+        {
+          "period": "2018-03-02",
+          "value": 177.0
+        },
+        {
+          "period": "2018-03-09",
+          "value": 169.0
+        },
+        {
+          "period": "2018-03-16",
+          "value": 169.0
+        },
+        {
+          "period": "2018-03-23",
+          "value": 166.0
+        },
+        {
+          "period": "2018-03-30",
+          "value": 166.0
+        },
+        {
+          "period": "2018-04-06",
+          "value": 171.0
+        },
+        {
+          "period": "2018-04-13",
+          "value": 175.0
+        },
+        {
+          "period": "2018-04-20",
+          "value": 177.0
+        },
+        {
+          "period": "2018-04-27",
+          "value": 187.0
+        },
+        {
+          "period": "2018-05-04",
+          "value": 195.0
+        },
+        {
+          "period": "2018-05-11",
+          "value": 204.0
+        },
+        {
+          "period": "2018-05-18",
+          "value": 213.0
+        },
+        {
+          "period": "2018-05-25",
+          "value": 221.0
+        },
+        {
+          "period": "2018-06-01",
+          "value": 231.0
+        },
+        {
+          "period": "2018-06-08",
+          "value": 239.0
+        },
+        {
+          "period": "2018-06-15",
+          "value": 246.0
+        },
+        {
+          "period": "2018-06-22",
+          "value": 251.0
+        },
+        {
+          "period": "2018-06-29",
+          "value": 257.0
+        },
+        {
+          "period": "2018-07-06",
+          "value": 260.0
+        },
+        {
+          "period": "2018-07-13",
+          "value": 259.0
+        },
+        {
+          "period": "2018-07-20",
+          "value": 256.0
+        },
+        {
+          "period": "2018-07-27",
+          "value": 249.0
+        },
+        {
+          "period": "2018-08-03",
+          "value": 244.0
+        },
+        {
+          "period": "2018-08-10",
+          "value": 239.0
+        },
+        {
+          "period": "2018-08-17",
+          "value": 238.0
+        },
+        {
+          "period": "2018-08-24",
+          "value": 240.0
+        },
+        {
+          "period": "2018-08-31",
+          "value": 246.0
+        },
+        {
+          "period": "2018-09-07",
+          "value": 250.0
+        },
+        {
+          "period": "2018-09-14",
+          "value": 255.0
+        },
+        {
+          "period": "2018-09-21",
+          "value": 259.0
+        },
+        {
+          "period": "2018-09-28",
+          "value": 262.0
+        },
+        {
+          "period": "2018-10-05",
+          "value": 262.0
+        },
+        {
+          "period": "2018-10-12",
+          "value": 264.0
+        },
+        {
+          "period": "2018-10-19",
+          "value": 262.0
+        },
+        {
+          "period": "2018-10-26",
+          "value": 262.0
+        },
+        {
+          "period": "2018-11-02",
+          "value": 265.0
+        },
+        {
+          "period": "2018-11-09",
+          "value": 266.0
+        },
+        {
+          "period": "2018-11-16",
+          "value": 258.0
+        },
+        {
+          "period": "2018-11-23",
+          "value": 254.0
+        },
+        {
+          "period": "2018-11-30",
+          "value": 253.0
+        },
+        {
+          "period": "2018-12-07",
+          "value": 238.0
+        },
+        {
+          "period": "2018-12-14",
+          "value": 227.0
+        },
+        {
+          "period": "2018-12-21",
+          "value": 223.0
+        },
+        {
+          "period": "2018-12-28",
+          "value": 220.0
+        },
+        {
+          "period": "2019-01-04",
+          "value": 204.0
+        },
+        {
+          "period": "2019-01-11",
+          "value": 196.0
+        },
+        {
+          "period": "2019-01-18",
+          "value": 185.0
+        },
+        {
+          "period": "2019-01-25",
+          "value": 178.0
+        },
+        {
+          "period": "2019-02-01",
+          "value": 172.0
+        },
+        {
+          "period": "2019-02-08",
+          "value": 155.0
+        },
+        {
+          "period": "2019-02-15",
+          "value": 138.0
+        },
+        {
+          "period": "2019-02-22",
+          "value": 122.0
+        },
+        {
+          "period": "2019-03-01",
+          "value": 112.0
+        },
+        {
+          "period": "2019-03-08",
+          "value": 102.0
+        },
+        {
+          "period": "2019-03-15",
+          "value": 96.0
+        },
+        {
+          "period": "2019-03-22",
+          "value": 104.0
+        },
+        {
+          "period": "2019-03-29",
+          "value": 113.0
+        },
+        {
+          "period": "2019-04-05",
+          "value": 119.0
+        },
+        {
+          "period": "2019-04-12",
+          "value": 128.0
+        },
+        {
+          "period": "2019-04-19",
+          "value": 138.0
+        },
+        {
+          "period": "2019-04-26",
+          "value": 152.0
+        },
+        {
+          "period": "2019-05-03",
+          "value": 162.0
+        },
+        {
+          "period": "2019-05-10",
+          "value": 174.0
+        },
+        {
+          "period": "2019-05-17",
+          "value": 186.0
+        },
+        {
+          "period": "2019-05-24",
+          "value": 198.0
+        },
+        {
+          "period": "2019-05-31",
+          "value": 213.0
+        },
+        {
+          "period": "2019-06-07",
+          "value": 227.0
+        },
+        {
+          "period": "2019-06-14",
+          "value": 234.0
+        },
+        {
+          "period": "2019-06-21",
+          "value": 245.0
+        },
+        {
+          "period": "2019-06-28",
+          "value": 255.0
+        },
+        {
+          "period": "2019-07-05",
+          "value": 263.0
+        },
+        {
+          "period": "2019-07-12",
+          "value": 268.0
+        },
+        {
+          "period": "2019-07-19",
+          "value": 271.0
+        },
+        {
+          "period": "2019-07-26",
+          "value": 270.0
+        },
+        {
+          "period": "2019-08-02",
+          "value": 272.0
+        },
+        {
+          "period": "2019-08-09",
+          "value": 272.0
+        },
+        {
+          "period": "2019-08-16",
+          "value": 274.0
+        },
+        {
+          "period": "2019-08-23",
+          "value": 278.0
+        },
+        {
+          "period": "2019-08-30",
+          "value": 276.0
+        },
+        {
+          "period": "2019-09-06",
+          "value": 275.0
+        },
+        {
+          "period": "2019-09-13",
+          "value": 279.0
+        },
+        {
+          "period": "2019-09-20",
+          "value": 286.0
+        },
+        {
+          "period": "2019-09-27",
+          "value": 291.0
+        },
+        {
+          "period": "2019-10-04",
+          "value": 296.0
+        },
+        {
+          "period": "2019-10-11",
+          "value": 296.0
+        },
+        {
+          "period": "2019-10-18",
+          "value": 297.0
+        },
+        {
+          "period": "2019-10-25",
+          "value": 298.0
+        },
+        {
+          "period": "2019-11-01",
+          "value": 292.0
+        },
+        {
+          "period": "2019-11-08",
+          "value": 290.0
+        },
+        {
+          "period": "2019-11-15",
+          "value": 292.0
+        },
+        {
+          "period": "2019-11-22",
+          "value": 293.0
+        },
+        {
+          "period": "2019-11-29",
+          "value": 286.0
+        },
+        {
+          "period": "2019-12-06",
+          "value": 276.0
+        },
+        {
+          "period": "2019-12-13",
+          "value": 273.0
+        },
+        {
+          "period": "2019-12-20",
+          "value": 260.0
+        },
+        {
+          "period": "2019-12-27",
+          "value": 251.0
+        },
+        {
+          "period": "2020-01-03",
+          "value": 244.0
+        },
+        {
+          "period": "2020-01-10",
+          "value": 235.0
+        },
+        {
+          "period": "2020-01-17",
+          "value": 220.0
+        },
+        {
+          "period": "2020-01-24",
+          "value": 210.0
+        },
+        {
+          "period": "2020-01-31",
+          "value": 210.0
+        },
+        {
+          "period": "2020-02-07",
+          "value": 202.0
+        },
+        {
+          "period": "2020-02-14",
+          "value": 198.0
+        },
+        {
+          "period": "2020-02-21",
+          "value": 196.0
+        },
+        {
+          "period": "2020-02-28",
+          "value": 197.0
+        },
+        {
+          "period": "2020-03-06",
+          "value": 200.0
+        },
+        {
+          "period": "2020-03-13",
+          "value": 199.0
+        },
+        {
+          "period": "2020-03-20",
+          "value": 194.0
+        },
+        {
+          "period": "2020-03-27",
+          "value": 197.0
+        },
+        {
+          "period": "2020-04-03",
+          "value": 203.0
+        },
+        {
+          "period": "2020-04-10",
+          "value": 203.0
+        },
+        {
+          "period": "2020-04-17",
+          "value": 210.0
+        },
+        {
+          "period": "2020-04-24",
+          "value": 218.0
+        },
+        {
+          "period": "2020-05-01",
+          "value": 228.0
+        },
+        {
+          "period": "2020-05-08",
+          "value": 240.0
+        },
+        {
+          "period": "2020-05-15",
+          "value": 253.0
+        },
+        {
+          "period": "2020-05-22",
+          "value": 264.0
+        },
+        {
+          "period": "2020-05-29",
+          "value": 273.0
+        },
+        {
+          "period": "2020-06-05",
+          "value": 281.0
+        },
+        {
+          "period": "2020-06-12",
+          "value": 290.0
+        },
+        {
+          "period": "2020-06-19",
+          "value": 299.0
+        },
+        {
+          "period": "2020-06-26",
+          "value": 304.0
+        },
+        {
+          "period": "2020-07-03",
+          "value": 310.0
+        },
+        {
+          "period": "2020-07-10",
+          "value": 312.0
+        },
+        {
+          "period": "2020-07-17",
+          "value": 311.0
+        },
+        {
+          "period": "2020-07-24",
+          "value": 313.0
+        },
+        {
+          "period": "2020-07-31",
+          "value": 311.0
+        },
+        {
+          "period": "2020-08-07",
+          "value": 314.0
+        },
+        {
+          "period": "2020-08-14",
+          "value": 313.0
+        },
+        {
+          "period": "2020-08-21",
+          "value": 306.0
+        },
+        {
+          "period": "2020-08-28",
+          "value": 304.0
+        },
+        {
+          "period": "2020-09-04",
+          "value": 308.0
+        },
+        {
+          "period": "2020-09-11",
+          "value": 310.0
+        },
+        {
+          "period": "2020-09-18",
+          "value": 312.0
+        },
+        {
+          "period": "2020-09-25",
+          "value": 316.0
+        },
+        {
+          "period": "2020-10-02",
+          "value": 318.0
+        },
+        {
+          "period": "2020-10-09",
+          "value": 320.0
+        },
+        {
+          "period": "2020-10-16",
+          "value": 323.0
+        },
+        {
+          "period": "2020-10-23",
+          "value": 323.0
+        },
+        {
+          "period": "2020-10-30",
+          "value": 320.0
+        },
+        {
+          "period": "2020-11-06",
+          "value": 322.0
+        },
+        {
+          "period": "2020-11-13",
+          "value": 319.0
+        },
+        {
+          "period": "2020-11-20",
+          "value": 320.0
+        },
+        {
+          "period": "2020-11-27",
+          "value": 318.0
+        },
+        {
+          "period": "2020-12-04",
+          "value": 312.0
+        },
+        {
+          "period": "2020-12-11",
+          "value": 306.0
+        },
+        {
+          "period": "2020-12-18",
+          "value": 296.0
+        },
+        {
+          "period": "2020-12-25",
+          "value": 289.0
+        },
+        {
+          "period": "2021-01-01",
+          "value": 282.0
+        },
+        {
+          "period": "2021-01-08",
+          "value": 278.0
+        },
+        {
+          "period": "2021-01-15",
+          "value": 275.0
+        },
+        {
+          "period": "2021-01-22",
+          "value": 275.0
+        },
+        {
+          "period": "2021-01-29",
+          "value": 261.0
+        },
+        {
+          "period": "2021-02-05",
+          "value": 257.0
+        },
+        {
+          "period": "2021-02-12",
+          "value": 244.0
+        },
+        {
+          "period": "2021-02-19",
+          "value": 218.0
+        },
+        {
+          "period": "2021-02-26",
+          "value": 210.0
+        },
+        {
+          "period": "2021-03-05",
+          "value": 205.0
+        },
+        {
+          "period": "2021-03-12",
+          "value": 199.0
+        },
+        {
+          "period": "2021-03-19",
+          "value": 193.0
+        },
+        {
+          "period": "2021-03-26",
+          "value": 194.0
+        },
+        {
+          "period": "2021-04-02",
+          "value": 198.0
+        },
+        {
+          "period": "2021-04-09",
+          "value": 205.0
+        },
+        {
+          "period": "2021-04-16",
+          "value": 210.0
+        },
+        {
+          "period": "2021-04-23",
+          "value": 217.0
+        },
+        {
+          "period": "2021-04-30",
+          "value": 224.0
+        },
+        {
+          "period": "2021-05-07",
+          "value": 235.0
+        },
+        {
+          "period": "2021-05-14",
+          "value": 247.0
+        },
+        {
+          "period": "2021-05-21",
+          "value": 256.0
+        },
+        {
+          "period": "2021-05-28",
+          "value": 268.0
+        },
+        {
+          "period": "2021-06-04",
+          "value": 276.0
+        },
+        {
+          "period": "2021-06-11",
+          "value": 236.0
+        },
+        {
+          "period": "2021-06-18",
+          "value": 239.0
+        },
+        {
+          "period": "2021-06-25",
+          "value": 244.0
+        },
+        {
+          "period": "2021-07-02",
+          "value": 246.0
+        },
+        {
+          "period": "2021-07-09",
+          "value": 250.0
+        },
+        {
+          "period": "2021-07-16",
+          "value": 247.0
+        },
+        {
+          "period": "2021-07-23",
+          "value": 246.0
+        },
+        {
+          "period": "2021-07-30",
+          "value": 244.0
+        },
+        {
+          "period": "2021-08-06",
+          "value": 241.0
+        },
+        {
+          "period": "2021-08-13",
+          "value": 240.0
+        },
+        {
+          "period": "2021-08-20",
+          "value": 241.0
+        },
+        {
+          "period": "2021-08-27",
+          "value": 243.0
+        },
+        {
+          "period": "2021-09-03",
+          "value": 243.0
+        },
+        {
+          "period": "2021-09-10",
+          "value": 240.0
+        },
+        {
+          "period": "2021-09-17",
+          "value": 240.0
+        },
+        {
+          "period": "2021-09-24",
+          "value": 243.0
+        },
+        {
+          "period": "2021-10-01",
+          "value": 248.0
+        },
+        {
+          "period": "2021-10-08",
+          "value": 251.0
+        },
+        {
+          "period": "2021-10-15",
+          "value": 253.0
+        },
+        {
+          "period": "2021-10-22",
+          "value": 255.0
+        },
+        {
+          "period": "2021-10-29",
+          "value": 256.0
+        },
+        {
+          "period": "2021-11-05",
+          "value": 258.0
+        },
+        {
+          "period": "2021-11-12",
+          "value": 261.0
+        },
+        {
+          "period": "2021-11-19",
+          "value": 262.0
+        },
+        {
+          "period": "2021-11-26",
+          "value": 263.0
+        },
+        {
+          "period": "2021-12-03",
+          "value": 266.0
+        },
+        {
+          "period": "2021-12-10",
+          "value": 261.0
+        },
+        {
+          "period": "2021-12-17",
+          "value": 247.0
+        },
+        {
+          "period": "2021-12-24",
+          "value": 235.0
+        },
+        {
+          "period": "2021-12-31",
+          "value": 219.0
+        },
+        {
+          "period": "2022-01-07",
+          "value": 204.0
+        },
+        {
+          "period": "2022-01-14",
+          "value": 201.0
+        },
+        {
+          "period": "2022-01-21",
+          "value": 201.0
+        },
+        {
+          "period": "2022-01-28",
+          "value": 196.0
+        },
+        {
+          "period": "2022-02-04",
+          "value": 181.0
+        },
+        {
+          "period": "2022-02-11",
+          "value": 177.0
+        },
+        {
+          "period": "2022-02-18",
+          "value": 176.0
+        },
+        {
+          "period": "2022-02-25",
+          "value": 164.0
+        },
+        {
+          "period": "2022-03-04",
+          "value": 162.0
+        },
+        {
+          "period": "2022-03-11",
+          "value": 155.0
+        },
+        {
+          "period": "2022-03-18",
+          "value": 157.0
+        },
+        {
+          "period": "2022-03-25",
+          "value": 161.0
+        },
+        {
+          "period": "2022-04-01",
+          "value": 165.0
+        },
+        {
+          "period": "2022-04-08",
+          "value": 169.0
+        },
+        {
+          "period": "2022-04-15",
+          "value": 169.0
+        },
+        {
+          "period": "2022-04-22",
+          "value": 171.0
+        },
+        {
+          "period": "2022-04-29",
+          "value": 176.0
+        },
+        {
+          "period": "2022-05-06",
+          "value": 183.0
+        },
+        {
+          "period": "2022-05-13",
+          "value": 187.0
+        },
+        {
+          "period": "2022-05-20",
+          "value": 193.0
+        },
+        {
+          "period": "2022-05-27",
+          "value": 200.0
+        },
+        {
+          "period": "2022-06-03",
+          "value": 211.0
+        },
+        {
+          "period": "2022-06-10",
+          "value": 221.0
+        },
+        {
+          "period": "2022-06-17",
+          "value": 231.0
+        },
+        {
+          "period": "2022-06-24",
+          "value": 235.0
+        },
+        {
+          "period": "2022-07-01",
+          "value": 240.0
+        },
+        {
+          "period": "2022-07-08",
+          "value": 249.0
+        },
+        {
+          "period": "2022-07-15",
+          "value": 253.0
+        },
+        {
+          "period": "2022-07-22",
+          "value": 253.0
+        },
+        {
+          "period": "2022-07-29",
+          "value": 253.0
+        },
+        {
+          "period": "2022-08-05",
+          "value": 252.0
+        },
+        {
+          "period": "2022-08-12",
+          "value": 248.0
+        },
+        {
+          "period": "2022-08-19",
+          "value": 243.0
+        },
+        {
+          "period": "2022-08-26",
+          "value": 241.0
+        },
+        {
+          "period": "2022-09-02",
+          "value": 238.0
+        },
+        {
+          "period": "2022-09-09",
+          "value": 235.0
+        },
+        {
+          "period": "2022-09-16",
+          "value": 237.0
+        },
+        {
+          "period": "2022-09-23",
+          "value": 243.0
+        },
+        {
+          "period": "2022-09-30",
+          "value": 247.0
+        },
+        {
+          "period": "2022-10-07",
+          "value": 249.0
+        },
+        {
+          "period": "2022-10-14",
+          "value": 249.0
+        },
+        {
+          "period": "2022-10-21",
+          "value": 248.0
+        },
+        {
+          "period": "2022-10-28",
+          "value": 247.0
+        },
+        {
+          "period": "2022-11-04",
+          "value": 247.0
+        },
+        {
+          "period": "2022-11-11",
+          "value": 241.0
+        },
+        {
+          "period": "2022-11-18",
+          "value": 232.0
+        },
+        {
+          "period": "2022-11-25",
+          "value": 226.0
+        },
+        {
+          "period": "2022-12-02",
+          "value": 217.0
+        },
+        {
+          "period": "2022-12-09",
+          "value": 203.0
+        },
+        {
+          "period": "2022-12-16",
+          "value": 186.0
+        },
+        {
+          "period": "2022-12-23",
+          "value": 165.0
+        },
+        {
+          "period": "2022-12-30",
+          "value": 165.0
+        },
+        {
+          "period": "2023-01-06",
+          "value": 160.0
+        },
+        {
+          "period": "2023-01-13",
+          "value": 157.0
+        },
+        {
+          "period": "2023-01-20",
+          "value": 150.0
+        },
+        {
+          "period": "2023-01-27",
+          "value": 140.0
+        },
+        {
+          "period": "2023-02-03",
+          "value": 124.0
+        },
+        {
+          "period": "2023-02-10",
+          "value": 122.0
+        },
+        {
+          "period": "2023-02-17",
+          "value": 108.0
+        },
+        {
+          "period": "2023-02-24",
+          "value": 99.0
+        },
+        {
+          "period": "2023-03-03",
+          "value": 81.0
+        },
+        {
+          "period": "2023-03-10",
+          "value": 72.0
+        },
+        {
+          "period": "2023-03-17",
+          "value": 72.0
+        },
+        {
+          "period": "2023-03-24",
+          "value": 73.0
+        },
+        {
+          "period": "2023-03-31",
+          "value": 73.0
+        },
+        {
+          "period": "2023-04-07",
+          "value": 74.0
+        },
+        {
+          "period": "2023-04-14",
+          "value": 83.0
+        },
+        {
+          "period": "2023-04-21",
+          "value": 90.0
+        },
+        {
+          "period": "2023-04-28",
+          "value": 100.0
+        },
+        {
+          "period": "2023-05-05",
+          "value": 114.0
+        },
+        {
+          "period": "2023-05-12",
+          "value": 127.0
+        },
+        {
+          "period": "2023-05-19",
+          "value": 139.0
+        },
+        {
+          "period": "2023-05-26",
+          "value": 151.0
+        },
+        {
+          "period": "2023-06-02",
+          "value": 164.0
+        },
+        {
+          "period": "2023-06-09",
+          "value": 176.0
+        },
+        {
+          "period": "2023-06-16",
+          "value": 191.0
+        },
+        {
+          "period": "2023-06-23",
+          "value": 204.0
+        },
+        {
+          "period": "2023-06-30",
+          "value": 216.0
+        },
+        {
+          "period": "2023-07-07",
+          "value": 225.0
+        },
+        {
+          "period": "2023-07-14",
+          "value": 232.0
+        },
+        {
+          "period": "2023-07-21",
+          "value": 232.0
+        },
+        {
+          "period": "2023-07-28",
+          "value": 230.0
+        },
+        {
+          "period": "2023-08-04",
+          "value": 233.0
+        },
+        {
+          "period": "2023-08-11",
+          "value": 240.0
+        },
+        {
+          "period": "2023-08-18",
+          "value": 242.0
+        },
+        {
+          "period": "2023-08-25",
+          "value": 248.0
+        },
+        {
+          "period": "2023-09-01",
+          "value": 252.0
+        },
+        {
+          "period": "2023-09-08",
+          "value": 260.0
+        },
+        {
+          "period": "2023-09-15",
+          "value": 263.0
+        },
+        {
+          "period": "2023-09-22",
+          "value": 271.0
+        },
+        {
+          "period": "2023-09-29",
+          "value": 278.0
+        },
+        {
+          "period": "2023-10-06",
+          "value": 278.0
+        },
+        {
+          "period": "2023-10-13",
+          "value": 280.0
+        },
+        {
+          "period": "2023-10-20",
+          "value": 283.0
+        },
+        {
+          "period": "2023-10-27",
+          "value": 285.0
+        },
+        {
+          "period": "2023-11-03",
+          "value": 284.0
+        },
+        {
+          "period": "2023-11-10",
+          "value": 292.0
+        },
+        {
+          "period": "2023-11-17",
+          "value": 296.0
+        },
+        {
+          "period": "2023-11-24",
+          "value": 298.0
+        },
+        {
+          "period": "2023-12-01",
+          "value": 289.0
+        },
+        {
+          "period": "2023-12-08",
+          "value": 289.0
+        },
+        {
+          "period": "2023-12-15",
+          "value": 283.0
+        },
+        {
+          "period": "2023-12-22",
+          "value": 280.0
+        },
+        {
+          "period": "2023-12-29",
+          "value": 280.0
+        },
+        {
+          "period": "2024-01-05",
+          "value": 275.0
+        },
+        {
+          "period": "2024-01-12",
+          "value": 257.0
+        },
+        {
+          "period": "2024-01-19",
+          "value": 228.0
+        },
+        {
+          "period": "2024-01-26",
+          "value": 223.0
+        },
+        {
+          "period": "2024-02-02",
+          "value": 228.0
+        },
+        {
+          "period": "2024-02-09",
+          "value": 222.0
+        },
+        {
+          "period": "2024-02-16",
+          "value": 217.0
+        },
+        {
+          "period": "2024-02-23",
+          "value": 217.0
+        },
+        {
+          "period": "2024-03-01",
+          "value": 219.0
+        },
+        {
+          "period": "2024-03-08",
+          "value": 213.0
+        },
+        {
+          "period": "2024-03-15",
+          "value": 216.0
+        },
+        {
+          "period": "2024-03-22",
+          "value": 223.0
+        },
+        {
+          "period": "2024-03-29",
+          "value": 227.0
+        },
+        {
+          "period": "2024-04-05",
+          "value": 229.0
+        },
+        {
+          "period": "2024-04-12",
+          "value": 230.0
+        },
+        {
+          "period": "2024-04-19",
+          "value": 235.0
+        },
+        {
+          "period": "2024-04-26",
+          "value": 240.0
+        },
+        {
+          "period": "2024-05-03",
+          "value": 246.0
+        },
+        {
+          "period": "2024-05-10",
+          "value": 252.0
+        },
+        {
+          "period": "2024-05-17",
+          "value": 259.0
+        },
+        {
+          "period": "2024-05-24",
+          "value": 267.0
+        },
+        {
+          "period": "2024-05-31",
+          "value": 273.0
+        },
+        {
+          "period": "2024-06-07",
+          "value": 276.0
+        },
+        {
+          "period": "2024-06-14",
+          "value": 279.0
+        },
+        {
+          "period": "2024-06-21",
+          "value": 283.0
+        },
+        {
+          "period": "2024-06-28",
+          "value": 282.0
+        },
+        {
+          "period": "2024-07-05",
+          "value": 289.0
+        },
+        {
+          "period": "2024-07-12",
+          "value": 289.0
+        },
+        {
+          "period": "2024-07-19",
+          "value": 289.0
+        },
+        {
+          "period": "2024-07-26",
+          "value": 286.0
+        },
+        {
+          "period": "2024-08-02",
+          "value": 289.0
+        },
+        {
+          "period": "2024-08-09",
+          "value": 287.0
+        },
+        {
+          "period": "2024-08-16",
+          "value": 288.0
+        },
+        {
+          "period": "2024-08-23",
+          "value": 287.0
+        },
+        {
+          "period": "2024-08-30",
+          "value": 289.0
+        },
+        {
+          "period": "2024-09-06",
+          "value": 285.0
+        },
+        {
+          "period": "2024-09-13",
+          "value": 283.0
+        },
+        {
+          "period": "2024-09-20",
+          "value": 289.0
+        },
+        {
+          "period": "2024-09-27",
+          "value": 294.0
+        },
+        {
+          "period": "2024-10-04",
+          "value": 293.0
+        },
+        {
+          "period": "2024-10-11",
+          "value": 294.0
+        },
+        {
+          "period": "2024-10-18",
+          "value": 302.0
+        },
+        {
+          "period": "2024-10-25",
+          "value": 306.0
+        },
+        {
+          "period": "2024-11-01",
+          "value": 310.0
+        },
+        {
+          "period": "2024-11-08",
+          "value": 312.0
+        },
+        {
+          "period": "2024-11-15",
+          "value": 313.0
+        },
+        {
+          "period": "2024-11-22",
+          "value": 310.0
+        },
+        {
+          "period": "2024-11-29",
+          "value": 310.0
+        },
+        {
+          "period": "2024-12-06",
+          "value": 302.0
+        },
+        {
+          "period": "2024-12-13",
+          "value": 296.0
+        },
+        {
+          "period": "2024-12-20",
+          "value": 293.0
+        },
+        {
+          "period": "2024-12-27",
+          "value": 295.0
+        },
+        {
+          "period": "2025-01-03",
+          "value": 293.0
+        },
+        {
+          "period": "2025-01-10",
+          "value": 283.0
+        },
+        {
+          "period": "2025-01-17",
+          "value": 269.0
+        },
+        {
+          "period": "2025-01-24",
+          "value": 246.0
+        },
+        {
+          "period": "2025-01-31",
+          "value": 230.0
+        },
+        {
+          "period": "2025-02-07",
+          "value": 224.0
+        },
+        {
+          "period": "2025-02-14",
+          "value": 208.0
+        },
+        {
+          "period": "2025-02-21",
+          "value": 198.0
+        },
+        {
+          "period": "2025-02-28",
+          "value": 199.0
+        },
+        {
+          "period": "2025-03-07",
+          "value": 196.0
+        },
+        {
+          "period": "2025-03-14",
+          "value": 193.0
+        },
+        {
+          "period": "2025-03-21",
+          "value": 192.0
+        },
+        {
+          "period": "2025-03-28",
+          "value": 202.0
+        },
+        {
+          "period": "2025-04-04",
+          "value": 206.0
+        },
+        {
+          "period": "2025-04-11",
+          "value": 213.0
+        },
+        {
+          "period": "2025-04-18",
+          "value": 221.0
+        },
+        {
+          "period": "2025-04-25",
+          "value": 226.0
+        },
+        {
+          "period": "2025-05-02",
+          "value": 232.0
+        },
+        {
+          "period": "2025-05-09",
+          "value": 237.0
+        },
+        {
+          "period": "2025-05-16",
+          "value": 244.0
+        },
+        {
+          "period": "2025-05-23",
+          "value": 254.0
+        },
+        {
+          "period": "2025-05-30",
+          "value": 261.0
+        },
+        {
+          "period": "2025-06-06",
+          "value": 266.0
+        },
+        {
+          "period": "2025-06-13",
+          "value": 274.0
+        },
+        {
+          "period": "2025-06-20",
+          "value": 281.0
+        },
+        {
+          "period": "2025-06-27",
+          "value": 287.0
+        },
+        {
+          "period": "2025-07-04",
+          "value": 291.0
+        },
+        {
+          "period": "2025-07-11",
+          "value": 295.0
+        },
+        {
+          "period": "2025-07-18",
+          "value": 297.0
+        },
+        {
+          "period": "2025-07-25",
+          "value": 302.0
+        },
+        {
+          "period": "2025-08-01",
+          "value": 305.0
+        },
+        {
+          "period": "2025-08-08",
+          "value": 305.0
+        },
+        {
+          "period": "2025-08-15",
+          "value": 301.0
+        },
+        {
+          "period": "2025-08-22",
+          "value": 298.0
+        },
+        {
+          "period": "2025-08-29",
+          "value": 294.0
+        },
+        {
+          "period": "2025-09-05",
+          "value": 293.0
+        },
+        {
+          "period": "2025-09-12",
+          "value": 297.0
+        },
+        {
+          "period": "2025-09-19",
+          "value": 300.0
+        },
+        {
+          "period": "2025-09-26",
+          "value": 302.0
+        },
+        {
+          "period": "2025-10-03",
+          "value": 304.0
+        },
+        {
+          "period": "2025-10-10",
+          "value": 307.0
+        },
+        {
+          "period": "2025-10-17",
+          "value": 311.0
+        },
+        {
+          "period": "2025-10-24",
+          "value": 316.0
+        },
+        {
+          "period": "2025-10-31",
+          "value": 318.0
+        },
+        {
+          "period": "2025-11-07",
+          "value": 321.0
+        },
+        {
+          "period": "2025-11-14",
+          "value": 322.0
+        },
+        {
+          "period": "2025-11-21",
+          "value": 319.0
+        },
+        {
+          "period": "2025-11-28",
+          "value": 315.0
+        },
+        {
+          "period": "2025-12-05",
+          "value": 306.0
+        },
+        {
+          "period": "2025-12-12",
+          "value": 304.0
+        },
+        {
+          "period": "2025-12-19",
+          "value": 303.0
+        },
+        {
+          "period": "2025-12-26",
+          "value": 307.0
+        },
+        {
+          "period": "2026-01-02",
+          "value": 304.0
+        },
+        {
+          "period": "2026-01-09",
+          "value": 302.0
+        },
+        {
+          "period": "2026-01-16",
+          "value": 300.0
+        },
+        {
+          "period": "2026-01-23",
+          "value": 291.0
+        },
+        {
+          "period": "2026-01-30",
+          "value": 272.0
+        },
+        {
+          "period": "2026-02-06",
+          "value": 273.0
+        },
+        {
+          "period": "2026-02-13",
+          "value": 271.0
+        },
+        {
+          "period": "2026-02-20",
+          "value": 259.0
+        },
+        {
+          "period": "2026-02-27",
+          "value": 257.0
+        },
+        {
+          "period": "2026-03-06",
+          "value": 259.0
+        },
+        {
+          "period": "2026-03-13",
+          "value": 258.0
+        },
+        {
+          "period": "2026-03-20",
+          "value": 257.0
+        },
+        {
+          "period": "2026-03-27",
+          "value": 258.0
+        },
+        {
+          "period": "2026-04-03",
+          "value": 261.0
+        },
+        {
+          "period": "2026-04-10",
+          "value": 267.0
+        },
+        {
+          "period": "2026-04-17",
+          "value": 269.0
+        },
+        {
+          "period": "2026-04-24",
+          "value": 272.0
+        },
+        {
+          "period": "2026-05-01",
+          "value": 275.0
+        },
+        {
+          "period": "2026-05-08",
+          "value": 279.0
+        },
+        {
+          "period": "2026-05-15",
+          "value": 286.0
+        },
+        {
+          "period": "2026-05-22",
+          "value": 292.0
+        },
+        {
+          "period": "2026-05-29",
+          "value": 298.0
+        },
+        {
+          "period": "2026-06-05",
+          "value": 304.0
+        },
+        {
+          "period": "2026-06-12",
+          "value": 309.0
+        },
+        {
+          "period": "2026-06-19",
+          "value": 312.0
+        },
+        {
+          "period": "2026-06-26",
+          "value": 313.0
+        },
+        {
+          "period": "2026-07-03",
+          "value": 319.0
+        },
+        {
+          "period": "2026-07-10",
+          "value": 319.0
+        },
+        {
+          "period": "2026-07-17",
+          "value": 314.0
+        },
+        {
+          "period": "2026-07-24",
+          "value": 307.0
+        },
+        {
+          "period": "2026-07-31",
+          "value": 304.0
+        },
+        {
+          "period": "2026-08-07",
+          "value": 300.0
+        },
+        {
+          "period": "2026-08-14",
+          "value": 296.0
+        },
+        {
+          "period": "2026-08-21",
+          "value": 293.0
+        },
+        {
+          "period": "2026-08-28",
+          "value": 285.0
+        },
+        {
+          "period": "2026-09-04",
+          "value": 290.0
+        },
+        {
+          "period": "2026-09-11",
+          "value": 289.0
+        },
+        {
+          "period": "2026-09-18",
+          "value": 292.0
+        },
+        {
+          "period": "2026-09-25",
+          "value": 295.0
+        },
+        {
+          "period": "2026-10-02",
+          "value": 299.0
+        },
+        {
+          "period": "2026-10-09",
+          "value": 294.0
+        },
+        {
+          "period": "2026-10-16",
+          "value": 297.0
+        },
+        {
+          "period": "2026-10-23",
+          "value": 297.0
+        },
+        {
+          "period": "2026-10-30",
+          "value": 296.0
+        },
+        {
+          "period": "2026-11-06",
+          "value": 298.0
+        },
+        {
+          "period": "2026-11-13",
+          "value": 303.0
+        },
+        {
+          "period": "2026-11-20",
+          "value": 302.0
+        },
+        {
+          "period": "2026-11-27",
+          "value": 299.0
+        },
+        {
+          "period": "2026-12-04",
+          "value": 297.0
+        },
+        {
+          "period": "2026-12-11",
+          "value": 290.0
+        },
+        {
+          "period": "2026-12-18",
+          "value": 281.0
+        },
+        {
+          "period": "2026-12-25",
+          "value": 271.0
+        }
+      ],
+      "source": "eia_api",
+      "provenance": {
+        "source": "eia_api",
+        "url": "https://api.eia.gov/v2/natural-gas/stor/wkly/data/",
+        "series_id": "NW2_EPG0_SWO_R35_BCF",
+        "server_total": 523,
+        "retrieved": 523,
+        "frequency": "weekly (week ending Friday)",
+        "seasonal_adjustment": "not seasonally adjusted",
+        "vintage": "latest published (EIA revises past weeks in place)"
+      },
+      "quality": {
+        "rows": 523,
+        "duplicates": [],
+        "gaps": [],
+        "stale_runs": [],
+        "outliers": [],
+        "unit": "BCF",
+        "unit_ok": true,
+        "issues": [],
+        "status": "ok"
+      },
+      "cross_check": null
     }
   },
-  "errors": [
-    {
-      "id": "gas_storage_pacific",
-      "error": "HTTP Error 502: Bad Gateway <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n</body>\r\n</html>\r\n"
-    }
-  ]
+  "errors": []
 }
