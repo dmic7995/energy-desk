@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "KLXE — Volatility Clustering",
-        "summary": "Volatility clustering (KLXE, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 150.09%, 93.7th pct; 63d ann. vol 105.13%, 73.0th pct; EWMA vol 132.65%). Autocorrelation check (KLXE): raw lag-1 0.0216 vs. |r| lag-1 0.1570, lag-5 0.0981, lag-10 0.1095 (r^2 lag-1 0.0966, clustering spread 0.1354; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (KLXE, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 149.98%, 93.7th pct; 63d ann. vol 105.22%, 73.1th pct; EWMA vol 136.71%). Autocorrelation check (KLXE): raw lag-1 0.0216 vs. |r| lag-1 0.1569, lag-5 0.0985, lag-10 0.1094 (r^2 lag-1 0.0966, clustering spread 0.1354; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "KLXE — Regime Momentum",
-        "summary": "Regime momentum (KLXE, as of 2026-12-31): `negative_or_choppy` (63d -24.47%, 20d +3.40%, 126d -56.17%; 20d vol 150.09%, 94th pct). Rebound vs. trend context (KLXE): last 5 sessions +1.43% (elevated vol rebound/whipsaw watch, history 2096d/141d target)."
+        "summary": "Regime momentum (KLXE, as of 2026-12-30): `negative_or_choppy` (63d -25.52%, 20d +4.85%, 126d -56.45%; 20d vol 149.98%, 94th pct). Rebound vs. trend context (KLXE): last 5 sessions -6.90% (elevated vol rebound/whipsaw watch, history 2095d/141d target)."
       },
       {
         "title": "KLXE — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON -20.58% / ID -44.81%",
-        "metric_secondary": "Tot -56.17%",
-        "summary": "KLXE [Energy / Tabula] (126d to 2026-12-31): overnight -20.58% vs. intraday -44.81% (total -56.17%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON -19.30% / ID -46.04%",
+        "metric_secondary": "Tot -56.45%",
+        "summary": "KLXE [Energy / Tabula] (126d to 2026-12-30): overnight -19.30% vs. intraday -46.04% (total -56.45%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (KLXE, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 150.09%, 93.7th pct; 63d ann. vol 105.13%, 73.0th pct; EWMA vol 132.65%). Autocorrelation check (KLXE): raw lag-1 0.0216 vs. |r| lag-1 0.1570, lag-5 0.0981, lag-10 0.1095 (r^2 lag-1 0.0966, clustering spread 0.1354; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (KLXE, as of 2026-12-31): `negative_or_choppy` (63d -24.47%, 20d +3.40%, 126d -56.17%; 20d vol 150.09%, 94th pct). Rebound vs. trend context (KLXE): last 5 sessions +1.43% (elevated vol rebound/whipsaw watch, history 2096d/141d target).",
-      "KLXE [Energy / Tabula] (126d to 2026-12-31): overnight -20.58% vs. intraday -44.81% (total -56.17%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (KLXE, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 149.98%, 93.7th pct; 63d ann. vol 105.22%, 73.1th pct; EWMA vol 136.71%). Autocorrelation check (KLXE): raw lag-1 0.0216 vs. |r| lag-1 0.1569, lag-5 0.0985, lag-10 0.1094 (r^2 lag-1 0.0966, clustering spread 0.1354; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (KLXE, as of 2026-12-30): `negative_or_choppy` (63d -25.52%, 20d +4.85%, 126d -56.45%; 20d vol 149.98%, 94th pct). Rebound vs. trend context (KLXE): last 5 sessions -6.90% (elevated vol rebound/whipsaw watch, history 2095d/141d target).",
+      "KLXE [Energy / Tabula] (126d to 2026-12-30): overnight -19.30% vs. intraday -46.04% (total -56.45%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "KLXE",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 2096,
+      "as_of": "2026-12-30",
+      "bars_count": 2095,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "high_vol_cluster",
       "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 150.09,
-      "med_annualized_vol_pct": 105.13,
-      "ewma_annualized_vol_pct": 132.65,
+      "annualized_vol_pct": 149.98,
+      "med_annualized_vol_pct": 105.22,
+      "ewma_annualized_vol_pct": 136.71,
       "vol_percentile": 93.69,
-      "med_vol_percentile": 73.04,
+      "med_vol_percentile": 73.13,
       "autocorr_raw_lag1": 0.0216,
-      "autocorr_abs_lag1": 0.157,
-      "autocorr_abs_lag5": 0.0981,
-      "autocorr_abs_lag10": 0.1095,
+      "autocorr_abs_lag1": 0.1569,
+      "autocorr_abs_lag5": 0.0985,
+      "autocorr_abs_lag10": 0.1094,
       "autocorr_sq_lag1": 0.0966,
-      "autocorr_sq_lag5": 0.0606,
+      "autocorr_sq_lag5": 0.0607,
       "abs_minus_raw_lag1": 0.1354,
       "brief_bullets": [
-        "Volatility clustering (KLXE, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 150.09%, 93.7th pct; 63d ann. vol 105.13%, 73.0th pct; EWMA vol 132.65%).",
-        "Autocorrelation check (KLXE): raw lag-1 0.0216 vs. |r| lag-1 0.1570, lag-5 0.0981, lag-10 0.1095 (r^2 lag-1 0.0966, clustering spread 0.1354; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (KLXE, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 149.98%, 93.7th pct; 63d ann. vol 105.22%, 73.1th pct; EWMA vol 136.71%).",
+        "Autocorrelation check (KLXE): raw lag-1 0.0216 vs. |r| lag-1 0.1569, lag-5 0.0985, lag-10 0.1094 (r^2 lag-1 0.0966, clustering spread 0.1354; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "Volatility clustering (KLXE, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 150.09%, 93.7th pct; 63d ann. vol 105.13%, 73.0th pct; EWMA vol 132.65%). Autocorrelation check (KLXE): raw lag-1 0.0216 vs. |r| lag-1 0.1570, lag-5 0.0981, lag-10 0.1095 (r^2 lag-1 0.0966, clustering spread 0.1354; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (KLXE, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 149.98%, 93.7th pct; 63d ann. vol 105.22%, 73.1th pct; EWMA vol 136.71%). Autocorrelation check (KLXE): raw lag-1 0.0216 vs. |r| lag-1 0.1569, lag-5 0.0985, lag-10 0.1094 (r^2 lag-1 0.0966, clustering spread 0.1354; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -79,16 +79,14 @@
       "paper": "Gatev, Goetzmann & Rouwenhorst (2006), Pairs Trading",
       "symbol": "KLXE",
       "subsector": "energy",
-      "pair_symbol": "LBRT",
-      "as_of": "2026-12-31",
-      "normalized_distance": 0.1989,
-      "overlap_obs": 252,
-      "adf_t_stat": -3.933,
-      "cointegrated": true,
-      "half_life_days": 5.69,
-      "spread_z_score": 0.51,
-      "status": "ok",
-      "brief_summary": "KLXE / LBRT (energy): cointegrated (t=-3.93), half-life 5.69d, z=+0.51."
+      "pair_symbol": "NUCL",
+      "normalized_distance": 0.2444,
+      "overlap_obs": 214,
+      "adf_t_stat": -2.231,
+      "cointegrated": false,
+      "half_life_days": null,
+      "status": "not_cointegrated",
+      "brief_summary": "KLXE / NUCL (energy): failed Engle-Granger cointegration (t=-2.23); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -106,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "KLXE",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 2096,
+      "as_of": "2026-12-30",
+      "bars_count": 2095,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -24.47,
-      "momentum_20d_pct": 3.4,
-      "momentum_126d_pct": -56.17,
-      "recent_5d_pct": 1.43,
-      "ann_vol_pct": 150.09,
+      "momentum_pct": -25.52,
+      "momentum_20d_pct": 4.85,
+      "momentum_126d_pct": -56.45,
+      "recent_5d_pct": -6.9,
+      "ann_vol_pct": 149.98,
       "vol_percentile": 93.7,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (KLXE, as of 2026-12-31): `negative_or_choppy` (63d -24.47%, 20d +3.40%, 126d -56.17%; 20d vol 150.09%, 94th pct).",
-        "Rebound vs. trend context (KLXE): last 5 sessions +1.43% (elevated vol rebound/whipsaw watch, history 2096d/141d target)."
+        "Regime momentum (KLXE, as of 2026-12-30): `negative_or_choppy` (63d -25.52%, 20d +4.85%, 126d -56.45%; 20d vol 149.98%, 94th pct).",
+        "Rebound vs. trend context (KLXE): last 5 sessions -6.90% (elevated vol rebound/whipsaw watch, history 2095d/141d target)."
       ],
-      "brief_summary": "Regime momentum (KLXE, as of 2026-12-31): `negative_or_choppy` (63d -24.47%, 20d +3.40%, 126d -56.17%; 20d vol 150.09%, 94th pct). Rebound vs. trend context (KLXE): last 5 sessions +1.43% (elevated vol rebound/whipsaw watch, history 2096d/141d target)."
+      "brief_summary": "Regime momentum (KLXE, as of 2026-12-30): `negative_or_choppy` (63d -25.52%, 20d +4.85%, 126d -56.45%; 20d vol 149.98%, 94th pct). Rebound vs. trend context (KLXE): last 5 sessions -6.90% (elevated vol rebound/whipsaw watch, history 2095d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -131,41 +129,41 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": -20.58,
-      "cum_intraday_pct": -44.81,
-      "cum_close_to_close_pct": -56.17,
-      "overnight_ann_vol_pct": 53.83,
-      "intraday_ann_vol_pct": 74.98,
+      "cum_overnight_pct": -19.3,
+      "cum_intraday_pct": -46.04,
+      "cum_close_to_close_pct": -56.45,
+      "overnight_ann_vol_pct": 53.89,
+      "intraday_ann_vol_pct": 75.11,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "KLXE [Energy / Tabula] (126d to 2026-12-31): overnight -20.58% vs. intraday -44.81% (total -56.17%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "KLXE [Energy / Tabula] (126d to 2026-12-30): overnight -19.30% vs. intraday -46.04% (total -56.45%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "KLXE — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON -20.58% / ID -44.81%",
-        "metric_secondary": "Tot -56.17%",
-        "summary": "KLXE [Energy / Tabula] (126d to 2026-12-31): overnight -20.58% vs. intraday -44.81% (total -56.17%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON -19.30% / ID -46.04%",
+        "metric_secondary": "Tot -56.45%",
+        "summary": "KLXE [Energy / Tabula] (126d to 2026-12-30): overnight -19.30% vs. intraday -46.04% (total -56.45%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "KLXE",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 823,
-          "mean_fwd_return_pct": -0.008,
-          "win_rate_pct": 47.1
+          "signals": 822,
+          "mean_fwd_return_pct": -0.006,
+          "win_rate_pct": 47.2
         },
         {
           "horizon_days": 5,
-          "signals": 819,
-          "mean_fwd_return_pct": 0.165,
-          "win_rate_pct": 43.0
+          "signals": 818,
+          "mean_fwd_return_pct": 0.163,
+          "win_rate_pct": 42.9
         },
         {
           "horizon_days": 20,
@@ -188,40 +186,40 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "KLXE",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "real_ohlc_bars": 2096,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 2095,
       "excluded_close_only_bars": 0,
-      "observations": 2075,
+      "observations": 2074,
       "position_switches": 173,
-      "gross_return_pct": -78.47,
+      "gross_return_pct": -78.16,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": -78.47,
+          "net_return_pct": -78.16,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": -81.91,
-          "drag_pct_pts": -3.44
+          "net_return_pct": -81.65,
+          "drag_pct_pts": -3.49
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": -86.07,
-          "drag_pct_pts": -7.6
+          "net_return_pct": -85.87,
+          "drag_pct_pts": -7.71
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -91.0,
-          "drag_pct_pts": -12.53
+          "net_return_pct": -90.87,
+          "drag_pct_pts": -12.71
         },
         {
           "cost_bps": 100.0,
-          "net_return_pct": -96.25,
-          "drag_pct_pts": -17.78
+          "net_return_pct": -96.2,
+          "drag_pct_pts": -18.04
         }
       ],
-      "brief_summary": "KLXE (real OHLC n=2096, excl=0): gross -78.47%, 173 switches."
+      "brief_summary": "KLXE (real OHLC n=2095, excl=0): gross -78.16%, 173 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -448,23 +446,23 @@
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "KLXE",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
       "lower_vol_mult": 1.5,
-      "avg_upper_barrier_pct": 8.46,
-      "avg_lower_barrier_pct": 8.46,
+      "avg_upper_barrier_pct": 8.45,
+      "avg_lower_barrier_pct": 8.45,
       "max_holding_days": 10,
-      "events_labeled": 2075,
+      "events_labeled": 2074,
       "counts": {
         "upper_hit": 814,
         "lower_hit": 1014,
-        "vertical_expiry": 247
+        "vertical_expiry": 246
       },
       "upper_hit_pct": 39.2,
       "lower_hit_pct": 48.9,
-      "brief_summary": "KLXE (vol-scaled avg +8.46%/-8.46%, 10d): upper 39.2%, lower 48.9%, expiry 247."
+      "brief_summary": "KLXE (vol-scaled avg +8.45%/-8.45%, 10d): upper 39.2%, lower 48.9%, expiry 246."
     }
   }
 }

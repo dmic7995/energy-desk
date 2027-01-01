@@ -1,0 +1,53 @@
+{
+ "ticker": "WBI",
+ "sic": "1389",
+ "pool": [
+  "PCU213112213112",
+  "PCU213111213111"
+ ],
+ "candidates": [
+  {
+   "series": "CPIAUCSL",
+   "title": "CPI-U All Urban Consumers SA (BLS CUSR0000SA0 / FRED CPIAUCSL)",
+   "r2": 0.544,
+   "beta": 41.32,
+   "n": 5
+  },
+  {
+   "series": "PCU213112213112",
+   "title": "PPI: Support Activities for Oil & Gas Operations (NAICS 213112)",
+   "r2": 0.057,
+   "beta": 7.42,
+   "n": 6
+  },
+  {
+   "series": "PCU213111213111",
+   "title": "PPI: Drilling Oil & Gas Wells (NAICS 213111)",
+   "r2": 0.046,
+   "beta": -5.8,
+   "n": 6
+  }
+ ],
+ "n_obs": 6,
+ "generic": {
+  "series": "PCU213112213112",
+  "r2": 0.057,
+  "beta": 7.42,
+  "n": 6
+ },
+ "method": "generic industry index",
+ "series_id": "PCU213112213112",
+ "components": [
+  {
+   "series": "PCU213112213112",
+   "weight": 1.0
+  }
+ ],
+ "r2": 0.057,
+ "beta": 7.42,
+ "why": "Too little history to fit (6 year-on-year quarters).",
+ "flags": [
+  "Weak price pass-through (fee-based or contracted revenue): the real series mainly reflects the industry price level, not the company's prices. Read alongside the CPI basis.",
+  "Pass-through beta 7.42: revenue swings much more than the price index (operating or hedging leverage)."
+ ]
+}

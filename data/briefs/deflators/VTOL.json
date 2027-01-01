@@ -1,0 +1,53 @@
+{
+ "ticker": "VTOL",
+ "sic": "4522",
+ "pool": [
+  "PCU481211481211",
+  "PCU213112213112"
+ ],
+ "candidates": [
+  {
+   "series": "PCU213112213112",
+   "title": "PPI: Support Activities for Oil & Gas Operations (NAICS 213112)",
+   "r2": 0.134,
+   "beta": -4.29,
+   "n": 31
+  },
+  {
+   "series": "CPIAUCSL",
+   "title": "CPI-U All Urban Consumers SA (BLS CUSR0000SA0 / FRED CPIAUCSL)",
+   "r2": 0.111,
+   "beta": -9.02,
+   "n": 30
+  },
+  {
+   "series": "PCU481211481211",
+   "title": "PPI: Nonscheduled Chartered Air Transportation (NAICS 481211)",
+   "r2": 0.031,
+   "beta": -5.08,
+   "n": 31
+  }
+ ],
+ "n_obs": 31,
+ "generic": {
+  "series": "PCU481211481211",
+  "r2": 0.031,
+  "beta": -5.08,
+  "n": 31
+ },
+ "method": "generic industry index",
+ "series_id": "PCU481211481211",
+ "components": [
+  {
+   "series": "PCU481211481211",
+   "weight": 1.0
+  }
+ ],
+ "r2": 0.031,
+ "beta": -5.08,
+ "why": "A fitted composite does not explain revenue clearly better (R\u00b2 0.00 vs 0.03), so the generic industry index stays.",
+ "flags": [
+  "Weak price pass-through (fee-based or contracted revenue): the real series mainly reflects the industry price level, not the company's prices. Read alongside the CPI basis.",
+  "Pass-through beta -5.08: revenue swings much more than the price index (operating or hedging leverage)."
+ ]
+}

@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "PBF — Volatility Clustering",
-        "summary": "Volatility clustering (PBF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 49.06%, 56.4th pct; 63d ann. vol 58.09%, 65.4th pct; EWMA vol 52.06%). Autocorrelation check (PBF): raw lag-1 -0.0514 vs. |r| lag-1 0.2638, lag-5 0.2110, lag-10 0.1877 (r^2 lag-1 0.4739, clustering spread 0.3152; vol term structure: normal_or_flat)."
+        "summary": "Volatility clustering (PBF, as of 2026-12-30): regime `normal_vol` (20d ann. vol 47.61%, 54.4th pct; 63d ann. vol 59.31%, 67.3th pct; EWMA vol 51.76%). Autocorrelation check (PBF): raw lag-1 -0.0512 vs. |r| lag-1 0.2638, lag-5 0.2110, lag-10 0.1878 (r^2 lag-1 0.4739, clustering spread 0.3150; vol term structure: normal_or_flat)."
       },
       {
         "title": "PBF — Regime Momentum",
-        "summary": "Regime momentum (PBF, as of 2026-12-31): `negative_or_choppy` (63d -21.11%, 20d +7.75%, 126d +35.87%; 20d vol 49.06%, 56th pct). Rebound vs. trend context (PBF): last 5 sessions +5.06% (sub-75th pct vol window, history 3533d/141d target)."
+        "summary": "Regime momentum (PBF, as of 2026-12-30): `negative_or_choppy` (63d -18.54%, 20d +3.86%, 126d +30.50%; 20d vol 47.61%, 54th pct). Rebound vs. trend context (PBF): last 5 sessions +0.92% (sub-75th pct vol window, history 3532d/141d target)."
       },
       {
         "title": "PBF — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +34.40% / ID +1.10%",
-        "metric_secondary": "Tot +35.87%",
-        "summary": "PBF [Energy / Tabula] (126d to 2026-12-31): overnight +34.40% vs. intraday +1.10% (total +35.87%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +31.19% / ID -0.53%",
+        "metric_secondary": "Tot +30.50%",
+        "summary": "PBF [Energy / Tabula] (126d to 2026-12-30): overnight +31.19% vs. intraday -0.53% (total +30.50%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (PBF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 49.06%, 56.4th pct; 63d ann. vol 58.09%, 65.4th pct; EWMA vol 52.06%). Autocorrelation check (PBF): raw lag-1 -0.0514 vs. |r| lag-1 0.2638, lag-5 0.2110, lag-10 0.1877 (r^2 lag-1 0.4739, clustering spread 0.3152; vol term structure: normal_or_flat).",
-      "Regime momentum (PBF, as of 2026-12-31): `negative_or_choppy` (63d -21.11%, 20d +7.75%, 126d +35.87%; 20d vol 49.06%, 56th pct). Rebound vs. trend context (PBF): last 5 sessions +5.06% (sub-75th pct vol window, history 3533d/141d target).",
-      "PBF [Energy / Tabula] (126d to 2026-12-31): overnight +34.40% vs. intraday +1.10% (total +35.87%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (PBF, as of 2026-12-30): regime `normal_vol` (20d ann. vol 47.61%, 54.4th pct; 63d ann. vol 59.31%, 67.3th pct; EWMA vol 51.76%). Autocorrelation check (PBF): raw lag-1 -0.0512 vs. |r| lag-1 0.2638, lag-5 0.2110, lag-10 0.1878 (r^2 lag-1 0.4739, clustering spread 0.3150; vol term structure: normal_or_flat).",
+      "Regime momentum (PBF, as of 2026-12-30): `negative_or_choppy` (63d -18.54%, 20d +3.86%, 126d +30.50%; 20d vol 47.61%, 54th pct). Rebound vs. trend context (PBF): last 5 sessions +0.92% (sub-75th pct vol window, history 3532d/141d target).",
+      "PBF [Energy / Tabula] (126d to 2026-12-30): overnight +31.19% vs. intraday -0.53% (total +30.50%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "PBF",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 3533,
+      "as_of": "2026-12-30",
+      "bars_count": 3532,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "normal_or_flat",
-      "annualized_vol_pct": 49.06,
-      "med_annualized_vol_pct": 58.09,
-      "ewma_annualized_vol_pct": 52.06,
-      "vol_percentile": 56.36,
-      "med_vol_percentile": 65.42,
-      "autocorr_raw_lag1": -0.0514,
+      "annualized_vol_pct": 47.61,
+      "med_annualized_vol_pct": 59.31,
+      "ewma_annualized_vol_pct": 51.76,
+      "vol_percentile": 54.36,
+      "med_vol_percentile": 67.31,
+      "autocorr_raw_lag1": -0.0512,
       "autocorr_abs_lag1": 0.2638,
       "autocorr_abs_lag5": 0.211,
-      "autocorr_abs_lag10": 0.1877,
+      "autocorr_abs_lag10": 0.1878,
       "autocorr_sq_lag1": 0.4739,
       "autocorr_sq_lag5": 0.2106,
-      "abs_minus_raw_lag1": 0.3152,
+      "abs_minus_raw_lag1": 0.315,
       "brief_bullets": [
-        "Volatility clustering (PBF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 49.06%, 56.4th pct; 63d ann. vol 58.09%, 65.4th pct; EWMA vol 52.06%).",
-        "Autocorrelation check (PBF): raw lag-1 -0.0514 vs. |r| lag-1 0.2638, lag-5 0.2110, lag-10 0.1877 (r^2 lag-1 0.4739, clustering spread 0.3152; vol term structure: normal_or_flat)."
+        "Volatility clustering (PBF, as of 2026-12-30): regime `normal_vol` (20d ann. vol 47.61%, 54.4th pct; 63d ann. vol 59.31%, 67.3th pct; EWMA vol 51.76%).",
+        "Autocorrelation check (PBF): raw lag-1 -0.0512 vs. |r| lag-1 0.2638, lag-5 0.2110, lag-10 0.1878 (r^2 lag-1 0.4739, clustering spread 0.3150; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (PBF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 49.06%, 56.4th pct; 63d ann. vol 58.09%, 65.4th pct; EWMA vol 52.06%). Autocorrelation check (PBF): raw lag-1 -0.0514 vs. |r| lag-1 0.2638, lag-5 0.2110, lag-10 0.1877 (r^2 lag-1 0.4739, clustering spread 0.3152; vol term structure: normal_or_flat)."
+      "brief_summary": "Volatility clustering (PBF, as of 2026-12-30): regime `normal_vol` (20d ann. vol 47.61%, 54.4th pct; 63d ann. vol 59.31%, 67.3th pct; EWMA vol 51.76%). Autocorrelation check (PBF): raw lag-1 -0.0512 vs. |r| lag-1 0.2638, lag-5 0.2110, lag-10 0.1878 (r^2 lag-1 0.4739, clustering spread 0.3150; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "PBF",
       "subsector": "energy",
       "pair_symbol": "VLO",
-      "normalized_distance": 0.2839,
+      "normalized_distance": 0.3803,
       "overlap_obs": 252,
-      "adf_t_stat": -2.463,
+      "adf_t_stat": -2.442,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "PBF / VLO (energy): failed Engle-Granger cointegration (t=-2.46); half-life omitted."
+      "brief_summary": "PBF / VLO (energy): failed Engle-Granger cointegration (t=-2.44); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "PBF",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 3533,
+      "as_of": "2026-12-30",
+      "bars_count": 3532,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -21.11,
-      "momentum_20d_pct": 7.75,
-      "momentum_126d_pct": 35.87,
-      "recent_5d_pct": 5.06,
-      "ann_vol_pct": 49.06,
-      "vol_percentile": 56.4,
+      "momentum_pct": -18.54,
+      "momentum_20d_pct": 3.86,
+      "momentum_126d_pct": 30.5,
+      "recent_5d_pct": 0.92,
+      "ann_vol_pct": 47.61,
+      "vol_percentile": 54.4,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (PBF, as of 2026-12-31): `negative_or_choppy` (63d -21.11%, 20d +7.75%, 126d +35.87%; 20d vol 49.06%, 56th pct).",
-        "Rebound vs. trend context (PBF): last 5 sessions +5.06% (sub-75th pct vol window, history 3533d/141d target)."
+        "Regime momentum (PBF, as of 2026-12-30): `negative_or_choppy` (63d -18.54%, 20d +3.86%, 126d +30.50%; 20d vol 47.61%, 54th pct).",
+        "Rebound vs. trend context (PBF): last 5 sessions +0.92% (sub-75th pct vol window, history 3532d/141d target)."
       ],
-      "brief_summary": "Regime momentum (PBF, as of 2026-12-31): `negative_or_choppy` (63d -21.11%, 20d +7.75%, 126d +35.87%; 20d vol 49.06%, 56th pct). Rebound vs. trend context (PBF): last 5 sessions +5.06% (sub-75th pct vol window, history 3533d/141d target)."
+      "brief_summary": "Regime momentum (PBF, as of 2026-12-30): `negative_or_choppy` (63d -18.54%, 20d +3.86%, 126d +30.50%; 20d vol 47.61%, 54th pct). Rebound vs. trend context (PBF): last 5 sessions +0.92% (sub-75th pct vol window, history 3532d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,40 +129,40 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": 34.4,
-      "cum_intraday_pct": 1.1,
-      "cum_close_to_close_pct": 35.87,
-      "overnight_ann_vol_pct": 27.79,
-      "intraday_ann_vol_pct": 56.54,
+      "cum_overnight_pct": 31.19,
+      "cum_intraday_pct": -0.53,
+      "cum_close_to_close_pct": 30.5,
+      "overnight_ann_vol_pct": 27.58,
+      "intraday_ann_vol_pct": 56.53,
       "dominant_session": "overnight_close_to_open",
-      "brief_summary": "PBF [Energy / Tabula] (126d to 2026-12-31): overnight +34.40% vs. intraday +1.10% (total +35.87%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "PBF [Energy / Tabula] (126d to 2026-12-30): overnight +31.19% vs. intraday -0.53% (total +30.50%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "PBF — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +34.40% / ID +1.10%",
-        "metric_secondary": "Tot +35.87%",
-        "summary": "PBF [Energy / Tabula] (126d to 2026-12-31): overnight +34.40% vs. intraday +1.10% (total +35.87%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +31.19% / ID -0.53%",
+        "metric_secondary": "Tot +30.50%",
+        "summary": "PBF [Energy / Tabula] (126d to 2026-12-30): overnight +31.19% vs. intraday -0.53% (total +30.50%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "PBF",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 1888,
-          "mean_fwd_return_pct": 0.174,
+          "signals": 1887,
+          "mean_fwd_return_pct": 0.172,
           "win_rate_pct": 51.6
         },
         {
           "horizon_days": 5,
-          "signals": 1884,
-          "mean_fwd_return_pct": 0.937,
+          "signals": 1883,
+          "mean_fwd_return_pct": 0.934,
           "win_rate_pct": 53.7
         },
         {
@@ -173,53 +173,53 @@
         },
         {
           "horizon_days": 60,
-          "signals": 1868,
-          "mean_fwd_return_pct": 3.857,
+          "signals": 1867,
+          "mean_fwd_return_pct": 3.87,
           "win_rate_pct": 49.2
         }
       ],
       "peak_horizon_days": 60,
-      "brief_summary": "PBF: peak forward edge at 60d (+3.86%, win rate 49.2%)."
+      "brief_summary": "PBF: peak forward edge at 60d (+3.87%, win rate 49.2%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "PBF",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "real_ohlc_bars": 3533,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 3532,
       "excluded_close_only_bars": 0,
-      "observations": 3512,
+      "observations": 3511,
       "position_switches": 275,
-      "gross_return_pct": 650.5,
+      "gross_return_pct": 624.27,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": 650.5,
+          "net_return_pct": 624.27,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": 469.55,
-          "drag_pct_pts": -180.94
+          "net_return_pct": 449.65,
+          "drag_pct_pts": -174.62
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": 276.35,
-          "drag_pct_pts": -374.15
+          "net_return_pct": 263.19,
+          "drag_pct_pts": -361.08
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": 88.39,
-          "drag_pct_pts": -562.1
+          "net_return_pct": 81.81,
+          "drag_pct_pts": -542.46
         },
         {
           "cost_bps": 100.0,
-          "net_return_pct": -53.04,
-          "drag_pct_pts": -703.54
+          "net_return_pct": -54.68,
+          "drag_pct_pts": -678.95
         }
       ],
-      "brief_summary": "PBF (real OHLC n=3533, excl=0): gross +650.50%, 275 switches."
+      "brief_summary": "PBF (real OHLC n=3532, excl=0): gross +624.27%, 275 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -446,7 +446,7 @@
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "PBF",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 5.08,
       "avg_lower_barrier_pct": 5.08,
       "max_holding_days": 10,
-      "events_labeled": 3512,
+      "events_labeled": 3511,
       "counts": {
         "upper_hit": 1631,
         "lower_hit": 1542,
-        "vertical_expiry": 339
+        "vertical_expiry": 338
       },
-      "upper_hit_pct": 46.4,
+      "upper_hit_pct": 46.5,
       "lower_hit_pct": 43.9,
-      "brief_summary": "PBF (vol-scaled avg +5.08%/-5.08%, 10d): upper 46.4%, lower 43.9%, expiry 339."
+      "brief_summary": "PBF (vol-scaled avg +5.08%/-5.08%, 10d): upper 46.5%, lower 43.9%, expiry 338."
     }
   }
 }

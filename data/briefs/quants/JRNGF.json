@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "JRNGF — Volatility Clustering",
-        "summary": "Volatility clustering (JRNGF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 44.45%, 35.9th pct; 63d ann. vol 51.60%, 51.3th pct; EWMA vol 46.12%). Autocorrelation check (JRNGF): raw lag-1 -0.0027 vs. |r| lag-1 0.1111, lag-5 -0.0292, lag-10 0.0751 (r^2 lag-1 0.1508, clustering spread 0.1138; vol term structure: normal_or_flat)."
+        "summary": "Volatility clustering (JRNGF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 44.73%, 36.7th pct; 63d ann. vol 51.68%, 51.3th pct; EWMA vol 46.43%). Autocorrelation check (JRNGF): raw lag-1 -0.0027 vs. |r| lag-1 0.1109, lag-5 -0.0292, lag-10 0.0750 (r^2 lag-1 0.1507, clustering spread 0.1136; vol term structure: normal_or_flat)."
       },
       {
         "title": "JRNGF — Regime Momentum",
-        "summary": "Regime momentum (JRNGF, as of 2026-12-31): `negative_or_choppy` (63d -1.45%, 20d +3.58%, 126d +18.84%; 20d vol 44.45%, 36th pct). Rebound vs. trend context (JRNGF): last 5 sessions +3.89% (sub-75th pct vol window, history 597d/141d target)."
+        "summary": "Regime momentum (JRNGF, as of 2026-12-31): `negative_or_choppy` (63d -1.16%, 20d +3.88%, 126d +19.18%; 20d vol 44.73%, 37th pct). Rebound vs. trend context (JRNGF): last 5 sessions +4.19% (sub-75th pct vol window, history 597d/141d target)."
       },
       {
         "title": "JRNGF — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON -1.58% / ID +20.74%",
-        "metric_secondary": "Tot +18.84%",
-        "summary": "JRNGF [Energy / Tabula] (126d to 2026-12-31): overnight -1.58% vs. intraday +20.74% (total +18.84%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON -1.58% / ID +21.09%",
+        "metric_secondary": "Tot +19.18%",
+        "summary": "JRNGF [Energy / Tabula] (126d to 2026-12-31): overnight -1.58% vs. intraday +21.09% (total +19.18%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (JRNGF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 44.45%, 35.9th pct; 63d ann. vol 51.60%, 51.3th pct; EWMA vol 46.12%). Autocorrelation check (JRNGF): raw lag-1 -0.0027 vs. |r| lag-1 0.1111, lag-5 -0.0292, lag-10 0.0751 (r^2 lag-1 0.1508, clustering spread 0.1138; vol term structure: normal_or_flat).",
-      "Regime momentum (JRNGF, as of 2026-12-31): `negative_or_choppy` (63d -1.45%, 20d +3.58%, 126d +18.84%; 20d vol 44.45%, 36th pct). Rebound vs. trend context (JRNGF): last 5 sessions +3.89% (sub-75th pct vol window, history 597d/141d target).",
-      "JRNGF [Energy / Tabula] (126d to 2026-12-31): overnight -1.58% vs. intraday +20.74% (total +18.84%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (JRNGF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 44.73%, 36.7th pct; 63d ann. vol 51.68%, 51.3th pct; EWMA vol 46.43%). Autocorrelation check (JRNGF): raw lag-1 -0.0027 vs. |r| lag-1 0.1109, lag-5 -0.0292, lag-10 0.0750 (r^2 lag-1 0.1507, clustering spread 0.1136; vol term structure: normal_or_flat).",
+      "Regime momentum (JRNGF, as of 2026-12-31): `negative_or_choppy` (63d -1.16%, 20d +3.88%, 126d +19.18%; 20d vol 44.73%, 37th pct). Rebound vs. trend context (JRNGF): last 5 sessions +4.19% (sub-75th pct vol window, history 597d/141d target).",
+      "JRNGF [Energy / Tabula] (126d to 2026-12-31): overnight -1.58% vs. intraday +21.09% (total +19.18%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -45,23 +45,23 @@
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "normal_or_flat",
-      "annualized_vol_pct": 44.45,
-      "med_annualized_vol_pct": 51.6,
-      "ewma_annualized_vol_pct": 46.12,
-      "vol_percentile": 35.88,
+      "annualized_vol_pct": 44.73,
+      "med_annualized_vol_pct": 51.68,
+      "ewma_annualized_vol_pct": 46.43,
+      "vol_percentile": 36.74,
       "med_vol_percentile": 51.31,
       "autocorr_raw_lag1": -0.0027,
-      "autocorr_abs_lag1": 0.1111,
+      "autocorr_abs_lag1": 0.1109,
       "autocorr_abs_lag5": -0.0292,
-      "autocorr_abs_lag10": 0.0751,
-      "autocorr_sq_lag1": 0.1508,
-      "autocorr_sq_lag5": -0.0081,
-      "abs_minus_raw_lag1": 0.1138,
+      "autocorr_abs_lag10": 0.075,
+      "autocorr_sq_lag1": 0.1507,
+      "autocorr_sq_lag5": -0.0082,
+      "abs_minus_raw_lag1": 0.1136,
       "brief_bullets": [
-        "Volatility clustering (JRNGF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 44.45%, 35.9th pct; 63d ann. vol 51.60%, 51.3th pct; EWMA vol 46.12%).",
-        "Autocorrelation check (JRNGF): raw lag-1 -0.0027 vs. |r| lag-1 0.1111, lag-5 -0.0292, lag-10 0.0751 (r^2 lag-1 0.1508, clustering spread 0.1138; vol term structure: normal_or_flat)."
+        "Volatility clustering (JRNGF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 44.73%, 36.7th pct; 63d ann. vol 51.68%, 51.3th pct; EWMA vol 46.43%).",
+        "Autocorrelation check (JRNGF): raw lag-1 -0.0027 vs. |r| lag-1 0.1109, lag-5 -0.0292, lag-10 0.0750 (r^2 lag-1 0.1507, clustering spread 0.1136; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (JRNGF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 44.45%, 35.9th pct; 63d ann. vol 51.60%, 51.3th pct; EWMA vol 46.12%). Autocorrelation check (JRNGF): raw lag-1 -0.0027 vs. |r| lag-1 0.1111, lag-5 -0.0292, lag-10 0.0751 (r^2 lag-1 0.1508, clustering spread 0.1138; vol term structure: normal_or_flat)."
+      "brief_summary": "Volatility clustering (JRNGF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 44.73%, 36.7th pct; 63d ann. vol 51.68%, 51.3th pct; EWMA vol 46.43%). Autocorrelation check (JRNGF): raw lag-1 -0.0027 vs. |r| lag-1 0.1109, lag-5 -0.0292, lag-10 0.0750 (r^2 lag-1 0.1507, clustering spread 0.1136; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,15 +80,15 @@
       "symbol": "JRNGF",
       "subsector": "energy",
       "pair_symbol": "NBR",
-      "as_of": "2026-12-31",
-      "normalized_distance": 0.1466,
+      "as_of": "2026-12-30",
+      "normalized_distance": 0.1464,
       "overlap_obs": 252,
-      "adf_t_stat": -3.464,
+      "adf_t_stat": -3.452,
       "cointegrated": true,
-      "half_life_days": 7.3,
-      "spread_z_score": 0.88,
+      "half_life_days": 7.37,
+      "spread_z_score": 0.52,
       "status": "ok",
-      "brief_summary": "JRNGF / NBR (energy): cointegrated (t=-3.46), half-life 7.3d, z=+0.88."
+      "brief_summary": "JRNGF / NBR (energy): cointegrated (t=-3.45), half-life 7.37d, z=+0.52."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -110,18 +110,18 @@
       "bars_count": 597,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -1.45,
-      "momentum_20d_pct": 3.58,
-      "momentum_126d_pct": 18.84,
-      "recent_5d_pct": 3.89,
-      "ann_vol_pct": 44.45,
-      "vol_percentile": 35.9,
+      "momentum_pct": -1.16,
+      "momentum_20d_pct": 3.88,
+      "momentum_126d_pct": 19.18,
+      "recent_5d_pct": 4.19,
+      "ann_vol_pct": 44.73,
+      "vol_percentile": 36.7,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (JRNGF, as of 2026-12-31): `negative_or_choppy` (63d -1.45%, 20d +3.58%, 126d +18.84%; 20d vol 44.45%, 36th pct).",
-        "Rebound vs. trend context (JRNGF): last 5 sessions +3.89% (sub-75th pct vol window, history 597d/141d target)."
+        "Regime momentum (JRNGF, as of 2026-12-31): `negative_or_choppy` (63d -1.16%, 20d +3.88%, 126d +19.18%; 20d vol 44.73%, 37th pct).",
+        "Rebound vs. trend context (JRNGF): last 5 sessions +4.19% (sub-75th pct vol window, history 597d/141d target)."
       ],
-      "brief_summary": "Regime momentum (JRNGF, as of 2026-12-31): `negative_or_choppy` (63d -1.45%, 20d +3.58%, 126d +18.84%; 20d vol 44.45%, 36th pct). Rebound vs. trend context (JRNGF): last 5 sessions +3.89% (sub-75th pct vol window, history 597d/141d target)."
+      "brief_summary": "Regime momentum (JRNGF, as of 2026-12-31): `negative_or_choppy` (63d -1.16%, 20d +3.88%, 126d +19.18%; 20d vol 44.73%, 37th pct). Rebound vs. trend context (JRNGF): last 5 sessions +4.19% (sub-75th pct vol window, history 597d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -134,18 +134,18 @@
       "as_of": "2026-12-31",
       "sessions": 126,
       "cum_overnight_pct": -1.58,
-      "cum_intraday_pct": 20.74,
-      "cum_close_to_close_pct": 18.84,
+      "cum_intraday_pct": 21.09,
+      "cum_close_to_close_pct": 19.18,
       "overnight_ann_vol_pct": 37.77,
-      "intraday_ann_vol_pct": 45.68,
+      "intraday_ann_vol_pct": 45.7,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "JRNGF [Energy / Tabula] (126d to 2026-12-31): overnight -1.58% vs. intraday +20.74% (total +18.84%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "JRNGF [Energy / Tabula] (126d to 2026-12-31): overnight -1.58% vs. intraday +21.09% (total +19.18%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "JRNGF — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON -1.58% / ID +20.74%",
-        "metric_secondary": "Tot +18.84%",
-        "summary": "JRNGF [Energy / Tabula] (126d to 2026-12-31): overnight -1.58% vs. intraday +20.74% (total +18.84%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON -1.58% / ID +21.09%",
+        "metric_secondary": "Tot +19.18%",
+        "summary": "JRNGF [Energy / Tabula] (126d to 2026-12-31): overnight -1.58% vs. intraday +21.09% (total +19.18%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
@@ -158,13 +158,13 @@
         {
           "horizon_days": 1,
           "signals": 317,
-          "mean_fwd_return_pct": 0.314,
+          "mean_fwd_return_pct": 0.315,
           "win_rate_pct": 55.2
         },
         {
           "horizon_days": 5,
           "signals": 313,
-          "mean_fwd_return_pct": 1.173,
+          "mean_fwd_return_pct": 1.174,
           "win_rate_pct": 53.7
         },
         {
@@ -193,35 +193,35 @@
       "excluded_close_only_bars": 0,
       "observations": 576,
       "position_switches": 49,
-      "gross_return_pct": 126.98,
+      "gross_return_pct": 127.63,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": 126.98,
+          "net_return_pct": 127.63,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": 116.19,
-          "drag_pct_pts": -10.79
+          "net_return_pct": 116.81,
+          "drag_pct_pts": -10.82
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": 100.93,
-          "drag_pct_pts": -26.04
+          "net_return_pct": 101.51,
+          "drag_pct_pts": -26.12
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": 77.83,
-          "drag_pct_pts": -49.15
+          "net_return_pct": 78.34,
+          "drag_pct_pts": -49.29
         },
         {
           "cost_bps": 100.0,
-          "net_return_pct": 39.15,
-          "drag_pct_pts": -87.83
+          "net_return_pct": 39.55,
+          "drag_pct_pts": -88.08
         }
       ],
-      "brief_summary": "JRNGF (real OHLC n=597, excl=0): gross +126.98%, 49 switches."
+      "brief_summary": "JRNGF (real OHLC n=597, excl=0): gross +127.63%, 49 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",

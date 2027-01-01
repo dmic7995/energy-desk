@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "NBR — Volatility Clustering",
-        "summary": "Volatility clustering (NBR, as of 2026-12-31): regime `normal_vol` (20d ann. vol 43.87%, 33.8th pct; 63d ann. vol 54.35%, 48.8th pct; EWMA vol 46.22%). Autocorrelation check (NBR): raw lag-1 -0.1357 vs. |r| lag-1 0.2632, lag-5 0.1791, lag-10 0.1653 (r^2 lag-1 0.1703, clustering spread 0.3989; vol term structure: normal_or_flat)."
+        "summary": "Volatility clustering (NBR, as of 2026-12-30): regime `normal_vol` (20d ann. vol 43.87%, 33.8th pct; 63d ann. vol 54.54%, 49.2th pct; EWMA vol 47.67%). Autocorrelation check (NBR): raw lag-1 -0.1357 vs. |r| lag-1 0.2632, lag-5 0.1791, lag-10 0.1653 (r^2 lag-1 0.1703, clustering spread 0.3989; vol term structure: normal_or_flat)."
       },
       {
         "title": "NBR — Regime Momentum",
-        "summary": "Regime momentum (NBR, as of 2026-12-31): `negative_or_choppy` (63d -4.07%, 20d -5.92%, 126d -1.64%; 20d vol 43.87%, 34th pct). Rebound vs. trend context (NBR): last 5 sessions -2.85% (sub-75th pct vol window, history 13580d/141d target)."
+        "summary": "Regime momentum (NBR, as of 2026-12-30): `negative_or_choppy` (63d -1.83%, 20d -5.90%, 126d -0.89%; 20d vol 43.87%, 34th pct). Rebound vs. trend context (NBR): last 5 sessions -2.86% (sub-75th pct vol window, history 13579d/141d target)."
       },
       {
         "title": "NBR — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +24.68% / ID -21.11%",
-        "metric_secondary": "Tot -1.64%",
-        "summary": "NBR [Energy / Tabula] (126d to 2026-12-31): overnight +24.68% vs. intraday -21.11% (total -1.64%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +24.56% / ID -20.44%",
+        "metric_secondary": "Tot -0.89%",
+        "summary": "NBR [Energy / Tabula] (126d to 2026-12-30): overnight +24.56% vs. intraday -20.44% (total -0.89%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (NBR, as of 2026-12-31): regime `normal_vol` (20d ann. vol 43.87%, 33.8th pct; 63d ann. vol 54.35%, 48.8th pct; EWMA vol 46.22%). Autocorrelation check (NBR): raw lag-1 -0.1357 vs. |r| lag-1 0.2632, lag-5 0.1791, lag-10 0.1653 (r^2 lag-1 0.1703, clustering spread 0.3989; vol term structure: normal_or_flat).",
-      "Regime momentum (NBR, as of 2026-12-31): `negative_or_choppy` (63d -4.07%, 20d -5.92%, 126d -1.64%; 20d vol 43.87%, 34th pct). Rebound vs. trend context (NBR): last 5 sessions -2.85% (sub-75th pct vol window, history 13580d/141d target).",
-      "NBR [Energy / Tabula] (126d to 2026-12-31): overnight +24.68% vs. intraday -21.11% (total -1.64%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (NBR, as of 2026-12-30): regime `normal_vol` (20d ann. vol 43.87%, 33.8th pct; 63d ann. vol 54.54%, 49.2th pct; EWMA vol 47.67%). Autocorrelation check (NBR): raw lag-1 -0.1357 vs. |r| lag-1 0.2632, lag-5 0.1791, lag-10 0.1653 (r^2 lag-1 0.1703, clustering spread 0.3989; vol term structure: normal_or_flat).",
+      "Regime momentum (NBR, as of 2026-12-30): `negative_or_choppy` (63d -1.83%, 20d -5.90%, 126d -0.89%; 20d vol 43.87%, 34th pct). Rebound vs. trend context (NBR): last 5 sessions -2.86% (sub-75th pct vol window, history 13579d/141d target).",
+      "NBR [Energy / Tabula] (126d to 2026-12-30): overnight +24.56% vs. intraday -20.44% (total -0.89%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,18 +38,18 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "NBR",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 13580,
+      "as_of": "2026-12-30",
+      "bars_count": 13579,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "normal_or_flat",
       "annualized_vol_pct": 43.87,
-      "med_annualized_vol_pct": 54.35,
-      "ewma_annualized_vol_pct": 46.22,
+      "med_annualized_vol_pct": 54.54,
+      "ewma_annualized_vol_pct": 47.67,
       "vol_percentile": 33.83,
-      "med_vol_percentile": 48.84,
+      "med_vol_percentile": 49.16,
       "autocorr_raw_lag1": -0.1357,
       "autocorr_abs_lag1": 0.2632,
       "autocorr_abs_lag5": 0.1791,
@@ -58,10 +58,10 @@
       "autocorr_sq_lag5": 0.0906,
       "abs_minus_raw_lag1": 0.3989,
       "brief_bullets": [
-        "Volatility clustering (NBR, as of 2026-12-31): regime `normal_vol` (20d ann. vol 43.87%, 33.8th pct; 63d ann. vol 54.35%, 48.8th pct; EWMA vol 46.22%).",
+        "Volatility clustering (NBR, as of 2026-12-30): regime `normal_vol` (20d ann. vol 43.87%, 33.8th pct; 63d ann. vol 54.54%, 49.2th pct; EWMA vol 47.67%).",
         "Autocorrelation check (NBR): raw lag-1 -0.1357 vs. |r| lag-1 0.2632, lag-5 0.1791, lag-10 0.1653 (r^2 lag-1 0.1703, clustering spread 0.3989; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (NBR, as of 2026-12-31): regime `normal_vol` (20d ann. vol 43.87%, 33.8th pct; 63d ann. vol 54.35%, 48.8th pct; EWMA vol 46.22%). Autocorrelation check (NBR): raw lag-1 -0.1357 vs. |r| lag-1 0.2632, lag-5 0.1791, lag-10 0.1653 (r^2 lag-1 0.1703, clustering spread 0.3989; vol term structure: normal_or_flat)."
+      "brief_summary": "Volatility clustering (NBR, as of 2026-12-30): regime `normal_vol` (20d ann. vol 43.87%, 33.8th pct; 63d ann. vol 54.54%, 49.2th pct; EWMA vol 47.67%). Autocorrelation check (NBR): raw lag-1 -0.1357 vs. |r| lag-1 0.2632, lag-5 0.1791, lag-10 0.1653 (r^2 lag-1 0.1703, clustering spread 0.3989; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,15 +80,15 @@
       "symbol": "NBR",
       "subsector": "energy",
       "pair_symbol": "JRNGF",
-      "as_of": "2026-12-31",
-      "normalized_distance": 0.1466,
+      "as_of": "2026-12-30",
+      "normalized_distance": 0.1464,
       "overlap_obs": 252,
-      "adf_t_stat": -4.085,
+      "adf_t_stat": -3.995,
       "cointegrated": true,
-      "half_life_days": 5.78,
-      "spread_z_score": -1.01,
+      "half_life_days": 5.97,
+      "spread_z_score": -0.68,
       "status": "ok",
-      "brief_summary": "NBR / JRNGF (energy): cointegrated (t=-4.09), half-life 5.78d, z=-1.01."
+      "brief_summary": "NBR / JRNGF (energy): cointegrated (t=-4.00), half-life 5.97d, z=-0.68."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -106,22 +106,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "NBR",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 13580,
+      "as_of": "2026-12-30",
+      "bars_count": 13579,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -4.07,
-      "momentum_20d_pct": -5.92,
-      "momentum_126d_pct": -1.64,
-      "recent_5d_pct": -2.85,
+      "momentum_pct": -1.83,
+      "momentum_20d_pct": -5.9,
+      "momentum_126d_pct": -0.89,
+      "recent_5d_pct": -2.86,
       "ann_vol_pct": 43.87,
       "vol_percentile": 33.8,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (NBR, as of 2026-12-31): `negative_or_choppy` (63d -4.07%, 20d -5.92%, 126d -1.64%; 20d vol 43.87%, 34th pct).",
-        "Rebound vs. trend context (NBR): last 5 sessions -2.85% (sub-75th pct vol window, history 13580d/141d target)."
+        "Regime momentum (NBR, as of 2026-12-30): `negative_or_choppy` (63d -1.83%, 20d -5.90%, 126d -0.89%; 20d vol 43.87%, 34th pct).",
+        "Rebound vs. trend context (NBR): last 5 sessions -2.86% (sub-75th pct vol window, history 13579d/141d target)."
       ],
-      "brief_summary": "Regime momentum (NBR, as of 2026-12-31): `negative_or_choppy` (63d -4.07%, 20d -5.92%, 126d -1.64%; 20d vol 43.87%, 34th pct). Rebound vs. trend context (NBR): last 5 sessions -2.85% (sub-75th pct vol window, history 13580d/141d target)."
+      "brief_summary": "Regime momentum (NBR, as of 2026-12-30): `negative_or_choppy` (63d -1.83%, 20d -5.90%, 126d -0.89%; 20d vol 43.87%, 34th pct). Rebound vs. trend context (NBR): last 5 sessions -2.86% (sub-75th pct vol window, history 13579d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -131,28 +131,28 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": 24.68,
-      "cum_intraday_pct": -21.11,
-      "cum_close_to_close_pct": -1.64,
-      "overnight_ann_vol_pct": 27.13,
-      "intraday_ann_vol_pct": 41.7,
+      "cum_overnight_pct": 24.56,
+      "cum_intraday_pct": -20.44,
+      "cum_close_to_close_pct": -0.89,
+      "overnight_ann_vol_pct": 27.12,
+      "intraday_ann_vol_pct": 41.65,
       "dominant_session": "overnight_close_to_open",
-      "brief_summary": "NBR [Energy / Tabula] (126d to 2026-12-31): overnight +24.68% vs. intraday -21.11% (total -1.64%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "NBR [Energy / Tabula] (126d to 2026-12-30): overnight +24.56% vs. intraday -20.44% (total -0.89%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "NBR — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +24.68% / ID -21.11%",
-        "metric_secondary": "Tot -1.64%",
-        "summary": "NBR [Energy / Tabula] (126d to 2026-12-31): overnight +24.68% vs. intraday -21.11% (total -1.64%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +24.56% / ID -20.44%",
+        "metric_secondary": "Tot -0.89%",
+        "summary": "NBR [Energy / Tabula] (126d to 2026-12-30): overnight +24.56% vs. intraday -20.44% (total -0.89%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "NBR",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
@@ -163,14 +163,14 @@
         },
         {
           "horizon_days": 5,
-          "signals": 6707,
-          "mean_fwd_return_pct": 0.47,
-          "win_rate_pct": 46.5
+          "signals": 6706,
+          "mean_fwd_return_pct": 0.471,
+          "win_rate_pct": 46.6
         },
         {
           "horizon_days": 20,
-          "signals": 6698,
-          "mean_fwd_return_pct": 2.007,
+          "signals": 6697,
+          "mean_fwd_return_pct": 2.008,
           "win_rate_pct": 51.8
         },
         {
@@ -188,10 +188,10 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "NBR",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "real_ohlc_bars": 12390,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 12389,
       "excluded_close_only_bars": 1190,
-      "observations": 12369,
+      "observations": 12368,
       "position_switches": 1214,
       "gross_return_pct": 805.11,
       "scenarios": [
@@ -221,7 +221,7 @@
           "drag_pct_pts": -905.11
         }
       ],
-      "brief_summary": "NBR (real OHLC n=12390, excl=1190): gross +805.11%, 1214 switches."
+      "brief_summary": "NBR (real OHLC n=12389, excl=1190): gross +805.11%, 1214 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -448,7 +448,7 @@
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "NBR",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -456,15 +456,15 @@
       "avg_upper_barrier_pct": 6.03,
       "avg_lower_barrier_pct": 6.03,
       "max_holding_days": 10,
-      "events_labeled": 13559,
+      "events_labeled": 13558,
       "counts": {
         "upper_hit": 6002,
         "lower_hit": 5680,
-        "vertical_expiry": 1877
+        "vertical_expiry": 1876
       },
       "upper_hit_pct": 44.3,
       "lower_hit_pct": 41.9,
-      "brief_summary": "NBR (vol-scaled avg +6.03%/-6.03%, 10d): upper 44.3%, lower 41.9%, expiry 1877."
+      "brief_summary": "NBR (vol-scaled avg +6.03%/-6.03%, 10d): upper 44.3%, lower 41.9%, expiry 1876."
     }
   }
 }

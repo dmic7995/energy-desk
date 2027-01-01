@@ -1,0 +1,61 @@
+{
+ "ticker": "TGS",
+ "sic": "4922",
+ "pool": [
+  "CUSTOM_GAS_PIPE_SPLICED",
+  "WPU0532",
+  "PCU221210221210"
+ ],
+ "candidates": [
+  {
+   "series": "CPIAUCSL",
+   "title": "CPI-U All Urban Consumers SA (BLS CUSR0000SA0 / FRED CPIAUCSL)",
+   "r2": 0.495,
+   "beta": 24.6,
+   "n": 15
+  },
+  {
+   "series": "WPU0532",
+   "title": "PPI: Natural Gas Liquids / LPG (BLS WPU0532)",
+   "r2": 0.372,
+   "beta": -0.9,
+   "n": 16
+  },
+  {
+   "series": "CUSTOM_GAS_PIPE_SPLICED",
+   "title": "Spliced Gas Pipeline & Storage PPI (PCU486210486210 2022-05+ spliced onto PCU221210221210 2017-01..2022-04)",
+   "r2": 0.304,
+   "beta": 4.45,
+   "n": 16
+  },
+  {
+   "series": "PCU221210221210",
+   "title": "PPI: Natural Gas Distribution (NAICS 221210)",
+   "r2": 0.039,
+   "beta": -0.98,
+   "n": 16
+  }
+ ],
+ "n_obs": 16,
+ "generic": {
+  "series": "CUSTOM_GAS_PIPE_SPLICED",
+  "r2": 0.304,
+  "beta": 4.45,
+  "n": 16
+ },
+ "method": "generic industry index",
+ "series_id": "CUSTOM_GAS_PIPE_SPLICED",
+ "components": [
+  {
+   "series": "CUSTOM_GAS_PIPE_SPLICED",
+   "weight": 1.0
+  }
+ ],
+ "r2": 0.304,
+ "beta": 4.45,
+ "why": "A fitted composite does not explain revenue clearly better (R\u00b2 0.30 vs 0.30), so the generic industry index stays.",
+ "flags": [
+  "Reported in ARS: the PPIs are US-dollar indices, so deflating ARS figures mixes in exchange-rate moves (this also weakens the fit). Convert to USD at quarterly average rates first, or use the home-country PPI; the CPI basis has the same caveat.",
+  "Pass-through beta 4.45: revenue swings much more than the price index (operating or hedging leverage)."
+ ]
+}

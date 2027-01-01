@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "HMH — Volatility Clustering",
-        "summary": "Volatility clustering (HMH, as of 2026-12-31): regime `normal_vol` (20d ann. vol 61.03%, 75.9th pct; 63d ann. vol 81.89%, 93.7th pct; EWMA vol 65.12%). Autocorrelation check (HMH): raw lag-1 0.2016 vs. |r| lag-1 0.2264, lag-5 0.0365, lag-10 -0.0800 (r^2 lag-1 0.1624, clustering spread 0.0248; vol term structure: normal_or_flat)."
+        "summary": "Volatility clustering (HMH, as of 2026-12-30): regime `normal_vol` (20d ann. vol 61.16%, 76.3th pct; 63d ann. vol 81.89%, 94.4th pct; EWMA vol 67.16%). Autocorrelation check (HMH): raw lag-1 0.2018 vs. |r| lag-1 0.2300, lag-5 0.0311, lag-10 -0.0812 (r^2 lag-1 0.1625, clustering spread 0.0282; vol term structure: normal_or_flat)."
       },
       {
         "title": "HMH — Regime Momentum",
-        "summary": "Regime momentum (HMH, as of 2026-12-31): `negative_or_choppy` (63d -23.82%, 20d +3.73%, 126d -26.89%; 20d vol 61.03%, 76th pct). Rebound vs. trend context (HMH): last 5 sessions -0.11% (elevated vol rebound/whipsaw watch, history 190d/141d target)."
+        "summary": "Regime momentum (HMH, as of 2026-12-30): `negative_or_choppy` (63d -24.49%, 20d +5.17%, 126d -27.94%; 20d vol 61.16%, 76th pct). Rebound vs. trend context (HMH): last 5 sessions +0.15% (elevated vol rebound/whipsaw watch, history 189d/141d target)."
       },
       {
         "title": "HMH — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +2.55% / ID -28.71%",
-        "metric_secondary": "Tot -26.89%",
-        "summary": "HMH [Energy / Tabula] (126d to 2026-12-31): overnight +2.55% vs. intraday -28.71% (total -26.89%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +1.25% / ID -28.83%",
+        "metric_secondary": "Tot -27.94%",
+        "summary": "HMH [Energy / Tabula] (126d to 2026-12-30): overnight +1.25% vs. intraday -28.83% (total -27.94%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (HMH, as of 2026-12-31): regime `normal_vol` (20d ann. vol 61.03%, 75.9th pct; 63d ann. vol 81.89%, 93.7th pct; EWMA vol 65.12%). Autocorrelation check (HMH): raw lag-1 0.2016 vs. |r| lag-1 0.2264, lag-5 0.0365, lag-10 -0.0800 (r^2 lag-1 0.1624, clustering spread 0.0248; vol term structure: normal_or_flat).",
-      "Regime momentum (HMH, as of 2026-12-31): `negative_or_choppy` (63d -23.82%, 20d +3.73%, 126d -26.89%; 20d vol 61.03%, 76th pct). Rebound vs. trend context (HMH): last 5 sessions -0.11% (elevated vol rebound/whipsaw watch, history 190d/141d target).",
-      "HMH [Energy / Tabula] (126d to 2026-12-31): overnight +2.55% vs. intraday -28.71% (total -26.89%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (HMH, as of 2026-12-30): regime `normal_vol` (20d ann. vol 61.16%, 76.3th pct; 63d ann. vol 81.89%, 94.4th pct; EWMA vol 67.16%). Autocorrelation check (HMH): raw lag-1 0.2018 vs. |r| lag-1 0.2300, lag-5 0.0311, lag-10 -0.0812 (r^2 lag-1 0.1625, clustering spread 0.0282; vol term structure: normal_or_flat).",
+      "Regime momentum (HMH, as of 2026-12-30): `negative_or_choppy` (63d -24.49%, 20d +5.17%, 126d -27.94%; 20d vol 61.16%, 76th pct). Rebound vs. trend context (HMH): last 5 sessions +0.15% (elevated vol rebound/whipsaw watch, history 189d/141d target).",
+      "HMH [Energy / Tabula] (126d to 2026-12-30): overnight +1.25% vs. intraday -28.83% (total -27.94%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "HMH",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 190,
+      "as_of": "2026-12-30",
+      "bars_count": 189,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "normal_or_flat",
-      "annualized_vol_pct": 61.03,
+      "annualized_vol_pct": 61.16,
       "med_annualized_vol_pct": 81.89,
-      "ewma_annualized_vol_pct": 65.12,
-      "vol_percentile": 75.88,
-      "med_vol_percentile": 93.7,
-      "autocorr_raw_lag1": 0.2016,
-      "autocorr_abs_lag1": 0.2264,
-      "autocorr_abs_lag5": 0.0365,
-      "autocorr_abs_lag10": -0.08,
-      "autocorr_sq_lag1": 0.1624,
-      "autocorr_sq_lag5": 0.0235,
-      "abs_minus_raw_lag1": 0.0248,
+      "ewma_annualized_vol_pct": 67.16,
+      "vol_percentile": 76.33,
+      "med_vol_percentile": 94.44,
+      "autocorr_raw_lag1": 0.2018,
+      "autocorr_abs_lag1": 0.23,
+      "autocorr_abs_lag5": 0.0311,
+      "autocorr_abs_lag10": -0.0812,
+      "autocorr_sq_lag1": 0.1625,
+      "autocorr_sq_lag5": 0.023,
+      "abs_minus_raw_lag1": 0.0282,
       "brief_bullets": [
-        "Volatility clustering (HMH, as of 2026-12-31): regime `normal_vol` (20d ann. vol 61.03%, 75.9th pct; 63d ann. vol 81.89%, 93.7th pct; EWMA vol 65.12%).",
-        "Autocorrelation check (HMH): raw lag-1 0.2016 vs. |r| lag-1 0.2264, lag-5 0.0365, lag-10 -0.0800 (r^2 lag-1 0.1624, clustering spread 0.0248; vol term structure: normal_or_flat)."
+        "Volatility clustering (HMH, as of 2026-12-30): regime `normal_vol` (20d ann. vol 61.16%, 76.3th pct; 63d ann. vol 81.89%, 94.4th pct; EWMA vol 67.16%).",
+        "Autocorrelation check (HMH): raw lag-1 0.2018 vs. |r| lag-1 0.2300, lag-5 0.0311, lag-10 -0.0812 (r^2 lag-1 0.1625, clustering spread 0.0282; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (HMH, as of 2026-12-31): regime `normal_vol` (20d ann. vol 61.03%, 75.9th pct; 63d ann. vol 81.89%, 93.7th pct; EWMA vol 65.12%). Autocorrelation check (HMH): raw lag-1 0.2016 vs. |r| lag-1 0.2264, lag-5 0.0365, lag-10 -0.0800 (r^2 lag-1 0.1624, clustering spread 0.0248; vol term structure: normal_or_flat)."
+      "brief_summary": "Volatility clustering (HMH, as of 2026-12-30): regime `normal_vol` (20d ann. vol 61.16%, 76.3th pct; 63d ann. vol 81.89%, 94.4th pct; EWMA vol 67.16%). Autocorrelation check (HMH): raw lag-1 0.2018 vs. |r| lag-1 0.2300, lag-5 0.0311, lag-10 -0.0812 (r^2 lag-1 0.1625, clustering spread 0.0282; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "HMH",
       "subsector": "energy",
       "pair_symbol": "HOS",
-      "normalized_distance": 0.0918,
-      "overlap_obs": 190,
-      "adf_t_stat": -2.86,
+      "normalized_distance": 0.0917,
+      "overlap_obs": 189,
+      "adf_t_stat": -2.853,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "HMH / HOS (energy): failed Engle-Granger cointegration (t=-2.86); half-life omitted."
+      "brief_summary": "HMH / HOS (energy): failed Engle-Granger cointegration (t=-2.85); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "HMH",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 190,
+      "as_of": "2026-12-30",
+      "bars_count": 189,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -23.82,
-      "momentum_20d_pct": 3.73,
-      "momentum_126d_pct": -26.89,
-      "recent_5d_pct": -0.11,
-      "ann_vol_pct": 61.03,
-      "vol_percentile": 75.9,
+      "momentum_pct": -24.49,
+      "momentum_20d_pct": 5.17,
+      "momentum_126d_pct": -27.94,
+      "recent_5d_pct": 0.15,
+      "ann_vol_pct": 61.16,
+      "vol_percentile": 76.3,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (HMH, as of 2026-12-31): `negative_or_choppy` (63d -23.82%, 20d +3.73%, 126d -26.89%; 20d vol 61.03%, 76th pct).",
-        "Rebound vs. trend context (HMH): last 5 sessions -0.11% (elevated vol rebound/whipsaw watch, history 190d/141d target)."
+        "Regime momentum (HMH, as of 2026-12-30): `negative_or_choppy` (63d -24.49%, 20d +5.17%, 126d -27.94%; 20d vol 61.16%, 76th pct).",
+        "Rebound vs. trend context (HMH): last 5 sessions +0.15% (elevated vol rebound/whipsaw watch, history 189d/141d target)."
       ],
-      "brief_summary": "Regime momentum (HMH, as of 2026-12-31): `negative_or_choppy` (63d -23.82%, 20d +3.73%, 126d -26.89%; 20d vol 61.03%, 76th pct). Rebound vs. trend context (HMH): last 5 sessions -0.11% (elevated vol rebound/whipsaw watch, history 190d/141d target)."
+      "brief_summary": "Regime momentum (HMH, as of 2026-12-30): `negative_or_choppy` (63d -24.49%, 20d +5.17%, 126d -27.94%; 20d vol 61.16%, 76th pct). Rebound vs. trend context (HMH): last 5 sessions +0.15% (elevated vol rebound/whipsaw watch, history 189d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,41 +129,41 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": 2.55,
-      "cum_intraday_pct": -28.71,
-      "cum_close_to_close_pct": -26.89,
-      "overnight_ann_vol_pct": 24.95,
+      "cum_overnight_pct": 1.25,
+      "cum_intraday_pct": -28.83,
+      "cum_close_to_close_pct": -27.94,
+      "overnight_ann_vol_pct": 24.89,
       "intraday_ann_vol_pct": 54.72,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "HMH [Energy / Tabula] (126d to 2026-12-31): overnight +2.55% vs. intraday -28.71% (total -26.89%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "HMH [Energy / Tabula] (126d to 2026-12-30): overnight +1.25% vs. intraday -28.83% (total -27.94%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "HMH — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +2.55% / ID -28.71%",
-        "metric_secondary": "Tot -26.89%",
-        "summary": "HMH [Energy / Tabula] (126d to 2026-12-31): overnight +2.55% vs. intraday -28.71% (total -26.89%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +1.25% / ID -28.83%",
+        "metric_secondary": "Tot -27.94%",
+        "summary": "HMH [Energy / Tabula] (126d to 2026-12-30): overnight +1.25% vs. intraday -28.83% (total -27.94%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "HMH",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 69,
-          "mean_fwd_return_pct": -0.454,
-          "win_rate_pct": 46.4
+          "signals": 68,
+          "mean_fwd_return_pct": -0.46,
+          "win_rate_pct": 47.1
         },
         {
           "horizon_days": 5,
-          "signals": 65,
-          "mean_fwd_return_pct": -2.48,
-          "win_rate_pct": 40.0
+          "signals": 64,
+          "mean_fwd_return_pct": -2.517,
+          "win_rate_pct": 40.6
         },
         {
           "horizon_days": 20,
@@ -179,47 +179,47 @@
         }
       ],
       "peak_horizon_days": 1,
-      "brief_summary": "HMH: peak forward edge at 1d (-0.45%, win rate 46.4%)."
+      "brief_summary": "HMH: peak forward edge at 1d (-0.46%, win rate 47.1%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "HMH",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "real_ohlc_bars": 190,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 189,
       "excluded_close_only_bars": 0,
-      "observations": 169,
+      "observations": 168,
       "position_switches": 29,
-      "gross_return_pct": -30.02,
+      "gross_return_pct": -29.99,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": -30.02,
+          "net_return_pct": -29.99,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": -32.03,
+          "net_return_pct": -32.01,
           "drag_pct_pts": -2.02
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": -34.95,
+          "net_return_pct": -34.93,
           "drag_pct_pts": -4.94
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -39.56,
+          "net_return_pct": -39.53,
           "drag_pct_pts": -9.54
         },
         {
           "cost_bps": 100.0,
-          "net_return_pct": -47.84,
-          "drag_pct_pts": -17.82
+          "net_return_pct": -47.82,
+          "drag_pct_pts": -17.83
         }
       ],
-      "brief_summary": "HMH (real OHLC n=190, excl=0): gross -30.02%, 29 switches."
+      "brief_summary": "HMH (real OHLC n=189, excl=0): gross -29.99%, 29 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -446,7 +446,7 @@
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "HMH",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 5.71,
       "avg_lower_barrier_pct": 5.71,
       "max_holding_days": 10,
-      "events_labeled": 169,
+      "events_labeled": 168,
       "counts": {
         "upper_hit": 79,
         "lower_hit": 66,
-        "vertical_expiry": 24
+        "vertical_expiry": 23
       },
-      "upper_hit_pct": 46.7,
-      "lower_hit_pct": 39.1,
-      "brief_summary": "HMH (vol-scaled avg +5.71%/-5.71%, 10d): upper 46.7%, lower 39.1%, expiry 24."
+      "upper_hit_pct": 47.0,
+      "lower_hit_pct": 39.3,
+      "brief_summary": "HMH (vol-scaled avg +5.71%/-5.71%, 10d): upper 47.0%, lower 39.3%, expiry 23."
     }
   }
 }

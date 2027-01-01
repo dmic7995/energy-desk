@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "TGS — Volatility Clustering",
-        "summary": "Volatility clustering (TGS, as of 2026-12-31): regime `normal_vol` (20d ann. vol 31.82%, 27.5th pct; 63d ann. vol 41.22%, 42.2th pct; EWMA vol 34.99%). Autocorrelation check (TGS): raw lag-1 -0.0362 vs. |r| lag-1 0.2269, lag-5 0.1331, lag-10 0.1121 (r^2 lag-1 0.0568, clustering spread 0.2631; vol term structure: normal_or_flat)."
+        "summary": "Volatility clustering (TGS, as of 2026-12-30): regime `normal_vol` (20d ann. vol 32.85%, 29.6th pct; 63d ann. vol 41.93%, 44.2th pct; EWMA vol 36.07%). Autocorrelation check (TGS): raw lag-1 -0.0362 vs. |r| lag-1 0.2268, lag-5 0.1331, lag-10 0.1121 (r^2 lag-1 0.0568, clustering spread 0.2630; vol term structure: normal_or_flat)."
       },
       {
         "title": "TGS — Regime Momentum",
-        "summary": "Regime momentum (TGS, as of 2026-12-31): `negative_or_choppy` (63d -4.25%, 20d +15.58%, 126d -15.88%; 20d vol 31.82%, 27th pct). Rebound vs. trend context (TGS): last 5 sessions -1.08% (sub-75th pct vol window, history 8083d/141d target)."
+        "summary": "Regime momentum (TGS, as of 2026-12-30): `negative_or_choppy` (63d -8.25%, 20d +13.38%, 126d -16.92%; 20d vol 32.85%, 30th pct). Rebound vs. trend context (TGS): last 5 sessions -3.25% (sub-75th pct vol window, history 8082d/141d target)."
       },
       {
         "title": "TGS — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +11.45% / ID -24.53%",
-        "metric_secondary": "Tot -15.88%",
-        "summary": "TGS [Energy / Tabula] (126d to 2026-12-31): overnight +11.45% vs. intraday -24.53% (total -15.88%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +12.52% / ID -26.17%",
+        "metric_secondary": "Tot -16.92%",
+        "summary": "TGS [Energy / Tabula] (126d to 2026-12-30): overnight +12.52% vs. intraday -26.17% (total -16.92%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (TGS, as of 2026-12-31): regime `normal_vol` (20d ann. vol 31.82%, 27.5th pct; 63d ann. vol 41.22%, 42.2th pct; EWMA vol 34.99%). Autocorrelation check (TGS): raw lag-1 -0.0362 vs. |r| lag-1 0.2269, lag-5 0.1331, lag-10 0.1121 (r^2 lag-1 0.0568, clustering spread 0.2631; vol term structure: normal_or_flat).",
-      "Regime momentum (TGS, as of 2026-12-31): `negative_or_choppy` (63d -4.25%, 20d +15.58%, 126d -15.88%; 20d vol 31.82%, 27th pct). Rebound vs. trend context (TGS): last 5 sessions -1.08% (sub-75th pct vol window, history 8083d/141d target).",
-      "TGS [Energy / Tabula] (126d to 2026-12-31): overnight +11.45% vs. intraday -24.53% (total -15.88%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (TGS, as of 2026-12-30): regime `normal_vol` (20d ann. vol 32.85%, 29.6th pct; 63d ann. vol 41.93%, 44.2th pct; EWMA vol 36.07%). Autocorrelation check (TGS): raw lag-1 -0.0362 vs. |r| lag-1 0.2268, lag-5 0.1331, lag-10 0.1121 (r^2 lag-1 0.0568, clustering spread 0.2630; vol term structure: normal_or_flat).",
+      "Regime momentum (TGS, as of 2026-12-30): `negative_or_choppy` (63d -8.25%, 20d +13.38%, 126d -16.92%; 20d vol 32.85%, 30th pct). Rebound vs. trend context (TGS): last 5 sessions -3.25% (sub-75th pct vol window, history 8082d/141d target).",
+      "TGS [Energy / Tabula] (126d to 2026-12-30): overnight +12.52% vs. intraday -26.17% (total -16.92%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "TGS",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 8083,
+      "as_of": "2026-12-30",
+      "bars_count": 8082,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "normal_or_flat",
-      "annualized_vol_pct": 31.82,
-      "med_annualized_vol_pct": 41.22,
-      "ewma_annualized_vol_pct": 34.99,
-      "vol_percentile": 27.46,
-      "med_vol_percentile": 42.21,
+      "annualized_vol_pct": 32.85,
+      "med_annualized_vol_pct": 41.93,
+      "ewma_annualized_vol_pct": 36.07,
+      "vol_percentile": 29.65,
+      "med_vol_percentile": 44.22,
       "autocorr_raw_lag1": -0.0362,
-      "autocorr_abs_lag1": 0.2269,
+      "autocorr_abs_lag1": 0.2268,
       "autocorr_abs_lag5": 0.1331,
       "autocorr_abs_lag10": 0.1121,
       "autocorr_sq_lag1": 0.0568,
       "autocorr_sq_lag5": 0.0387,
-      "abs_minus_raw_lag1": 0.2631,
+      "abs_minus_raw_lag1": 0.263,
       "brief_bullets": [
-        "Volatility clustering (TGS, as of 2026-12-31): regime `normal_vol` (20d ann. vol 31.82%, 27.5th pct; 63d ann. vol 41.22%, 42.2th pct; EWMA vol 34.99%).",
-        "Autocorrelation check (TGS): raw lag-1 -0.0362 vs. |r| lag-1 0.2269, lag-5 0.1331, lag-10 0.1121 (r^2 lag-1 0.0568, clustering spread 0.2631; vol term structure: normal_or_flat)."
+        "Volatility clustering (TGS, as of 2026-12-30): regime `normal_vol` (20d ann. vol 32.85%, 29.6th pct; 63d ann. vol 41.93%, 44.2th pct; EWMA vol 36.07%).",
+        "Autocorrelation check (TGS): raw lag-1 -0.0362 vs. |r| lag-1 0.2268, lag-5 0.1331, lag-10 0.1121 (r^2 lag-1 0.0568, clustering spread 0.2630; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (TGS, as of 2026-12-31): regime `normal_vol` (20d ann. vol 31.82%, 27.5th pct; 63d ann. vol 41.22%, 42.2th pct; EWMA vol 34.99%). Autocorrelation check (TGS): raw lag-1 -0.0362 vs. |r| lag-1 0.2269, lag-5 0.1331, lag-10 0.1121 (r^2 lag-1 0.0568, clustering spread 0.2631; vol term structure: normal_or_flat)."
+      "brief_summary": "Volatility clustering (TGS, as of 2026-12-30): regime `normal_vol` (20d ann. vol 32.85%, 29.6th pct; 63d ann. vol 41.93%, 44.2th pct; EWMA vol 36.07%). Autocorrelation check (TGS): raw lag-1 -0.0362 vs. |r| lag-1 0.2268, lag-5 0.1331, lag-10 0.1121 (r^2 lag-1 0.0568, clustering spread 0.2630; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -79,14 +79,14 @@
       "paper": "Gatev, Goetzmann & Rouwenhorst (2006), Pairs Trading",
       "symbol": "TGS",
       "subsector": "energy",
-      "pair_symbol": "NC",
-      "normalized_distance": 0.0917,
+      "pair_symbol": "RGSI:CA",
+      "normalized_distance": 0.0884,
       "overlap_obs": 252,
-      "adf_t_stat": -3.087,
+      "adf_t_stat": -2.214,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "TGS / NC (energy): failed Engle-Granger cointegration (t=-3.09); half-life omitted."
+      "brief_summary": "TGS / RGSI:CA (energy): failed Engle-Granger cointegration (t=-2.21); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "TGS",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 8083,
+      "as_of": "2026-12-30",
+      "bars_count": 8082,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -4.25,
-      "momentum_20d_pct": 15.58,
-      "momentum_126d_pct": -15.88,
-      "recent_5d_pct": -1.08,
-      "ann_vol_pct": 31.82,
-      "vol_percentile": 27.5,
+      "momentum_pct": -8.25,
+      "momentum_20d_pct": 13.38,
+      "momentum_126d_pct": -16.92,
+      "recent_5d_pct": -3.25,
+      "ann_vol_pct": 32.85,
+      "vol_percentile": 29.6,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (TGS, as of 2026-12-31): `negative_or_choppy` (63d -4.25%, 20d +15.58%, 126d -15.88%; 20d vol 31.82%, 27th pct).",
-        "Rebound vs. trend context (TGS): last 5 sessions -1.08% (sub-75th pct vol window, history 8083d/141d target)."
+        "Regime momentum (TGS, as of 2026-12-30): `negative_or_choppy` (63d -8.25%, 20d +13.38%, 126d -16.92%; 20d vol 32.85%, 30th pct).",
+        "Rebound vs. trend context (TGS): last 5 sessions -3.25% (sub-75th pct vol window, history 8082d/141d target)."
       ],
-      "brief_summary": "Regime momentum (TGS, as of 2026-12-31): `negative_or_choppy` (63d -4.25%, 20d +15.58%, 126d -15.88%; 20d vol 31.82%, 27th pct). Rebound vs. trend context (TGS): last 5 sessions -1.08% (sub-75th pct vol window, history 8083d/141d target)."
+      "brief_summary": "Regime momentum (TGS, as of 2026-12-30): `negative_or_choppy` (63d -8.25%, 20d +13.38%, 126d -16.92%; 20d vol 32.85%, 30th pct). Rebound vs. trend context (TGS): last 5 sessions -3.25% (sub-75th pct vol window, history 8082d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,41 +129,41 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": 11.45,
-      "cum_intraday_pct": -24.53,
-      "cum_close_to_close_pct": -15.88,
-      "overnight_ann_vol_pct": 15.9,
-      "intraday_ann_vol_pct": 35.88,
+      "cum_overnight_pct": 12.52,
+      "cum_intraday_pct": -26.17,
+      "cum_close_to_close_pct": -16.92,
+      "overnight_ann_vol_pct": 15.91,
+      "intraday_ann_vol_pct": 35.91,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "TGS [Energy / Tabula] (126d to 2026-12-31): overnight +11.45% vs. intraday -24.53% (total -15.88%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "TGS [Energy / Tabula] (126d to 2026-12-30): overnight +12.52% vs. intraday -26.17% (total -16.92%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "TGS — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +11.45% / ID -24.53%",
-        "metric_secondary": "Tot -15.88%",
-        "summary": "TGS [Energy / Tabula] (126d to 2026-12-31): overnight +11.45% vs. intraday -24.53% (total -15.88%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +12.52% / ID -26.17%",
+        "metric_secondary": "Tot -16.92%",
+        "summary": "TGS [Energy / Tabula] (126d to 2026-12-30): overnight +12.52% vs. intraday -26.17% (total -16.92%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "TGS",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 4002,
+          "signals": 4001,
           "mean_fwd_return_pct": 0.026,
           "win_rate_pct": 45.2
         },
         {
           "horizon_days": 5,
-          "signals": 3998,
-          "mean_fwd_return_pct": 0.101,
-          "win_rate_pct": 48.1
+          "signals": 3997,
+          "mean_fwd_return_pct": 0.102,
+          "win_rate_pct": 48.2
         },
         {
           "horizon_days": 20,
@@ -186,40 +186,40 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "TGS",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "real_ohlc_bars": 7952,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 7951,
       "excluded_close_only_bars": 131,
-      "observations": 7931,
+      "observations": 7930,
       "position_switches": 815,
-      "gross_return_pct": -61.11,
+      "gross_return_pct": -61.24,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": -61.11,
+          "net_return_pct": -61.24,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": -82.8,
-          "drag_pct_pts": -21.69
+          "net_return_pct": -82.85,
+          "drag_pct_pts": -21.62
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": -94.95,
-          "drag_pct_pts": -33.84
+          "net_return_pct": -94.96,
+          "drag_pct_pts": -33.73
         },
         {
           "cost_bps": 50.0,
           "net_return_pct": -99.35,
-          "drag_pct_pts": -38.24
+          "drag_pct_pts": -38.11
         },
         {
           "cost_bps": 100.0,
           "net_return_pct": -99.99,
-          "drag_pct_pts": -38.88
+          "drag_pct_pts": -38.75
         }
       ],
-      "brief_summary": "TGS (real OHLC n=7952, excl=131): gross -61.11%, 815 switches."
+      "brief_summary": "TGS (real OHLC n=7951, excl=131): gross -61.24%, 815 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -446,7 +446,7 @@
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "TGS",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 4.41,
       "avg_lower_barrier_pct": 4.41,
       "max_holding_days": 10,
-      "events_labeled": 8062,
+      "events_labeled": 8061,
       "counts": {
         "upper_hit": 3509,
         "lower_hit": 3447,
-        "vertical_expiry": 1106
+        "vertical_expiry": 1105
       },
       "upper_hit_pct": 43.5,
       "lower_hit_pct": 42.8,
-      "brief_summary": "TGS (vol-scaled avg +4.41%/-4.41%, 10d): upper 43.5%, lower 42.8%, expiry 1106."
+      "brief_summary": "TGS (vol-scaled avg +4.41%/-4.41%, 10d): upper 43.5%, lower 42.8%, expiry 1105."
     }
   }
 }

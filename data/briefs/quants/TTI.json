@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "TTI — Volatility Clustering",
-        "summary": "Volatility clustering (TTI, as of 2026-12-31): regime `normal_vol` (20d ann. vol 64.76%, 78.0th pct; 63d ann. vol 60.95%, 70.3th pct; EWMA vol 59.73%). Autocorrelation check (TTI): raw lag-1 0.0101 vs. |r| lag-1 0.1984, lag-5 0.1623, lag-10 0.1277 (r^2 lag-1 0.1237, clustering spread 0.1883; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (TTI, as of 2026-12-30): regime `normal_vol` (20d ann. vol 64.28%, 77.7th pct; 63d ann. vol 60.65%, 69.9th pct; EWMA vol 60.28%). Autocorrelation check (TTI): raw lag-1 0.0100 vs. |r| lag-1 0.1984, lag-5 0.1623, lag-10 0.1277 (r^2 lag-1 0.1237, clustering spread 0.1884; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "TTI — Regime Momentum",
-        "summary": "Regime momentum (TTI, as of 2026-12-31): `negative_or_choppy` (63d -6.95%, 20d -18.30%, 126d -41.67%; 20d vol 64.76%, 78th pct). Rebound vs. trend context (TTI): last 5 sessions -7.89% (elevated vol rebound/whipsaw watch, history 9254d/141d target)."
+        "summary": "Regime momentum (TTI, as of 2026-12-30): `negative_or_choppy` (63d -4.60%, 20d -16.04%, 126d -45.37%; 20d vol 64.28%, 78th pct). Rebound vs. trend context (TTI): last 5 sessions -0.71% (elevated vol rebound/whipsaw watch, history 9253d/141d target)."
       },
       {
         "title": "TTI — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +25.20% / ID -53.41%",
-        "metric_secondary": "Tot -41.67%",
-        "summary": "TTI [Energy / Tabula] (126d to 2026-12-31): overnight +25.20% vs. intraday -53.41% (total -41.67%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +25.48% / ID -56.46%",
+        "metric_secondary": "Tot -45.37%",
+        "summary": "TTI [Energy / Tabula] (126d to 2026-12-30): overnight +25.48% vs. intraday -56.46% (total -45.37%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (TTI, as of 2026-12-31): regime `normal_vol` (20d ann. vol 64.76%, 78.0th pct; 63d ann. vol 60.95%, 70.3th pct; EWMA vol 59.73%). Autocorrelation check (TTI): raw lag-1 0.0101 vs. |r| lag-1 0.1984, lag-5 0.1623, lag-10 0.1277 (r^2 lag-1 0.1237, clustering spread 0.1883; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (TTI, as of 2026-12-31): `negative_or_choppy` (63d -6.95%, 20d -18.30%, 126d -41.67%; 20d vol 64.76%, 78th pct). Rebound vs. trend context (TTI): last 5 sessions -7.89% (elevated vol rebound/whipsaw watch, history 9254d/141d target).",
-      "TTI [Energy / Tabula] (126d to 2026-12-31): overnight +25.20% vs. intraday -53.41% (total -41.67%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (TTI, as of 2026-12-30): regime `normal_vol` (20d ann. vol 64.28%, 77.7th pct; 63d ann. vol 60.65%, 69.9th pct; EWMA vol 60.28%). Autocorrelation check (TTI): raw lag-1 0.0100 vs. |r| lag-1 0.1984, lag-5 0.1623, lag-10 0.1277 (r^2 lag-1 0.1237, clustering spread 0.1884; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (TTI, as of 2026-12-30): `negative_or_choppy` (63d -4.60%, 20d -16.04%, 126d -45.37%; 20d vol 64.28%, 78th pct). Rebound vs. trend context (TTI): last 5 sessions -0.71% (elevated vol rebound/whipsaw watch, history 9253d/141d target).",
+      "TTI [Energy / Tabula] (126d to 2026-12-30): overnight +25.48% vs. intraday -56.46% (total -45.37%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "TTI",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 9254,
+      "as_of": "2026-12-30",
+      "bars_count": 9253,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 64.76,
-      "med_annualized_vol_pct": 60.95,
-      "ewma_annualized_vol_pct": 59.73,
-      "vol_percentile": 78.04,
-      "med_vol_percentile": 70.33,
-      "autocorr_raw_lag1": 0.0101,
+      "annualized_vol_pct": 64.28,
+      "med_annualized_vol_pct": 60.65,
+      "ewma_annualized_vol_pct": 60.28,
+      "vol_percentile": 77.68,
+      "med_vol_percentile": 69.87,
+      "autocorr_raw_lag1": 0.01,
       "autocorr_abs_lag1": 0.1984,
       "autocorr_abs_lag5": 0.1623,
       "autocorr_abs_lag10": 0.1277,
       "autocorr_sq_lag1": 0.1237,
       "autocorr_sq_lag5": 0.1485,
-      "abs_minus_raw_lag1": 0.1883,
+      "abs_minus_raw_lag1": 0.1884,
       "brief_bullets": [
-        "Volatility clustering (TTI, as of 2026-12-31): regime `normal_vol` (20d ann. vol 64.76%, 78.0th pct; 63d ann. vol 60.95%, 70.3th pct; EWMA vol 59.73%).",
-        "Autocorrelation check (TTI): raw lag-1 0.0101 vs. |r| lag-1 0.1984, lag-5 0.1623, lag-10 0.1277 (r^2 lag-1 0.1237, clustering spread 0.1883; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (TTI, as of 2026-12-30): regime `normal_vol` (20d ann. vol 64.28%, 77.7th pct; 63d ann. vol 60.65%, 69.9th pct; EWMA vol 60.28%).",
+        "Autocorrelation check (TTI): raw lag-1 0.0100 vs. |r| lag-1 0.1984, lag-5 0.1623, lag-10 0.1277 (r^2 lag-1 0.1237, clustering spread 0.1884; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "Volatility clustering (TTI, as of 2026-12-31): regime `normal_vol` (20d ann. vol 64.76%, 78.0th pct; 63d ann. vol 60.95%, 70.3th pct; EWMA vol 59.73%). Autocorrelation check (TTI): raw lag-1 0.0101 vs. |r| lag-1 0.1984, lag-5 0.1623, lag-10 0.1277 (r^2 lag-1 0.1237, clustering spread 0.1883; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (TTI, as of 2026-12-30): regime `normal_vol` (20d ann. vol 64.28%, 77.7th pct; 63d ann. vol 60.65%, 69.9th pct; EWMA vol 60.28%). Autocorrelation check (TTI): raw lag-1 0.0100 vs. |r| lag-1 0.1984, lag-5 0.1623, lag-10 0.1277 (r^2 lag-1 0.1237, clustering spread 0.1884; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -82,7 +82,7 @@
       "pair_symbol": "NC",
       "normalized_distance": 0.1136,
       "overlap_obs": 252,
-      "adf_t_stat": -2.784,
+      "adf_t_stat": -2.783,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "TTI",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 9254,
+      "as_of": "2026-12-30",
+      "bars_count": 9253,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -6.95,
-      "momentum_20d_pct": -18.3,
-      "momentum_126d_pct": -41.67,
-      "recent_5d_pct": -7.89,
-      "ann_vol_pct": 64.76,
-      "vol_percentile": 78.0,
+      "momentum_pct": -4.6,
+      "momentum_20d_pct": -16.04,
+      "momentum_126d_pct": -45.37,
+      "recent_5d_pct": -0.71,
+      "ann_vol_pct": 64.28,
+      "vol_percentile": 77.7,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (TTI, as of 2026-12-31): `negative_or_choppy` (63d -6.95%, 20d -18.30%, 126d -41.67%; 20d vol 64.76%, 78th pct).",
-        "Rebound vs. trend context (TTI): last 5 sessions -7.89% (elevated vol rebound/whipsaw watch, history 9254d/141d target)."
+        "Regime momentum (TTI, as of 2026-12-30): `negative_or_choppy` (63d -4.60%, 20d -16.04%, 126d -45.37%; 20d vol 64.28%, 78th pct).",
+        "Rebound vs. trend context (TTI): last 5 sessions -0.71% (elevated vol rebound/whipsaw watch, history 9253d/141d target)."
       ],
-      "brief_summary": "Regime momentum (TTI, as of 2026-12-31): `negative_or_choppy` (63d -6.95%, 20d -18.30%, 126d -41.67%; 20d vol 64.76%, 78th pct). Rebound vs. trend context (TTI): last 5 sessions -7.89% (elevated vol rebound/whipsaw watch, history 9254d/141d target)."
+      "brief_summary": "Regime momentum (TTI, as of 2026-12-30): `negative_or_choppy` (63d -4.60%, 20d -16.04%, 126d -45.37%; 20d vol 64.28%, 78th pct). Rebound vs. trend context (TTI): last 5 sessions -0.71% (elevated vol rebound/whipsaw watch, history 9253d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,28 +129,28 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": 25.2,
-      "cum_intraday_pct": -53.41,
-      "cum_close_to_close_pct": -41.67,
+      "cum_overnight_pct": 25.48,
+      "cum_intraday_pct": -56.46,
+      "cum_close_to_close_pct": -45.37,
       "overnight_ann_vol_pct": 27.83,
-      "intraday_ann_vol_pct": 46.95,
+      "intraday_ann_vol_pct": 48.56,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "TTI [Energy / Tabula] (126d to 2026-12-31): overnight +25.20% vs. intraday -53.41% (total -41.67%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "TTI [Energy / Tabula] (126d to 2026-12-30): overnight +25.48% vs. intraday -56.46% (total -45.37%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "TTI — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +25.20% / ID -53.41%",
-        "metric_secondary": "Tot -41.67%",
-        "summary": "TTI [Energy / Tabula] (126d to 2026-12-31): overnight +25.20% vs. intraday -53.41% (total -41.67%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +25.48% / ID -56.46%",
+        "metric_secondary": "Tot -45.37%",
+        "summary": "TTI [Energy / Tabula] (126d to 2026-12-30): overnight +25.48% vs. intraday -56.46% (total -45.37%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "TTI",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
@@ -161,15 +161,15 @@
         },
         {
           "horizon_days": 5,
-          "signals": 4782,
-          "mean_fwd_return_pct": 0.448,
+          "signals": 4781,
+          "mean_fwd_return_pct": 0.45,
           "win_rate_pct": 49.1
         },
         {
           "horizon_days": 20,
-          "signals": 4777,
-          "mean_fwd_return_pct": 1.754,
-          "win_rate_pct": 50.7
+          "signals": 4776,
+          "mean_fwd_return_pct": 1.759,
+          "win_rate_pct": 50.8
         },
         {
           "horizon_days": 60,
@@ -186,10 +186,10 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "TTI",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "real_ohlc_bars": 9226,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 9225,
       "excluded_close_only_bars": 28,
-      "observations": 9205,
+      "observations": 9204,
       "position_switches": 918,
       "gross_return_pct": 686.74,
       "scenarios": [
@@ -219,7 +219,7 @@
           "drag_pct_pts": -786.66
         }
       ],
-      "brief_summary": "TTI (real OHLC n=9226, excl=28): gross +686.74%, 918 switches."
+      "brief_summary": "TTI (real OHLC n=9225, excl=28): gross +686.74%, 918 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -446,7 +446,7 @@
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "TTI",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 5.15,
       "avg_lower_barrier_pct": 5.15,
       "max_holding_days": 10,
-      "events_labeled": 9233,
+      "events_labeled": 9232,
       "counts": {
         "upper_hit": 4276,
-        "lower_hit": 3860,
-        "vertical_expiry": 1097
+        "lower_hit": 3857,
+        "vertical_expiry": 1099
       },
       "upper_hit_pct": 46.3,
       "lower_hit_pct": 41.8,
-      "brief_summary": "TTI (vol-scaled avg +5.15%/-5.15%, 10d): upper 46.3%, lower 41.8%, expiry 1097."
+      "brief_summary": "TTI (vol-scaled avg +5.15%/-5.15%, 10d): upper 46.3%, lower 41.8%, expiry 1099."
     }
   }
 }

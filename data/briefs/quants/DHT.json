@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "DHT — Volatility Clustering",
-        "summary": "Volatility clustering (DHT, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 53.36%, 81.0th pct; 63d ann. vol 50.69%, 80.1th pct; EWMA vol 48.93%). Autocorrelation check (DHT): raw lag-1 -0.0512 vs. |r| lag-1 0.2508, lag-5 0.2131, lag-10 0.1714 (r^2 lag-1 0.2181, clustering spread 0.3020; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (DHT, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 53.42%, 81.1th pct; 63d ann. vol 51.37%, 81.0th pct; EWMA vol 50.44%). Autocorrelation check (DHT): raw lag-1 -0.0512 vs. |r| lag-1 0.2507, lag-5 0.2130, lag-10 0.1716 (r^2 lag-1 0.2181, clustering spread 0.3019; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "DHT — Regime Momentum",
-        "summary": "Regime momentum (DHT, as of 2026-12-31): `volatile_trend` (63d +8.13%, 20d +13.02%, 126d +48.28%; 20d vol 53.36%, 81th pct). Rebound vs. trend context (DHT): last 5 sessions +8.04% (elevated vol rebound/whipsaw watch, history 5337d/141d target)."
+        "summary": "Regime momentum (DHT, as of 2026-12-30): `volatile_trend` (63d +12.41%, 20d +14.13%, 126d +53.48%; 20d vol 53.42%, 81th pct). Rebound vs. trend context (DHT): last 5 sessions +8.05% (elevated vol rebound/whipsaw watch, history 5336d/141d target)."
       },
       {
         "title": "DHT — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +17.71% / ID +25.97%",
-        "metric_secondary": "Tot +48.28%",
-        "summary": "DHT [Energy / Tabula] (126d to 2026-12-31): overnight +17.71% vs. intraday +25.97% (total +48.28%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +19.37% / ID +28.57%",
+        "metric_secondary": "Tot +53.48%",
+        "summary": "DHT [Energy / Tabula] (126d to 2026-12-30): overnight +19.37% vs. intraday +28.57% (total +53.48%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (DHT, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 53.36%, 81.0th pct; 63d ann. vol 50.69%, 80.1th pct; EWMA vol 48.93%). Autocorrelation check (DHT): raw lag-1 -0.0512 vs. |r| lag-1 0.2508, lag-5 0.2131, lag-10 0.1714 (r^2 lag-1 0.2181, clustering spread 0.3020; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (DHT, as of 2026-12-31): `volatile_trend` (63d +8.13%, 20d +13.02%, 126d +48.28%; 20d vol 53.36%, 81th pct). Rebound vs. trend context (DHT): last 5 sessions +8.04% (elevated vol rebound/whipsaw watch, history 5337d/141d target).",
-      "DHT [Energy / Tabula] (126d to 2026-12-31): overnight +17.71% vs. intraday +25.97% (total +48.28%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (DHT, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 53.42%, 81.1th pct; 63d ann. vol 51.37%, 81.0th pct; EWMA vol 50.44%). Autocorrelation check (DHT): raw lag-1 -0.0512 vs. |r| lag-1 0.2507, lag-5 0.2130, lag-10 0.1716 (r^2 lag-1 0.2181, clustering spread 0.3019; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (DHT, as of 2026-12-30): `volatile_trend` (63d +12.41%, 20d +14.13%, 126d +53.48%; 20d vol 53.42%, 81th pct). Rebound vs. trend context (DHT): last 5 sessions +8.05% (elevated vol rebound/whipsaw watch, history 5336d/141d target).",
+      "DHT [Energy / Tabula] (126d to 2026-12-30): overnight +19.37% vs. intraday +28.57% (total +53.48%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "DHT",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 5337,
+      "as_of": "2026-12-30",
+      "bars_count": 5336,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "high_vol_cluster",
       "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 53.36,
-      "med_annualized_vol_pct": 50.69,
-      "ewma_annualized_vol_pct": 48.93,
-      "vol_percentile": 81.04,
-      "med_vol_percentile": 80.07,
+      "annualized_vol_pct": 53.42,
+      "med_annualized_vol_pct": 51.37,
+      "ewma_annualized_vol_pct": 50.44,
+      "vol_percentile": 81.13,
+      "med_vol_percentile": 80.96,
       "autocorr_raw_lag1": -0.0512,
-      "autocorr_abs_lag1": 0.2508,
-      "autocorr_abs_lag5": 0.2131,
-      "autocorr_abs_lag10": 0.1714,
+      "autocorr_abs_lag1": 0.2507,
+      "autocorr_abs_lag5": 0.213,
+      "autocorr_abs_lag10": 0.1716,
       "autocorr_sq_lag1": 0.2181,
       "autocorr_sq_lag5": 0.1936,
-      "abs_minus_raw_lag1": 0.302,
+      "abs_minus_raw_lag1": 0.3019,
       "brief_bullets": [
-        "Volatility clustering (DHT, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 53.36%, 81.0th pct; 63d ann. vol 50.69%, 80.1th pct; EWMA vol 48.93%).",
-        "Autocorrelation check (DHT): raw lag-1 -0.0512 vs. |r| lag-1 0.2508, lag-5 0.2131, lag-10 0.1714 (r^2 lag-1 0.2181, clustering spread 0.3020; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (DHT, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 53.42%, 81.1th pct; 63d ann. vol 51.37%, 81.0th pct; EWMA vol 50.44%).",
+        "Autocorrelation check (DHT): raw lag-1 -0.0512 vs. |r| lag-1 0.2507, lag-5 0.2130, lag-10 0.1716 (r^2 lag-1 0.2181, clustering spread 0.3019; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "Volatility clustering (DHT, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 53.36%, 81.0th pct; 63d ann. vol 50.69%, 80.1th pct; EWMA vol 48.93%). Autocorrelation check (DHT): raw lag-1 -0.0512 vs. |r| lag-1 0.2508, lag-5 0.2131, lag-10 0.1714 (r^2 lag-1 0.2181, clustering spread 0.3020; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (DHT, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 53.42%, 81.1th pct; 63d ann. vol 51.37%, 81.0th pct; EWMA vol 50.44%). Autocorrelation check (DHT): raw lag-1 -0.0512 vs. |r| lag-1 0.2507, lag-5 0.2130, lag-10 0.1716 (r^2 lag-1 0.2181, clustering spread 0.3019; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "DHT",
       "subsector": "energy",
       "pair_symbol": "APA",
-      "normalized_distance": 0.1433,
+      "normalized_distance": 0.1419,
       "overlap_obs": 252,
-      "adf_t_stat": -2.756,
+      "adf_t_stat": -2.856,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "DHT / APA (energy): failed Engle-Granger cointegration (t=-2.76); half-life omitted."
+      "brief_summary": "DHT / APA (energy): failed Engle-Granger cointegration (t=-2.86); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "DHT",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 5337,
+      "as_of": "2026-12-30",
+      "bars_count": 5336,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": 8.13,
-      "momentum_20d_pct": 13.02,
-      "momentum_126d_pct": 48.28,
-      "recent_5d_pct": 8.04,
-      "ann_vol_pct": 53.36,
-      "vol_percentile": 81.0,
+      "momentum_pct": 12.41,
+      "momentum_20d_pct": 14.13,
+      "momentum_126d_pct": 53.48,
+      "recent_5d_pct": 8.05,
+      "ann_vol_pct": 53.42,
+      "vol_percentile": 81.1,
       "regime": "volatile_trend",
       "brief_bullets": [
-        "Regime momentum (DHT, as of 2026-12-31): `volatile_trend` (63d +8.13%, 20d +13.02%, 126d +48.28%; 20d vol 53.36%, 81th pct).",
-        "Rebound vs. trend context (DHT): last 5 sessions +8.04% (elevated vol rebound/whipsaw watch, history 5337d/141d target)."
+        "Regime momentum (DHT, as of 2026-12-30): `volatile_trend` (63d +12.41%, 20d +14.13%, 126d +53.48%; 20d vol 53.42%, 81th pct).",
+        "Rebound vs. trend context (DHT): last 5 sessions +8.05% (elevated vol rebound/whipsaw watch, history 5336d/141d target)."
       ],
-      "brief_summary": "Regime momentum (DHT, as of 2026-12-31): `volatile_trend` (63d +8.13%, 20d +13.02%, 126d +48.28%; 20d vol 53.36%, 81th pct). Rebound vs. trend context (DHT): last 5 sessions +8.04% (elevated vol rebound/whipsaw watch, history 5337d/141d target)."
+      "brief_summary": "Regime momentum (DHT, as of 2026-12-30): `volatile_trend` (63d +12.41%, 20d +14.13%, 126d +53.48%; 20d vol 53.42%, 81th pct). Rebound vs. trend context (DHT): last 5 sessions +8.05% (elevated vol rebound/whipsaw watch, history 5336d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,40 +129,40 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": 17.71,
-      "cum_intraday_pct": 25.97,
-      "cum_close_to_close_pct": 48.28,
-      "overnight_ann_vol_pct": 27.66,
-      "intraday_ann_vol_pct": 38.89,
+      "cum_overnight_pct": 19.37,
+      "cum_intraday_pct": 28.57,
+      "cum_close_to_close_pct": 53.48,
+      "overnight_ann_vol_pct": 27.92,
+      "intraday_ann_vol_pct": 38.82,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "DHT [Energy / Tabula] (126d to 2026-12-31): overnight +17.71% vs. intraday +25.97% (total +48.28%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "DHT [Energy / Tabula] (126d to 2026-12-30): overnight +19.37% vs. intraday +28.57% (total +53.48%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "DHT — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +17.71% / ID +25.97%",
-        "metric_secondary": "Tot +48.28%",
-        "summary": "DHT [Energy / Tabula] (126d to 2026-12-31): overnight +17.71% vs. intraday +25.97% (total +48.28%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +19.37% / ID +28.57%",
+        "metric_secondary": "Tot +53.48%",
+        "summary": "DHT [Energy / Tabula] (126d to 2026-12-30): overnight +19.37% vs. intraday +28.57% (total +53.48%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "DHT",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 2641,
+          "signals": 2640,
           "mean_fwd_return_pct": 0.041,
           "win_rate_pct": 48.8
         },
         {
           "horizon_days": 5,
-          "signals": 2637,
-          "mean_fwd_return_pct": 0.076,
+          "signals": 2636,
+          "mean_fwd_return_pct": 0.073,
           "win_rate_pct": 49.4
         },
         {
@@ -173,53 +173,53 @@
         },
         {
           "horizon_days": 60,
-          "signals": 2607,
-          "mean_fwd_return_pct": -0.052,
+          "signals": 2606,
+          "mean_fwd_return_pct": -0.055,
           "win_rate_pct": 47.6
         }
       ],
       "peak_horizon_days": 5,
-      "brief_summary": "DHT: peak forward edge at 5d (+0.08%, win rate 49.4%)."
+      "brief_summary": "DHT: peak forward edge at 5d (+0.07%, win rate 49.4%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "DHT",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "real_ohlc_bars": 5337,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 5336,
       "excluded_close_only_bars": 0,
-      "observations": 5316,
+      "observations": 5315,
       "position_switches": 529,
-      "gross_return_pct": 9.65,
+      "gross_return_pct": 9.19,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": 9.65,
+          "net_return_pct": 9.19,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": -35.38,
-          "drag_pct_pts": -45.03
+          "net_return_pct": -35.65,
+          "drag_pct_pts": -44.84
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": -70.79,
-          "drag_pct_pts": -80.44
+          "net_return_pct": -70.91,
+          "drag_pct_pts": -80.11
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -92.25,
-          "drag_pct_pts": -101.89
+          "net_return_pct": -92.28,
+          "drag_pct_pts": -101.47
         },
         {
           "cost_bps": 100.0,
           "net_return_pct": -99.46,
-          "drag_pct_pts": -109.1
+          "drag_pct_pts": -108.65
         }
       ],
-      "brief_summary": "DHT (real OHLC n=5337, excl=0): gross +9.65%, 529 switches."
+      "brief_summary": "DHT (real OHLC n=5336, excl=0): gross +9.19%, 529 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -446,7 +446,7 @@
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "DHT",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 3.99,
       "avg_lower_barrier_pct": 3.99,
       "max_holding_days": 10,
-      "events_labeled": 5316,
+      "events_labeled": 5315,
       "counts": {
         "upper_hit": 2380,
         "lower_hit": 2299,
-        "vertical_expiry": 637
+        "vertical_expiry": 636
       },
       "upper_hit_pct": 44.8,
-      "lower_hit_pct": 43.2,
-      "brief_summary": "DHT (vol-scaled avg +3.99%/-3.99%, 10d): upper 44.8%, lower 43.2%, expiry 637."
+      "lower_hit_pct": 43.3,
+      "brief_summary": "DHT (vol-scaled avg +3.99%/-3.99%, 10d): upper 44.8%, lower 43.3%, expiry 636."
     }
   }
 }

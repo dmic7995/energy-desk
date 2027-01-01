@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "PARR — Volatility Clustering",
-        "summary": "Volatility clustering (PARR, as of 2026-12-31): regime `normal_vol` (20d ann. vol 38.10%, 46.2th pct; 63d ann. vol 54.01%, 71.2th pct; EWMA vol 42.47%). Autocorrelation check (PARR): raw lag-1 0.1897 vs. |r| lag-1 0.3699, lag-5 0.3529, lag-10 0.1327 (r^2 lag-1 0.4374, clustering spread 0.1802; vol term structure: normal_or_flat)."
+        "summary": "Volatility clustering (PARR, as of 2026-12-30): regime `normal_vol` (20d ann. vol 37.80%, 45.8th pct; 63d ann. vol 55.15%, 74.1th pct; EWMA vol 43.36%). Autocorrelation check (PARR): raw lag-1 0.1898 vs. |r| lag-1 0.3699, lag-5 0.3529, lag-10 0.1327 (r^2 lag-1 0.4374, clustering spread 0.1801; vol term structure: normal_or_flat)."
       },
       {
         "title": "PARR — Regime Momentum",
-        "summary": "Regime momentum (PARR, as of 2026-12-31): `negative_or_choppy` (63d -22.61%, 20d +3.78%, 126d +14.07%; 20d vol 38.10%, 46th pct). Rebound vs. trend context (PARR): last 5 sessions +3.73% (sub-75th pct vol window, history 3601d/141d target)."
+        "summary": "Regime momentum (PARR, as of 2026-12-30): `negative_or_choppy` (63d -19.52%, 20d +2.85%, 126d +11.72%; 20d vol 37.80%, 46th pct). Rebound vs. trend context (PARR): last 5 sessions +1.34% (sub-75th pct vol window, history 3600d/141d target)."
       },
       {
         "title": "PARR — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +17.21% / ID -2.68%",
-        "metric_secondary": "Tot +14.07%",
-        "summary": "PARR [Energy / Tabula] (126d to 2026-12-31): overnight +17.21% vs. intraday -2.68% (total +14.07%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +14.26% / ID -2.22%",
+        "metric_secondary": "Tot +11.72%",
+        "summary": "PARR [Energy / Tabula] (126d to 2026-12-30): overnight +14.26% vs. intraday -2.22% (total +11.72%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (PARR, as of 2026-12-31): regime `normal_vol` (20d ann. vol 38.10%, 46.2th pct; 63d ann. vol 54.01%, 71.2th pct; EWMA vol 42.47%). Autocorrelation check (PARR): raw lag-1 0.1897 vs. |r| lag-1 0.3699, lag-5 0.3529, lag-10 0.1327 (r^2 lag-1 0.4374, clustering spread 0.1802; vol term structure: normal_or_flat).",
-      "Regime momentum (PARR, as of 2026-12-31): `negative_or_choppy` (63d -22.61%, 20d +3.78%, 126d +14.07%; 20d vol 38.10%, 46th pct). Rebound vs. trend context (PARR): last 5 sessions +3.73% (sub-75th pct vol window, history 3601d/141d target).",
-      "PARR [Energy / Tabula] (126d to 2026-12-31): overnight +17.21% vs. intraday -2.68% (total +14.07%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (PARR, as of 2026-12-30): regime `normal_vol` (20d ann. vol 37.80%, 45.8th pct; 63d ann. vol 55.15%, 74.1th pct; EWMA vol 43.36%). Autocorrelation check (PARR): raw lag-1 0.1898 vs. |r| lag-1 0.3699, lag-5 0.3529, lag-10 0.1327 (r^2 lag-1 0.4374, clustering spread 0.1801; vol term structure: normal_or_flat).",
+      "Regime momentum (PARR, as of 2026-12-30): `negative_or_choppy` (63d -19.52%, 20d +2.85%, 126d +11.72%; 20d vol 37.80%, 46th pct). Rebound vs. trend context (PARR): last 5 sessions +1.34% (sub-75th pct vol window, history 3600d/141d target).",
+      "PARR [Energy / Tabula] (126d to 2026-12-30): overnight +14.26% vs. intraday -2.22% (total +11.72%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "PARR",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 3601,
+      "as_of": "2026-12-30",
+      "bars_count": 3600,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "normal_or_flat",
-      "annualized_vol_pct": 38.1,
-      "med_annualized_vol_pct": 54.01,
-      "ewma_annualized_vol_pct": 42.47,
-      "vol_percentile": 46.22,
-      "med_vol_percentile": 71.25,
-      "autocorr_raw_lag1": 0.1897,
+      "annualized_vol_pct": 37.8,
+      "med_annualized_vol_pct": 55.15,
+      "ewma_annualized_vol_pct": 43.36,
+      "vol_percentile": 45.78,
+      "med_vol_percentile": 74.13,
+      "autocorr_raw_lag1": 0.1898,
       "autocorr_abs_lag1": 0.3699,
       "autocorr_abs_lag5": 0.3529,
       "autocorr_abs_lag10": 0.1327,
       "autocorr_sq_lag1": 0.4374,
       "autocorr_sq_lag5": 0.4218,
-      "abs_minus_raw_lag1": 0.1802,
+      "abs_minus_raw_lag1": 0.1801,
       "brief_bullets": [
-        "Volatility clustering (PARR, as of 2026-12-31): regime `normal_vol` (20d ann. vol 38.10%, 46.2th pct; 63d ann. vol 54.01%, 71.2th pct; EWMA vol 42.47%).",
-        "Autocorrelation check (PARR): raw lag-1 0.1897 vs. |r| lag-1 0.3699, lag-5 0.3529, lag-10 0.1327 (r^2 lag-1 0.4374, clustering spread 0.1802; vol term structure: normal_or_flat)."
+        "Volatility clustering (PARR, as of 2026-12-30): regime `normal_vol` (20d ann. vol 37.80%, 45.8th pct; 63d ann. vol 55.15%, 74.1th pct; EWMA vol 43.36%).",
+        "Autocorrelation check (PARR): raw lag-1 0.1898 vs. |r| lag-1 0.3699, lag-5 0.3529, lag-10 0.1327 (r^2 lag-1 0.4374, clustering spread 0.1801; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (PARR, as of 2026-12-31): regime `normal_vol` (20d ann. vol 38.10%, 46.2th pct; 63d ann. vol 54.01%, 71.2th pct; EWMA vol 42.47%). Autocorrelation check (PARR): raw lag-1 0.1897 vs. |r| lag-1 0.3699, lag-5 0.3529, lag-10 0.1327 (r^2 lag-1 0.4374, clustering spread 0.1802; vol term structure: normal_or_flat)."
+      "brief_summary": "Volatility clustering (PARR, as of 2026-12-30): regime `normal_vol` (20d ann. vol 37.80%, 45.8th pct; 63d ann. vol 55.15%, 74.1th pct; EWMA vol 43.36%). Autocorrelation check (PARR): raw lag-1 0.1898 vs. |r| lag-1 0.3699, lag-5 0.3529, lag-10 0.1327 (r^2 lag-1 0.4374, clustering spread 0.1801; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "PARR",
       "subsector": "energy",
       "pair_symbol": "VLO",
-      "normalized_distance": 0.2273,
+      "normalized_distance": 0.223,
       "overlap_obs": 252,
-      "adf_t_stat": -1.558,
+      "adf_t_stat": -1.508,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "PARR / VLO (energy): failed Engle-Granger cointegration (t=-1.56); half-life omitted."
+      "brief_summary": "PARR / VLO (energy): failed Engle-Granger cointegration (t=-1.51); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "PARR",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 3601,
+      "as_of": "2026-12-30",
+      "bars_count": 3600,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -22.61,
-      "momentum_20d_pct": 3.78,
-      "momentum_126d_pct": 14.07,
-      "recent_5d_pct": 3.73,
-      "ann_vol_pct": 38.1,
-      "vol_percentile": 46.2,
+      "momentum_pct": -19.52,
+      "momentum_20d_pct": 2.85,
+      "momentum_126d_pct": 11.72,
+      "recent_5d_pct": 1.34,
+      "ann_vol_pct": 37.8,
+      "vol_percentile": 45.8,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (PARR, as of 2026-12-31): `negative_or_choppy` (63d -22.61%, 20d +3.78%, 126d +14.07%; 20d vol 38.10%, 46th pct).",
-        "Rebound vs. trend context (PARR): last 5 sessions +3.73% (sub-75th pct vol window, history 3601d/141d target)."
+        "Regime momentum (PARR, as of 2026-12-30): `negative_or_choppy` (63d -19.52%, 20d +2.85%, 126d +11.72%; 20d vol 37.80%, 46th pct).",
+        "Rebound vs. trend context (PARR): last 5 sessions +1.34% (sub-75th pct vol window, history 3600d/141d target)."
       ],
-      "brief_summary": "Regime momentum (PARR, as of 2026-12-31): `negative_or_choppy` (63d -22.61%, 20d +3.78%, 126d +14.07%; 20d vol 38.10%, 46th pct). Rebound vs. trend context (PARR): last 5 sessions +3.73% (sub-75th pct vol window, history 3601d/141d target)."
+      "brief_summary": "Regime momentum (PARR, as of 2026-12-30): `negative_or_choppy` (63d -19.52%, 20d +2.85%, 126d +11.72%; 20d vol 37.80%, 46th pct). Rebound vs. trend context (PARR): last 5 sessions +1.34% (sub-75th pct vol window, history 3600d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,41 +129,41 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": 17.21,
-      "cum_intraday_pct": -2.68,
-      "cum_close_to_close_pct": 14.07,
-      "overnight_ann_vol_pct": 26.02,
-      "intraday_ann_vol_pct": 53.78,
+      "cum_overnight_pct": 14.26,
+      "cum_intraday_pct": -2.22,
+      "cum_close_to_close_pct": 11.72,
+      "overnight_ann_vol_pct": 26.08,
+      "intraday_ann_vol_pct": 53.79,
       "dominant_session": "overnight_close_to_open",
-      "brief_summary": "PARR [Energy / Tabula] (126d to 2026-12-31): overnight +17.21% vs. intraday -2.68% (total +14.07%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "PARR [Energy / Tabula] (126d to 2026-12-30): overnight +14.26% vs. intraday -2.22% (total +11.72%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "PARR — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +17.21% / ID -2.68%",
-        "metric_secondary": "Tot +14.07%",
-        "summary": "PARR [Energy / Tabula] (126d to 2026-12-31): overnight +17.21% vs. intraday -2.68% (total +14.07%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +14.26% / ID -2.22%",
+        "metric_secondary": "Tot +11.72%",
+        "summary": "PARR [Energy / Tabula] (126d to 2026-12-30): overnight +14.26% vs. intraday -2.22% (total +11.72%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "PARR",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 1875,
-          "mean_fwd_return_pct": 0.138,
+          "signals": 1874,
+          "mean_fwd_return_pct": 0.137,
           "win_rate_pct": 48.6
         },
         {
           "horizon_days": 5,
-          "signals": 1871,
-          "mean_fwd_return_pct": 0.68,
-          "win_rate_pct": 51.4
+          "signals": 1870,
+          "mean_fwd_return_pct": 0.679,
+          "win_rate_pct": 51.3
         },
         {
           "horizon_days": 20,
@@ -173,53 +173,53 @@
         },
         {
           "horizon_days": 60,
-          "signals": 1857,
-          "mean_fwd_return_pct": 6.259,
-          "win_rate_pct": 61.1
+          "signals": 1856,
+          "mean_fwd_return_pct": 6.275,
+          "win_rate_pct": 61.2
         }
       ],
       "peak_horizon_days": 60,
-      "brief_summary": "PARR: peak forward edge at 60d (+6.26%, win rate 61.1%)."
+      "brief_summary": "PARR: peak forward edge at 60d (+6.28%, win rate 61.2%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "PARR",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "real_ohlc_bars": 3495,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 3494,
       "excluded_close_only_bars": 106,
-      "observations": 3474,
+      "observations": 3473,
       "position_switches": 345,
-      "gross_return_pct": 416.2,
+      "gross_return_pct": 408.22,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": 416.2,
+          "net_return_pct": 408.22,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": 265.42,
-          "drag_pct_pts": -150.78
+          "net_return_pct": 259.77,
+          "drag_pct_pts": -148.45
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": 117.5,
-          "drag_pct_pts": -298.69
+          "net_return_pct": 114.14,
+          "drag_pct_pts": -294.08
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -8.55,
-          "drag_pct_pts": -424.75
+          "net_return_pct": -9.97,
+          "drag_pct_pts": -418.19
         },
         {
           "cost_bps": 100.0,
-          "net_return_pct": -83.94,
-          "drag_pct_pts": -500.14
+          "net_return_pct": -84.19,
+          "drag_pct_pts": -492.41
         }
       ],
-      "brief_summary": "PARR (real OHLC n=3495, excl=106): gross +416.20%, 345 switches."
+      "brief_summary": "PARR (real OHLC n=3494, excl=106): gross +408.22%, 345 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -446,7 +446,7 @@
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "PARR",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 4.23,
       "avg_lower_barrier_pct": 4.23,
       "max_holding_days": 10,
-      "events_labeled": 3579,
+      "events_labeled": 3578,
       "counts": {
         "upper_hit": 1574,
         "lower_hit": 1443,
-        "vertical_expiry": 562
+        "vertical_expiry": 561
       },
       "upper_hit_pct": 44.0,
       "lower_hit_pct": 40.3,
-      "brief_summary": "PARR (vol-scaled avg +4.23%/-4.23%, 10d): upper 44.0%, lower 40.3%, expiry 562."
+      "brief_summary": "PARR (vol-scaled avg +4.23%/-4.23%, 10d): upper 44.0%, lower 40.3%, expiry 561."
     }
   }
 }

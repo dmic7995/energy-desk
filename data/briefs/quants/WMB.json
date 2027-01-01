@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "WMB — Volatility Clustering",
-        "summary": "Volatility clustering (WMB, as of 2026-12-31): regime `normal_vol` (20d ann. vol 28.02%, 52.8th pct; 63d ann. vol 35.60%, 70.2th pct; EWMA vol 29.36%). Autocorrelation check (WMB): raw lag-1 0.0918 vs. |r| lag-1 0.3890, lag-5 0.3647, lag-10 0.2379 (r^2 lag-1 0.2723, clustering spread 0.2972; vol term structure: normal_or_flat)."
+        "summary": "Volatility clustering (WMB, as of 2026-12-30): regime `normal_vol` (20d ann. vol 28.49%, 54.3th pct; 63d ann. vol 35.54%, 70.0th pct; EWMA vol 29.34%). Autocorrelation check (WMB): raw lag-1 0.0918 vs. |r| lag-1 0.3890, lag-5 0.3647, lag-10 0.2379 (r^2 lag-1 0.2723, clustering spread 0.2972; vol term structure: normal_or_flat)."
       },
       {
         "title": "WMB — Regime Momentum",
-        "summary": "Regime momentum (WMB, as of 2026-12-31): `constructive_trend` (63d +4.98%, 20d +0.53%, 126d -0.64%; 20d vol 28.02%, 53th pct). Rebound vs. trend context (WMB): last 5 sessions -1.57% (sub-75th pct vol window, history 11341d/141d target)."
+        "summary": "Regime momentum (WMB, as of 2026-12-30): `constructive_trend` (63d +8.93%, 20d +5.11%, 126d +1.75%; 20d vol 28.49%, 54th pct). Rebound vs. trend context (WMB): last 5 sessions +0.64% (sub-75th pct vol window, history 11340d/141d target)."
       },
       {
         "title": "WMB — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +20.35% / ID -17.44%",
-        "metric_secondary": "Tot -0.64%",
-        "summary": "WMB [Energy / Tabula] (126d to 2026-12-31): overnight +20.35% vs. intraday -17.44% (total -0.64%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +21.15% / ID -16.02%",
+        "metric_secondary": "Tot +1.75%",
+        "summary": "WMB [Energy / Tabula] (126d to 2026-12-30): overnight +21.15% vs. intraday -16.02% (total +1.75%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (WMB, as of 2026-12-31): regime `normal_vol` (20d ann. vol 28.02%, 52.8th pct; 63d ann. vol 35.60%, 70.2th pct; EWMA vol 29.36%). Autocorrelation check (WMB): raw lag-1 0.0918 vs. |r| lag-1 0.3890, lag-5 0.3647, lag-10 0.2379 (r^2 lag-1 0.2723, clustering spread 0.2972; vol term structure: normal_or_flat).",
-      "Regime momentum (WMB, as of 2026-12-31): `constructive_trend` (63d +4.98%, 20d +0.53%, 126d -0.64%; 20d vol 28.02%, 53th pct). Rebound vs. trend context (WMB): last 5 sessions -1.57% (sub-75th pct vol window, history 11341d/141d target).",
-      "WMB [Energy / Tabula] (126d to 2026-12-31): overnight +20.35% vs. intraday -17.44% (total -0.64%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (WMB, as of 2026-12-30): regime `normal_vol` (20d ann. vol 28.49%, 54.3th pct; 63d ann. vol 35.54%, 70.0th pct; EWMA vol 29.34%). Autocorrelation check (WMB): raw lag-1 0.0918 vs. |r| lag-1 0.3890, lag-5 0.3647, lag-10 0.2379 (r^2 lag-1 0.2723, clustering spread 0.2972; vol term structure: normal_or_flat).",
+      "Regime momentum (WMB, as of 2026-12-30): `constructive_trend` (63d +8.93%, 20d +5.11%, 126d +1.75%; 20d vol 28.49%, 54th pct). Rebound vs. trend context (WMB): last 5 sessions +0.64% (sub-75th pct vol window, history 11340d/141d target).",
+      "WMB [Energy / Tabula] (126d to 2026-12-30): overnight +21.15% vs. intraday -16.02% (total +1.75%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,18 +38,18 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "WMB",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 11341,
+      "as_of": "2026-12-30",
+      "bars_count": 11340,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "normal_or_flat",
-      "annualized_vol_pct": 28.02,
-      "med_annualized_vol_pct": 35.6,
-      "ewma_annualized_vol_pct": 29.36,
-      "vol_percentile": 52.76,
-      "med_vol_percentile": 70.15,
+      "annualized_vol_pct": 28.49,
+      "med_annualized_vol_pct": 35.54,
+      "ewma_annualized_vol_pct": 29.34,
+      "vol_percentile": 54.3,
+      "med_vol_percentile": 69.99,
       "autocorr_raw_lag1": 0.0918,
       "autocorr_abs_lag1": 0.389,
       "autocorr_abs_lag5": 0.3647,
@@ -58,10 +58,10 @@
       "autocorr_sq_lag5": 0.4333,
       "abs_minus_raw_lag1": 0.2972,
       "brief_bullets": [
-        "Volatility clustering (WMB, as of 2026-12-31): regime `normal_vol` (20d ann. vol 28.02%, 52.8th pct; 63d ann. vol 35.60%, 70.2th pct; EWMA vol 29.36%).",
+        "Volatility clustering (WMB, as of 2026-12-30): regime `normal_vol` (20d ann. vol 28.49%, 54.3th pct; 63d ann. vol 35.54%, 70.0th pct; EWMA vol 29.34%).",
         "Autocorrelation check (WMB): raw lag-1 0.0918 vs. |r| lag-1 0.3890, lag-5 0.3647, lag-10 0.2379 (r^2 lag-1 0.2723, clustering spread 0.2972; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (WMB, as of 2026-12-31): regime `normal_vol` (20d ann. vol 28.02%, 52.8th pct; 63d ann. vol 35.60%, 70.2th pct; EWMA vol 29.36%). Autocorrelation check (WMB): raw lag-1 0.0918 vs. |r| lag-1 0.3890, lag-5 0.3647, lag-10 0.2379 (r^2 lag-1 0.2723, clustering spread 0.2972; vol term structure: normal_or_flat)."
+      "brief_summary": "Volatility clustering (WMB, as of 2026-12-30): regime `normal_vol` (20d ann. vol 28.49%, 54.3th pct; 63d ann. vol 35.54%, 70.0th pct; EWMA vol 29.34%). Autocorrelation check (WMB): raw lag-1 0.0918 vs. |r| lag-1 0.3890, lag-5 0.3647, lag-10 0.2379 (r^2 lag-1 0.2723, clustering spread 0.2972; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,15 +80,15 @@
       "symbol": "WMB",
       "subsector": "energy",
       "pair_symbol": "WHK",
-      "as_of": "2026-12-31",
-      "normalized_distance": 0.0323,
-      "overlap_obs": 143,
-      "adf_t_stat": -4.026,
+      "as_of": "2026-12-30",
+      "normalized_distance": 0.0324,
+      "overlap_obs": 142,
+      "adf_t_stat": -3.908,
       "cointegrated": true,
-      "half_life_days": 2.97,
-      "spread_z_score": 0.69,
+      "half_life_days": 3.04,
+      "spread_z_score": 1.42,
       "status": "ok",
-      "brief_summary": "WMB / WHK (energy): cointegrated (t=-4.03), half-life 2.97d, z=+0.69."
+      "brief_summary": "WMB / WHK (energy): cointegrated (t=-3.91), half-life 3.04d, z=+1.42."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -106,22 +106,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "WMB",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 11341,
+      "as_of": "2026-12-30",
+      "bars_count": 11340,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": 4.98,
-      "momentum_20d_pct": 0.53,
-      "momentum_126d_pct": -0.64,
-      "recent_5d_pct": -1.57,
-      "ann_vol_pct": 28.02,
-      "vol_percentile": 52.8,
+      "momentum_pct": 8.93,
+      "momentum_20d_pct": 5.11,
+      "momentum_126d_pct": 1.75,
+      "recent_5d_pct": 0.64,
+      "ann_vol_pct": 28.49,
+      "vol_percentile": 54.3,
       "regime": "constructive_trend",
       "brief_bullets": [
-        "Regime momentum (WMB, as of 2026-12-31): `constructive_trend` (63d +4.98%, 20d +0.53%, 126d -0.64%; 20d vol 28.02%, 53th pct).",
-        "Rebound vs. trend context (WMB): last 5 sessions -1.57% (sub-75th pct vol window, history 11341d/141d target)."
+        "Regime momentum (WMB, as of 2026-12-30): `constructive_trend` (63d +8.93%, 20d +5.11%, 126d +1.75%; 20d vol 28.49%, 54th pct).",
+        "Rebound vs. trend context (WMB): last 5 sessions +0.64% (sub-75th pct vol window, history 11340d/141d target)."
       ],
-      "brief_summary": "Regime momentum (WMB, as of 2026-12-31): `constructive_trend` (63d +4.98%, 20d +0.53%, 126d -0.64%; 20d vol 28.02%, 53th pct). Rebound vs. trend context (WMB): last 5 sessions -1.57% (sub-75th pct vol window, history 11341d/141d target)."
+      "brief_summary": "Regime momentum (WMB, as of 2026-12-30): `constructive_trend` (63d +8.93%, 20d +5.11%, 126d +1.75%; 20d vol 28.49%, 54th pct). Rebound vs. trend context (WMB): last 5 sessions +0.64% (sub-75th pct vol window, history 11340d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -131,41 +131,41 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": 20.35,
-      "cum_intraday_pct": -17.44,
-      "cum_close_to_close_pct": -0.64,
-      "overnight_ann_vol_pct": 13.58,
-      "intraday_ann_vol_pct": 29.27,
+      "cum_overnight_pct": 21.15,
+      "cum_intraday_pct": -16.02,
+      "cum_close_to_close_pct": 1.75,
+      "overnight_ann_vol_pct": 13.64,
+      "intraday_ann_vol_pct": 29.12,
       "dominant_session": "overnight_close_to_open",
-      "brief_summary": "WMB [Energy / Tabula] (126d to 2026-12-31): overnight +20.35% vs. intraday -17.44% (total -0.64%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "WMB [Energy / Tabula] (126d to 2026-12-30): overnight +21.15% vs. intraday -16.02% (total +1.75%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "WMB — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +20.35% / ID -17.44%",
-        "metric_secondary": "Tot -0.64%",
-        "summary": "WMB [Energy / Tabula] (126d to 2026-12-31): overnight +20.35% vs. intraday -17.44% (total -0.64%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +21.15% / ID -16.02%",
+        "metric_secondary": "Tot +1.75%",
+        "summary": "WMB [Energy / Tabula] (126d to 2026-12-30): overnight +21.15% vs. intraday -16.02% (total +1.75%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "WMB",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 6406,
+          "signals": 6405,
           "mean_fwd_return_pct": 0.071,
-          "win_rate_pct": 48.0
+          "win_rate_pct": 48.1
         },
         {
           "horizon_days": 5,
-          "signals": 6402,
+          "signals": 6401,
           "mean_fwd_return_pct": 0.266,
-          "win_rate_pct": 51.8
+          "win_rate_pct": 51.9
         },
         {
           "horizon_days": 20,
@@ -188,40 +188,40 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "WMB",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "real_ohlc_bars": 11337,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 11336,
       "excluded_close_only_bars": 4,
-      "observations": 11316,
+      "observations": 11315,
       "position_switches": 1097,
-      "gross_return_pct": 2116.87,
+      "gross_return_pct": 2158.67,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": 2116.87,
+          "net_return_pct": 2158.67,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": 640.04,
-          "drag_pct_pts": -1476.84
+          "net_return_pct": 653.99,
+          "drag_pct_pts": -1504.68
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": 42.44,
-          "drag_pct_pts": -2074.43
+          "net_return_pct": 45.12,
+          "drag_pct_pts": -2113.54
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -90.91,
-          "drag_pct_pts": -2207.78
+          "net_return_pct": -90.74,
+          "drag_pct_pts": -2249.41
         },
         {
           "cost_bps": 100.0,
           "net_return_pct": -99.96,
-          "drag_pct_pts": -2216.84
+          "drag_pct_pts": -2258.63
         }
       ],
-      "brief_summary": "WMB (real OHLC n=11337, excl=4): gross +2116.87%, 1097 switches."
+      "brief_summary": "WMB (real OHLC n=11336, excl=4): gross +2158.67%, 1097 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -448,7 +448,7 @@
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "WMB",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -456,15 +456,15 @@
       "avg_upper_barrier_pct": 3.27,
       "avg_lower_barrier_pct": 3.27,
       "max_holding_days": 10,
-      "events_labeled": 11320,
+      "events_labeled": 11319,
       "counts": {
         "upper_hit": 5365,
         "lower_hit": 4573,
-        "vertical_expiry": 1382
+        "vertical_expiry": 1381
       },
       "upper_hit_pct": 47.4,
       "lower_hit_pct": 40.4,
-      "brief_summary": "WMB (vol-scaled avg +3.27%/-3.27%, 10d): upper 47.4%, lower 40.4%, expiry 1382."
+      "brief_summary": "WMB (vol-scaled avg +3.27%/-3.27%, 10d): upper 47.4%, lower 40.4%, expiry 1381."
     }
   }
 }

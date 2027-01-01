@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "VTOL — Volatility Clustering",
-        "summary": "Volatility clustering (VTOL, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 57.01%, 83.9th pct; 63d ann. vol 44.45%, 55.4th pct; EWMA vol 50.32%). Autocorrelation check (VTOL): raw lag-1 -0.0522 vs. |r| lag-1 0.1940, lag-5 0.1582, lag-10 0.1307 (r^2 lag-1 0.1550, clustering spread 0.2462; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (VTOL, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 56.58%, 83.3th pct; 63d ann. vol 44.22%, 54.8th pct; EWMA vol 50.95%). Autocorrelation check (VTOL): raw lag-1 -0.0523 vs. |r| lag-1 0.1940, lag-5 0.1582, lag-10 0.1307 (r^2 lag-1 0.1550, clustering spread 0.2463; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "VTOL — Regime Momentum",
-        "summary": "Regime momentum (VTOL, as of 2026-12-31): `negative_or_choppy` (63d -3.87%, 20d -6.92%, 126d -6.45%; 20d vol 57.01%, 84th pct). Rebound vs. trend context (VTOL): last 5 sessions -3.03% (elevated vol rebound/whipsaw watch, history 3508d/141d target)."
+        "summary": "Regime momentum (VTOL, as of 2026-12-30): `negative_or_choppy` (63d -2.48%, 20d -3.83%, 126d -2.34%; 20d vol 56.58%, 83th pct). Rebound vs. trend context (VTOL): last 5 sessions -0.18% (elevated vol rebound/whipsaw watch, history 3507d/141d target)."
       },
       {
         "title": "VTOL — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +15.84% / ID -19.24%",
-        "metric_secondary": "Tot -6.45%",
-        "summary": "VTOL [Energy / Tabula] (126d to 2026-12-31): overnight +15.84% vs. intraday -19.24% (total -6.45%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +16.20% / ID -15.95%",
+        "metric_secondary": "Tot -2.34%",
+        "summary": "VTOL [Energy / Tabula] (126d to 2026-12-30): overnight +16.20% vs. intraday -15.95% (total -2.34%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (VTOL, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 57.01%, 83.9th pct; 63d ann. vol 44.45%, 55.4th pct; EWMA vol 50.32%). Autocorrelation check (VTOL): raw lag-1 -0.0522 vs. |r| lag-1 0.1940, lag-5 0.1582, lag-10 0.1307 (r^2 lag-1 0.1550, clustering spread 0.2462; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (VTOL, as of 2026-12-31): `negative_or_choppy` (63d -3.87%, 20d -6.92%, 126d -6.45%; 20d vol 57.01%, 84th pct). Rebound vs. trend context (VTOL): last 5 sessions -3.03% (elevated vol rebound/whipsaw watch, history 3508d/141d target).",
-      "VTOL [Energy / Tabula] (126d to 2026-12-31): overnight +15.84% vs. intraday -19.24% (total -6.45%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (VTOL, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 56.58%, 83.3th pct; 63d ann. vol 44.22%, 54.8th pct; EWMA vol 50.95%). Autocorrelation check (VTOL): raw lag-1 -0.0523 vs. |r| lag-1 0.1940, lag-5 0.1582, lag-10 0.1307 (r^2 lag-1 0.1550, clustering spread 0.2463; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (VTOL, as of 2026-12-30): `negative_or_choppy` (63d -2.48%, 20d -3.83%, 126d -2.34%; 20d vol 56.58%, 83th pct). Rebound vs. trend context (VTOL): last 5 sessions -0.18% (elevated vol rebound/whipsaw watch, history 3507d/141d target).",
+      "VTOL [Energy / Tabula] (126d to 2026-12-30): overnight +16.20% vs. intraday -15.95% (total -2.34%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "VTOL",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 3508,
+      "as_of": "2026-12-30",
+      "bars_count": 3507,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "high_vol_cluster",
       "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 57.01,
-      "med_annualized_vol_pct": 44.45,
-      "ewma_annualized_vol_pct": 50.32,
-      "vol_percentile": 83.92,
-      "med_vol_percentile": 55.41,
-      "autocorr_raw_lag1": -0.0522,
+      "annualized_vol_pct": 56.58,
+      "med_annualized_vol_pct": 44.22,
+      "ewma_annualized_vol_pct": 50.95,
+      "vol_percentile": 83.28,
+      "med_vol_percentile": 54.79,
+      "autocorr_raw_lag1": -0.0523,
       "autocorr_abs_lag1": 0.194,
       "autocorr_abs_lag5": 0.1582,
       "autocorr_abs_lag10": 0.1307,
       "autocorr_sq_lag1": 0.155,
       "autocorr_sq_lag5": 0.1073,
-      "abs_minus_raw_lag1": 0.2462,
+      "abs_minus_raw_lag1": 0.2463,
       "brief_bullets": [
-        "Volatility clustering (VTOL, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 57.01%, 83.9th pct; 63d ann. vol 44.45%, 55.4th pct; EWMA vol 50.32%).",
-        "Autocorrelation check (VTOL): raw lag-1 -0.0522 vs. |r| lag-1 0.1940, lag-5 0.1582, lag-10 0.1307 (r^2 lag-1 0.1550, clustering spread 0.2462; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (VTOL, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 56.58%, 83.3th pct; 63d ann. vol 44.22%, 54.8th pct; EWMA vol 50.95%).",
+        "Autocorrelation check (VTOL): raw lag-1 -0.0523 vs. |r| lag-1 0.1940, lag-5 0.1582, lag-10 0.1307 (r^2 lag-1 0.1550, clustering spread 0.2463; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "Volatility clustering (VTOL, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 57.01%, 83.9th pct; 63d ann. vol 44.45%, 55.4th pct; EWMA vol 50.32%). Autocorrelation check (VTOL): raw lag-1 -0.0522 vs. |r| lag-1 0.1940, lag-5 0.1582, lag-10 0.1307 (r^2 lag-1 0.1550, clustering spread 0.2462; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (VTOL, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 56.58%, 83.3th pct; 63d ann. vol 44.22%, 54.8th pct; EWMA vol 50.95%). Autocorrelation check (VTOL): raw lag-1 -0.0523 vs. |r| lag-1 0.1940, lag-5 0.1582, lag-10 0.1307 (r^2 lag-1 0.1550, clustering spread 0.2463; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "VTOL",
       "subsector": "energy",
       "pair_symbol": "WHK",
-      "normalized_distance": 0.061,
-      "overlap_obs": 143,
-      "adf_t_stat": -2.372,
+      "normalized_distance": 0.0608,
+      "overlap_obs": 142,
+      "adf_t_stat": -2.451,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "VTOL / WHK (energy): failed Engle-Granger cointegration (t=-2.37); half-life omitted."
+      "brief_summary": "VTOL / WHK (energy): failed Engle-Granger cointegration (t=-2.45); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "VTOL",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 3508,
+      "as_of": "2026-12-30",
+      "bars_count": 3507,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -3.87,
-      "momentum_20d_pct": -6.92,
-      "momentum_126d_pct": -6.45,
-      "recent_5d_pct": -3.03,
-      "ann_vol_pct": 57.01,
-      "vol_percentile": 83.9,
+      "momentum_pct": -2.48,
+      "momentum_20d_pct": -3.83,
+      "momentum_126d_pct": -2.34,
+      "recent_5d_pct": -0.18,
+      "ann_vol_pct": 56.58,
+      "vol_percentile": 83.3,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (VTOL, as of 2026-12-31): `negative_or_choppy` (63d -3.87%, 20d -6.92%, 126d -6.45%; 20d vol 57.01%, 84th pct).",
-        "Rebound vs. trend context (VTOL): last 5 sessions -3.03% (elevated vol rebound/whipsaw watch, history 3508d/141d target)."
+        "Regime momentum (VTOL, as of 2026-12-30): `negative_or_choppy` (63d -2.48%, 20d -3.83%, 126d -2.34%; 20d vol 56.58%, 83th pct).",
+        "Rebound vs. trend context (VTOL): last 5 sessions -0.18% (elevated vol rebound/whipsaw watch, history 3507d/141d target)."
       ],
-      "brief_summary": "Regime momentum (VTOL, as of 2026-12-31): `negative_or_choppy` (63d -3.87%, 20d -6.92%, 126d -6.45%; 20d vol 57.01%, 84th pct). Rebound vs. trend context (VTOL): last 5 sessions -3.03% (elevated vol rebound/whipsaw watch, history 3508d/141d target)."
+      "brief_summary": "Regime momentum (VTOL, as of 2026-12-30): `negative_or_choppy` (63d -2.48%, 20d -3.83%, 126d -2.34%; 20d vol 56.58%, 83th pct). Rebound vs. trend context (VTOL): last 5 sessions -0.18% (elevated vol rebound/whipsaw watch, history 3507d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,28 +129,28 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": 15.84,
-      "cum_intraday_pct": -19.24,
-      "cum_close_to_close_pct": -6.45,
-      "overnight_ann_vol_pct": 15.12,
-      "intraday_ann_vol_pct": 35.64,
-      "dominant_session": "intraday_open_to_close",
-      "brief_summary": "VTOL [Energy / Tabula] (126d to 2026-12-31): overnight +15.84% vs. intraday -19.24% (total -6.45%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "cum_overnight_pct": 16.2,
+      "cum_intraday_pct": -15.95,
+      "cum_close_to_close_pct": -2.34,
+      "overnight_ann_vol_pct": 15.14,
+      "intraday_ann_vol_pct": 35.46,
+      "dominant_session": "overnight_close_to_open",
+      "brief_summary": "VTOL [Energy / Tabula] (126d to 2026-12-30): overnight +16.20% vs. intraday -15.95% (total -2.34%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "VTOL — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +15.84% / ID -19.24%",
-        "metric_secondary": "Tot -6.45%",
-        "summary": "VTOL [Energy / Tabula] (126d to 2026-12-31): overnight +15.84% vs. intraday -19.24% (total -6.45%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +16.20% / ID -15.95%",
+        "metric_secondary": "Tot -2.34%",
+        "summary": "VTOL [Energy / Tabula] (126d to 2026-12-30): overnight +16.20% vs. intraday -15.95% (total -2.34%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "VTOL",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
@@ -161,15 +161,15 @@
         },
         {
           "horizon_days": 5,
-          "signals": 1743,
-          "mean_fwd_return_pct": 0.063,
-          "win_rate_pct": 48.5
+          "signals": 1742,
+          "mean_fwd_return_pct": 0.065,
+          "win_rate_pct": 48.6
         },
         {
           "horizon_days": 20,
-          "signals": 1733,
-          "mean_fwd_return_pct": 0.23,
-          "win_rate_pct": 45.6
+          "signals": 1732,
+          "mean_fwd_return_pct": 0.234,
+          "win_rate_pct": 45.7
         },
         {
           "horizon_days": 60,
@@ -186,11 +186,11 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "VTOL",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "real_ohlc_bars": 3508,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 3507,
       "excluded_close_only_bars": 0,
-      "observations": 3487,
-      "position_switches": 358,
+      "observations": 3486,
+      "position_switches": 357,
       "gross_return_pct": -30.68,
       "scenarios": [
         {
@@ -200,26 +200,26 @@
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": -51.55,
-          "drag_pct_pts": -20.87
+          "net_return_pct": -51.5,
+          "drag_pct_pts": -20.82
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": -71.71,
-          "drag_pct_pts": -41.02
+          "net_return_pct": -71.63,
+          "drag_pct_pts": -40.95
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": -88.48,
-          "drag_pct_pts": -57.79
+          "net_return_pct": -88.42,
+          "drag_pct_pts": -57.74
         },
         {
           "cost_bps": 100.0,
-          "net_return_pct": -98.1,
-          "drag_pct_pts": -67.42
+          "net_return_pct": -98.08,
+          "drag_pct_pts": -67.4
         }
       ],
-      "brief_summary": "VTOL (real OHLC n=3508, excl=0): gross -30.68%, 358 switches."
+      "brief_summary": "VTOL (real OHLC n=3507, excl=0): gross -30.68%, 357 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -446,7 +446,7 @@
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "VTOL",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 4.17,
       "avg_lower_barrier_pct": 4.17,
       "max_holding_days": 10,
-      "events_labeled": 3487,
+      "events_labeled": 3486,
       "counts": {
         "upper_hit": 1556,
         "lower_hit": 1466,
-        "vertical_expiry": 465
+        "vertical_expiry": 464
       },
       "upper_hit_pct": 44.6,
-      "lower_hit_pct": 42.0,
-      "brief_summary": "VTOL (vol-scaled avg +4.17%/-4.17%, 10d): upper 44.6%, lower 42.0%, expiry 465."
+      "lower_hit_pct": 42.1,
+      "brief_summary": "VTOL (vol-scaled avg +4.17%/-4.17%, 10d): upper 44.6%, lower 42.1%, expiry 464."
     }
   }
 }

@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "NESR — Volatility Clustering",
-        "summary": "Volatility clustering (NESR, as of 2026-12-31): regime `normal_vol` (20d ann. vol 48.34%, 38.7th pct; 63d ann. vol 66.17%, 90.9th pct; EWMA vol 53.28%). Autocorrelation check (NESR): raw lag-1 -0.0069 vs. |r| lag-1 0.1256, lag-5 -0.0083, lag-10 0.0086 (r^2 lag-1 0.0473, clustering spread 0.1325; vol term structure: normal_or_flat)."
+        "summary": "Volatility clustering (NESR, as of 2026-12-30): regime `normal_vol` (20d ann. vol 47.20%, 36.5th pct; 63d ann. vol 66.11%, 90.4th pct; EWMA vol 53.97%). Autocorrelation check (NESR): raw lag-1 -0.0070 vs. |r| lag-1 0.1257, lag-5 -0.0082, lag-10 0.0087 (r^2 lag-1 0.0472, clustering spread 0.1327; vol term structure: normal_or_flat)."
       },
       {
         "title": "NESR — Regime Momentum",
-        "summary": "Regime momentum (NESR, as of 2026-12-31): `negative_or_choppy` (63d -15.62%, 20d +4.42%, 126d -24.59%; 20d vol 48.34%, 39th pct). Rebound vs. trend context (NESR): last 5 sessions +2.14% (sub-75th pct vol window, history 624d/141d target)."
+        "summary": "Regime momentum (NESR, as of 2026-12-30): `negative_or_choppy` (63d -15.23%, 20d +7.31%, 126d -25.03%; 20d vol 47.20%, 36th pct). Rebound vs. trend context (NESR): last 5 sessions +3.90% (sub-75th pct vol window, history 623d/141d target)."
       },
       {
         "title": "NESR — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +19.74% / ID -37.02%",
-        "metric_secondary": "Tot -24.59%",
-        "summary": "NESR [Energy / Tabula] (126d to 2026-12-31): overnight +19.74% vs. intraday -37.02% (total -24.59%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +19.69% / ID -37.37%",
+        "metric_secondary": "Tot -25.03%",
+        "summary": "NESR [Energy / Tabula] (126d to 2026-12-30): overnight +19.69% vs. intraday -37.37% (total -25.03%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (NESR, as of 2026-12-31): regime `normal_vol` (20d ann. vol 48.34%, 38.7th pct; 63d ann. vol 66.17%, 90.9th pct; EWMA vol 53.28%). Autocorrelation check (NESR): raw lag-1 -0.0069 vs. |r| lag-1 0.1256, lag-5 -0.0083, lag-10 0.0086 (r^2 lag-1 0.0473, clustering spread 0.1325; vol term structure: normal_or_flat).",
-      "Regime momentum (NESR, as of 2026-12-31): `negative_or_choppy` (63d -15.62%, 20d +4.42%, 126d -24.59%; 20d vol 48.34%, 39th pct). Rebound vs. trend context (NESR): last 5 sessions +2.14% (sub-75th pct vol window, history 624d/141d target).",
-      "NESR [Energy / Tabula] (126d to 2026-12-31): overnight +19.74% vs. intraday -37.02% (total -24.59%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (NESR, as of 2026-12-30): regime `normal_vol` (20d ann. vol 47.20%, 36.5th pct; 63d ann. vol 66.11%, 90.4th pct; EWMA vol 53.97%). Autocorrelation check (NESR): raw lag-1 -0.0070 vs. |r| lag-1 0.1257, lag-5 -0.0082, lag-10 0.0087 (r^2 lag-1 0.0472, clustering spread 0.1327; vol term structure: normal_or_flat).",
+      "Regime momentum (NESR, as of 2026-12-30): `negative_or_choppy` (63d -15.23%, 20d +7.31%, 126d -25.03%; 20d vol 47.20%, 36th pct). Rebound vs. trend context (NESR): last 5 sessions +3.90% (sub-75th pct vol window, history 623d/141d target).",
+      "NESR [Energy / Tabula] (126d to 2026-12-30): overnight +19.69% vs. intraday -37.37% (total -25.03%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "NESR",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 624,
+      "as_of": "2026-12-30",
+      "bars_count": 623,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "normal_or_flat",
-      "annualized_vol_pct": 48.34,
-      "med_annualized_vol_pct": 66.17,
-      "ewma_annualized_vol_pct": 53.28,
-      "vol_percentile": 38.74,
-      "med_vol_percentile": 90.91,
-      "autocorr_raw_lag1": -0.0069,
-      "autocorr_abs_lag1": 0.1256,
-      "autocorr_abs_lag5": -0.0083,
-      "autocorr_abs_lag10": 0.0086,
-      "autocorr_sq_lag1": 0.0473,
-      "autocorr_sq_lag5": -0.0359,
-      "abs_minus_raw_lag1": 0.1325,
+      "annualized_vol_pct": 47.2,
+      "med_annualized_vol_pct": 66.11,
+      "ewma_annualized_vol_pct": 53.97,
+      "vol_percentile": 36.48,
+      "med_vol_percentile": 90.36,
+      "autocorr_raw_lag1": -0.007,
+      "autocorr_abs_lag1": 0.1257,
+      "autocorr_abs_lag5": -0.0082,
+      "autocorr_abs_lag10": 0.0087,
+      "autocorr_sq_lag1": 0.0472,
+      "autocorr_sq_lag5": -0.036,
+      "abs_minus_raw_lag1": 0.1327,
       "brief_bullets": [
-        "Volatility clustering (NESR, as of 2026-12-31): regime `normal_vol` (20d ann. vol 48.34%, 38.7th pct; 63d ann. vol 66.17%, 90.9th pct; EWMA vol 53.28%).",
-        "Autocorrelation check (NESR): raw lag-1 -0.0069 vs. |r| lag-1 0.1256, lag-5 -0.0083, lag-10 0.0086 (r^2 lag-1 0.0473, clustering spread 0.1325; vol term structure: normal_or_flat)."
+        "Volatility clustering (NESR, as of 2026-12-30): regime `normal_vol` (20d ann. vol 47.20%, 36.5th pct; 63d ann. vol 66.11%, 90.4th pct; EWMA vol 53.97%).",
+        "Autocorrelation check (NESR): raw lag-1 -0.0070 vs. |r| lag-1 0.1257, lag-5 -0.0082, lag-10 0.0087 (r^2 lag-1 0.0472, clustering spread 0.1327; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (NESR, as of 2026-12-31): regime `normal_vol` (20d ann. vol 48.34%, 38.7th pct; 63d ann. vol 66.17%, 90.9th pct; EWMA vol 53.28%). Autocorrelation check (NESR): raw lag-1 -0.0069 vs. |r| lag-1 0.1256, lag-5 -0.0083, lag-10 0.0086 (r^2 lag-1 0.0473, clustering spread 0.1325; vol term structure: normal_or_flat)."
+      "brief_summary": "Volatility clustering (NESR, as of 2026-12-30): regime `normal_vol` (20d ann. vol 47.20%, 36.5th pct; 63d ann. vol 66.11%, 90.4th pct; EWMA vol 53.97%). Autocorrelation check (NESR): raw lag-1 -0.0070 vs. |r| lag-1 0.1257, lag-5 -0.0082, lag-10 0.0087 (r^2 lag-1 0.0472, clustering spread 0.1327; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "NESR",
       "subsector": "energy",
       "pair_symbol": "EROK",
-      "normalized_distance": 0.1558,
-      "overlap_obs": 160,
-      "adf_t_stat": -1.695,
+      "normalized_distance": 0.1552,
+      "overlap_obs": 159,
+      "adf_t_stat": -1.663,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "NESR / EROK (energy): failed Engle-Granger cointegration (t=-1.69); half-life omitted."
+      "brief_summary": "NESR / EROK (energy): failed Engle-Granger cointegration (t=-1.66); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "NESR",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 624,
+      "as_of": "2026-12-30",
+      "bars_count": 623,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -15.62,
-      "momentum_20d_pct": 4.42,
-      "momentum_126d_pct": -24.59,
-      "recent_5d_pct": 2.14,
-      "ann_vol_pct": 48.34,
-      "vol_percentile": 38.7,
+      "momentum_pct": -15.23,
+      "momentum_20d_pct": 7.31,
+      "momentum_126d_pct": -25.03,
+      "recent_5d_pct": 3.9,
+      "ann_vol_pct": 47.2,
+      "vol_percentile": 36.5,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (NESR, as of 2026-12-31): `negative_or_choppy` (63d -15.62%, 20d +4.42%, 126d -24.59%; 20d vol 48.34%, 39th pct).",
-        "Rebound vs. trend context (NESR): last 5 sessions +2.14% (sub-75th pct vol window, history 624d/141d target)."
+        "Regime momentum (NESR, as of 2026-12-30): `negative_or_choppy` (63d -15.23%, 20d +7.31%, 126d -25.03%; 20d vol 47.20%, 36th pct).",
+        "Rebound vs. trend context (NESR): last 5 sessions +3.90% (sub-75th pct vol window, history 623d/141d target)."
       ],
-      "brief_summary": "Regime momentum (NESR, as of 2026-12-31): `negative_or_choppy` (63d -15.62%, 20d +4.42%, 126d -24.59%; 20d vol 48.34%, 39th pct). Rebound vs. trend context (NESR): last 5 sessions +2.14% (sub-75th pct vol window, history 624d/141d target)."
+      "brief_summary": "Regime momentum (NESR, as of 2026-12-30): `negative_or_choppy` (63d -15.23%, 20d +7.31%, 126d -25.03%; 20d vol 47.20%, 36th pct). Rebound vs. trend context (NESR): last 5 sessions +3.90% (sub-75th pct vol window, history 623d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,41 +129,41 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": 19.74,
-      "cum_intraday_pct": -37.02,
-      "cum_close_to_close_pct": -24.59,
+      "cum_overnight_pct": 19.69,
+      "cum_intraday_pct": -37.37,
+      "cum_close_to_close_pct": -25.03,
       "overnight_ann_vol_pct": 30.15,
-      "intraday_ann_vol_pct": 53.83,
+      "intraday_ann_vol_pct": 53.89,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "NESR [Energy / Tabula] (126d to 2026-12-31): overnight +19.74% vs. intraday -37.02% (total -24.59%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "NESR [Energy / Tabula] (126d to 2026-12-30): overnight +19.69% vs. intraday -37.37% (total -25.03%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "NESR — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +19.74% / ID -37.02%",
-        "metric_secondary": "Tot -24.59%",
-        "summary": "NESR [Energy / Tabula] (126d to 2026-12-31): overnight +19.74% vs. intraday -37.02% (total -24.59%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +19.69% / ID -37.37%",
+        "metric_secondary": "Tot -25.03%",
+        "summary": "NESR [Energy / Tabula] (126d to 2026-12-30): overnight +19.69% vs. intraday -37.37% (total -25.03%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "NESR",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
           "horizon_days": 1,
-          "signals": 344,
-          "mean_fwd_return_pct": 0.306,
-          "win_rate_pct": 51.5
+          "signals": 343,
+          "mean_fwd_return_pct": 0.314,
+          "win_rate_pct": 51.6
         },
         {
           "horizon_days": 5,
-          "signals": 340,
-          "mean_fwd_return_pct": 1.477,
-          "win_rate_pct": 52.4
+          "signals": 339,
+          "mean_fwd_return_pct": 1.475,
+          "win_rate_pct": 52.2
         },
         {
           "horizon_days": 20,
@@ -186,40 +186,40 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "NESR",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "real_ohlc_bars": 615,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 614,
       "excluded_close_only_bars": 9,
-      "observations": 594,
+      "observations": 593,
       "position_switches": 75,
-      "gross_return_pct": 112.9,
+      "gross_return_pct": 118.46,
       "scenarios": [
         {
           "cost_bps": 0.0,
-          "net_return_pct": 112.9,
+          "net_return_pct": 118.46,
           "drag_pct_pts": 0.0
         },
         {
           "cost_bps": 10.0,
-          "net_return_pct": 97.48,
-          "drag_pct_pts": -15.41
+          "net_return_pct": 102.65,
+          "drag_pct_pts": -15.82
         },
         {
           "cost_bps": 25.0,
-          "net_return_pct": 76.4,
-          "drag_pct_pts": -36.49
+          "net_return_pct": 81.02,
+          "drag_pct_pts": -37.45
         },
         {
           "cost_bps": 50.0,
-          "net_return_pct": 46.1,
-          "drag_pct_pts": -66.8
+          "net_return_pct": 49.92,
+          "drag_pct_pts": -68.55
         },
         {
           "cost_bps": 100.0,
-          "net_return_pct": 0.07,
-          "drag_pct_pts": -112.83
+          "net_return_pct": 2.68,
+          "drag_pct_pts": -115.78
         }
       ],
-      "brief_summary": "NESR (real OHLC n=615, excl=9): gross +112.90%, 75 switches."
+      "brief_summary": "NESR (real OHLC n=614, excl=9): gross +118.46%, 75 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -446,7 +446,7 @@
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "NESR",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 4.9,
       "avg_lower_barrier_pct": 4.9,
       "max_holding_days": 10,
-      "events_labeled": 603,
+      "events_labeled": 602,
       "counts": {
         "upper_hit": 259,
         "lower_hit": 232,
-        "vertical_expiry": 112
+        "vertical_expiry": 111
       },
       "upper_hit_pct": 43.0,
       "lower_hit_pct": 38.5,
-      "brief_summary": "NESR (vol-scaled avg +4.9%/-4.9%, 10d): upper 43.0%, lower 38.5%, expiry 112."
+      "brief_summary": "NESR (vol-scaled avg +4.9%/-4.9%, 10d): upper 43.0%, lower 38.5%, expiry 111."
     }
   }
 }

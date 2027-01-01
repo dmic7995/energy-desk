@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "BKV — Volatility Clustering",
-        "summary": "Volatility clustering (BKV, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 169.65%, 98.5th pct; 63d ann. vol 102.87%, 98.2th pct; EWMA vol 117.71%). Autocorrelation check (BKV): raw lag-1 0.0284 vs. |r| lag-1 0.0967, lag-5 0.0267, lag-10 -0.0382 (r^2 lag-1 0.0066, clustering spread 0.0683; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (BKV, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 169.58%, 98.5th pct; 63d ann. vol 102.94%, 98.8th pct; EWMA vol 121.40%). Autocorrelation check (BKV): raw lag-1 0.0284 vs. |r| lag-1 0.0961, lag-5 0.0264, lag-10 -0.0335 (r^2 lag-1 0.0065, clustering spread 0.0677; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "BKV — Regime Momentum",
-        "summary": "Regime momentum (BKV, as of 2026-12-31): `negative_or_choppy` (63d -50.79%, 20d -43.19%, 126d -61.24%; 20d vol 169.65%, 99th pct). Rebound vs. trend context (BKV): last 5 sessions -4.07% (elevated vol rebound/whipsaw watch, history 568d/141d target)."
+        "summary": "Regime momentum (BKV, as of 2026-12-30): `negative_or_choppy` (63d -50.19%, 20d -43.43%, 126d -60.92%; 20d vol 169.58%, 99th pct). Rebound vs. trend context (BKV): last 5 sessions -2.39% (elevated vol rebound/whipsaw watch, history 567d/141d target)."
       },
       {
         "title": "BKV — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +2.89% / ID -62.33%",
-        "metric_secondary": "Tot -61.24%",
-        "summary": "BKV [Energy / Tabula] (126d to 2026-12-31): overnight +2.89% vs. intraday -62.33% (total -61.24%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +3.31% / ID -62.17%",
+        "metric_secondary": "Tot -60.92%",
+        "summary": "BKV [Energy / Tabula] (126d to 2026-12-30): overnight +3.31% vs. intraday -62.17% (total -60.92%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (BKV, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 169.65%, 98.5th pct; 63d ann. vol 102.87%, 98.2th pct; EWMA vol 117.71%). Autocorrelation check (BKV): raw lag-1 0.0284 vs. |r| lag-1 0.0967, lag-5 0.0267, lag-10 -0.0382 (r^2 lag-1 0.0066, clustering spread 0.0683; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (BKV, as of 2026-12-31): `negative_or_choppy` (63d -50.79%, 20d -43.19%, 126d -61.24%; 20d vol 169.65%, 99th pct). Rebound vs. trend context (BKV): last 5 sessions -4.07% (elevated vol rebound/whipsaw watch, history 568d/141d target).",
-      "BKV [Energy / Tabula] (126d to 2026-12-31): overnight +2.89% vs. intraday -62.33% (total -61.24%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (BKV, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 169.58%, 98.5th pct; 63d ann. vol 102.94%, 98.8th pct; EWMA vol 121.40%). Autocorrelation check (BKV): raw lag-1 0.0284 vs. |r| lag-1 0.0961, lag-5 0.0264, lag-10 -0.0335 (r^2 lag-1 0.0065, clustering spread 0.0677; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (BKV, as of 2026-12-30): `negative_or_choppy` (63d -50.19%, 20d -43.43%, 126d -60.92%; 20d vol 169.58%, 99th pct). Rebound vs. trend context (BKV): last 5 sessions -2.39% (elevated vol rebound/whipsaw watch, history 567d/141d target).",
+      "BKV [Energy / Tabula] (126d to 2026-12-30): overnight +3.31% vs. intraday -62.17% (total -60.92%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "BKV",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 568,
+      "as_of": "2026-12-30",
+      "bars_count": 567,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "high_vol_cluster",
       "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 169.65,
-      "med_annualized_vol_pct": 102.87,
-      "ewma_annualized_vol_pct": 117.71,
+      "annualized_vol_pct": 169.58,
+      "med_annualized_vol_pct": 102.94,
+      "ewma_annualized_vol_pct": 121.4,
       "vol_percentile": 98.54,
-      "med_vol_percentile": 98.22,
+      "med_vol_percentile": 98.81,
       "autocorr_raw_lag1": 0.0284,
-      "autocorr_abs_lag1": 0.0967,
-      "autocorr_abs_lag5": 0.0267,
-      "autocorr_abs_lag10": -0.0382,
-      "autocorr_sq_lag1": 0.0066,
+      "autocorr_abs_lag1": 0.0961,
+      "autocorr_abs_lag5": 0.0264,
+      "autocorr_abs_lag10": -0.0335,
+      "autocorr_sq_lag1": 0.0065,
       "autocorr_sq_lag5": -0.0016,
-      "abs_minus_raw_lag1": 0.0683,
+      "abs_minus_raw_lag1": 0.0677,
       "brief_bullets": [
-        "Volatility clustering (BKV, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 169.65%, 98.5th pct; 63d ann. vol 102.87%, 98.2th pct; EWMA vol 117.71%).",
-        "Autocorrelation check (BKV): raw lag-1 0.0284 vs. |r| lag-1 0.0967, lag-5 0.0267, lag-10 -0.0382 (r^2 lag-1 0.0066, clustering spread 0.0683; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (BKV, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 169.58%, 98.5th pct; 63d ann. vol 102.94%, 98.8th pct; EWMA vol 121.40%).",
+        "Autocorrelation check (BKV): raw lag-1 0.0284 vs. |r| lag-1 0.0961, lag-5 0.0264, lag-10 -0.0335 (r^2 lag-1 0.0065, clustering spread 0.0677; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "Volatility clustering (BKV, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 169.65%, 98.5th pct; 63d ann. vol 102.87%, 98.2th pct; EWMA vol 117.71%). Autocorrelation check (BKV): raw lag-1 0.0284 vs. |r| lag-1 0.0967, lag-5 0.0267, lag-10 -0.0382 (r^2 lag-1 0.0066, clustering spread 0.0683; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (BKV, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 169.58%, 98.5th pct; 63d ann. vol 102.94%, 98.8th pct; EWMA vol 121.40%). Autocorrelation check (BKV): raw lag-1 0.0284 vs. |r| lag-1 0.0961, lag-5 0.0264, lag-10 -0.0335 (r^2 lag-1 0.0065, clustering spread 0.0677; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "BKV",
       "subsector": "energy",
       "pair_symbol": "NC",
-      "normalized_distance": 0.0944,
+      "normalized_distance": 0.092,
       "overlap_obs": 252,
-      "adf_t_stat": -1.713,
+      "adf_t_stat": -1.654,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "BKV / NC (energy): failed Engle-Granger cointegration (t=-1.71); half-life omitted."
+      "brief_summary": "BKV / NC (energy): failed Engle-Granger cointegration (t=-1.65); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "BKV",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 568,
+      "as_of": "2026-12-30",
+      "bars_count": 567,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -50.79,
-      "momentum_20d_pct": -43.19,
-      "momentum_126d_pct": -61.24,
-      "recent_5d_pct": -4.07,
-      "ann_vol_pct": 169.65,
+      "momentum_pct": -50.19,
+      "momentum_20d_pct": -43.43,
+      "momentum_126d_pct": -60.92,
+      "recent_5d_pct": -2.39,
+      "ann_vol_pct": 169.58,
       "vol_percentile": 98.5,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (BKV, as of 2026-12-31): `negative_or_choppy` (63d -50.79%, 20d -43.19%, 126d -61.24%; 20d vol 169.65%, 99th pct).",
-        "Rebound vs. trend context (BKV): last 5 sessions -4.07% (elevated vol rebound/whipsaw watch, history 568d/141d target)."
+        "Regime momentum (BKV, as of 2026-12-30): `negative_or_choppy` (63d -50.19%, 20d -43.43%, 126d -60.92%; 20d vol 169.58%, 99th pct).",
+        "Rebound vs. trend context (BKV): last 5 sessions -2.39% (elevated vol rebound/whipsaw watch, history 567d/141d target)."
       ],
-      "brief_summary": "Regime momentum (BKV, as of 2026-12-31): `negative_or_choppy` (63d -50.79%, 20d -43.19%, 126d -61.24%; 20d vol 169.65%, 99th pct). Rebound vs. trend context (BKV): last 5 sessions -4.07% (elevated vol rebound/whipsaw watch, history 568d/141d target)."
+      "brief_summary": "Regime momentum (BKV, as of 2026-12-30): `negative_or_choppy` (63d -50.19%, 20d -43.43%, 126d -60.92%; 20d vol 169.58%, 99th pct). Rebound vs. trend context (BKV): last 5 sessions -2.39% (elevated vol rebound/whipsaw watch, history 567d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,28 +129,28 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": 2.89,
-      "cum_intraday_pct": -62.33,
-      "cum_close_to_close_pct": -61.24,
+      "cum_overnight_pct": 3.31,
+      "cum_intraday_pct": -62.17,
+      "cum_close_to_close_pct": -60.92,
       "overnight_ann_vol_pct": 32.73,
-      "intraday_ann_vol_pct": 56.97,
+      "intraday_ann_vol_pct": 56.98,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "BKV [Energy / Tabula] (126d to 2026-12-31): overnight +2.89% vs. intraday -62.33% (total -61.24%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "BKV [Energy / Tabula] (126d to 2026-12-30): overnight +3.31% vs. intraday -62.17% (total -60.92%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "BKV — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +2.89% / ID -62.33%",
-        "metric_secondary": "Tot -61.24%",
-        "summary": "BKV [Energy / Tabula] (126d to 2026-12-31): overnight +2.89% vs. intraday -62.33% (total -61.24%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +3.31% / ID -62.17%",
+        "metric_secondary": "Tot -60.92%",
+        "summary": "BKV [Energy / Tabula] (126d to 2026-12-30): overnight +3.31% vs. intraday -62.17% (total -60.92%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "BKV",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
@@ -186,10 +186,10 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "BKV",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "real_ohlc_bars": 568,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 567,
       "excluded_close_only_bars": 0,
-      "observations": 547,
+      "observations": 546,
       "position_switches": 50,
       "gross_return_pct": -9.36,
       "scenarios": [
@@ -219,7 +219,7 @@
           "drag_pct_pts": -35.82
         }
       ],
-      "brief_summary": "BKV (real OHLC n=568, excl=0): gross -9.36%, 50 switches."
+      "brief_summary": "BKV (real OHLC n=567, excl=0): gross -9.36%, 50 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -446,23 +446,23 @@
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "BKV",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
       "lower_vol_mult": 1.5,
-      "avg_upper_barrier_pct": 4.4,
-      "avg_lower_barrier_pct": 4.4,
+      "avg_upper_barrier_pct": 4.38,
+      "avg_lower_barrier_pct": 4.38,
       "max_holding_days": 10,
-      "events_labeled": 547,
+      "events_labeled": 546,
       "counts": {
         "upper_hit": 253,
         "lower_hit": 228,
-        "vertical_expiry": 66
+        "vertical_expiry": 65
       },
       "upper_hit_pct": 46.3,
-      "lower_hit_pct": 41.7,
-      "brief_summary": "BKV (vol-scaled avg +4.4%/-4.4%, 10d): upper 46.3%, lower 41.7%, expiry 66."
+      "lower_hit_pct": 41.8,
+      "brief_summary": "BKV (vol-scaled avg +4.38%/-4.38%, 10d): upper 46.3%, lower 41.8%, expiry 65."
     }
   }
 }

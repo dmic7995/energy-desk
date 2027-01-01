@@ -1,0 +1,52 @@
+{
+ "ticker": "HMH",
+ "sic": "3533",
+ "pool": [
+  "PCU213112213112",
+  "PCU213111213111"
+ ],
+ "candidates": [
+  {
+   "series": "PCU213112213112",
+   "title": "PPI: Support Activities for Oil & Gas Operations (NAICS 213112)",
+   "r2": 0.449,
+   "beta": 3.63,
+   "n": 16
+  },
+  {
+   "series": "PCU213111213111",
+   "title": "PPI: Drilling Oil & Gas Wells (NAICS 213111)",
+   "r2": 0.396,
+   "beta": 1.61,
+   "n": 16
+  },
+  {
+   "series": "CPIAUCSL",
+   "title": "CPI-U All Urban Consumers SA (BLS CUSR0000SA0 / FRED CPIAUCSL)",
+   "r2": 0.207,
+   "beta": 5.41,
+   "n": 15
+  }
+ ],
+ "n_obs": 16,
+ "generic": {
+  "series": "PCU213112213112",
+  "r2": 0.449,
+  "beta": 3.63,
+  "n": 16
+ },
+ "method": "generic industry index",
+ "series_id": "PCU213112213112",
+ "components": [
+  {
+   "series": "PCU213112213112",
+   "weight": 1.0
+  }
+ ],
+ "r2": 0.449,
+ "beta": 3.63,
+ "why": "A fitted composite does not explain revenue clearly better (R\u00b2 0.45 vs 0.45), so the generic industry index stays.",
+ "flags": [
+  "Pass-through beta 3.63: revenue swings much more than the price index (operating or hedging leverage)."
+ ]
+}

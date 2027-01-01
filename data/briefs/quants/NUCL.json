@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "NUCL — Volatility Clustering",
-        "summary": "Volatility clustering (NUCL, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 209.99%, 98.0th pct; 63d ann. vol 137.23%, 98.0th pct; EWMA vol 209.71%). Autocorrelation check (NUCL): raw lag-1 0.0282 vs. |r| lag-1 0.4009, lag-5 0.0549, lag-10 0.0578 (r^2 lag-1 0.4218, clustering spread 0.3727; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (NUCL, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 224.73%, 100.0th pct; 63d ann. vol 137.19%, 98.0th pct; EWMA vol 215.51%). Autocorrelation check (NUCL): raw lag-1 0.0255 vs. |r| lag-1 0.4013, lag-5 0.0553, lag-10 0.0578 (r^2 lag-1 0.4221, clustering spread 0.3758; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "NUCL — Regime Momentum",
-        "summary": "Regime momentum (NUCL, as of 2026-12-31): `negative_or_choppy` (63d -69.06%, 20d -37.60%, 126d -78.66%; 20d vol 209.99%, 98th pct). Rebound vs. trend context (NUCL): last 5 sessions -20.90% (elevated vol rebound/whipsaw watch, history 215d/141d target)."
+        "summary": "Regime momentum (NUCL, as of 2026-12-30): `negative_or_choppy` (63d -68.87%, 20d -19.84%, 126d -79.29%; 20d vol 224.73%, 100th pct). Rebound vs. trend context (NUCL): last 5 sessions -9.17% (elevated vol rebound/whipsaw watch, history 214d/141d target)."
       },
       {
         "title": "NUCL — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +19.91% / ID -82.20%",
-        "metric_secondary": "Tot -78.66%",
-        "summary": "NUCL [Energy / Tabula] (126d to 2026-12-31): overnight +19.91% vs. intraday -82.20% (total -78.66%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +19.28% / ID -82.64%",
+        "metric_secondary": "Tot -79.29%",
+        "summary": "NUCL [Energy / Tabula] (126d to 2026-12-30): overnight +19.28% vs. intraday -82.64% (total -79.29%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (NUCL, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 209.99%, 98.0th pct; 63d ann. vol 137.23%, 98.0th pct; EWMA vol 209.71%). Autocorrelation check (NUCL): raw lag-1 0.0282 vs. |r| lag-1 0.4009, lag-5 0.0549, lag-10 0.0578 (r^2 lag-1 0.4218, clustering spread 0.3727; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (NUCL, as of 2026-12-31): `negative_or_choppy` (63d -69.06%, 20d -37.60%, 126d -78.66%; 20d vol 209.99%, 98th pct). Rebound vs. trend context (NUCL): last 5 sessions -20.90% (elevated vol rebound/whipsaw watch, history 215d/141d target).",
-      "NUCL [Energy / Tabula] (126d to 2026-12-31): overnight +19.91% vs. intraday -82.20% (total -78.66%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (NUCL, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 224.73%, 100.0th pct; 63d ann. vol 137.19%, 98.0th pct; EWMA vol 215.51%). Autocorrelation check (NUCL): raw lag-1 0.0255 vs. |r| lag-1 0.4013, lag-5 0.0553, lag-10 0.0578 (r^2 lag-1 0.4221, clustering spread 0.3758; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (NUCL, as of 2026-12-30): `negative_or_choppy` (63d -68.87%, 20d -19.84%, 126d -79.29%; 20d vol 224.73%, 100th pct). Rebound vs. trend context (NUCL): last 5 sessions -9.17% (elevated vol rebound/whipsaw watch, history 214d/141d target).",
+      "NUCL [Energy / Tabula] (126d to 2026-12-30): overnight +19.28% vs. intraday -82.64% (total -79.29%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "NUCL",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 215,
+      "as_of": "2026-12-30",
+      "bars_count": 214,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "high_vol_cluster",
       "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 209.99,
-      "med_annualized_vol_pct": 137.23,
-      "ewma_annualized_vol_pct": 209.71,
-      "vol_percentile": 97.95,
-      "med_vol_percentile": 98.03,
-      "autocorr_raw_lag1": 0.0282,
-      "autocorr_abs_lag1": 0.4009,
-      "autocorr_abs_lag5": 0.0549,
+      "annualized_vol_pct": 224.73,
+      "med_annualized_vol_pct": 137.19,
+      "ewma_annualized_vol_pct": 215.51,
+      "vol_percentile": 100.0,
+      "med_vol_percentile": 98.01,
+      "autocorr_raw_lag1": 0.0255,
+      "autocorr_abs_lag1": 0.4013,
+      "autocorr_abs_lag5": 0.0553,
       "autocorr_abs_lag10": 0.0578,
-      "autocorr_sq_lag1": 0.4218,
-      "autocorr_sq_lag5": 0.0285,
-      "abs_minus_raw_lag1": 0.3727,
+      "autocorr_sq_lag1": 0.4221,
+      "autocorr_sq_lag5": 0.0288,
+      "abs_minus_raw_lag1": 0.3758,
       "brief_bullets": [
-        "Volatility clustering (NUCL, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 209.99%, 98.0th pct; 63d ann. vol 137.23%, 98.0th pct; EWMA vol 209.71%).",
-        "Autocorrelation check (NUCL): raw lag-1 0.0282 vs. |r| lag-1 0.4009, lag-5 0.0549, lag-10 0.0578 (r^2 lag-1 0.4218, clustering spread 0.3727; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (NUCL, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 224.73%, 100.0th pct; 63d ann. vol 137.19%, 98.0th pct; EWMA vol 215.51%).",
+        "Autocorrelation check (NUCL): raw lag-1 0.0255 vs. |r| lag-1 0.4013, lag-5 0.0553, lag-10 0.0578 (r^2 lag-1 0.4221, clustering spread 0.3758; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "Volatility clustering (NUCL, as of 2026-12-31): regime `high_vol_cluster` (20d ann. vol 209.99%, 98.0th pct; 63d ann. vol 137.23%, 98.0th pct; EWMA vol 209.71%). Autocorrelation check (NUCL): raw lag-1 0.0282 vs. |r| lag-1 0.4009, lag-5 0.0549, lag-10 0.0578 (r^2 lag-1 0.4218, clustering spread 0.3727; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (NUCL, as of 2026-12-30): regime `high_vol_cluster` (20d ann. vol 224.73%, 100.0th pct; 63d ann. vol 137.19%, 98.0th pct; EWMA vol 215.51%). Autocorrelation check (NUCL): raw lag-1 0.0255 vs. |r| lag-1 0.4013, lag-5 0.0553, lag-10 0.0578 (r^2 lag-1 0.4221, clustering spread 0.3758; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "NUCL",
       "subsector": "energy",
       "pair_symbol": "LBRT",
-      "normalized_distance": 0.1827,
-      "overlap_obs": 215,
-      "adf_t_stat": -2.082,
+      "normalized_distance": 0.1825,
+      "overlap_obs": 214,
+      "adf_t_stat": -2.054,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "NUCL / LBRT (energy): failed Engle-Granger cointegration (t=-2.08); half-life omitted."
+      "brief_summary": "NUCL / LBRT (energy): failed Engle-Granger cointegration (t=-2.05); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "NUCL",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 215,
+      "as_of": "2026-12-30",
+      "bars_count": 214,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -69.06,
-      "momentum_20d_pct": -37.6,
-      "momentum_126d_pct": -78.66,
-      "recent_5d_pct": -20.9,
-      "ann_vol_pct": 209.99,
-      "vol_percentile": 97.9,
+      "momentum_pct": -68.87,
+      "momentum_20d_pct": -19.84,
+      "momentum_126d_pct": -79.29,
+      "recent_5d_pct": -9.17,
+      "ann_vol_pct": 224.73,
+      "vol_percentile": 100.0,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (NUCL, as of 2026-12-31): `negative_or_choppy` (63d -69.06%, 20d -37.60%, 126d -78.66%; 20d vol 209.99%, 98th pct).",
-        "Rebound vs. trend context (NUCL): last 5 sessions -20.90% (elevated vol rebound/whipsaw watch, history 215d/141d target)."
+        "Regime momentum (NUCL, as of 2026-12-30): `negative_or_choppy` (63d -68.87%, 20d -19.84%, 126d -79.29%; 20d vol 224.73%, 100th pct).",
+        "Rebound vs. trend context (NUCL): last 5 sessions -9.17% (elevated vol rebound/whipsaw watch, history 214d/141d target)."
       ],
-      "brief_summary": "Regime momentum (NUCL, as of 2026-12-31): `negative_or_choppy` (63d -69.06%, 20d -37.60%, 126d -78.66%; 20d vol 209.99%, 98th pct). Rebound vs. trend context (NUCL): last 5 sessions -20.90% (elevated vol rebound/whipsaw watch, history 215d/141d target)."
+      "brief_summary": "Regime momentum (NUCL, as of 2026-12-30): `negative_or_choppy` (63d -68.87%, 20d -19.84%, 126d -79.29%; 20d vol 224.73%, 100th pct). Rebound vs. trend context (NUCL): last 5 sessions -9.17% (elevated vol rebound/whipsaw watch, history 214d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,28 +129,28 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": 19.91,
-      "cum_intraday_pct": -82.2,
-      "cum_close_to_close_pct": -78.66,
-      "overnight_ann_vol_pct": 26.69,
-      "intraday_ann_vol_pct": 112.87,
+      "cum_overnight_pct": 19.28,
+      "cum_intraday_pct": -82.64,
+      "cum_close_to_close_pct": -79.29,
+      "overnight_ann_vol_pct": 26.71,
+      "intraday_ann_vol_pct": 113.06,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "NUCL [Energy / Tabula] (126d to 2026-12-31): overnight +19.91% vs. intraday -82.20% (total -78.66%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "NUCL [Energy / Tabula] (126d to 2026-12-30): overnight +19.28% vs. intraday -82.64% (total -79.29%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "NUCL — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +19.91% / ID -82.20%",
-        "metric_secondary": "Tot -78.66%",
-        "summary": "NUCL [Energy / Tabula] (126d to 2026-12-31): overnight +19.91% vs. intraday -82.20% (total -78.66%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +19.28% / ID -82.64%",
+        "metric_secondary": "Tot -79.29%",
+        "summary": "NUCL [Energy / Tabula] (126d to 2026-12-30): overnight +19.28% vs. intraday -82.64% (total -79.29%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "NUCL",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
@@ -161,9 +161,9 @@
         },
         {
           "horizon_days": 5,
-          "signals": 57,
-          "mean_fwd_return_pct": 2.039,
-          "win_rate_pct": 40.4
+          "signals": 56,
+          "mean_fwd_return_pct": 2.449,
+          "win_rate_pct": 41.1
         },
         {
           "horizon_days": 20,
@@ -179,17 +179,17 @@
         }
       ],
       "peak_horizon_days": 5,
-      "brief_summary": "NUCL: peak forward edge at 5d (+2.04%, win rate 40.4%)."
+      "brief_summary": "NUCL: peak forward edge at 5d (+2.45%, win rate 41.1%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "NUCL",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "real_ohlc_bars": 215,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 214,
       "excluded_close_only_bars": 0,
-      "observations": 194,
+      "observations": 193,
       "position_switches": 16,
       "gross_return_pct": 16.92,
       "scenarios": [
@@ -219,7 +219,7 @@
           "drag_pct_pts": -17.31
         }
       ],
-      "brief_summary": "NUCL (real OHLC n=215, excl=0): gross +16.92%, 16 switches."
+      "brief_summary": "NUCL (real OHLC n=214, excl=0): gross +16.92%, 16 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -446,23 +446,23 @@
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "NUCL",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
       "lower_vol_mult": 1.5,
-      "avg_upper_barrier_pct": 8.93,
-      "avg_lower_barrier_pct": 8.93,
+      "avg_upper_barrier_pct": 8.86,
+      "avg_lower_barrier_pct": 8.86,
       "max_holding_days": 10,
-      "events_labeled": 194,
+      "events_labeled": 193,
       "counts": {
         "upper_hit": 70,
         "lower_hit": 108,
-        "vertical_expiry": 16
+        "vertical_expiry": 15
       },
-      "upper_hit_pct": 36.1,
-      "lower_hit_pct": 55.7,
-      "brief_summary": "NUCL (vol-scaled avg +8.93%/-8.93%, 10d): upper 36.1%, lower 55.7%, expiry 16."
+      "upper_hit_pct": 36.3,
+      "lower_hit_pct": 56.0,
+      "brief_summary": "NUCL (vol-scaled avg +8.86%/-8.86%, 10d): upper 36.3%, lower 56.0%, expiry 15."
     }
   }
 }

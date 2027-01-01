@@ -1,0 +1,50 @@
+{
+ "ticker": "REX",
+ "sic": "2860",
+ "pool": [
+  "PCU325193325193",
+  "PCU325180325180"
+ ],
+ "candidates": [
+  {
+   "series": "PCU325193325193",
+   "title": "PPI: Ethyl Alcohol / Ethanol Manufacturing (NAICS 325193)",
+   "r2": 0.44,
+   "beta": 1.51,
+   "n": 31
+  },
+  {
+   "series": "CPIAUCSL",
+   "title": "CPI-U All Urban Consumers SA (BLS CUSR0000SA0 / FRED CPIAUCSL)",
+   "r2": 0.236,
+   "beta": 9.77,
+   "n": 30
+  },
+  {
+   "series": "PCU325180325180",
+   "title": "PPI: Other Basic Inorganic Chemicals (NAICS 325180)",
+   "r2": 0.234,
+   "beta": 1.68,
+   "n": 31
+  }
+ ],
+ "n_obs": 31,
+ "generic": {
+  "series": "PCU325193325193",
+  "r2": 0.44,
+  "beta": 1.51,
+  "n": 31
+ },
+ "method": "generic industry index",
+ "series_id": "PCU325193325193",
+ "components": [
+  {
+   "series": "PCU325193325193",
+   "weight": 1.0
+  }
+ ],
+ "r2": 0.44,
+ "beta": 1.51,
+ "why": "A fitted composite does not explain revenue clearly better (R\u00b2 0.44 vs 0.44), so the generic industry index stays.",
+ "flags": []
+}

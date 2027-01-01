@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "APA — Volatility Clustering",
-        "summary": "Volatility clustering (APA, as of 2026-12-31): regime `normal_vol` (20d ann. vol 46.18%, 74.4th pct; 63d ann. vol 42.08%, 66.4th pct; EWMA vol 39.37%). Autocorrelation check (APA): raw lag-1 0.0260 vs. |r| lag-1 0.2146, lag-5 0.2068, lag-10 0.1654 (r^2 lag-1 0.0922, clustering spread 0.1886; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (APA, as of 2026-12-30): regime `normal_vol` (20d ann. vol 46.47%, 75.0th pct; 63d ann. vol 42.92%, 68.8th pct; EWMA vol 40.53%). Autocorrelation check (APA): raw lag-1 0.0259 vs. |r| lag-1 0.2145, lag-5 0.2068, lag-10 0.1653 (r^2 lag-1 0.0922, clustering spread 0.1886; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "APA — Regime Momentum",
-        "summary": "Regime momentum (APA, as of 2026-12-31): `negative_or_choppy` (63d -1.53%, 20d -11.13%, 126d +31.88%; 20d vol 46.18%, 74th pct). Rebound vs. trend context (APA): last 5 sessions +2.66% (sub-75th pct vol window, history 12006d/141d target)."
+        "summary": "Regime momentum (APA, as of 2026-12-30): `volatile_trend` (63d +3.39%, 20d -9.77%, 126d +34.77%; 20d vol 46.47%, 75th pct). Rebound vs. trend context (APA): last 5 sessions +3.84% (elevated vol rebound/whipsaw watch, history 12005d/141d target)."
       },
       {
         "title": "APA — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +18.39% / ID +11.39%",
-        "metric_secondary": "Tot +31.88%",
-        "summary": "APA [Energy / Tabula] (126d to 2026-12-31): overnight +18.39% vs. intraday +11.39% (total +31.88%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +16.97% / ID +15.22%",
+        "metric_secondary": "Tot +34.77%",
+        "summary": "APA [Energy / Tabula] (126d to 2026-12-30): overnight +16.97% vs. intraday +15.22% (total +34.77%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (APA, as of 2026-12-31): regime `normal_vol` (20d ann. vol 46.18%, 74.4th pct; 63d ann. vol 42.08%, 66.4th pct; EWMA vol 39.37%). Autocorrelation check (APA): raw lag-1 0.0260 vs. |r| lag-1 0.2146, lag-5 0.2068, lag-10 0.1654 (r^2 lag-1 0.0922, clustering spread 0.1886; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (APA, as of 2026-12-31): `negative_or_choppy` (63d -1.53%, 20d -11.13%, 126d +31.88%; 20d vol 46.18%, 74th pct). Rebound vs. trend context (APA): last 5 sessions +2.66% (sub-75th pct vol window, history 12006d/141d target).",
-      "APA [Energy / Tabula] (126d to 2026-12-31): overnight +18.39% vs. intraday +11.39% (total +31.88%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (APA, as of 2026-12-30): regime `normal_vol` (20d ann. vol 46.47%, 75.0th pct; 63d ann. vol 42.92%, 68.8th pct; EWMA vol 40.53%). Autocorrelation check (APA): raw lag-1 0.0259 vs. |r| lag-1 0.2145, lag-5 0.2068, lag-10 0.1653 (r^2 lag-1 0.0922, clustering spread 0.1886; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (APA, as of 2026-12-30): `volatile_trend` (63d +3.39%, 20d -9.77%, 126d +34.77%; 20d vol 46.47%, 75th pct). Rebound vs. trend context (APA): last 5 sessions +3.84% (elevated vol rebound/whipsaw watch, history 12005d/141d target).",
+      "APA [Energy / Tabula] (126d to 2026-12-30): overnight +16.97% vs. intraday +15.22% (total +34.77%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "APA",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 12006,
+      "as_of": "2026-12-30",
+      "bars_count": 12005,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 46.18,
-      "med_annualized_vol_pct": 42.08,
-      "ewma_annualized_vol_pct": 39.37,
-      "vol_percentile": 74.39,
-      "med_vol_percentile": 66.38,
-      "autocorr_raw_lag1": 0.026,
-      "autocorr_abs_lag1": 0.2146,
+      "annualized_vol_pct": 46.47,
+      "med_annualized_vol_pct": 42.92,
+      "ewma_annualized_vol_pct": 40.53,
+      "vol_percentile": 75.01,
+      "med_vol_percentile": 68.78,
+      "autocorr_raw_lag1": 0.0259,
+      "autocorr_abs_lag1": 0.2145,
       "autocorr_abs_lag5": 0.2068,
-      "autocorr_abs_lag10": 0.1654,
+      "autocorr_abs_lag10": 0.1653,
       "autocorr_sq_lag1": 0.0922,
       "autocorr_sq_lag5": 0.2361,
       "abs_minus_raw_lag1": 0.1886,
       "brief_bullets": [
-        "Volatility clustering (APA, as of 2026-12-31): regime `normal_vol` (20d ann. vol 46.18%, 74.4th pct; 63d ann. vol 42.08%, 66.4th pct; EWMA vol 39.37%).",
-        "Autocorrelation check (APA): raw lag-1 0.0260 vs. |r| lag-1 0.2146, lag-5 0.2068, lag-10 0.1654 (r^2 lag-1 0.0922, clustering spread 0.1886; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (APA, as of 2026-12-30): regime `normal_vol` (20d ann. vol 46.47%, 75.0th pct; 63d ann. vol 42.92%, 68.8th pct; EWMA vol 40.53%).",
+        "Autocorrelation check (APA): raw lag-1 0.0259 vs. |r| lag-1 0.2145, lag-5 0.2068, lag-10 0.1653 (r^2 lag-1 0.0922, clustering spread 0.1886; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "Volatility clustering (APA, as of 2026-12-31): regime `normal_vol` (20d ann. vol 46.18%, 74.4th pct; 63d ann. vol 42.08%, 66.4th pct; EWMA vol 39.37%). Autocorrelation check (APA): raw lag-1 0.0260 vs. |r| lag-1 0.2146, lag-5 0.2068, lag-10 0.1654 (r^2 lag-1 0.0922, clustering spread 0.1886; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (APA, as of 2026-12-30): regime `normal_vol` (20d ann. vol 46.47%, 75.0th pct; 63d ann. vol 42.92%, 68.8th pct; EWMA vol 40.53%). Autocorrelation check (APA): raw lag-1 0.0259 vs. |r| lag-1 0.2145, lag-5 0.2068, lag-10 0.1653 (r^2 lag-1 0.0922, clustering spread 0.1886; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "APA",
       "subsector": "energy",
       "pair_symbol": "DHT",
-      "normalized_distance": 0.1433,
+      "normalized_distance": 0.1419,
       "overlap_obs": 252,
-      "adf_t_stat": -2.801,
+      "adf_t_stat": -2.86,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "APA / DHT (energy): failed Engle-Granger cointegration (t=-2.80); half-life omitted."
+      "brief_summary": "APA / DHT (energy): failed Engle-Granger cointegration (t=-2.86); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "APA",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 12006,
+      "as_of": "2026-12-30",
+      "bars_count": 12005,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -1.53,
-      "momentum_20d_pct": -11.13,
-      "momentum_126d_pct": 31.88,
-      "recent_5d_pct": 2.66,
-      "ann_vol_pct": 46.18,
-      "vol_percentile": 74.4,
-      "regime": "negative_or_choppy",
+      "momentum_pct": 3.39,
+      "momentum_20d_pct": -9.77,
+      "momentum_126d_pct": 34.77,
+      "recent_5d_pct": 3.84,
+      "ann_vol_pct": 46.47,
+      "vol_percentile": 75.0,
+      "regime": "volatile_trend",
       "brief_bullets": [
-        "Regime momentum (APA, as of 2026-12-31): `negative_or_choppy` (63d -1.53%, 20d -11.13%, 126d +31.88%; 20d vol 46.18%, 74th pct).",
-        "Rebound vs. trend context (APA): last 5 sessions +2.66% (sub-75th pct vol window, history 12006d/141d target)."
+        "Regime momentum (APA, as of 2026-12-30): `volatile_trend` (63d +3.39%, 20d -9.77%, 126d +34.77%; 20d vol 46.47%, 75th pct).",
+        "Rebound vs. trend context (APA): last 5 sessions +3.84% (elevated vol rebound/whipsaw watch, history 12005d/141d target)."
       ],
-      "brief_summary": "Regime momentum (APA, as of 2026-12-31): `negative_or_choppy` (63d -1.53%, 20d -11.13%, 126d +31.88%; 20d vol 46.18%, 74th pct). Rebound vs. trend context (APA): last 5 sessions +2.66% (sub-75th pct vol window, history 12006d/141d target)."
+      "brief_summary": "Regime momentum (APA, as of 2026-12-30): `volatile_trend` (63d +3.39%, 20d -9.77%, 126d +34.77%; 20d vol 46.47%, 75th pct). Rebound vs. trend context (APA): last 5 sessions +3.84% (elevated vol rebound/whipsaw watch, history 12005d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,28 +129,28 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": 18.39,
-      "cum_intraday_pct": 11.39,
-      "cum_close_to_close_pct": 31.88,
-      "overnight_ann_vol_pct": 26.73,
-      "intraday_ann_vol_pct": 32.24,
+      "cum_overnight_pct": 16.97,
+      "cum_intraday_pct": 15.22,
+      "cum_close_to_close_pct": 34.77,
+      "overnight_ann_vol_pct": 26.6,
+      "intraday_ann_vol_pct": 31.98,
       "dominant_session": "overnight_close_to_open",
-      "brief_summary": "APA [Energy / Tabula] (126d to 2026-12-31): overnight +18.39% vs. intraday +11.39% (total +31.88%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "APA [Energy / Tabula] (126d to 2026-12-30): overnight +16.97% vs. intraday +15.22% (total +34.77%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "APA — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +18.39% / ID +11.39%",
-        "metric_secondary": "Tot +31.88%",
-        "summary": "APA [Energy / Tabula] (126d to 2026-12-31): overnight +18.39% vs. intraday +11.39% (total +31.88%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +16.97% / ID +15.22%",
+        "metric_secondary": "Tot +34.77%",
+        "summary": "APA [Energy / Tabula] (126d to 2026-12-30): overnight +16.97% vs. intraday +15.22% (total +34.77%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "APA",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
@@ -167,13 +167,13 @@
         },
         {
           "horizon_days": 20,
-          "signals": 6379,
-          "mean_fwd_return_pct": 0.692,
-          "win_rate_pct": 52.2
+          "signals": 6378,
+          "mean_fwd_return_pct": 0.694,
+          "win_rate_pct": 52.3
         },
         {
           "horizon_days": 60,
-          "signals": 6357,
+          "signals": 6356,
           "mean_fwd_return_pct": 1.914,
           "win_rate_pct": 53.6
         }
@@ -186,10 +186,10 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "APA",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "real_ohlc_bars": 11997,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 11996,
       "excluded_close_only_bars": 9,
-      "observations": 11976,
+      "observations": 11975,
       "position_switches": 1222,
       "gross_return_pct": 46.67,
       "scenarios": [
@@ -219,7 +219,7 @@
           "drag_pct_pts": -146.67
         }
       ],
-      "brief_summary": "APA (real OHLC n=11997, excl=9): gross +46.67%, 1222 switches."
+      "brief_summary": "APA (real OHLC n=11996, excl=9): gross +46.67%, 1222 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -446,7 +446,7 @@
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "APA",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 3.7,
       "avg_lower_barrier_pct": 3.7,
       "max_holding_days": 10,
-      "events_labeled": 11985,
+      "events_labeled": 11984,
       "counts": {
         "upper_hit": 5589,
         "lower_hit": 5153,
-        "vertical_expiry": 1243
+        "vertical_expiry": 1242
       },
       "upper_hit_pct": 46.6,
       "lower_hit_pct": 43.0,
-      "brief_summary": "APA (vol-scaled avg +3.7%/-3.7%, 10d): upper 46.6%, lower 43.0%, expiry 1243."
+      "brief_summary": "APA (vol-scaled avg +3.7%/-3.7%, 10d): upper 46.6%, lower 43.0%, expiry 1242."
     }
   }
 }

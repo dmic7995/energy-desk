@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "TWMIF — Volatility Clustering",
-        "summary": "Volatility clustering (TWMIF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 55.17%, 71.7th pct; 63d ann. vol 61.70%, 75.4th pct; EWMA vol 55.57%). Autocorrelation check (TWMIF): raw lag-1 0.0042 vs. |r| lag-1 0.1074, lag-5 0.0795, lag-10 0.0436 (r^2 lag-1 0.0361, clustering spread 0.1032; vol term structure: normal_or_flat)."
+        "summary": "Volatility clustering (TWMIF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 56.97%, 74.1th pct; 63d ann. vol 62.17%, 75.8th pct; EWMA vol 57.42%). Autocorrelation check (TWMIF): raw lag-1 0.0042 vs. |r| lag-1 0.1073, lag-5 0.0794, lag-10 0.0436 (r^2 lag-1 0.0361, clustering spread 0.1031; vol term structure: normal_or_flat)."
       },
       {
         "title": "TWMIF — Regime Momentum",
-        "summary": "Regime momentum (TWMIF, as of 2026-12-31): `negative_or_choppy` (63d -6.97%, 20d -7.30%, 126d +33.33%; 20d vol 55.17%, 72th pct). Rebound vs. trend context (TWMIF): last 5 sessions +6.11% (sub-75th pct vol window, history 2294d/141d target)."
+        "summary": "Regime momentum (TWMIF, as of 2026-12-31): `negative_or_choppy` (63d -4.88%, 20d -5.22%, 126d +36.32%; 20d vol 56.97%, 74th pct). Rebound vs. trend context (TWMIF): last 5 sessions +8.49% (sub-75th pct vol window, history 2294d/141d target)."
       },
       {
         "title": "TWMIF — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +45.56% / ID -8.40%",
-        "metric_secondary": "Tot +33.33%",
-        "summary": "TWMIF [Energy / Tabula] (126d to 2026-12-31): overnight +45.56% vs. intraday -8.40% (total +33.33%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +45.56% / ID -6.35%",
+        "metric_secondary": "Tot +36.32%",
+        "summary": "TWMIF [Energy / Tabula] (126d to 2026-12-31): overnight +45.56% vs. intraday -6.35% (total +36.32%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (TWMIF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 55.17%, 71.7th pct; 63d ann. vol 61.70%, 75.4th pct; EWMA vol 55.57%). Autocorrelation check (TWMIF): raw lag-1 0.0042 vs. |r| lag-1 0.1074, lag-5 0.0795, lag-10 0.0436 (r^2 lag-1 0.0361, clustering spread 0.1032; vol term structure: normal_or_flat).",
-      "Regime momentum (TWMIF, as of 2026-12-31): `negative_or_choppy` (63d -6.97%, 20d -7.30%, 126d +33.33%; 20d vol 55.17%, 72th pct). Rebound vs. trend context (TWMIF): last 5 sessions +6.11% (sub-75th pct vol window, history 2294d/141d target).",
-      "TWMIF [Energy / Tabula] (126d to 2026-12-31): overnight +45.56% vs. intraday -8.40% (total +33.33%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (TWMIF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 56.97%, 74.1th pct; 63d ann. vol 62.17%, 75.8th pct; EWMA vol 57.42%). Autocorrelation check (TWMIF): raw lag-1 0.0042 vs. |r| lag-1 0.1073, lag-5 0.0794, lag-10 0.0436 (r^2 lag-1 0.0361, clustering spread 0.1031; vol term structure: normal_or_flat).",
+      "Regime momentum (TWMIF, as of 2026-12-31): `negative_or_choppy` (63d -4.88%, 20d -5.22%, 126d +36.32%; 20d vol 56.97%, 74th pct). Rebound vs. trend context (TWMIF): last 5 sessions +8.49% (sub-75th pct vol window, history 2294d/141d target).",
+      "TWMIF [Energy / Tabula] (126d to 2026-12-31): overnight +45.56% vs. intraday -6.35% (total +36.32%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -45,23 +45,23 @@
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "normal_or_flat",
-      "annualized_vol_pct": 55.17,
-      "med_annualized_vol_pct": 61.7,
-      "ewma_annualized_vol_pct": 55.57,
-      "vol_percentile": 71.68,
-      "med_vol_percentile": 75.39,
+      "annualized_vol_pct": 56.97,
+      "med_annualized_vol_pct": 62.17,
+      "ewma_annualized_vol_pct": 57.42,
+      "vol_percentile": 74.1,
+      "med_vol_percentile": 75.75,
       "autocorr_raw_lag1": 0.0042,
-      "autocorr_abs_lag1": 0.1074,
-      "autocorr_abs_lag5": 0.0795,
+      "autocorr_abs_lag1": 0.1073,
+      "autocorr_abs_lag5": 0.0794,
       "autocorr_abs_lag10": 0.0436,
       "autocorr_sq_lag1": 0.0361,
       "autocorr_sq_lag5": 0.0352,
-      "abs_minus_raw_lag1": 0.1032,
+      "abs_minus_raw_lag1": 0.1031,
       "brief_bullets": [
-        "Volatility clustering (TWMIF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 55.17%, 71.7th pct; 63d ann. vol 61.70%, 75.4th pct; EWMA vol 55.57%).",
-        "Autocorrelation check (TWMIF): raw lag-1 0.0042 vs. |r| lag-1 0.1074, lag-5 0.0795, lag-10 0.0436 (r^2 lag-1 0.0361, clustering spread 0.1032; vol term structure: normal_or_flat)."
+        "Volatility clustering (TWMIF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 56.97%, 74.1th pct; 63d ann. vol 62.17%, 75.8th pct; EWMA vol 57.42%).",
+        "Autocorrelation check (TWMIF): raw lag-1 0.0042 vs. |r| lag-1 0.1073, lag-5 0.0794, lag-10 0.0436 (r^2 lag-1 0.0361, clustering spread 0.1031; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (TWMIF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 55.17%, 71.7th pct; 63d ann. vol 61.70%, 75.4th pct; EWMA vol 55.57%). Autocorrelation check (TWMIF): raw lag-1 0.0042 vs. |r| lag-1 0.1074, lag-5 0.0795, lag-10 0.0436 (r^2 lag-1 0.0361, clustering spread 0.1032; vol term structure: normal_or_flat)."
+      "brief_summary": "Volatility clustering (TWMIF, as of 2026-12-31): regime `normal_vol` (20d ann. vol 56.97%, 74.1th pct; 63d ann. vol 62.17%, 75.8th pct; EWMA vol 57.42%). Autocorrelation check (TWMIF): raw lag-1 0.0042 vs. |r| lag-1 0.1073, lag-5 0.0794, lag-10 0.0436 (r^2 lag-1 0.0361, clustering spread 0.1031; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "TWMIF",
       "subsector": "energy",
       "pair_symbol": "WHK",
-      "normalized_distance": 0.2603,
-      "overlap_obs": 143,
-      "adf_t_stat": -2.572,
+      "normalized_distance": 0.2605,
+      "overlap_obs": 142,
+      "adf_t_stat": -2.559,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "TWMIF / WHK (energy): failed Engle-Granger cointegration (t=-2.57); half-life omitted."
+      "brief_summary": "TWMIF / WHK (energy): failed Engle-Granger cointegration (t=-2.56); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -108,18 +108,18 @@
       "bars_count": 2294,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -6.97,
-      "momentum_20d_pct": -7.3,
-      "momentum_126d_pct": 33.33,
-      "recent_5d_pct": 6.11,
-      "ann_vol_pct": 55.17,
-      "vol_percentile": 71.7,
+      "momentum_pct": -4.88,
+      "momentum_20d_pct": -5.22,
+      "momentum_126d_pct": 36.32,
+      "recent_5d_pct": 8.49,
+      "ann_vol_pct": 56.97,
+      "vol_percentile": 74.1,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (TWMIF, as of 2026-12-31): `negative_or_choppy` (63d -6.97%, 20d -7.30%, 126d +33.33%; 20d vol 55.17%, 72th pct).",
-        "Rebound vs. trend context (TWMIF): last 5 sessions +6.11% (sub-75th pct vol window, history 2294d/141d target)."
+        "Regime momentum (TWMIF, as of 2026-12-31): `negative_or_choppy` (63d -4.88%, 20d -5.22%, 126d +36.32%; 20d vol 56.97%, 74th pct).",
+        "Rebound vs. trend context (TWMIF): last 5 sessions +8.49% (sub-75th pct vol window, history 2294d/141d target)."
       ],
-      "brief_summary": "Regime momentum (TWMIF, as of 2026-12-31): `negative_or_choppy` (63d -6.97%, 20d -7.30%, 126d +33.33%; 20d vol 55.17%, 72th pct). Rebound vs. trend context (TWMIF): last 5 sessions +6.11% (sub-75th pct vol window, history 2294d/141d target)."
+      "brief_summary": "Regime momentum (TWMIF, as of 2026-12-31): `negative_or_choppy` (63d -4.88%, 20d -5.22%, 126d +36.32%; 20d vol 56.97%, 74th pct). Rebound vs. trend context (TWMIF): last 5 sessions +8.49% (sub-75th pct vol window, history 2294d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -132,18 +132,18 @@
       "as_of": "2026-12-31",
       "sessions": 126,
       "cum_overnight_pct": 45.56,
-      "cum_intraday_pct": -8.4,
-      "cum_close_to_close_pct": 33.33,
+      "cum_intraday_pct": -6.35,
+      "cum_close_to_close_pct": 36.32,
       "overnight_ann_vol_pct": 40.0,
-      "intraday_ann_vol_pct": 31.94,
+      "intraday_ann_vol_pct": 32.17,
       "dominant_session": "overnight_close_to_open",
-      "brief_summary": "TWMIF [Energy / Tabula] (126d to 2026-12-31): overnight +45.56% vs. intraday -8.40% (total +33.33%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "TWMIF [Energy / Tabula] (126d to 2026-12-31): overnight +45.56% vs. intraday -6.35% (total +36.32%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "TWMIF — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +45.56% / ID -8.40%",
-        "metric_secondary": "Tot +33.33%",
-        "summary": "TWMIF [Energy / Tabula] (126d to 2026-12-31): overnight +45.56% vs. intraday -8.40% (total +33.33%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +45.56% / ID -6.35%",
+        "metric_secondary": "Tot +36.32%",
+        "summary": "TWMIF [Energy / Tabula] (126d to 2026-12-31): overnight +45.56% vs. intraday -6.35% (total +36.32%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
@@ -168,18 +168,18 @@
         {
           "horizon_days": 20,
           "signals": 1144,
-          "mean_fwd_return_pct": 1.629,
+          "mean_fwd_return_pct": 1.631,
           "win_rate_pct": 51.4
         },
         {
           "horizon_days": 60,
           "signals": 1124,
-          "mean_fwd_return_pct": 8.214,
+          "mean_fwd_return_pct": 8.216,
           "win_rate_pct": 49.4
         }
       ],
       "peak_horizon_days": 60,
-      "brief_summary": "TWMIF: peak forward edge at 60d (+8.21%, win rate 49.4%)."
+      "brief_summary": "TWMIF: peak forward edge at 60d (+8.22%, win rate 49.4%)."
     },
     "08_transaction_cost_sensitivity": {
       "quant": "transaction_cost_sensitivity",
@@ -456,13 +456,13 @@
       "max_holding_days": 10,
       "events_labeled": 2272,
       "counts": {
-        "upper_hit": 923,
+        "upper_hit": 924,
         "lower_hit": 812,
-        "vertical_expiry": 537
+        "vertical_expiry": 536
       },
-      "upper_hit_pct": 40.6,
+      "upper_hit_pct": 40.7,
       "lower_hit_pct": 35.7,
-      "brief_summary": "TWMIF (vol-scaled avg +5.03%/-5.03%, 10d): upper 40.6%, lower 35.7%, expiry 537."
+      "brief_summary": "TWMIF (vol-scaled avg +5.03%/-5.03%, 10d): upper 40.7%, lower 35.7%, expiry 536."
     }
   }
 }

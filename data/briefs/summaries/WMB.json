@@ -6,24 +6,22 @@
   "sector": "Energy",
   "industry": "Oil & Gas Midstream",
   "subsector": "Midstream & LNG Infrastructure",
-  "ppi_series": "CUSTOM_GAS_PIPE_SPLICED",
-  "ppi_name": "Spliced Gas Pipeline & Storage PPI (PCU486210486210 2022-05+ spliced onto PCU221210221210 2017-01..2022-04)",
-  "deflator_type": "Spliced BLS NAICS PPI",
+  "ppi_series": "CUSTOM_FIT_WMB",
+  "ppi_name": "Custom-fitted output-price composite for WMB",
+  "deflator_type": "custom-fitted composite",
   "deflator_components": [
     {
-      "series": "PCU486210486210",
-      "weight": 1.0,
-      "window": "2022-05+",
-      "label": "Pipeline Transportation of Natural Gas (NAICS 486210)"
+      "series": "PCU221210221210",
+      "weight": 0.79,
+      "label": "PPI: Natural Gas Distribution (NAICS 221210)"
     },
     {
-      "series": "PCU221210221210",
-      "weight": 1.0,
-      "window": "2017-01..2022-04 (ratio-spliced)",
-      "label": "Natural Gas Distribution (NAICS 221210)"
+      "series": "WPU0532",
+      "weight": 0.21,
+      "label": "PPI: Natural Gas Liquids / LPG (BLS WPU0532)"
     }
   ],
-  "deflator_rationale": "Splicing NAICS 486210 (Pipeline Transportation of Natural Gas, 2022-05+) onto NAICS 221210 (Natural Gas Distribution, 2017-01..2022-04) provides a continuous Q1 2018+ fee-based gas infrastructure deflator.",
+  "deflator_rationale": "Weights fitted to the company's own revenue changes over the output-price indices of its segments: 79% PPI: Natural Gas Distribution (NAICS 221210), 21% PPI: Natural Gas Liquids / LPG (BLS WPU0532) (R\u00b2 0.82 vs 0.47 generic). Candidates scored (R\u00b2 of revenue changes on price changes): PCU221210221210 0.722; WPU0532 0.719; CUSTOM_GAS_PIPE_SPLICED 0.466; CPIAUCSL 0.24.",
   "cash_flow_basis_check": "PRE-APPLICATION CHECK: Fee-based midstream/LNG tollbooths earn contracted margins rather than spot commodity revenue; deflating pass-through gas revenue can overstate/understate volume, making deflated quarterly OCF & FCF (vs. both Spliced Gas Pipeline PPI and CPIAUCSL) the cleaner real-cash-flow truth test.",
   "quarterly_coverage": {
     "start_q": "2018Q1",
@@ -41,7 +39,7 @@
   "primary_commodity": "NG",
   "compiled_date": "2026-12-31",
   "price": 72.64,
-  "price_date": "2026-12-29",
+  "price_date": "2026-12-30",
   "currency": "USD",
   "financial_currency": "USD",
   "market_cap": 90814709760.0,
@@ -86,21 +84,21 @@
     "pending": false
   },
   "returns": {
-    "close": 74.47,
-    "date": "2026-12-29",
-    "1d": 0.3503570947311685,
-    "1w": 1.0722041259500381,
-    "1m": 10.934008639952332,
-    "3m": 8.509398222351749,
-    "6m": 0.17487220877050458,
-    "1y": 25.117607526881702,
-    "5y": 193.76725838264298,
-    "ytd": 22.382908792111756,
+    "close": 74.04,
+    "date": "2026-12-30",
+    "1d": -0.5774137236470911,
+    "1w": 0.6388473562593644,
+    "1m": 9.429500443393458,
+    "3m": 8.93041047520966,
+    "6m": 1.7452246805002236,
+    "1y": 23.812709030100354,
+    "5y": 188.54247856586127,
+    "ytd": 21.676253081347575,
     "hi52": 80.08,
     "lo52": 58.49,
     "hi52_date": "2026-05-20",
     "lo52_date": "2026-01-06",
-    "1y_real_cpi": 20.974800115057015
+    "1y_real_cpi": 19.713108511941545
   },
   "quarterly_financials": [
     {
@@ -383,32 +381,32 @@
       "n_fcf_valid": 35,
       "base_a_ppi_q": "2018Q1",
       "base_a_cpi_q": "2018Q1",
-      "base_a_ppi": 64.53373333333333,
+      "base_a_ppi": 100.7873,
       "base_a_cpi": 249.3216666666667,
       "base_ppi_q": "2026Q3",
       "base_cpi_q": "2026Q3",
-      "base_b_ppi": 103.36,
+      "base_b_ppi": 147.42986666666667,
       "base_b_cpi": 334.414,
       "cv_nominal": 0.30436076545472046,
-      "cv_real": 0.1744654671046453,
-      "cv_ratio": 1.744533004185655,
+      "cv_real": 0.1385604405762114,
+      "cv_ratio": 2.196592073387029,
       "nom_max_min": 2.8125707814269534,
-      "real_max_min": 1.822983681166862,
+      "real_max_min": 1.553922006144106,
       "ocf_cv_nominal": 0.2612669114405497,
-      "ocf_cv_real_ppi": 0.16317696813012897,
-      "ocf_cv_ratio_ppi": 1.6011261542265989,
+      "ocf_cv_real_ppi": 0.19597304687080577,
+      "ocf_cv_ratio_ppi": 1.3331777793544668,
       "ocf_mean_nominal": 1160285714.2857144,
-      "ocf_mean_real_ppi": 1391727758.0609279,
+      "ocf_mean_real_ppi": 1393737923.7079675,
       "ocf_mean_real_cpi": 1332409653.1641757
     },
     "recent_quarters": [
       {
         "qkey": "2024Q4",
         "rev": 3411000000.0,
-        "ppi_idx": 98.12467750257998,
-        "real_rev": 3476189768.7870774,
+        "ppi_idx": 90.31037582615554,
+        "real_rev": 3776974648.5897274,
         "nom_rev_rank": 11,
-        "real_rev_rank": 12,
+        "real_rev_rank": 11,
         "eps": 0.40000000000000013,
         "cpi_idx": 94.66938186399692,
         "real_eps_cpi": 0.4225230926031022,
@@ -420,10 +418,10 @@
       {
         "qkey": "2025Q1",
         "rev": 4187000000.0,
-        "ppi_idx": 98.68421052631578,
-        "real_rev": 4242826666.666667,
+        "ppi_idx": 96.26805604291849,
+        "real_rev": 4349313959.485523,
         "nom_rev_rank": 4,
-        "real_rev_rank": 7,
+        "real_rev_rank": 4,
         "eps": 0.56,
         "cpi_idx": 95.53278271842686,
         "real_eps_cpi": 0.5861862117536584,
@@ -435,10 +433,10 @@
       {
         "qkey": "2025Q2",
         "rev": 3378000000.0,
-        "ppi_idx": 104.67331011351911,
-        "real_rev": 3227183697.865798,
+        "ppi_idx": 93.21629990847626,
+        "real_rev": 3623829741.4901304,
         "nom_rev_rank": 13,
-        "real_rev_rank": 24,
+        "real_rev_rank": 14,
         "eps": 0.45,
         "cpi_idx": 95.92471208342553,
         "real_eps_cpi": 0.46911790530956804,
@@ -450,10 +448,10 @@
       {
         "qkey": "2025Q3",
         "rev": 3491000000.0,
-        "ppi_idx": 100.64596233230134,
-        "real_rev": 3468594188.08458,
+        "ppi_idx": 92.06653287800572,
+        "real_rev": 3791823033.703037,
         "nom_rev_rank": 10,
-        "real_rev_rank": 14,
+        "real_rev_rank": 10,
         "eps": 0.53,
         "cpi_idx": 96.65713756003036,
         "real_eps_cpi": 0.5483299147678934,
@@ -465,10 +463,10 @@
       {
         "qkey": "2025Q4",
         "rev": 3843000000.0,
-        "ppi_idx": 101.34545923632612,
-        "real_rev": 3791980448.8117814,
+        "ppi_idx": 94.21826784984316,
+        "real_rev": 4078826842.926721,
         "nom_rev_rank": 8,
-        "real_rev_rank": 10,
+        "real_rev_rank": 8,
         "eps": 0.6000000000000001,
         "cpi_idx": 97.34849617539936,
         "real_eps_cpi": 0.6163423407372821,
@@ -480,10 +478,10 @@
       {
         "qkey": "2026Q1",
         "rev": 4718000000.0,
-        "ppi_idx": 104.50141898864811,
-        "real_rev": 4514771230.53469,
+        "ppi_idx": 101.17757686366579,
+        "real_rev": 4663088548.1250305,
         "nom_rev_rank": 2,
-        "real_rev_rank": 6,
+        "real_rev_rank": 1,
         "eps": 0.7,
         "cpi_idx": 98.1160079023805,
         "real_eps_cpi": 0.7134411753650411,
@@ -495,10 +493,10 @@
       {
         "qkey": "2026Q2",
         "rev": 3379000000.0,
-        "ppi_idx": 99.93679050567596,
-        "real_rev": 3381137199.726349,
+        "ppi_idx": 99.53464879119925,
+        "real_rev": 3394797732.2835217,
         "nom_rev_rank": 12,
-        "real_rev_rank": 18,
+        "real_rev_rank": 17,
         "eps": 0.68,
         "cpi_idx": 99.57258567723441,
         "real_eps_cpi": 0.6829188931622477,
@@ -513,7 +511,7 @@
         "ppi_idx": 100.0,
         "real_rev": 3221000000.0,
         "nom_rev_rank": 15,
-        "real_rev_rank": 25,
+        "real_rev_rank": 24,
         "eps": null,
         "cpi_idx": 100.0,
         "real_eps_cpi": null,
@@ -531,16 +529,16 @@
         "net_income": 2618000000.0,
         "ocf": 5898000000.0,
         "fcf": 899000000.0,
-        "ppi_avg": 104.74216666666666,
+        "ppi_avg": 138.49899166666668,
         "cpi_avg": 321.9619090909091,
-        "real_rev_2018q1": 7288698426.135288,
-        "real_rev": 11673892558.393389,
+        "real_rev_2018q1": 8608826278.458466,
+        "real_rev": 12592837692.741322,
         "real_eps_cpi_2018q1": null,
         "real_eps_cpi": null,
-        "real_ocf_ppi_2018q1": 3633875174.754516,
-        "real_ocf_ppi": 5820170609.417092,
-        "real_fcf_ppi_2018q1": 553891790.7942201,
-        "real_fcf_ppi": 887136890.1095229,
+        "real_ocf_ppi_2018q1": 4292042044.8307714,
+        "real_ocf_ppi": 6278322629.906029,
+        "real_fcf_ppi_2018q1": 654212580.2480271,
+        "real_fcf_ppi": 956970505.9826245,
         "crack_proxy": null
       },
       {
@@ -550,16 +548,16 @@
         "net_income": 2225000000.0,
         "ocf": 4974000000.0,
         "fcf": 2296000000.0,
-        "ppi_avg": 101.06458333333335,
+        "ppi_avg": 131.63838333333334,
         "cpi_avg": 313.6981666666667,
-        "real_rev_2018q1": 6866215756.756199,
-        "real_rev": 10997226163.138256,
+        "real_rev_2018q1": 8232901449.083429,
+        "real_rev": 12042941550.355816,
         "real_eps_cpi_2018q1": null,
         "real_eps_cpi": null,
-        "real_ocf_ppi_2018q1": 3176095710.416194,
-        "real_ocf_ppi": 5086971350.827646,
-        "real_fcf_ppi_2018q1": 1466086801.5913916,
-        "real_fcf_ppi": 2348147611.8818407,
+        "real_ocf_ppi_2018q1": 3808281577.95415,
+        "real_ocf_ppi": 5570686438.339982,
+        "real_fcf_ppi_2018q1": 1757904001.4038458,
+        "real_fcf_ppi": 2571430651.8754725,
         "crack_proxy": null
       },
       {
@@ -569,16 +567,16 @@
         "net_income": 3179000000.0,
         "ocf": 5938000000.0,
         "fcf": 3371000000.0,
-        "ppi_avg": 103.40499999999999,
+        "ppi_avg": 133.77718333333334,
         "cpi_avg": 304.70300000000003,
-        "real_rev_2018q1": 6210291382.428316,
-        "real_rev": 9946669503.408926,
+        "real_rev_2018q1": 7497051420.203569,
+        "real_rev": 10966553239.086235,
         "real_eps_cpi_2018q1": null,
         "real_eps_cpi": null,
-        "real_ocf_ppi_2018q1": 3705829587.86648,
-        "real_ocf_ppi": 5935415888.980224,
-        "real_fcf_ppi_2018q1": 2103797834.4051707,
-        "real_fcf_ppi": 3369533001.3055463,
+        "real_ocf_ppi_2018q1": 4473670116.889639,
+        "real_ocf_ppi": 6544004937.563468,
+        "real_fcf_ppi_2018q1": 2539700566.5266037,
+        "real_fcf_ppi": 3715028737.710753,
         "crack_proxy": null
       },
       {
@@ -588,16 +586,16 @@
         "net_income": 2049000000.0,
         "ocf": 4889000000.0,
         "fcf": 2606000000.0,
-        "ppi_avg": 98.40426666666667,
+        "ppi_avg": 154.31225,
         "cpi_avg": 292.62641666666667,
-        "real_rev_2018q1": 7444666431.807834,
-        "real_rev": 11923697617.447481,
+        "real_rev_2018q1": 7414430348.854352,
+        "real_rev": 10845696608.013947,
         "real_eps_cpi_2018q1": null,
         "real_eps_cpi": null,
-        "real_ocf_ppi_2018q1": 3206216894.389403,
-        "real_ocf_ppi": 5135214733.236499,
-        "real_fcf_ppi_2018q1": 1709020500.4661043,
-        "real_fcf_ppi": 2737240661.651527,
+        "real_ocf_ppi_2018q1": 3193195029.5585737,
+        "real_ocf_ppi": 4670948794.624752,
+        "real_fcf_ppi_2018q1": 1702079412.3603277,
+        "real_fcf_ppi": 2489771437.6748013,
         "crack_proxy": null
       }
     ]
@@ -606,55 +604,55 @@
     "dcf": {
       "ok": true,
       "fcf_base": 2293000000.0,
-      "ke_default": 0.0758,
-      "ke_norm": 0.0805,
+      "ke_default": 0.0834,
+      "ke_norm": 0.08810000000000001,
       "beta_norm": 0.75,
       "beta_flag": false,
       "bear": {
         "ok": true,
-        "per_share": 20.70815158489502,
-        "enterprise_value": 25889383213.14514,
-        "equity_value": 25889383213.14514,
-        "pv_fcf": 13725390370.801296,
-        "pv_terminal": 12163992842.343845,
-        "terminal_fraction": 0.46984482952717344,
-        "discount": 0.0908,
+        "per_share": 18.873891168982926,
+        "enterprise_value": 23596186226.172634,
+        "equity_value": 23596186226.172634,
+        "pv_fcf": 13282228160.572756,
+        "pv_terminal": 10313958065.599878,
+        "terminal_fraction": 0.43710275748543415,
+        "discount": 0.0984,
         "growth": -0.026156812226020697,
         "terminal_growth": 0.015
       },
       "base": {
         "ok": true,
-        "per_share": 35.26480488179849,
-        "enterprise_value": 44088147789.47356,
-        "equity_value": 44088147789.47356,
-        "pv_fcf": 17082126534.649225,
-        "pv_terminal": 27006021254.824333,
-        "terminal_fraction": 0.6125460607640284,
-        "discount": 0.0758,
+        "per_share": 30.70079971223607,
+        "enterprise_value": 38382217043.44961,
+        "equity_value": 38382217043.44961,
+        "pv_fcf": 16487539308.553854,
+        "pv_terminal": 21894677734.895756,
+        "terminal_fraction": 0.5704380679758662,
+        "discount": 0.0834,
         "growth": 0.013843187773979304,
         "terminal_growth": 0.025
       },
       "bull": {
         "ok": true,
-        "per_share": 58.63098111902352,
-        "enterprise_value": 73300600110.5517,
-        "equity_value": 73300600110.5517,
-        "pv_fcf": 20718774830.95016,
-        "pv_terminal": 52581825279.60153,
-        "terminal_fraction": 0.7173450858560205,
-        "discount": 0.06580000000000001,
+        "per_share": 48.276581150461716,
+        "enterprise_value": 60355503218.18541,
+        "equity_value": 60355503218.18541,
+        "pv_fcf": 19956541421.643154,
+        "pv_terminal": 40398961796.54226,
+        "terminal_fraction": 0.6693500947295532,
+        "discount": 0.0734,
         "growth": 0.053843187773979305,
         "terminal_growth": 0.03
       },
       "normalized_beta_dcf": {
         "ok": true,
-        "per_share": 32.29496344870131,
-        "enterprise_value": 40375244557.69441,
-        "equity_value": 40375244557.69441,
-        "pv_fcf": 16710652539.364218,
-        "pv_terminal": 23664592018.330193,
-        "terminal_fraction": 0.5861163759519661,
-        "discount": 0.0805,
+        "per_share": 28.42807797621647,
+        "enterprise_value": 35540854610.91002,
+        "equity_value": 35540854610.91002,
+        "pv_fcf": 16135470007.42078,
+        "pv_terminal": 19405384603.489235,
+        "terminal_fraction": 0.5460021942615961,
+        "discount": 0.08810000000000001,
         "growth": 0.013843187773979304,
         "terminal_growth": 0.025
       }
@@ -686,18 +684,18 @@
     }
   },
   "technicals": {
-    "close": 74.47,
-    "sma50": 70.28680000000007,
-    "sma200": 72.37744999999994,
-    "rsi14": 61.07557680616547,
-    "rsi_ma14": 55.212054857168525,
-    "macd": 1.234464890594296,
-    "macd_signal": 0.8427238041272588,
-    "macd_hist": 0.3917410864670373,
-    "tenkan": 71.265,
-    "kijun": 69.575,
-    "span_a": 68.4525,
-    "span_b": 70.27,
+    "close": 74.04,
+    "sma50": 70.36000000000007,
+    "sma200": 72.37819999999995,
+    "rsi14": 59.18016212555497,
+    "rsi_ma14": 55.04646252058185,
+    "macd": 1.2434849746532564,
+    "macd_signal": 0.9228760382324583,
+    "macd_hist": 0.320608936420798,
+    "tenkan": 72.28,
+    "kijun": 69.62,
+    "span_a": 68.5425,
+    "span_b": 69.84,
     "cloud_posture": "Above Kumo (bullish)",
     "tri_peak_latest_top": {
       "structure": "tri_peak_top",
@@ -705,19 +703,19 @@
       "peaks": [
         {
           "type": "H",
-          "idx": 88,
+          "idx": 87,
           "date": "2026-10-29",
           "price": 76.0
         },
         {
           "type": "H",
-          "idx": 98,
+          "idx": 97,
           "date": "2026-11-12",
           "price": 70.45
         },
         {
           "type": "H",
-          "idx": 112,
+          "idx": 111,
           "date": "2026-12-03",
           "price": 74.85
         }
@@ -725,13 +723,13 @@
       "troughs": [
         {
           "type": "L",
-          "idx": 95,
+          "idx": 94,
           "date": "2026-11-09",
           "price": 63.68
         },
         {
           "type": "L",
-          "idx": 104,
+          "idx": 103,
           "date": "2026-11-20",
           "price": 64.04
         }
@@ -747,19 +745,19 @@
       "troughs": [
         {
           "type": "L",
-          "idx": 95,
+          "idx": 94,
           "date": "2026-11-09",
           "price": 63.68
         },
         {
           "type": "L",
-          "idx": 104,
+          "idx": 103,
           "date": "2026-11-20",
           "price": 64.04
         },
         {
           "type": "L",
-          "idx": 121,
+          "idx": 120,
           "date": "2026-12-16",
           "price": 67.42
         }
@@ -767,13 +765,13 @@
       "peaks": [
         {
           "type": "H",
-          "idx": 98,
+          "idx": 97,
           "date": "2026-11-12",
           "price": 70.45
         },
         {
           "type": "H",
-          "idx": 112,
+          "idx": 111,
           "date": "2026-12-03",
           "price": 74.85
         }
@@ -790,12 +788,12 @@
       "above_sma50": true,
       "above_sma100": true,
       "above_sma200": true,
-      "sma20": 72.127,
-      "sma50": 70.2868,
-      "sma100": 71.2847,
-      "sma200": 72.3774,
-      "ema21": 71.8605,
-      "dist_sma200_pct": 2.89,
+      "sma20": 72.307,
+      "sma50": 70.36,
+      "sma100": 71.3211,
+      "sma200": 72.3782,
+      "ema21": 72.0586,
+      "dist_sma200_pct": 2.3,
       "recent_cross": {
         "type": "death_cross",
         "date": "2026-10-26"
@@ -811,47 +809,47 @@
         "pattern": "Range / Mean-Reversion Band",
         "name": "Range / Mean-Reversion Band",
         "bias": "Range-Bound",
-        "relevance": "120-bar linear regression structure (R\u00b2=0.15); upper rail marks swing resistance and lower rail defines structural trend support.",
-        "trigger": "Midline $69.74",
-        "trigger_label": "Midline $69.74",
-        "trigger_price": 69.7398,
-        "projection": "Upper rail $74.79 (+3.0%); Mid $69.74",
-        "projection_num": 74.7873,
-        "target_arith": 74.7873,
-        "target_geom": 74.7873,
-        "invalidation": "Lower rail $64.69",
-        "invalidation_label": "Lower rail $64.69",
-        "invalidation_price": 64.6924,
+        "relevance": "120-bar linear regression structure (R\u00b2=0.13); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline $69.88",
+        "trigger_label": "Midline $69.88",
+        "trigger_price": 69.8794,
+        "projection": "Upper rail $74.98 (+3.2%); Mid $69.88",
+        "projection_num": 74.9764,
+        "target_arith": 74.9764,
+        "target_geom": 74.9764,
+        "invalidation": "Lower rail $64.78",
+        "invalidation_label": "Lower rail $64.78",
+        "invalidation_price": 64.7823,
         "implied_note": "",
         "geometry": {
           "upper": [
             [
-              "2026-07-10",
-              78.4196
+              "2026-07-13",
+              78.3133
             ],
             [
-              "2026-12-29",
-              74.7873
+              "2026-12-30",
+              74.9764
             ]
           ],
           "mid": [
             [
-              "2026-07-10",
-              73.3722
+              "2026-07-13",
+              73.2163
             ],
             [
-              "2026-12-29",
-              69.7398
+              "2026-12-30",
+              69.8794
             ]
           ],
           "lower": [
             [
-              "2026-07-10",
-              68.3247
+              "2026-07-13",
+              68.1193
             ],
             [
-              "2026-12-29",
-              64.6924
+              "2026-12-30",
+              64.7823
             ]
           ]
         }
@@ -864,18 +862,18 @@
         "name": "Rising Wedge",
         "bias": "Bearish Breakdown Bias",
         "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
-        "trigger": "Upper $75.69 / Lower $74.94",
-        "trigger_label": "Upper $75.69 / Lower $74.94",
-        "trigger_price": 74.9438,
-        "projection": "Breakout $77.58 | Breakdown $73.05",
-        "projection_num": 73.0537,
-        "target_arith": 73.0537,
-        "target_geom": 72.9329,
-        "target_down_arith": 73.0537,
-        "target_down_geom": 72.9329,
-        "invalidation": "Upper rail $75.69",
-        "invalidation_label": "Upper rail $75.69",
-        "invalidation_price": 75.6937,
+        "trigger": "Upper $76.28 / Lower $75.53",
+        "trigger_label": "Upper $76.28 / Lower $75.53",
+        "trigger_price": 75.525,
+        "projection": "Breakout $78.17 | Breakdown $73.64",
+        "projection_num": 73.635,
+        "target_arith": 73.635,
+        "target_geom": 73.4986,
+        "target_down_arith": 73.635,
+        "target_down_geom": 73.4986,
+        "invalidation": "Upper rail $76.28",
+        "invalidation_label": "Upper rail $76.28",
+        "invalidation_price": 76.2775,
         "implied_note": "",
         "geometry": {
           "upper": [
@@ -884,8 +882,8 @@
               70.44
             ],
             [
-              "2026-12-29",
-              75.6937
+              "2026-12-30",
+              76.2775
             ]
           ],
           "lower": [
@@ -894,8 +892,8 @@
               68.55
             ],
             [
-              "2026-12-29",
-              74.9438
+              "2026-12-30",
+              75.525
             ]
           ]
         }
@@ -1219,47 +1217,47 @@
         "pattern": "Range / Mean-Reversion Band",
         "name": "Range / Mean-Reversion Band",
         "bias": "Range-Bound",
-        "relevance": "120-bar linear regression structure (R\u00b2=0.29); upper rail marks swing resistance and lower rail defines structural trend support.",
-        "trigger": "Midline 0.01870 oz",
-        "trigger_label": "Midline 0.01870 oz",
-        "trigger_price": 0.0187,
-        "projection": "Upper rail 0.02080 oz (+0.8%) ($72.80 @ $3,500 \u00b7 $72.80 @ $3,500 \u00b7 $83.20 @ $4,000); Mid 0.01870 oz",
-        "projection_num": 0.0208,
-        "target_arith": 0.0208,
-        "target_geom": 0.0208,
-        "invalidation": "Lower rail 0.01660 oz ($58.10 @ $3,500 \u00b7 $58.10 @ $3,500 \u00b7 $66.40 @ $4,000)",
-        "invalidation_label": "Lower rail 0.01660 oz",
-        "invalidation_price": 0.0166,
-        "implied_note": "$72.80 @ $3,500 \u00b7 $72.80 @ $3,500 \u00b7 $83.20 @ $4,000",
+        "relevance": "120-bar linear regression structure (R\u00b2=0.33); upper rail marks swing resistance and lower rail defines structural trend support.",
+        "trigger": "Midline 0.01880 oz",
+        "trigger_label": "Midline 0.01880 oz",
+        "trigger_price": 0.0188,
+        "projection": "Upper rail 0.02100 oz (+3.8%) ($73.50 @ $3,500 \u00b7 $75.60 @ $3,600 \u00b7 $84.00 @ $4,000); Mid 0.01880 oz",
+        "projection_num": 0.021,
+        "target_arith": 0.021,
+        "target_geom": 0.021,
+        "invalidation": "Lower rail 0.01670 oz ($58.45 @ $3,500 \u00b7 $60.12 @ $3,600 \u00b7 $66.80 @ $4,000)",
+        "invalidation_label": "Lower rail 0.01670 oz",
+        "invalidation_price": 0.0167,
+        "implied_note": "$73.50 @ $3,500 \u00b7 $75.60 @ $3,600 \u00b7 $84.00 @ $4,000",
         "geometry": {
           "upper": [
             [
-              "2026-07-10",
-              0.0185
+              "2026-07-13",
+              0.0184
             ],
             [
-              "2026-12-29",
-              0.0208
+              "2026-12-30",
+              0.021
             ]
           ],
           "mid": [
             [
-              "2026-07-10",
-              0.0164
+              "2026-07-13",
+              0.0163
             ],
             [
-              "2026-12-29",
-              0.0187
+              "2026-12-30",
+              0.0188
             ]
           ],
           "lower": [
             [
-              "2026-07-10",
+              "2026-07-13",
               0.0142
             ],
             [
-              "2026-12-29",
-              0.0166
+              "2026-12-30",
+              0.0167
             ]
           ]
         }
@@ -1272,19 +1270,19 @@
         "name": "Symmetrical Triangle",
         "bias": "Compression Squeeze",
         "relevance": "Converging multi-swing volatility compression; breakout through upper or lower rail typically projects the opening pattern height.",
-        "trigger": "Upper 0.01830 oz / Lower 0.01973 oz",
-        "trigger_label": "Upper 0.01830 oz / Lower 0.01973 oz",
-        "trigger_price": 0.0183,
-        "projection": "Breakout 0.01933 oz ($67.66 @ $3,500 \u00b7 $67.66 @ $3,500 \u00b7 $77.32 @ $4,000) | Breakdown 0.01870 oz",
-        "projection_num": 0.01933,
-        "target_arith": 0.01933,
-        "target_geom": 0.01933,
-        "target_down_arith": 0.0187,
-        "target_down_geom": 0.01868,
-        "invalidation": "Lower rail 0.01973 oz",
-        "invalidation_label": "Lower rail 0.01973 oz",
-        "invalidation_price": 0.01973,
-        "implied_note": "$67.66 @ $3,500 \u00b7 $67.66 @ $3,500 \u00b7 $77.32 @ $4,000",
+        "trigger": "Upper 0.01822 oz / Lower 0.01986 oz",
+        "trigger_label": "Upper 0.01822 oz / Lower 0.01986 oz",
+        "trigger_price": 0.01822,
+        "projection": "Breakout 0.01925 oz ($67.38 @ $3,500 \u00b7 $69.30 @ $3,600 \u00b7 $77.00 @ $4,000) | Breakdown 0.01883 oz",
+        "projection_num": 0.01925,
+        "target_arith": 0.01925,
+        "target_geom": 0.01924,
+        "target_down_arith": 0.01883,
+        "target_down_geom": 0.0188,
+        "invalidation": "Lower rail 0.01986 oz",
+        "invalidation_label": "Lower rail 0.01986 oz",
+        "invalidation_price": 0.01986,
+        "implied_note": "$67.38 @ $3,500 \u00b7 $69.30 @ $3,600 \u00b7 $77.00 @ $4,000",
         "geometry": {
           "upper": [
             [
@@ -1292,8 +1290,8 @@
               0.01936
             ],
             [
-              "2026-12-29",
-              0.0183
+              "2026-12-30",
+              0.01822
             ]
           ],
           "lower": [
@@ -1302,8 +1300,8 @@
               0.01833
             ],
             [
-              "2026-12-29",
-              0.01973
+              "2026-12-30",
+              0.01986
             ]
           ]
         }
@@ -1319,14 +1317,14 @@
         "trigger": "Neckline 0.01960 oz",
         "trigger_label": "Neckline 0.01960 oz",
         "trigger_price": 0.0196,
-        "projection": "0.02370 oz (+14.9%) \u00b7 Geom 0.02463 oz ($82.95 @ $3,500 \u00b7 $82.95 @ $3,500 \u00b7 $94.80 @ $4,000)",
+        "projection": "0.02370 oz (+17.1%) \u00b7 Geom 0.02463 oz ($82.95 @ $3,500 \u00b7 $85.32 @ $3,600 \u00b7 $94.80 @ $4,000)",
         "projection_num": 0.0237,
         "target_arith": 0.0237,
         "target_geom": 0.02463,
         "invalidation": "Base extreme 0.01560 oz",
         "invalidation_label": "Base extreme 0.01560 oz",
         "invalidation_price": 0.0156,
-        "implied_note": "$82.95 @ $3,500 \u00b7 $82.95 @ $3,500 \u00b7 $94.80 @ $4,000",
+        "implied_note": "$82.95 @ $3,500 \u00b7 $85.32 @ $3,600 \u00b7 $94.80 @ $4,000",
         "geometry": {
           "pivots": [
             [
@@ -1372,14 +1370,14 @@
         "trigger": "Neckline 0.01560 oz",
         "trigger_label": "Neckline 0.01560 oz",
         "trigger_price": 0.0156,
-        "projection": "0.01160 oz (-43.8%) \u00b7 Geom 0.01242 oz ($40.60 @ $3,500 \u00b7 $40.60 @ $3,500 \u00b7 $46.40 @ $4,000)",
+        "projection": "0.01160 oz (-42.7%) \u00b7 Geom 0.01242 oz ($40.60 @ $3,500 \u00b7 $41.76 @ $3,600 \u00b7 $46.40 @ $4,000)",
         "projection_num": 0.0116,
         "target_arith": 0.0116,
         "target_geom": 0.01242,
         "invalidation": "Peak cap 0.01960 oz",
         "invalidation_label": "Peak cap 0.01960 oz",
         "invalidation_price": 0.0196,
-        "implied_note": "$40.60 @ $3,500 \u00b7 $40.60 @ $3,500 \u00b7 $46.40 @ $4,000",
+        "implied_note": "$40.60 @ $3,500 \u00b7 $41.76 @ $3,600 \u00b7 $46.40 @ $4,000",
         "geometry": {
           "pivots": [
             [
@@ -1417,54 +1415,54 @@
     ]
   },
   "hard_asset_and_ratios": {
-    "px_div_gold": 0.020626987732848705,
-    "px_div_silver": 1.8006941001487355,
-    "px_div_wti": 0.9343967069719579,
+    "px_div_gold": 0.020240185014907073,
+    "px_div_silver": 1.7075693464974142,
+    "px_div_wti": 0.9007936507936508,
     "px_div_etf": 1.451638689048761,
     "px_div_peer": null,
-    "gold_spot": 3521.6,
-    "silver_spot": 40.34,
-    "wti_spot": 77.74,
-    "brent_spot": 85.87,
+    "gold_spot": 3588.9,
+    "silver_spot": 42.54,
+    "wti_spot": 80.64,
+    "brent_spot": 90.26,
     "ng_spot": null,
     "etf_spot": 50.04,
     "peer_spot": null,
-    "rf_pct": null,
+    "rf_pct": 5.06,
     "etf_tk": "AMLP",
     "peer_tk": "KMI",
     "gold_stats": {
       "n": 252,
-      "start_date": "2025-12-29",
-      "end_date": "2026-12-29",
-      "corr": -0.00896274278966388,
-      "stock_chg_pct": 24.531772575250834,
-      "bench_chg_pct": -17.94364121926514,
-      "rel_spread_pct": 42.47541379451597,
-      "ratio_now": 0.020893889231805175,
-      "ratio_med": 0.01648380704539952,
+      "start_date": "2025-12-30",
+      "end_date": "2026-12-30",
+      "corr": -0.008950758693898858,
+      "stock_chg_pct": 23.071808510638327,
+      "bench_chg_pct": -19.44007477828694,
+      "rel_spread_pct": 42.51188328892527,
+      "ratio_now": 0.020953135612406613,
+      "ratio_med": 0.01649073540759219,
       "ratio_min": 0.012617844482992684,
-      "ratio_max": 0.020893889231805175,
-      "ratio_chg_pct": 51.7637078047976,
-      "ratio_cv": 0.11062352000928641,
-      "stock_cv": 0.056088533193405364,
-      "bench_cv": 0.09684774642162675
+      "ratio_max": 0.020953135612406613,
+      "ratio_chg_pct": 52.77050986818341,
+      "ratio_cv": 0.11134527617010767,
+      "stock_cv": 0.05513999645353677,
+      "bench_cv": 0.09770398189550858
     },
     "wti_stats": {
       "n": 252,
-      "start_date": "2025-12-29",
-      "end_date": "2026-12-29",
-      "corr": 0.10747853620657223,
-      "stock_chg_pct": 24.531772575250834,
-      "bench_chg_pct": 35.898760330578526,
-      "rel_spread_pct": -11.366987755327692,
-      "ratio_now": 0.9434942353984542,
+      "start_date": "2025-12-30",
+      "end_date": "2026-12-30",
+      "corr": 0.10889081798522846,
+      "stock_chg_pct": 23.071808510638327,
+      "bench_chg_pct": 31.768766177739426,
+      "rel_spread_pct": -8.696957667101099,
+      "ratio_now": 0.9696176008381352,
       "ratio_med": 0.8191609982199214,
       "ratio_min": 0.6455083378160301,
       "ratio_max": 1.1545002406545803,
-      "ratio_chg_pct": -8.364305699093277,
-      "ratio_cv": 0.14869933881586617,
-      "stock_cv": 0.056088533193405364,
-      "bench_cv": 0.15960724925713954
+      "ratio_chg_pct": -6.600166275648367,
+      "ratio_cv": 0.14844486909233148,
+      "stock_cv": 0.05513999645353677,
+      "bench_cv": 0.158355615364687
     },
     "ng_stats": {},
     "etf_stats": {
@@ -1487,11 +1485,11 @@
     "peer_stats": {},
     "gold_scenario_matrix": {
       "benchmark": "Gold (oz)",
-      "spot_benchmark": 3521.6,
+      "spot_benchmark": 3588.9,
       "scenarios": {
-        "spot": 3521.6,
+        "spot": 3588.9,
         "below": 3500.0,
-        "nearest": 3500.0,
+        "nearest": 3600.0,
         "above": 4000.0
       },
       "columns": [
@@ -1501,11 +1499,11 @@
         },
         {
           "label": "Nearest (100-step)",
-          "bench_price": 3500.0
+          "bench_price": 3600.0
         },
         {
           "label": "Spot",
-          "bench_price": 3521.6
+          "bench_price": 3588.9
         },
         {
           "label": "Above (500-step)",
@@ -1518,59 +1516,63 @@
           "ratio": 0.01262,
           "implied": {
             "Below (500-step)": 44.16,
-            "Nearest (100-step)": 44.16,
-            "Spot": 44.44,
+            "Nearest (100-step)": 45.42,
+            "Spot": 45.28,
             "Above (500-step)": 50.47
           },
           "implied_by_price": {
             "$3,500": 44.16,
-            "$3,521.6": 44.44,
+            "$3,600": 45.42,
+            "$3,588.9": 45.28,
             "$4,000": 50.47
           }
         },
         {
           "boundary": "1Y Ratio Median (Fair Anchor)",
-          "ratio": 0.01648,
+          "ratio": 0.01649,
           "implied": {
-            "Below (500-step)": 57.69,
-            "Nearest (100-step)": 57.69,
-            "Spot": 58.05,
-            "Above (500-step)": 65.94
+            "Below (500-step)": 57.72,
+            "Nearest (100-step)": 59.37,
+            "Spot": 59.18,
+            "Above (500-step)": 65.96
           },
           "implied_by_price": {
-            "$3,500": 57.69,
-            "$3,521.6": 58.05,
-            "$4,000": 65.94
+            "$3,500": 57.72,
+            "$3,600": 59.37,
+            "$3,588.9": 59.18,
+            "$4,000": 65.96
           }
         },
         {
           "boundary": "Current Spot Ratio",
-          "ratio": 0.02063,
+          "ratio": 0.02024,
           "implied": {
-            "Below (500-step)": 72.19,
-            "Nearest (100-step)": 72.19,
+            "Below (500-step)": 70.84,
+            "Nearest (100-step)": 72.86,
             "Spot": 72.64,
-            "Above (500-step)": 82.51
+            "Above (500-step)": 80.96
           },
           "implied_by_price": {
-            "$3,500": 72.19,
-            "$3,521.6": 72.64,
-            "$4,000": 82.51
+            "$3,500": 70.84,
+            "$3,600": 72.86,
+            "$3,588.9": 72.64,
+            "$4,000": 80.96
           }
         },
         {
           "boundary": "1Y Ratio High (Breakout Trigger)",
-          "ratio": 0.02089,
+          "ratio": 0.02095,
           "implied": {
-            "Below (500-step)": 73.13,
-            "Nearest (100-step)": 73.13,
-            "Spot": 73.58,
-            "Above (500-step)": 83.58
+            "Below (500-step)": 73.34,
+            "Nearest (100-step)": 75.43,
+            "Spot": 75.2,
+            "Above (500-step)": 83.81
           },
           "implied_by_price": {
-            "$3,500": 73.13,
-            "$3,521.6": 73.58,
-            "$4,000": 83.58
+            "$3,500": 73.34,
+            "$3,600": 75.43,
+            "$3,588.9": 75.2,
+            "$4,000": 83.81
           }
         }
       ]
@@ -1714,7 +1716,7 @@
     },
     {
       "check": "Deflator Vintage & 2020 Rule",
-      "detail": "Revenue deflated by CUSTOM_GAS_PIPE_SPLICED (Spliced Gas Pipeline &amp; Storage PPI (PCU486210486210 2022-05+ spliced onto PCU221210221210 2017-01..2022-04)); EPS/Net Income deflated by CPIAUCSL (purchasing power \u2014 never industry PPI). Vintage: 2026-12-31. Any 2020 pandemic troughs are flagged, not smoothed."
+      "detail": "Revenue deflated by CUSTOM_FIT_WMB (Custom-fitted output-price composite for WMB); EPS/Net Income deflated by CPIAUCSL (purchasing power \u2014 never industry PPI). Vintage: 2026-12-31. Any 2020 pandemic troughs are flagged, not smoothed."
     }
   ],
   "recent_events": [

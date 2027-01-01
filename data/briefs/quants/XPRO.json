@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "XPRO — Volatility Clustering",
-        "summary": "Volatility clustering (XPRO, as of 2026-12-31): regime `normal_vol` (20d ann. vol 64.78%, 79.9th pct; 63d ann. vol 66.39%, 78.9th pct; EWMA vol 61.76%). Autocorrelation check (XPRO): raw lag-1 -0.0526 vs. |r| lag-1 0.2443, lag-5 0.2174, lag-10 0.2141 (r^2 lag-1 0.1366, clustering spread 0.2969; vol term structure: normal_or_flat)."
+        "summary": "Volatility clustering (XPRO, as of 2026-12-30): regime `normal_vol` (20d ann. vol 64.73%, 79.9th pct; 63d ann. vol 66.85%, 79.1th pct; EWMA vol 63.70%). Autocorrelation check (XPRO): raw lag-1 -0.0525 vs. |r| lag-1 0.2446, lag-5 0.2173, lag-10 0.2140 (r^2 lag-1 0.1367, clustering spread 0.2972; vol term structure: normal_or_flat)."
       },
       {
         "title": "XPRO — Regime Momentum",
-        "summary": "Regime momentum (XPRO, as of 2026-12-31): `negative_or_choppy` (63d -35.98%, 20d -17.51%, 126d -27.43%; 20d vol 64.78%, 80th pct). Rebound vs. trend context (XPRO): last 5 sessions -1.65% (elevated vol rebound/whipsaw watch, history 3369d/141d target)."
+        "summary": "Regime momentum (XPRO, as of 2026-12-30): `negative_or_choppy` (63d -33.99%, 20d -17.71%, 126d -26.64%; 20d vol 64.73%, 80th pct). Rebound vs. trend context (XPRO): last 5 sessions -3.07% (elevated vol rebound/whipsaw watch, history 3368d/141d target)."
       },
       {
         "title": "XPRO — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +7.32% / ID -32.38%",
-        "metric_secondary": "Tot -27.43%",
-        "summary": "XPRO [Energy / Tabula] (126d to 2026-12-31): overnight +7.32% vs. intraday -32.38% (total -27.43%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +7.96% / ID -32.04%",
+        "metric_secondary": "Tot -26.64%",
+        "summary": "XPRO [Energy / Tabula] (126d to 2026-12-30): overnight +7.96% vs. intraday -32.04% (total -26.64%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (XPRO, as of 2026-12-31): regime `normal_vol` (20d ann. vol 64.78%, 79.9th pct; 63d ann. vol 66.39%, 78.9th pct; EWMA vol 61.76%). Autocorrelation check (XPRO): raw lag-1 -0.0526 vs. |r| lag-1 0.2443, lag-5 0.2174, lag-10 0.2141 (r^2 lag-1 0.1366, clustering spread 0.2969; vol term structure: normal_or_flat).",
-      "Regime momentum (XPRO, as of 2026-12-31): `negative_or_choppy` (63d -35.98%, 20d -17.51%, 126d -27.43%; 20d vol 64.78%, 80th pct). Rebound vs. trend context (XPRO): last 5 sessions -1.65% (elevated vol rebound/whipsaw watch, history 3369d/141d target).",
-      "XPRO [Energy / Tabula] (126d to 2026-12-31): overnight +7.32% vs. intraday -32.38% (total -27.43%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (XPRO, as of 2026-12-30): regime `normal_vol` (20d ann. vol 64.73%, 79.9th pct; 63d ann. vol 66.85%, 79.1th pct; EWMA vol 63.70%). Autocorrelation check (XPRO): raw lag-1 -0.0525 vs. |r| lag-1 0.2446, lag-5 0.2173, lag-10 0.2140 (r^2 lag-1 0.1367, clustering spread 0.2972; vol term structure: normal_or_flat).",
+      "Regime momentum (XPRO, as of 2026-12-30): `negative_or_choppy` (63d -33.99%, 20d -17.71%, 126d -26.64%; 20d vol 64.73%, 80th pct). Rebound vs. trend context (XPRO): last 5 sessions -3.07% (elevated vol rebound/whipsaw watch, history 3368d/141d target).",
+      "XPRO [Energy / Tabula] (126d to 2026-12-30): overnight +7.96% vs. intraday -32.04% (total -26.64%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,30 +38,30 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "XPRO",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 3369,
+      "as_of": "2026-12-30",
+      "bars_count": 3368,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "normal_or_flat",
-      "annualized_vol_pct": 64.78,
-      "med_annualized_vol_pct": 66.39,
-      "ewma_annualized_vol_pct": 61.76,
-      "vol_percentile": 79.93,
-      "med_vol_percentile": 78.89,
-      "autocorr_raw_lag1": -0.0526,
-      "autocorr_abs_lag1": 0.2443,
-      "autocorr_abs_lag5": 0.2174,
-      "autocorr_abs_lag10": 0.2141,
-      "autocorr_sq_lag1": 0.1366,
+      "annualized_vol_pct": 64.73,
+      "med_annualized_vol_pct": 66.85,
+      "ewma_annualized_vol_pct": 63.7,
+      "vol_percentile": 79.87,
+      "med_vol_percentile": 79.09,
+      "autocorr_raw_lag1": -0.0525,
+      "autocorr_abs_lag1": 0.2446,
+      "autocorr_abs_lag5": 0.2173,
+      "autocorr_abs_lag10": 0.214,
+      "autocorr_sq_lag1": 0.1367,
       "autocorr_sq_lag5": 0.1583,
-      "abs_minus_raw_lag1": 0.2969,
+      "abs_minus_raw_lag1": 0.2972,
       "brief_bullets": [
-        "Volatility clustering (XPRO, as of 2026-12-31): regime `normal_vol` (20d ann. vol 64.78%, 79.9th pct; 63d ann. vol 66.39%, 78.9th pct; EWMA vol 61.76%).",
-        "Autocorrelation check (XPRO): raw lag-1 -0.0526 vs. |r| lag-1 0.2443, lag-5 0.2174, lag-10 0.2141 (r^2 lag-1 0.1366, clustering spread 0.2969; vol term structure: normal_or_flat)."
+        "Volatility clustering (XPRO, as of 2026-12-30): regime `normal_vol` (20d ann. vol 64.73%, 79.9th pct; 63d ann. vol 66.85%, 79.1th pct; EWMA vol 63.70%).",
+        "Autocorrelation check (XPRO): raw lag-1 -0.0525 vs. |r| lag-1 0.2446, lag-5 0.2173, lag-10 0.2140 (r^2 lag-1 0.1367, clustering spread 0.2972; vol term structure: normal_or_flat)."
       ],
-      "brief_summary": "Volatility clustering (XPRO, as of 2026-12-31): regime `normal_vol` (20d ann. vol 64.78%, 79.9th pct; 63d ann. vol 66.39%, 78.9th pct; EWMA vol 61.76%). Autocorrelation check (XPRO): raw lag-1 -0.0526 vs. |r| lag-1 0.2443, lag-5 0.2174, lag-10 0.2141 (r^2 lag-1 0.1366, clustering spread 0.2969; vol term structure: normal_or_flat)."
+      "brief_summary": "Volatility clustering (XPRO, as of 2026-12-30): regime `normal_vol` (20d ann. vol 64.73%, 79.9th pct; 63d ann. vol 66.85%, 79.1th pct; EWMA vol 63.70%). Autocorrelation check (XPRO): raw lag-1 -0.0525 vs. |r| lag-1 0.2446, lag-5 0.2173, lag-10 0.2140 (r^2 lag-1 0.1367, clustering spread 0.2972; vol term structure: normal_or_flat)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "XPRO",
       "subsector": "energy",
       "pair_symbol": "HMH",
-      "normalized_distance": 0.1054,
-      "overlap_obs": 190,
-      "adf_t_stat": -2.109,
+      "normalized_distance": 0.1056,
+      "overlap_obs": 189,
+      "adf_t_stat": -2.096,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "XPRO / HMH (energy): failed Engle-Granger cointegration (t=-2.11); half-life omitted."
+      "brief_summary": "XPRO / HMH (energy): failed Engle-Granger cointegration (t=-2.10); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "XPRO",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 3369,
+      "as_of": "2026-12-30",
+      "bars_count": 3368,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": -35.98,
-      "momentum_20d_pct": -17.51,
-      "momentum_126d_pct": -27.43,
-      "recent_5d_pct": -1.65,
-      "ann_vol_pct": 64.78,
+      "momentum_pct": -33.99,
+      "momentum_20d_pct": -17.71,
+      "momentum_126d_pct": -26.64,
+      "recent_5d_pct": -3.07,
+      "ann_vol_pct": 64.73,
       "vol_percentile": 79.9,
       "regime": "negative_or_choppy",
       "brief_bullets": [
-        "Regime momentum (XPRO, as of 2026-12-31): `negative_or_choppy` (63d -35.98%, 20d -17.51%, 126d -27.43%; 20d vol 64.78%, 80th pct).",
-        "Rebound vs. trend context (XPRO): last 5 sessions -1.65% (elevated vol rebound/whipsaw watch, history 3369d/141d target)."
+        "Regime momentum (XPRO, as of 2026-12-30): `negative_or_choppy` (63d -33.99%, 20d -17.71%, 126d -26.64%; 20d vol 64.73%, 80th pct).",
+        "Rebound vs. trend context (XPRO): last 5 sessions -3.07% (elevated vol rebound/whipsaw watch, history 3368d/141d target)."
       ],
-      "brief_summary": "Regime momentum (XPRO, as of 2026-12-31): `negative_or_choppy` (63d -35.98%, 20d -17.51%, 126d -27.43%; 20d vol 64.78%, 80th pct). Rebound vs. trend context (XPRO): last 5 sessions -1.65% (elevated vol rebound/whipsaw watch, history 3369d/141d target)."
+      "brief_summary": "Regime momentum (XPRO, as of 2026-12-30): `negative_or_choppy` (63d -33.99%, 20d -17.71%, 126d -26.64%; 20d vol 64.73%, 80th pct). Rebound vs. trend context (XPRO): last 5 sessions -3.07% (elevated vol rebound/whipsaw watch, history 3368d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,28 +129,28 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": 7.32,
-      "cum_intraday_pct": -32.38,
-      "cum_close_to_close_pct": -27.43,
-      "overnight_ann_vol_pct": 23.46,
-      "intraday_ann_vol_pct": 47.41,
+      "cum_overnight_pct": 7.96,
+      "cum_intraday_pct": -32.04,
+      "cum_close_to_close_pct": -26.64,
+      "overnight_ann_vol_pct": 23.54,
+      "intraday_ann_vol_pct": 47.4,
       "dominant_session": "intraday_open_to_close",
-      "brief_summary": "XPRO [Energy / Tabula] (126d to 2026-12-31): overnight +7.32% vs. intraday -32.38% (total -27.43%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "XPRO [Energy / Tabula] (126d to 2026-12-30): overnight +7.96% vs. intraday -32.04% (total -26.64%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "XPRO — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +7.32% / ID -32.38%",
-        "metric_secondary": "Tot -27.43%",
-        "summary": "XPRO [Energy / Tabula] (126d to 2026-12-31): overnight +7.32% vs. intraday -32.38% (total -27.43%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +7.96% / ID -32.04%",
+        "metric_secondary": "Tot -26.64%",
+        "summary": "XPRO [Energy / Tabula] (126d to 2026-12-30): overnight +7.96% vs. intraday -32.04% (total -26.64%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "XPRO",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
@@ -186,10 +186,10 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "XPRO",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "real_ohlc_bars": 3369,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 3368,
       "excluded_close_only_bars": 0,
-      "observations": 3348,
+      "observations": 3347,
       "position_switches": 350,
       "gross_return_pct": -92.95,
       "scenarios": [
@@ -219,7 +219,7 @@
           "drag_pct_pts": -6.84
         }
       ],
-      "brief_summary": "XPRO (real OHLC n=3369, excl=0): gross -92.95%, 350 switches."
+      "brief_summary": "XPRO (real OHLC n=3368, excl=0): gross -92.95%, 350 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -446,7 +446,7 @@
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "XPRO",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 4.97,
       "avg_lower_barrier_pct": 4.97,
       "max_holding_days": 10,
-      "events_labeled": 3348,
+      "events_labeled": 3347,
       "counts": {
         "upper_hit": 1427,
         "lower_hit": 1461,
-        "vertical_expiry": 460
+        "vertical_expiry": 459
       },
       "upper_hit_pct": 42.6,
-      "lower_hit_pct": 43.6,
-      "brief_summary": "XPRO (vol-scaled avg +4.97%/-4.97%, 10d): upper 42.6%, lower 43.6%, expiry 460."
+      "lower_hit_pct": 43.7,
+      "brief_summary": "XPRO (vol-scaled avg +4.97%/-4.97%, 10d): upper 42.6%, lower 43.7%, expiry 459."
     }
   }
 }

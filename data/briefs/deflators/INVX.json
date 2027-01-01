@@ -1,0 +1,52 @@
+{
+ "ticker": "INVX",
+ "sic": "3533",
+ "pool": [
+  "PCU213112213112",
+  "PCU213111213111"
+ ],
+ "candidates": [
+  {
+   "series": "PCU213112213112",
+   "title": "PPI: Support Activities for Oil & Gas Operations (NAICS 213112)",
+   "r2": 0.099,
+   "beta": 2.23,
+   "n": 31
+  },
+  {
+   "series": "PCU213111213111",
+   "title": "PPI: Drilling Oil & Gas Wells (NAICS 213111)",
+   "r2": 0.097,
+   "beta": 1.5,
+   "n": 31
+  },
+  {
+   "series": "CPIAUCSL",
+   "title": "CPI-U All Urban Consumers SA (BLS CUSR0000SA0 / FRED CPIAUCSL)",
+   "r2": 0.018,
+   "beta": 2.19,
+   "n": 30
+  }
+ ],
+ "n_obs": 31,
+ "generic": {
+  "series": "PCU213112213112",
+  "r2": 0.099,
+  "beta": 2.23,
+  "n": 31
+ },
+ "method": "generic industry index",
+ "series_id": "PCU213112213112",
+ "components": [
+  {
+   "series": "PCU213112213112",
+   "weight": 1.0
+  }
+ ],
+ "r2": 0.099,
+ "beta": 2.23,
+ "why": "A fitted composite does not explain revenue clearly better (R\u00b2 0.10 vs 0.10), so the generic industry index stays.",
+ "flags": [
+  "Weak price pass-through (fee-based or contracted revenue): the real series mainly reflects the industry price level, not the company's prices. Read alongside the CPI basis."
+ ]
+}

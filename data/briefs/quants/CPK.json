@@ -11,24 +11,24 @@
     "cards": [
       {
         "title": "CPK — Volatility Clustering",
-        "summary": "Volatility clustering (CPK, as of 2026-12-31): regime `normal_vol` (20d ann. vol 21.97%, 54.7th pct; 63d ann. vol 19.83%, 39.5th pct; EWMA vol 20.47%). Autocorrelation check (CPK): raw lag-1 -0.2779 vs. |r| lag-1 0.3426, lag-5 0.2887, lag-10 0.2889 (r^2 lag-1 0.3558, clustering spread 0.6206; vol term structure: inverted_short_gt_med)."
+        "summary": "Volatility clustering (CPK, as of 2026-12-30): regime `normal_vol` (20d ann. vol 21.59%, 53.1th pct; 63d ann. vol 20.69%, 44.4th pct; EWMA vol 20.22%). Autocorrelation check (CPK): raw lag-1 -0.2780 vs. |r| lag-1 0.3426, lag-5 0.2887, lag-10 0.2889 (r^2 lag-1 0.3558, clustering spread 0.6206; vol term structure: inverted_short_gt_med)."
       },
       {
         "title": "CPK — Regime Momentum",
-        "summary": "Regime momentum (CPK, as of 2026-12-31): `constructive_trend` (63d +4.17%, 20d -4.41%, 126d +3.61%; 20d vol 21.97%, 55th pct). Rebound vs. trend context (CPK): last 5 sessions -2.20% (sub-75th pct vol window, history 11794d/141d target)."
+        "summary": "Regime momentum (CPK, as of 2026-12-30): `constructive_trend` (63d +2.36%, 20d -2.39%, 126d +7.11%; 20d vol 21.59%, 53th pct). Rebound vs. trend context (CPK): last 5 sessions -0.81% (sub-75th pct vol window, history 11793d/141d target)."
       },
       {
         "title": "CPK — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +5.66% / ID -1.94%",
-        "metric_secondary": "Tot +3.61%",
-        "summary": "CPK [Energy / Tabula] (126d to 2026-12-31): overnight +5.66% vs. intraday -1.94% (total +3.61%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +6.50% / ID +0.58%",
+        "metric_secondary": "Tot +7.11%",
+        "summary": "CPK [Energy / Tabula] (126d to 2026-12-30): overnight +6.50% vs. intraday +0.58% (total +7.11%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     ],
     "bullets": [
-      "Volatility clustering (CPK, as of 2026-12-31): regime `normal_vol` (20d ann. vol 21.97%, 54.7th pct; 63d ann. vol 19.83%, 39.5th pct; EWMA vol 20.47%). Autocorrelation check (CPK): raw lag-1 -0.2779 vs. |r| lag-1 0.3426, lag-5 0.2887, lag-10 0.2889 (r^2 lag-1 0.3558, clustering spread 0.6206; vol term structure: inverted_short_gt_med).",
-      "Regime momentum (CPK, as of 2026-12-31): `constructive_trend` (63d +4.17%, 20d -4.41%, 126d +3.61%; 20d vol 21.97%, 55th pct). Rebound vs. trend context (CPK): last 5 sessions -2.20% (sub-75th pct vol window, history 11794d/141d target).",
-      "CPK [Energy / Tabula] (126d to 2026-12-31): overnight +5.66% vs. intraday -1.94% (total +3.61%). Comparable to stock-market close-to-open vs. open-to-close session split."
+      "Volatility clustering (CPK, as of 2026-12-30): regime `normal_vol` (20d ann. vol 21.59%, 53.1th pct; 63d ann. vol 20.69%, 44.4th pct; EWMA vol 20.22%). Autocorrelation check (CPK): raw lag-1 -0.2780 vs. |r| lag-1 0.3426, lag-5 0.2887, lag-10 0.2889 (r^2 lag-1 0.3558, clustering spread 0.6206; vol term structure: inverted_short_gt_med).",
+      "Regime momentum (CPK, as of 2026-12-30): `constructive_trend` (63d +2.36%, 20d -2.39%, 126d +7.11%; 20d vol 21.59%, 53th pct). Rebound vs. trend context (CPK): last 5 sessions -0.81% (sub-75th pct vol window, history 11793d/141d target).",
+      "CPK [Energy / Tabula] (126d to 2026-12-30): overnight +6.50% vs. intraday +0.58% (total +7.11%). Comparable to stock-market close-to-open vs. open-to-close session split."
     ]
   },
   "modules": {
@@ -38,19 +38,19 @@
       "paper": "Cont (2001), Volatility Clustering in Financial Markets",
       "symbol": "CPK",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 11794,
+      "as_of": "2026-12-30",
+      "bars_count": 11793,
       "window": 20,
       "med_window": 63,
       "ewma_lambda": 0.94,
       "regime": "normal_vol",
       "term_structure": "inverted_short_gt_med",
-      "annualized_vol_pct": 21.97,
-      "med_annualized_vol_pct": 19.83,
-      "ewma_annualized_vol_pct": 20.47,
-      "vol_percentile": 54.68,
-      "med_vol_percentile": 39.46,
-      "autocorr_raw_lag1": -0.2779,
+      "annualized_vol_pct": 21.59,
+      "med_annualized_vol_pct": 20.69,
+      "ewma_annualized_vol_pct": 20.22,
+      "vol_percentile": 53.1,
+      "med_vol_percentile": 44.39,
+      "autocorr_raw_lag1": -0.278,
       "autocorr_abs_lag1": 0.3426,
       "autocorr_abs_lag5": 0.2887,
       "autocorr_abs_lag10": 0.2889,
@@ -58,10 +58,10 @@
       "autocorr_sq_lag5": 0.2621,
       "abs_minus_raw_lag1": 0.6206,
       "brief_bullets": [
-        "Volatility clustering (CPK, as of 2026-12-31): regime `normal_vol` (20d ann. vol 21.97%, 54.7th pct; 63d ann. vol 19.83%, 39.5th pct; EWMA vol 20.47%).",
-        "Autocorrelation check (CPK): raw lag-1 -0.2779 vs. |r| lag-1 0.3426, lag-5 0.2887, lag-10 0.2889 (r^2 lag-1 0.3558, clustering spread 0.6206; vol term structure: inverted_short_gt_med)."
+        "Volatility clustering (CPK, as of 2026-12-30): regime `normal_vol` (20d ann. vol 21.59%, 53.1th pct; 63d ann. vol 20.69%, 44.4th pct; EWMA vol 20.22%).",
+        "Autocorrelation check (CPK): raw lag-1 -0.2780 vs. |r| lag-1 0.3426, lag-5 0.2887, lag-10 0.2889 (r^2 lag-1 0.3558, clustering spread 0.6206; vol term structure: inverted_short_gt_med)."
       ],
-      "brief_summary": "Volatility clustering (CPK, as of 2026-12-31): regime `normal_vol` (20d ann. vol 21.97%, 54.7th pct; 63d ann. vol 19.83%, 39.5th pct; EWMA vol 20.47%). Autocorrelation check (CPK): raw lag-1 -0.2779 vs. |r| lag-1 0.3426, lag-5 0.2887, lag-10 0.2889 (r^2 lag-1 0.3558, clustering spread 0.6206; vol term structure: inverted_short_gt_med)."
+      "brief_summary": "Volatility clustering (CPK, as of 2026-12-30): regime `normal_vol` (20d ann. vol 21.59%, 53.1th pct; 63d ann. vol 20.69%, 44.4th pct; EWMA vol 20.22%). Autocorrelation check (CPK): raw lag-1 -0.2780 vs. |r| lag-1 0.3426, lag-5 0.2887, lag-10 0.2889 (r^2 lag-1 0.3558, clustering spread 0.6206; vol term structure: inverted_short_gt_med)."
     },
     "02_intraday_seasonality": {
       "quant": "intraday_seasonality",
@@ -80,13 +80,13 @@
       "symbol": "CPK",
       "subsector": "energy",
       "pair_symbol": "MPLX",
-      "normalized_distance": 0.0457,
+      "normalized_distance": 0.0448,
       "overlap_obs": 252,
-      "adf_t_stat": -3.072,
+      "adf_t_stat": -3.087,
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "CPK / MPLX (energy): failed Engle-Granger cointegration (t=-3.07); half-life omitted."
+      "brief_summary": "CPK / MPLX (energy): failed Engle-Granger cointegration (t=-3.09); half-life omitted."
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
@@ -104,22 +104,22 @@
       "paper": "Daniel & Moskowitz (2016), Momentum Crashes",
       "symbol": "CPK",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "bars_count": 11794,
+      "as_of": "2026-12-30",
+      "bars_count": 11793,
       "mom_lookback_days": 63,
       "vol_lookback_days": 20,
-      "momentum_pct": 4.17,
-      "momentum_20d_pct": -4.41,
-      "momentum_126d_pct": 3.61,
-      "recent_5d_pct": -2.2,
-      "ann_vol_pct": 21.97,
-      "vol_percentile": 54.7,
+      "momentum_pct": 2.36,
+      "momentum_20d_pct": -2.39,
+      "momentum_126d_pct": 7.11,
+      "recent_5d_pct": -0.81,
+      "ann_vol_pct": 21.59,
+      "vol_percentile": 53.1,
       "regime": "constructive_trend",
       "brief_bullets": [
-        "Regime momentum (CPK, as of 2026-12-31): `constructive_trend` (63d +4.17%, 20d -4.41%, 126d +3.61%; 20d vol 21.97%, 55th pct).",
-        "Rebound vs. trend context (CPK): last 5 sessions -2.20% (sub-75th pct vol window, history 11794d/141d target)."
+        "Regime momentum (CPK, as of 2026-12-30): `constructive_trend` (63d +2.36%, 20d -2.39%, 126d +7.11%; 20d vol 21.59%, 53th pct).",
+        "Rebound vs. trend context (CPK): last 5 sessions -0.81% (sub-75th pct vol window, history 11793d/141d target)."
       ],
-      "brief_summary": "Regime momentum (CPK, as of 2026-12-31): `constructive_trend` (63d +4.17%, 20d -4.41%, 126d +3.61%; 20d vol 21.97%, 55th pct). Rebound vs. trend context (CPK): last 5 sessions -2.20% (sub-75th pct vol window, history 11794d/141d target)."
+      "brief_summary": "Regime momentum (CPK, as of 2026-12-30): `constructive_trend` (63d +2.36%, 20d -2.39%, 126d +7.11%; 20d vol 21.59%, 53th pct). Rebound vs. trend context (CPK): last 5 sessions -0.81% (sub-75th pct vol window, history 11793d/141d target)."
     },
     "06_overnight_effect": {
       "quant": "overnight_effect",
@@ -129,28 +129,28 @@
       "comparable_to_stock_close_to_open": true,
       "comparability_note": "Comparable to stock-market close-to-open vs. open-to-close session split.",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "sessions": 126,
-      "cum_overnight_pct": 5.66,
-      "cum_intraday_pct": -1.94,
-      "cum_close_to_close_pct": 3.61,
-      "overnight_ann_vol_pct": 10.37,
+      "cum_overnight_pct": 6.5,
+      "cum_intraday_pct": 0.58,
+      "cum_close_to_close_pct": 7.11,
+      "overnight_ann_vol_pct": 10.39,
       "intraday_ann_vol_pct": 18.86,
       "dominant_session": "overnight_close_to_open",
-      "brief_summary": "CPK [Energy / Tabula] (126d to 2026-12-31): overnight +5.66% vs. intraday -1.94% (total +3.61%). Comparable to stock-market close-to-open vs. open-to-close session split.",
+      "brief_summary": "CPK [Energy / Tabula] (126d to 2026-12-30): overnight +6.50% vs. intraday +0.58% (total +7.11%). Comparable to stock-market close-to-open vs. open-to-close session split.",
       "brief_card": {
         "title": "CPK — Overnight vs. Intraday Split",
         "status": "ok",
-        "metric_primary": "ON +5.66% / ID -1.94%",
-        "metric_secondary": "Tot +3.61%",
-        "summary": "CPK [Energy / Tabula] (126d to 2026-12-31): overnight +5.66% vs. intraday -1.94% (total +3.61%). Comparable to stock-market close-to-open vs. open-to-close session split."
+        "metric_primary": "ON +6.50% / ID +0.58%",
+        "metric_secondary": "Tot +7.11%",
+        "summary": "CPK [Energy / Tabula] (126d to 2026-12-30): overnight +6.50% vs. intraday +0.58% (total +7.11%). Comparable to stock-market close-to-open vs. open-to-close session split."
       }
     },
     "07_signal_decay": {
       "quant": "signal_decay",
       "paper": "Bajgrowicz & Scaillet (2012), Technical Trading Revisited",
       "symbol": "CPK",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "signal_lookback_days": 20,
       "decay_curve": [
         {
@@ -186,10 +186,10 @@
       "paper": "Kourtis (2014), Transaction Costs and Portfolio Sensitivity",
       "symbol": "CPK",
       "status": "ok",
-      "as_of": "2026-12-31",
-      "real_ohlc_bars": 10137,
+      "as_of": "2026-12-30",
+      "real_ohlc_bars": 10136,
       "excluded_close_only_bars": 1657,
-      "observations": 10116,
+      "observations": 10115,
       "position_switches": 1300,
       "gross_return_pct": -99.65,
       "scenarios": [
@@ -219,7 +219,7 @@
           "drag_pct_pts": -0.35
         }
       ],
-      "brief_summary": "CPK (real OHLC n=10137, excl=1657): gross -99.65%, 1300 switches."
+      "brief_summary": "CPK (real OHLC n=10136, excl=1657): gross -99.65%, 1300 switches."
     },
     "09_cross_sectional_ic": {
       "quant": "cross_sectional_ic",
@@ -446,7 +446,7 @@
       "paper": "Lopez de Prado (2018), Advances in Financial Machine Learning (Ch. 3)",
       "symbol": "CPK",
       "status": "ok",
-      "as_of": "2026-12-31",
+      "as_of": "2026-12-30",
       "barrier_mode": "rolling_volatility",
       "vol_window": 20,
       "upper_vol_mult": 1.5,
@@ -454,15 +454,15 @@
       "avg_upper_barrier_pct": 2.63,
       "avg_lower_barrier_pct": 2.63,
       "max_holding_days": 10,
-      "events_labeled": 11505,
+      "events_labeled": 11504,
       "counts": {
         "upper_hit": 4810,
-        "lower_hit": 4229,
-        "vertical_expiry": 2466
+        "lower_hit": 4225,
+        "vertical_expiry": 2469
       },
       "upper_hit_pct": 41.8,
-      "lower_hit_pct": 36.8,
-      "brief_summary": "CPK (vol-scaled avg +2.63%/-2.63%, 10d): upper 41.8%, lower 36.8%, expiry 2466."
+      "lower_hit_pct": 36.7,
+      "brief_summary": "CPK (vol-scaled avg +2.63%/-2.63%, 10d): upper 41.8%, lower 36.7%, expiry 2469."
     }
   }
 }
