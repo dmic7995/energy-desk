@@ -84,7 +84,7 @@
       const by = DOC.factors[k].ic_by_year_h4 || {};
       return `<tr><th scope="row">${esc(DOC.factors[k].label)}</th>${years.map((y) => `<td class="uf-ic uf-yr">${by[y] ? f3(by[y].ic) : '—'}</td>`).join('')}</tr>`;
     }).join('')}</tbody></table>`;
-    host.append(tbl, Object.assign(document.createElement('p'), { className: 'muted', textContent: 'Equal-weight average return over the following 4 weeks for each fifth of the universe, ranked by the signal (Q1 lowest). A signal worth following rises or falls steadily from Q1 to Q5 and does so most years.' }));
+    host.append(tbl, Object.assign(document.createElement('p'), { className: 'muted', textContent: 'Equal-weight average return over the following 4 weeks for each fifth of the universe, ranked by the signal (Q1 lowest), with each week's returns clipped at its 1st and 99th percentiles. A signal worth following rises or falls steadily from Q1 to Q5 and does so most years.' }));
   }
 
   function absorbCard() {

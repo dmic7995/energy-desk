@@ -120,8 +120,13 @@ def ic_series(panel: pl.DataFrame, f: str, h: int, by_sector: bool = False) -> p
 
 
 def quintiles(panel: pl.DataFrame, f: str, h: int) -> pl.DataFrame:
+    """Equal-weight forward return by signal quintile, with each week's returns clipped at its 1st and 99th
+    percentiles first: a handful of extreme moves (often bad split adjustments in the price feed) otherwise
+    decide every quintile's mean. The rank IC needs no clipping."""
     d = panel.filter(pl.col(f).is_not_null() & pl.col(f"f{h}").is_not_null() & pl.col(f).is_finite())
     d = d.with_columns(pl.len().over("wk").alias("n")).filter(pl.col("n") >= MIN_STOCKS)
+    r = pl.col(f"f{h}")
+    d = d.with_columns(r.clip(r.quantile(0.01).over("wk"), r.quantile(0.99).over("wk")).alias(f"f{h}"))
     d = d.with_columns(((pl.col(f).rank("ordinal").over("wk") - 1) * 5 // pl.col("n") + 1).alias("q"))
     return d.group_by(["wk", "q"]).agg(pl.col(f"f{h}").mean().alias("ret")).sort(["wk", "q"])
 
@@ -221,7 +226,7 @@ def build(prices: pl.DataFrame, members: List[Dict[str, Any]], now: str, metrics
         "absorption": absorption(panel),
         "caveats": [
             "Survivorship: the universe is today's listed energy companies; companies that delisted since 2018 are missing, which flatters low-volatility and momentum results.",
-            "Equal weights include small, thinly traded names; stale and erratic price series are excluded.",
+            "Equal weights include small, thinly traded names; stale and erratic price series are excluded. Quintile returns clip each week's forward returns at its 1st and 99th percentiles, because a few extreme moves (often bad split adjustments) otherwise set every quintile's mean.",
             "No trading costs or borrowing constraints. Descriptive research, not a signal to trade.",
             f"t-statistics use non-overlapping dates; q-values correct across {len(tests)} tests (Benjamini–Hochberg).",
         ],
