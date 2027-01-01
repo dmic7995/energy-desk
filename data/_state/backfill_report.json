@@ -1,175 +1,64 @@
 {
- "generated_at": "2027-01-01T03:13:52+00:00",
- "tickers": 21,
+ "generated_at": "2027-01-01T03:19:35+00:00",
+ "tickers": 1,
  "steps": [
   {
    "step": "fit",
    "ok": true,
    "seconds": 1,
-   "tail": "ite does not explain revenue clearly better (R\u00b2 0.00 vs 0.03), so the gener\nTTI      generic industry index     WPU0561                  R2 0.347  A fitted composite does not explain revenue clearly better (R\u00b2 0.35 vs 0.35), so the gener\nBDCO     generic industry index     WPU0561                  R2 0.904  A fitted composite does not explain revenue clearly better (R\u00b2 0.90 vs 0.90), so the gener\n"
+   "tail": "WMB      generic industry index     CUSTOM_GAS_PIPE_SPLICED  R2 0.466  The fitted composite (R\u00b2 0.82 in sample) fails out of sample: fitted on the first 20 quart\n"
   },
   {
    "step": "dossier",
    "ok": true,
-   "seconds": 6,
-   "tail": "r=Refining & Marketing, PPI=WPU0561)\n[\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591] 14/15 Rendering Mensura \u00d7 SA dossier for LNG ...\n  -> data/briefs/html/LNG.html (757,060 bytes, subsector=Midstream & LNG Infrastructure, PPI=PCU221210221210)\n[\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588] 15/15 Rendering Mensura \u00d7 SA dossier for WMB ...\n  -> data/briefs/html/WMB.html (652,562 bytes, subsector=Midstream & LNG Infrastructure, PPI=CUSTOM_FIT_WMB)\n"
+   "seconds": 1,
+   "tail": "[\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588] 1/1 Rendering Mensura \u00d7 SA dossier for WMB ...\n  -> data/briefs/html/WMB.html (652,971 bytes, subsector=Midstream & LNG Infrastructure, PPI=CUSTOM_GAS_PIPE_SPLICED)\n"
   },
   {
    "step": "workbooks",
    "ok": true,
-   "seconds": 0,
+   "seconds": 1,
    "tail": ""
-  },
-  {
-   "step": "workbooks-stale",
-   "ok": true,
-   "seconds": 4,
-   "tail": "     R2 0.44  REX_PPI_Reconciliation.xlsx  gaps {'operating_cash_flow': 5, 'fcf': 5}\nTBN      generic industry index     WPU0561                  R2 0.0  TBN_PPI_Reconciliation.xlsx  gaps {'revenue': 7, 'eps_diluted': 6, 'operating_cash_flow': 5, 'fcf': 5}\nXPRO     generic industry index     PCU213112213112          R2 0.456  XPRO_PPI_Reconciliation.xlsx  gaps {'operating_cash_flow': 1, 'fcf': 1}\n"
   },
   {
    "step": "workbooks-fit",
    "ok": true,
-   "seconds": 3,
-   "tail": " index     PCU481211481211          R2 0.031  VTOL_PPI_Reconciliation.xlsx  gaps none\nWBI      generic industry index     PCU213112213112          R2 0.057  WBI_PPI_Reconciliation.xlsx  gaps {'operating_cash_flow': 2, 'fcf': 2}\nWHK      generic industry index     WPU0561                  R2 0.0  WHK_PPI_Reconciliation.xlsx  gaps {'revenue': 5, 'eps_diluted': 3, 'operating_cash_flow': 3, 'fcf': 3}\n"
+   "seconds": 1,
+   "tail": "WMB      generic industry index     CUSTOM_GAS_PIPE_SPLICED  R2 0.466  WMB_PPI_Reconciliation.xlsx  gaps none\n"
   },
   {
    "step": "gates",
-   "ok": false,
-   "seconds": 1,
-   "tail": "recon fail (6/21); summary pass (21/21)",
+   "ok": true,
+   "seconds": 2,
+   "tail": "recon pass (1/1); summary pass (1/1)",
    "gates": {
     "recon": {
-     "status": "fail",
-     "passed": 6,
-     "failed": {
-      "ANNA": [
-       "history below the Q1 2018 floor: revenue 12, eps_diluted 13, fcf 6",
-       "workbook below the floor: revenue, operating_cash_flow, fcf"
-      ],
-      "BDCO": [
-       "history below the Q1 2018 floor: fcf 4",
-       "workbook below the floor: fcf"
-      ],
-      "BKV": [
-       "history below the Q1 2018 floor: eps_diluted 6",
-       "workbook below the floor: eps_diluted"
-      ],
-      "CRC": [
-       "history below the Q1 2018 floor: revenue 1, eps_diluted 1, operating_cash_flow 1, fcf 1",
-       "workbook below the floor: revenue, eps_diluted, operating_cash_flow, fcf"
-      ],
-      "EROK": [
-       "history below the Q1 2018 floor: revenue 1, eps_diluted 2",
-       "workbook below the floor: revenue, eps_diluted"
-      ],
-      "HMH": [
-       "history below the Q1 2018 floor: eps_diluted 14",
-       "workbook below the floor: eps_diluted, operating_cash_flow, fcf"
-      ],
-      "INVX": [
-       "history below the Q1 2018 floor: fcf 4",
-       "workbook below the floor: operating_cash_flow, fcf"
-      ],
-      "PBT": [
-       "history below the Q1 2018 floor: eps_diluted 30, operating_cash_flow 1, fcf 1",
-       "workbook below the floor: eps_diluted, operating_cash_flow, fcf"
-      ],
-      "REX": [
-       "history below the Q1 2018 floor: eps_diluted 5",
-       "workbook below the floor: operating_cash_flow, fcf"
-      ],
-      "TBN": [
-       "history below the Q1 2018 floor: revenue 7, eps_diluted 7",
-       "workbook below the floor: revenue, eps_diluted, operating_cash_flow, fcf"
-      ],
-      "TGS": [
-       "history below the Q1 2018 floor: revenue 15, eps_diluted 15, operating_cash_flow 15, fcf 15",
-       "workbook below the floor: revenue, eps_diluted, operating_cash_flow, fcf"
-      ],
-      "WBI": [
-       "history below the Q1 2018 floor: eps_diluted 5, operating_cash_flow 2, fcf 2",
-       "workbook below the floor: operating_cash_flow, fcf"
-      ],
-      "WHK": [
-       "history below the Q1 2018 floor: revenue 5, eps_diluted 3, operating_cash_flow 3, fcf 3",
-       "workbook below the floor: revenue, eps_diluted, operating_cash_flow, fcf"
-      ],
-      "WMB": [
-       "fitted composite fails out of sample (R\u00b2 0.035 vs generic 0.499 on the last 10 quarters): use the generic index"
-      ],
-      "XPRO": [
-       "workbook below the floor: operating_cash_flow, fcf"
-      ]
-     },
+     "status": "pass",
+     "passed": 1,
+     "failed": {},
      "deflator": {
-      "ANNA": "WPU0561",
-      "BKV": "CUSTOM_FIT_BKV",
-      "CRC": "WPU0561",
-      "EROK": "WPU0561",
-      "ESOA": "PCU213112213112",
-      "HMH": "PCU213112213112",
-      "INVX": "PCU213112213112",
-      "PBT": "WPU0561",
-      "REX": "PCU325193325193",
-      "TBN": "WPU0561",
-      "TGS": "CUSTOM_GAS_PIPE_SPLICED",
-      "WBI": "PCU213112213112",
-      "WHK": "WPU0561",
-      "XPRO": "PCU213112213112",
-      "PSX": "PCU324110324110",
-      "VLO": "PCU324110324110",
-      "VTOL": "PCU481211481211",
-      "TTI": "WPU0561",
-      "BDCO": "WPU0561",
-      "LNG": "PCU221210221210",
-      "WMB": "CUSTOM_FIT_WMB"
+      "WMB": "CUSTOM_GAS_PIPE_SPLICED"
      }
     },
     "summary": {
      "status": "pass",
-     "passed": 21,
+     "passed": 1,
      "failed": {},
      "deflator": {}
     }
    }
   },
   {
-   "step": "quants",
-   "ok": true,
-   "seconds": 13,
-   "tail": "o_root\": \"/home/runner/work/energy-desk/energy-desk\",\n  \"symbols_processed\": 62,\n  \"symbols_with_bars\": 62,\n  \"missing_bar_tickers\": [],\n  \"unified_output\": \"/home/runner/work/energy-desk/energy-desk/data/briefs/quants.json\",\n  \"per_symbol_dir\": \"/home/runner/work/energy-desk/energy-desk/data/briefs/quants\",\n  \"breve_export\": \"/home/runner/work/energy-desk/energy-desk/exports/breve/quants.json\"\n}\n"
-  },
-  {
    "step": "figures",
    "ok": true,
    "seconds": 0,
-   "tail": "  VTOL: 5 quarters, 4 years, 16 price distances, universe Coverage (other)\nok   TTI: 5 quarters, 4 years, 16 price distances, universe Exploration & production\nok   BDCO: 5 quarters, 4 years, 16 price distances, universe Exploration & production\nok   LNG: 5 quarters, 4 years, 16 price distances, universe Coverage (other)\nok   WMB: 5 quarters, 4 years, 16 price distances, universe Gas transmission\n"
+   "tail": "ok   WMB: 5 quarters, 4 years, 16 price distances, universe Gas transmission\n"
   }
  ],
  "missing_before": {
   "data": [],
   "summaries": [],
-  "deflators": [
-   "ANNA",
-   "BKV",
-   "CRC",
-   "EROK",
-   "ESOA",
-   "HMH",
-   "INVX",
-   "PBT",
-   "REX",
-   "TBN",
-   "TGS",
-   "WBI",
-   "WHK",
-   "XPRO",
-   "PSX",
-   "VLO",
-   "VTOL",
-   "TTI",
-   "BDCO"
-  ],
+  "deflators": [],
   "figures": [],
   "quants": [],
   "quarterly": [],
@@ -440,27 +329,7 @@
  "filled": {
   "data": [],
   "summaries": [],
-  "deflators": [
-   "ANNA",
-   "BDCO",
-   "BKV",
-   "CRC",
-   "EROK",
-   "ESOA",
-   "HMH",
-   "INVX",
-   "PBT",
-   "PSX",
-   "REX",
-   "TBN",
-   "TGS",
-   "TTI",
-   "VLO",
-   "VTOL",
-   "WBI",
-   "WHK",
-   "XPRO"
-  ],
+  "deflators": [],
   "figures": [],
   "quants": [],
   "quarterly": [],
