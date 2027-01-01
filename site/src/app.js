@@ -268,6 +268,10 @@
       await loadScript('./tracker/market_board.js');
       if (window.MarketBoard) window.MarketBoard.show();
     }
+    if (parent === 'markets' && subId === 'setups') {
+      await loadScript('./tracker/market_board.js');
+      if (window.MarketBoard) { await window.MarketBoard.load(); renderSetups(); }
+    }
     if (parent === 'markets' && subId === 'crypto') {
       loadScriptsSeq([...CHART_LIBS, './tracker/btc_tape.js', './tracker/flow_engine.js', './tracker/flow_zones.js']);
     }
@@ -1573,6 +1577,16 @@
     tb.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
   }
 
+  // how far the stop sits from entry in daily standard deviations (20-day realised vol from data/markets/stats.json):
+  // a stop inside one daily σ is within an ordinary day's noise
+  function stopSigma(x) {
+    const st = window.MarketBoard && window.MarketBoard.stats();
+    const s = st && st.series[x.key];
+    if (!s || s.rate || !isFinite(s.vol20) || !isFinite(x.entry) || !isFinite(x.stop) || !s.close) return '<span class="muted">—</span>';
+    const daily = s.close * s.vol20 / 100 / Math.sqrt(252);
+    const n = Math.abs(x.entry - x.stop) / daily;
+    return `<span class="mb-z${n < 1 ? ' warm' : ''}" title="${n < 1 ? 'Inside one ordinary day\'s move' : ''}">${n.toFixed(1)}σ</span>`;
+  }
   function renderSetups() {
     const items = (STATE.setups && STATE.setups.items) || [];
     if (STATE.setups && STATE.setups.rules) $('#setups-rules').textContent = STATE.setups.rules;
@@ -1603,6 +1617,7 @@
       <td class="num">${fmtNum(x.stop)}</td>
       <td class="num">${fmtNum(x.target)}</td>
       <td class="num">${fmtNum(x.rr, 2)}</td>
+      <td class="num">${stopSigma(x)}</td>
       <td class="num">${fmtNum(x.fi, 2)}</td>
       <td><button type="button" class="btn-sm" data-open-tabula="${esc(x.key)}">Chart</button></td>
     </tr>`).join('') || '<tr><td colspan="11" class="muted">No matching setups.</td></tr>';

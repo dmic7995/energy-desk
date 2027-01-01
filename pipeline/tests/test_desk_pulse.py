@@ -42,7 +42,9 @@ def test_vol_percentile_bands_and_unusual(tmp_path, monkeypatch):
     t = {x["id"]: x for x in dp.build(date(2027, 1, 1))["tiles"]}
     assert t["ovx"]["tone"] == "alert" and t["ovx"]["sub"].startswith("95th percentile")
     assert t["vix"]["tone"] == "calm"
-    assert t["unusual"]["value"] == "1" and "PSX −3.1σ" in t["unusual"]["sub"]
+    assert t["unusual"]["value"] == "1" and t["unusual"]["items"][0]["key"] == "S_PSX"
+    meta, body = dp.render_html(dp.build(date(2027, 1, 1)))
+    assert "PSX" in body and "▼3.1σ" in body and "outside band" in meta
 
 
 def test_ordinals_and_percentile():

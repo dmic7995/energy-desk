@@ -255,7 +255,7 @@ html { scroll-padding-top: calc(var(--bar-slim, 0px) + 8px); }
   width: 100%;
   padding: 18px max(22px, env(safe-area-inset-right, 0px)) 24px max(22px, env(safe-area-inset-left, 0px));
 }
-.panel { display: grid; gap: 16px; }
+.panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .panel[hidden], .subpanel[hidden] { display: none !important; }
 
 /* Subbar */
@@ -968,7 +968,8 @@ tr.liq-past .badge { color: var(--muted); }
 .chart-dl[aria-busy="true"], .chart-set-btn[aria-busy="true"] { cursor: progress; }
 .chart-dl-host { position: relative; }
 .chart-dl-float { position: absolute; bottom: 8px; right: 10px; z-index: 2; }
-@media (max-width: 640px) { .chart-set-bar { justify-content: space-between; } .chart-dl, .chart-set-btn { min-height: 44px; } }
+/* phones: the chart-set PDF is a desk task, so the bar is left out there (hidden from the first paint, no shift); each card keeps its PNG button */
+@media (max-width: 640px) { .chart-set-bar { display: none; } .chart-dl, .chart-set-btn { min-height: 44px; } }
 
 /* Liquidity analytics (liquidity_tab.js, data/liquidity/analytics.json) */
 .liq-stress-wrap { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 14px; align-items: start; }
@@ -1045,7 +1046,7 @@ tr.liq-past .badge { color: var(--muted); }
 /* III. Energy: Coverage · Inventories · Universe as the second level (E5: three choices, defaults to Coverage) */
 .energy-bar { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
 .stab-lead { font: 500 0.95rem/1.2 var(--sc); padding: 7px 16px; min-height: 36px; }
-.group-sec { display: grid; gap: 16px; }
+.group-sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .group-sec[hidden] { display: none !important; }
 @media (max-width: 640px) { .stab-lead { min-height: 44px; } }
 
@@ -1234,3 +1235,5 @@ dialog.edp[open] { animation: edp-in 0.18s var(--ease-glide); }
 .edp-hint { margin: 0; padding: 6px 12px; border-top: 1px solid var(--line); font: 0.72rem var(--sans); color: var(--muted); display: flex; gap: 6px; align-items: center; }
 @media (max-width: 640px) { .jump-btn kbd { display: none; } dialog.edp { margin-top: 8vh; } #edp-list li { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { dialog.edp[open] { animation: none; } }
+
+@media (max-width: 640px) { #board-table .mb-name, #board-table thead th:nth-child(2) { display: none; } }

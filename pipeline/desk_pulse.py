@@ -201,9 +201,8 @@ def unusual_tile() -> dict:
         return _missing("unusual", "Unusual moves", src, jump, "market stats missing")
     u = m.get("unusual") or []
     z = m.get("unusual_z", 2.5)
-    names = ", ".join(f"{x['key'].replace('S_', '')} {'+' if x['z_1d'] > 0 else '−'}{abs(x['z_1d']):.1f}σ" for x in u[:4])
     tone = "watch" if u else "calm"
-    sub = (f"series moved {z:g}σ or more against their own last 60 moves: {names}" + ("…" if len(u) > 4 else "")) if u else f"No series moved {z:g}σ or more on its last bar"
+    sub = f"series moved {z:g}σ or more against their own last 60 moves; listed below the tiles" if u else f"No series moved {z:g}σ or more on its last bar"
     return _tile("unusual", "Unusual moves", str(len(u)), sub,
                  tone, m.get("as_of"), src, jump, items=[{"key": x["key"], "z": x["z_1d"], "move": x["move_1d"], "unit": x["move_unit"]} for x in u[:12]])
 
@@ -226,6 +225,54 @@ def build(today: date | None = None) -> dict:
         "tiles": tiles,
         "attention": [t["id"] for t in sorted(tiles, key=lambda t: rank.get(t["tone"], 9)) if t["tone"] in ("alert", "watch")],
     }
+
+
+GROUPS = [   # rows of four, so a row is never half empty (site/src/tracker/desk_pulse.js binds the clicks)
+    ("Money & rates", ["funding", "buffer", "drain", "curve"]),
+    ("Risk & cross-asset", ["ovx", "vix", "unusual", "lead"]),
+    ("Energy", ["crude_commercial", "natural_gas_working", "crack", "breadth"]),
+]
+TONE_WORD = {"alert": "Outside its band", "watch": "Near a band", "calm": "Inside its band", "none": ""}
+
+
+def render_html(pulse: dict) -> tuple[str, str]:
+    """The pulse as HTML for site/build.py to write into the page, so it paints with the page (no layout shift).
+    Returns (meta, body). Every value is escaped; the tile's visible text is its accessible name."""
+    from html import escape as e
+    by = {t["id"]: t for t in pulse.get("tiles", [])}
+    c = pulse.get("counts", {})
+    meta = (f'<span class="pl-count tone-alert">{c.get("alert", 0)} outside band</span>'
+            f'<span class="pl-count tone-watch">{c.get("watch", 0)} near a band</span>'
+            f'<span class="muted">built {e(str(pulse.get("generated_at", ""))[:16].replace("T", " "))} UTC</span>')
+
+    def tile(t):
+        word = TONE_WORD.get(t.get("tone"), "")
+        p = t.get("pctl")
+        bar = (f'<span class="pl-bar" aria-hidden="true"><i style="left:{p * 100:.1f}%"></i></span>' if isinstance(p, (int, float)) else "")
+        val = str(t.get("value", "—"))
+        word_cls = "" if any(ch.isdigit() for ch in val) else " is-word"
+        stale = '<span class="pl-stale">stale</span>' if t.get("stale") else ""
+        asof = f"as of {e(str(t['as_of'])[:10])}" if t.get("as_of") else "no date"
+        return (f'<button type="button" class="pulse-tile tone-{e(t.get("tone", "none"))}{" is-missing" if t.get("missing") else ""}" data-jump-path="{e(t.get("jump", ""))}">'
+                f'<span class="pl-head"><span class="pl-label">{e(t["label"])}</span>{f"<span class=pl-tone>{word}</span>" if word else ""}</span>'
+                f'<span class="pl-val{word_cls}">{e(val)}</span><span class="pl-sub">{e(t.get("sub", ""))}</span>{bar}'
+                f'<span class="pl-foot"><span>{asof}</span>{stale}</span></button>')
+
+    parts = []
+    for name, ids in GROUPS:
+        ts = [by[i] for i in ids if i in by]
+        if ts:
+            parts.append(f'<section class="pl-group" aria-label="{e(name)}"><h3 class="pl-gname">{e(name)}</h3><div class="pl-grid">{"".join(tile(t) for t in ts)}</div></section>')
+    items = (by.get("unusual") or {}).get("items") or []
+    if items:
+        lis = "".join(
+            f'<li><button type="button" class="tk-btn" data-open-tabula="{e(x["key"])}">{e(x["key"].replace("S_", "", 1))}</button>'
+            f'<span class="mb-z hot">{"▲" if x["z"] > 0 else "▼"}{abs(x["z"]):.1f}σ</span>'
+            f'<span class="num">{"+" if x["move"] > 0 else "−" if x["move"] < 0 else ""}{abs(x["move"]):.{1 if x["unit"] == "bp" else 2}f}{" bp" if x["unit"] == "bp" else "%"}</span></li>'
+            for x in items)
+        parts.append(f'<div class="pl-unusual"><h3>Unusual moves on the last bar</h3><ul>{lis}</ul>'
+                     f'<button type="button" class="btn-link" data-jump-path="markets/board">All series on the Board →</button></div>')
+    return meta, "".join(parts)
 
 
 def main() -> int:

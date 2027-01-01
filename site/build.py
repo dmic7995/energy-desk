@@ -369,6 +369,25 @@ def build_briefs_index(dist: str, include_workbooks: bool) -> None:
         }, f, indent=2)
 
 
+def inject_desk_pulse(index_path: str) -> None:
+    """Write the Today tab's desk pulse into the page at build time (pipeline/desk_pulse.py renders it), so it
+    paints with the page instead of pushing the cards below it down when it loads (CLS)."""
+    try:
+        from pipeline.desk_pulse import render_html
+        with open("data/desk/pulse.json", encoding="utf-8") as f:
+            pulse = json.load(f)
+        meta, body = render_html(pulse)
+    except Exception as exc:
+        print(f"Warning: desk pulse not injected ({exc})")
+        return
+    with open(index_path, encoding="utf-8") as f:
+        page = f.read()
+    page = page.replace('<div class="pl-meta" id="pulse-meta" aria-live="polite"></div>', f'<div class="pl-meta" id="pulse-meta">{meta}</div>', 1)
+    page = re.sub(r'<div id="pulse" class="pulse">.*?</div>', lambda m: f'<div id="pulse" class="pulse" data-built="1">{body}</div>', page, count=1, flags=re.S)
+    with open(index_path, "w", encoding="utf-8") as f:
+        f.write(page)
+
+
 def main():
     # `python site/build.py` puts site/ on the path, not the repository: without this the pipeline.* steps
     # below (PPI collation, coverage scorecard) were skipped with "No module named 'pipeline'"
@@ -427,6 +446,7 @@ def main():
 
     inject_tabula_adapter(os.path.join(dist, "tabula", "index.html"))
     inject_liquidity_overview(os.path.join(dist, "index.html"))
+    inject_desk_pulse(os.path.join(dist, "index.html"))
 
     for rel in PUBLIC_DATA_ALLOWLIST:
         if os.path.exists(rel):
