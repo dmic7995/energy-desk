@@ -21,6 +21,8 @@ Method
      it has >= 12 observations and beats the generic industry index by >= 0.10 R^2 (and reaches
      0.15); otherwise the generic index is kept. A single dominant component (>= 90%) is
      reported as that native index.
+  4b. A fitted composite must also win out of sample (weights fitted on the first two thirds of
+     quarters, scored on the last third against the generic index), or the generic index is used.
   5. Circularity checks: R^2 >= 0.95 means deflated revenue is almost pure volume (flagged);
      a pass-through beta far above 1 means revenue swings more than price (operating
      leverage; flagged so the reader does not mistake it for real growth).
@@ -186,6 +188,16 @@ def fit(tk: str, sic: str = "", text: str = "", industry_default: Optional[str] 
                    r2=gen["r2"], beta=gen["beta"],
                    why=("Too little history to fit (" + str(len(common)) + " year-on-year quarters)." if len(common) < 12 else
                         f"A fitted composite does not explain revenue clearly better (R² {fit_r2:.2f} vs {gen['r2']:.2f}), so the generic industry index stays."))
+    if res["method"] == "custom-fitted composite":  # the recon gate's out-of-sample test, applied at fit time
+        hold = holdout_check(tk, res["components"], generic)
+        res["holdout"] = hold
+        if hold.get("ok") is False:
+            res["rejected_fit"] = {k: res[k] for k in ("series_id", "components", "r2", "beta", "why")}
+            res.update(method="generic industry index", series_id=generic, components=[{"series": generic, "weight": 1.0}],
+                       r2=gen["r2"], beta=gen["beta"],
+                       why=(f"The fitted composite (R² {fit_r2:.2f} in sample) fails out of sample: fitted on the first "
+                            f"{hold.get('n_train')} quarters it explains R² {hold.get('r2_holdout_fit')} of the last {hold.get('n_test')}, "
+                            f"against {hold.get('r2_holdout_generic')} for the generic index, so the generic industry index is used."))
     flags = []
     if no_ppi:
         flags.append("No output-price index for this company's industry is in the deflator set (e.g. uranium/metals): CPI is used; add the BLS series for its product before relying on a 'real revenue' reading.")
@@ -203,6 +215,35 @@ def fit(tk: str, sic: str = "", text: str = "", industry_default: Optional[str] 
     if res["series_id"].startswith("CUSTOM_FIT_"):
         res["monthly"] = composite_monthly(macro, res["components"])
     return res
+
+
+def holdout_check(tk: str, comps: List[Dict[str, Any]], generic: str) -> Dict[str, Any]:
+    """Fit the composite's weights on the first two thirds of quarters; score both it and the
+    generic index on the last third. A fitted mix that loses out of sample is fitted noise."""
+    macro = json.loads(MACRO.read_text())["series"]
+    q = json.loads((QDIR / f"{tk.replace(':', '_')}.json").read_text())
+    y_all = yoy({r["qkey"]: r["revenue"] for r in q.get("quarterly", []) if r.get("revenue")})
+    series = [c["series"] for c in comps]
+    if any(s not in macro for s in series + [generic]):
+        return {"ok": None, "why": "series not in macro_deflators.json"}
+    xs = {s: yoy(quarterly(monthly(macro[s]))) for s in set(series + [generic])}
+    ks = sorted(set(y_all).intersection(*[set(xs[s]) for s in xs]))
+    if len(ks) < 15:
+        return {"ok": None, "why": f"only {len(ks)} quarters: too few for a holdout"}
+    cut = int(len(ks) * 2 / 3)
+    tr, te = ks[:cut], ks[cut:]
+    X = np.column_stack([[xs[s][k] for k in tr] for s in series])
+    y = np.array([y_all[k] for k in tr])
+    w, _ = nnls(X - X.mean(0), y - y.mean())
+    if w.sum() <= 0:
+        return {"ok": False, "why": "no positive weights on the first two thirds", "n_test": len(te)}
+    w = w / w.sum()
+    yt = np.array([y_all[k] for k in te])
+    xc = sum(wi * np.array([xs[s][k] for k in te]) for s, wi in zip(series, w))
+    r_fit, _ = r2(yt, xc)
+    r_gen, _ = r2(yt, np.array([xs[generic][k] for k in te]))
+    return {"ok": bool(r_fit >= r_gen), "r2_holdout_fit": round(float(r_fit), 3), "r2_holdout_generic": round(float(r_gen), 3),
+            "n_train": len(tr), "n_test": len(te), "train_weights": {s: round(float(x), 3) for s, x in zip(series, w)}}
 
 
 def composite_monthly(macro: Dict[str, Any], comps: List[Dict[str, Any]]) -> Dict[str, float]:

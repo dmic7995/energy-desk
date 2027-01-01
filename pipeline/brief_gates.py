@@ -217,35 +217,9 @@ def allowed_series() -> Set[str]:
 
 
 def holdout_check(tk: str, comps: List[Dict[str, Any]], generic: str) -> Dict[str, Any]:
-    """Fit the composite's weights on the first two thirds of quarters; score both it and the
-    generic index on the last third. A fitted mix that loses out of sample is fitted noise."""
-    import numpy as np
-    from scipy.optimize import nnls
+    """The out-of-sample test deflator_fit.py applies when it fits (one implementation for both)."""
     import deflator_fit as df
-    macro = json.loads(df.MACRO.read_text())["series"]
-    q = json.loads((df.QDIR / f"{safe(tk)}.json").read_text())
-    y_all = df.yoy({r["qkey"]: r["revenue"] for r in q.get("quarterly", []) if r.get("revenue")})
-    series = [c["series"] for c in comps]
-    if any(s not in macro for s in series + [generic]):
-        return {"ok": None, "why": "series not in macro_deflators.json"}
-    xs = {s: df.yoy(df.quarterly(df.monthly(macro[s]))) for s in set(series + [generic])}
-    ks = sorted(set(y_all).intersection(*[set(xs[s]) for s in xs]))
-    if len(ks) < 15:
-        return {"ok": None, "why": f"only {len(ks)} quarters: too few for a holdout"}
-    cut = int(len(ks) * 2 / 3)
-    tr, te = ks[:cut], ks[cut:]
-    X = np.column_stack([[xs[s][k] for k in tr] for s in series])
-    y = np.array([y_all[k] for k in tr])
-    w, _ = nnls(X - X.mean(0), y - y.mean())
-    if w.sum() <= 0:
-        return {"ok": False, "why": "no positive weights on the first two thirds", "n_test": len(te)}
-    w = w / w.sum()
-    yt = np.array([y_all[k] for k in te])
-    xc = sum(wi * np.array([xs[s][k] for k in te]) for s, wi in zip(series, w))
-    r_fit, _ = df.r2(yt, xc)
-    r_gen, _ = df.r2(yt, np.array([xs[generic][k] for k in te]))
-    return {"ok": bool(r_fit >= r_gen), "r2_holdout_fit": round(float(r_fit), 3), "r2_holdout_generic": round(float(r_gen), 3),
-            "n_train": len(tr), "n_test": len(te), "train_weights": {s: round(float(x), 3) for s, x in zip(series, w)}}
+    return df.holdout_check(tk, comps, generic)
 
 
 DISCLOSE = [  # (flag text marker, words the draft must use, label)
