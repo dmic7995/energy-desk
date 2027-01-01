@@ -133,11 +133,19 @@ def absorption(panel: pl.DataFrame, window: int = 104, step: int = 4) -> List[Di
     out = []
     for end in range(window, len(dates) + 1, step):
         blk = X[end - window:end]
-        ok = ~np.isnan(blk).any(axis=0)
+        fin = np.isfinite(blk).all(axis=0)
+        sd = np.zeros(blk.shape[1])
+        sd[fin] = blk[:, fin].std(axis=0)
+        ok = fin & (sd > 1e-9)   # a flat series has no correlation
         if ok.sum() < 50:
             continue
         c = np.corrcoef(blk[:, ok], rowvar=False)
-        ev = np.sort(np.linalg.eigvalsh(c))[::-1]
+        if not np.isfinite(c).all():
+            continue
+        try:
+            ev = np.sort(np.linalg.eigvalsh(c))[::-1]
+        except np.linalg.LinAlgError:
+            continue
         tot = ev.sum()
         out.append({"date": dates[end - 1].isoformat(), "pc1": round(float(ev[0] / tot), 4),
                     "pc3": round(float(ev[:3].sum() / tot), 4), "n": int(ok.sum())})

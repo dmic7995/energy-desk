@@ -43,6 +43,17 @@ def test_factor_study_shapes_and_planted_momentum():
     assert doc["caveats"][0].startswith("Survivorship")
 
 
+def test_absorption_survives_flat_and_broken_series():
+    prices, members = synthetic()
+    d0 = prices.filter(pl.col("symbol") == "S00")
+    flat = d0.with_columns(pl.lit("FLAT").alias("symbol"), pl.lit(5.0).alias("adj"), pl.lit(5.0).alias("close"))
+    zero = d0.with_columns(pl.lit("ZERO").alias("symbol"), pl.lit(0.0).alias("adj"))
+    prices = pl.concat([prices, flat, zero])
+    members = members + [{"ticker": t, "yahoo": t, "sector": "E&P", "first_date": "2019-01-02"} for t in ("FLAT", "ZERO")]
+    doc = uf.build(prices, members, "2027-01-01T00:00:00Z", {"members": []})
+    assert doc["absorption"] and all(0 < a["pc1"] <= 1 for a in doc["absorption"])
+
+
 def test_bh_is_monotone():
     q = uf.bh([0.01, 0.04, 0.03, None, 0.5])
     assert q[3] is None and q[0] <= q[2] <= q[1] <= q[4] <= 1
