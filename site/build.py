@@ -12,6 +12,7 @@ import sys
 import re
 import shutil
 from datetime import datetime, timezone
+from pathlib import Path
 
 PUBLIC_DATA_ALLOWLIST = [
     "data/manifest.json",
@@ -31,6 +32,8 @@ PUBLIC_DATA_ALLOWLIST = [
     "data/universe/fundamentals.json",  # SEC XBRL figures by company and sector (pipeline/universe_fundamentals.py)
     "data/universe/factors.json",  # factor research: rank IC, quintiles, absorption (pipeline/universe_factors.py)
     "data/universe/coverage_scorecard.json",  # coverage research scorecard, built here (pipeline/coverage_scorecard.py)
+    "data/markets/stats.json",  # Markets board analytics from the committed bars, built here (pipeline/market_stats.py)
+    "data/desk/pulse.json",  # Today tab: the desk pulse, joined from committed files here (pipeline/desk_pulse.py)
     "data/rates/curve.json",  # Treasury par and zero curves, bond pricer inputs (pipeline/rates_curve.py)
     "data/rates/swaps.json",  # SOFR swap curve from DTCC trades, energy swap activity (pipeline/swaps_dtcc.py)
     "data/fx/var.json",  # 99% VaR backtest on ECB reference rates (pipeline/fx_var.py)
@@ -366,6 +369,25 @@ def build_briefs_index(dist: str, include_workbooks: bool) -> None:
         }, f, indent=2)
 
 
+def inject_desk_pulse(index_path: str) -> None:
+    """Write the Today tab's desk pulse into the page at build time (pipeline/desk_pulse.py renders it), so it
+    paints with the page instead of pushing the cards below it down when it loads (CLS)."""
+    try:
+        from pipeline.desk_pulse import render_html
+        with open("data/desk/pulse.json", encoding="utf-8") as f:
+            pulse = json.load(f)
+        meta, body = render_html(pulse)
+    except Exception as exc:
+        print(f"Warning: desk pulse not injected ({exc})")
+        return
+    with open(index_path, encoding="utf-8") as f:
+        page = f.read()
+    page = page.replace('<div class="pl-meta" id="pulse-meta" aria-live="polite"></div>', f'<div class="pl-meta" id="pulse-meta">{meta}</div>', 1)
+    page = re.sub(r'<div id="pulse" class="pulse">.*?</div>', lambda m: f'<div id="pulse" class="pulse" data-built="1">{body}</div>', page, count=1, flags=re.S)
+    with open(index_path, "w", encoding="utf-8") as f:
+        f.write(page)
+
+
 def main():
     # `python site/build.py` puts site/ on the path, not the repository: without this the pipeline.* steps
     # below (PPI collation, coverage scorecard) were skipped with "No module named 'pipeline'"
@@ -389,6 +411,17 @@ def main():
     except Exception as exc:
         print(f"Warning: coverage_scorecard skipped ({exc})")
 
+    try:  # Markets board analytics from the committed bars (pipeline/market_stats.py), then the Today pulse that reads them
+        from pipeline.market_stats import main as build_market_stats
+        build_market_stats()
+    except Exception as exc:
+        print(f"Warning: market_stats skipped ({exc})")
+    try:
+        from pipeline.desk_pulse import main as build_pulse
+        build_pulse()
+    except Exception as exc:
+        print(f"Warning: desk_pulse skipped ({exc})")
+
     for root_file in ("site/src/index.html", "site/src/tokens.css", "site/src/fonts.css", "site/src/styles.css", "site/src/app.js", "site/src/breve_bridge.js", "site/src/brief_charts.css", "site/src/brief_charts.js"):
         if os.path.exists(root_file):
             shutil.copy2(root_file, os.path.join(dist, os.path.basename(root_file)))
@@ -403,6 +436,7 @@ def main():
         idx_html = idx_html.replace('src="./app.js"', f'src="./app.js?v={ver}"')
         idx_html = idx_html.replace('src="./tracker/chart_export.js"', f'src="./tracker/chart_export.js?v={ver}"')
         idx_html = idx_html.replace('src="./tracker/detail_pop.js"', f'src="./tracker/detail_pop.js?v={ver}"')
+        idx_html = idx_html.replace('src="./tracker/palette.js"', f'src="./tracker/palette.js?v={ver}"')
         with open(dist_idx, "w", encoding="utf-8") as f:
             f.write(idx_html)
 
@@ -412,6 +446,7 @@ def main():
 
     inject_tabula_adapter(os.path.join(dist, "tabula", "index.html"))
     inject_liquidity_overview(os.path.join(dist, "index.html"))
+    inject_desk_pulse(os.path.join(dist, "index.html"))
 
     for rel in PUBLIC_DATA_ALLOWLIST:
         if os.path.exists(rel):

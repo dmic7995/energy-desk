@@ -121,6 +121,7 @@
     } else if (tabId === 'briefs') {
       renderBriefs();
       loadScript('./tracker/quants_brief_bridge.js');
+      loadScript('./tracker/brief_readiness.js').then(() => window.BriefReadiness && window.BriefReadiness.show());
     } else if (tabId === 'workbench') {
       loadScriptsSeq([
         ...CHART_LIBS,
@@ -203,15 +204,32 @@
   window.edUndo = edUndo;
   window.edUndoDrop = dropUndo;
 
-  // III. Energy holds Coverage, Inventories and Universe; their old links (#coverage/wire, #eia, #universe/breadth) still land
-  const ENERGY_SECS = ['coverage', 'inventories', 'universe'];
-  const ENERGY_DEFAULT_SUB = { coverage: 'portfolio', universe: 'metrics' };
-  let energySub = null;   // the third-level sub-tab to open with the section (from a link)
+  /* Tabs that hold sections (DESIGN.md §5): III. Energy (Coverage, Inventories, Universe), IV. Money & Rates
+     (Liquidity; Rates, Vol & FX) and V. Research & Briefs (Chart Workbench; Briefs & Downloads). Each section
+     has its own sub-tabs. Old links (#coverage/wire, #eia, #liquidity, #risk/swaps, #workbench?wb=, #briefs)
+     still land, and #risk/factors opens Factor Betas, which moved to Energy › Universe. */
+  const GROUPS = {
+    energy: { secs: ['coverage', 'inventories', 'universe'], def: { coverage: 'portfolio', universe: 'metrics' } },
+    macro: { secs: ['liquidity', 'risk'], def: { liquidity: 'today', risk: 'curve' } },
+    research: { secs: ['workbench', 'briefs'], def: { workbench: 'chart' } },
+  };
+  const SEC_GROUP = {};
+  Object.entries(GROUPS).forEach(([g, v]) => v.secs.forEach((sec) => { SEC_GROUP[sec] = g; }));
+  const TOP_TABS = ['overview', 'markets', 'energy', 'macro', 'research', 'ops'];
+  let groupInner = null;   // the third-level sub-tab to open with the section (from a link)
+  function writeHash(parts) {
+    const path = parts.filter(Boolean).join('/');
+    const q = path.includes('workbench') && location.hash.includes('?') ? '?' + location.hash.split('?')[1] : ''; // a shared workbench chart
+    try { history.replaceState(null, '', '#' + path + q); } catch (_) {}
+  }
   function showTab(tabId, subId, sub2) {
-    if (tabId === 'eia') tabId = 'inventories'; // old #eia links open the inventories section
-    if (ENERGY_SECS.includes(tabId)) { sub2 = subId; subId = tabId; tabId = 'energy'; }
-    if (tabId === 'energy' && !ENERGY_SECS.includes(subId)) subId = 'coverage';
-    if (tabId === 'energy') energySub = sub2 || null;
+    if (tabId === 'eia') tabId = 'inventories';   // old #eia links open the inventories section
+    if (tabId === 'risk' && subId === 'factors') { tabId = 'universe'; subId = 'betas'; }
+    if (SEC_GROUP[tabId]) { sub2 = subId; subId = tabId; tabId = SEC_GROUP[tabId]; }
+    if (!TOP_TABS.includes(tabId)) tabId = 'overview';
+    const G = GROUPS[tabId];
+    if (G && !G.secs.includes(subId)) subId = G.secs[0];
+    if (G) groupInner = sub2 || null;
     $$('.ptab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tabId)));
     const inMore = $(`#ptab-more .ptab[data-tab="${tabId}"]`);
     $('#more-btn').classList.toggle('is-here', !!inMore);
@@ -219,46 +237,51 @@
     revealTab();
     $$('.panel').forEach((p) => { p.hidden = p.id !== 'panel-' + tabId; });
     ensureTabLoaded(tabId);
-    if (tabId === 'markets') {
-      showSub('markets', subId || 'tabula');
-    } else if (tabId === 'energy') {
-      showSub('energy', subId);
-    } else if (tabId === 'ops') {
-      showSub('ops', subId || 'launcher');
-    } else if (tabId === 'workbench') {
-      showSub('workbench', subId || 'chart');
-    } else if (tabId === 'risk') {
-      showSub('risk', subId || 'curve');
-    }
-    const q = (location.hash.split('?')[1] && tabId === 'workbench') ? '?' + location.hash.split('?')[1] : '';
-    const tail = tabId === 'energy' && sub2 ? '/' + sub2 : '';
-    try { history.replaceState(null, '', '#' + tabId + (subId ? '/' + subId : '') + tail + q); } catch (_) {}
+    if (G) showSub(tabId, subId);   // the section writes the address
+    else if (tabId === 'markets') showSub('markets', subId || 'tabula');
+    else if (tabId === 'ops') showSub('ops', subId || 'launcher');
+    else writeHash([tabId]);
   }
 
   async function showSub(parent, subId) {
-    if (parent === 'energy') {   // second level: one of the three sections, then its own sub-tabs
-      $$('.stab[data-parent="energy"]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.sub === subId)));
-      $$('#panel-energy > .energy-sec').forEach((sec) => { sec.hidden = sec.id !== 'panel-' + subId; });
+    const G = GROUPS[parent];
+    if (G) {   // second level: one of the group's sections, then its own sub-tabs
+      $$(`.stab[data-parent="${parent}"]`).forEach((b) => b.setAttribute('aria-selected', String(b.dataset.sub === subId)));
+      $$(`#panel-${parent} > .group-sec`).forEach((sec) => { sec.hidden = sec.id !== 'panel-' + subId; });
       ensureTabLoaded(subId);
-      const inner = energySub || (ENERGY_DEFAULT_SUB[subId] ? ($(`.stab[data-parent="${subId}"][aria-selected="true"]`) || {}).dataset?.sub || ENERGY_DEFAULT_SUB[subId] : null);
-      energySub = null;
+      const cur = $(`.stab[data-parent="${subId}"][aria-selected="true"]`);
+      const inner = groupInner || (G.def[subId] ? (cur ? cur.dataset.sub : G.def[subId]) : null);
+      groupInner = null;
       if (inner) await showSub(subId, inner);
-      try { history.replaceState(null, '', '#energy/' + subId + (inner && inner !== ENERGY_DEFAULT_SUB[subId] ? '/' + inner : '')); } catch (_) {}
+      writeHash([parent, subId, inner && inner !== G.def[subId] ? inner : null]);
+      document.dispatchEvent(new CustomEvent('ed:view', { detail: { tab: parent, sec: subId, sub: inner } }));
       return;
     }
-    if (ENERGY_SECS.includes(parent) && !$('#panel-energy').hidden) {
-      try { history.replaceState(null, '', '#energy/' + parent + (subId !== ENERGY_DEFAULT_SUB[parent] ? '/' + subId : '')); } catch (_) {}
-    }
+    const g = SEC_GROUP[parent];
+    if (g && !$('#panel-' + g).hidden) writeHash([g, parent, subId !== GROUPS[g].def[parent] ? subId : null]);
+    else if (!g && !$('#panel-' + parent).hidden) writeHash([parent, subId]);
     $$(`.stab[data-parent="${parent}"]`).forEach((b) => b.setAttribute('aria-selected', String(b.dataset.sub === subId)));
     $$(`#panel-${parent} .subpanel`).forEach((sp) => { sp.hidden = sp.id !== `sub-${parent}-${subId}`; });
+    document.dispatchEvent(new CustomEvent('ed:view', { detail: { tab: g || parent, sec: g ? parent : null, sub: subId } }));
     if (parent === 'markets' && subId === 'tabula') ensureIframe('tabula-frame');
+    if (parent === 'markets' && subId === 'board') {
+      await loadScript('./tracker/market_board.js');
+      if (window.MarketBoard) window.MarketBoard.show();
+    }
     if (parent === 'markets' && subId === 'setups') {
+      await loadScript('./tracker/market_board.js');
+      if (window.MarketBoard) { await window.MarketBoard.load(); renderSetups(); }
+    }
+    if (parent === 'markets' && subId === 'crypto') {
       loadScriptsSeq([...CHART_LIBS, './tracker/btc_tape.js', './tracker/flow_engine.js', './tracker/flow_zones.js']);
     }
     if (parent === 'ops' && subId === 'launcher') ensureIframe('launcher-frame');
     if (parent === 'universe' && subId === 'factors') {
       await loadScript('./tracker/universe_factors_tab.js');
       if (window.UniverseFactors) window.UniverseFactors.show();
+    } else if (parent === 'universe' && subId === 'betas') {
+      await loadScriptsSeq([...CHART_LIBS, './tracker/rates_risk_tab.js']);
+      if (window.RatesRisk) window.RatesRisk.show('factors');
     } else if (parent === 'universe' && subId !== 'metrics') {
       await loadScriptsSeq([...CHART_LIBS, './tracker/universe_analytics_tab.js']);
       if (window.UniverseAnalytics) window.UniverseAnalytics.show(subId);
@@ -276,6 +299,7 @@
       renderUndercovered();
     }
   }
+  window.EDNav = { showTab, GROUPS, TOP_TABS };
 
   $$('.ptab').forEach((b) => b.addEventListener('click', () => {
     const sheet = $('#ptab-more');
@@ -1449,12 +1473,9 @@
       ? 'As of ' + String(STATE.summary.updated_at).slice(0, 10)
       : 'Ready';
 
-    $('#overview-kpis').innerHTML = [
-      { label: 'Market Series', val: Object.keys(S).length, sub: 'Daily bars & yields in Tabula' },
-      { label: 'Covered Energy Names', val: covCount, sub: `${qCount} additional in brief queue` },
-      { label: 'Active Swing Setups', val: setupItems.length, sub: STATE.setups ? `Screened ${STATE.setups.asof || ''}` : 'Awaiting setups.json' },
-      { label: 'Prepared Briefs & Workbooks', val: briefFiles.length, sub: 'Ready for direct download' },
-    ].map((k) => `<div class="kpi"><span class="k-label">${esc(k.label)}</span><span class="k-val">${esc(k.val)}</span><span class="k-sub">${esc(k.sub)}</span></div>`).join('');
+    // what the desk holds, said once as a line (the pulse above is the answer to "what is unusual")
+    $('#overview-kpis').textContent = `Desk holds ${Object.keys(S).length} market series · ${covCount} covered names (${qCount} more queued) · ${setupItems.length} swing setups${STATE.setups && STATE.setups.asof ? ' screened ' + STATE.setups.asof : ''} · ${briefFiles.length} briefs and workbooks.`;
+    loadScript('./tracker/desk_pulse.js').then(() => { if (window.DeskPulse) window.DeskPulse.fillCoverage(); });
 
     await new Promise((r) => setTimeout(r, 16));
     const tb = $('#ov-stocks-table tbody');
@@ -1468,10 +1489,12 @@
         <td><span class="pill">${esc(st.group)}</span></td>
         <td class="num">${s ? '$' + fmtNum(s.close) : '—'}</td>
         <td class="num">${s ? fmtPct(s.chg_pct) : '—'}</td>
+        <td class="num ov-z">—</td>
         <td class="num">${s && s.mtd ? fmtPct(s.mtd.chg_pct) : '—'}</td>
+        <td class="num ov-p">—</td>
         <td class="num"><button type="button" class="tk-btn" data-open-gold="${esc(key)}">${divG}</button></td>
       </tr>`;
-    }).join('') || '<tr><td colspan="7" class="muted">No tickers found in data/stocks.json.</td></tr>';
+    }).join('') || '<tr><td colspan="9" class="muted">No tickers found in data/stocks.json.</td></tr>';
 
     tb.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
     tb.querySelectorAll('[data-open-gold]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openGold, true)));
@@ -1511,6 +1534,10 @@
   }
 
   function renderMarketsBoard() {
+    if (window.MarketBoard && window.MarketBoard.stats()) { window.MarketBoard.render(); return; }
+    renderBoardPlain();
+  }
+  function renderBoardPlain() {
     const S = seriesMap();
     const cat = $('#board-cat').value;
     const q = ($('#board-search').value || '').trim().toLowerCase();
@@ -1550,6 +1577,16 @@
     tb.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
   }
 
+  // how far the stop sits from entry in daily standard deviations (20-day realised vol from data/markets/stats.json):
+  // a stop inside one daily σ is within an ordinary day's noise
+  function stopSigma(x) {
+    const st = window.MarketBoard && window.MarketBoard.stats();
+    const s = st && st.series[x.key];
+    if (!s || s.rate || !isFinite(s.vol20) || !isFinite(x.entry) || !isFinite(x.stop) || !s.close) return '<span class="muted">—</span>';
+    const daily = s.close * s.vol20 / 100 / Math.sqrt(252);
+    const n = Math.abs(x.entry - x.stop) / daily;
+    return `<span class="mb-z${n < 1 ? ' warm' : ''}" title="${n < 1 ? 'Inside one ordinary day\'s move' : ''}">${n.toFixed(1)}σ</span>`;
+  }
   function renderSetups() {
     const items = (STATE.setups && STATE.setups.items) || [];
     if (STATE.setups && STATE.setups.rules) $('#setups-rules').textContent = STATE.setups.rules;
@@ -1580,6 +1617,7 @@
       <td class="num">${fmtNum(x.stop)}</td>
       <td class="num">${fmtNum(x.target)}</td>
       <td class="num">${fmtNum(x.rr, 2)}</td>
+      <td class="num">${stopSigma(x)}</td>
       <td class="num">${fmtNum(x.fi, 2)}</td>
       <td><button type="button" class="btn-sm" data-open-tabula="${esc(x.key)}">Chart</button></td>
     </tr>`).join('') || '<tr><td colspan="11" class="muted">No matching setups.</td></tr>';
@@ -1621,7 +1659,9 @@
         <td>${esc(r.action || r.status || (briefHit ? 'Brief Ready' : 'Active'))}</td>
         <td class="num">${s ? '$' + fmtNum(s.close) : '—'}</td>
         <td class="num">${s ? fmtPct(s.chg_pct) : '—'}</td>
+        <td class="num ov-z">—</td>
         <td class="num">${s && s.mtd ? fmtPct(s.mtd.chg_pct) : '—'}</td>
+        <td class="num ov-p">—</td>
         <td class="num"><button type="button" class="tk-btn" data-open-gold="${esc(key)}">${divG}</button></td>
         <td>
           <button type="button" class="btn-sm" data-open-tabula="${esc(key)}">Chart</button>
@@ -2240,8 +2280,10 @@
     const hash = (location.hash || '').slice(1);
     if (!hash) return;
     const [t, s, s2] = hash.split('?')[0].split('/'); // '?…' carries a shared workbench chart
-    if (['overview', 'markets', 'energy', 'coverage', 'briefs', 'ops', 'workbench', 'inventories', 'eia', 'universe', 'risk', 'liquidity'].includes(t)) showTab(t, s, s2);
+    if (TOP_TABS.includes(t) || SEC_GROUP[t] || t === 'eia') showTab(t, s, s2);
   }
 
+  // shared helpers for the section modules in tracker/ (market_board.js, desk_pulse.js, palette.js)
+  window.EDApp = { seriesMap, categoryOf, openInTabula, fmtNum, getJSON, esc, renderBoardPlain, showTab, state: () => STATE };
   boot();
 })();
