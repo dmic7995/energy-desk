@@ -45,51 +45,61 @@ FEATURE_TIMEOUT_MS = 20000
 FEATURES = {
     "overview": [".kpi-grid", "#ov-setups-list"],
     "markets": ["#tabula-frame"],
+    "markets/board": ["#board-table tbody tr"],
     "markets/setups": [],
-    "markets/setups#tape": ["#btc-tape select", "#btc-tape .bt-kpi"],
-    "markets/setups#zones": ["#flow-zones .fz-kpi", "#flow-zones canvas"],
+    "markets/crypto": ["#btc-tape select", "#btc-tape .bt-kpi"],
+    "markets/crypto#zones": ["#flow-zones .fz-kpi", "#flow-zones canvas"],
     "energy": ["#cov-table tbody tr"],
     "energy/scorecard": ["#cov-scorecard table.cov-sc"],
     "energy/inventories": ["#eia-inventories-panel table", "#eia-surprise svg"],
     "energy/universe": ['table[aria-label="Energy universe metrics"]'],
     "energy/universe/factors": ["#uf-ic table.uf-table", "#uf-absorb svg"],
-    "briefs": [],
-    "workbench": ["#chart-workbench canvas"],
-    "workbench/reaction": ["#report-reaction .rr-kpi", "#report-reaction canvas"],
-    "workbench/ppi": ["#ppi-reconciliation canvas, #ppi-reconciliation table"],
-    "risk": ["#risk-curve canvas", "#risk-curve input"],
-    "risk/swaps": ["#risk-swaps .kpi", "#risk-swaps canvas"],
-    "risk/fxvar": ["#risk-fxvar .kpi", "#risk-fxvar table"],
-    "risk/volatility": ["#risk-volatility .kpi", "#risk-volatility canvas"],
-    "risk/factors": ["#risk-factors select", "#risk-factors table"],
+    "energy/universe/betas": ["#risk-factors select", "#risk-factors table"],
+    "macro": ["#liq-regime .liq-chip.has-pop", "#liq-calendar table", "#liq-calendar svg", "#liq-stress g.has-pop"],
+    "macro/events": ["#liq-events .liq-events-body > *", "#liq-study .liq-study-body > *"],
+    "macro/history": ["#liq-flows .liq-flows-body > *", "#liq-regime-history .liq-rh-body > *"],
+    "macro/buybacks": ["#liq-buybacks .liq-bb-body > *"],
+    "macro/risk": ["#risk-curve canvas", "#risk-curve input"],
+    "macro/risk/swaps": ["#risk-swaps .kpi", "#risk-swaps canvas"],
+    "macro/risk/fxvar": ["#risk-fxvar .kpi", "#risk-fxvar table"],
+    "macro/risk/volatility": ["#risk-volatility .kpi", "#risk-volatility canvas"],
+    "research": ["#chart-workbench canvas"],
+    "research/reaction": ["#report-reaction .rr-kpi", "#report-reaction canvas"],
+    "research/ppi": ["#ppi-reconciliation canvas, #ppi-reconciliation table"],
+    "research/briefs": ["#briefs-table tbody tr"],
     "ops": [],
-    "liquidity": ["#liq-regime .liq-chip.has-pop", "#liq-calendar table", "#liq-calendar svg", "#liq-stress g.has-pop"],
 }
 
 # Steps measured after a tab opens: sub-tabs to click and cards to scroll into view.
 # (name, kind, target): kind "sub" clicks .stab[data-parent=<tab>][data-sub=<target>], "sub2" clicks the
-# third-level .stab named "parent:sub" (III. Energy's sections have their own sub-tabs), "scroll" scrolls <target>.
+# third-level .stab named "parent:sub" (the sections of III, IV and V have their own sub-tabs), "scroll" scrolls <target>.
 SUB_STEPS = {
+    "markets": [
+        ("markets/board", "sub", "board"),
+        ("markets/setups", "sub", "setups"),
+        ("markets/crypto", "sub", "crypto"),
+        ("markets/crypto#zones", "scroll", "#flow-zones"),
+    ],
     "energy": [
         ("energy/scorecard", "sub2", "coverage:scorecard"),
         ("energy/inventories", "sub", "inventories"),
         ("energy/universe", "sub", "universe"),
         ("energy/universe/factors", "sub2", "universe:factors"),
+        ("energy/universe/betas", "sub2", "universe:betas"),
     ],
-    "markets": [
-        ("markets/setups", "sub", "setups"),
-        ("markets/setups#tape", "scroll", "#btc-tape"),
-        ("markets/setups#zones", "scroll", "#flow-zones"),
+    "macro": [
+        ("macro/events", "sub2", "liquidity:events"),
+        ("macro/history", "sub2", "liquidity:history"),
+        ("macro/buybacks", "sub2", "liquidity:buybacks"),
+        ("macro/risk", "sub", "risk"),
+        ("macro/risk/swaps", "sub2", "risk:swaps"),
+        ("macro/risk/fxvar", "sub2", "risk:fxvar"),
+        ("macro/risk/volatility", "sub2", "risk:volatility"),
     ],
-    "workbench": [
-        ("workbench/reaction", "sub", "reaction"),
-        ("workbench/ppi", "sub", "ppi"),
-    ],
-    "risk": [
-        ("risk/swaps", "sub", "swaps"),
-        ("risk/fxvar", "sub", "fxvar"),
-        ("risk/volatility", "sub", "volatility"),
-        ("risk/factors", "sub", "factors"),
+    "research": [
+        ("research/reaction", "sub2", "workbench:reaction"),
+        ("research/ppi", "sub2", "workbench:ppi"),
+        ("research/briefs", "sub", "briefs"),
     ],
 }
 
@@ -98,9 +108,13 @@ SUB_STEPS = {
 # the ceiling fails. Keep this list short and give every entry a reason.
 LONG_TASK_EXCEPTIONS = {
     "markets": (90, "the pinned Tabula iframe starting up (site/src/tabula/index.html is SHA-pinned)"),
-    "markets/setups#tape": (100, "first Chart.js build of the order-flow zones, which starts with the tape (one library call)"),
-    "markets/setups#zones": (100, "first Chart.js build of the order-flow zones (one library call)"),
+    "markets/crypto": (100, "first Chart.js build of the order-flow zones, which starts with the tape (one library call)"),
+    "markets/crypto#zones": (100, "first Chart.js build of the order-flow zones (one library call)"),
 }
+
+GROUPS = {"energy": ("coverage", "inventories", "universe"), "macro": ("liquidity", "risk"), "research": ("workbench", "briefs")}
+SEC_GROUP = {sec: g for g, secs in GROUPS.items() for sec in secs}
+
 
 def all_routes(index_html: str) -> dict:
     """Every #tab and #tab/sub link the page can write itself (shareable), plus HASH_ROUTES."""
@@ -108,13 +122,13 @@ def all_routes(index_html: str) -> dict:
     routes = dict(HASH_ROUTES)
     for tab in re.findall(r'class="ptab"[^>]*data-tab="([a-z]+)"', index_html):
         routes.setdefault("#" + tab, "panel-" + tab)
-    energy = ("coverage", "inventories", "universe")   # sections of III. Energy: their old links land there too
     for parent, sub in re.findall(r'class="stab[^"]*"[^>]*data-parent="([a-z]+)"[^>]*data-sub="([a-z-]+)"', index_html):
-        if parent == "energy":
-            routes.setdefault(f"#energy/{sub}", "panel-energy")
-        elif parent in energy:
-            routes.setdefault(f"#energy/{parent}/{sub}", "panel-energy")
-            routes.setdefault(f"#{parent}/{sub}", "panel-energy")
+        if parent in GROUPS:
+            routes.setdefault(f"#{parent}/{sub}", "panel-" + parent)
+        elif parent in SEC_GROUP:   # a section's own sub-tabs: its old links land there too
+            g = SEC_GROUP[parent]
+            routes.setdefault(f"#{g}/{parent}/{sub}", "panel-" + g)
+            routes.setdefault(f"#{parent}/{sub}", "panel-" + g)
         else:
             routes.setdefault(f"#{parent}/{sub}", "panel-" + parent)
     return routes
@@ -134,16 +148,21 @@ EXPECTED_404 = {
 
 # Old and shared links must open the right tab, on a fresh load and on an address change.
 HASH_ROUTES = {
-    "#liquidity": "panel-liquidity",
+    "#liquidity": "panel-macro",
+    "#risk": "panel-macro",
+    "#risk/swaps": "panel-macro",
+    "#risk/factors": "panel-energy",
     "#eia": "panel-energy",
     "#inventories": "panel-energy",
     "#energy": "panel-energy",
-    "#workbench": "panel-workbench",
-    "#workbench?wb=e30=": "panel-workbench",
+    "#workbench": "panel-research",
+    "#workbench?wb=e30=": "panel-research",
+    "#briefs": "panel-research",
     "#ops": "panel-ops",
     "#universe": "panel-energy",
     "#markets/setups": "panel-markets",
     "#coverage": "panel-energy",
+    "#overview": "panel-overview",
 }
 
 PERF_INIT_JS = """

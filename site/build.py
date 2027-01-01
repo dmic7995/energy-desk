@@ -12,6 +12,7 @@ import sys
 import re
 import shutil
 from datetime import datetime, timezone
+from pathlib import Path
 
 PUBLIC_DATA_ALLOWLIST = [
     "data/manifest.json",

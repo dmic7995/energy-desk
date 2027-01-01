@@ -203,15 +203,32 @@
   window.edUndo = edUndo;
   window.edUndoDrop = dropUndo;
 
-  // III. Energy holds Coverage, Inventories and Universe; their old links (#coverage/wire, #eia, #universe/breadth) still land
-  const ENERGY_SECS = ['coverage', 'inventories', 'universe'];
-  const ENERGY_DEFAULT_SUB = { coverage: 'portfolio', universe: 'metrics' };
-  let energySub = null;   // the third-level sub-tab to open with the section (from a link)
+  /* Tabs that hold sections (DESIGN.md §5): III. Energy (Coverage, Inventories, Universe), IV. Money & Rates
+     (Liquidity; Rates, Vol & FX) and V. Research & Briefs (Chart Workbench; Briefs & Downloads). Each section
+     has its own sub-tabs. Old links (#coverage/wire, #eia, #liquidity, #risk/swaps, #workbench?wb=, #briefs)
+     still land, and #risk/factors opens Factor Betas, which moved to Energy › Universe. */
+  const GROUPS = {
+    energy: { secs: ['coverage', 'inventories', 'universe'], def: { coverage: 'portfolio', universe: 'metrics' } },
+    macro: { secs: ['liquidity', 'risk'], def: { liquidity: 'today', risk: 'curve' } },
+    research: { secs: ['workbench', 'briefs'], def: { workbench: 'chart' } },
+  };
+  const SEC_GROUP = {};
+  Object.entries(GROUPS).forEach(([g, v]) => v.secs.forEach((sec) => { SEC_GROUP[sec] = g; }));
+  const TOP_TABS = ['overview', 'markets', 'energy', 'macro', 'research', 'ops'];
+  let groupInner = null;   // the third-level sub-tab to open with the section (from a link)
+  function writeHash(parts) {
+    const path = parts.filter(Boolean).join('/');
+    const q = path.includes('workbench') && location.hash.includes('?') ? '?' + location.hash.split('?')[1] : ''; // a shared workbench chart
+    try { history.replaceState(null, '', '#' + path + q); } catch (_) {}
+  }
   function showTab(tabId, subId, sub2) {
-    if (tabId === 'eia') tabId = 'inventories'; // old #eia links open the inventories section
-    if (ENERGY_SECS.includes(tabId)) { sub2 = subId; subId = tabId; tabId = 'energy'; }
-    if (tabId === 'energy' && !ENERGY_SECS.includes(subId)) subId = 'coverage';
-    if (tabId === 'energy') energySub = sub2 || null;
+    if (tabId === 'eia') tabId = 'inventories';   // old #eia links open the inventories section
+    if (tabId === 'risk' && subId === 'factors') { tabId = 'universe'; subId = 'betas'; }
+    if (SEC_GROUP[tabId]) { sub2 = subId; subId = tabId; tabId = SEC_GROUP[tabId]; }
+    if (!TOP_TABS.includes(tabId)) tabId = 'overview';
+    const G = GROUPS[tabId];
+    if (G && !G.secs.includes(subId)) subId = G.secs[0];
+    if (G) groupInner = sub2 || null;
     $$('.ptab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tabId)));
     const inMore = $(`#ptab-more .ptab[data-tab="${tabId}"]`);
     $('#more-btn').classList.toggle('is-here', !!inMore);
@@ -219,46 +236,47 @@
     revealTab();
     $$('.panel').forEach((p) => { p.hidden = p.id !== 'panel-' + tabId; });
     ensureTabLoaded(tabId);
-    if (tabId === 'markets') {
-      showSub('markets', subId || 'tabula');
-    } else if (tabId === 'energy') {
-      showSub('energy', subId);
-    } else if (tabId === 'ops') {
-      showSub('ops', subId || 'launcher');
-    } else if (tabId === 'workbench') {
-      showSub('workbench', subId || 'chart');
-    } else if (tabId === 'risk') {
-      showSub('risk', subId || 'curve');
-    }
-    const q = (location.hash.split('?')[1] && tabId === 'workbench') ? '?' + location.hash.split('?')[1] : '';
-    const tail = tabId === 'energy' && sub2 ? '/' + sub2 : '';
-    try { history.replaceState(null, '', '#' + tabId + (subId ? '/' + subId : '') + tail + q); } catch (_) {}
+    if (G) showSub(tabId, subId);   // the section writes the address
+    else if (tabId === 'markets') showSub('markets', subId || 'tabula');
+    else if (tabId === 'ops') showSub('ops', subId || 'launcher');
+    else writeHash([tabId]);
   }
 
   async function showSub(parent, subId) {
-    if (parent === 'energy') {   // second level: one of the three sections, then its own sub-tabs
-      $$('.stab[data-parent="energy"]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.sub === subId)));
-      $$('#panel-energy > .energy-sec').forEach((sec) => { sec.hidden = sec.id !== 'panel-' + subId; });
+    const G = GROUPS[parent];
+    if (G) {   // second level: one of the group's sections, then its own sub-tabs
+      $$(`.stab[data-parent="${parent}"]`).forEach((b) => b.setAttribute('aria-selected', String(b.dataset.sub === subId)));
+      $$(`#panel-${parent} > .group-sec`).forEach((sec) => { sec.hidden = sec.id !== 'panel-' + subId; });
       ensureTabLoaded(subId);
-      const inner = energySub || (ENERGY_DEFAULT_SUB[subId] ? ($(`.stab[data-parent="${subId}"][aria-selected="true"]`) || {}).dataset?.sub || ENERGY_DEFAULT_SUB[subId] : null);
-      energySub = null;
+      const cur = $(`.stab[data-parent="${subId}"][aria-selected="true"]`);
+      const inner = groupInner || (G.def[subId] ? (cur ? cur.dataset.sub : G.def[subId]) : null);
+      groupInner = null;
       if (inner) await showSub(subId, inner);
-      try { history.replaceState(null, '', '#energy/' + subId + (inner && inner !== ENERGY_DEFAULT_SUB[subId] ? '/' + inner : '')); } catch (_) {}
+      writeHash([parent, subId, inner && inner !== G.def[subId] ? inner : null]);
+      document.dispatchEvent(new CustomEvent('ed:view', { detail: { tab: parent, sec: subId, sub: inner } }));
       return;
     }
-    if (ENERGY_SECS.includes(parent) && !$('#panel-energy').hidden) {
-      try { history.replaceState(null, '', '#energy/' + parent + (subId !== ENERGY_DEFAULT_SUB[parent] ? '/' + subId : '')); } catch (_) {}
-    }
+    const g = SEC_GROUP[parent];
+    if (g && !$('#panel-' + g).hidden) writeHash([g, parent, subId !== GROUPS[g].def[parent] ? subId : null]);
+    else if (!g && !$('#panel-' + parent).hidden) writeHash([parent, subId]);
     $$(`.stab[data-parent="${parent}"]`).forEach((b) => b.setAttribute('aria-selected', String(b.dataset.sub === subId)));
     $$(`#panel-${parent} .subpanel`).forEach((sp) => { sp.hidden = sp.id !== `sub-${parent}-${subId}`; });
+    document.dispatchEvent(new CustomEvent('ed:view', { detail: { tab: g || parent, sec: g ? parent : null, sub: subId } }));
     if (parent === 'markets' && subId === 'tabula') ensureIframe('tabula-frame');
-    if (parent === 'markets' && subId === 'setups') {
+    if (parent === 'markets' && subId === 'board') {
+      await loadScript('./tracker/market_board.js');
+      if (window.MarketBoard) window.MarketBoard.show();
+    }
+    if (parent === 'markets' && subId === 'crypto') {
       loadScriptsSeq([...CHART_LIBS, './tracker/btc_tape.js', './tracker/flow_engine.js', './tracker/flow_zones.js']);
     }
     if (parent === 'ops' && subId === 'launcher') ensureIframe('launcher-frame');
     if (parent === 'universe' && subId === 'factors') {
       await loadScript('./tracker/universe_factors_tab.js');
       if (window.UniverseFactors) window.UniverseFactors.show();
+    } else if (parent === 'universe' && subId === 'betas') {
+      await loadScriptsSeq([...CHART_LIBS, './tracker/rates_risk_tab.js']);
+      if (window.RatesRisk) window.RatesRisk.show('factors');
     } else if (parent === 'universe' && subId !== 'metrics') {
       await loadScriptsSeq([...CHART_LIBS, './tracker/universe_analytics_tab.js']);
       if (window.UniverseAnalytics) window.UniverseAnalytics.show(subId);
@@ -276,6 +294,7 @@
       renderUndercovered();
     }
   }
+  window.EDNav = { showTab, GROUPS, TOP_TABS };
 
   $$('.ptab').forEach((b) => b.addEventListener('click', () => {
     const sheet = $('#ptab-more');
@@ -2240,7 +2259,7 @@
     const hash = (location.hash || '').slice(1);
     if (!hash) return;
     const [t, s, s2] = hash.split('?')[0].split('/'); // '?…' carries a shared workbench chart
-    if (['overview', 'markets', 'energy', 'coverage', 'briefs', 'ops', 'workbench', 'inventories', 'eia', 'universe', 'risk', 'liquidity'].includes(t)) showTab(t, s, s2);
+    if (TOP_TABS.includes(t) || SEC_GROUP[t] || t === 'eia') showTab(t, s, s2);
   }
 
   boot();
