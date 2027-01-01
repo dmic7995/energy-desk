@@ -43,7 +43,7 @@ FEATURE_TIMEOUT_MS = 20000
 # Each view must actually render these. A view whose script failed to load used to pass
 # with "0 axe problems" because the panel was empty; now it fails here.
 FEATURES = {
-    "overview": [".kpi-grid", "#ov-setups-list"],
+    "overview": ["#pulse .pulse-tile", "#ov-setups-list"],
     "markets": ["#tabula-frame"],
     "markets/board": ["#board-table tbody tr"],
     "markets/setups": [],

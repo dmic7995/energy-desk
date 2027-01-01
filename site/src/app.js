@@ -121,6 +121,7 @@
     } else if (tabId === 'briefs') {
       renderBriefs();
       loadScript('./tracker/quants_brief_bridge.js');
+      loadScript('./tracker/brief_readiness.js').then(() => window.BriefReadiness && window.BriefReadiness.show());
     } else if (tabId === 'workbench') {
       loadScriptsSeq([
         ...CHART_LIBS,
@@ -1468,12 +1469,9 @@
       ? 'As of ' + String(STATE.summary.updated_at).slice(0, 10)
       : 'Ready';
 
-    $('#overview-kpis').innerHTML = [
-      { label: 'Market Series', val: Object.keys(S).length, sub: 'Daily bars & yields in Tabula' },
-      { label: 'Covered Energy Names', val: covCount, sub: `${qCount} additional in brief queue` },
-      { label: 'Active Swing Setups', val: setupItems.length, sub: STATE.setups ? `Screened ${STATE.setups.asof || ''}` : 'Awaiting setups.json' },
-      { label: 'Prepared Briefs & Workbooks', val: briefFiles.length, sub: 'Ready for direct download' },
-    ].map((k) => `<div class="kpi"><span class="k-label">${esc(k.label)}</span><span class="k-val">${esc(k.val)}</span><span class="k-sub">${esc(k.sub)}</span></div>`).join('');
+    // what the desk holds, said once as a line (the pulse above is the answer to "what is unusual")
+    $('#overview-kpis').textContent = `Desk holds ${Object.keys(S).length} market series · ${covCount} covered names (${qCount} more queued) · ${setupItems.length} swing setups${STATE.setups && STATE.setups.asof ? ' screened ' + STATE.setups.asof : ''} · ${briefFiles.length} briefs and workbooks.`;
+    loadScript('./tracker/desk_pulse.js').then(() => { if (window.DeskPulse) window.DeskPulse.fillCoverage(); });
 
     await new Promise((r) => setTimeout(r, 16));
     const tb = $('#ov-stocks-table tbody');
@@ -1487,10 +1485,12 @@
         <td><span class="pill">${esc(st.group)}</span></td>
         <td class="num">${s ? '$' + fmtNum(s.close) : '—'}</td>
         <td class="num">${s ? fmtPct(s.chg_pct) : '—'}</td>
+        <td class="num ov-z">—</td>
         <td class="num">${s && s.mtd ? fmtPct(s.mtd.chg_pct) : '—'}</td>
+        <td class="num ov-p">—</td>
         <td class="num"><button type="button" class="tk-btn" data-open-gold="${esc(key)}">${divG}</button></td>
       </tr>`;
-    }).join('') || '<tr><td colspan="7" class="muted">No tickers found in data/stocks.json.</td></tr>';
+    }).join('') || '<tr><td colspan="9" class="muted">No tickers found in data/stocks.json.</td></tr>';
 
     tb.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
     tb.querySelectorAll('[data-open-gold]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openGold, true)));
@@ -1530,6 +1530,10 @@
   }
 
   function renderMarketsBoard() {
+    if (window.MarketBoard && window.MarketBoard.stats()) { window.MarketBoard.render(); return; }
+    renderBoardPlain();
+  }
+  function renderBoardPlain() {
     const S = seriesMap();
     const cat = $('#board-cat').value;
     const q = ($('#board-search').value || '').trim().toLowerCase();
@@ -1640,7 +1644,9 @@
         <td>${esc(r.action || r.status || (briefHit ? 'Brief Ready' : 'Active'))}</td>
         <td class="num">${s ? '$' + fmtNum(s.close) : '—'}</td>
         <td class="num">${s ? fmtPct(s.chg_pct) : '—'}</td>
+        <td class="num ov-z">—</td>
         <td class="num">${s && s.mtd ? fmtPct(s.mtd.chg_pct) : '—'}</td>
+        <td class="num ov-p">—</td>
         <td class="num"><button type="button" class="tk-btn" data-open-gold="${esc(key)}">${divG}</button></td>
         <td>
           <button type="button" class="btn-sm" data-open-tabula="${esc(key)}">Chart</button>
@@ -2262,5 +2268,7 @@
     if (TOP_TABS.includes(t) || SEC_GROUP[t] || t === 'eia') showTab(t, s, s2);
   }
 
+  // shared helpers for the section modules in tracker/ (market_board.js, desk_pulse.js, palette.js)
+  window.EDApp = { seriesMap, categoryOf, openInTabula, fmtNum, getJSON, esc, renderBoardPlain, showTab, state: () => STATE };
   boot();
 })();

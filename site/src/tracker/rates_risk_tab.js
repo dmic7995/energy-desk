@@ -121,6 +121,39 @@
     return { price, ytm: y * 100, mac, mod, dv01: mod * price / 10000 };
   }
 
+  /* Curve shape against its own history (dashboard-design: every number answers "compared to what"):
+     three slopes, each ranked among the daily readings since 2018 (the history is weekly before that, so
+     it is left out of the rank), its four-week change, and how long it has kept its sign. */
+  function curveShape(c) {
+    const h = c.history || {}, D = h.date || [];
+    const start = D.findIndex((d) => d >= "2018-01-01");
+    const slopes = [["10-year less 2-year", "10Y", "2Y"], ["10-year less 3-month", "10Y", "3M"], ["30-year less 5-year", "30Y", "5Y"]];
+    const rows = slopes.map(([label, a, b]) => {
+      const A = h[a] || [], B = h[b] || [];
+      const s = D.map((_, i) => (isFinite(A[i]) && isFinite(B[i]) ? (A[i] - B[i]) * 100 : null));
+      const n = s.length - 1, now = s[n];
+      if (now == null) return el("tr", {}, el("th", { scope: "row", text: label }), el("td", { class: "num", colspan: "4", text: "—" }));
+      const cut = new Date(D[n]); cut.setDate(cut.getDate() - 28);
+      let j = n; while (j > 0 && new Date(D[j]) > cut) j--;
+      const win = s.slice(Math.max(0, start)).filter((x) => x != null);
+      const pct = win.length >= 250 ? win.filter((x) => x <= now).length / win.length : null;
+      let k = n; while (k > 0 && s[k - 1] != null && Math.sign(s[k - 1]) === Math.sign(now)) k--;
+      const chg = s[j] != null ? now - s[j] : null;
+      const sign = (v) => (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(0);
+      return el("tr", {},
+        el("th", { scope: "row", text: label }),
+        el("td", { class: "num", text: sign(now) + " bp" + (now < 0 ? " (inverted)" : "") }),
+        el("td", { class: "num", text: chg != null ? sign(chg) + " bp" : "—" }),
+        el("td", { class: "num", text: pct != null ? Math.round(pct * 100) + "%" : "—" }),
+        el("td", { class: "num", text: `${now < 0 ? "inverted" : "positive"} since ${D[k]}` }));
+    });
+    const wrap = el("div", {});
+    wrap.append(el("h3", { text: "Curve shape against its history" }),
+      table("Treasury curve slopes against their history since 2018", ["Slope", "Now", "4 weeks", "Pctl since 2018", "Sign held"], rows),
+      foot(`Percentile: share of daily readings since 2018 at or below today's slope (${D.length - Math.max(0, start)} readings). Par yields from the US Treasury, ${dateText(c.as_of)}.`));
+    return wrap;
+  }
+
   // ----------------------------------------------------------------------------------- the curve
   async function curve() {
     const H = host("curve"); const c = await load("rates/curve.json");
@@ -132,6 +165,7 @@
         kpi("3-month bill", pctv(P["3M"]), "par yield"), kpi("2-year", pctv(P["2Y"]), "par yield"),
         kpi("10-year", pctv(P["10Y"]), `zero ${pctv(B.rf_10y_zero_cc_pct)} (continuous)`), kpi("30-year", pctv(P["30Y"]), "par yield"),
         kpi("10y – 3m", signed(B.slope_10y_3m_pct, 2, " pts"), "curve slope", tone(B.slope_10y_3m_pct))));
+    H.append(curveShape(c));
     const [w1, c1] = canvas("curve1", 280, "Treasury par and zero curves today, with the par curve a week, a month and a year earlier");
     const [w2, c2] = canvas("curve2", 240, "Treasury 2-year and 10-year par yields and the 10y–2y slope since 1990");
     // pricer

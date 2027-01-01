@@ -32,6 +32,8 @@ PUBLIC_DATA_ALLOWLIST = [
     "data/universe/fundamentals.json",  # SEC XBRL figures by company and sector (pipeline/universe_fundamentals.py)
     "data/universe/factors.json",  # factor research: rank IC, quintiles, absorption (pipeline/universe_factors.py)
     "data/universe/coverage_scorecard.json",  # coverage research scorecard, built here (pipeline/coverage_scorecard.py)
+    "data/markets/stats.json",  # Markets board analytics from the committed bars, built here (pipeline/market_stats.py)
+    "data/desk/pulse.json",  # Today tab: the desk pulse, joined from committed files here (pipeline/desk_pulse.py)
     "data/rates/curve.json",  # Treasury par and zero curves, bond pricer inputs (pipeline/rates_curve.py)
     "data/rates/swaps.json",  # SOFR swap curve from DTCC trades, energy swap activity (pipeline/swaps_dtcc.py)
     "data/fx/var.json",  # 99% VaR backtest on ECB reference rates (pipeline/fx_var.py)
@@ -390,6 +392,17 @@ def main():
     except Exception as exc:
         print(f"Warning: coverage_scorecard skipped ({exc})")
 
+    try:  # Markets board analytics from the committed bars (pipeline/market_stats.py), then the Today pulse that reads them
+        from pipeline.market_stats import main as build_market_stats
+        build_market_stats()
+    except Exception as exc:
+        print(f"Warning: market_stats skipped ({exc})")
+    try:
+        from pipeline.desk_pulse import main as build_pulse
+        build_pulse()
+    except Exception as exc:
+        print(f"Warning: desk_pulse skipped ({exc})")
+
     for root_file in ("site/src/index.html", "site/src/tokens.css", "site/src/fonts.css", "site/src/styles.css", "site/src/app.js", "site/src/breve_bridge.js", "site/src/brief_charts.css", "site/src/brief_charts.js"):
         if os.path.exists(root_file):
             shutil.copy2(root_file, os.path.join(dist, os.path.basename(root_file)))
@@ -404,6 +417,7 @@ def main():
         idx_html = idx_html.replace('src="./app.js"', f'src="./app.js?v={ver}"')
         idx_html = idx_html.replace('src="./tracker/chart_export.js"', f'src="./tracker/chart_export.js?v={ver}"')
         idx_html = idx_html.replace('src="./tracker/detail_pop.js"', f'src="./tracker/detail_pop.js?v={ver}"')
+        idx_html = idx_html.replace('src="./tracker/palette.js"', f'src="./tracker/palette.js?v={ver}"')
         with open(dist_idx, "w", encoding="utf-8") as f:
             f.write(idx_html)
 
