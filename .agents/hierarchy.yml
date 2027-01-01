@@ -19,6 +19,8 @@ provides:
   citation_format: pipeline/sa_essay_style.md   # Daniel's article structure and sourcing rules
   liquidity_calendar: data/liquidity/calendar.json   # dated Treasury/Fed cash events with net amounts and labels (pipeline/liquidity/build.py)
   backtest: research/liquidity/prereg.yml            # the pre-registered tests whose results (swing_study.json) ml4t-backtest-overfitting counts and corrects
+  labels: pipeline/universe_factors.py               # forward 1/4/13-week returns from the same weekly panel (the factor study's labels)
+  pit_data: pipeline/universe_factors.py             # weekly signals built only from prices up to each week; today's universe, with a survivorship caveat
   chart: site/src/tracker/liquidity_tab.js           # the desk draws its own SVG charts in DESIGN.md tokens; dashboard-design lays them out
 
 # This repo's local skills (also in .agents/skills/manifest.yml), with what they take and give.
@@ -113,6 +115,22 @@ chains:
       - "python3 pipeline/eia_analytics.py"
     gate:
       - "python3 pipeline/eia_analytics.py --check"
+
+  universe-factors:
+    result: "Six price signals across the energy universe: rank IC at 1, 4 and 13 weeks with non-overlapping t and BH q-values, sector-neutral IC, quintile spreads, IC by year, absorption ratio, survivorship caveat"
+    steps: [skill-router, energy-data-pipeline, ml4t-information-coefficient, ml4t-evaluate-factor, ml4t-survivorship-bias, ml4t-backtest-overfitting]
+    run:
+      - "python3 pipeline/universe_metrics.py"
+    gate:
+      - "python3 pipeline/universe_factors.py --check"
+
+  coverage-scorecard:
+    result: "One line per coverage ticker: history floor, deflator, buyback window, returns and risk percentiles in the energy universe, factor ranks, brief status; every cell with its detail"
+    steps: [skill-router, energy-equity-research, buyback-windows, dashboard-design]
+    run:
+      - "python3 pipeline/coverage_scorecard.py"
+    gate:
+      - "python3 pipeline/check_history_2018.py --json /tmp/history.json"
 
   liquidity-buybacks:
     result: "Top 50 US companies by market cap plus the coverage list: fiscal quarters, releases, estimated blackouts, buyback dollars"
