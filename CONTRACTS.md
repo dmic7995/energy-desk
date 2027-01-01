@@ -88,7 +88,8 @@ Built by `pipeline/liquidity/` in W19 (`.github/workflows/liquidity.yml`); metho
 | `calendar.json` | `days[]`: `date`, `events[]`, `net_bn`, `net_label`, `direction`, `pct_of_reserves`, `rrp_cover`, `flags`, `buyback`. Each event has `kind`, `title`, `net_bn`, `label` (known / announced / estimated), `detail` and `source`. |
 | `regime.json` | `items[]`: `key`, `value`, `unit`, `as_of`, `source`, `confidence`. Also `state` (funding, buffer, at_ceiling) and `summary[]`. |
 | `buybacks.json` | `companies[]`: rank, cap, shares source, `windows[]`, `next`, buybacks. `daily[]`: blackout share for `top50`, `top50_nasdaq` and `coverage`. Also `rule` and `caveats`. |
-| `swing_study.json` | Pre-registration version and hash, `tests[]` (contract × event × window: discovery and holdout n, pct, CI, p, q_bh, verdict), and `contracts{}`. |
+| `swing_study.json` | Pre-registration version and hash, `tests[]` (contract × event × window: discovery and holdout n, pct, CI, p, q_bh, verdict, and `live`: events since the lock, n and how many wider, no p-value), and `contracts{}`. |
+| `analytics.json` | Descriptive only (METHOD.md §5b). `stress[]`: `key`, `label`, `unit`, `tighter`, `value`, `as_of`, `pct_rank`, `stress` (0–100, 100 = tightest), `since`, `n`, `spark`, `source`. `rate_gauge`, `regime_history` (`funding`/`buffer` runs and current spell), `events[]` (next date by the pre-registered definitions, replicated results, `live`), `flows_weekly[]`. |
 | `brief/latest.{json,md,html}`, `brief/archive/<date>.*`, `brief/sent.json` | The morning brief. `figures[]` lists every printed number with its source and label. `sent.json` holds dates and counts, never addresses. |
 | `contracts/<C>.{json,md,html}` | Contract briefs, in the same `figures` format. |
 | `data/briefs/liquidity/<TK>.json` | Per-ticker context read by the equity draft (`brief-liquidity` stage). |

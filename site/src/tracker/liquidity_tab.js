@@ -236,14 +236,264 @@
     for (const c of CONTRACTS) host.append(el('a', { class: 'btn-sm', href: `${BASE}contracts/${c}.html`, target: '_blank', rel: 'noopener', text: `${c} brief` }));
   }
 
+  // ---------------------------------------------------------------- analytics (pipeline/liquidity/analytics.py)
+  const NS = 'http://www.w3.org/2000/svg';
+  function sv(tag, attrs, text) {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) if (v != null) n.setAttribute(k, v);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function svgRoot(w, h, label, cls) {
+    const s = sv('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': label, class: cls });
+    return s;
+  }
+  const ord = (n) => { const v = Math.round(n); const s = ['th', 'st', 'nd', 'rd']; const m = v % 100; return v + (s[(m - 20) % 10] || s[m] || s[0]); };
+  const tightWord = (s) => (s == null ? '' : s >= 80 ? 'tight' : s <= 20 ? 'easy' : 'middle');
+
+  function gaugeSvg(g) {
+    const W = 360, H = 250, cx = 180, cy = 158, r = 124;
+    const lo = g.target_low - 0.15, hi = g.target_high + 0.15;
+    const ang = (v) => Math.PI * (1 - (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo));
+    const pt = (v, rr) => [cx + rr * Math.cos(ang(v)), cy - rr * Math.sin(ang(v))];
+    const arc = (a, b, rr) => { const [x1, y1] = pt(a, rr), [x2, y2] = pt(b, rr); return `M${x1.toFixed(1)},${y1.toFixed(1)} A${rr},${rr} 0 0 1 ${x2.toFixed(1)},${y2.toFixed(1)}`; };
+    const s = svgRoot(W, H, `SOFR ${g.sofr}% inside the Fed's target range ${g.target_low}–${g.target_high}%; IORB ${g.iorb}%, standing repo rate ${g.srf_min}%; 1st to 99th percentile ${g.p1}–${g.p99}%`, 'liq-gauge');
+    s.append(sv('path', { d: arc(lo, hi, r), class: 'lg-track' }));
+    s.append(sv('path', { d: arc(g.target_low, g.target_high, r), class: 'lg-range' }));
+    if (g.p1 != null && g.p99 != null) s.append(sv('path', { d: arc(g.p1, g.p99, r - 22), class: 'lg-tail' }));
+    if (g.p25 != null && g.p75 != null) s.append(sv('path', { d: arc(g.p25, g.p75, r - 22), class: 'lg-iqr' }));
+    const tick = (v, cls, label, out) => {
+      if (v == null) return;
+      const [x1, y1] = pt(v, r + 10), [x2, y2] = pt(v, r - 34);
+      s.append(sv('line', { x1, y1, x2, y2, class: cls }));
+      const [tx, ty] = pt(v, r + (out ? 24 : 24));
+      s.append(sv('text', { x: tx, y: ty, class: 'lg-lab', 'text-anchor': tx < cx - 10 ? 'end' : tx > cx + 10 ? 'start' : 'middle' }, label));
+    };
+    tick(g.target_low, 'lg-edge', `${g.target_low.toFixed(2)}`);
+    tick(g.target_high, 'lg-edge', `${g.target_high.toFixed(2)}`);
+    tick(g.iorb, 'lg-iorb', `IORB ${g.iorb.toFixed(2)}`);
+    if (g.srf_min != null && Math.abs(g.srf_min - g.target_high) > 0.001) tick(g.srf_min, 'lg-edge', `SRF ${g.srf_min.toFixed(2)}`);
+    const [nx, ny] = pt(g.sofr, r - 8);
+    s.append(sv('line', { x1: cx, y1: cy, x2: nx, y2: ny, class: 'lg-needle' }));
+    s.append(sv('circle', { cx, cy, r: 5, class: 'lg-hub' }));
+    s.append(sv('text', { x: cx, y: cy + 36, 'text-anchor': 'middle', class: 'lg-val' }, `${g.sofr.toFixed(2)}%`));
+    s.append(sv('text', { x: cx, y: cy + 56, 'text-anchor': 'middle', class: 'lg-lab' }, `SOFR on ${g.date} · target ${g.target_low.toFixed(2)}–${g.target_high.toFixed(2)}%`));
+    s.append(sv('text', { x: cx, y: cy + 78, 'text-anchor': 'middle', class: 'lg-lab' }, 'inner band: middle 50% of trades · thin line: 1st–99th percentile'));
+    return s;
+  }
+
+  function stressSvg(comps, cols) {
+    const tw = 180, th = 118, gap = 10;
+    const rows = Math.ceil(comps.length / cols);
+    const W = cols * tw + (cols - 1) * gap, H = rows * th + (rows - 1) * gap;
+    const ranked = comps.filter((c) => c.stress != null);
+    const s = svgRoot(W, H, `Funding stress map: ${ranked.map((c) => `${c.label} ${c.value} ${c.unit}, ${ord(c.pct_rank)} percentile`).join('; ')}`, 'liq-stress');
+    comps.forEach((c, i) => {
+      const x = (i % cols) * (tw + gap), y = Math.floor(i / cols) * (th + gap);
+      const g = sv('g', { transform: `translate(${x},${y})` });
+      g.append(sv('title', {}, `${c.label}: ${c.meaning} Source: ${c.source}.`));
+      g.append(sv('rect', { width: tw, height: th, rx: 6, class: 'ls-base' }));
+      if (c.stress != null) g.append(sv('rect', { width: tw, height: th, rx: 6, class: 'ls-heat', 'fill-opacity': (0.05 + 0.4 * c.stress / 100).toFixed(3) }));
+      const words = c.label.split(' ');
+      let l1 = '', l2 = '';
+      for (const w of words) { if ((l1 + ' ' + w).trim().length <= 24 && !l2) l1 = (l1 + ' ' + w).trim(); else l2 = (l2 + ' ' + w).trim(); }
+      g.append(sv('text', { x: 10, y: 18, class: 'ls-lab' }, l1));
+      if (l2) g.append(sv('text', { x: 10, y: 32, class: 'ls-lab' }, l2));
+      const v = c.value == null ? '—' : `${c.unit === '$ bn' ? '$' : ''}${Number(c.value).toLocaleString('en-US', { maximumFractionDigits: 1 })}${c.unit === 'bp' ? ' bp' : c.unit === '$ bn' ? ' bn' : ''}`;
+      g.append(sv('text', { x: 10, y: 60, class: 'ls-val' }, v));
+      g.append(sv('text', { x: 10, y: 78, class: 'ls-sub' }, c.stress == null ? (c.note ? 'history too short to rank' : 'no data yet') : `${ord(c.pct_rank)} pct since ${String(c.since).slice(0, 4)} · ${tightWord(c.stress)}`));
+      const sp = c.spark || [];
+      if (sp.length > 2) {
+        const vs = sp.map((p) => p[1]);
+        const mn = Math.min(...vs), mx = Math.max(...vs), span = mx - mn || 1;
+        const d = sp.map((p, j) => `${j ? 'L' : 'M'}${(10 + j * (tw - 20) / (sp.length - 1)).toFixed(1)},${(th - 10 - (p[1] - mn) / span * 22).toFixed(1)}`).join('');
+        g.append(sv('path', { d, class: 'ls-spark' }));
+      }
+      s.append(g);
+    });
+    return s;
+  }
+
+  function stressCard(an, reg) {
+    const host = document.querySelector('#liq-stress .liq-stress-body');
+    if (!host) return;
+    host.textContent = '';
+    if (!an) { host.append(el('p', { class: 'muted', text: 'Analytics are built with the liquidity data (W19).' })); return; }
+    const wrapG = el('div', { class: 'liq-stress-wrap' });
+    if (an.rate_gauge && an.rate_gauge.sofr != null) wrapG.append(el('div', { class: 'liq-gauge-box' }, gaugeSvg(an.rate_gauge)));
+    const cols = host.clientWidth && host.clientWidth < 620 ? 2 : 4;
+    wrapG.append(el('div', { class: 'liq-stress-map' }, stressSvg(an.stress, cols)));
+    host.append(wrapG);
+    host.append(el('ul', { class: 'sr-only' }, ...an.stress.map((c) => el('li', { text: `${c.label}: ${c.value ?? 'no data'} ${c.unit}${c.stress != null ? `, ${ord(c.pct_rank)} percentile since ${c.since}, ${tightWord(c.stress)}` : ''}. ${c.meaning} Source: ${c.source}.` }))));
+    const sm = an.stress_summary || {};
+    host.append(el('p', { class: 'muted' }, `${sm.ranked}/${sm.of} gauges ranked. `, sm.tight && sm.tight.length ? `At the tight end (80th percentile or more): ${sm.tight.join(', ')}. ` : 'None at the tight end. ',
+      'Shading deepens with the percentile, oriented so darker is tighter. Percentiles rank today against each series\u2019 own history; they are not forecasts. Hover a tile for its source.'));
+  }
+
+  function eventTilesCard(an) {
+    const host = document.querySelector('#liq-events .liq-events-body');
+    if (!host) return;
+    host.textContent = '';
+    if (!an || !an.events) return;
+    const grid = el('div', { class: 'liq-ev-grid' });
+    const sorted = [...an.events].filter((t) => t.event !== 'C1_scheduled_drains').sort((a, b) => (b.today - a.today) || String(a.next || '9').localeCompare(String(b.next || '9')));
+    for (const t of sorted) {
+      const tile = el('article', { class: 'liq-ev-tile' + (t.today ? ' today' : '') + (t.replicated.length ? ' has-rep' : '') });
+      tile.append(el('div', { class: 'liq-ev-top' }, el('h3', { text: EVENTS[t.event] || t.event }), t.today ? el('span', { class: 'liq-lab liq-lab-known', text: 'today' }) : null));
+      tile.append(el('div', { class: 'liq-ev-next' }, t.next ? `${t.today ? 'Today' : t.next}${t.sessions_away != null && !t.today ? ` · in ${t.sessions_away} session${t.sessions_away === 1 ? '' : 's'}` : ''}` : 'Not in view'));
+      if (!t.next && t.horizon_note) tile.append(el('div', { class: 'liq-detail muted', text: t.horizon_note }));
+      if (t.replicated.length) {
+        const ul = el('ul', { class: 'liq-ev-rep' });
+        for (const r of t.replicated) {
+          const live = r.live && r.live.n ? ` · since the lock ${r.live.wider}/${r.live.n} wider` : ' · none since the lock yet';
+          ul.append(el('li', { text: `${r.contract} ${r.window}: ${pct(r.pct, 1)} (95% CI ${pct(r.ci95_pct[0], 0)} to ${pct(r.ci95_pct[1], 0)}), 2024+ ${pct(r.holdout_pct, 1)}${live}` }));
+        }
+        tile.append(ul);
+      } else {
+        tile.append(el('div', { class: 'liq-detail muted', text: t.tests_judged ? `No replicated widening in ${t.tests_judged} judged tests.` : 'Too few past events to judge.' }));
+      }
+      tile.append(el('div', { class: 'liq-detail muted', text: `${t.past_events} past events since 2018` }));
+      grid.append(tile);
+    }
+    host.append(grid, el('p', { class: 'muted', text: 'Dates follow the pre-registered definitions exactly (same code as the study). Percentages are range widening against matched ordinary days, never direction. \u201cSince the lock\u201d counts events after the pre-registration was locked; it adds no new test.' }));
+  }
+
+  const REG_CLS = { soft: 'st-soft', firm: 'st-firm', pressure: 'st-press', 'pressure, at the ceiling': 'st-ceil', 'firm, at the ceiling': 'st-ceil', 'soft, at the ceiling': 'st-ceil', ample: 'st-soft', thin: 'st-press', drained: 'st-ceil', unknown: 'st-unk' };
+  function regimeHistoryCard(an) {
+    const host = document.querySelector('#liq-regime-history .liq-rh-body');
+    if (!host) return;
+    host.textContent = '';
+    const rh = an && an.regime_history;
+    if (!rh || !rh.funding || !rh.funding.runs.length) return;
+    const W = 760, H = 118, L = 70, R = 10;
+    const t0 = Date.parse([rh.funding.since, rh.buffer.since].filter(Boolean).sort()[0]), t1 = Date.parse([rh.funding.current.to, rh.buffer.current.to].sort().pop());
+    const x = (d) => L + (Date.parse(d) - t0) / (t1 - t0) * (W - L - R);
+    const s = svgRoot(W, H, `Regime history since ${rh.funding.since}: funding is ${rh.funding.current.state} for ${rh.funding.current.n} sessions; the ON RRP buffer is ${rh.buffer.current.state} for ${rh.buffer.current.n} sessions`, 'liq-rh');
+    [['Funding', rh.funding.runs, 14], ['ON RRP', rh.buffer.runs, 54]].forEach(([lab, runs, y]) => {
+      s.append(sv('text', { x: 0, y: y + 16, class: 'lg-lab' }, lab));
+      for (const r of runs) {
+        const x1 = x(r.from), x2 = Math.max(x1 + 0.8, x(r.to) + (W - L - R) * 1.4 / ((t1 - t0) / 864e5));
+        const rect = sv('rect', { x: x1.toFixed(2), y, width: (x2 - x1).toFixed(2), height: 26, class: 'rh-run ' + (REG_CLS[r.state] || 'st-unk') });
+        rect.append(sv('title', {}, `${r.state}: ${r.from} to ${r.to} (${r.n} sessions)`));
+        s.append(rect);
+      }
+    });
+    for (let yr = new Date(t0).getUTCFullYear() + 1; yr <= new Date(t1).getUTCFullYear(); yr++) {
+      const xx = x(`${yr}-01-01`);
+      s.append(sv('line', { x1: xx, x2: xx, y1: 10, y2: 86, class: 'liq-grid' }));
+      s.append(sv('text', { x: xx, y: 104, 'text-anchor': 'middle', class: 'lg-lab' }, String(yr)));
+    }
+    host.append(s);
+    const key = (cls, t) => el('span', { class: 'rh-key' }, el('span', { class: 'rh-sw ' + cls, 'aria-hidden': 'true' }), t);
+    host.append(el('div', { class: 'rh-legend' }, key('st-soft', 'soft / ample'), key('st-firm', 'firm'), key('st-press', 'pressure / thin'), key('st-ceil', 'at the ceiling / drained')));
+    const f = rh.funding.current, b = rh.buffer.current;
+    if (rh.funding.since > rh.buffer.since) host.append(el('p', { class: 'muted', text: `The funding row starts ${rh.funding.since}, when the Fed began paying IORB; the buffer row starts ${rh.buffer.since}.` }));
+    host.append(el('p', { class: 'muted' }, `Now: funding ${f.state} for ${f.n} session${f.n === 1 ? '' : 's'} (since ${f.from}); ON RRP buffer ${b.state} for ${b.n} sessions (since ${b.from}). `, rh.note, ' Bands: ', rh.bands.funding, ' ', rh.bands.buffer));
+  }
+
+  function forestCard(st) {
+    const host = document.querySelector('#liq-forest .liq-forest-body');
+    if (!host) return;
+    host.textContent = '';
+    if (!st) return;
+    const judged = st.tests.filter((t) => t.primary && t.verdict !== 'too few to judge' && t.discovery && t.discovery.ci95_pct);
+    const opts = [['sig', 'Significant'], ...CONTRACTS.map((c) => [c, c])];
+    let cur = 'sig';
+    const bar = el('div', { class: 'liq-toolbar', role: 'group', 'aria-label': 'Which tests to show' });
+    const plot = el('div', { class: 'liq-forest-plot' });
+    const draw = () => {
+      const rows = judged.filter((t) => (cur === 'sig' ? t.discovery.bh_significant : t.contract === cur))
+        .sort((a, b) => (a.contract + a.event + a.window).localeCompare(b.contract + b.event + b.window));
+      plot.textContent = '';
+      if (!rows.length) { plot.append(el('p', { class: 'muted', text: 'No judged tests here.' })); return; }
+      const W = 760, L = 250, R = 20, rh = 22, top = 24, H = top + rows.length * rh + 30;
+      const vals = rows.flatMap((t) => [t.discovery.ci95_pct[0], t.discovery.ci95_pct[1], t.holdout.pct ?? 0]);
+      const lo0 = Math.min(-10, ...vals), hi0 = Math.max(10, ...vals);
+      const raw = (hi0 - lo0) / 6, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 5, 10].map((m) => m * mag).find((m) => m >= raw);
+      const mn = Math.floor(lo0 / step) * step, mx = Math.ceil(hi0 / step) * step;
+      const x = (v) => L + (v - mn) / (mx - mn) * (W - L - R);
+      const s = svgRoot(W, H, `Forest plot of ${rows.length} study effects (${cur === 'sig' ? 'significant after Benjamini–Hochberg' : cur}): point = 2018–23 effect, line = 95% interval, ring = 2024 onward`, 'liq-forest');
+      s.append(sv('line', { x1: x(0), x2: x(0), y1: top - 8, y2: H - 24, class: 'liq-axis' }));
+      const ticks = [];
+      for (let v = Math.ceil(mn / step) * step; v <= mx; v += step) ticks.push(Math.round(v));
+      for (const v of ticks) {
+        s.append(sv('line', { x1: x(v), x2: x(v), y1: top - 8, y2: H - 24, class: 'liq-grid' }));
+        s.append(sv('text', { x: x(v), y: H - 8, 'text-anchor': 'middle', class: 'lg-lab' }, `${v > 0 ? '+' : ''}${v}%`));
+      }
+      rows.forEach((t, i) => {
+        const y = top + i * rh + rh / 2;
+        const cls = t.verdict === 'replicated' ? 'fp-rep' : t.verdict === 'not replicated' ? 'fp-norep' : 'fp-ns';
+        const g = sv('g', { class: cls });
+        g.append(sv('title', {}, `${t.contract} ${EVENTS[t.event] || t.event}, ${t.window}: ${pct(t.discovery.pct, 1)} (95% CI ${pct(t.discovery.ci95_pct[0], 1)} to ${pct(t.discovery.ci95_pct[1], 1)}), n=${t.discovery.n}; 2024+ ${t.holdout.pct != null ? pct(t.holdout.pct, 1) : '—'} n=${t.holdout.n}; ${t.verdict}`));
+        g.append(sv('text', { x: 0, y: y + 4, class: 'fp-lab' }, `${t.contract} · ${EVENTS[t.event] || t.event} · ${t.window}`));
+        g.append(sv('line', { x1: x(t.discovery.ci95_pct[0]), x2: x(t.discovery.ci95_pct[1]), y1: y, y2: y, class: 'fp-ci' }));
+        g.append(sv('circle', { cx: x(t.discovery.pct), cy: y, r: 4.5, class: 'fp-pt' }));
+        if (t.holdout.pct != null) g.append(sv('circle', { cx: x(t.holdout.pct), cy: y, r: 4, class: 'fp-hold' }));
+        s.append(g);
+      });
+      plot.append(s);
+    };
+    for (const [k, label] of opts) {
+      const b = el('button', { type: 'button', class: 'pill liq-pill', 'aria-pressed': k === cur ? 'true' : 'false', text: label });
+      b.addEventListener('click', () => { cur = k; bar.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); draw(); });
+      bar.append(b);
+    }
+    host.append(bar, plot, el('p', { class: 'muted', text: 'Dot: 2018–2023 effect (discovery) with its 95% bootstrap interval. Ring: 2024 onward (holdout). Rubric = replicated, amber = not replicated, grey = not significant after Benjamini–Hochberg. Tests with fewer than 30 events are left out.' }));
+    draw();
+  }
+
+  function flowsHeatCard(an) {
+    const host = document.querySelector('#liq-flows .liq-flows-body');
+    if (!host) return;
+    host.textContent = '';
+    const fw = an && an.flows_weekly;
+    if (!fw || !fw.length) return;
+    const years = [...new Set(fw.map((w) => w.week.slice(0, 4)))];
+    const abs = fw.map((w) => Math.abs(w.pct_reserves ?? 0)).sort((a, b) => a - b);
+    const cap = abs[Math.floor(abs.length * 0.95)] || 1;
+    const cw = 12.4, ch = 16, L = 44, top = 8;
+    const W = L + 53 * cw + 4, H = top + years.length * (ch + 3) + 44;
+    const s = svgRoot(W, H, `Weekly net Treasury settlement cash as a share of reserves, ${years[0]}–${years[years.length - 1]}: rubric weeks drained reserves, green weeks added`, 'liq-heat');
+    years.forEach((yr, r) => s.append(sv('text', { x: 0, y: top + r * (ch + 3) + 12, class: 'lg-lab' }, yr)));
+    for (const w of fw) {
+      const d = new Date(w.week + 'T00:00:00Z');
+      const yr = years.indexOf(String(d.getUTCFullYear()));
+      if (yr < 0 || w.pct_reserves == null) continue;
+      const jan1 = Date.UTC(d.getUTCFullYear(), 0, 1);
+      const col = Math.min(52, Math.floor((d - jan1) / (7 * 864e5)));
+      const k = Math.min(1, Math.abs(w.pct_reserves) / cap);
+      const rect = sv('rect', { x: L + col * cw, y: top + yr * (ch + 3), width: cw - 1.5, height: ch, rx: 2, class: w.pct_reserves >= 0 ? 'hm-drain' : 'hm-add', 'fill-opacity': (0.08 + 0.85 * k).toFixed(3) });
+      rect.append(sv('title', {}, `Week of ${w.week}: ${w.net_bn >= 0 ? '+' : '−'}$${Math.abs(w.net_bn).toFixed(1)} bn net to Treasury (${w.pct_reserves >= 0 ? '+' : ''}${w.pct_reserves}% of reserves) — ${w.net_bn >= 0 ? 'drained' : 'added'}`));
+      s.append(rect);
+    }
+    ['Jan', 'Apr', 'Jul', 'Oct'].forEach((m, i) => s.append(sv('text', { x: L + i * 13 * cw, y: H - 24, class: 'lg-lab' }, m)));
+    const lx = L;   // legend inside the chart so a saved image keeps it
+    s.append(sv('rect', { x: lx, y: H - 16, width: 11, height: 11, rx: 2, class: 'hm-drain', 'fill-opacity': 0.85 }));
+    s.append(sv('text', { x: lx + 15, y: H - 6, class: 'lg-lab' }, 'drained reserves'));
+    s.append(sv('rect', { x: lx + 118, y: H - 16, width: 11, height: 11, rx: 2, class: 'hm-add', 'fill-opacity': 0.85 }));
+    s.append(sv('text', { x: lx + 133, y: H - 6, class: 'lg-lab' }, 'added reserves'));
+    host.append(el('div', { class: 'liq-heat-wrap', tabindex: '0', role: 'region', 'aria-label': 'Weekly settlement heatmap (scrolls sideways on small screens)' }, s));
+    host.append(el('p', { class: 'muted', text: `Each cell is one week: public offerings settled minus publicly held securities maturing (TreasuryDirect and Treasury auction data), as a share of reserves that week (H.4.1). Darkest = the top 5% of weeks (±${cap.toFixed(1)}% of reserves) or more. Hover a cell for the amount.` }));
+  }
+
   async function render() {
-    const [reg, cal, bb, st, status, brief] = await Promise.all(['regime.json', 'calendar.json', 'buybacks.json', 'swing_study.json', 'status.json', 'brief/latest.json'].map(get));
+    const [reg, cal, bb, st, status, brief, an] = await Promise.all(['regime.json', 'calendar.json', 'buybacks.json', 'swing_study.json', 'status.json', 'brief/latest.json', 'analytics.json'].map(get));
+    const tick = () => new Promise((r) => setTimeout(r, 0));   // keep each task under 50 ms
     regimeCard(reg, status);
+    stressCard(an, reg);
+    await tick();
     calendarCard(cal);
-    await new Promise((r) => setTimeout(r, 0));
+    eventTilesCard(an);
+    await tick();
+    flowsHeatCard(an);
+    await tick();
+    regimeHistoryCard(an);
+    await tick();
     buybackCard(bb);
-    await new Promise((r) => setTimeout(r, 0));
+    await tick();
     studyCard(st);
+    await tick();
+    forestCard(st);
     contractsCard(brief);
   }
 

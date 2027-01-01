@@ -51,6 +51,7 @@ PUBLIC_DATA_ALLOWLIST = [
     "data/liquidity/buybacks.json",  # estimated buyback windows, top 50 + coverage (from SEC filings)
     "data/liquidity/swing_study.json",  # pre-registered swing-range study results
     "data/liquidity/status.json",  # which sources answered
+    "data/liquidity/analytics.json",  # stress map, rate gauge, regime history, event tiles, weekly flows (analytics.py)
     "data/lists/priority.json",  # brief priority: contracts, then the most affected coverage names
 ]
 

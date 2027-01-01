@@ -95,6 +95,16 @@ Implementation notes (choices the file does not spell out, and corrections made 
 
 **Reading a result.** "Ranges about 12% wider than usual over the three sessions from the event, replicated in the holdout" describes range expansion. It is not a direction. Effects are reported in percent and in the contract's points at today's typical range.
 
+## 5b. Analytics (descriptive, `pipeline/liquidity/analytics.py` → `analytics.json`)
+
+Nothing here is a test or a forecast, and nothing changes §5.
+- **Stress map.** Eight gauges, each the percentile of today's value among every observation of that series since it starts, oriented so 100 = the tightest it has been: SOFR − IORB; SOFR 99th percentile − SOFR; SOFR 75th − 25th percentile; ON RRP; reserves as a four-week change (the level drifts for years, so it is ranked as a change); standing repo take-up over 20 sessions; 3-month AA financial CP − 3-month T-bill (FRED `DCPF3M`, `DTB3`); 10-year SOFR swap − 10-year Treasury par yield (DTCC, since 2025-12). A series with fewer than 20 observations is shown unranked.
+- **Rate gauge.** SOFR with its 1st/25th/75th/99th percentiles inside the target range, IORB and the standing repo minimum bid rate.
+- **Regime history.** The §3 bands applied to every day: the buffer since 2018, funding since IORB began (2021-07-29).
+- **Event tiles.** Next dates come from `swing_study.event_dates` run on `history.csv` extended forward (the calendar's known and announced settlements, tax days, month and quarter ends, scheduled FOMC days, estimated blackout shares). E1/E2 look only as far as the calendar's amounts; E7/E8 only as far as the blackout estimates.
+- **Since the lock.** `swing_study.json` counts, per test, the events after `PREREG_LOCK.json` `locked_at`: how many and how many were wider. These are part of the holdout; no new p-value is computed from them.
+- **Weekly flows.** Net settlement cash per week as a share of reserves since 2018.
+
 ## 6. Briefs
 
 - **Morning brief.** Weekdays, sent by 7:20 AM CT. It covers the regime, today's and the next 10 sessions' events, buyback windows, and per-contract notes with the study's verdicts. Every number comes from `data/liquidity/`.

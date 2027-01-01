@@ -216,6 +216,7 @@ def run() -> Dict[str, Any]:
     disc0, disc1 = pre["periods"]["discovery"]
     hold0 = pre["periods"]["holdout"][0]
     k_dedupe = int(pre["events"]["dedupe_sessions"])
+    lock_day = str(lock.get("locked_at") or "")[:10]
     excl = int(pre["controls"]["exclude_within"])
     pool = 30
     min_ctrl = int(pre["controls"]["min_controls"])
@@ -272,6 +273,10 @@ def run() -> Dict[str, Any]:
                                     "p_one_sided": signflip_p(hold, rng, draws, one_sided=direction) if direction else None}
                 else:
                     t["holdout"] = {"n": int(len(hold))}
+                # monitoring, not a test: events after the pre-registration was locked (part of the holdout; no new p-value)
+                live = np.array([r[1] for r in rows if r[0] > lock_day])
+                t["live"] = {"since": lock_day, "n": int(len(live)), "wider": int((live > 0).sum()),
+                             "pct": float(100 * (np.exp(live.mean()) - 1)) if len(live) else None}
                 if c in ("E1_settle_drain", "E2_settle_add") and w == "event":
                     hi_r = np.array([r[1] for r in rows if r[2] is not None and r[2] > 200])
                     lo_r = np.array([r[1] for r in rows if r[2] is not None and r[2] <= 200])

@@ -96,6 +96,7 @@ jobs:
         run: |
           if [ "${{ steps.mode.outputs.mode }}" = "study" ]; then python -m pipeline.liquidity.build --no-fetch; fi
           python -m pipeline.liquidity.swing_study
+          python -m pipeline.liquidity.analytics   # event tiles read the study's new results
       - name: Briefs
         id: briefs
         if: ${{ steps.gate.outputs.ok != 'false' && steps.mode.outputs.mode != 'probe' }}
