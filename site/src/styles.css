@@ -1041,3 +1041,83 @@ tr.liq-past .badge { color: var(--muted); }
 .eia-s-norm { stroke: var(--ink); stroke-width: 2.5; }
 .eia-s-pt.up, .eia-s-pt.down { fill: var(--accent); }
 .eia-s-list { margin: 6px 0 0; padding-left: 1.1rem; font-size: 0.84rem; }
+
+/* III. Energy: Coverage · Inventories · Universe as the second level (E5: three choices, defaults to Coverage) */
+.energy-bar { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.stab-lead { font: 500 0.95rem/1.2 var(--sc); padding: 7px 16px; min-height: 36px; }
+.energy-sec { display: grid; gap: 16px; }
+.energy-sec[hidden] { display: none !important; }
+@media (max-width: 640px) { .stab-lead { min-height: 44px; } }
+
+/* Details on demand (tracker/detail_pop.js): C10 shared morphing surface, D7 raised tone, S9 accordion */
+:root { interpolate-size: allow-keywords; }
+.has-pop { cursor: help; }
+.pop-t { text-decoration: underline dotted color-mix(in oklab, var(--muted), transparent 30%); text-underline-offset: 3px; }
+.has-pop:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+g.has-pop:focus-visible { outline: none; }
+g.has-pop:focus-visible > rect:first-of-type, g.has-pop:hover > rect:first-of-type { stroke: var(--accent); stroke-width: 2; }
+.ed-pop {
+  position: fixed; z-index: 60; box-sizing: border-box; max-width: calc(100vw - 24px);
+  background: color-mix(in oklab, var(--surface), var(--ink) 4%);
+  border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
+  color: var(--ink); font: 0.84rem/1.45 var(--sans); overflow: hidden;
+  transition: left 260ms var(--ease-glide), top 260ms var(--ease-glide), height 260ms var(--ease-glide);
+}
+[data-theme="nocturne"] .ed-pop { background: color-mix(in oklab, var(--surface), var(--ink) 7%); }
+.ed-pop[hidden] { display: none; }
+.ed-pop.no-move { transition: none; }
+.ed-pop.is-in { animation: ed-pop-in 160ms var(--ease-glide); }
+@keyframes ed-pop-in { from { opacity: 0; transform: translateY(4px) scale(0.98); } to { opacity: 1; transform: none; } }
+.ed-pop-in.from-right { animation: ed-slide-r 180ms var(--ease-glide); }
+.ed-pop-in.from-left { animation: ed-slide-l 180ms var(--ease-glide); }
+@keyframes ed-slide-r { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+@keyframes ed-slide-l { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+.ed-pop-title { font: 500 0.95rem/1.25 var(--sc); color: var(--accent); margin: 0 0 6px; }
+.ed-pop-text { margin: 0 0 8px; }
+.ed-pop-rows { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0 0 8px; }
+.ed-pop-rows dt { color: var(--muted); }
+.ed-pop-rows dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+.ed-pop-src { margin: 6px 0 0; color: var(--muted); font-size: 0.76rem; }
+.ed-more { border-top: 1px solid var(--line); padding-top: 6px; margin-top: 4px; }
+.ed-more summary { cursor: pointer; color: var(--accent); font-size: 0.8rem; min-height: 24px; }
+.ed-more::details-content { block-size: 0; overflow: hidden; transition: block-size 240ms ease-out, content-visibility 240ms allow-discrete; }
+.ed-more[open]::details-content { block-size: auto; }
+.ed-more-body { padding-top: 4px; color: var(--ink); font-size: 0.8rem; }
+@media (prefers-reduced-motion: reduce) {
+  .ed-pop, .ed-pop.is-in, .ed-pop-in.from-right, .ed-pop-in.from-left { transition: none; animation: none; }
+  .ed-more::details-content { transition: none; }
+}
+@media print { .ed-pop { display: none !important; } }
+
+/* Coverage research scorecard */
+.cov-sc-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.cov-sc td, .cov-sc th { white-space: nowrap; }
+.cov-sc .sc-chip { display: inline-block; min-width: 2.6em; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); font: 0.78rem var(--mono); text-align: center; }
+.sc-ok { background: color-mix(in oklab, var(--data-up), var(--surface) 80%); }
+.sc-warn { background: color-mix(in oklab, var(--warn), var(--surface) 78%); }
+.sc-bad { background: color-mix(in oklab, var(--data-down), var(--surface) 80%); }
+.sc-pct { position: relative; display: inline-block; width: 46px; height: 12px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 3px; vertical-align: middle; }
+.sc-pct > i { position: absolute; top: -3px; width: 2px; height: 16px; background: var(--ink); }
+.sc-num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.cov-sc th.sortable { cursor: pointer; }
+.cov-sc th[aria-sort="ascending"]::after { content: " ▲"; font-size: 0.7em; }
+.cov-sc th[aria-sort="descending"]::after { content: " ▼"; font-size: 0.7em; }
+
+/* Universe factor research */
+.uf-table td, .uf-table th { text-align: right; }
+.uf-table td:first-child, .uf-table th:first-child { text-align: left; }
+.uf-ic { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.uf-sig { font-weight: 600; color: var(--accent); }
+.uf-svg { width: 100%; max-width: 920px; height: auto; display: block; }
+.uf-bar-pos { fill: var(--accent); fill-opacity: 0.75; }
+.uf-bar-neg { fill: var(--muted); fill-opacity: 0.6; }
+.uf-line { fill: none; stroke: var(--accent); stroke-width: 2; }
+.uf-line2 { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.uf-lab { font: 11px var(--sans); fill: var(--muted); }
+.uf-lab-ink { font: 11.5px var(--sans); fill: var(--ink); }
+.uf-grid { stroke: var(--line); stroke-width: 1; }
+.uf-yr { font: 11px var(--mono); }
+.pop-i { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 4px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: italic 600 10px/1 var(--serif); cursor: help; position: relative; vertical-align: middle; padding: 0; }
+.pop-i::after { content: ""; position: absolute; inset: -10px; }
+.pop-i:hover, .pop-i:focus-visible { color: var(--accent); border-color: var(--accent); }
+.liq-chip.has-pop:hover, .liq-gauge-box.has-pop:hover { border-color: var(--gilt); }

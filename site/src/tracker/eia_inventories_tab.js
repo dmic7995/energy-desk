@@ -260,7 +260,14 @@
       "5Y Min–Max",
     ].forEach((col, idx) => {
       const th = document.createElement("th");
-      th.textContent = col;
+      const key = { 3: "wow", 4: "vs-5y", 5: "band-pct", 6: "yoy", 7: "minmax" }[idx];
+      if (key) {
+        const sp = document.createElement("span");
+        sp.className = "pop-t";
+        sp.setAttribute("data-pop", key);
+        sp.textContent = col;
+        th.appendChild(sp);
+      } else th.textContent = col;
       if (idx >= 2) th.style.textAlign = "right";
       hr.appendChild(th);
     });
@@ -284,7 +291,22 @@
         lastGroup = g;
       }
       const tr = document.createElement("tr");
-      tr.appendChild(makeCell(item.label || item.id));
+      const nameCell = makeCell(item.label || item.id);
+      if (window.EDPop) {
+        const sp = document.createElement("span");
+        sp.className = "pop-t";
+        sp.textContent = nameCell.textContent;
+        nameCell.textContent = "";
+        nameCell.appendChild(sp);
+        const pv = item.provenance || {};
+        window.EDPop.attach(sp, () => ({ title: item.label || item.id, text: item.formula ? `Derived: ${item.formula}.` : null,
+          rows: [["Group", item.group], ["EIA series", pv.series_id || (item.kind === "derived" ? "derived" : null)], ["Route", item.route], ["Unit", item.unit],
+            ["Latest week", item.latest_period], ["History from", item.history_start], ["Weeks in the 5-year window", item.observations_count],
+            ["Data check", item.quality ? `${item.quality.status}${(item.quality.issues || []).length ? ": " + item.quality.issues.join("; ") : ""}` : null]],
+          method: "5-year band: the same ISO week in each of the last five years (min, max, mean). Checks (eia_sources.py): duplicates, gaps over 8 days, five identical weeks, outliers, units, and the server's row count.",
+          source: item.kind === "derived" ? "data/eia/analytics.json" : "EIA Open Data API v2" }));
+      }
+      tr.appendChild(nameCell);
       tr.appendChild(makeCell(item.unit || "—"));
       tr.appendChild(makeCell(fmtNum(item.latest_value), true));
       tr.appendChild(makeCell(fmtDelta(item.wow_delta, null), true));
@@ -364,7 +386,7 @@
     const NS = "http://www.w3.org/2000/svg";
     const sv = (tag, attrs, text) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); if (text != null) n.textContent = text; return n; };
     const W = 760, L = 230, R = 150, rh = 34, top = 10, H = top + rows.length * rh + 24;
-    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", class: "eia-surprise",
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: window.EDPop ? "group" : "img", class: "eia-surprise",
       "aria-label": "This week's change against the seasonal norm: " + rows.map(([, r]) => `${r.label} ${r.change} vs norm ${r.norm_5y} ${r.unit}`).join("; ") });
     // thousand barrels shown as million barrels; other units as published
     const isKb = (u) => /^(MBBL|thousand barrels)$/i.test(String(u || "").trim());
@@ -379,6 +401,10 @@
       const lo = Math.min(r.same_week_min, r.change, r.norm_5y, 0), hi = Math.max(r.same_week_max, r.change, r.norm_5y, 0);
       const x = (v) => L + (v - lo) / ((hi - lo) || 1) * (W - L - R);
       const g = sv("g", {});
+      if (window.EDPop) window.EDPop.attach(g, () => ({ title: r.label, text: `Week ending ${r.period} (${r.week}).`,
+        rows: [["This week", `${sign(r.change)} ${unitTxt(r.unit)}`], [`${r.norm_years}-year norm for the week`, `${sign(r.norm_5y)} ${unitTxt(r.unit)}`], ["Difference", `${sign(r.vs_norm)} ${unitTxt(r.unit)}`],
+          ["Rank among same-week changes", `${Math.round(r.rank_pct_same_week)}th percentile of ${r.same_week_n}`], ["Same-week range on record", `${sign(r.same_week_min)} to ${sign(r.same_week_max)} ${unitTxt(r.unit)}`]],
+        method: "Norm = average change for the same ISO week in the previous five years (at least three). No analyst consensus is used.", source: "data/eia/analytics.json" }));
       g.appendChild(sv("title", {}, `${r.label}, week ending ${r.period}: ${sign(r.change)} ${unitTxt(r.unit)} against a 5-year norm of ${sign(r.norm_5y)} for ${r.week}; ${r.rank_pct_same_week}th percentile of ${r.same_week_n} same-week changes on record.`));
       g.appendChild(sv("text", { x: 0, y: y + 4, class: "eia-s-lab" }, short(r.label)));
       g.appendChild(sv("line", { x1: x(r.same_week_min), x2: x(r.same_week_max), y1: y, y2: y, class: "eia-s-range" }));

@@ -327,6 +327,12 @@ def main() -> int:
             universe_risk.write(universe_risk.build(prices, universe["members"], now, BENCH["SPX"], m))
     except Exception as e:  # a risk failure never blocks the metrics; the last good file stays
         print(f"universe risk not written: {type(e).__name__}: {e}", file=sys.stderr)
+    try:  # factor research from the same prices (pipeline/universe_factors.py): rank IC, quintiles, absorption
+        if not a.limit:
+            import universe_factors
+            universe_factors.write(universe_factors.build(prices, universe["members"], now, m, BENCH["WTI"]))
+    except Exception as e:  # never blocks the metrics; the last good file stays
+        print(f"universe factors not written: {type(e).__name__}: {e}", file=sys.stderr)
     print(f"metrics: {m['counts']} as of {m['as_of']} | {prices.height:,} price rows | "
           f"fetch {t1 - t0:.0f}s, Polars {t2 - t1:.2f}s, analytics {time.time() - t3:.2f}s")
     return 0

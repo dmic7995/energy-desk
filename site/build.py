@@ -8,6 +8,7 @@ import csv
 import glob
 import json
 import os
+import sys
 import re
 import shutil
 from datetime import datetime, timezone
@@ -28,6 +29,8 @@ PUBLIC_DATA_ALLOWLIST = [
     "data/universe/energy.json",  # the universe itself: SEC tickers and SIC codes (pipeline/energy_universe.py)
     "data/universe/analytics.json",  # breadth, correlation, report reactions, crack (pipeline/universe_analytics.py)
     "data/universe/fundamentals.json",  # SEC XBRL figures by company and sector (pipeline/universe_fundamentals.py)
+    "data/universe/factors.json",  # factor research: rank IC, quintiles, absorption (pipeline/universe_factors.py)
+    "data/universe/coverage_scorecard.json",  # coverage research scorecard, built here (pipeline/coverage_scorecard.py)
     "data/rates/curve.json",  # Treasury par and zero curves, bond pricer inputs (pipeline/rates_curve.py)
     "data/rates/swaps.json",  # SOFR swap curve from DTCC trades, energy swap activity (pipeline/swaps_dtcc.py)
     "data/fx/var.json",  # 99% VaR backtest on ECB reference rates (pipeline/fx_var.py)
@@ -364,6 +367,11 @@ def build_briefs_index(dist: str, include_workbooks: bool) -> None:
 
 
 def main():
+    # `python site/build.py` puts site/ on the path, not the repository: without this the pipeline.* steps
+    # below (PPI collation, coverage scorecard) were skipped with "No module named 'pipeline'"
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if root not in sys.path:
+        sys.path.insert(0, root)
     dist = "site/dist"
     if os.path.exists(dist):
         shutil.rmtree(dist)
@@ -374,6 +382,12 @@ def main():
         write_ppi_reconciliation(Path("."))
     except Exception as exc:
         print(f"Warning: collate_ppi_recon skipped ({exc})")
+
+    try:  # coverage research scorecard, joined from committed files (pipeline/coverage_scorecard.py)
+        from pipeline.coverage_scorecard import main as build_scorecard
+        build_scorecard()
+    except Exception as exc:
+        print(f"Warning: coverage_scorecard skipped ({exc})")
 
     for root_file in ("site/src/index.html", "site/src/tokens.css", "site/src/fonts.css", "site/src/styles.css", "site/src/app.js", "site/src/breve_bridge.js", "site/src/brief_charts.css", "site/src/brief_charts.js"):
         if os.path.exists(root_file):
@@ -388,6 +402,7 @@ def main():
         idx_html = idx_html.replace('href="./styles.css"', f'href="./styles.css?v={ver}"')
         idx_html = idx_html.replace('src="./app.js"', f'src="./app.js?v={ver}"')
         idx_html = idx_html.replace('src="./tracker/chart_export.js"', f'src="./tracker/chart_export.js?v={ver}"')
+        idx_html = idx_html.replace('src="./tracker/detail_pop.js"', f'src="./tracker/detail_pop.js?v={ver}"')
         with open(dist_idx, "w", encoding="utf-8") as f:
             f.write(idx_html)
 

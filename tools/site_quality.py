@@ -48,24 +48,34 @@ FEATURES = {
     "markets/setups": [],
     "markets/setups#tape": ["#btc-tape select", "#btc-tape .bt-kpi"],
     "markets/setups#zones": ["#flow-zones .fz-kpi", "#flow-zones canvas"],
-    "coverage": [],
+    "energy": ["#cov-table tbody tr"],
+    "energy/scorecard": ["#cov-scorecard table.cov-sc"],
+    "energy/inventories": ["#eia-inventories-panel table", "#eia-surprise svg"],
+    "energy/universe": ['table[aria-label="Energy universe metrics"]'],
+    "energy/universe/factors": ["#uf-ic table.uf-table", "#uf-absorb svg"],
     "briefs": [],
     "workbench": ["#chart-workbench canvas"],
     "workbench/reaction": ["#report-reaction .rr-kpi", "#report-reaction canvas"],
     "workbench/ppi": ["#ppi-reconciliation canvas, #ppi-reconciliation table"],
-    "inventories": [],
     "risk": ["#risk-curve canvas", "#risk-curve input"],
     "risk/swaps": ["#risk-swaps .kpi", "#risk-swaps canvas"],
     "risk/fxvar": ["#risk-fxvar .kpi", "#risk-fxvar table"],
     "risk/volatility": ["#risk-volatility .kpi", "#risk-volatility canvas"],
     "risk/factors": ["#risk-factors select", "#risk-factors table"],
     "ops": [],
-    "liquidity": ["#liq-regime .liq-chip", "#liq-calendar table", "#liq-calendar svg"],
+    "liquidity": ["#liq-regime .liq-chip.has-pop", "#liq-calendar table", "#liq-calendar svg", "#liq-stress g.has-pop"],
 }
 
 # Steps measured after a tab opens: sub-tabs to click and cards to scroll into view.
-# (name, kind, target): kind "sub" clicks .stab[data-parent=<tab>][data-sub=<target>], "scroll" scrolls <target>.
+# (name, kind, target): kind "sub" clicks .stab[data-parent=<tab>][data-sub=<target>], "sub2" clicks the
+# third-level .stab named "parent:sub" (III. Energy's sections have their own sub-tabs), "scroll" scrolls <target>.
 SUB_STEPS = {
+    "energy": [
+        ("energy/scorecard", "sub2", "coverage:scorecard"),
+        ("energy/inventories", "sub", "inventories"),
+        ("energy/universe", "sub", "universe"),
+        ("energy/universe/factors", "sub2", "universe:factors"),
+    ],
     "markets": [
         ("markets/setups", "sub", "setups"),
         ("markets/setups#tape", "scroll", "#btc-tape"),
@@ -98,8 +108,15 @@ def all_routes(index_html: str) -> dict:
     routes = dict(HASH_ROUTES)
     for tab in re.findall(r'class="ptab"[^>]*data-tab="([a-z]+)"', index_html):
         routes.setdefault("#" + tab, "panel-" + tab)
-    for parent, sub in re.findall(r'class="stab"[^>]*data-parent="([a-z]+)"[^>]*data-sub="([a-z-]+)"', index_html):
-        routes.setdefault(f"#{parent}/{sub}", "panel-" + parent)
+    energy = ("coverage", "inventories", "universe")   # sections of III. Energy: their old links land there too
+    for parent, sub in re.findall(r'class="stab[^"]*"[^>]*data-parent="([a-z]+)"[^>]*data-sub="([a-z-]+)"', index_html):
+        if parent == "energy":
+            routes.setdefault(f"#energy/{sub}", "panel-energy")
+        elif parent in energy:
+            routes.setdefault(f"#energy/{parent}/{sub}", "panel-energy")
+            routes.setdefault(f"#{parent}/{sub}", "panel-energy")
+        else:
+            routes.setdefault(f"#{parent}/{sub}", "panel-" + parent)
     return routes
 
 
@@ -118,14 +135,15 @@ EXPECTED_404 = {
 # Old and shared links must open the right tab, on a fresh load and on an address change.
 HASH_ROUTES = {
     "#liquidity": "panel-liquidity",
-    "#eia": "panel-inventories",
-    "#inventories": "panel-inventories",
+    "#eia": "panel-energy",
+    "#inventories": "panel-energy",
+    "#energy": "panel-energy",
     "#workbench": "panel-workbench",
     "#workbench?wb=e30=": "panel-workbench",
     "#ops": "panel-ops",
-    "#universe": "panel-universe",
+    "#universe": "panel-energy",
     "#markets/setups": "panel-markets",
-    "#coverage": "panel-coverage",
+    "#coverage": "panel-energy",
 }
 
 PERF_INIT_JS = """
@@ -371,6 +389,8 @@ def run_audit(dist_dir: Path, axe_js: str) -> dict:
                 for step_name, kind, target in SUB_STEPS.get(tab_name, []):
                     if kind == "sub":
                         act = lambda t=tab_name, g=target: page.click(f'.stab[data-parent="{t}"][data-sub="{g}"]')
+                    elif kind == "sub2":
+                        act = lambda g=target: page.click('.stab[data-parent="{}"][data-sub="{}"]'.format(*g.split(":")))
                     else:
                         act = lambda g=target: page.evaluate(f"document.querySelector({json.dumps(g)}).scrollIntoView()")
                     measure(step_name, act)

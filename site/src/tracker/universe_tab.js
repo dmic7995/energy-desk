@@ -141,7 +141,14 @@
       b.setAttribute("aria-label", `Sort by ${label}`);
       th.setAttribute("aria-sort", st.sort === key ? (st.dir < 0 ? "descending" : "ascending") : "none");
       b.addEventListener("click", () => { st.dir = st.sort === key ? -st.dir : (kind === "t" ? 1 : -1); st.sort = key; render(); });
-      th.append(b); tr.append(th);
+      th.append(b);
+      const def = st.data && st.data.definitions && st.data.definitions[key];
+      if (def && window.EDPop) {
+        const i = el("button", { type: "button", class: "pop-i", "aria-label": `About ${label}` }, "i");
+        window.EDPop.attach(i, () => ({ title: label, text: def, source: "data/universe/metrics.json (Yahoo Finance daily adjusted close; benchmarks USO, UNG, XLE, S&P 500)" }));
+        th.append(i);
+      }
+      tr.append(th);
     }
     const head = el("thead"); head.append(tr);
     const body = el("tbody");

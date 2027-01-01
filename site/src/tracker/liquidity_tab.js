@@ -33,7 +33,9 @@
   }
   const bn = (v, signed = true) => (v == null ? '—' : (signed ? (v >= 0 ? '+' : '−') : '') + '$' + Math.abs(v).toLocaleString('en-US', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' bn');
   const pct = (v, d = 0) => (v == null ? '—' : (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d) + '%');
-  const badge = (label) => el('span', { class: 'liq-lab liq-lab-' + (label || 'estimated'), text: LAB[label] || label || '' });
+  const POPKEY = { known: 'lab-known', announced: 'lab-announced', estimated: 'lab-est' };
+  const badge = (label) => el('span', { class: 'liq-lab liq-lab-' + (label || 'estimated'), text: LAB[label] || label || '', 'data-pop': POPKEY[label || 'estimated'] });
+  const P = (node, get) => (window.EDPop ? window.EDPop.attach(node, get) : node);   // details on demand (tracker/detail_pop.js)
 
   function regimeCard(reg, status) {
     const box = document.querySelector('#liq-regime .liq-chips');
@@ -50,8 +52,24 @@
       ['Standing repo', pick('srf_rate') && pick('srf_rate').value.toFixed(2) + '%', pick('srf_take') && `take-up ${bn(pick('srf_take').value, false)}`],
     ];
     const cap = (t) => (typeof t === 'string' && /^[a-z]/.test(t) ? t[0].toUpperCase() + t.slice(1) : t);
+    const th = reg.thresholds || {};
+    const itemRows = (...keys) => keys.map(pick).filter(Boolean).map((i) => [i.label, `${typeof i.value === 'number' ? i.value.toLocaleString('en-US') : i.value} ${i.unit} (${i.as_of})`]);
+    const srcOf = (...keys) => [...new Set(keys.map(pick).filter(Boolean).map((i) => i.source))].join('; ');
+    const CHIP_POP = {
+      'Funding': () => ({ title: `Funding: ${reg.state.funding}`, text: 'Where secured overnight funding sits against the rate the Fed pays on reserves, and whether it is pressing the ceiling.',
+        rows: [...itemRows('sofr', 'iorb', 'sofr_iorb', 'effr', 'target'), ...(pick('sofr') ? [['SOFR 1st–99th percentile', `${pick('sofr').p1}–${pick('sofr').p99}%`], ['SOFR volume', `$${pick('sofr').volume_bn} bn`]] : [])],
+        method: `Bands (METHOD.md §3): SOFR − IORB below ${th.soft_bp} bp is soft, up to ${th.pressure_bp} bp firm, above that pressure. "At the ceiling" when SOFR's 99th percentile reaches the top of the range or standing repo take-up is over $1 bn.`, source: srcOf('sofr', 'iorb', 'target') }),
+      'ON RRP buffer': () => ({ title: `ON RRP buffer: ${reg.state.buffer}`, text: 'Cash money funds park at the Fed. While it is large, Treasury drains come out of it instead of bank reserves.',
+        rows: itemRows('rrp'), method: `Above $${th.rrp_ample_bn} bn ample, $${th.rrp_thin_bn}–${th.rrp_ample_bn} bn thin, below that drained.`, source: srcOf('rrp') }),
+      'Reserves': () => ({ title: 'Reserve balances', rows: [...itemRows('reserves'), ...(pick('reserves') && pick('reserves').change_4w_bn != null ? [['Change over 4 weeks', `${pick('reserves').change_4w_bn} bn`]] : []), ...itemRows('fed_bills')],
+        text: 'Banks\u2019 deposits at the Fed: the plumbing\u2019s final buffer. The H.4.1 Wednesday level is first usable two days later.', source: srcOf('reserves', 'fed_bills') }),
+      'TGA vs Treasury plan': () => ({ title: 'Treasury General Account against the plan', rows: [...itemRows('tga', 'tga_gap')], text: 'A TGA below Treasury\u2019s quarter-end assumption has to be rebuilt, which drains reserves; above it, the gap can be spent down.', source: srcOf('tga', 'tga_gap') }),
+      'Standing repo': () => ({ title: 'Standing repo facility', rows: itemRows('srf_rate', 'srf_take'), text: 'The Fed\u2019s ceiling facility: banks borrow against Treasuries at the minimum bid rate. Take-up means private repo costs at least as much.', source: srcOf('srf_rate', 'srf_take') }),
+    };
     for (const [k, v, sub] of chips) {
-      box.append(el('div', { class: 'kpi liq-chip' }, el('div', { class: 'k-label', text: k }), el('div', { class: 'k-val', text: cap(v) || '—' }), el('div', { class: 'k-sub', text: sub || '' })));
+      const chip = el('div', { class: 'kpi liq-chip' }, el('div', { class: 'k-label', text: k }), el('div', { class: 'k-val', text: cap(v) || '—' }), el('div', { class: 'k-sub', text: sub || '' }));
+      box.append(chip);
+      if (CHIP_POP[k]) P(chip, CHIP_POP[k]);
     }
     list.textContent = '';
     for (const s of reg.summary || []) list.append(el('li', { text: s }));
@@ -244,9 +262,10 @@
     if (text != null) n.textContent = text;
     return n;
   }
+  // an SVG whose parts open details is a group of controls, not a single image (axe: nested-interactive)
   function svgRoot(w, h, label, cls) {
-    const s = sv('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': label, class: cls });
-    return s;
+    const live = window.EDPop && /liq-stress|liq-forest/.test(cls);
+    return sv('svg', { viewBox: `0 0 ${w} ${h}`, role: live ? 'group' : 'img', 'aria-label': label, class: cls });
   }
   const ord = (n) => { const v = Math.round(n); const s = ['th', 'st', 'nd', 'rd']; const m = v % 100; return v + (s[(m - 20) % 10] || s[m] || s[0]); };
   const tightWord = (s) => (s == null ? '' : s >= 80 ? 'tight' : s <= 20 ? 'easy' : 'middle');
@@ -291,7 +310,11 @@
     comps.forEach((c, i) => {
       const x = (i % cols) * (tw + gap), y = Math.floor(i / cols) * (th + gap);
       const g = sv('g', { transform: `translate(${x},${y})` });
-      g.append(sv('title', {}, `${c.label}: ${c.meaning} Source: ${c.source}.`));
+      if (window.EDPop) P(g, () => ({ title: c.label, text: c.meaning,
+        rows: [['Latest', c.value != null ? `${c.value} ${c.unit}` : null], ['As of', c.as_of], ['Percentile since ' + String(c.since || '').slice(0, 4), c.pct_rank != null ? ord(c.pct_rank) : null],
+          ['Reading', c.stress != null ? `${tightWord(c.stress)} (tighter when ${c.tighter})` : null], ['Median', c.median != null ? `${c.median} ${c.unit}` : null], ['10th–90th percentile', c.p10 != null ? `${c.p10} to ${c.p90} ${c.unit}` : null], ['Observations', c.n], ['Note', c.note]],
+        method: 'Share of all observations since the series starts that are at or below today\u2019s value; flipped for gauges where lower is tighter, so darker always means tighter. Not a forecast.', source: c.source }));
+      else g.append(sv('title', {}, `${c.label}: ${c.meaning} Source: ${c.source}.`));
       g.append(sv('rect', { width: tw, height: th, rx: 6, class: 'ls-base' }));
       if (c.stress != null) g.append(sv('rect', { width: tw, height: th, rx: 6, class: 'ls-heat', 'fill-opacity': (0.05 + 0.4 * c.stress / 100).toFixed(3) }));
       const words = c.label.split(' ');
@@ -320,7 +343,15 @@
     host.textContent = '';
     if (!an) { host.append(el('p', { class: 'muted', text: 'Analytics are built with the liquidity data (W19).' })); return; }
     const wrapG = el('div', { class: 'liq-stress-wrap' });
-    if (an.rate_gauge && an.rate_gauge.sofr != null) wrapG.append(el('div', { class: 'liq-gauge-box' }, gaugeSvg(an.rate_gauge)));
+    if (an.rate_gauge && an.rate_gauge.sofr != null) {
+      const g = an.rate_gauge;
+      const box = el('div', { class: 'liq-gauge-box' }, gaugeSvg(g));
+      wrapG.append(box);
+      P(box, () => ({ title: `SOFR on ${g.date}`, text: 'Where overnight secured funding trades inside the Fed\u2019s target range. Pressing the top means reserves are getting scarce.',
+        rows: [['SOFR (median)', `${g.sofr}%`], ['1st percentile', g.p1 != null ? `${g.p1}%` : null], ['25th–75th percentile', g.p25 != null ? `${g.p25}–${g.p75}%` : null], ['99th percentile', g.p99 != null ? `${g.p99}%` : null],
+          ['EFFR (unsecured)', g.effr != null ? `${g.effr}%` : null], ['IORB', `${g.iorb}%`], ['Target range', `${g.target_low}–${g.target_high}%`], ['Standing repo rate', g.srf_min != null ? `${g.srf_min}%` : null]],
+        method: 'SOFR is the volume-weighted median of overnight Treasury repo; the percentiles come with it from the NY Fed.', source: g.source }));
+    }
     const cols = host.clientWidth && host.clientWidth < 620 ? 2 : 4;
     wrapG.append(el('div', { class: 'liq-stress-map' }, stressSvg(an.stress, cols)));
     host.append(wrapG);
@@ -339,7 +370,12 @@
     const sorted = [...an.events].filter((t) => t.event !== 'C1_scheduled_drains').sort((a, b) => (b.today - a.today) || String(a.next || '9').localeCompare(String(b.next || '9')));
     for (const t of sorted) {
       const tile = el('article', { class: 'liq-ev-tile' + (t.today ? ' today' : '') + (t.replicated.length ? ' has-rep' : '') });
-      tile.append(el('div', { class: 'liq-ev-top' }, el('h3', { text: EVENTS[t.event] || t.event }), t.today ? el('span', { class: 'liq-lab liq-lab-known', text: 'today' }) : null));
+      const h3 = el('h3', {}, el('span', { class: 'pop-t', text: EVENTS[t.event] || t.event }));
+      tile.append(el('div', { class: 'liq-ev-top' }, h3, t.today ? el('span', { class: 'liq-lab liq-lab-known', text: 'today' }) : null));
+      P(h3.firstChild, () => ({ title: EVENTS[t.event] || t.event, text: typeof t.definition === 'string' ? t.definition : JSON.stringify(t.definition),
+        rows: [['Next', t.next ? `${t.next}${t.today ? ' (today)' : ''}` : 'not in view'], ['Past events since 2018', t.past_events], ['Primary tests', `${t.tests_total} (${t.tests_judged} with enough events)`],
+          ...t.replicated.map((r) => [`${r.contract} ${r.window}`, `${pct(r.pct, 1)}, n ${r.n}; 2024+ ${pct(r.holdout_pct, 1)}, n ${r.n_holdout}`])],
+        method: 'Outcome: the window\u2019s mean daily log(high/low) against its own baseline (median over sessions t0−62 to t0−3). Control: the median of the same outcome on ordinary sessions within 30 either side, none within 3 of any event. Replicated: Benjamini–Hochberg significant in 2018–23 with at least 30 events, and the same sign in 2024 onward with one-sided p below 0.10 and at least 10 events.', source: 'research/liquidity/prereg.yml; data/liquidity/swing_study.json' }));
       tile.append(el('div', { class: 'liq-ev-next' }, t.next ? `${t.today ? 'Today' : t.next}${t.sessions_away != null && !t.today ? ` · in ${t.sessions_away} session${t.sessions_away === 1 ? '' : 's'}` : ''}` : 'Not in view'));
       if (!t.next && t.horizon_note) tile.append(el('div', { class: 'liq-detail muted', text: t.horizon_note }));
       if (t.replicated.length) {
@@ -388,7 +424,11 @@
     host.append(el('div', { class: 'rh-legend' }, key('st-soft', 'soft / ample'), key('st-firm', 'firm'), key('st-press', 'pressure / thin'), key('st-ceil', 'at the ceiling / drained')));
     const f = rh.funding.current, b = rh.buffer.current;
     if (rh.funding.since > rh.buffer.since) host.append(el('p', { class: 'muted', text: `The funding row starts ${rh.funding.since}, when the Fed began paying IORB; the buffer row starts ${rh.buffer.since}.` }));
-    host.append(el('p', { class: 'muted' }, `Now: funding ${f.state} for ${f.n} session${f.n === 1 ? '' : 's'} (since ${f.from}); ON RRP buffer ${b.state} for ${b.n} sessions (since ${b.from}). `, rh.note, ' Bands: ', rh.bands.funding, ' ', rh.bands.buffer));
+    const now = el('span', { class: 'pop-t', text: `funding ${f.state} for ${f.n} session${f.n === 1 ? '' : 's'} (since ${f.from}); ON RRP buffer ${b.state} for ${b.n} sessions (since ${b.from})` });
+    host.append(el('p', { class: 'muted' }, 'Now: ', now, '. ', rh.note));
+    const share = (o) => Object.entries(o.days_by_year || {}).slice(-3).map(([y, m]) => [y, Object.entries(m).map(([k, v]) => `${k} ${v}`).join(', ')]);
+    P(now, () => ({ title: 'Regime spells', rows: [['Funding state', f.state], ['Funding spell', `${f.n} sessions from ${f.from}`], ['Buffer state', b.state], ['Buffer spell', `${b.n} sessions from ${b.from}`], ...share(rh.funding).map(([y, t]) => [`Funding days ${y}`, t])],
+      method: `${rh.bands.funding} ${rh.bands.buffer}`, source: 'data/liquidity/analytics.json (regime_history)' }));
   }
 
   function forestCard(st) {
@@ -424,7 +464,11 @@
         const y = top + i * rh + rh / 2;
         const cls = t.verdict === 'replicated' ? 'fp-rep' : t.verdict === 'not replicated' ? 'fp-norep' : 'fp-ns';
         const g = sv('g', { class: cls });
-        g.append(sv('title', {}, `${t.contract} ${EVENTS[t.event] || t.event}, ${t.window}: ${pct(t.discovery.pct, 1)} (95% CI ${pct(t.discovery.ci95_pct[0], 1)} to ${pct(t.discovery.ci95_pct[1], 1)}), n=${t.discovery.n}; 2024+ ${t.holdout.pct != null ? pct(t.holdout.pct, 1) : '—'} n=${t.holdout.n}; ${t.verdict}`));
+        if (window.EDPop) P(g, () => ({ title: `${t.contract} · ${EVENTS[t.event] || t.event} · ${t.window}`, text: `Verdict: ${t.verdict}.`,
+          rows: [['2018–23 effect', pct(t.discovery.pct, 1)], ['95% interval', `${pct(t.discovery.ci95_pct[0], 1)} to ${pct(t.discovery.ci95_pct[1], 1)}`], ['Events 2018–23', t.discovery.n], ['p / q (BH)', `${t.discovery.p != null ? t.discovery.p.toPrecision(2) : '—'} / ${t.discovery.q_bh != null ? t.discovery.q_bh.toPrecision(2) : '—'}`],
+            ['2024 onward', t.holdout.pct != null ? pct(t.holdout.pct, 1) : '—'], ['Events 2024+', t.holdout.n], ['Since the lock', t.live && t.live.n ? `${t.live.wider}/${t.live.n} wider` : 'none yet']],
+          method: 'Effect: mean over events of (event outcome − median control outcome). Interval: 95% bootstrap over events, 10,000 resamples. p: two-sided sign-flip randomization, 10,000 draws; q: Benjamini–Hochberg across every primary test (research/liquidity/prereg.yml).', source: 'data/liquidity/swing_study.json' }));
+        else g.append(sv('title', {}, `${t.contract} ${EVENTS[t.event] || t.event}, ${t.window}: ${pct(t.discovery.pct, 1)} (95% CI ${pct(t.discovery.ci95_pct[0], 1)} to ${pct(t.discovery.ci95_pct[1], 1)}), n=${t.discovery.n}; 2024+ ${t.holdout.pct != null ? pct(t.holdout.pct, 1) : '—'} n=${t.holdout.n}; ${t.verdict}`));
         g.append(sv('text', { x: 0, y: y + 4, class: 'fp-lab' }, `${t.contract} · ${EVENTS[t.event] || t.event} · ${t.window}`));
         g.append(sv('line', { x1: x(t.discovery.ci95_pct[0]), x2: x(t.discovery.ci95_pct[1]), y1: y, y2: y, class: 'fp-ci' }));
         g.append(sv('circle', { cx: x(t.discovery.pct), cy: y, r: 4.5, class: 'fp-pt' }));
