@@ -9,8 +9,8 @@ Dec 31, 2026. Research, not a recommendation. Front-month continuous futures (Ya
 ## Money-market regime
 - Funding pressure, at the ceiling: SOFR 4.20% is +5 bp to IORB 4.15%; standing repo rate 4.25%.
 - ON RRP buffer drained at $22.3 bn: drains now fall on reserves.
-- Reserves $3,006 bn on 2026-12-23 (+77 bn over 4 weeks).
-- TGA $914 bn vs Treasury's $850 bn assumption for 2026-12-31: $64 bn to run down (adds).
+- Reserves $2,954 bn on 2026-12-30 (+43 bn over 4 weeks).
+- TGA $925 bn vs Treasury's $850 bn assumption for 2026-12-31: $75 bn to run down (adds).
 
 ## What the study found for this contract
 Pre-registered test (research/liquidity/prereg.yml v1); discovery 2018-2023, holdout 2024 onward; BH q = 0.10 over all primary tests; fewer than 30 events = too few to judge.
