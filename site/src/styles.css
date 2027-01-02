@@ -1189,6 +1189,10 @@ g.has-pop:focus-visible > rect:first-of-type, g.has-pop:hover > rect:first-of-ty
 .mb-corr td.mb-c.neg { background: color-mix(in srgb, var(--data-neutral) var(--a), transparent); }
 .mb-corr td.ring { box-shadow: inset 0 0 0 2px var(--warn); }
 .mb-corr td.mb-diag { color: var(--muted); }
+.mb-corr-key { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font: 0.72rem var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.mb-corr-key i { display: inline-block; width: 80px; height: 8px; border-radius: 2px; border: 1px solid var(--line); }
+.mb-corr-key i.neg { background: linear-gradient(to left, transparent, color-mix(in srgb, var(--data-neutral) 55%, transparent)); }
+.mb-corr-key i.pos { background: linear-gradient(to right, transparent, color-mix(in srgb, var(--gilt) 55%, transparent)); }
 @media (max-width: 640px) { .seg button { min-height: 44px; } .mb-check { min-height: 44px; } }
 
 /* ---------- I. Today → Desk Pulse (tracker/desk_pulse.js) ---------- */
