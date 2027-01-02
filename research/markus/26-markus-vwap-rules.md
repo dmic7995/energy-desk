@@ -63,7 +63,7 @@ For each of a chart's 4 lines (developing ±1, previous ±1):
 2. **Tag (pullback).** After arming, the first later bar that reaches the line triggers the signal. Armed above, that is a bar whose low ≤ line. Armed below, a bar whose high ≥ line. The candle only has to touch the line; it doesn't have to close beyond it. A bar that jumps past the line also counts.
 3. **Entry.** At the **close of the tagging bar**. The trade goes **in the direction of the armed side**: long if armed above (the pullback comes down to the line), short if armed below.
 4. **Reset.** After a tag the line is unarmed. It can arm again with a new 2-ATR move on either side, so one line can give several signals in a period.
-5. **New period.** The developing lines start unarmed, and so do the new previous-period lines. No arm carries across a period boundary.
+5. **New period.** The new developing lines start unarmed. The old developing lines carry on as the previous-period lines, the same lines uninterrupted, so they keep their arm state. The old previous-period lines end.
 
 **Setup label** (kept on every signal; a descriptive split, not a separate rule):
 - **through:** before arming, price was on the **other** side of the line (a close beyond it), then crossed and ran 2 ATR. This is Daniel's "go up through the −1 … pull back to it".
@@ -104,7 +104,7 @@ The same rule covers both of Daniel's setups, because it only asks which side pr
   - Expect yearly combos to land here: 2022–2024 holds only 3 yearly periods.
 - **Lookahead guards:**
   - lines and ATR use only trades up to each bar's close;
-  - previous-period lines are used only after their period has closed;
+  - the previous-period lines are running sums too, taken only up to each bar's close;
   - entries happen at the close of the tagging bar, never earlier.
   - A second reader checks the code against this file line by line before results are shown.
 - **Seed:** 20270102.
@@ -123,7 +123,7 @@ arm: {distance_atr: 2.0, measure: bar_extreme}
 tag: {rule: bar_reaches_line, close_beyond_required: false}
 entry: close_of_tag_bar
 direction: armed_side (above=long, below=short)
-reset: after_tag; no carry across period boundary
+reset: after_tag; at a new period the developing lines continue as the previous set (arm kept), new developing lines start unarmed
 confluence: {other_lines_within_atr: 0.5}
 outcome_primary: {signed_close_to_close_bars: 20, units: atr_entry_chart}
 outcome_secondary: {target: opposite_line_same_set, stop_atr_beyond_line: 1.0, time_bars: 50}
