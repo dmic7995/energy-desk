@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02 — Phone fixes: tables as lists, data first, easier to read and tap
+- On phones eight wide tables (Today and Energy coverage, Markets board, setups, briefs, queue, both inventory tables) are lists: name, figure and change, with every other column one tap away. Long lists start short, with "Show all".
+- Filters and settings fold behind one button that says how many are on. Sorting the Board moves into that menu. Setup rules, Brief Readiness and the legacy link come after the data.
+- Inventories no longer runs past its card. Buttons, menus and fields are at least 44px; sub-tabs slide on one line.
+- All screens: text that was under 12px is now 12px. Chart Workbench's two scrolling tables can be reached by keyboard.
+
 ## 2027-01-02 — A gentler Today page; Coverage headings fixed
 - Today opens with one sentence counted from the readings ("Two readings are outside their band, and two are near one."), then names them.
 - The 12 outlined tiles are three soft lists side by side. Every value, date, bar position and link is unchanged (one note now says "listed below" instead of "listed below the tiles"); the method note is under "How to read this".

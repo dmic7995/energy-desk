@@ -584,7 +584,7 @@
     canvas = el('canvas', { 'aria-label': 'Research chart' });
     msgEl = el('div', { class: 'wb-msg muted' });
     sourcesEl = el('div', { class: 'muted', style: 'font-size:11px' });
-    statsBox = el('div', { class: 'wb-wide' }); corrBox = el('div', { class: 'wb-wide' });
+    statsBox = el('div', { class: 'wb-wide', tabindex: '0', role: 'region', 'aria-label': 'Statistics table' }); corrBox = el('div', { class: 'wb-wide', tabindex: '0', role: 'region', 'aria-label': 'Correlation table' });
     lagX = el('select', { 'aria-label': 'Lead/lag series X', onchange: renderLag }); lagY = el('select', { 'aria-label': 'Lead/lag series Y', onchange: renderLag });
     regX = el('select', { 'aria-label': 'Regression series X', onchange: renderReg }); regY = el('select', { 'aria-label': 'Regression series Y', onchange: renderReg });
     lagBox = el('div', {}, el('h3', { text: 'Lead / lag correlation' }), el('div', { class: 'wb-row' }, lagX, 'vs', lagY), el('div', { class: 'wb-out' }));
