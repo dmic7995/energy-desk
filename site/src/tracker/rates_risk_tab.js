@@ -215,13 +215,17 @@
           ctx.fillText(a, it.x, it.y - 6); ctx.fillText("(" + b, it.x, it.y + 7);
         } else ctx.fillText(it.label, it.x, it.y); });
       ctx.restore(); } };
-    const h = c.history;
-    await yieldFrame(); chart("curve2", c2, { type: "line", plugins: [endLabels], data: { labels: h.date, datasets: [
-      (window.EDC ? EDC.focalArea({ label: "10-year", data: h["10Y"], spanGaps: true }, "--accent") : { label: "10-year", data: h["10Y"], borderColor: acc, borderWidth: 1.5, pointRadius: 0, spanGaps: true }),
-      { label: "2-year", data: h["2Y"], borderColor: mut, borderWidth: 1, pointRadius: 0, spanGaps: true },
-      { label: "10y – 2y (percentage points)", data: h.s10_2, borderColor: css("--gilt"), borderWidth: 1.5, borderDash: [3, 3], pointRadius: 0, spanGaps: true }] },
-      options: { layout: { padding: { right: 120 } }, plugins: { legend: { display: false }, tooltip: {} },
-        scales: { x: timeX(h.date), y: { title: { display: true, text: "percent / percentage points" } } } } });
+    const h = c.history, N = h.date.length, stride = Math.max(1, Math.floor(N / 900));
+    const keep = []; // display-only stride keeps focalArea fill under the 50 ms frame budget; curveShape uses full history
+    for (let i = 0; i < N; i += stride) keep.push(i);
+    if (N && keep[keep.length - 1] !== N - 1) keep.push(N - 1);
+    const hd = keep.map((i) => h.date[i]);
+    await yieldFrame(); chart("curve2", c2, { type: "line", plugins: [endLabels], data: { labels: hd, datasets: [
+      (window.EDC ? EDC.focalArea({ label: "10-year", data: keep.map((i) => h["10Y"][i]), spanGaps: true }, "--accent") : { label: "10-year", data: keep.map((i) => h["10Y"][i]), borderColor: acc, borderWidth: 1.5, pointRadius: 0, spanGaps: true }),
+      { label: "2-year", data: keep.map((i) => h["2Y"][i]), borderColor: mut, borderWidth: 1, pointRadius: 0, spanGaps: true },
+      { label: "10y – 2y (percentage points)", data: keep.map((i) => h.s10_2[i]), borderColor: css("--gilt"), borderWidth: 1.5, borderDash: [3, 3], pointRadius: 0, spanGaps: true }] },
+      options: { animation: false, layout: { padding: { right: 120 } }, plugins: { legend: { display: false }, tooltip: {} },
+        scales: { x: timeX(hd), y: { title: { display: true, text: "percent / percentage points" } } } } });
   }
 
   // ----------------------------------------------------------------------------------- swaps
