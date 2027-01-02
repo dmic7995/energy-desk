@@ -43,26 +43,28 @@ FEATURE_TIMEOUT_MS = 20000
 # Each view must actually render these. A view whose script failed to load used to pass
 # with "0 axe problems" because the panel was empty; now it fails here.
 FEATURES = {
-    "overview": ["#pulse .pulse-tile", "#ov-setups-list"],
+    "overview": ["#pulse .pulse-tile", "#ov-setups-list", "#ed-arrange-btn"],
     "markets": ["#tabula-frame"],
     "markets/board": ["#board-table tbody tr"],
+    "markets/board#pair": ["dialog.pv .pv-sc", "dialog.pv .pv-roll", "dialog.pv iframe.pv-3d"],
     "markets/setups": [],
-    "markets/crypto": ["#btc-tape select", "#btc-tape .bt-kpi"],
+    "markets/crypto": ["#btc-tape select", "#btc-tape .bt-kpi", "#ed-live-body canvas"],
     "markets/crypto#zones": ["#flow-zones .fz-kpi", "#flow-zones canvas"],
     "energy": ["#cov-table tbody tr"],
     "energy/scorecard": ["#cov-scorecard table.cov-sc"],
-    "energy/inventories": ["#eia-inventories-panel table", "#eia-surprise svg"],
+    "energy/inventories": ["#eia-inventories-panel table", "#eia-surprise svg", "#ed-crude-tracker-body .tk"],
     "energy/universe": ['table[aria-label="Energy universe metrics"]'],
+    "energy/universe/breadth": ["#ed-breadth-list-body .bl li"],
     "energy/universe/factors": ["#uf-ic table.uf-table", "#uf-absorb svg"],
     "energy/universe/betas": ["#risk-factors select", "#risk-factors table"],
-    "macro": ["#liq-regime .liq-chip.has-pop", "#liq-calendar table", "#liq-calendar svg", "#liq-stress g.has-pop"],
+    "macro": ["#liq-regime .liq-chip.has-pop", "#liq-calendar table", "#liq-calendar svg", "#liq-stress g.has-pop", "#ed-cash-sankey-body svg.sk"],
     "macro/events": ["#liq-events .liq-events-body > *", "#liq-study .liq-study-body > *"],
     "macro/history": ["#liq-flows .liq-flows-body > *", "#liq-regime-history .liq-rh-body > *"],
     "macro/buybacks": ["#liq-buybacks .liq-bb-body > *"],
     "macro/risk": ["#risk-curve canvas", "#risk-curve input"],
     "macro/risk/swaps": ["#risk-swaps .kpi", "#risk-swaps canvas"],
     "macro/risk/fxvar": ["#risk-fxvar .kpi", "#risk-fxvar table"],
-    "macro/risk/volatility": ["#risk-volatility .kpi", "#risk-volatility canvas"],
+    "macro/risk/volatility": ["#risk-volatility .kpi", "#risk-volatility canvas", "#ed-vol-bands-body .cb", "#ed-ovx-year-body svg.yc"],
     "research": ["#chart-workbench canvas"],
     "research/reaction": ["#report-reaction .rr-kpi", "#report-reaction canvas"],
     "research/ppi": ["#ppi-reconciliation canvas, #ppi-reconciliation table"],
@@ -76,6 +78,7 @@ FEATURES = {
 SUB_STEPS = {
     "markets": [
         ("markets/board", "sub", "board"),
+        ("markets/board#pair", "click", 'button.mb-pair[data-a="GOLD"][data-b="SILVER"]'),
         ("markets/setups", "sub", "setups"),
         ("markets/crypto", "sub", "crypto"),
         ("markets/crypto#zones", "scroll", "#flow-zones"),
@@ -84,6 +87,7 @@ SUB_STEPS = {
         ("energy/scorecard", "sub2", "coverage:scorecard"),
         ("energy/inventories", "sub", "inventories"),
         ("energy/universe", "sub", "universe"),
+        ("energy/universe/breadth", "sub2", "universe:breadth"),
         ("energy/universe/factors", "sub2", "universe:factors"),
         ("energy/universe/betas", "sub2", "universe:betas"),
     ],
@@ -410,9 +414,13 @@ def run_audit(dist_dir: Path, axe_js: str) -> dict:
                         act = lambda t=tab_name, g=target: page.click(f'.stab[data-parent="{t}"][data-sub="{g}"]')
                     elif kind == "sub2":
                         act = lambda g=target: page.click('.stab[data-parent="{}"][data-sub="{}"]'.format(*g.split(":")))
+                    elif kind == "click":
+                        act = lambda g=target: page.click(g)
                     else:
                         act = lambda g=target: page.evaluate(f"document.querySelector({json.dumps(g)}).scrollIntoView()")
                     measure(step_name, act)
+                    if kind == "click":
+                        page.keyboard.press("Escape")
 
             # design tokens must reach the built page (tokens.css used to be missing from dist)
             report["tokens"] = page.evaluate("""() => { const cs = getComputedStyle(document.documentElement);

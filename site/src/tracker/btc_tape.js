@@ -72,6 +72,7 @@
       if (S.lastId != null && t.id > S.lastId + 1) { S.gaps += 1; S.missed += t.id - S.lastId - 1; }
       S.lastId = t.id;
       S.ticks.push(t);
+      document.dispatchEvent(new CustomEvent('ed:trade', { detail: { asset: S.asset, price: t.price, ts: t.ts } }));
       S.lat.push(now - t.ts);
     }
     if (S.ticks.length > MAX_TICKS) S.ticks.splice(0, S.ticks.length - MAX_TICKS);

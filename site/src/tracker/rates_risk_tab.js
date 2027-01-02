@@ -39,6 +39,7 @@
     const s = Math.abs(v).toFixed(d) + unit;
     return v > 0 ? "+" + s : v < 0 ? "−" + s : s;
   };
+  const bp = (v) => (v == null || !isFinite(v) ? null : v * 100);
   const tone = (v) => (v == null ? "" : v > 0 ? "var(--data-up)" : v < 0 ? "var(--data-down)" : "var(--data-neutral)");
   const dateText = (s) => (s ? new Date(s.slice(0, 10) + "T00:00:00Z").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "—");
   async function load(path) {
@@ -80,7 +81,7 @@
       interaction: { mode: "index", intersect: false },
       plugins: { legend: { labels: { color: ink, boxWidth: 12 } }, tooltip: {} } }, cfg.options || {});
     for (const ax of Object.values(cfg.options.scales || {})) {
-      ax.grid = Object.assign({ color: alpha(line.startsWith("#") ? line : "#888888", 0.5) }, ax.grid || {});
+      ax.grid = Object.assign({ color: alpha(line.startsWith("#") ? line : "#888888", 0.25) }, ax.grid || {});
       ax.ticks = Object.assign({ color: muted }, ax.ticks || {});
       if (ax.title) ax.title.color = muted;
     }
@@ -160,11 +161,11 @@
     H.replaceChildren();
     if (!c) return H.append(note("The Treasury curve isn't available yet (data/rates/curve.json)."));
     const P = c.par, B = c.brief_inputs || {};
-    H.append(el("h3", { text: `10-year Treasury par yield ${pctv(P["10Y"])} on ${dateText(c.as_of)}; 10y–2y slope ${signed(B.slope_10y_2y_pct, 2, " pts")}` }),
+    H.append(el("h3", { text: `10-year Treasury par yield ${pctv(P["10Y"])} on ${dateText(c.as_of)}; 10y–2y slope ${signed(bp(B.slope_10y_2y_pct), 0, " bp")}` }),
       el("div", { class: "kpi-row" },
         kpi("3-month bill", pctv(P["3M"]), "par yield"), kpi("2-year", pctv(P["2Y"]), "par yield"),
         kpi("10-year", pctv(P["10Y"]), `zero ${pctv(B.rf_10y_zero_cc_pct)} (continuous)`), kpi("30-year", pctv(P["30Y"]), "par yield"),
-        kpi("10y – 3m", signed(B.slope_10y_3m_pct, 2, " pts"), "curve slope", tone(B.slope_10y_3m_pct))));
+        kpi("10y – 3m", signed(bp(B.slope_10y_3m_pct), 0, " bp"), "curve slope", tone(B.slope_10y_3m_pct))));
     H.append(curveShape(c));
     const [w1, c1] = canvas("curve1", 280, "Treasury par and zero curves today, with the par curve a week, a month and a year earlier");
     const [w2, c2] = canvas("curve2", 240, "Treasury 2-year and 10-year par yields and the 10y–2y slope since 1990");
@@ -200,12 +201,31 @@
     }
     await yieldFrame(); chart("curve1", c1, { type: "line", data: { datasets: sets }, options: { interaction: { mode: "nearest", intersect: false },
       scales: { x: tenorX(), y: { title: { display: true, text: "yield (%)" } } } } });
-    const h = c.history;
-    await yieldFrame(); chart("curve2", c2, { type: "line", data: { labels: h.date, datasets: [
-      { label: "10-year", data: h["10Y"], borderColor: acc, borderWidth: 1.5, pointRadius: 0, spanGaps: true },
-      { label: "2-year", data: h["2Y"], borderColor: mut, borderWidth: 1, pointRadius: 0, spanGaps: true },
-      { label: "10y – 2y (pts)", data: h.s10_2, borderColor: line, borderWidth: 1, borderDash: [3, 3], pointRadius: 0, spanGaps: true }] },
-      options: { scales: { x: timeX(h.date), y: { title: { display: true, text: "percent / percentage points" } } } } });
+    const endLabels = { id: "endLabels", afterDatasetsDraw(ch) { const { ctx, chartArea } = ch; ctx.save();
+      ctx.font = `500 11px ${css("--sans") || "system-ui"}`; ctx.textBaseline = "middle";
+      const items = [];
+      ch.data.datasets.forEach((ds, i) => { const m = ch.getDatasetMeta(i); if (m.hidden) return;
+        for (let j = m.data.length - 1; j >= 0; j--) { if (ds.data[j] != null) { items.push({ x: m.data[j].x + 6, y: m.data[j].y, label: ds.label, color: ds.borderColor }); break; } } });
+      items.sort((a, b) => a.y - b.y);
+      for (let i = 1; i < items.length; i++) if (items[i].y - items[i - 1].y < 13) items[i].y = items[i - 1].y + 13;
+      const avail = ch.width - chartArea.right - 8;
+      items.forEach((it) => { ctx.fillStyle = it.color;
+        if (ctx.measureText(it.label).width > avail && it.label.includes(" (")) {
+          const [a, b] = it.label.split(" (");
+          ctx.fillText(a, it.x, it.y - 6); ctx.fillText("(" + b, it.x, it.y + 7);
+        } else ctx.fillText(it.label, it.x, it.y); });
+      ctx.restore(); } };
+    const h = c.history, N = h.date.length, stride = Math.max(1, Math.floor(N / 900));
+    const keep = []; // display-only stride keeps focalArea fill under the 50 ms frame budget; curveShape uses full history
+    for (let i = 0; i < N; i += stride) keep.push(i);
+    if (N && keep[keep.length - 1] !== N - 1) keep.push(N - 1);
+    const hd = keep.map((i) => h.date[i]);
+    await yieldFrame(); chart("curve2", c2, { type: "line", plugins: [endLabels], data: { labels: hd, datasets: [
+      (window.EDC ? EDC.focalArea({ label: "10-year", data: keep.map((i) => h["10Y"][i]), spanGaps: true }, "--accent") : { label: "10-year", data: keep.map((i) => h["10Y"][i]), borderColor: acc, borderWidth: 1.5, pointRadius: 0, spanGaps: true }),
+      { label: "2-year", data: keep.map((i) => h["2Y"][i]), borderColor: mut, borderWidth: 1, pointRadius: 0, spanGaps: true },
+      { label: "10y – 2y (percentage points)", data: keep.map((i) => h.s10_2[i]), borderColor: css("--gilt"), borderWidth: 1.5, borderDash: [3, 3], pointRadius: 0, spanGaps: true }] },
+      options: { animation: false, layout: { padding: { right: 120 } }, plugins: { legend: { display: false }, tooltip: {} },
+        scales: { x: timeX(hd), y: { title: { display: true, text: "percent / percentage points" } } } } });
   }
 
   // ----------------------------------------------------------------------------------- swaps
