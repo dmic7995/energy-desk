@@ -300,15 +300,14 @@ html { scroll-padding-top: calc(var(--bar-slim, 0px) + 8px); }
 .kpi {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-top: 3px solid var(--rule);
   border-radius: 4px;
   padding: 12px 14px;
   display: grid;
   gap: 4px;
 }
-.kpi .k-label { font: 400 0.8rem/1.2 var(--sc); color: var(--muted); letter-spacing: 0.04em; }
-.kpi .k-val { font: 500 1.5rem/1.15 var(--serif); font-variant-numeric: tabular-nums; color: var(--ink); }
-.kpi .k-sub { font-size: 0.78rem; color: var(--muted); }
+.kpi .k-label, .kpi .kpi-label { font: 400 0.8rem/1.2 var(--sc); color: var(--muted); letter-spacing: 0.04em; }
+.kpi .kpi-value, .kpi .k-val { font: 500 1.4rem/1.15 var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); }
+.kpi .k-sub, .kpi .kpi-sub { font-size: 0.78rem; color: var(--muted); }
 
 .two-col {
   display: grid;
