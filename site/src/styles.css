@@ -285,10 +285,11 @@ html { scroll-padding-top: calc(var(--bar-slim, 0px) + 8px); }
   cursor: pointer;
 }
 .stab:hover { color: var(--ink); border-color: var(--gilt); }
+.stab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .stab[aria-selected="true"] {
-  background: var(--sub-active-bg);
-  color: var(--sub-active-fg);
-  border-color: var(--sub-active-border);
+  background: var(--accent-soft);
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 /* KPI & Grids */
@@ -1048,7 +1049,23 @@ tr.liq-past .badge { color: var(--muted); }
 
 /* III. Energy: Coverage · Inventories · Universe as the second level (E5: three choices, defaults to Coverage) */
 .energy-bar { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
-.stab-lead { font: 500 0.95rem/1.2 var(--sc); padding: 7px 16px; min-height: 36px; }
+.stab-lead {
+  font: 500 0.95rem/1.2 var(--sc);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 8px 2px;
+  margin-right: 18px;
+  color: var(--muted);
+  min-height: 36px;
+}
+.stab-lead:hover { color: var(--ink); border-bottom-color: var(--gilt); }
+.stab-lead[aria-selected="true"] {
+  background: transparent;
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
 .group-sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .group-sec[hidden] { display: none !important; }
 @media (max-width: 640px) { .stab-lead { min-height: 44px; } }
