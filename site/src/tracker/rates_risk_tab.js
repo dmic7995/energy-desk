@@ -217,7 +217,7 @@
       ctx.restore(); } };
     const h = c.history;
     await yieldFrame(); chart("curve2", c2, { type: "line", plugins: [endLabels], data: { labels: h.date, datasets: [
-      { label: "10-year", data: h["10Y"], borderColor: acc, borderWidth: 1.5, pointRadius: 0, spanGaps: true },
+      (window.EDC ? EDC.focalArea({ label: "10-year", data: h["10Y"], spanGaps: true }, "--accent") : { label: "10-year", data: h["10Y"], borderColor: acc, borderWidth: 1.5, pointRadius: 0, spanGaps: true }),
       { label: "2-year", data: h["2Y"], borderColor: mut, borderWidth: 1, pointRadius: 0, spanGaps: true },
       { label: "10y – 2y (percentage points)", data: h.s10_2, borderColor: css("--gilt"), borderWidth: 1.5, borderDash: [3, 3], pointRadius: 0, spanGaps: true }] },
       options: { layout: { padding: { right: 120 } }, plugins: { legend: { display: false }, tooltip: {} },
