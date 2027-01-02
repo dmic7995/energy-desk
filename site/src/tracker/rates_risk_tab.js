@@ -201,17 +201,26 @@
     }
     await yieldFrame(); chart("curve1", c1, { type: "line", data: { datasets: sets }, options: { interaction: { mode: "nearest", intersect: false },
       scales: { x: tenorX(), y: { title: { display: true, text: "yield (%)" } } } } });
-    const endLabels = { id: "endLabels", afterDatasetsDraw(ch) { const { ctx } = ch; ctx.save();
+    const endLabels = { id: "endLabels", afterDatasetsDraw(ch) { const { ctx, chartArea } = ch; ctx.save();
       ctx.font = `500 11px ${css("--sans") || "system-ui"}`; ctx.textBaseline = "middle";
+      const items = [];
       ch.data.datasets.forEach((ds, i) => { const m = ch.getDatasetMeta(i); if (m.hidden) return;
-        for (let j = m.data.length - 1; j >= 0; j--) { if (ds.data[j] != null) { ctx.fillStyle = ds.borderColor; ctx.fillText(ds.label, m.data[j].x + 6, m.data[j].y); break; } } });
+        for (let j = m.data.length - 1; j >= 0; j--) { if (ds.data[j] != null) { items.push({ x: m.data[j].x + 6, y: m.data[j].y, label: ds.label, color: ds.borderColor }); break; } } });
+      items.sort((a, b) => a.y - b.y);
+      for (let i = 1; i < items.length; i++) if (items[i].y - items[i - 1].y < 13) items[i].y = items[i - 1].y + 13;
+      const avail = ch.width - chartArea.right - 8;
+      items.forEach((it) => { ctx.fillStyle = it.color;
+        if (ctx.measureText(it.label).width > avail && it.label.includes(" (")) {
+          const [a, b] = it.label.split(" (");
+          ctx.fillText(a, it.x, it.y - 6); ctx.fillText("(" + b, it.x, it.y + 7);
+        } else ctx.fillText(it.label, it.x, it.y); });
       ctx.restore(); } };
     const h = c.history;
     await yieldFrame(); chart("curve2", c2, { type: "line", plugins: [endLabels], data: { labels: h.date, datasets: [
       { label: "10-year", data: h["10Y"], borderColor: acc, borderWidth: 1.5, pointRadius: 0, spanGaps: true },
       { label: "2-year", data: h["2Y"], borderColor: mut, borderWidth: 1, pointRadius: 0, spanGaps: true },
       { label: "10y – 2y (percentage points)", data: h.s10_2, borderColor: css("--gilt"), borderWidth: 1.5, borderDash: [3, 3], pointRadius: 0, spanGaps: true }] },
-      options: { layout: { padding: { right: 110 } }, plugins: { legend: { display: false }, tooltip: {} },
+      options: { layout: { padding: { right: 120 } }, plugins: { legend: { display: false }, tooltip: {} },
         scales: { x: timeX(h.date), y: { title: { display: true, text: "percent / percentage points" } } } } });
   }
 
