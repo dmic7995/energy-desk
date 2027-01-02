@@ -434,16 +434,24 @@ def run_audit(dist_dir: Path, axe_js: str) -> dict:
                 got = page.evaluate("[...document.querySelectorAll('section.panel')].filter(s => !s.hidden).map(s => s.id)")
                 report["hash_routes"]["change " + h] = {"want": want, "got": got}
 
-            # Check Nocturne dark theme on first tab
+            # Check dark theme (Sapphire) via the 10-scheme selector on first tab
             tabs.nth(0).click()
             page.wait_for_timeout(200)
             toggle = page.locator("#theme-toggle")
             if toggle.count() > 0:
                 toggle.click()
+                page.wait_for_timeout(150)
+                sapphire = page.locator('#theme-menu button[data-scheme="sapphire"]')
+                if sapphire.count() > 0:
+                    sapphire.click()
                 page.wait_for_timeout(250)
                 axe_dark = page.evaluate("async () => await axe.run(document)")
                 report["dark_theme"] = summarize_axe(axe_dark)
-                toggle.click()  # restore light theme
+                toggle.click()
+                page.wait_for_timeout(150)
+                petrol = page.locator('#theme-menu button[data-scheme="petrol"]')
+                if petrol.count() > 0:
+                    petrol.click()  # restore default light scheme
 
             ctx.close()
 

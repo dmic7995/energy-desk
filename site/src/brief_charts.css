@@ -15,7 +15,7 @@
   --bm-toolbar-bg: #F1E3CF;
 }
 
-:root[data-theme="nocturne"] {
+:root[data-theme="dark"] {
   --bm-bull: #4ADE80;
   --bm-bull-bg: rgba(74, 222, 128, 0.13);
   --bm-bear: #F87171;
@@ -24,11 +24,11 @@
   --bm-coil-bg: rgba(251, 191, 36, 0.14);
   --bm-range: #A78BFA;
   --bm-range-bg: rgba(167, 139, 250, 0.14);
-  --bm-canvas-bg: #0E1B33;
+  --bm-canvas-bg: var(--surface, #0F1A33);
   --bm-canvas-grid: rgba(127, 155, 191, 0.18);
-  --bm-canvas-axis: #A8C0DC;
+  --bm-canvas-axis: var(--muted, #9AAAD0);
   --bm-canvas-cross: rgba(238, 244, 252, 0.45);
-  --bm-toolbar-bg: #15284A;
+  --bm-toolbar-bg: var(--surface-alt, #142347);
 }
 
 /* Interactive chart container replaces static SVG on screen, falls back to SVG in print */
@@ -102,9 +102,9 @@
   background: var(--red);
   color: #FDFAF2;
 }
-:root[data-theme="nocturne"] .bm-ic-btn.on {
-  background: var(--gold);
-  color: #0B1528;
+:root[data-theme="dark"] .bm-ic-btn.on {
+  background: var(--sub-active-bg, #1F4FD8);
+  color: var(--sub-active-fg, #FFFFFF);
 }
 .bm-ic-btn.bm-ic-link {
   text-decoration: none;

@@ -20,43 +20,135 @@
     selectedNewsTicker: null,
   };
 
-  // ---------------- Theme (Mensura & Marian-Blue Nocturne) ----------------
-  const THEME_KEY = 'energy_desk_theme';
+  // ---------------- Theme (10 named colour schemes from docs/color-schemes.md) ----------------
+  const THEME_KEY = 'energy_desk_scheme';
+  const LEGACY_THEME_KEY = 'energy_desk_theme';
   const EPIGRAPHS = {
-    mensura: {
+    light: {
       quote: 'Sed omnia in mensura, et numero, et pondere disposuisti.',
       ref: 'Sap. xi. 21',
     },
-    nocturne: {
+    dark: {
       quote: 'Signum magnum apparuit in caelo: mulier amicta sole, et luna sub pedibus eius.',
       ref: 'Apoc. xii. 1',
     },
   };
+  const SCHEMES = [
+    { id: 'petrol',   mode: 'light', short: 'Petrol',   label: 'Petrol / Persimmon / Porcelain', sw: ['#F4F5F2', '#0F4C5C', '#D9532C'] },
+    { id: 'green',    mode: 'light', short: 'Green',    label: 'Green / Bordeaux / Beige',       sw: ['#EFE6D3', '#1F4D3A', '#6B1F2E'] },
+    { id: 'navy',     mode: 'light', short: 'Navy',     label: 'Navy / Olive / Ivory',           sw: ['#FAF6E9', '#1B2A49', '#6B6B2A'] },
+    { id: 'black',    mode: 'light', short: 'Black',    label: 'Black / Orange / Ivory',         sw: ['#FAF6E9', '#141414', '#E8711A'] },
+    { id: 'sapphire', mode: 'dark',  short: 'Sapphire', label: 'Sapphire (Midnight Ink / Cobalt)', sw: ['#0A0F1F', '#0F1A33', '#2F6BFF'] },
+    { id: 'cognac',   mode: 'dark',  short: 'Cognac',   label: 'Cognac (Noir / Copper / Amber)',   sw: ['#1A120D', '#2D1F16', '#F2AE3D'] },
+    { id: 'emerald',  mode: 'dark',  short: 'Emerald',  label: 'Emerald (Velvet Jade / Mint)',     sw: ['#06120D', '#0C1E16', '#3EE6B0'] },
+    { id: 'ruby',     mode: 'dark',  short: 'Ruby',     label: 'Ruby (Matte Black / Neon Red)',    sw: ['#0E0B0B', '#161111', '#FF4D5A'] },
+    { id: 'amethyst', mode: 'dark',  short: 'Amethyst', label: 'Amethyst (Royal / Electric Purple)', sw: ['#0D0818', '#160D28', '#BD6BFF'] },
+    { id: 'ocean',    mode: 'dark',  short: 'Ocean',    label: 'Ocean (Deep Black / Neon Blue)',   sw: ['#05080A', '#0A1215', '#2DE2FF'] },
+  ];
+  const SCHEME_BY_ID = Object.fromEntries(SCHEMES.map((s) => [s.id, s]));
+  const DEFAULT_SCHEME = 'petrol';
 
-  // Three choices, cycled by the button. Sapphire is a dark variant of Nocturne (data-variant), so code
-  // that checks data-theme === 'nocturne' for dark mode keeps working.
-  const THEMES = ['mensura', 'nocturne', 'sapphire'];
-  const THEME_LABEL = { mensura: 'Mensura', nocturne: 'Nocturne', sapphire: 'Sapphire' };
-  function applyTheme(theme) {
-    const choice = THEMES.includes(theme) ? theme : 'mensura';
-    const mode = choice === 'mensura' ? 'mensura' : 'nocturne';
-    document.documentElement.dataset.theme = mode;
-    if (choice === 'sapphire') document.documentElement.dataset.variant = 'sapphire';
-    else delete document.documentElement.dataset.variant;
+  function resolveScheme(raw) {
+    if (raw && SCHEME_BY_ID[raw]) return raw;
+    if (raw === 'nocturne') return 'sapphire';
+    return DEFAULT_SCHEME;
+  }
+
+  function applyTheme(id) {
+    const scheme = SCHEME_BY_ID[resolveScheme(id)];
+    const root = document.documentElement;
+    if (root.dataset.theme !== scheme.mode) root.dataset.theme = scheme.mode;
+    if (root.dataset.scheme !== scheme.id) root.dataset.scheme = scheme.id;
+    if ('variant' in root.dataset) delete root.dataset.variant;
     const tt = $('#theme-toggle .tt-text') || $('#theme-toggle');
-    if (tt) tt.textContent = 'Theme: ' + THEME_LABEL[choice];
-    const ep = EPIGRAPHS[mode];
+    if (tt) tt.textContent = 'Theme: ' + scheme.short;
+    const ct = $('#colophon-theme');
+    if (ct) ct.textContent = scheme.label;
+    const ep = EPIGRAPHS[scheme.mode];
     const eq = $('#epigraph-text'), er = $('#epigraph-ref');
     if (eq) eq.textContent = ep.quote;
     if (er) er.textContent = ep.ref;
-    try { localStorage.setItem(THEME_KEY, choice); } catch (_) {}
+    $$('#theme-menu .tm-item').forEach((b) => {
+      const on = b.dataset.scheme === scheme.id;
+      b.setAttribute('aria-checked', String(on));
+      const m = b.querySelector('.tm-mark');
+      if (m) m.textContent = on ? '✓' : '';
+    });
+    try { localStorage.setItem(THEME_KEY, scheme.id); } catch (_) {}
   }
 
-  applyTheme((() => { try { return localStorage.getItem(THEME_KEY) || 'mensura'; } catch (_) { return 'mensura'; } })());
-  $('#theme-toggle').addEventListener('click', () => {
-    const now = document.documentElement.dataset.variant === 'sapphire' ? 'sapphire' : document.documentElement.dataset.theme;
-    applyTheme(THEMES[(THEMES.indexOf(now) + 1) % THEMES.length]);
-  });
+  function initThemeMenu() {
+    const menu = $('#theme-menu'), btn = $('#theme-toggle');
+    if (!menu || !btn) return;
+    let built = false;
+    const syncActive = () => {
+      const curId = document.documentElement.dataset.scheme || DEFAULT_SCHEME;
+      $$('#theme-menu .tm-item').forEach((b) => {
+        const on = b.dataset.scheme === curId;
+        b.setAttribute('aria-checked', String(on));
+        const m = b.querySelector('.tm-mark');
+        if (m) m.textContent = on ? '✓' : '';
+      });
+    };
+    const ensureMenu = () => {
+      if (built) return;
+      built = true;
+      const group = (title, mode) => `<div class="tm-group" role="presentation">${title}</div><div class="tm-list" role="group" aria-label="${title}">${
+        SCHEMES.filter((s) => s.mode === mode).map((s) => `<button type="button" class="tm-item" role="menuitemradio" aria-checked="false" data-scheme="${s.id}">
+          <span class="tm-swatches" aria-hidden="true">${s.sw.map((c) => `<i class="tm-sw" style="background:${c}"></i>`).join('')}</span>
+          <span>${s.label}</span><span class="tm-mark" aria-hidden="true"></span></button>`).join('')
+      }</div>`;
+      menu.innerHTML = group('Light schemes', 'light') + group('Dark schemes', 'dark');
+    };
+
+    const close = (refocus) => {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      if (refocus) btn.focus();
+    };
+    const place = () => {
+      const r = btn.getBoundingClientRect();
+      const w = Math.min(320, window.innerWidth - 24);
+      const left = Math.max(12, Math.min(window.innerWidth - w - 12, r.right - w));
+      menu.style.top = Math.min(window.innerHeight - 120, Math.round(r.bottom + 6)) + 'px';
+      menu.style.left = Math.round(left) + 'px';
+    };
+    const open = () => {
+      ensureMenu();
+      syncActive();
+      menu.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      place();
+      const cur = menu.querySelector('.tm-item[aria-checked="true"]') || menu.querySelector('.tm-item');
+      if (cur) cur.focus();
+    };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); if (menu.hidden) open(); else close(false); });
+    menu.addEventListener('click', (e) => {
+      const b = e.target.closest('.tm-item');
+      if (!b) return;
+      applyTheme(b.dataset.scheme);
+      close(true);
+    });
+    menu.addEventListener('keydown', (e) => {
+      const items = $$('#theme-menu .tm-item');
+      const idx = items.indexOf(document.activeElement);
+      if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); items[(idx + 1) % items.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); items[(idx - 1 + items.length) % items.length].focus(); }
+      else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+      else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
+    });
+    document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) close(false); });
+    window.addEventListener('resize', () => { if (!menu.hidden) place(); });
+    window.addEventListener('scroll', () => { if (!menu.hidden) close(false); }, { passive: true });
+  }
+
+  initThemeMenu();
+  applyTheme((() => {
+    try { return localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY) || DEFAULT_SCHEME; }
+    catch (_) { return DEFAULT_SCHEME; }
+  })());
 
   // ---------------- Navigation ----------------
   function ensureIframe(id) {
