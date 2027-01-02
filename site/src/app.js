@@ -1447,15 +1447,29 @@
   }
 
   // ---------------- Renderers ----------------
+  function latestDataDate(S) {
+    let last = '';
+    for (const s of Object.values(S || {})) {
+      const d = s && typeof s.date === 'string' ? s.date.slice(0, 10) : '';
+      if (d && d > last) last = d;
+    }
+    return last;
+  }
+  const fmtDataDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  const shortDataDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+
   function renderTickerStrip() {
     const S = seriesMap();
+    const last = latestDataDate(S);
     const picks = ['WTI', 'BRENT', 'GOLD', 'SILVER', 'SPX', 'US10Y', 'US2Y', 'DXY'];
     const strip = $('#ticker-strip');
     strip.innerHTML = picks.filter((k) => S[k]).map((k) => {
       const s = S[k];
       const chg = s.rate ? fmtBp(s.chg_bp) : fmtPct(s.chg_pct);
       const val = s.rate ? fmtNum(s.close, 3) + '%' : fmtNum(s.close, 2);
-      return `<button type="button" class="tchip" data-open-tabula="${esc(k)}"><b>${esc(k)}</b><span>${val}</span>${chg}</button>`;
+      const sd = s.date ? String(s.date).slice(0, 10) : '';
+      const older = last && sd && sd < last ? `<small class="tchip-date">${esc(shortDataDate(sd))}</small>` : '';
+      return `<button type="button" class="tchip" data-open-tabula="${esc(k)}"><b>${esc(k)}</b><span>${val}</span>${chg}${older}</button>`;
     }).join('');
     strip.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
   }
@@ -1469,9 +1483,11 @@
     const setupItems = (STATE.setups && STATE.setups.items) || [];
     const briefFiles = (STATE.briefs && STATE.briefs.files) || [];
 
-    $('#asof-badge').textContent = STATE.summary && STATE.summary.updated_at
-      ? 'As of ' + String(STATE.summary.updated_at).slice(0, 10)
-      : 'Ready';
+    const badge = $('#asof-badge');
+    const last = latestDataDate(S);
+    const updatedAt = STATE.summary && STATE.summary.updated_at ? String(STATE.summary.updated_at) : '';
+    badge.textContent = last ? `Data through ${fmtDataDate(last)}` : (updatedAt ? 'As of ' + updatedAt.slice(0, 10) : 'Ready');
+    if (updatedAt) badge.title = `Prices fetched ${updatedAt.replace(/Z$/i, '')} UTC`;
 
     // what the desk holds, said once as a line (the pulse above is the answer to "what is unusual")
     $('#overview-kpis').textContent = `Desk holds ${Object.keys(S).length} market series · ${covCount} covered names (${qCount} more queued) · ${setupItems.length} swing setups${STATE.setups && STATE.setups.asof ? ' screened ' + STATE.setups.asof : ''} · ${briefFiles.length} briefs and workbooks.`;

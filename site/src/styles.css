@@ -196,7 +196,7 @@ html { scroll-padding-top: calc(var(--bar-slim, 0px) + 8px); }
 }
 /* the badge reads "Loading…" then "As of YYYY-MM-DD": reserve the longer width so the header
    does not re-wrap (and push the whole page) when the date arrives */
-#asof-badge { display: inline-block; min-width: 16ch; text-align: center; font-variant-numeric: tabular-nums; }
+#asof-badge { display: inline-block; min-width: 24ch; text-align: center; font-variant-numeric: tabular-nums; }
 
 /* Epigraph Bar */
 .epigraph-bar {
@@ -248,6 +248,7 @@ html { scroll-padding-top: calc(var(--bar-slim, 0px) + 8px); }
 }
 .tchip:hover { background: var(--accent-soft); }
 .tchip b { color: var(--accent); font-weight: 600; }
+.tchip-date { margin-left: 4px; font: 0.68rem var(--mono); color: var(--muted); }
 
 /* Workspace */
 .workspace {
