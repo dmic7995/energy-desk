@@ -58,6 +58,6 @@ Pre-registered test (research/liquidity/prereg.yml v1); discovery 2018-2023, hol
 - Fri 2027-01-15: Treasury settlement; Tax due date, net +$61.0 bn (est.).
 
 ## Contract-specific context
-- Buybacks: 39 of 50 of the top 50 are in an estimated blackout (77% of their cap); companies with open windows bought back $93.9 bn over their last four quarters.
+- Buybacks: 39 of 50 of the top 50 are in an estimated blackout (78% of their cap); companies with open windows bought back $93.9 bn over their last four quarters.
 
 Sources: data/liquidity/ (calendar, regime, buybacks, swing_study, bars); method research/liquidity/METHOD.md.
