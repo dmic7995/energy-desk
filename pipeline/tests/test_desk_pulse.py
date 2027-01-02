@@ -44,10 +44,37 @@ def test_vol_percentile_bands_and_unusual(tmp_path, monkeypatch):
     assert t["vix"]["tone"] == "calm"
     assert t["unusual"]["value"] == "1" and t["unusual"]["items"][0]["key"] == "S_PSX"
     meta, body = dp.render_html(dp.build(date(2027, 1, 1)))
-    assert "PSX" in body and "▼3.1σ" in body and "outside band" in meta
+    assert "PSX" in body and "▼3.1σ" in body and "Built" in meta
 
 
 def test_ordinals_and_percentile():
     assert [dp._ord(x) for x in (0.01, 0.02, 0.03, 0.11, 0.22, 0.63)] == ["1st", "2nd", "3rd", "11th", "22nd", "63rd"]
     assert dp._pctl(list(range(100)), 49) == 0.5
     assert dp._pctl([1, 2, 3], 2) is None                 # too short to rank
+
+
+def _tiles(alert=0, watch=0, calm=0, missing=0):
+    return {"tiles": [{"label": f"{k}{i}", "tone": k} for k, n in (("alert", alert), ("watch", watch), ("calm", calm)) for i in range(n)]
+            + [{"label": "gone", "tone": "none", "missing": True}] * missing}
+
+
+def test_headline_says_only_what_the_tones_say():
+    assert dp.headline(_tiles(2, 2, 7)) == ("Two readings are outside their band, and two are near one.", "Outside: alert0 · alert1\nNear: watch0 · watch1")
+    assert dp.headline(_tiles(1, 1, 7))[0] == "One reading is outside its band, and one is near one."
+    assert dp.headline(_tiles(1, 0, 7))[0] == "One reading is outside its band."
+    assert dp.headline(_tiles(0, 3, 7))[0] == "Three readings are near the edge of their band; none is outside."
+    assert dp.headline(_tiles(0, 0, 7)) == ("Every reading that has a band is inside it.", "")
+    assert dp.headline(_tiles(0, 0, 7, 2))[0].endswith("Two are missing.")
+    assert dp.headline(_tiles(missing=3))[0] == "No readings are available."
+
+
+def test_coverage_table_has_a_heading_for_every_column():
+    """The Energy coverage table had 9 headings over 11 cells, so MTD sat under "÷ Gold"."""
+    import re
+    from pathlib import Path
+    src = Path(__file__).resolve().parents[2] / "site" / "src"
+    page, app = (src / "index.html").read_text(encoding="utf-8"), (src / "app.js").read_text(encoding="utf-8")
+    for table, fn in (("cov-table", "function renderCoverage()"), ("ov-stocks-table", "async function renderOverview()")):
+        heads = re.findall(r"<th[ >]", re.search(rf'id="{table}">\s*<thead>(.*?)</thead>', page, re.S)[1])
+        row = re.search(r"return `<tr>(.*?)</tr>`", app[app.index(fn):], re.S)[1]
+        assert len(heads) == len(re.findall(r"<td[ >]", row)), table

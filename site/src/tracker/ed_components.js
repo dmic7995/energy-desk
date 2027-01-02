@@ -177,7 +177,7 @@
     const save = () => { try { localStorage.setItem(key, JSON.stringify(all().map((e) => e.dataset.arrangeId))); } catch (_) {} };
     try {   // put back a saved order before anything moves
       const order = JSON.parse(localStorage.getItem(key) || '[]');
-      order.forEach((id) => { const el = all().find((e) => e.dataset.arrangeId === id); if (el) box.append(el); });
+      order.forEach((id) => { const el = all().find((e) => e.dataset.arrangeId === id); if (el) box.insertBefore(el, box.querySelector(':scope > .ed-arrange-bar')); });
     } catch (_) {}
     function flip(change) {   // First, Last, Invert, Play: moved cards glide from where they were
       const before = new Map(all().map((e) => [e, e.getBoundingClientRect().top]));

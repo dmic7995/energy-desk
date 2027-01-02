@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02 — A gentler Today page; Coverage headings fixed
+- Today opens with one sentence counted from the readings ("Two readings are outside their band, and two are near one."), then names them.
+- The 12 outlined tiles are three soft lists side by side. Every value, date, bar position and link is unchanged (one note now says "listed below" instead of "listed below the tiles"); the method note is under "How to read this".
+- On screens from 1180px the title, tabs and buttons share one row: two strips above the page instead of four. The motto moved to the footer, and "Arrange cards" to the end of Today.
+- Energy → Coverage had 9 headings over 11 columns, so month-to-date sat under "÷ Gold". Both missing headings (Move in σ, 5-yr pctl) are there and both columns are filled from `data/markets/stats.json`. The same two columns on Today could stay blank because they were filled before the rows existed; fixed.
+
 ## 2026-12-29 — Slim header, bottom bar on phones, Undo for deletes
 - The header no longer stays at full height while scrolling: 46px instead of 187px on a laptop. The tabs are one row that scrolls sideways where it doesn't fit.
 - On phones the title bar is 58px instead of 345px and the tabs are a bottom bar: Overview, Markets, Coverage, Briefs, and More for the other five. All `#tab` links work as before.
