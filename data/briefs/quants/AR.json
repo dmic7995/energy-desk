@@ -79,14 +79,22 @@
       "paper": "Gatev, Goetzmann & Rouwenhorst (2006), Pairs Trading",
       "symbol": "AR",
       "subsector": "energy",
-      "pair_symbol": "EQT",
-      "normalized_distance": 0.0738,
+      "pair_symbol": "MPLX",
+      "normalized_distance": 0.0742,
       "overlap_obs": 252,
-      "adf_t_stat": -2.429,
+      "adf_t_stat": -2.504,
+      "p_value": 0.2773,
+      "prior_year": {
+        "overlap_obs": 252,
+        "adf_t_stat": -2.388,
+        "cointegrated": false
+      },
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "AR / EQT (energy): failed Engle-Granger cointegration (t=-2.43); half-life omitted."
+      "brief_summary": "AR / MPLX (energy): failed Engle-Granger cointegration (t=-2.50); half-life omitted.",
+      "p_holm": 1.0,
+      "pairs_tested": 52
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",

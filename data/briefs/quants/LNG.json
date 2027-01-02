@@ -80,13 +80,21 @@
       "symbol": "LNG",
       "subsector": "energy",
       "pair_symbol": "EOG",
-      "normalized_distance": 0.0997,
+      "normalized_distance": 0.0928,
       "overlap_obs": 252,
-      "adf_t_stat": -2.276,
+      "adf_t_stat": -2.363,
+      "p_value": 0.3425,
+      "prior_year": {
+        "overlap_obs": 252,
+        "adf_t_stat": -2.247,
+        "cointegrated": false
+      },
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "LNG / EOG (energy): failed Engle-Granger cointegration (t=-2.28); half-life omitted."
+      "brief_summary": "LNG / EOG (energy): failed Engle-Granger cointegration (t=-2.36); half-life omitted.",
+      "p_holm": 1.0,
+      "pairs_tested": 52
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",

@@ -80,15 +80,23 @@
       "symbol": "WMB",
       "subsector": "energy",
       "pair_symbol": "WHK",
-      "as_of": "2026-12-30",
-      "normalized_distance": 0.0324,
-      "overlap_obs": 142,
-      "adf_t_stat": -3.908,
-      "cointegrated": true,
-      "half_life_days": 3.04,
-      "spread_z_score": 1.42,
-      "status": "ok",
-      "brief_summary": "WMB / WHK (energy): cointegrated (t=-3.91), half-life 3.04d, z=+1.42."
+      "as_of": "2026-12-31",
+      "normalized_distance": 0.0323,
+      "overlap_obs": 143,
+      "adf_t_stat": -4.028,
+      "p_value": 0.0066,
+      "prior_year": {
+        "overlap_obs": 0,
+        "adf_t_stat": null,
+        "cointegrated": null
+      },
+      "cointegrated": false,
+      "half_life_days": null,
+      "status": "not_confirmed",
+      "reason": "passed this year (t=-4.03) with only 0 earlier days to check it against",
+      "brief_summary": "WMB / WHK (energy): passed this year (t=-4.03) with only 0 earlier days to check it against; half-life omitted.",
+      "p_holm": 0.6336,
+      "pairs_tested": 52
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",

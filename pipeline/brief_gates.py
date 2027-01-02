@@ -143,7 +143,7 @@ def cite_rules(mods: Dict[str, Any], ic: Dict[str, Any]) -> Dict[str, Dict[str, 
             put(key, False, f"too few to judge ({n} observations)")
         elif key.startswith("03"):
             if m.get("cointegrated"):
-                put(key, True, f"half-life from {m.get('overlap_obs')} overlapping days")
+                put(key, True, f"half-life from {m.get('overlap_obs')} overlapping days; passed both years and a correction for {m.get('pairs_tested', 1)} pairs")
             else:
                 put(key, True, "only as 'not cointegrated'; no half-life")
         elif key.startswith("07"):

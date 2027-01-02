@@ -79,14 +79,24 @@
       "paper": "Gatev, Goetzmann & Rouwenhorst (2006), Pairs Trading",
       "symbol": "KLXE",
       "subsector": "energy",
-      "pair_symbol": "NUCL",
-      "normalized_distance": 0.2444,
-      "overlap_obs": 214,
-      "adf_t_stat": -2.231,
+      "pair_symbol": "LBRT",
+      "as_of": "2026-12-31",
+      "normalized_distance": 0.1989,
+      "overlap_obs": 252,
+      "adf_t_stat": -3.936,
+      "p_value": 0.0088,
+      "prior_year": {
+        "overlap_obs": 252,
+        "adf_t_stat": -0.807,
+        "cointegrated": false
+      },
       "cointegrated": false,
       "half_life_days": null,
-      "status": "not_cointegrated",
-      "brief_summary": "KLXE / NUCL (energy): failed Engle-Granger cointegration (t=-2.23); half-life omitted."
+      "status": "not_confirmed",
+      "reason": "passed this year (t=-3.94) but not the year before",
+      "brief_summary": "KLXE / LBRT (energy): passed this year (t=-3.94) but not the year before; half-life omitted.",
+      "p_holm": 0.4488,
+      "pairs_tested": 52
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",

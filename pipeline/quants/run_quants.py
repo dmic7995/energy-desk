@@ -142,7 +142,7 @@ def run_quants_for_desk(
 
     mod_01 = importlib.import_module("pipeline.quants.01_volatility_clustering").run_volatility_clustering
     mod_02 = importlib.import_module("pipeline.quants.02_intraday_seasonality").run_intraday_seasonality
-    mod_03 = importlib.import_module("pipeline.quants.03_mean_reversion_halflife").run_mean_reversion_halflife
+    pairs = importlib.import_module("pipeline.quants.03_mean_reversion_halflife")
     mod_04 = importlib.import_module("pipeline.quants.04_factor_neutrality").run_factor_neutrality
     mod_05 = importlib.import_module("pipeline.quants.05_regime_momentum").run_regime_momentum
     mod_06 = importlib.import_module("pipeline.quants.06_overnight_effect").run_overnight_effect
@@ -174,6 +174,18 @@ def run_quants_for_desk(
     breve_dir = repo_root / "exports" / "breve"
     breve_dir.mkdir(parents=True, exist_ok=True)
 
+    # every pair first: the correction for luck needs to know how many were tested
+    q03_all = pairs.confirm_pairs({
+        tk: pairs.run_mean_reversion_halflife(
+            tk,
+            universe_bars,
+            subsectors=universe_subsectors,
+            fallback_benchmark_bars=bench_bars,
+            benchmark_symbol=benchmark_symbol,
+        )
+        for tk in dict.fromkeys(str(s).strip().upper() for s in symbols) if tk
+    })
+
     per_symbol: Dict[str, Any] = {}
     brief_rows: List[Dict[str, Any]] = []
 
@@ -185,13 +197,7 @@ def run_quants_for_desk(
         sym_ctx = ctx_map.get(tk, {"subsector": "energy"})
         q01 = mod_01(b, tk, brief_context=sym_ctx)
         q02 = mod_02(b, tk)
-        q03 = mod_03(
-            tk,
-            universe_bars,
-            subsectors=universe_subsectors,
-            fallback_benchmark_bars=bench_bars,
-            benchmark_symbol=benchmark_symbol,
-        )
+        q03 = q03_all[tk]
         q04 = mod_04(
             b,
             tk,

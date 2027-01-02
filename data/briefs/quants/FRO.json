@@ -80,15 +80,23 @@
       "symbol": "FRO",
       "subsector": "energy",
       "pair_symbol": "VLO",
-      "as_of": "2026-12-30",
-      "normalized_distance": 0.1824,
+      "as_of": "2026-12-31",
+      "normalized_distance": 0.1781,
       "overlap_obs": 252,
-      "adf_t_stat": -3.579,
-      "cointegrated": true,
-      "half_life_days": 7.22,
-      "spread_z_score": 1.34,
-      "status": "ok",
-      "brief_summary": "FRO / VLO (energy): cointegrated (t=-3.58), half-life 7.22d, z=+1.34."
+      "adf_t_stat": -3.525,
+      "p_value": 0.0302,
+      "prior_year": {
+        "overlap_obs": 252,
+        "adf_t_stat": -4.126,
+        "cointegrated": true
+      },
+      "cointegrated": false,
+      "half_life_days": null,
+      "status": "not_confirmed",
+      "brief_summary": "FRO / VLO (energy): passed both years, but not after correcting for 52 pairs tested (p=1.00); half-life omitted.",
+      "p_holm": 1.0,
+      "pairs_tested": 52,
+      "reason": "passed both years, but not after correcting for 52 pairs tested (p=1.00)"
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",

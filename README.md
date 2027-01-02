@@ -87,7 +87,7 @@ Built cleanly into `site/dist/` by the allowlist builder `site/build.py` (which 
 Ten modular quantitative research scripts orchestrated by `pipeline/quants/run_quants.py`:
 1. `01_volatility_clustering.py` — Volatility regimes, catalyst proximity, and brief cards.
 2. `02_intraday_seasonality.py` — Intraday return/volume seasonality.
-3. `03_mean_reversion_halflife.py` — Ornstein–Uhlenbeck half-life estimation.
+3. `03_mean_reversion_halflife.py` — pairs cointegration and half-life, reported only when the pair passes two separate years and a correction for the number of pairs tested.
 4. `04_factor_neutrality.py` — Factor exposure and neutrality checks.
 5. `05_regime_momentum.py` — Momentum/volatility regime classification and crash-risk framing.
 6. `06_overnight_effect.py` — Overnight (close-to-open) vs. intraday (open-to-close) return dominance.
