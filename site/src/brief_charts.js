@@ -38,7 +38,7 @@
   }
 
   function themeColors() {
-    var dark = document.documentElement.getAttribute('data-theme') === 'nocturne';
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
     return {
       dark: dark,
       bg: cssVar('--bm-canvas-bg', dark ? '#0E1B33' : '#FDFAF2'),
@@ -1967,11 +1967,11 @@
       });
     });
 
-    // Redraw all interactive charts when Mensura / Nocturne theme toggles
+    // Redraw all interactive charts when the colour scheme changes
     if (typeof MutationObserver !== 'undefined') {
       new MutationObserver(function () {
         Object.keys(ALL_INSTANCES).forEach(function (k) { ALL_INSTANCES[k].draw(); });
-      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-variant'] });
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-scheme'] });
     }
 
     document.addEventListener('keydown', function (e) {

@@ -324,7 +324,7 @@
   }
 
   const VIEWS = { breadth, correlation, reactions, refining, fundamentals };
-  new MutationObserver(() => st.shown.forEach((v) => VIEWS[v] && VIEWS[v]())).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-variant"] });
+  new MutationObserver(() => st.shown.forEach((v) => VIEWS[v] && VIEWS[v]())).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-scheme"] });
   window.UniverseAnalytics = {
     show(sub) {
       if (!VIEWS[sub]) return;

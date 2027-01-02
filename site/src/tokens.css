@@ -1,36 +1,14 @@
 /* ==========================================================================
-   Energy Desk Design Tokens (Mensura Light & Nocturne Marian Blue Dark)
-   Loaded first in site/src/index.html. Codified in DESIGN.md.
+   Energy Desk Design Tokens — 10 Named Colour Schemes (docs/color-schemes.md)
+   Loaded first in site/src/index.html (single source of truth; no overrides in styles.css).
+   Default: Petrol / Persimmon / Porcelain (light).
+   4 Light: petrol, green, navy, black
+   6 Dark:  sapphire, cognac, emerald, ruby, amethyst, ocean
    ========================================================================== */
 
-:root,
-:root[data-theme="mensura"] {
-  /* Motion: the iOS glide (fast start, long soft landing). DESIGN.md §6; one token for every transition. */
+:root {
+  /* Motion: iOS glide (DESIGN.md §7; one token for every transition) */
   --ease-glide: cubic-bezier(0.32, 0.72, 0, 1);
-  /* Palette */
-  --bg: #F7F0DE;
-  --bg-grad: radial-gradient(ellipse at top, #FBF6E8 0%, #F7F0DE 70%);
-  --surface: #FDFAF2;
-  --surface-alt: #F1E3CF;
-  --ink: #22190F;
-  --muted: #5A4E3E;
-  --line: #D9CBAE;
-  --rule: #A11A1E;
-  --accent: #A11A1E;
-  --accent-soft: rgba(161, 26, 30, 0.09);
-  --gilt: #A97C36;
-  --sub-active-bg: #A11A1E;
-  --sub-active-fg: #FDFAF2;
-  --sub-active-border: #A11A1E;
-  --diamond: #A11A1E;
-
-  /* Data & Status (separate from brand rubric) */
-  --data-up: #166534;
-  --data-down: #A8400C; /* vermilion, kept apart from rubric --accent #A11A1E (ΔE 19.8, 5.43:1 on --bg) */
-  --data-neutral: #5A4E3E;
-  --ok: #1B6E42;
-  --warn: #7A4F00;
-  --bad: #9B1C1C;
 
   /* Typography */
   --blackletter: "UnifrakturMaguntia", "EB Garamond", serif;
@@ -48,41 +26,130 @@
   --space-6: 24px;
   --radius-sm: 2px;
   --radius-md: 4px;
+
+  color-scheme: light;
 }
 
-:root[data-theme="nocturne"] {
-  --bg: #0B1528;
-  --bg-grad: radial-gradient(ellipse at top, #182D52 0%, #0B1528 65%);
-  --surface: #12213D;
-  --surface-alt: #182D52;
-  --ink: #EEF4FC;
-  --muted: #9EB8D9;
-  --line: rgba(78, 168, 222, 0.28);
-  --rule: #DFB668;
-  --accent: #DFB668;
-  --accent-soft: rgba(78, 168, 222, 0.16);
-  --gilt: #56A8DC;
-  --sub-active-bg: #1E4E8C;
-  --sub-active-fg: #EEF4FC;
-  --sub-active-border: #64B5F6;
-  --diamond: #DFB668;
+/* ========================= 4 LIGHT SCHEMES ========================= */
 
-  /* Data & Status */
+/* 1. Petrol / Persimmon / Porcelain (Default) */
+:root,
+:root[data-scheme="petrol"] {
+  --bg: #F4F5F2;
+  --bg-grad: radial-gradient(ellipse at top, #FBFCFA 0%, #F4F5F2 70%);
+  --surface: #FCFDFA;
+  --surface-alt: #E8ECE9;
+  --ink: #0F262D;
+  --muted: #435960;
+  --line: #C7D1CE;
+  --rule: #0F4C5C;
+  --accent: #B23E1B;
+  --accent-soft: rgba(217, 83, 44, 0.11);
+  --gilt: #0F4C5C;
+  --sub-active-bg: #0F4C5C;
+  --sub-active-fg: #FFFFFF;
+  --sub-active-border: #0F4C5C;
+  --diamond: #D9532C;
+
+  --data-up: #166534;
+  --data-down: #A8400C;
+  --data-neutral: #435960;
+  --ok: #1B6E42;
+  --warn: #7A4F00;
+  --bad: #9B1C1C;
+}
+
+/* 2. Green / Bordeaux / Beige */
+:root[data-scheme="green"] {
+  --bg: #EFE6D3;
+  --bg-grad: radial-gradient(ellipse at top, #F7F0E2 0%, #EFE6D3 70%);
+  --surface: #FAF5EA;
+  --surface-alt: #E4D8BF;
+  --ink: #132920;
+  --muted: #45544B;
+  --line: #CFC1A5;
+  --rule: #1F4D3A;
+  --accent: #6B1F2E;
+  --accent-soft: rgba(107, 31, 46, 0.10);
+  --gilt: #1F4D3A;
+  --sub-active-bg: #1F4D3A;
+  --sub-active-fg: #FFFFFF;
+  --sub-active-border: #1F4D3A;
+  --diamond: #6B1F2E;
+
+  --data-up: #166534;
+  --data-down: #9E3A0B;
+  --data-neutral: #45544B;
+  --ok: #18603A;
+  --warn: #704800;
+  --bad: #8E1919;
+}
+
+/* 3. Navy / Olive / Ivory */
+:root[data-scheme="navy"] {
+  --bg: #FAF6E9;
+  --bg-grad: radial-gradient(ellipse at top, #FFFDF5 0%, #FAF6E9 70%);
+  --surface: #FFFDF7;
+  --surface-alt: #EFE9D6;
+  --ink: #1B2A49;
+  --muted: #4F5869;
+  --line: #D7CFB8;
+  --rule: #1B2A49;
+  --accent: #5E5E22;
+  --accent-soft: rgba(107, 107, 42, 0.11);
+  --gilt: #6B6B2A;
+  --sub-active-bg: #1B2A49;
+  --sub-active-fg: #FFFFFF;
+  --sub-active-border: #1B2A49;
+  --diamond: #6B6B2A;
+
+  --data-up: #166534;
+  --data-down: #A8400C;
+  --data-neutral: #4F5869;
+  --ok: #1B6E42;
+  --warn: #754C00;
+  --bad: #9B1C1C;
+}
+
+/* 4. Black / Orange / Ivory */
+:root[data-scheme="black"] {
+  --bg: #FAF6E9;
+  --bg-grad: radial-gradient(ellipse at top, #FFFDF5 0%, #FAF6E9 70%);
+  --surface: #FFFDF7;
+  --surface-alt: #EFEAE0;
+  --ink: #141414;
+  --muted: #52504A;
+  --line: #D6D0C4;
+  --rule: #141414;
+  --accent: #A84A08;
+  --accent-soft: rgba(232, 113, 26, 0.12);
+  --gilt: #B8560F;
+  --sub-active-bg: #141414;
+  --sub-active-fg: #FFFFFF;
+  --sub-active-border: #141414;
+  --diamond: #E8711A;
+
+  --data-up: #166534;
+  --data-down: #A8400C;
+  --data-neutral: #52504A;
+  --ok: #1B6E42;
+  --warn: #754C00;
+  --bad: #9B1C1C;
+}
+
+/* ========================= 6 DARK SCHEMES ========================= */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
   --data-up: #4ADE80;
   --data-down: #F87171;
-  --data-neutral: #9EB8D9;
   --ok: #5FD394;
-  --warn: #DFB668;
+  --warn: #E5B85C;
   --bad: #F08277;
-
-  color-scheme: dark;
 }
 
-:root[data-theme="nocturne"][data-variant="sapphire"] {
-  /* Sapphire: Midnight Ink / Dark Sapphire / Electric Cobalt. A cooler, quieter dark variant of Nocturne
-     for long data sessions. It keeps data-theme="nocturne" so every dark-mode rule still applies; only
-     the palette changes. Electric Cobalt (#2F6BFF) is for rules, fills and large shapes (4.24:1 on the
-     ink ground); text in the accent uses the lighter cobalt (#6E9BFF, 7.08:1). DESIGN.md §2. */
+/* 5. Sapphire — Midnight Ink / Dark Sapphire / Electric Cobalt */
+:root[data-scheme="sapphire"] {
   --bg: #0A0F1F;
   --bg-grad: radial-gradient(ellipse at top, #13224A 0%, #0A0F1F 65%);
   --surface: #0F1A33;
@@ -93,18 +160,119 @@
   --rule: #2F6BFF;
   --accent: #6E9BFF;
   --accent-soft: rgba(47, 107, 255, 0.16);
-  --gilt: #2F6BFF;
+  --gilt: #4D82FF;
   --sub-active-bg: #1F4FD8;
   --sub-active-fg: #FFFFFF;
   --sub-active-border: #6E9BFF;
   --diamond: #2F6BFF;
-  --data-up: #4ADE80;
-  --data-down: #F87171;
   --data-neutral: #9AAAD0;
-  --ok: #5FD394;
-  --warn: #E5B85C;
-  --bad: #F08277;
-  color-scheme: dark;
+}
+
+/* 6. Cognac — Cognac Noir / Burnt Copper / Amber Flame */
+:root[data-scheme="cognac"] {
+  --bg: #1A120D;
+  --bg-grad: radial-gradient(ellipse at top, #352318 0%, #1A120D 65%);
+  --surface: #2D1F16;
+  --surface-alt: #3A281D;
+  --ink: #F7EFE7;
+  --muted: #C9B09B;
+  --line: rgba(224, 138, 82, 0.30);
+  --rule: #E08A52;
+  --accent: #F2AE3D;
+  --accent-soft: rgba(224, 138, 82, 0.16);
+  --gilt: #E08A52;
+  --sub-active-bg: #9A4A1E;
+  --sub-active-fg: #FFFFFF;
+  --sub-active-border: #E08A52;
+  --diamond: #F2AE3D;
+  --data-up: #5CE08E;
+  --data-down: #FF8882;
+  --data-neutral: #C9B09B;
+  --warn: #F2B950;
+  --bad: #FF8882;
+}
+
+/* 7. Emerald — Black Emerald / Velvet Jade / Electric Mint */
+:root[data-scheme="emerald"] {
+  --bg: #06120D;
+  --bg-grad: radial-gradient(ellipse at top, #102B20 0%, #06120D 65%);
+  --surface: #0C1E16;
+  --surface-alt: #132D21;
+  --ink: #E8F7F1;
+  --muted: #95BDAE;
+  --line: rgba(62, 230, 176, 0.24);
+  --rule: #1C6B4A;
+  --accent: #3EE6B0;
+  --accent-soft: rgba(28, 107, 74, 0.26);
+  --gilt: #35B889;
+  --sub-active-bg: #175C3F;
+  --sub-active-fg: #FFFFFF;
+  --sub-active-border: #3EE6B0;
+  --diamond: #3EE6B0;
+  --data-neutral: #95BDAE;
+}
+
+/* 8. Ruby — Matte Black / Dark Red / Neon Red */
+:root[data-scheme="ruby"] {
+  --bg: #0E0B0B;
+  --bg-grad: radial-gradient(ellipse at top, #241414 0%, #0E0B0B 65%);
+  --surface: #161111;
+  --surface-alt: #221919;
+  --ink: #F7EDEC;
+  --muted: #C9ADAB;
+  --line: rgba(224, 98, 95, 0.28);
+  --rule: #8B1A1A;
+  --accent: #FF5C67;
+  --accent-soft: rgba(139, 26, 26, 0.28);
+  --gilt: #E0625F;
+  --sub-active-bg: #8B1A1A;
+  --sub-active-fg: #FFFFFF;
+  --sub-active-border: #FF5C67;
+  --diamond: #FF4D5A;
+  --data-down: #FF7B7B;
+  --data-neutral: #C9ADAB;
+  --warn: #E8BE66;
+  --bad: #FF7B7B;
+}
+
+/* 9. Amethyst — Dark Purple / Royal Purple / Electric Purple */
+:root[data-scheme="amethyst"] {
+  --bg: #0D0818;
+  --bg-grad: radial-gradient(ellipse at top, #1F123B 0%, #0D0818 65%);
+  --surface: #160D28;
+  --surface-alt: #22153D;
+  --ink: #F2EDFB;
+  --muted: #BCA9DB;
+  --line: rgba(189, 107, 255, 0.26);
+  --rule: #5B2A9E;
+  --accent: #BD6BFF;
+  --accent-soft: rgba(91, 42, 158, 0.28);
+  --gilt: #A98BE0;
+  --sub-active-bg: #5B2A9E;
+  --sub-active-fg: #FFFFFF;
+  --sub-active-border: #BD6BFF;
+  --diamond: #BD6BFF;
+  --data-neutral: #BCA9DB;
+}
+
+/* 10. Ocean — Deep Black / Ocean Green / Neon Blue */
+:root[data-scheme="ocean"] {
+  --bg: #05080A;
+  --bg-grad: radial-gradient(ellipse at top, #0E1F24 0%, #05080A 65%);
+  --surface: #0A1215;
+  --surface-alt: #101D22;
+  --ink: #E4EEF0;
+  --muted: #96B8BF;
+  --line: rgba(122, 214, 198, 0.25);
+  --rule: #2F7A70;
+  --accent: #2DE2FF;
+  --accent-soft: rgba(47, 122, 112, 0.26);
+  --gilt: #7AD6C6;
+  --sub-active-bg: #1F5C54;
+  --sub-active-fg: #FFFFFF;
+  --sub-active-border: #2DE2FF;
+  --diamond: #2DE2FF;
+  --data-neutral: #96B8BF;
 }
 
 @media (prefers-reduced-motion: reduce) {

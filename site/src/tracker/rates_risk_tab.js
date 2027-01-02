@@ -424,7 +424,7 @@
   }
 
   const VIEWS = { curve, swaps, fxvar, volatility, factors };
-  new MutationObserver(() => st.shown.forEach((v) => VIEWS[v] && VIEWS[v]())).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-variant"] });
+  new MutationObserver(() => st.shown.forEach((v) => VIEWS[v] && VIEWS[v]())).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-scheme"] });
   window.RatesRisk = {
     show(sub) {
       if (!VIEWS[sub]) return;

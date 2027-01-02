@@ -81,7 +81,8 @@
       for (let i = 1; i < dates.length; i++) { ra.push(Math.log(ma.get(dates[i]) / ma.get(dates[i - 1])) * 100); rb.push(Math.log(mb.get(dates[i]) / mb.get(dates[i - 1])) * 100); rd.push(dates[i]); }
       const s60 = stats(ra.slice(-60), rb.slice(-60)), s252 = stats(ra.slice(-252), rb.slice(-252));
       const from = Math.max(60, rd.length - 504), days = rd.slice(from), roll = days.map((_, i) => { const e = from + i + 1; const s = stats(ra.slice(e - 60, e), rb.slice(e - 60, e)); return s ? s.r : null; });
-      const theme = document.documentElement.dataset.theme === 'nocturne' ? 'index.html' : 'index-light.html';
+      const theme = document.documentElement.dataset.theme === 'dark' ? 'index.html' : 'index-light.html';
+      const scheme = document.documentElement.dataset.scheme || (theme === 'index.html' ? 'sapphire' : 'petrol');
       body.innerHTML = `
         <div class="kpi-grid pv-kpis">
           <div class="kpi"><span class="k-label">ρ, last 60 sessions</span><span class="k-val">${sgn(s60 && s60.r)}</span><span class="k-sub">95% interval ${sgn(s60 && s60.lo)} to ${sgn(s60 && s60.hi)}</span></div>
@@ -94,7 +95,7 @@
           <figure class="pv-fig"><figcaption>Rolling 60-session ρ, last ${days.length} sessions: where the relationship held or broke</figcaption>${rolling(days, roll)}</figure>
         </div>
         <figure class="pv-fig"><figcaption>The same pair as one path in three dimensions (two-pen recorder, last 252 sessions)</figcaption>
-          <iframe class="pv-3d" title="Two-pen recorder: ${esc(lab(A))} on the wall, ${esc(lab(B))} on the floor" src="./figures/pair3d/${theme}?a=${encodeURIComponent(A)}&b=${encodeURIComponent(B)}&n=252&data=../../data/bars/" loading="lazy"></iframe></figure>
+          <iframe class="pv-3d" title="Two-pen recorder: ${esc(lab(A))} on the wall, ${esc(lab(B))} on the floor" src="./figures/pair3d/${theme}?a=${encodeURIComponent(A)}&b=${encodeURIComponent(B)}&n=252&scheme=${encodeURIComponent(scheme)}&data=../../data/bars/" loading="lazy"></iframe></figure>
         <p class="muted pv-note">Correlation of daily log returns, not of prices: two price lines can drift together with unrelated daily moves. A 60-session ρ is noisy, so read it with its interval. Bars through ${esc(rd[rd.length - 1])}; sources as in <code>data/bars/</code>. Research, not a recommendation.</p>`;
     } catch (err) {
       body.innerHTML = `<p class="muted">Not available: ${esc(err.message)}.</p>`;

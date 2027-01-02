@@ -432,6 +432,7 @@ def main():
         ver = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
         with open(dist_idx, "r", encoding="utf-8") as f:
             idx_html = f.read()
+        idx_html = idx_html.replace('href="./tokens.css"', f'href="./tokens.css?v={ver}"')
         idx_html = idx_html.replace('href="./styles.css"', f'href="./styles.css?v={ver}"')
         idx_html = idx_html.replace('src="./app.js"', f'src="./app.js?v={ver}"')
         idx_html = idx_html.replace('src="./tracker/chart_export.js"', f'src="./tracker/chart_export.js?v={ver}"')
