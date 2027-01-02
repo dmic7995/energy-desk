@@ -178,7 +178,7 @@
     const card = document.createElement('article');
     card.className = 'card';
     card.id = 'mb-matrix';
-    card.innerHTML = `<div class="card-head"><h2>✠ Cross-Asset Correlation</h2>
+    card.innerHTML = `<div class="card-head"><h2>Cross-Asset Correlation</h2>
         <div class="seg" role="radiogroup" aria-label="Correlation window">
           <button type="button" role="radio" aria-checked="true" data-v="short">${M.window_short} days</button>
           <button type="button" role="radio" aria-checked="false" data-v="long">${M.window_long} days</button>

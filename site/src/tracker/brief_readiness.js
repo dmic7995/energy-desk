@@ -22,7 +22,7 @@
       ['Published in the last 90 days', fresh, 'Counted from the scorecard build date.'],
     ];
     const n = rows.length;
-    host.innerHTML = `<article class="card br-card"><div class="card-head"><h2>✠ Brief Readiness — ${n} Coverage and Queue Names</h2>
+    host.innerHTML = `<article class="card br-card"><div class="card-head"><h2>Brief Readiness — ${n} Coverage and Queue Names</h2>
         <button type="button" class="btn-link" data-go="scorecard">Open the Research Scorecard →</button></div>
       <p class="muted">How many names have cleared each stage before a brief can cite real figures. Select a stage to see the names still short of it. Source: <code>data/universe/coverage_scorecard.json</code>, built ${esc(String(d.generated_at || '').slice(0, 10))}.</p>
       <div class="br-stages">${stages.map(([label, ok, why], i) => {

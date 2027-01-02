@@ -65,7 +65,7 @@
       <section class="panel" id="panel-overview" role="tabpanel">
                 <article class="card pulse-card" id="ov-pulse">
           <div class="card-head">
-            <h2>✠ Desk Pulse — What Is Unusual, and Compared to What</h2>
+            <h2>Desk Pulse — What Is Unusual, and Compared to What</h2>
             <div class="pl-meta" id="pulse-meta" aria-live="polite"></div>
           </div>
           <p class="muted">Each tile is a reading, its baseline (a percentile against its own history, a normal for the week, or a band fixed in a method file) and its as-of date. Select a tile to open its detail. Built from the desk&rsquo;s committed files by <code>pipeline/desk_pulse.py</code>; research, not a recommendation.</p>
@@ -75,7 +75,7 @@
 
         <article class="card" id="ov-liquidity">
           <div class="card-head">
-            <h2>✠ Liquidity Today</h2>
+            <h2>Liquidity Today</h2>
             <button type="button" class="btn-link" data-jump="liquidity">Open Liquidity →</button>
           </div>
           <div id="ov-liquidity-body"><p class="muted">Loading the money-market regime…</p></div>
@@ -84,7 +84,7 @@
         <div class="two-col">
           <article class="card">
             <div class="card-head">
-              <h2>✠ Covered Portfolio &amp; Queue</h2>
+              <h2>Covered Portfolio &amp; Queue</h2>
               <button type="button" class="btn-link" data-jump="coverage">Open Coverage →</button>
             </div>
             <p class="muted">Active energy names from <code>data/stocks.json</code> paired with latest closes from <code>data/summary.json</code>. Click any ticker to chart it in Tabula.</p>
@@ -99,7 +99,7 @@
           <div class="stack">
             <article class="card">
               <div class="card-head">
-                <h2>✠ Prepared Briefs &amp; Workbooks</h2>
+                <h2>Prepared Briefs &amp; Workbooks</h2>
                 <button type="button" class="btn-link" data-jump="briefs">All Downloads →</button>
               </div>
               <div id="ov-briefs-list" class="brief-mini-list"></div>
@@ -107,7 +107,7 @@
 
             <article class="card">
               <div class="card-head">
-                <h2>✠ Top Swing Setups</h2>
+                <h2>Top Swing Setups</h2>
                 <button type="button" class="btn-link" data-jump="markets" data-sub="setups">Full Screener →</button>
               </div>
               <div id="ov-setups-list" class="setup-mini-list"></div>
@@ -242,7 +242,7 @@
 
           <div class="subpanel" id="sub-coverage-scorecard" hidden>
             <article class="card" id="cov-scorecard">
-              <div class="card-head"><h2>✠ Research Scorecard</h2></div>
+              <div class="card-head"><h2>Research Scorecard</h2></div>
               <p class="muted">Every coverage ticker on one line: whether its history reaches Q1 2018, its deflator, where it sits in its buyback window, its returns and risk against the energy universe, and its factor ranks. Tap or hover any cell for the detail. Sources: <code>data/briefs/</code>, <code>data/liquidity/buybacks.json</code>, <code>data/universe/metrics.json</code>, <code>data/universe/factors.json</code>.</p>
               <div class="cov-sc-body"></div>
             </article>
@@ -263,11 +263,11 @@
             <div id="stock-news-retrieval-panel" class="card" hidden></div>
             <div class="two-col">
               <article class="card">
-                <h2>✠ Ticker News Wire</h2>
+                <h2>Ticker News Wire</h2>
                 <div id="wire-list" class="feed-list"></div>
               </article>
               <article class="card">
-                <h2>✠ Thesis Developments Log</h2>
+                <h2>Thesis Developments Log</h2>
                 <div id="dev-list" class="feed-list"></div>
               </article>
             </div>
@@ -276,7 +276,7 @@
           <div class="subpanel" id="sub-coverage-undercovered" hidden>
             <article class="card">
               <div class="card-head">
-                <h2>✠ Seeking Alpha Undercovered CSV Uploader &amp; Screener</h2>
+                <h2>Seeking Alpha Undercovered CSV Uploader &amp; Screener</h2>
                 <div class="controls" style="margin:0">
                   <a class="btn-ghost" href="https://github.com/dmic7995/energy-desk/upload/main/data/undercovered/raw" target="_blank" rel="noopener">Archive CSV to GitHub ↗</a>
                   <a class="btn-ghost" href="https://github.com/dmic7995/energy-desk/actions/workflows/undercovered-screen.yml" target="_blank" rel="noopener">Run W9 Screener ↗</a>
@@ -350,7 +350,7 @@
 
             <article class="card" id="uc-archive-card">
               <div class="card-head">
-                <h2>✠ Undercovered Archive &amp; Trend Analysis</h2>
+                <h2>Undercovered Archive &amp; Trend Analysis</h2>
                 <span class="badge" id="uc-archive-badge">0 lists</span>
               </div>
               <div class="kpi-row" id="uc-trend-kpis"></div>
@@ -452,16 +452,16 @@
           </div>
           <div class="subpanel" id="sub-universe-factors" hidden>
             <article class="card" id="uf-ic">
-              <div class="card-head"><h2>✠ Factor Research: Rank IC by Horizon</h2></div>
+              <div class="card-head"><h2>Factor Research: Rank IC by Horizon</h2></div>
               <p class="muted">Six price-based signals across the energy universe, each ranked every week and compared with the next 1, 4 and 13 weeks' returns. Rank IC is the Spearman correlation between the signal and the return that followed. t-statistics use non-overlapping periods; q-values correct for the 18 tests together (Benjamini–Hochberg). Source: <code>data/universe/factors.json</code>, computed from the same daily prices as the universe metrics.</p>
               <div class="uf-ic-body"></div>
             </article>
             <article class="card" id="uf-quint">
-              <div class="card-head"><h2>✠ Quintile Returns and IC by Year</h2></div>
+              <div class="card-head"><h2>Quintile Returns and IC by Year</h2></div>
               <div class="uf-quint-body"></div>
             </article>
             <article class="card" id="uf-absorb">
-              <div class="card-head"><h2>✠ How Much One Factor Explains</h2></div>
+              <div class="card-head"><h2>How Much One Factor Explains</h2></div>
               <p class="muted">The share of the universe's weekly return variation captured by its first principal component (and the first three), over rolling two-year windows. Higher means the stocks move together and stock picking has less room.</p>
               <div class="uf-absorb-body"></div>
             </article>
@@ -502,7 +502,7 @@
         <div class="two-col">
           <article class="card">
             <div class="card-head">
-              <h2>✠ Prepared Briefs (Mensura HTML, PDF) &amp; Workbooks (.xlsx)</h2>
+              <h2>Prepared Briefs (Mensura HTML, PDF) &amp; Workbooks (.xlsx)</h2>
               <span class="badge" id="briefs-count">0 files</span>
             </div>
             <p class="muted">Direct links to open every Mensura × Seeking Alpha HTML dossier (<code>data/briefs/html/</code>), compiled PDF (<code>data/briefs/pdf/</code>), and reconciliation workbook (<code>data/workbooks/xlsx/</code>).</p>
@@ -516,7 +516,7 @@
 
           <article class="card">
             <div class="card-head">
-              <h2>✠ Active Brief Queue</h2>
+              <h2>Active Brief Queue</h2>
               <a class="btn-ghost" href="https://github.com/dmic7995/energy-desk/actions/workflows/sec-fred-pipeline.yml" target="_blank" rel="noopener">Run SEC/FRED ↗</a>
             </div>
             <p class="muted">Tickers queued for data preparation, chart readings, and PDF assembly.</p>
@@ -587,61 +587,61 @@
         </div>
         <div class="subpanel" id="sub-liquidity-today">
         <article class="card" id="liq-regime">
-          <div class="card-head"><h2>✠ Money-Market Regime</h2><a class="btn-link" href="./data/liquidity/brief/latest.html" target="_blank" rel="noopener">Today's brief →</a></div>
+          <div class="card-head"><h2>Money-Market Regime</h2><a class="btn-link" href="./data/liquidity/brief/latest.html" target="_blank" rel="noopener">Today's brief →</a></div>
           <p class="muted">Where the calendar's amounts land: SOFR against IORB and the standing repo rate, the ON RRP buffer, reserves, and the TGA against Treasury's quarter-end plan. Bands are fixed in <code>research/liquidity/METHOD.md</code> §3.</p>
           <div class="kpi-grid liq-chips"></div>
           <ul class="liq-summary"></ul>
           <p class="muted liq-meta"></p>
         </article>
         <article class="card" id="liq-stress">
-          <div class="card-head"><h2>✠ Funding Stress Map</h2></div>
+          <div class="card-head"><h2>Funding Stress Map</h2></div>
           <p class="muted">Where SOFR sits inside the Fed's target range, and eight funding gauges, each ranked against its own history since it starts. Sources: NY Fed Markets Data API, Federal Reserve Board (H.4.1, H.15, commercial paper) via FRED, DTCC swap trade reports, Treasury par yields.</p>
           <div class="liq-stress-body"></div>
         </article>
         <article class="card" id="liq-calendar">
-          <div class="card-head"><h2>✠ Cash Calendar — Last 5 and Next 10 Business Days</h2></div>
+          <div class="card-head"><h2>Cash Calendar — Last 5 and Next 10 Business Days</h2></div>
           <p class="muted">Net cash into the Treasury General Account. Above the line drains reserves (or ON RRP first); below adds. Labels: known (published), announced (published ahead), est. (a stated rule). Sources: TreasuryDirect, Daily Treasury Statement, NY Fed, Federal Reserve Board.</p>
           <div class="liq-cal-body"></div>
         </article>
         </div>
         <div class="subpanel" id="sub-liquidity-events" hidden>
         <article class="card" id="liq-events">
-          <div class="card-head"><h2>✠ Event Tiles</h2></div>
+          <div class="card-head"><h2>Event Tiles</h2></div>
           <p class="muted">Each pre-registered event type: its next date, what the study found for it, and the events since the pre-registration was locked.</p>
           <div class="liq-events-body"></div>
         </article>
         <article class="card" id="liq-study">
-          <div class="card-head"><h2>✠ Swing-Range Study, Q1 2018 Onward (Pre-Registered)</h2></div>
+          <div class="card-head"><h2>Swing-Range Study, Q1 2018 Onward (Pre-Registered)</h2></div>
           <p class="muted">Are multi-day ranges in ES, NQ, CL, GC, ZN and 6J wider around these dates than on matched ordinary days? The test was fixed before any result (<code>research/liquidity/prereg.yml</code>).</p>
           <div class="liq-study-body"></div>
         </article>
         <article class="card" id="liq-forest">
-          <div class="card-head"><h2>✠ Study Effects with Intervals</h2></div>
+          <div class="card-head"><h2>Study Effects with Intervals</h2></div>
           <p class="muted">Every judged primary test of the pre-registered study as a point and its 95% interval, so the size and the uncertainty read together. Source: <code>data/liquidity/swing_study.json</code>.</p>
           <div class="liq-forest-body"></div>
         </article>
         </div>
         <div class="subpanel" id="sub-liquidity-history" hidden>
         <article class="card" id="liq-flows">
-          <div class="card-head"><h2>✠ Weekly Settlement Flows, 2018 Onward</h2></div>
+          <div class="card-head"><h2>Weekly Settlement Flows, 2018 Onward</h2></div>
           <div class="liq-flows-body"></div>
         </article>
         <article class="card" id="liq-regime-history">
-          <div class="card-head"><h2>✠ Regime History, 2018 Onward</h2></div>
+          <div class="card-head"><h2>Regime History, 2018 Onward</h2></div>
           <p class="muted">The regime bands applied to every day since 2018: how long the current state has lasted and how often each occurred. Sources: NY Fed (SOFR, ON RRP, standing repo), Federal Reserve Board via FRED (IORB, target range).</p>
           <div class="liq-rh-body"></div>
         </article>
         </div>
         <div class="subpanel" id="sub-liquidity-buybacks" hidden>
         <article class="card" id="liq-buybacks">
-          <div class="card-head"><h2>✠ Buyback Windows (Estimated)</h2></div>
+          <div class="card-head"><h2>Buyback Windows (Estimated)</h2></div>
           <p class="muted">Top 50 US companies by market cap, plus the energy coverage list. Quarter-ends and earnings releases from each company's SEC filings; blackout by one stated rule (METHOD.md §4).</p>
           <div class="liq-bb-body"></div>
         </article>
         </div>
         <div class="subpanel" id="sub-liquidity-briefs" hidden>
         <article class="card" id="liq-contracts">
-          <div class="card-head"><h2>✠ Briefs</h2></div>
+          <div class="card-head"><h2>Briefs</h2></div>
           <p class="muted">The weekday morning brief (sent by 7:20 AM CT) and a brief per contract. Research, not a recommendation.</p>
           <div class="liq-links"></div>
         </article>
@@ -713,7 +713,7 @@
         <div class="subpanel" id="sub-ops-status" hidden>
           <article class="card">
             <div class="card-head">
-              <h2>✠ Recent Task Runs</h2>
+              <h2>Recent Task Runs</h2>
               <a class="btn-ghost" href="./status/" target="_blank" rel="noopener">Standalone Status ↗</a>
             </div>
             <div class="table-wrap">

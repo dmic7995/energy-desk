@@ -1269,7 +1269,7 @@ dialog.edp[open] { animation: edp-in 0.18s var(--ease-glide); }
 /* Card method notes: one line by default, full text on demand (T7) */
 .card-note { margin-bottom: 2px; }
 .card-note:not(.open) { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-.note-more { background: none; border: 0; padding: 0 0 6px; font: 0.78rem var(--sans); color: var(--muted); text-decoration: underline; cursor: pointer; min-height: 36px; }
+.note-more { justify-self: start; text-align: left; background: none; border: 0; padding: 0 0 6px; font: 0.78rem var(--sans); color: var(--muted); text-decoration: underline; cursor: pointer; min-height: 36px; }
 .note-more:hover { color: var(--accent); }
 .note-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 640px) { .note-more { min-height: 44px; } }
@@ -1281,4 +1281,12 @@ dialog.edp[open] { animation: edp-in 0.18s var(--ease-glide); }
   .epigraph-bar { display: none; }
   .jb-text, .tt-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   #jump-btn, #theme-toggle { min-width: 44px; min-height: 44px; padding: 0; justify-content: center; gap: 0; }
+}
+
+/* One cross per view: lead card only (T10) */
+.panel > .card:first-of-type > .card-head h2::before,
+.group-sec > .card:first-of-type > .card-head h2::before,
+.subpanel > .card:first-of-type > .card-head h2::before {
+  content: "✠\00a0" / "";
+  color: var(--accent);
 }
