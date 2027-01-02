@@ -47,3 +47,4 @@ Copied 2027-01-01. One line was left out of `00-index-master.md` (a personal, no
 | 23 | `claude/23-liquidity-desk.md` | `research/liquidity/23-liquidity-desk.md` |
 | 24 | `claude/24-energy-factor-research.md` | `research/universe/24-energy-factor-research.md` |
 | 25 | `claude/25-site-revamp-six-tabs.md` | `docs/25-site-revamp-six-tabs.md` |
+| 26 | `claude/26-markus-vwap-rules.md` | `research/markus/26-markus-vwap-rules.md` |
