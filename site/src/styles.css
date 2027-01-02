@@ -1378,3 +1378,6 @@ dialog.edp[open] { animation: edp-in 0.18s var(--ease-glide); }
 .ed-note { margin: 8px 0 0; font-size: 0.82rem; }
 @media (max-width: 640px) { .arr-handle .btn-sm { min-height: 44px; min-width: 44px; } .ll canvas { height: 150px; } }
 @media (prefers-reduced-motion: reduce) { .sk-link { transition: none; } }
+.ed-arrange-bar { display: flex; gap: 10px; justify-content: flex-end; align-items: center; }
+.ed-arrange-bar button { min-height: 36px; }
+@media (max-width: 640px) { .ed-arrange-bar button { min-height: 44px; } }
