@@ -443,7 +443,7 @@ def main():
         with open(dist_idx, "w", encoding="utf-8") as f:
             f.write(idx_html)
 
-    for src in ("site/src/tracker", "site/src/tabula", "site/src/launcher", "site/src/status", "site/src/fonts"):
+    for src in ("site/src/tracker", "site/src/tabula", "site/src/launcher", "site/src/status", "site/src/fonts", "site/src/figures"):
         if os.path.exists(src):
             shutil.copytree(src, os.path.join(dist, os.path.basename(src)))
 

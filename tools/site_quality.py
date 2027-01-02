@@ -46,6 +46,7 @@ FEATURES = {
     "overview": ["#pulse .pulse-tile", "#ov-setups-list", "#ed-arrange-btn"],
     "markets": ["#tabula-frame"],
     "markets/board": ["#board-table tbody tr"],
+    "markets/board#pair": ["dialog.pv .pv-sc", "dialog.pv .pv-roll", "dialog.pv iframe.pv-3d"],
     "markets/setups": [],
     "markets/crypto": ["#btc-tape select", "#btc-tape .bt-kpi", "#ed-live-body canvas"],
     "markets/crypto#zones": ["#flow-zones .fz-kpi", "#flow-zones canvas"],
@@ -77,6 +78,7 @@ FEATURES = {
 SUB_STEPS = {
     "markets": [
         ("markets/board", "sub", "board"),
+        ("markets/board#pair", "click", 'button.mb-pair[data-a="GOLD"][data-b="SILVER"]'),
         ("markets/setups", "sub", "setups"),
         ("markets/crypto", "sub", "crypto"),
         ("markets/crypto#zones", "scroll", "#flow-zones"),
@@ -412,9 +414,13 @@ def run_audit(dist_dir: Path, axe_js: str) -> dict:
                         act = lambda t=tab_name, g=target: page.click(f'.stab[data-parent="{t}"][data-sub="{g}"]')
                     elif kind == "sub2":
                         act = lambda g=target: page.click('.stab[data-parent="{}"][data-sub="{}"]'.format(*g.split(":")))
+                    elif kind == "click":
+                        act = lambda g=target: page.click(g)
                     else:
                         act = lambda g=target: page.evaluate(f"document.querySelector({json.dumps(g)}).scrollIntoView()")
                     measure(step_name, act)
+                    if kind == "click":
+                        page.keyboard.press("Escape")
 
             # design tokens must reach the built page (tokens.css used to be missing from dist)
             report["tokens"] = page.evaluate("""() => { const cs = getComputedStyle(document.documentElement);
