@@ -82,7 +82,7 @@
       const s60 = stats(ra.slice(-60), rb.slice(-60)), s252 = stats(ra.slice(-252), rb.slice(-252));
       const from = Math.max(60, rd.length - 504), days = rd.slice(from), roll = days.map((_, i) => { const e = from + i + 1; const s = stats(ra.slice(e - 60, e), rb.slice(e - 60, e)); return s ? s.r : null; });
       const theme = document.documentElement.dataset.theme === 'dark' ? 'index.html' : 'index-light.html';
-      const scheme = document.documentElement.dataset.scheme || (theme === 'index.html' ? 'sapphire' : 'petrol');
+      const scheme = document.documentElement.dataset.scheme || (theme === 'index.html' ? 'sapphire' : 'navy');
       body.innerHTML = `
         <div class="kpi-grid pv-kpis">
           <div class="kpi"><span class="k-label">ρ, last 60 sessions</span><span class="k-val">${sgn(s60 && s60.r)}</span><span class="k-sub">95% interval ${sgn(s60 && s60.lo)} to ${sgn(s60 && s60.hi)}</span></div>

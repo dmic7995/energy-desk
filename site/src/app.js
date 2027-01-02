@@ -33,28 +33,40 @@
       ref: 'Apoc. xii. 1',
     },
   };
+  // T28: five schemes. Ivory (navy) and Sapphire are the defaults (ai-skills-library docs/color-schemes.md,
+  // tested in T25); Porcelain is the corrected Petrol; Mensura and Nocturne are the house themes, kept by choice.
+  // The library keeps Green, Black, Cognac, Emerald, Ruby, Amethyst and Ocean off this desk. tools/scheme_gate.py checks the list.
   const SCHEMES = [
-    { id: 'petrol',   mode: 'light', short: 'Petrol',   label: 'Petrol / Persimmon / Porcelain', sw: ['#F4F5F2', '#0F4C5C', '#D9532C'] },
-    { id: 'green',    mode: 'light', short: 'Green',    label: 'Green / Bordeaux / Beige',       sw: ['#EFE6D3', '#1F4D3A', '#6B1F2E'] },
-    { id: 'navy',     mode: 'light', short: 'Navy',     label: 'Navy / Olive / Ivory',           sw: ['#FAF6E9', '#1B2A49', '#6B6B2A'] },
-    { id: 'black',    mode: 'light', short: 'Black',    label: 'Black / Orange / Ivory',         sw: ['#FAF6E9', '#141414', '#E8711A'] },
-    { id: 'sapphire', mode: 'dark',  short: 'Sapphire', label: 'Sapphire (Midnight Ink / Cobalt)', sw: ['#0A0F1F', '#0F1A33', '#2F6BFF'] },
-    { id: 'cognac',   mode: 'dark',  short: 'Cognac',   label: 'Cognac (Noir / Copper / Amber)',   sw: ['#1A120D', '#2D1F16', '#F2AE3D'] },
-    { id: 'emerald',  mode: 'dark',  short: 'Emerald',  label: 'Emerald (Velvet Jade / Mint)',     sw: ['#06120D', '#0C1E16', '#3EE6B0'] },
-    { id: 'ruby',     mode: 'dark',  short: 'Ruby',     label: 'Ruby (Matte Black / Neon Red)',    sw: ['#0E0B0B', '#161111', '#FF4D5A'] },
-    { id: 'amethyst', mode: 'dark',  short: 'Amethyst', label: 'Amethyst (Royal / Electric Purple)', sw: ['#0D0818', '#160D28', '#BD6BFF'] },
-    { id: 'ocean',    mode: 'dark',  short: 'Ocean',    label: 'Ocean (Deep Black / Neon Blue)',   sw: ['#05080A', '#0A1215', '#2DE2FF'] },
+    { id: 'navy',     mode: 'light', short: 'Ivory',     label: 'Ivory (Navy / Olive / Ivory)',       sw: ['#FAF6E9', '#1B2A49', '#6B6B2A'] },
+    { id: 'petrol',   mode: 'light', short: 'Porcelain', label: 'Porcelain (Petrol, corrected)',      sw: ['#F4F5F2', '#0F4C5C', '#2B7F93'] },
+    { id: 'mensura',  mode: 'light', short: 'Mensura',   label: 'Mensura (parchment and rubric)',     sw: ['#F7F0DE', '#A11A1E', '#A97C36'] },
+    { id: 'sapphire', mode: 'dark',  short: 'Sapphire',  label: 'Sapphire (Midnight Ink / Cobalt)',   sw: ['#0A0F1F', '#0F1A33', '#2F6BFF'] },
+    { id: 'nocturne', mode: 'dark',  short: 'Nocturne',  label: 'Nocturne (Marian blue and gilt)',    sw: ['#0B1528', '#12213D', '#DFB668'] },
   ];
   const SCHEME_BY_ID = Object.fromEntries(SCHEMES.map((s) => [s.id, s]));
-  const DEFAULT_SCHEME = 'petrol';
+  const DEFAULT_LIGHT = 'navy';
+  const DEFAULT_DARK = 'sapphire';
+  const ALIAS = { ivory: 'navy', porcelain: 'petrol' };
+  const prefersDark = () => { try { return matchMedia('(prefers-color-scheme: dark)').matches; } catch (_) { return false; } };
+  const defaultScheme = () => (prefersDark() ? DEFAULT_DARK : DEFAULT_LIGHT);
 
-  function resolveScheme(raw) {
-    if (raw && SCHEME_BY_ID[raw]) return raw;
-    if (raw === 'nocturne') return 'sapphire';
-    return DEFAULT_SCHEME;
+  // A saved choice wins. The old key held 'mensura' for every visitor (it was saved on load), so only an old
+  // 'nocturne' or 'sapphire' counts as a choice; anything else gets the default for the system's light or dark mode.
+  function savedScheme() {
+    try {
+      const now = localStorage.getItem(THEME_KEY);
+      if (now) return now;
+      const old = localStorage.getItem(LEGACY_THEME_KEY);
+      return old === 'nocturne' || old === 'sapphire' ? old : '';
+    } catch (_) { return ''; }
   }
 
-  function applyTheme(id) {
+  function resolveScheme(raw) {
+    const id = ALIAS[raw] || raw;
+    return id && SCHEME_BY_ID[id] ? id : defaultScheme();
+  }
+
+  function applyTheme(id, save) {
     const scheme = SCHEME_BY_ID[resolveScheme(id)];
     const root = document.documentElement;
     if (root.dataset.theme !== scheme.mode) root.dataset.theme = scheme.mode;
@@ -74,7 +86,7 @@
       const m = b.querySelector('.tm-mark');
       if (m) m.textContent = on ? '✓' : '';
     });
-    try { localStorage.setItem(THEME_KEY, scheme.id); } catch (_) {}
+    if (save) { try { localStorage.setItem(THEME_KEY, scheme.id); } catch (_) {} }
   }
 
   function initThemeMenu() {
@@ -82,7 +94,7 @@
     if (!menu || !btn) return;
     let built = false;
     const syncActive = () => {
-      const curId = document.documentElement.dataset.scheme || DEFAULT_SCHEME;
+      const curId = document.documentElement.dataset.scheme || defaultScheme();
       $$('#theme-menu .tm-item').forEach((b) => {
         const on = b.dataset.scheme === curId;
         b.setAttribute('aria-checked', String(on));
@@ -127,7 +139,7 @@
     menu.addEventListener('click', (e) => {
       const b = e.target.closest('.tm-item');
       if (!b) return;
-      applyTheme(b.dataset.scheme);
+      applyTheme(b.dataset.scheme, true);
       close(true);
     });
     menu.addEventListener('keydown', (e) => {
@@ -145,10 +157,11 @@
   }
 
   initThemeMenu();
-  applyTheme((() => {
-    try { return localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY) || DEFAULT_SCHEME; }
-    catch (_) { return DEFAULT_SCHEME; }
-  })());
+  applyTheme(savedScheme());
+  // With no saved choice, follow the system when it switches between light and dark.
+  try {
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (!savedScheme()) applyTheme(''); });
+  } catch (_) {}
 
   // ---------------- Navigation ----------------
   function ensureIframe(id) {

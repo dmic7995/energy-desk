@@ -1,50 +1,46 @@
 # Energy Desk Design System (`DESIGN.md`)
 
-Codifies the **10 named colour schemes** (4 light, 6 dark, sourced from `ai-skills-library/docs/color-schemes.md`) for `dmic7995/energy-desk`. Every view, card, table, and chart must consume tokens from `site/src/tokens.css` (single source of truth; no `:root` colour overrides in `styles.css`).
+Codifies the **5 colour schemes** of `dmic7995/energy-desk`: Ivory and Sapphire (the defaults, from `ai-skills-library/docs/color-schemes.md`), Porcelain (the library's Petrol, corrected) and the two house themes, Mensura and Nocturne. Every view, card, table, and chart must consume tokens from `site/src/tokens.css` (single source of truth; no `:root` colour overrides in `styles.css`).
 
 ---
 
 ## 1. Philosophy & Voice
 
 - **Mode:** *Operate* — decision-first clarity, scanability, tabular precision, and restraint.
-- **Colour architecture:** `data-theme="light" | "dark"` sets light/dark mode and `data-scheme="<id>"` selects one of the 10 named schemes via `#theme-toggle` / `#theme-menu`. Default on first load is **Petrol / Persimmon / Porcelain** (`petrol`).
+- **Colour architecture:** `data-theme="light" | "dark"` sets light/dark mode and `data-scheme="<id>"` picks one of the 5 schemes from `#theme-toggle` / `#theme-menu`. With no saved choice the page opens in **Ivory** (`navy`), or **Sapphire** when the system is dark, and follows the system when it switches. Only a choice made in the menu is saved (`energy_desk_scheme`).
 - **Voice:** Plain English labels on every control, metric, and heading. Latin appears only as ornament (the epigraph bar and *Tabula Mercatuum* title). **Never** use buy or sell language anywhere on the site or in briefs.
 
 ---
 
 ## 2. Color Tokens (`site/src/tokens.css`)
 
-All 10 schemes pass WCAG AA (`≥ 4.5:1`) for primary text (`--ink`), secondary text (`--muted`), small-text accent (`--accent`), and status/data tokens on every surface (`--bg`, `--surface`, `--surface-alt`).
+`tools/scheme_gate.py` checks every scheme in the menu, and `tools/site_quality.py` runs it and axe on each one. Two tests, both required:
+- **Contrast:** `--ink`, `--muted`, `--accent`, the data tokens and the status tokens are ≥ 4.5:1 on `--bg`, `--surface` and `--surface-alt`; so is the active sub-tab.
+- **Meaning:** on this desk green and red mean up and down, so `--accent`, `--gilt` and `--rule` sit ≥ 15 CIEDE2000 from `--data-up` and `--data-down`, and `--warn` sits ≥ 15 from `--accent`. Axe cannot see this: PR #53's Petrol accent passed contrast at 4.89:1 but was 4.1 from `--data-down`.
 
-### Light Schemes (`data-theme="light"`)
-| Scheme (`data-scheme`) | Ground (`--bg`) | Surface (`--surface`) | Main / Rule (`--rule`) | Small-text Accent (`--accent`) |
-|---|---|---|---|---|
-| **Petrol / Persimmon / Porcelain** (`petrol`, default) | `#F4F5F2` | `#FCFDFA` | `#0F4C5C` | `#B23E1B` |
-| **Green / Bordeaux / Beige** (`green`) | `#EFE6D3` | `#FAF5EA` | `#1F4D3A` | `#6B1F2E` |
-| **Navy / Olive / Ivory** (`navy`) | `#FAF6E9` | `#FFFDF7` | `#1B2A49` | `#5E5E22` |
-| **Black / Orange / Ivory** (`black`) | `#FAF6E9` | `#FFFDF7` | `#141414` | `#A84A08` |
+| Scheme (`data-scheme`) | Mode | `--bg` | `--surface` | `--rule` | `--accent` | Lowest text contrast | Brand to up/down (ΔE00) | Warn to accent (ΔE00) |
+|---|---|---|---|---|---|---|---|---|
+| **Ivory** — Navy / Olive / Ivory (`navy`, default light) | light | `#FAF6E9` | `#FDFBF5` | `#1B2A49` | `#1B2A49` | 5.02:1 | 18.2 | 41.1 |
+| **Porcelain** — Petrol, corrected (`petrol`) | light | `#F4F5F2` | `#FAFBF9` | `#0F4C5C` | `#0F4C5C` | 5.03:1 | 27.9 | 37.7 |
+| **Mensura** — parchment and rubric (`mensura`, house theme) | light | `#F7F0DE` | `#FDFAF2` | `#A11A1E` | `#A11A1E` | 4.89:1 | **12.5** (kept) | 26.2 |
+| **Sapphire** — Midnight Ink / Cobalt (`sapphire`, default dark) | dark | `#0A0F1F` | `#0F1A33` | `#2F6BFF` | `#6E9BFF` | 5.58:1 | 40.9 | 53.5 |
+| **Nocturne** — Marian blue and gilt (`nocturne`, house theme) | dark | `#0B1528` | `#12213D` | `#DFB668` | `#DFB668` | 4.94:1 | 33.5 | **0.0** (kept) |
 
-### Dark Schemes (`data-theme="dark"`)
-| Scheme (`data-scheme`) | Ground (`--bg`) | Surface (`--surface`) | Signature Rule (`--rule`) | Accent Text (`--accent`) |
-|---|---|---|---|---|
-| **Sapphire** (`sapphire`) | `#0A0F1F` | `#0F1A33` | `#2F6BFF` | `#6E9BFF` |
-| **Cognac** (`cognac`) | `#1A120D` | `#2D1F16` | `#E08A52` | `#F2AE3D` |
-| **Emerald** (`emerald`) | `#06120D` | `#0C1E16` | `#1C6B4A` | `#3EE6B0` |
-| **Ruby** (`ruby`) | `#0E0B0B` | `#161111` | `#8B1A1A` | `#FF5C67` |
-| **Amethyst** (`amethyst`) | `#0D0818` | `#160D28` | `#5B2A9E` | `#BD6BFF` |
-| **Ocean** (`ocean`) | `#05080A` | `#0A1215` | `#2F7A70` | `#2DE2FF` |
+- **Porcelain** is the library's Petrol / Persimmon / Porcelain with two corrections: `--muted` darkened to `#2F6471` (the published one is 4.41:1), and the accent moved to petrol, because persimmon `#B23E1B` is 4.1 CIEDE2000 from `--data-down`. Persimmon stays on the corner diamond only (`--diamond`).
+- **Mensura and Nocturne** are kept by choice and are never defaults. Their misses print as warnings, not failures: Mensura's rubric is 12.5 from `--data-down`; Nocturne's `--warn` equals its gilt accent.
+- **Not on this desk** (the library's advice): Green / Bordeaux (not for charts), Black / Orange (posters), Cognac, Emerald, Ruby, Amethyst and Ocean. The gate fails if one is added to the menu. Measured on PR #53: Black's accent 3.8 and Ruby's 5.8 from down, Emerald's 8.6 from up, Cognac's warn 3.5 from its accent, Green's rule 11.2 from up.
 
 ### Semantic & Data Colors (Separate from Brand)
 Price moves and signal outcomes use dedicated data tokens and **always** include an explicit sign (`+`/`−`) or arrow (`▲`/`▼`):
 
 | Token | Light Mode | Dark Mode | Usage |
 |---|---|---|---|
-| `--data-up` | `#166534` | `#4ADE80` (`#5CE08E` on Cognac) | Positive change, surplus/build |
-| `--data-down` | `#A8400C` (`#9E3A0B` on Green) | `#F87171` (`#FF8882`/`#FF7B7B` on Cognac/Ruby) | Negative change, deficit/draw |
+| `--data-up` | `#166534` | `#4ADE80` | Positive change, surplus/build |
+| `--data-down` | `#A8400C` | `#F87171` | Negative change, deficit/draw |
 | `--data-neutral` | Matches `--muted` | Matches `--muted` | Flat / unchanged |
-| `--ok` | `#1B6E42` (`#18603A` on Green) | `#5FD394` | Healthy / passing status |
-| `--warn` | `#7A4F00` (`#704800`/`#754C00`) | `#E5B85C` (`#F2B950`/`#E8BE66`) | Stale / caution status |
-| `--bad` | `#9B1C1C` (`#8E1919` on Green) | `#F08277` (`#FF8882`/`#FF7B7B`) | Error / failing status |
+| `--ok` | `#1B6E42` | `#5FD394` | Healthy / passing status |
+| `--warn` | `#7A4F00` | `#E5B85C` (Nocturne: `#DFB668`) | Stale / caution status |
+| `--bad` | `#9B1C1C` | `#F08277` | Error / failing status |
 
 ---
 
