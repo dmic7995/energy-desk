@@ -1,6 +1,6 @@
-# 26 · Markus VWAP Band Pullbacks: Rules for the Backtest (draft v0.1)
+# 26 · Markus VWAP Band Pullbacks: Rules for the Backtest (draft v0.2)
 
-**Status:** draft v0.1, 2027-01-02. This is not locked yet. Lines marked **[assumed]** are Claude's defaults where Daniel's rules leave a gap, and the five **open questions** at the end need his answer. Once he answers, this file becomes v1.0: the YAML in §10 is frozen and hashed, and the backtest refuses to run against any other version (the `event-study-ranges` method).
+**Status:** draft v0.2, 2027-01-02. This is not locked yet. v0.2 takes Daniel's answers: 24/7 crypto, previous-period bands that keep developing, ATR(14) on each chart, yearly on the 4-hour chart, and a stop 1 ATR beyond the line. Lines marked **[assumed]** are Claude's defaults where the rules still leave a gap. Once the two **open questions** at the end are settled, this file becomes v1.0: the YAML in §10 is frozen and hashed, and the backtest refuses to run against any other version (the `event-study-ranges` method).
 
 **Scope:** VWAP ±1σ bands only. Value area and POC are a separate strategy with their own rules later.
 
@@ -10,20 +10,24 @@
 
 ## 1. Data
 - **Instruments:** Coinbase BTC-USD and ETH-USD, every trade, from the T27 archive on the Mac (`~/EnergyDeskData/trades`). Bands and bars are built from trades, not from vendor bars.
-- **Hours [assumed; open question 1]:** the CME Globex calendar. A trade date runs from the Globex open at 17:00 Chicago time (daylight-saving aware) on the evening before it, until 16:00 the next afternoon. Crypto trades outside those hours are **left out of everything**: the daily 16:00–17:00 CT hour and the weekend from Friday 16:00 to Sunday 17:00 CT. This mirrors a CME crypto futures chart. Exchange holidays are ignored (weekdays count as trade dates).
-- **Periods tested:** discovery is 2022-01-03 to 2024-12-31 and holdout is 2025-01-01 to 2026-12-31, both dated by the signal bar.
-- **Warm-up:** the archive starts 2022-01-01, so the previous-period lines exist only once one full period has passed. Previous-yearly lines start in 2023, previous-quarterly lines in Q2 2022, and so on. ATR needs 14 bars on each chart before any line can arm.
+- **Hours (Daniel: 24/7 crypto):** every trade counts, weekends included. The day boundary is the Globex open, 17:00 Chicago time, daylight-saving aware.
+  - **Sessions [assumed; open question 1]:** every calendar day D is a session, from 17:00 CT on day D−1 to 17:00 CT on day D. That makes 7 sessions a week, and the Saturday and Sunday sessions belong to the week that is ending.
+- **Periods tested:** discovery is 2022-01-01 to 2024-12-31 and holdout is 2025-01-01 to 2026-12-31, both dated by the signal bar.
+- **Warm-up:**
+  - The archive starts 2022-01-01 00:00 UTC, one hour after the Globex-style anchor of 2021-12-31 17:00 CT. So the 2022 yearly, Q1 and January developing lines start at the first archived trade, one hour late. The first daily session (Jan 1, 2022) and the partial first week (it began Sunday 2021-12-26) are left out.
+  - The previous-period lines need the previous period's start, so they exist only from the second period of each kind: previous-yearly from 2023, previous-quarterly from Q2 2022, and so on.
+  - ATR needs 14 bars on each chart before any line can arm.
 
 ## 2. Periods and anchors (Daniel's rule)
-Every period starts at the **Globex open of its first trade date**, so the anchor is 17:00 CT on the evening before that date.
+Every period starts at the **Globex open, 17:00 CT, on the evening before its first day**.
 
-| Period | Starts at the Globex open of… | Example |
+| Period | Starts at | Example |
 |---|---|---|
-| Daily | each trade date | Tuesday's daily begins Monday 17:00 CT |
-| Weekly | the week's first trade date | Sunday 17:00 CT |
-| Monthly | the first trade date in the month | the month begins on a Tuesday → Monday 17:00 CT; the 1st falls on a Sunday → Sunday 17:00 CT (Monday is the first trade date) |
-| Quarterly | the first trade date of Jan, Apr, Jul, Oct | 2026-07-01 (Wed) → Tue 2026-06-30 17:00 CT |
-| Yearly | the first trade date of January | 2027-01-01 (Fri) → Thu 2026-12-31 17:00 CT |
+| Daily | 17:00 CT the evening before each calendar day | Tuesday's daily begins Monday 17:00 CT |
+| Weekly | Sunday 17:00 CT | the Globex weekly open |
+| Monthly | 17:00 CT the evening before the 1st | the month begins on a Tuesday → Monday 17:00 CT (Daniel's example) |
+| Quarterly | 17:00 CT the evening before Jan 1, Apr 1, Jul 1, Oct 1 | 2026-07-01 (Wed) → Tue 2026-06-30 17:00 CT |
+| Yearly | 17:00 CT on Dec 31 | 2027 → Thu 2026-12-31 17:00 CT |
 
 ## 3. The lines
 For each period there are **two sets**, each with a **+1σ** and a **−1σ** line. That makes 5 periods × 2 sets × 2 = **20 lines** at any moment. The VWAP centre line is computed but is not a trading line.
@@ -32,22 +36,22 @@ For each period there are **two sets**, each with a **+1σ** and a **−1σ** li
   - VWAP = Σ(price·size) / Σsize, over the trades since the anchor.
   - σ = √(Σ(price²·size) / Σsize − VWAP²): the volume-weighted standard deviation of trade prices since the anchor.
   - The lines are VWAP ± 1σ. The T27 minute files hold these sums, so the values are exact.
-  - **[assumed; open question 5]** This is the volume-weighted, every-trade σ. Her Sierra study may compute σ another way (bar-based, or not volume-weighted), which would move the bands.
-- **Previous-period set [assumed; open question 2]:** the previous period's developing VWAP ± 1σ as they stood at its last trade, held **flat** through the whole current period. At each new period the developing set resets, and the set that just ended becomes the new previous set.
+  - **[assumed; open question 2]** This is the volume-weighted, every-trade σ. Her Sierra study may compute σ another way (bar-based, or not volume-weighted), which would move the bands.
+- **Previous-period set (Daniel: keeps developing):** the VWAP and ±1σ anchored at the **previous** period's start, which keep taking in every trade through the current period, so they keep moving. At each new period the anchors move up by one period. The new developing set starts from the new period's start, and the previous set is now anchored at the start of the period that just ended.
 - **Value at a bar:** a line's value at a bar is its value at that bar's close, as the chart draws it. Entries are at the close, so nothing later is used.
 
 ## 4. Which chart each period is traded on (Daniel's rule)
 | Period | Chart |
 |---|---|
-| Yearly | daily **[assumed; open question 3: daily or 4-hour]** |
+| Yearly | 4-hour (Daniel) |
 | Quarterly | 1-hour |
 | Monthly | 30-minute |
 | Weekly | 5-minute |
 | Daily | 1-minute |
 
-Bars are built from the trades in the Globex hours of §1, aligned to the trade date (a 1-hour bar starts on the hour). A period's lines are armed, tagged and traded **only on its own chart**. Other periods' lines count only for confluence (§6).
+Bars are built from every trade and aligned to the 17:00 CT session start: 4-hour bars start at 17:00, 21:00, 01:00, 05:00, 09:00 and 13:00 CT, and shorter bars on their own boundaries. A period's lines are armed, tagged and traded **only on its own chart**. Other periods' lines count only for confluence (§6).
 
-- **ATR [assumed; open question 3]:** ATR(14), Wilder smoothing of true range, on that same chart. Its value at a bar includes the bar.
+- **ATR (Daniel):** ATR(14) on that same chart, using Wilder smoothing of true range **[assumed: Wilder]**. Its value at a bar includes the bar.
 
 ## 5. The signal (Daniel's rule, written as a state machine per line)
 For each of a chart's 4 lines (developing ±1, previous ±1):
@@ -76,7 +80,7 @@ The same rule covers both of Daniel's setups, because it only asks which side pr
 - **Primary:** the signed move from entry to the close 20 bars later on the entry chart, in that chart's ATR. It is positive when the trade direction was right. **[assumed: 20 bars]**
 - **Secondary, provisional bracket** (`ml4t-triple-barrier`):
   - target: the opposite line of the same set (long off −1 → the +1 line, using its value at each later bar);
-  - stop: **1 ATR beyond the tagged line [assumed; open question 4]**;
+  - stop: **1 ATR beyond the tagged line** (Daniel);
   - time limit: 50 bars.
   It is reported as the share of signals reaching the target first, and the average result in R.
 - **Also recorded:** largest favourable and adverse moves within 50 bars (MFE/MAE, in ATR).
@@ -105,15 +109,15 @@ The same rule covers both of Daniel's setups, because it only asks which side pr
   - A second reader checks the code against this file line by line before results are shown.
 - **Seed:** 20270102.
 
-## 10. Pre-registration (frozen at v1.0; values below are the v0.1 defaults)
+## 10. Pre-registration (frozen at v1.0; values below are the v0.2 draft)
 ```yaml
 study: markus-vwap-band-pullbacks
-version: 0.1-draft
+version: 0.2-draft
 instruments: [coinbase:BTC-USD, coinbase:ETH-USD]
-source: T27 archive (every trade), Globex hours only (weekend and 16:00-17:00 CT excluded)
-anchor: globex_open 17:00 America/Chicago, evening before the period's first trade date
-periods: {daily: 1m, weekly: 5m, monthly: 30m, quarterly: 1h, yearly: 1D}
-lines: {sets: [developing, previous_flat_final], bands: [+1sd, -1sd], sd: volume_weighted_every_trade}
+source: T27 archive (every trade, 24/7, weekends included)
+anchor: 17:00 America/Chicago on the evening before the period's first calendar day (sessions every day, weekly from Sunday 17:00)
+periods: {daily: 1m, weekly: 5m, monthly: 30m, quarterly: 1h, yearly: 4h}
+lines: {sets: [developing, previous_still_developing], bands: [+1sd, -1sd], sd: volume_weighted_every_trade}
 atr: {length: 14, smoothing: wilder, chart: own}
 arm: {distance_atr: 2.0, measure: bar_extreme}
 tag: {rule: bar_reaches_line, close_beyond_required: false}
@@ -127,17 +131,21 @@ active_higher_period: {bars_own_chart: 20, ends_early_on_bracket_exit: true}
 combos: 31
 controls: {per_signal_max: 30, min: 10, same: [chart, direction, hour_bucket], window_trade_dates: 5, min_gap_bars: 10}
 tests: {per_combo: sign_flip, confluence: spearman, bh_q: 0.10, family: 36}
-discovery: [2022-01-03, 2024-12-31]
+discovery: [2022-01-01, 2024-12-31]
 holdout: [2025-01-01, 2026-12-31]
 verdicts: [replicated, not replicated, holdout too small, not significant, too few to judge]
 seed: 20270102
 ```
 
 ## 11. Open questions for Daniel
-1. **Instrument and hours:** do you trade this on CME futures (Globex hours) or on 24/7 crypto? The default drops weekend and 16:00–17:00 CT crypto trades to mirror CME. If you trade 24/7 crypto, we need a rule for where the weekend goes.
-2. **"Extension of the previous period":** is it the previous period's final VWAP ±1σ held flat (default), or the previous period's VWAP carried on and still developing?
-3. **ATR and the yearly chart:** ATR(14) on each level's own chart (default)? Yearly on the daily chart (default) or the 4-hour?
-4. **Stop for scoring:** 1 ATR beyond the tagged line (default), or what do you use?
-5. **σ in her Sierra study:** every trade, volume-weighted (default), or bar-based? A screenshot of the study's settings would settle it.
+1. **Weekend sessions:** with 24/7 crypto, the default gives every calendar day its own daily session, from 17:00 CT the evening before, with Saturday and Sunday belonging to the ending week. Is that how your charts draw it? The alternative is to fold the weekend into Monday's session.
+2. **σ in her Sierra study:** every trade, volume-weighted (default), or bar-based? A screenshot of the VWAP study's settings would settle it, because it moves every band.
 
-**Also assumed, to review when convenient:** confluence within 0.5 ATR; primary horizon 20 bars; a higher-period signal stays active for 20 bars of its own chart.
+**Answered 2027-01-02:**
+- 24/7 crypto, not CME hours.
+- The previous-period bands keep developing.
+- ATR(14) on each chart.
+- Yearly on the 4-hour chart.
+- Stop 1 ATR beyond the tagged line.
+
+**Also assumed, to review when convenient:** confluence within 0.5 ATR; primary horizon 20 bars; a higher-period signal stays active for 20 bars of its own chart; Wilder ATR.
