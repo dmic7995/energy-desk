@@ -868,15 +868,16 @@ tbody tr:hover { background: var(--surface-alt); }
 
     .topbar {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 0 12px;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 0 8px;
       padding: calc(8px + env(safe-area-inset-top, 0px)) 16px 8px;
     }
     .topbar .fleuron, .brand .subtitle { display: none; }
     .brand h1 { font-size: 1.35rem; white-space: nowrap; }
     .top-actions { display: contents; }
     #asof-badge { grid-area: 2 / 1; justify-self: start; min-width: 0; padding: 0; border: 0; background: none; color: var(--muted); font-size: 0.75rem; }
-    #theme-toggle { grid-area: 1 / 2 / 3 / 3; align-self: center; min-height: 40px; }
+    #jump-btn { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+    #theme-toggle { grid-area: 1 / 3 / 3 / 4; align-self: center; }
 
     .tabbar {
       position: fixed;
@@ -1266,3 +1267,12 @@ dialog.edp[open] { animation: edp-in 0.18s var(--ease-glide); }
 .note-more:hover { color: var(--accent); }
 .note-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 640px) { .note-more { min-height: 44px; } }
+
+/* Compact phone header: icon buttons, epigraph on larger screens only (T8) */
+#theme-toggle { display: inline-flex; align-items: center; gap: 6px; }
+.jb-ico, .tt-ico { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 640px) {
+  .epigraph-bar { display: none; }
+  .jb-text, .tt-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  #jump-btn, #theme-toggle { min-width: 44px; min-height: 44px; padding: 0; justify-content: center; gap: 0; }
+}

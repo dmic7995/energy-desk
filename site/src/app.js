@@ -43,7 +43,8 @@
     document.documentElement.dataset.theme = mode;
     if (choice === 'sapphire') document.documentElement.dataset.variant = 'sapphire';
     else delete document.documentElement.dataset.variant;
-    $('#theme-toggle').textContent = 'Theme: ' + THEME_LABEL[choice];
+    const tt = $('#theme-toggle .tt-text') || $('#theme-toggle');
+    if (tt) tt.textContent = 'Theme: ' + THEME_LABEL[choice];
     const ep = EPIGRAPHS[mode];
     const eq = $('#epigraph-text'), er = $('#epigraph-ref');
     if (eq) eq.textContent = ep.quote;
