@@ -1258,3 +1258,11 @@ dialog.edp[open] { animation: edp-in 0.18s var(--ease-glide); }
 @media (prefers-reduced-motion: reduce) { dialog.edp[open] { animation: none; } }
 
 @media (max-width: 640px) { #board-table .mb-name, #board-table thead th:nth-child(2) { display: none; } }
+
+/* Card method notes: one line by default, full text on demand (T7) */
+.card-note { margin-bottom: 2px; }
+.card-note:not(.open) { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.note-more { background: none; border: 0; padding: 0 0 6px; font: 0.78rem var(--sans); color: var(--muted); text-decoration: underline; cursor: pointer; min-height: 36px; }
+.note-more:hover { color: var(--accent); }
+.note-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .note-more { min-height: 44px; } }

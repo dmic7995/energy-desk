@@ -2258,8 +2258,32 @@
   $('#wire-search').addEventListener('input', renderWireAndDevs);
   $('#briefs-search').addEventListener('input', renderBriefs);
 
+  function foldNotes() {
+    let n = document.querySelectorAll('.card-note').length;
+    document.querySelectorAll('.card > .card-head + p.muted').forEach((p) => {
+      if (p.id || p.classList.length !== 1 || p.closest('.ua-host, #pulse')) return;
+      if ((p.textContent || '').trim().length < 120) return;
+      const id = `note-${++n}`;
+      p.id = id;
+      p.classList.add('card-note');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'note-more';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-controls', id);
+      btn.textContent = 'More';
+      btn.addEventListener('click', () => {
+        const open = p.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+        btn.textContent = open ? 'Less' : 'More';
+      });
+      p.insertAdjacentElement('afterend', btn);
+    });
+  }
+
   // ---------------- Boot ----------------
   async function boot() {
+    foldNotes();
     loadUcLocal();
     const [summary, stocks, live] = await Promise.all([
       getJSON('./data/summary.json'),
@@ -2290,6 +2314,7 @@
 
     routeFromHash();
     window.addEventListener('hashchange', routeFromHash);
+    foldNotes();
   }
 
   function routeFromHash() {
