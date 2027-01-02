@@ -37,9 +37,12 @@
     if (xs.length < 2) return '<span class="muted">—</span>';
     const W = 84, H = 22, lo = Math.min(...xs), hi = Math.max(...xs), span = hi - lo || 1;
     const pts = xs.map((v, i) => `${(i / (xs.length - 1) * W).toFixed(1)},${(H - 2 - (v - lo) / span * (H - 4)).toFixed(1)}`).join(' ');
-    const up = xs[xs.length - 1] >= xs[0];
+    const first = xs[0], last = xs[xs.length - 1];
+    const up = last >= first;
+    const chg = rate ? (last - first) * 100 : (first !== 0 ? (last / first - 1) * 100 : null);
     const label = `Six-month closes, ${up ? 'higher' : 'lower'} than six months ago`;
-    return `<svg class="mb-spark ${up ? 'up' : 'down'}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${label}${rate ? ' (yield)' : ''}"><polyline points="${pts}"/><circle cx="${W}" cy="${pts.split(' ').pop().split(',')[1]}" r="1.8"/></svg>`;
+    const svg = `<svg class="mb-spark ${up ? 'up' : 'down'}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${label}${rate ? ' (yield)' : ''}"><polyline points="${pts}"/><circle cx="${W}" cy="${pts.split(' ').pop().split(',')[1]}" r="1.8"/></svg>`;
+    return `<span class="mb-spark-cell">${svg}<span class="mb-spark-chg">${sgn(chg, rate ? 0 : 1, rate ? ' bp' : '%')}</span></span>`;
   }
   function rangeBar(p) {
     if (!fin(p)) return '<span class="muted">—</span>';
