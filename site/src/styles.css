@@ -1166,7 +1166,7 @@ g.has-pop:focus-visible > rect:first-of-type, g.has-pop:hover > rect:first-of-ty
 /* ---------- I. Today → Desk Pulse (tracker/desk_pulse.js) ---------- */
 .pl-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 0.78rem var(--mono); }
 .pl-count { padding: 1px 8px; border-radius: var(--radius-sm); border: 1px solid var(--line); }
-.pl-count.tone-alert { border-color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pl-count.tone-alert { border-color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); color: var(--warn); font-weight: 500; }
 .pulse { display: grid; gap: var(--space-4); }
 .pl-group { display: grid; gap: var(--space-2); }
 .pl-gname { margin: 0; font: 500 0.82rem/1.2 var(--sc); letter-spacing: 0.02em; color: var(--muted); }
@@ -1178,7 +1178,8 @@ g.has-pop:focus-visible > rect:first-of-type, g.has-pop:hover > rect:first-of-ty
   transition: transform 0.16s var(--ease-glide), border-color 0.16s var(--ease-glide), background-color 0.16s var(--ease-glide); }
 .pulse-tile:hover { transform: translateY(-1px); border-color: var(--muted); }
 .pulse-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.pulse-tile.tone-alert { border-color: var(--warn); box-shadow: inset 3px 0 0 var(--warn); background: color-mix(in srgb, var(--warn) 7%, var(--surface)); }
+.pulse-tile.tone-alert { border-color: var(--warn); box-shadow: inset 4px 0 0 var(--warn); background: color-mix(in srgb, var(--warn) 12%, var(--surface)); }
+.pulse-tile.tone-alert .pl-val { color: var(--warn); }
 .pulse-tile.tone-watch { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--warn) 55%, transparent); }
 .pulse-tile.is-missing { opacity: 0.75; }
 .pl-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
