@@ -1114,6 +1114,7 @@ g.has-pop:focus-visible > rect:first-of-type, g.has-pop:hover > rect:first-of-ty
 @media (prefers-reduced-motion: reduce) {
   .ed-pop, .ed-pop.is-in, .ed-pop-in.from-right, .ed-pop-in.from-left { transition: none; animation: none; }
   .ed-more::details-content { transition: none; }
+  .skel { animation: none; }
 }
 @media print { .ed-pop { display: none !important; } }
 
@@ -1296,3 +1297,13 @@ dialog.edp[open] { animation: edp-in 0.18s var(--ease-glide); }
   content: "✠\00a0" / "";
   color: var(--accent);
 }
+
+/* Skeleton placeholders sized like the charts they become (T14) */
+.skel {
+  height: 260px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--surface-alt) 25%, var(--surface) 50%, var(--surface-alt) 75%);
+  background-size: 200% 100%;
+  animation: skel 1.4s var(--ease-glide) infinite;
+}
+@keyframes skel { to { background-position: -200% 0; } }
