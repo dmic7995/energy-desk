@@ -58,6 +58,6 @@ Pre-registered test (research/liquidity/prereg.yml v1); discovery 2018-2023, hol
 - Fri 2027-01-15: Treasury settlement; Tax due date, net +$61.0 bn (est.).
 
 ## Contract-specific context
-- Dollar index 107.00 on 2026-12-30.
+- Dollar index 107.44 on 2026-12-31.
 
 Sources: data/liquidity/ (calendar, regime, buybacks, swing_study, bars); method research/liquidity/METHOD.md.

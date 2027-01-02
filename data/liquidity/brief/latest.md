@@ -1,4 +1,4 @@
-# Liquidity brief — Fri Jan 1, 2027, 7:17 AM CT
+# Liquidity brief — Fri Jan 1, 2027, 9:42 PM CT
 
 Data as of 2026-12-30 (SOFR), calendar from 2027-01-01. Research, not a recommendation. Labels: known / announced / est.
 
@@ -29,7 +29,7 @@ Data as of 2026-12-30 (SOFR), calendar from 2027-01-01. Research, not a recommen
 Large-settlement classes use the last 252 business days: drains above +54.3 bn, paydowns below -19.4 bn.
 
 ## Buyback windows (top 50, estimated)
-- 39 of 50 companies, 77% of their market cap, are in an estimated blackout today.
+- 39 of 50 companies, 78% of their market cap, are in an estimated blackout today.
 - Estimated releases in the next 10 sessions: JPM 01-13, BAC 01-14, WFC 01-14, BLK 01-15, MS 01-15, GS 01-15.
 - Rule: blackout from 14 days before the quarter-end through the first business day after the earnings 8-K; open from the second business day after it. 10b5-1 plans keep buying through blackouts.
 

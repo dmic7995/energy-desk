@@ -1,11 +1,11 @@
 {
  "ticker": "DINO",
- "generated_at": "2026-12-31T22:37-06:00",
+ "generated_at": "2027-01-01T21:42-06:00",
  "regime": [
   "Funding pressure, at the ceiling: SOFR 4.20% is +5 bp to IORB 4.15%; standing repo rate 4.25%.",
   "ON RRP buffer drained at $22.3 bn: drains now fall on reserves.",
   "Reserves $2,954 bn on 2026-12-30 (+43 bn over 4 weeks).",
-  "TGA $925 bn vs Treasury's $850 bn assumption for 2026-12-31: $75 bn to run down (adds)."
+  "TGA $925 bn vs Treasury's $1,000 bn assumption for 2027-03-31: $75 bn still to raise (drain)."
  ],
  "sources": [
   "data/liquidity/buybacks.json",
@@ -15,8 +15,8 @@
  "company": {
   "name": "HF Sinclair Corp",
   "rank": null,
-  "market_cap_bn": 15.3,
-  "buyback_yield_pct": 5.7,
+  "market_cap_bn": 15.4,
+  "buyback_yield_pct": 5.66,
   "status_today": "blackout (estimated)",
   "fiscal_year_end": "1231",
   "note": null
@@ -101,18 +101,9 @@
  "text": [
   "Buyback window today: blackout (estimated).",
   "Next estimated release 2027-02-18 (quarter-end plus 49 days (its lag for the same fiscal quarter a year earlier)); estimated blackout 2026-12-17 to 2027-02-19.",
-  "Repurchases over the four quarters to 2026-09-30: 0.87 bn, 5.70% of market cap."
+  "Repurchases over the four quarters to 2026-09-30: 0.87 bn, 5.66% of market cap."
  ],
  "next_sessions": [
-  {
-   "date": "2026-12-31",
-   "net_bn": 54.5,
-   "label": "estimated",
-   "events": [
-    "Treasury settlement",
-    "Year-end"
-   ]
-  },
   {
    "date": "2027-01-04",
    "net_bn": null,
@@ -174,12 +165,21 @@
    "events": [
     "Treasury settlement"
    ]
+  },
+  {
+   "date": "2027-01-15",
+   "net_bn": 61.0,
+   "label": "estimated",
+   "events": [
+    "Treasury settlement",
+    "Tax due date"
+   ]
   }
  ],
  "figures": [
   {
    "label": "market cap",
-   "value": 15.3,
+   "value": 15.4,
    "unit": "$ bn",
    "source": "data/liquidity/buybacks.json (close x cover shares)",
    "confidence": "known"
@@ -194,7 +194,7 @@
   },
   {
    "label": "buyback yield",
-   "value": 5.7,
+   "value": 5.66,
    "unit": "%",
    "source": "data/liquidity/buybacks.json",
    "confidence": "known"
@@ -204,13 +204,6 @@
    "value": "2027-02-18",
    "unit": "date",
    "source": "data/liquidity/buybacks.json",
-   "confidence": "estimated"
-  },
-  {
-   "label": "net 2026-12-31",
-   "value": 54.5,
-   "unit": "$ bn",
-   "source": "data/liquidity/calendar.json",
    "confidence": "estimated"
   },
   {
@@ -237,6 +230,13 @@
   {
    "label": "net 2027-01-14",
    "value": 14.0,
+   "unit": "$ bn",
+   "source": "data/liquidity/calendar.json",
+   "confidence": "estimated"
+  },
+  {
+   "label": "net 2027-01-15",
+   "value": 61.0,
    "unit": "$ bn",
    "source": "data/liquidity/calendar.json",
    "confidence": "estimated"
@@ -312,15 +312,15 @@
    "confidence": "known"
   },
   {
-   "label": "TGA vs Treasury's 2026-12-31 assumption",
-   "value": -75.2,
+   "label": "TGA vs Treasury's 2027-03-31 assumption",
+   "value": 74.8,
    "unit": "$ bn",
    "source": "data/liquidity/regime.json (U.S. Treasury press release sb0675, Treasury Announces Marketable Borrowing Estimates)",
    "confidence": "announced"
   },
   {
    "label": "Fed bill purchases, last 4 weeks",
-   "value": 7.0,
+   "value": 4.2,
    "unit": "$ bn",
    "source": "data/liquidity/regime.json (NY Fed Treasury operations (reserve management purchases))",
    "confidence": "known"
