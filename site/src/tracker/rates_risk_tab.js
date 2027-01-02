@@ -81,7 +81,7 @@
       interaction: { mode: "index", intersect: false },
       plugins: { legend: { labels: { color: ink, boxWidth: 12 } }, tooltip: {} } }, cfg.options || {});
     for (const ax of Object.values(cfg.options.scales || {})) {
-      ax.grid = Object.assign({ color: alpha(line.startsWith("#") ? line : "#888888", 0.5) }, ax.grid || {});
+      ax.grid = Object.assign({ color: alpha(line.startsWith("#") ? line : "#888888", 0.25) }, ax.grid || {});
       ax.ticks = Object.assign({ color: muted }, ax.ticks || {});
       if (ax.title) ax.title.color = muted;
     }
@@ -201,12 +201,18 @@
     }
     await yieldFrame(); chart("curve1", c1, { type: "line", data: { datasets: sets }, options: { interaction: { mode: "nearest", intersect: false },
       scales: { x: tenorX(), y: { title: { display: true, text: "yield (%)" } } } } });
+    const endLabels = { id: "endLabels", afterDatasetsDraw(ch) { const { ctx } = ch; ctx.save();
+      ctx.font = `500 11px ${css("--sans") || "system-ui"}`; ctx.textBaseline = "middle";
+      ch.data.datasets.forEach((ds, i) => { const m = ch.getDatasetMeta(i); if (m.hidden) return;
+        for (let j = m.data.length - 1; j >= 0; j--) { if (ds.data[j] != null) { ctx.fillStyle = ds.borderColor; ctx.fillText(ds.label, m.data[j].x + 6, m.data[j].y); break; } } });
+      ctx.restore(); } };
     const h = c.history;
-    await yieldFrame(); chart("curve2", c2, { type: "line", data: { labels: h.date, datasets: [
+    await yieldFrame(); chart("curve2", c2, { type: "line", plugins: [endLabels], data: { labels: h.date, datasets: [
       { label: "10-year", data: h["10Y"], borderColor: acc, borderWidth: 1.5, pointRadius: 0, spanGaps: true },
       { label: "2-year", data: h["2Y"], borderColor: mut, borderWidth: 1, pointRadius: 0, spanGaps: true },
-      { label: "10y – 2y (percentage points)", data: h.s10_2, borderColor: line, borderWidth: 1, borderDash: [3, 3], pointRadius: 0, spanGaps: true }] },
-      options: { scales: { x: timeX(h.date), y: { title: { display: true, text: "percent / percentage points" } } } } });
+      { label: "10y – 2y (percentage points)", data: h.s10_2, borderColor: css("--gilt"), borderWidth: 1.5, borderDash: [3, 3], pointRadius: 0, spanGaps: true }] },
+      options: { layout: { padding: { right: 110 } }, plugins: { legend: { display: false }, tooltip: {} },
+        scales: { x: timeX(h.date), y: { title: { display: true, text: "percent / percentage points" } } } } });
   }
 
   // ----------------------------------------------------------------------------------- swaps
