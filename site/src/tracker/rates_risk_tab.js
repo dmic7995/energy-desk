@@ -39,6 +39,7 @@
     const s = Math.abs(v).toFixed(d) + unit;
     return v > 0 ? "+" + s : v < 0 ? "−" + s : s;
   };
+  const bp = (v) => (v == null || !isFinite(v) ? null : v * 100);
   const tone = (v) => (v == null ? "" : v > 0 ? "var(--data-up)" : v < 0 ? "var(--data-down)" : "var(--data-neutral)");
   const dateText = (s) => (s ? new Date(s.slice(0, 10) + "T00:00:00Z").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "—");
   async function load(path) {
@@ -160,11 +161,11 @@
     H.replaceChildren();
     if (!c) return H.append(note("The Treasury curve isn't available yet (data/rates/curve.json)."));
     const P = c.par, B = c.brief_inputs || {};
-    H.append(el("h3", { text: `10-year Treasury par yield ${pctv(P["10Y"])} on ${dateText(c.as_of)}; 10y–2y slope ${signed(B.slope_10y_2y_pct, 2, " pts")}` }),
+    H.append(el("h3", { text: `10-year Treasury par yield ${pctv(P["10Y"])} on ${dateText(c.as_of)}; 10y–2y slope ${signed(bp(B.slope_10y_2y_pct), 0, " bp")}` }),
       el("div", { class: "kpi-row" },
         kpi("3-month bill", pctv(P["3M"]), "par yield"), kpi("2-year", pctv(P["2Y"]), "par yield"),
         kpi("10-year", pctv(P["10Y"]), `zero ${pctv(B.rf_10y_zero_cc_pct)} (continuous)`), kpi("30-year", pctv(P["30Y"]), "par yield"),
-        kpi("10y – 3m", signed(B.slope_10y_3m_pct, 2, " pts"), "curve slope", tone(B.slope_10y_3m_pct))));
+        kpi("10y – 3m", signed(bp(B.slope_10y_3m_pct), 0, " bp"), "curve slope", tone(B.slope_10y_3m_pct))));
     H.append(curveShape(c));
     const [w1, c1] = canvas("curve1", 280, "Treasury par and zero curves today, with the par curve a week, a month and a year earlier");
     const [w2, c2] = canvas("curve2", 240, "Treasury 2-year and 10-year par yields and the 10y–2y slope since 1990");
@@ -204,7 +205,7 @@
     await yieldFrame(); chart("curve2", c2, { type: "line", data: { labels: h.date, datasets: [
       { label: "10-year", data: h["10Y"], borderColor: acc, borderWidth: 1.5, pointRadius: 0, spanGaps: true },
       { label: "2-year", data: h["2Y"], borderColor: mut, borderWidth: 1, pointRadius: 0, spanGaps: true },
-      { label: "10y – 2y (pts)", data: h.s10_2, borderColor: line, borderWidth: 1, borderDash: [3, 3], pointRadius: 0, spanGaps: true }] },
+      { label: "10y – 2y (percentage points)", data: h.s10_2, borderColor: line, borderWidth: 1, borderDash: [3, 3], pointRadius: 0, spanGaps: true }] },
       options: { scales: { x: timeX(h.date), y: { title: { display: true, text: "percent / percentage points" } } } } });
   }
 
