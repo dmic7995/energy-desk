@@ -157,16 +157,11 @@ const P = ${JSON.stringify(P)};
 const C = ${JSON.stringify({ X0, X1, Z0, Z1, B_BACK, B_FRONT, WALL_FACE, Z_REST, DIAL })};
 const q = new URLSearchParams(location.search);
 const SCHEMES = {
-  petrol:   { page:"#F4F5F2", card:"#FCFDFA", paper:"#FCFDFA", text:"#435960", strong:"#0F262D", muted:"#435960" },
-  green:    { page:"#EFE6D3", card:"#FAF5EA", paper:"#FAF5EA", text:"#45544B", strong:"#132920", muted:"#45544B" },
-  navy:     { page:"#FAF6E9", card:"#FFFDF7", paper:"#FFFDF7", text:"#4F5869", strong:"#1B2A49", muted:"#4F5869" },
-  black:    { page:"#FAF6E9", card:"#FFFDF7", paper:"#FFFDF7", text:"#52504A", strong:"#141414", muted:"#52504A" },
+  navy:     { page:"#FAF6E9", card:"#FDFBF5", paper:"#FDFBF5", text:"#4C576C", strong:"#0F1728", muted:"#4C576C" },
+  petrol:   { page:"#F4F5F2", card:"#FAFBF9", paper:"#FAFBF9", text:"#2F6471", strong:"#082A33", muted:"#2F6471" },
+  mensura:  { page:"#F7F0DE", card:"#FDFAF2", paper:"#FDFAF2", text:"#5A4E3E", strong:"#22190F", muted:"#7A6A52" },
   sapphire: { page:"#0A0F1F", card:"#0F1A33", paper:"#0F1A33", face:"#142347", top:"#182B54", "shade-0":"#0C152B", "shade-1":"#0E1832", "shade-2":"#101C3A", "shade-3":"#122042", "lit-top":"#23468F", "lit-shade":"#1A3670", hi:"#DCE7FF", mid:"#6E9BFF", lo:"#365394", faint:"#213463", halo:"#050812", dot:"#E8EEFF", text:"#9AAAD0", strong:"#E8EEFF", muted:"#9AAAD0" },
-  cognac:   { page:"#1A120D", card:"#2D1F16", paper:"#2D1F16", face:"#3A281D", top:"#442F22", "shade-0":"#221710", "shade-1":"#271B13", "shade-2":"#2B1E15", "shade-3":"#302117", "lit-top":"#6B4429", "lit-shade":"#54341F", hi:"#F7EFE7", mid:"#E08A52", lo:"#7D4E32", faint:"#4D3222", halo:"#0F0A07", dot:"#F2AE3D", text:"#C9B09B", strong:"#F7EFE7", muted:"#C9B09B" },
-  emerald:  { page:"#06120D", card:"#0C1E16", paper:"#0C1E16", face:"#132D21", top:"#173628", "shade-0":"#081710", "shade-1":"#0A1B13", "shade-2":"#0C2017", "shade-3":"#0E241A", "lit-top":"#1C6B4A", "lit-shade":"#155238", hi:"#D8F5E9", mid:"#3EE6B0", lo:"#256E55", faint:"#174232", halo:"#030A07", dot:"#E8F7F1", text:"#95BDAE", strong:"#E8F7F1", muted:"#95BDAE" },
-  ruby:     { page:"#0E0B0B", card:"#161111", paper:"#161111", face:"#221919", top:"#2B1F1F", "shade-0":"#110D0D", "shade-1":"#140F0F", "shade-2":"#181212", "shade-3":"#1C1515", "lit-top":"#8B1A1A", "lit-shade":"#691414", hi:"#F7DCDC", mid:"#E0625F", lo:"#7A3333", faint:"#472020", halo:"#080505", dot:"#FF5C67", text:"#C9ADAB", strong:"#F7EDEC", muted:"#C9ADAB" },
-  amethyst: { page:"#0D0818", card:"#160D28", paper:"#160D28", face:"#22153D", top:"#2A1A4A", "shade-0":"#110A20", "shade-1":"#140C26", "shade-2":"#180E2E", "shade-3":"#1C1136", "lit-top":"#5B2A9E", "lit-shade":"#442078", hi:"#E9DDFC", mid:"#BD6BFF", lo:"#5E3E8C", faint:"#372357", halo:"#07040F", dot:"#F2EDFB", text:"#BCA9DB", strong:"#F2EDFB", muted:"#BCA9DB" },
-  ocean:    { page:"#05080A", card:"#0A1215", paper:"#0A1215", face:"#101D22", top:"#14242A", "shade-0":"#070D0F", "shade-1":"#091013", "shade-2":"#0B1418", "shade-3":"#0D181C", "lit-top":"#2F7A70", "lit-shade":"#225C54", hi:"#D9F3F5", mid:"#7AD6C6", lo:"#346661", faint:"#1D3B3B", halo:"#020405", dot:"#2DE2FF", text:"#96B8BF", strong:"#E4EEF0", muted:"#96B8BF" }
+  nocturne: { page:"#0B1528", card:"#12213D", paper:"#12213D", face:"#172A4A", top:"#1A2F52", "shade-0":"#0F1D36", "shade-1":"#11203B", "shade-2":"#132440", "shade-3":"#152845", "lit-top":"#23406B", "lit-shade":"#1B3358", hi:"#D6E4F5", mid:"#6F8DB5", lo:"#3C5478", faint:"#26395A", halo:"#060D1A", dot:"#EEF4FC", text:"#9EB8D9", strong:"#EEF4FC", muted:"#6F8DB5" }
 };
 const sc = SCHEMES[(q.get("scheme") || "").toLowerCase()];
 if (sc) Object.entries(sc).forEach(([k, v]) => document.body.style.setProperty("--anatomy-" + k, v));
@@ -265,7 +260,7 @@ load().catch((err) => { readout.textContent = "Not available: " + err.message; i
 `;
 
 const DESK = theme === "light"
-  ? ".iso[data-theme=\"light\"]{--anatomy-page:#F4F5F2;--anatomy-card:#FCFDFA;--anatomy-paper:#FCFDFA;--anatomy-text:#435960;--anatomy-strong:#0F262D;--anatomy-muted:#435960;--anatomy-mono:'IBM Plex Mono',ui-monospace,monospace}"
+  ? ".iso[data-theme=\"light\"]{--anatomy-page:#FAF6E9;--anatomy-card:#FDFBF5;--anatomy-paper:#FDFBF5;--anatomy-text:#4C576C;--anatomy-strong:#0F1728;--anatomy-muted:#4C576C;--anatomy-mono:'IBM Plex Mono',ui-monospace,monospace}"
   : ".iso{--anatomy-page:#0A0F1F;--anatomy-card:#0F1A33;--anatomy-paper:#0F1A33;--anatomy-face:#142347;--anatomy-top:#182B54;--anatomy-shade-0:#0C152B;--anatomy-shade-1:#0E1832;--anatomy-shade-2:#101C3A;--anatomy-shade-3:#122042;--anatomy-lit-top:#23468F;--anatomy-lit-shade:#1A3670;--anatomy-hi:#DCE7FF;--anatomy-mid:#6E9BFF;--anatomy-lo:#365394;--anatomy-faint:#213463;--anatomy-halo:#050812;--anatomy-dot:#E8EEFF;--anatomy-text:#9AAAD0;--anatomy-strong:#E8EEFF;--anatomy-muted:#9AAAD0;--anatomy-mono:'IBM Plex Mono',ui-monospace,monospace}";
 const body = k.plateHtml({
   fig: "Fig 1", title: "Two series, one path", hint: "Scrub with ← →",

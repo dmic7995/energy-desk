@@ -30,6 +30,9 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from scheme_gate import check_schemes  # noqa: E402  (T28 colour-meaning gate)
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 AXE_PATH = REPO_ROOT / "tools" / "vendor" / "axe.min.js"
 
@@ -295,6 +298,7 @@ def run_audit(dist_dir: Path, axe_js: str) -> dict:
         "home_requests": 0,
         "views": {},
         "dark_theme": {},
+        "scheme_axe": {},
         "tabula": {},
         "mobile": {},
         "break_ui": {},
@@ -434,24 +438,22 @@ def run_audit(dist_dir: Path, axe_js: str) -> dict:
                 got = page.evaluate("[...document.querySelectorAll('section.panel')].filter(s => !s.hidden).map(s => s.id)")
                 report["hash_routes"]["change " + h] = {"want": want, "got": got}
 
-            # Check dark theme (Sapphire) via the 10-scheme selector on first tab
+            # Every scheme in the menu, on the first tab (T28). Ends on navy, the default light scheme.
             tabs.nth(0).click()
             page.wait_for_timeout(200)
             toggle = page.locator("#theme-toggle")
             if toggle.count() > 0:
-                toggle.click()
-                page.wait_for_timeout(150)
-                sapphire = page.locator('#theme-menu button[data-scheme="sapphire"]')
-                if sapphire.count() > 0:
-                    sapphire.click()
-                page.wait_for_timeout(250)
-                axe_dark = page.evaluate("async () => await axe.run(document)")
-                report["dark_theme"] = summarize_axe(axe_dark)
-                toggle.click()
-                page.wait_for_timeout(150)
-                petrol = page.locator('#theme-menu button[data-scheme="petrol"]')
-                if petrol.count() > 0:
-                    petrol.click()  # restore default light scheme
+                for sid in ("sapphire", "nocturne", "petrol", "mensura", "navy"):
+                    toggle.click()
+                    page.wait_for_timeout(150)
+                    item = page.locator(f'#theme-menu button[data-scheme="{sid}"]')
+                    if item.count() == 0:
+                        report["scheme_axe"][sid] = None
+                        continue
+                    item.click()
+                    page.wait_for_timeout(250)
+                    report["scheme_axe"][sid] = summarize_axe(page.evaluate("async () => await axe.run(document)"))
+                report["dark_theme"] = report["scheme_axe"].get("sapphire") or {}
 
             ctx.close()
 
@@ -538,6 +540,17 @@ def run_audit(dist_dir: Path, axe_js: str) -> dict:
     # Evaluate gates
     failures = []
     warnings = []
+    sg = check_schemes(REPO_ROOT / "site" / "src" / "tokens.css", REPO_ROOT / "site" / "src" / "app.js")
+    report["scheme_gate"] = sg
+    failures.extend(f"scheme: {m}" for m in sg["failures"])
+    warnings.extend(f"scheme: {m}" for m in sg["warnings"])
+    for sid, r in report.get("scheme_axe", {}).items():
+        if r is None:
+            failures.append(f"scheme {sid} is missing from the theme menu")
+            continue
+        c, se = r["by_impact"].get("critical", 0), r["by_impact"].get("serious", 0)
+        if c or se:
+            failures.append(f"scheme:{sid} axe critical={c} serious={se}")
     for u in sorted(set(report.get("offsite_requests", []))):
         failures.append(f"request to another host: {u}")
     for r in sorted(set(report.get("failed_requests", []))):
