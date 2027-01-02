@@ -1597,7 +1597,6 @@
 
     // what the desk holds, said once as a line (the pulse above is the answer to "what is unusual")
     $('#overview-kpis').textContent = `Desk holds ${Object.keys(S).length} market series · ${covCount} covered names (${qCount} more queued) · ${setupItems.length} swing setups${STATE.setups && STATE.setups.asof ? ' screened ' + STATE.setups.asof : ''} · ${briefFiles.length} briefs and workbooks.`;
-    loadScript('./tracker/desk_pulse.js').then(() => { if (window.DeskPulse) window.DeskPulse.fillCoverage(); });
 
     await new Promise((r) => setTimeout(r, 16));
     const tb = $('#ov-stocks-table tbody');
@@ -1620,6 +1619,7 @@
 
     tb.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
     tb.querySelectorAll('[data-open-gold]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openGold, true)));
+    loadScript('./tracker/desk_pulse.js').then(() => { if (window.DeskPulse) window.DeskPulse.fillCoverage(); });
 
     await new Promise((r) => setTimeout(r, 0));
 
@@ -1790,10 +1790,11 @@
           ${briefHit ? `<a class="btn-primary" href="${esc(briefHit.href)}" target="_blank" rel="noopener">Open Brief ↗</a>` : `<button type="button" class="btn-sm" data-build-brief="${esc(r.ticker)}">+ Build Brief</button>`}
         </td>
       </tr>`;
-    }).join('') || '<tr><td colspan="9" class="muted">No coverage rows loaded yet.</td></tr>';
+    }).join('') || '<tr><td colspan="11" class="muted">No coverage rows loaded yet.</td></tr>';
 
     tb.querySelectorAll('[data-open-tabula]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openTabula, false)));
     tb.querySelectorAll('[data-open-gold]').forEach((b) => b.addEventListener('click', () => openInTabula(b.dataset.openGold, true)));
+    loadScript('./tracker/desk_pulse.js').then(() => { if (window.DeskPulse) window.DeskPulse.fillCoverage(); });
   }
 
   function renderWireAndDevs() {

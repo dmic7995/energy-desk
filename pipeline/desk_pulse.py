@@ -202,7 +202,7 @@ def unusual_tile() -> dict:
     u = m.get("unusual") or []
     z = m.get("unusual_z", 2.5)
     tone = "watch" if u else "calm"
-    sub = f"series moved {z:g}σ or more against their own last 60 moves; listed below the tiles" if u else f"No series moved {z:g}σ or more on its last bar"
+    sub = f"series moved {z:g}σ or more against their own last 60 moves; listed below" if u else f"No series moved {z:g}σ or more on its last bar"
     return _tile("unusual", "Unusual moves", str(len(u)), sub,
                  tone, m.get("as_of"), src, jump, items=[{"key": x["key"], "z": x["z_1d"], "move": x["move_1d"], "unit": x["move_unit"]} for x in u[:12]])
 
@@ -227,7 +227,7 @@ def build(today: date | None = None) -> dict:
     }
 
 
-GROUPS = [   # rows of four, so a row is never half empty (site/src/tracker/desk_pulse.js binds the clicks)
+GROUPS = [   # three lists of four, side by side on a wide screen (site/src/tracker/desk_pulse.js binds the clicks)
     ("Money & rates", ["funding", "buffer", "drain", "curve"]),
     ("Risk & cross-asset", ["ovx", "vix", "unusual", "lead"]),
     ("Energy", ["crude_commercial", "natural_gas_working", "crack", "breadth"]),
@@ -235,15 +235,39 @@ GROUPS = [   # rows of four, so a row is never half empty (site/src/tracker/desk
 TONE_WORD = {"alert": "Outside its band", "watch": "Near a band", "calm": "Inside its band", "none": ""}
 
 
+NUMBER = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
+
+
+def headline(pulse: dict) -> tuple[str, str]:
+    """(sentence, names) that open the Today page, said from the tiles' tones alone: no new reading, no advice."""
+    tiles = pulse.get("tiles", [])
+    out, near = ([t["label"] for t in tiles if t.get("tone") == k] for k in ("alert", "watch"))
+    missing = sum(1 for t in tiles if t.get("missing"))
+    word = lambda n: NUMBER[n] if n < len(NUMBER) else str(n)
+    def count(n, of):
+        return f"{word(n)} {'reading is' if n == 1 else 'readings are'} {of}"
+    if out and near:
+        s = f"{count(len(out), 'outside its band' if len(out) == 1 else 'outside their band')}, and {word(len(near))} {'is' if len(near) == 1 else 'are'} near one."
+    elif out:
+        s = f"{count(len(out), 'outside its band' if len(out) == 1 else 'outside their band')}."
+    elif near:
+        s = f"{count(len(near), 'near the edge of its band' if len(near) == 1 else 'near the edge of their band')}; none is outside."
+    elif missing == len(tiles):
+        s = "No readings are available."
+    else:
+        s = "Every reading that has a band is inside it."
+    if missing and missing < len(tiles):
+        s += f" {word(missing).capitalize()} {'is' if missing == 1 else 'are'} missing."
+    names = [f"{k}: {' · '.join(v)}" for k, v in (("Outside", out), ("Near", near)) if v]
+    return s[0].upper() + s[1:], "\n".join(names)
+
+
 def render_html(pulse: dict) -> tuple[str, str]:
     """The pulse as HTML for site/build.py to write into the page, so it paints with the page (no layout shift).
-    Returns (meta, body). Every value is escaped; the tile's visible text is its accessible name."""
+    Returns (meta, body). Every value is escaped; the row's visible text is its accessible name."""
     from html import escape as e
     by = {t["id"]: t for t in pulse.get("tiles", [])}
-    c = pulse.get("counts", {})
-    meta = (f'<span class="pl-count tone-alert">{c.get("alert", 0)} outside band</span>'
-            f'<span class="pl-count tone-watch">{c.get("watch", 0)} near a band</span>'
-            f'<span class="muted">built {e(str(pulse.get("generated_at", ""))[:16].replace("T", " "))} UTC</span>')
+    meta = (f'<span class="muted">Built {e(str(pulse.get("generated_at", ""))[:16].replace("T", " "))} UTC</span>')
 
     def tile(t):
         word = TONE_WORD.get(t.get("tone"), "")
@@ -251,6 +275,8 @@ def render_html(pulse: dict) -> tuple[str, str]:
         bar = (f'<span class="pl-bar" aria-hidden="true"><i style="left:{p * 100:.1f}%"></i></span>' if isinstance(p, (int, float)) else "")
         val = str(t.get("value", "—"))
         word_cls = "" if any(ch.isdigit() for ch in val) else " is-word"
+        if len(val) > 14:   # a phrase, not a figure: it takes its own line under the label
+            word_cls += " is-long"
         stale = '<span class="pl-stale">stale</span>' if t.get("stale") else ""
         asof = f"as of {e(str(t['as_of'])[:10])}" if t.get("as_of") else "no date"
         return (f'<button type="button" class="pulse-tile tone-{e(t.get("tone", "none"))}{" is-missing" if t.get("missing") else ""}" data-jump-path="{e(t.get("jump", ""))}">'

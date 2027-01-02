@@ -1,8 +1,8 @@
 /* I. Today → Desk Pulse. One question: what is unusual right now, and compared to what?
    The tiles are written into the page at build time (pipeline/desk_pulse.py render_html, site/build.py
    inject_desk_pulse), so they paint with the page and push nothing down. This file only makes them work: a
-   tile opens the tab that holds its detail; a ticker opens Tabula. It also fills the Move-in-σ and 5-year
-   percentile columns of the Today coverage table from data/markets/stats.json. */
+   row opens the tab that holds its detail; a ticker opens Tabula. It also fills the Move-in-σ and 5-year
+   percentile columns of the Today and Energy coverage tables from data/markets/stats.json. */
 (() => {
   if (window.DeskPulse) return;
   const $ = (s, r = document) => r.querySelector(s);
@@ -28,7 +28,7 @@
   }
 
   async function fillCoverage() {
-    const rows = document.querySelectorAll('#ov-stocks-table tbody tr');
+    const rows = document.querySelectorAll('#ov-stocks-table tbody tr, #cov-table tbody tr');
     if (!rows.length || !A()) return;
     const st = window.MarketBoard ? await window.MarketBoard.load() : await A().getJSON('./data/markets/stats.json');
     if (!st || !st.series) return;
