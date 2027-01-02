@@ -187,7 +187,7 @@
           <button type="button" role="radio" aria-checked="false" data-v="long">${M.window_long} days</button>
           <button type="button" role="radio" aria-checked="false" data-v="delta">Change</button>
         </div></div>
-      <p class="muted">Correlation of daily moves (log returns; basis-point changes for yields) between the benchmark series. <b>Change</b> is ${M.window_short} days minus ${M.window_long}; a shift of 0.30 or more is ringed. Source: <code>data/markets/stats.json</code>, bars as of ${esc(stats.as_of)}.</p>
+      <p class="muted">Correlation of daily moves (log returns; basis-point changes for yields) between the benchmark series. <b>Change</b> is ${M.window_short} days minus ${M.window_long}; a shift of 0.30 or more is ringed. Select a number to see the pair behind it. Source: <code>data/markets/stats.json</code>, bars as of ${esc(stats.as_of)}.</p>
       <div class="table-wrap"><table class="mb-corr" aria-label="Cross-asset correlation matrix"><thead></thead><tbody></tbody></table></div>
       <div class="mb-corr-key" aria-hidden="true"><span>−1</span><i class="neg"></i><span>0</span><i class="pos"></i><span>+1</span></div>`;
     $('#sub-markets-board').append(card);
@@ -214,8 +214,9 @@
       if (!fin(v)) return '<td class="num muted">—</td>';
       const a = Math.min(1, Math.abs(v)), tone = v >= 0 ? 'pos' : 'neg';
       const ring = view === 'delta' && Math.abs(v) >= 0.3 ? ' ring' : '';
-      return `<td class="num mb-c ${tone}${ring}" style="--a:${(a * 55).toFixed(0)}%" title="${esc(lab(ki))} vs ${esc(lab(kj))}: ${sgn(v, 2)}">${sgn(v, 2)}</td>`;
+      return `<td class="num mb-c ${tone}${ring}" style="--a:${(a * 55).toFixed(0)}%" title="${esc(lab(ki))} vs ${esc(lab(kj))}: ${sgn(v, 2)}"><button type="button" class="mb-pair" data-a="${esc(ki)}" data-b="${esc(kj)}" aria-label="Open the pair view for ${esc(lab(ki))} and ${esc(lab(kj))}, correlation ${sgn(v, 2)}">${sgn(v, 2)}</button></td>`;
     }).join('') + '</tr>').join('');
+    t.tBodies[0].onclick = (e) => { const b = e.target.closest('.mb-pair'); if (b && window.EDPair) window.EDPair.open(b.dataset.a, b.dataset.b); };
   }
 
   async function load() {

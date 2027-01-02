@@ -439,6 +439,7 @@ def main():
         idx_html = idx_html.replace('src="./tracker/palette.js"', f'src="./tracker/palette.js?v={ver}"')
         idx_html = idx_html.replace('src="./tracker/ed_components.js"', f'src="./tracker/ed_components.js?v={ver}"')
         idx_html = idx_html.replace('src="./tracker/ed_mounts.js"', f'src="./tracker/ed_mounts.js?v={ver}"')
+        idx_html = idx_html.replace('src="./tracker/ed_pair.js"', f'src="./tracker/ed_pair.js?v={ver}"')
         with open(dist_idx, "w", encoding="utf-8") as f:
             f.write(idx_html)
 
