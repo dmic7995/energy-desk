@@ -79,14 +79,22 @@
       "paper": "Gatev, Goetzmann & Rouwenhorst (2006), Pairs Trading",
       "symbol": "PNRG",
       "subsector": "energy",
-      "pair_symbol": "RRC",
-      "normalized_distance": 0.1201,
+      "pair_symbol": "GEI:CA",
+      "normalized_distance": 0.1245,
       "overlap_obs": 252,
-      "adf_t_stat": -3.041,
+      "adf_t_stat": -2.779,
+      "p_value": 0.1723,
+      "prior_year": {
+        "overlap_obs": 252,
+        "adf_t_stat": -2.563,
+        "cointegrated": false
+      },
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "PNRG / RRC (energy): failed Engle-Granger cointegration (t=-3.04); half-life omitted."
+      "brief_summary": "PNRG / GEI:CA (energy): failed Engle-Granger cointegration (t=-2.78); half-life omitted.",
+      "p_holm": 1.0,
+      "pairs_tested": 52
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",

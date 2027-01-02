@@ -79,14 +79,22 @@
       "paper": "Gatev, Goetzmann & Rouwenhorst (2006), Pairs Trading",
       "symbol": "TK",
       "subsector": "energy",
-      "pair_symbol": "LNG",
-      "normalized_distance": 0.1278,
+      "pair_symbol": "XOM",
+      "normalized_distance": 0.1256,
       "overlap_obs": 252,
-      "adf_t_stat": -2.763,
+      "adf_t_stat": -3.33,
+      "p_value": 0.0507,
+      "prior_year": {
+        "overlap_obs": 252,
+        "adf_t_stat": -2.217,
+        "cointegrated": false
+      },
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "TK / LNG (energy): failed Engle-Granger cointegration (t=-2.76); half-life omitted."
+      "brief_summary": "TK / XOM (energy): failed Engle-Granger cointegration (t=-3.33); half-life omitted.",
+      "p_holm": 1.0,
+      "pairs_tested": 52
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",

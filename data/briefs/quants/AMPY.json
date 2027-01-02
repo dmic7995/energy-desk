@@ -80,15 +80,23 @@
       "symbol": "AMPY",
       "subsector": "energy",
       "pair_symbol": "EQT",
-      "as_of": "2026-12-30",
-      "normalized_distance": 0.1203,
+      "as_of": "2026-12-31",
+      "normalized_distance": 0.1212,
       "overlap_obs": 252,
-      "adf_t_stat": -3.921,
-      "cointegrated": true,
-      "half_life_days": 5.63,
-      "spread_z_score": 0.07,
-      "status": "ok",
-      "brief_summary": "AMPY / EQT (energy): cointegrated (t=-3.92), half-life 5.63d, z=+0.07."
+      "adf_t_stat": -3.915,
+      "p_value": 0.0094,
+      "prior_year": {
+        "overlap_obs": 252,
+        "adf_t_stat": -1.726,
+        "cointegrated": false
+      },
+      "cointegrated": false,
+      "half_life_days": null,
+      "status": "not_confirmed",
+      "reason": "passed this year (t=-3.92) but not the year before",
+      "brief_summary": "AMPY / EQT (energy): passed this year (t=-3.92) but not the year before; half-life omitted.",
+      "p_holm": 0.47,
+      "pairs_tested": 52
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",

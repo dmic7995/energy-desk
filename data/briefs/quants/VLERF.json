@@ -80,13 +80,21 @@
       "symbol": "VLERF",
       "subsector": "energy",
       "pair_symbol": "APA",
-      "normalized_distance": 0.1522,
+      "normalized_distance": 0.1469,
       "overlap_obs": 252,
-      "adf_t_stat": -2.274,
+      "adf_t_stat": -2.378,
+      "p_value": 0.3354,
+      "prior_year": {
+        "overlap_obs": 252,
+        "adf_t_stat": -3.506,
+        "cointegrated": true
+      },
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "VLERF / APA (energy): failed Engle-Granger cointegration (t=-2.27); half-life omitted."
+      "brief_summary": "VLERF / APA (energy): failed Engle-Granger cointegration (t=-2.38); half-life omitted.",
+      "p_holm": 1.0,
+      "pairs_tested": 52
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",

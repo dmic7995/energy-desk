@@ -80,13 +80,21 @@
       "symbol": "EOG",
       "subsector": "energy",
       "pair_symbol": "XOM",
-      "normalized_distance": 0.0578,
+      "normalized_distance": 0.0583,
       "overlap_obs": 252,
-      "adf_t_stat": -1.971,
+      "adf_t_stat": -2.001,
+      "p_value": 0.5282,
+      "prior_year": {
+        "overlap_obs": 252,
+        "adf_t_stat": -2.501,
+        "cointegrated": false
+      },
       "cointegrated": false,
       "half_life_days": null,
       "status": "not_cointegrated",
-      "brief_summary": "EOG / XOM (energy): failed Engle-Granger cointegration (t=-1.97); half-life omitted."
+      "brief_summary": "EOG / XOM (energy): failed Engle-Granger cointegration (t=-2.00); half-life omitted.",
+      "p_holm": 1.0,
+      "pairs_tested": 52
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",

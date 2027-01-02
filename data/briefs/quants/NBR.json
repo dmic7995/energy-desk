@@ -80,15 +80,23 @@
       "symbol": "NBR",
       "subsector": "energy",
       "pair_symbol": "JRNGF",
-      "as_of": "2026-12-30",
-      "normalized_distance": 0.1464,
+      "as_of": "2026-12-31",
+      "normalized_distance": 0.1466,
       "overlap_obs": 252,
-      "adf_t_stat": -3.995,
-      "cointegrated": true,
-      "half_life_days": 5.97,
-      "spread_z_score": -0.68,
-      "status": "ok",
-      "brief_summary": "NBR / JRNGF (energy): cointegrated (t=-4.00), half-life 5.97d, z=-0.68."
+      "adf_t_stat": -4.075,
+      "p_value": 0.0056,
+      "prior_year": {
+        "overlap_obs": 252,
+        "adf_t_stat": -1.742,
+        "cointegrated": false
+      },
+      "cointegrated": false,
+      "half_life_days": null,
+      "status": "not_confirmed",
+      "reason": "passed this year (t=-4.08) but not the year before",
+      "brief_summary": "NBR / JRNGF (energy): passed this year (t=-4.08) but not the year before; half-life omitted.",
+      "p_holm": 0.5488,
+      "pairs_tested": 52
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",

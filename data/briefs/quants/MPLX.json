@@ -80,15 +80,23 @@
       "symbol": "MPLX",
       "subsector": "energy",
       "pair_symbol": "WHK",
-      "as_of": "2026-12-30",
-      "normalized_distance": 0.0402,
-      "overlap_obs": 142,
-      "adf_t_stat": -3.422,
-      "cointegrated": true,
-      "half_life_days": 4.07,
-      "spread_z_score": 1.28,
-      "status": "ok",
-      "brief_summary": "MPLX / WHK (energy): cointegrated (t=-3.42), half-life 4.07d, z=+1.28."
+      "as_of": "2026-12-31",
+      "normalized_distance": 0.0401,
+      "overlap_obs": 143,
+      "adf_t_stat": -3.554,
+      "p_value": 0.0279,
+      "prior_year": {
+        "overlap_obs": 0,
+        "adf_t_stat": null,
+        "cointegrated": null
+      },
+      "cointegrated": false,
+      "half_life_days": null,
+      "status": "not_confirmed",
+      "reason": "passed this year (t=-3.55) with only 0 earlier days to check it against",
+      "brief_summary": "MPLX / WHK (energy): passed this year (t=-3.55) with only 0 earlier days to check it against; half-life omitted.",
+      "p_holm": 1.0,
+      "pairs_tested": 52
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",

@@ -2,7 +2,13 @@
 
 Selects same-subsector pairs by minimum normalized price distance, tests
 cointegration via OLS regression + residual AR(1) / ADF-style stationarity check,
-and reports half-lives only for pairs that pass cointegration.
+and reports a half-life only for a pair that also
+
+* passes the same test over the year before (no days shared with the latest year), and
+* survives Holm's correction for the number of pairs tested in the run (``confirm_pairs``).
+
+Why: on this desk's bars (2 Jan 2027, 12,403 pairs) 6.2% passed over two years, where
+luck alone gives about 5%, and only 8.1% of those passed again the year after.
 """
 from __future__ import annotations
 
@@ -75,6 +81,13 @@ def _engle_granger_test(y: List[float], x: List[float]) -> Optional[Dict[str, An
     phi = 1.0 + gamma
     half_life = (math.log(2.0) / (-math.log(phi))) if (passed and 0.0 < phi < 0.9999) else None
 
+    # MacKinnon (1994) p-value for two series and a constant; the same table as statsmodels' coint()
+    if t_stat > 0.92:
+        p_value = 1.0
+    else:
+        c = (2.92, 1.5012, 0.039796) if t_stat <= -2.62 else (2.1945, 0.64695, -0.29198, -0.042377)
+        p_value = 0.5 * math.erfc(-sum(k * t_stat ** i for i, k in enumerate(c)) / math.sqrt(2.0)) if t_stat >= -18.86 else 0.0
+
     std_r = math.sqrt(sum(r * r for r in resid) / max(1, n - 1))
     z_score = (resid[-1] / std_r) if std_r > 1e-12 else 0.0
 
@@ -82,6 +95,7 @@ def _engle_granger_test(y: List[float], x: List[float]) -> Optional[Dict[str, An
         "beta": beta,
         "alpha": alpha,
         "adf_t_stat": t_stat,
+        "p_value": p_value,
         "cointegrated": passed,
         "half_life_days": half_life,
         "z_score": z_score,
@@ -137,6 +151,16 @@ def run_mean_reversion_halflife(
         }
 
     eg = _engle_granger_test(best_ya, best_xb)
+
+    # the year before: the lookback window that ends where the latest one begins
+    _, pa, pb = _aligned_closes(target_bars, universe_bars[best_peer], lookback=2 * lookback)
+    pa, pb = pa[: len(pa) - len(best_ya)], pb[: len(pb) - len(best_xb)]
+    before = _engle_granger_test([math.log(v) for v in pa], [math.log(v) for v in pb]) if len(pa) >= lookback // 2 else None
+    held = before["cointegrated"] if before else None
+    prior = {
+        "p_value": round(eg["p_value"], 4) if eg else None,
+        "prior_year": {"overlap_obs": len(pa), "adf_t_stat": round(before["adf_t_stat"], 3) if before else None, "cointegrated": held},
+    }
     if eg is None or not eg["cointegrated"]:
         t_txt = f"{eg['adf_t_stat']:.2f}" if eg else "n/a"
         return {
@@ -148,6 +172,7 @@ def run_mean_reversion_halflife(
             "normalized_distance": round(best_dist, 4) if best_dist is not None else None,
             "overlap_obs": len(best_dates),
             "adf_t_stat": round(eg["adf_t_stat"], 3) if eg else None,
+            **prior,
             "cointegrated": False,
             "half_life_days": None,
             "status": "not_cointegrated",
@@ -155,6 +180,26 @@ def run_mean_reversion_halflife(
                 f"{tk} / {best_peer} ({my_sub}): failed Engle-Granger cointegration "
                 f"(t={t_txt}); half-life omitted."
             ),
+        }
+
+    if not held:
+        why = "but not the year before" if before else f"with only {len(pa)} earlier days to check it against"
+        return {
+            "quant": "mean_reversion_halflife",
+            "paper": "Gatev, Goetzmann & Rouwenhorst (2006), Pairs Trading",
+            "symbol": tk,
+            "subsector": my_sub,
+            "pair_symbol": best_peer,
+            "as_of": best_dates[-1],
+            "normalized_distance": round(best_dist, 4) if best_dist is not None else None,
+            "overlap_obs": len(best_dates),
+            "adf_t_stat": round(eg["adf_t_stat"], 3),
+            **prior,
+            "cointegrated": False,
+            "half_life_days": None,
+            "status": "not_confirmed",
+            "reason": f"passed this year (t={eg['adf_t_stat']:.2f}) {why}",
+            "brief_summary": f"{tk} / {best_peer} ({my_sub}): passed this year (t={eg['adf_t_stat']:.2f}) {why}; half-life omitted.",
         }
 
     hl = round(eg["half_life_days"], 2)
@@ -168,6 +213,7 @@ def run_mean_reversion_halflife(
         "normalized_distance": round(best_dist, 4) if best_dist is not None else None,
         "overlap_obs": len(best_dates),
         "adf_t_stat": round(eg["adf_t_stat"], 3),
+        **prior,
         "cointegrated": True,
         "half_life_days": hl,
         "spread_z_score": round(eg["z_score"], 2),
@@ -177,3 +223,36 @@ def run_mean_reversion_halflife(
             f"half-life {hl}d, z={eg['z_score']:+.2f}."
         ),
     }
+
+
+def confirm_pairs(results: Dict[str, Dict[str, Any]], alpha: float = 0.05) -> Dict[str, Dict[str, Any]]:
+    """Holm's step-down correction over every pair tested in one run.
+
+    A/B and B/A count once, with the smaller p-value doubled. A pair that passed both
+    years but not the correction becomes ``not_confirmed`` and loses its half-life.
+    """
+    sides: Dict[frozenset, List[float]] = {}
+    for r in results.values():
+        if r.get("p_value") is not None:
+            sides.setdefault(frozenset((r["symbol"], r["pair_symbol"])), []).append(r["p_value"])
+    family = {pair: min(1.0, min(ps) * len(ps)) for pair, ps in sides.items()}
+    adjusted: Dict[frozenset, float] = {}
+    running = 0.0
+    for i, (pair, p) in enumerate(sorted(family.items(), key=lambda kv: kv[1])):
+        running = max(running, min(1.0, p * (len(family) - i)))
+        adjusted[pair] = running
+
+    out: Dict[str, Dict[str, Any]] = {}
+    for key, r in results.items():
+        r = dict(r)
+        if r.get("p_value") is not None:
+            p = adjusted[frozenset((r["symbol"], r["pair_symbol"]))]
+            r["p_holm"] = round(p, 4)
+            r["pairs_tested"] = len(family)
+            if r.get("cointegrated") and p >= alpha:
+                why = f"passed both years, but not after correcting for {len(family)} pairs tested (p={p:.2f})"
+                r.update(cointegrated=False, half_life_days=None, status="not_confirmed", reason=why,
+                         brief_summary=f"{r['symbol']} / {r['pair_symbol']} ({r['subsector']}): {why}; half-life omitted.")
+                r.pop("spread_z_score", None)
+        out[key] = r
+    return out

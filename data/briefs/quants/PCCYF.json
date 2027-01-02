@@ -80,15 +80,23 @@
       "symbol": "PCCYF",
       "subsector": "energy",
       "pair_symbol": "WMB",
-      "as_of": "2026-12-30",
-      "normalized_distance": 0.0854,
+      "as_of": "2026-12-31",
+      "normalized_distance": 0.0857,
       "overlap_obs": 252,
-      "adf_t_stat": -4.219,
-      "cointegrated": true,
-      "half_life_days": 4.81,
-      "spread_z_score": -0.85,
-      "status": "ok",
-      "brief_summary": "PCCYF / WMB (energy): cointegrated (t=-4.22), half-life 4.81d, z=-0.85."
+      "adf_t_stat": -4.244,
+      "p_value": 0.0031,
+      "prior_year": {
+        "overlap_obs": 252,
+        "adf_t_stat": -2.261,
+        "cointegrated": false
+      },
+      "cointegrated": false,
+      "half_life_days": null,
+      "status": "not_confirmed",
+      "reason": "passed this year (t=-4.24) but not the year before",
+      "brief_summary": "PCCYF / WMB (energy): passed this year (t=-4.24) but not the year before; half-life omitted.",
+      "p_holm": 0.1612,
+      "pairs_tested": 52
     },
     "04_factor_neutrality": {
       "quant": "factor_neutrality",
