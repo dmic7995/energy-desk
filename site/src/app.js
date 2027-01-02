@@ -56,9 +56,10 @@
 
   function applyTheme(id) {
     const scheme = SCHEME_BY_ID[resolveScheme(id)];
-    document.documentElement.dataset.theme = scheme.mode;
-    document.documentElement.dataset.scheme = scheme.id;
-    delete document.documentElement.dataset.variant;
+    const root = document.documentElement;
+    if (root.dataset.theme !== scheme.mode) root.dataset.theme = scheme.mode;
+    if (root.dataset.scheme !== scheme.id) root.dataset.scheme = scheme.id;
+    if ('variant' in root.dataset) delete root.dataset.variant;
     const tt = $('#theme-toggle .tt-text') || $('#theme-toggle');
     if (tt) tt.textContent = 'Theme: ' + scheme.short;
     const ct = $('#colophon-theme');
@@ -76,15 +77,29 @@
     try { localStorage.setItem(THEME_KEY, scheme.id); } catch (_) {}
   }
 
-  function buildThemeMenu() {
+  function initThemeMenu() {
     const menu = $('#theme-menu'), btn = $('#theme-toggle');
     if (!menu || !btn) return;
-    const group = (title, mode) => `<div class="tm-group" role="presentation">${title}</div><div class="tm-list" role="group" aria-label="${title}">${
-      SCHEMES.filter((s) => s.mode === mode).map((s) => `<button type="button" class="tm-item" role="menuitemradio" aria-checked="false" data-scheme="${s.id}">
-        <span class="tm-swatches" aria-hidden="true">${s.sw.map((c) => `<i class="tm-sw" style="background:${c}"></i>`).join('')}</span>
-        <span>${s.label}</span><span class="tm-mark" aria-hidden="true"></span></button>`).join('')
-    }</div>`;
-    menu.innerHTML = group('Light schemes', 'light') + group('Dark schemes', 'dark');
+    let built = false;
+    const syncActive = () => {
+      const curId = document.documentElement.dataset.scheme || DEFAULT_SCHEME;
+      $$('#theme-menu .tm-item').forEach((b) => {
+        const on = b.dataset.scheme === curId;
+        b.setAttribute('aria-checked', String(on));
+        const m = b.querySelector('.tm-mark');
+        if (m) m.textContent = on ? '✓' : '';
+      });
+    };
+    const ensureMenu = () => {
+      if (built) return;
+      built = true;
+      const group = (title, mode) => `<div class="tm-group" role="presentation">${title}</div><div class="tm-list" role="group" aria-label="${title}">${
+        SCHEMES.filter((s) => s.mode === mode).map((s) => `<button type="button" class="tm-item" role="menuitemradio" aria-checked="false" data-scheme="${s.id}">
+          <span class="tm-swatches" aria-hidden="true">${s.sw.map((c) => `<i class="tm-sw" style="background:${c}"></i>`).join('')}</span>
+          <span>${s.label}</span><span class="tm-mark" aria-hidden="true"></span></button>`).join('')
+      }</div>`;
+      menu.innerHTML = group('Light schemes', 'light') + group('Dark schemes', 'dark');
+    };
 
     const close = (refocus) => {
       if (menu.hidden) return;
@@ -100,6 +115,8 @@
       menu.style.left = Math.round(left) + 'px';
     };
     const open = () => {
+      ensureMenu();
+      syncActive();
       menu.hidden = false;
       btn.setAttribute('aria-expanded', 'true');
       place();
@@ -127,7 +144,7 @@
     window.addEventListener('scroll', () => { if (!menu.hidden) close(false); }, { passive: true });
   }
 
-  buildThemeMenu();
+  initThemeMenu();
   applyTheme((() => {
     try { return localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY) || DEFAULT_SCHEME; }
     catch (_) { return DEFAULT_SCHEME; }
